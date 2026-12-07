@@ -211,7 +211,7 @@ test("default install output reaches the caller before a command finishes", asyn
   }
 });
 
-test("Codex plugin exports root skills and uses the root hook manifest", () => {
+test("Codex plugin exports root skills and declares shared and lifecycle hook manifests", () => {
   const manifest = JSON.parse(readFileSync(path.join(root, ".codex-plugin", "plugin.json"), "utf8"));
   const marketplace = JSON.parse(readFileSync(path.join(root, ".agents", "plugins", "marketplace.json"), "utf8"));
   const hooks = JSON.parse(readFileSync(path.join(root, "hooks", "hooks.json"), "utf8"));
@@ -220,7 +220,14 @@ test("Codex plugin exports root skills and uses the root hook manifest", () => {
     .map((hook) => hook.command || "");
 
   assert.equal(manifest.skills, "./skills/");
-  assert.equal(Object.hasOwn(manifest, "hooks"), false);
+  assert.deepEqual(manifest.hooks, ["./hooks/hooks.json", "./hooks/codex-lifecycle.json"]);
+  for (const hookPath of manifest.hooks) {
+    const config = JSON.parse(readFileSync(path.join(root, hookPath), "utf8"));
+    assert.equal(typeof config.hooks, "object");
+    assert.notEqual(config.hooks, null);
+    assert.equal(Array.isArray(config.hooks), false);
+    assert.ok(Object.keys(config.hooks).length > 0);
+  }
   assert.equal(marketplace.plugins[0].source.path, "./");
   assert.equal(commands.some((command) => command.includes("PLUGIN_ROOT")), true);
   assert.equal(commands.some((command) => command.includes("CLAUDE_PLUGIN_ROOT")), true);
