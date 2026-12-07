@@ -1,41 +1,41 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="104" height="104" alt="CSL Agent Kit：连接技能与工作流的 C 形模块标志">
+<img src="docs/assets/logo.svg" width="104" height="104" alt="CSL Agent Kit logo, a C-shaped module connecting skills and workflows">
 
 # CSL Agent Kit
 
-**让技能、规范与任务工作流进入你的编程 Agent。**
+**Bring skills, rules, and task workflows to your coding agent.**
 
-面向 Claude Code、Codex、Cursor 和 Pi 的个人 Agent 工具集。按需使用单个技能，或接入任务管理、规则、SOP 与 Pi 扩展。
+A personal agent toolkit for Claude Code, Codex, Cursor, and Pi. Use individual skills, or install task management, rules, standard operating procedures (SOPs), and Pi extensions.
 
-[![npm 版本](https://img.shields.io/npm/v/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)
+[![npm version](https://img.shields.io/npm/v/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)
 [![CI](https://img.shields.io/github/actions/workflow/status/SSBun/csl-agent-kit/validate.yml?branch=main&style=flat-square&logo=github&label=CI)](https://github.com/SSBun/csl-agent-kit/actions/workflows/validate.yml)
-[![Node.js：18 或更高](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
-[![许可证：MIT](https://img.shields.io/github/license/SSBun/csl-agent-kit?style=flat-square&color=blue)](LICENSE)
+[![Node.js 18 or later](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![License MIT](https://img.shields.io/github/license/SSBun/csl-agent-kit?style=flat-square&color=blue)](LICENSE)
 
-[![Claude Code 集成](https://img.shields.io/badge/Claude_Code-集成-D97757?style=flat-square&logo=claude&logoColor=white)](#选择宿主)
-[![Codex 集成](https://img.shields.io/badge/Codex-集成-412991?style=flat-square)](#选择宿主)
-[![Cursor 集成](https://img.shields.io/badge/Cursor-集成-181717?style=flat-square&logo=cursor&logoColor=white)](#选择宿主)
-[![Pi 扩展](https://img.shields.io/badge/Pi-扩展-73E1D2?style=flat-square)](#选择宿主)
-[![Agent Skills 标准](https://img.shields.io/badge/Agent_Skills-开放标准-FF78A5?style=flat-square)](https://agentskills.io)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Integration-D97757?style=flat-square&logo=claude&logoColor=white)](#choose-a-host)
+[![Codex](https://img.shields.io/badge/Codex-Integration-412991?style=flat-square)](#choose-a-host)
+[![Cursor](https://img.shields.io/badge/Cursor-Integration-181717?style=flat-square)](#choose-a-host)
+[![Pi](https://img.shields.io/badge/Pi-Extensions-73E1D2?style=flat-square)](#choose-a-host)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Open_Standard-FF78A5?style=flat-square)](https://agentskills.io)
 
-[快速开始](#快速开始) · [选择宿主](#选择宿主) · [技能目录](#技能目录) · [配置指南](docs/guide.md) · [问题反馈](https://github.com/SSBun/csl-agent-kit/issues)
+[Quick start](#quick-start) · [Choose a host](#choose-a-host) · [Skill catalog](#skill-catalog) · [Configuration guide](docs/guide.md) · [Report an issue](https://github.com/SSBun/csl-agent-kit/issues)
 
-语言：简体中文。其他语言版本尚未提供。
+**English** · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Português (Brasil)](docs/i18n/pt-BR/README.md) · [Русский](docs/i18n/ru/README.md)
 
 </div>
 
-## 先看使用方式
+## Usage examples
 
-安装后，在支持技能调用的 Agent 中直接描述要完成的工作，或显式调用技能：
+After installation, describe what you want to do in an agent that supports skills, or invoke a skill by name.
 
 ```text
-请使用 repo-map，帮我找到这个仓库的入口、核心模块和调用关系。
-请使用 bug-fix，定位这个异常的原因并修复。
-请使用 task-plan，为这项需求准备实施方案，暂不修改产品代码。
+Use repo-map to find this repository’s entry points, main modules, and call relationships.
+Use bug-fix to find and fix the cause of this exception.
+Use task-plan to plan this change without editing the product code yet.
 ```
 
-这些是调用示例，具体回答由宿主与模型生成，不是预录的运行结果。CLI 的真实帮助入口如下；内容按当前工作区的安装器核对，省略了版本更新提示和颜色：
+These are example prompts. The host and model generate the replies. The CLI help output below omits color and the update notice.
 
 ```console
 $ csl-agent-kit --help
@@ -46,88 +46,90 @@ Usage:
 Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
 ```
 
-## 快速开始
+## Quick start
 
-CLI 要求 **Node.js 18 或更高版本**；目标 Agent 需单独安装。Pi 扩展还依赖兼容的 Pi 环境，Node.js 下限不代表每个扩展都已在所有环境验证。
+The CLI requires **Node.js 18 or later**. Install your agent separately. The Pi extensions require a compatible Pi environment. Check extension support for your Pi environment.
 
-先预览安装动作：
+Preview the installation.
 
 ```bash
 npx @ssbun/csl-agent-kit install --all --dry-run
 ```
 
-确认目标后，运行交互式安装器：
+When you have chosen a target, run the interactive installer.
 
 ```bash
 npx @ssbun/csl-agent-kit install
 ```
 
-安装器提供 Cursor 本地插件、Codex 插件和 Pi 包选项。安装会创建或调整宿主集成、链接及注册，并可能执行对应宿主命令；`--dry-run` 只展示计划。交互选择保存在用户数据目录，下次自动预选。安装完成后按宿主要求重新加载，再尝试上面的技能调用。
+The installer offers a local Cursor plugin, a Codex plugin, and a Pi package. Installation can create or update integrations, links, and registrations, and can run host commands. The `--dry-run` option only shows the plan. The installer saves your selections in the user data directory and preselects them next time. After installation, reload the host as required and try a skill from the examples above.
 
-需要反复使用 CLI 时，可全局安装：
+For regular CLI use, install it globally.
 
 ```bash
 npm install -g @ssbun/csl-agent-kit
 csl-agent-kit install
 ```
 
-npm 包与当前源码可能处于不同版本。徽章显示 npm 发布版本，本页源码说明不代表所有功能都已进入该版本；变更见 [CHANGELOG](CHANGELOG.md)。
+The npm package and the current source may have different versions. The badge shows the npm version. Features described here may require a newer checkout. See the [CHANGELOG](CHANGELOG.md) for changes.
 
-## 选择宿主
+## Choose a host
 
-| 宿主 | 安装入口 | 调用与边界 |
+| Host | Installation | Usage and limits |
 | --- | --- | --- |
-| Claude Code | 下方插件市场命令 | 技能使用 `/csl:技能名`；支持生命周期 Hook。 |
-| Codex | `csl-agent-kit install --target codex-plugin` | 安装仓库根插件，包含共享技能与生命周期 Hook。 |
-| Cursor | `csl-agent-kit install --target cursor` | 安装后执行 `Developer: Reload Window`；当前集成不支持 Prompt 上下文注入。 |
-| Pi | `csl-agent-kit install --target pi` | 原生技能入口为 `/skill:技能名`；包内扩展提供部分短命令、上下文桥接与设置面板。 |
+| Claude Code | Plugin marketplace commands below | Uses `/csl:<skill-name>` for skills and supports lifecycle hooks. |
+| Codex | `csl-agent-kit install --target codex-plugin` | Installs the repository’s root plugin with shared skills and lifecycle hooks. |
+| Cursor | `csl-agent-kit install --target cursor` | Run `Developer: Reload Window` after installation. This integration does not inject prompt context. |
+| Pi | `csl-agent-kit install --target pi` | The native entry is `/skill:<skill-name>`. The extensions add command aliases, a context bridge, and a settings panel. |
 
-Claude Code 通过自己的插件市场安装：
+Install the Claude Code plugin through its marketplace.
 
 ```text
 /plugin marketplace add SSBun/csl-agent-kit
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-只想安装技能，可使用独立的 [Agent Skills CLI](https://skills.sh/)：
+To install only skills, use the standalone [Agent Skills CLI](https://skills.sh/).
 
 ```bash
 npx skills add SSBun/csl-agent-kit --list
 npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 ```
 
-按实际宿主替换 `-a codex`，例如 `-a cursor`。该方式安装技能，不等同于安装完整插件、Hook 或 Pi 扩展。避免同时保留来自不同安装源的同名技能，以免加载错误版本。更多安装选项见[配置指南](docs/guide.md#安装选项)。
+Replace `-a codex` with your host, for example `-a cursor`. This method installs skills only. Install the full plugin separately for hooks and Pi extensions. Keep one copy of each skill to avoid loading the wrong version. See the [configuration guide](docs/guide.md#安装选项) for more installation options.
 
-## 能解决什么问题
+## What you can do
 
-| 场景 | 能力 | 使用结果 |
+| Scenario | Capabilities | Result |
 | --- | --- | --- |
-| 接手陌生仓库或定位故障 | `repo-map`、`bug-fix`、`git-conflict` | 从入口、调用关系和错误证据着手，理解项目或修复问题。 |
-| 让工作可以中断与接续 | `task`、`task-execute`、`task-plan`、`task-queue` | 从核心概念入口选择操作技能，将目标、进展、证据和恢复信息保存在任务记录中。 |
-| 让多个任务遵循同一约定 | `task-topic`、`agent-rules`、`agent-sops` | 维护长期规格、持久规则和按场景加载的流程规范。 |
-| 保留跨任务知识 | `agent-memory` | 从用户级与项目级 Markdown 检索当前知识；Pi 可接入后台维护。 |
-| 检查与交付技能 | `task-review`、`skill-quality`、`commit-guard` | 分别提供结果审查、技能包确定性检查和临时审查说明提交保护。 |
+| Explore an unfamiliar repository or diagnose a failure | `repo-map`, `bug-fix`, `git-conflict` | Start from entry points, calls, and error evidence to understand the code or fix the problem. |
+| Stop work and resume it later | `task`, `task-plan`, `task-queue` | Keep goals, progress, evidence, and recovery notes in task records. |
+| Apply shared requirements across tasks | `topic`, `agent-rules`, `agent-sops` | Maintain long-lived specifications, persistent rules, and procedures for specific situations. |
+| Reuse knowledge across tasks | `agent-memory` | Read current knowledge from user and project Markdown. Pi can maintain it in the background. |
+| Check and deliver skills | `task-review`, `skill-quality`, `commit-guard` | Review outcomes, run deterministic checks on skill packages, and keep temporary review notes out of commits. |
 
-任务流程区分先规划、执行一个结果和管理多个结果。默认确认模式会在非平凡实施前展示目标；SOLO 偏好可减少框架内的重复确认，但不扩大用户授权。审查按实际风险分级，复杂或高风险结果需要独立审查；依赖宿主具备相应子 Agent 能力。
+The task workflow can prepare a plan, execute one outcome, or coordinate several outcomes. The default confirmation mode shows the goal before substantial implementation. SOLO reduces repeated workflow confirmations within the scope the user authorized. Review is based on risk. Complex or high-risk work needs an independent review and a host that supports subagents.
 
-## 技能目录
+## Skill catalog
 
-共享技能采用开放的 [Agent Skills](https://agentskills.io) 标准。活动源文件位于 [skills](skills/)，通过叶子目录中的 `SKILL.md` 发现；调用形式依宿主而定。
+Shared skills follow the open [Agent Skills](https://agentskills.io) standard. The host discovers active skills from `SKILL.md` in leaf directories under [skills](skills/). Invocation depends on the host.
 
-| 分类 | 技能 |
+| Category | Skills |
 | --- | --- |
-| 理解与讲解 | [repo-map](skills/dev/repo-map/SKILL.md)、[project-index](skills/dev/project-index/SKILL.md)、[tldr](skills/dev/tldr/SKILL.md)、[align](skills/dev/align/SKILL.md)、[eli5](skills/dev/eli5/SKILL.md) |
-| 开发与协作 | [brainstorming](skills/dev/brainstorming/SKILL.md)、[bug-fix](skills/dev/bug-fix/SKILL.md)、[git-conflict](skills/dev/git-conflict/SKILL.md)、[code-inline-review](skills/dev/code-inline-review/SKILL.md)、[commit-guard](skills/dev/commit-guard/SKILL.md) |
-| 任务与主题 | [task](skills/meta/task/SKILL.md)、[task-execute](skills/meta/task-execute/SKILL.md)、[task-plan](skills/meta/task-plan/SKILL.md)、[task-queue](skills/meta/task-queue/SKILL.md)、[task-review](skills/meta/task-review/SKILL.md)、[task-grill](skills/meta/task-grill/SKILL.md)、[task-mode](skills/meta/task-mode/SKILL.md)、[task-topic](skills/meta/task-topic/SKILL.md) |
-| 规范与数据 | [agent-rules](skills/meta/agent-rules/SKILL.md)、[agent-hooks](skills/meta/agent-hooks/SKILL.md)、[agent-sops](skills/meta/agent-sops/SKILL.md)、[agent-memory](skills/meta/agent-memory/SKILL.md)、[agent-migration](skills/meta/agent-migration/SKILL.md)、[archive](skills/meta/archive/SKILL.md)、[skill-quality](skills/meta/skill-quality/SKILL.md) |
-| 图形与设计 | [beautiful-mermaid](skills/dev/beautiful-mermaid/SKILL.md)、[create-app-icon](skills/domain/create-app-icon/SKILL.md)、[figma-describe](skills/domain/figma-describe/SKILL.md) |
-| 内部业务 | [venom-cli](skills/domain/venom-cli/SKILL.md)、[yunxiao](skills/domain/yunxiao/SKILL.md)：面向知乎业务环境，需要相应工具、账号与权限。 |
+| Understanding and explanation | [repo-map](skills/dev/repo-map/SKILL.md), [project-index](skills/dev/project-index/SKILL.md), [tldr](skills/dev/tldr/SKILL.md), [align](skills/dev/align/SKILL.md), [eli5](skills/dev/eli5/SKILL.md) |
+| Development and collaboration | [brainstorming](skills/dev/brainstorming/SKILL.md), [bug-fix](skills/dev/bug-fix/SKILL.md), [git-conflict](skills/dev/git-conflict/SKILL.md), [code-inline-review](skills/dev/code-inline-review/SKILL.md), [commit-guard](skills/dev/commit-guard/SKILL.md) |
+| Tasks and topics | [task](skills/meta/task/SKILL.md), [task-plan](skills/meta/task-plan/SKILL.md), [task-queue](skills/meta/task-queue/SKILL.md), [task-review](skills/meta/task-review/SKILL.md), [task-grill](skills/meta/task-grill/SKILL.md), [task-mode](skills/meta/task-mode/SKILL.md), [topic](skills/meta/topic/SKILL.md) |
+| Rules and data | [agent-rules](skills/meta/agent-rules/SKILL.md), [agent-hooks](skills/meta/agent-hooks/SKILL.md), [agent-sops](skills/meta/agent-sops/SKILL.md), [agent-memory](skills/meta/agent-memory/SKILL.md), [agent-migration](skills/meta/agent-migration/SKILL.md), [archive](skills/meta/archive/SKILL.md), [skill-quality](skills/meta/skill-quality/SKILL.md) |
+| Graphics and design | [beautiful-mermaid](skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](skills/domain/create-app-icon/SKILL.md), [figma-describe](skills/domain/figma-describe/SKILL.md) |
+| Internal workflows | [venom-cli](skills/domain/venom-cli/SKILL.md), [yunxiao](skills/domain/yunxiao/SKILL.md) — These skills need Zhihu tools, accounts, and permissions. |
 
-`code-inline-review` 仅在明确要求时添加临时源码审查说明。`archive` 面向当前 Pi 会话的指定可见消息范围。`deliberate`、`adversarial-review`、`analyze-project`、`release` 和 `zhihu` 已停用，保留在 [deprecated](deprecated/README.md)，不作为活动技能分发；普通 `task-review` 保持可用。
+`code-inline-review` adds temporary source review notes only on request. `archive` preserves a selected range of visible messages in the current Pi session. `deliberate`, `adversarial-review`, `analyze-project`, `release`, and `zhihu` are listed in the [archive](deprecated/README.md). The archived implementations of `deliberate` and `adversarial-review` are pending on `main`. The regular `task-review` skill remains available.
 
-## 常用配置
+The separate `task-execute` skill and the `task-topic` name require a checkout that includes the task workflow update. The catalog links to the entries on `main`.
 
-在已加载扩展的 Pi 中：
+## Common settings
+
+In Pi with the extensions loaded, use these commands.
 
 ```text
 /csl-settings
@@ -136,36 +138,36 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 /task-mode project inherit
 ```
 
-`/csl-settings` 管理审查模型、思考强度和任务确认偏好；默认审查模型与思考强度继承父会话。`solo` 修改当前项目的持久偏好，`inherit` 移除项目覆盖。独立安装技能不保证这些 Pi 命令存在。
+`/csl-settings` sets the review model, thinking level, and task confirmation preference. The review model and thinking level default to the parent session’s settings. `solo` changes the current project’s saved preference. `inherit` removes the project override. These Pi commands require the extensions.
 
-`/guard create` 创建具有独立 daemon、会话和计时器的 Session Guard；`/guard` 打开选择菜单。Guard 与任务/Topic 共用统一面板，首版通过 Rex 查看终端。用法、生命周期与支持边界见 [Session Guard](pi/GUARDS.md)。
+Session Guard requires Pi to load the Guard extension from CSL Agent Kit. `/guard create` starts a guard with its own daemon, session, and timer. `/guard` opens the picker. Guards share a panel with tasks and topics. The initial version uses Rex to view its terminal. See the [Session Guard guide](pi/GUARDS.md) for usage, lifecycle, and support limits.
 
-用户数据根默认是 `~/.csl-agent-kit/`，可通过 `CSL_AGENT_KIT_HOME` 指定。项目级数据目标根是 `.csl-agent-kit/`，**旧工作区不能仅按目录规范手工搬移**；以当前读写方支持为准，通过 `agent-migration` 显式迁移。Memory 的旧格式库保持只读，升级需显式执行，不自动导入旧 Context/Lessons 或创建历史备份。
+The user data directory defaults to `~/.csl-agent-kit/` and can be set with `CSL_AGENT_KIT_HOME`. The target layout for project data uses `.csl-agent-kit/`. Before moving data in an older workspace, check what the installed readers and writers support and use `agent-migration` for an explicit migration. Old Memory formats stay read-only and need an explicit upgrade. Memory does not automatically import legacy Context/Lessons or create historical backups.
 
-详见[配置指南](docs/guide.md)、[统一存储规范](docs/storage.md)和 [Memory 文档](docs/memory.md)。
+See the [configuration guide](docs/guide.md), [storage specification](docs/storage.md), and [Memory documentation](docs/memory.md).
 
-## 使用前了解这些边界
+## Support and limits
 
-- 这是个人工具集，包含通用技能与内部业务技能，并非每个技能都适用于每位用户。
-- 不同宿主的上下文注入、命令和工具能力有差异。当前 Memory 会话后台维护首先接入 Pi，不能据此宣称其他宿主也已接通。
-- 安装、保存配置、源码中存在功能与真实会话已经加载是不同状态。更新后按宿主要求重载；旧会话可能仍保留缓存。
-- 模型、图像生成、设计平台和内部业务等能力可能需要额外认证、服务或额度；安装本包不会提供这些权限。
-- 本仓库按中文文档规则维护本页，SOP 要求的其他九种语言尚未交付。软件界面和专题文档也不承诺完整本地化。
-- [分享封面](docs/assets/social-preview.png)已在仓库准备，源文件为 [SVG](docs/assets/social-preview.svg)；GitHub Social preview 尚未配置或验证。不能将本地素材等同于远程设置成功。
+- This is a personal toolkit with general-purpose skills and internal workflows. Choose the skills that apply to your work.
+- Context injection, commands, and tools vary by host. Background maintenance of session Memory is available in Pi.
+- After an update, reload the host as directed. A session that is already running may still use cached skills or extensions.
+- Models, image generation, design platforms, and internal workflows may require separate credentials, services, or quota. Installation does not grant this access.
+- The language switcher applies to the project README. Interface and reference documentation languages vary.
+- The repository includes a [share image](docs/assets/social-preview.png) and its [editable SVG](docs/assets/social-preview.svg). The GitHub repository still uses its default social preview.
 
-## 文档导航
+## Documentation
 
-| 想做什么 | 文档 |
+| What you want to do | Where to look |
 | --- | --- |
-| 选择安装方式、配置规则或使用 Pi 扩展 | [配置与进阶使用](docs/guide.md) |
-| 理解数据位置与迁移边界 | [统一存储规范](docs/storage.md) |
-| 检索知识、配置后台或升级旧 Memory | [Memory](docs/memory.md) |
-| 管理长期主题及共享规格 | [Topic 契约](skills/meta/task-topic/references/topic-contract.md) |
-| 创建或管理自动化 Hook | [Agent Hooks](skills/meta/agent-hooks/SKILL.md)与[设计说明](docs/rfcs/agent-hooks.md) |
-| 检查第三方技能源与上游更新 | [本仓库的第三方技能整合流程](.agents/skills/integrate-third-skills/SKILL.md) |
-| 了解版本变化 | [CHANGELOG](CHANGELOG.md) |
+| Choose an installation method, configure rules, or use Pi extensions | [Configuration guide](docs/guide.md) |
+| Understand data locations and migration limits | [Storage specification](docs/storage.md) |
+| Find knowledge, configure maintenance, or upgrade an old Memory library | [Memory](docs/memory.md) |
+| Manage long-lived topics and shared specifications | [Topic contract](skills/meta/topic/references/topic-contract.md) |
+| Create or manage automation hooks | [Agent Hooks](skills/meta/agent-hooks/SKILL.md), [Design notes](docs/rfcs/agent-hooks.md) |
+| Check third-party skill sources and upstream changes | [Project procedure for third-party skills](.agents/skills/integrate-third-skills/SKILL.md) |
+| See what changed | [CHANGELOG](CHANGELOG.md) |
 
-## 开发与贡献
+## Development and contributions
 
 ```bash
 git clone https://github.com/SSBun/csl-agent-kit.git
@@ -175,12 +177,12 @@ node --check bin/csl-agent-kit.js
 node bin/csl-agent-kit.js install --all --dry-run --json
 ```
 
-以上命令检查 CLI 语法并预览安装，不安装宿主集成。需要本地使用时，可执行 `npm link` 后运行安装器；Pi 也可在仓库根目录执行 `pi install .`。
+These commands check CLI syntax and preview installation. They do not install host integrations. For local development, run `npm link`, then the installer. For Pi you can run `pi install .` from the repository root.
 
-CI 定义见 [validate.yml](.github/workflows/validate.yml)，包含 Node.js 18、20 的 CLI 检查任务，以及 Node.js 22.19.0 的完整检查任务。`npm run check` 会运行测试套件，不是单纯的类型检查；手动运行前应了解其范围。徽章展示远程 CI 状态，本次 README 调整的验证范围见变更交付说明。
+The [CI workflow](.github/workflows/validate.yml) runs CLI checks on Node.js 18 and 20, and the full check on Node.js 22.19.0. The `npm run check` command includes the test suite. The badge links to the current remote CI status.
 
-欢迎通过 [Issues](https://github.com/SSBun/csl-agent-kit/issues) 报告问题，附宿主、版本、复现步骤和脱敏输出；也可提交 Pull Request。修改技能包时，遵循 [AGENTS.md](AGENTS.md) 并运行对应的技能质量检查。品牌素材由仓库内可编辑 SVG 构成，未引入第三方品牌图形。
+Report problems through [Issues](https://github.com/SSBun/csl-agent-kit/issues) with the host, version, steps to reproduce, and redacted output. Pull requests are welcome. When changing a skill package, follow [AGENTS.md](AGENTS.md) and run its skill quality check. Brand assets are editable SVGs in the repository and contain no third-party brand graphics.
 
-## 许可证
+## License
 
-[MIT](LICENSE) · © 2026 CSL。第三方导入技能的来源及许可证以各叶子目录的 `.repository.json` 和相关许可文件为准。
+[MIT](LICENSE) · © 2026 CSL. See each imported skill’s `.repository.json` and license files for its source and terms.
