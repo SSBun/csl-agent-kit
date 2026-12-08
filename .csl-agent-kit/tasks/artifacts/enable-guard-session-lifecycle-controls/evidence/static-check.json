@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "baselineHashesVerified": 8,
+  "patchBytes": 46071,
+  "markdown": {
+    "files": [
+      "pi/GUARDS.md",
+      "skills/meta/agent-guard/SKILL.md",
+      "skills/meta/agent-guard/references/tool-contract.md",
+      ".csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/self-check.md"
+    ],
+    "validLocalLinks": 11,
+    "jsonExamples": 2
+  },
+  "sourceWhitespaceIssues": [],
+  "quality": {
+    "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard",
+    "name": "agent-guard",
+    "status": "pass",
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "context": {
+        "estimatedInitialLoadTokens": 925,
+        "initialTokenLimit": 1000,
+        "skillLines": 41
+      },
+      "routing": {
+        "configured": false,
+        "cases": 23,
+        "misfires": 0
+      }
+    }
+  },
+  "testsRun": false,
+  "typescriptSemanticTypecheckRun": false
+}

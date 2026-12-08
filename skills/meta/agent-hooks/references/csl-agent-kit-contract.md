@@ -17,7 +17,7 @@ Work in this order:
 
 1. **Orient** — Recover the workspace model before acting.
 2. **Align** — Establish and align the intended outcome before substantive work.
-3. **Prepare** — Read only relevant Markdown memory and authoritative sources; apply the selected Skill's capability preflight.
+3. **Prepare** — Read relevant authoritative sources; apply the selected Skill's capability preflight.
 4. **Execute** — Make the minimum correct and surgical change.
 5. **Verify** — The main Agent self-checks the observable outcome and records evidence and limitations before review.
 6. **Review** — Classify the actual result under the Task workflow's R0/R1/R2 protocol. For R2 or explicit ordinary review, use a fresh independent Reviewer to find omissions, then let the main Agent verify findings and own the task-review remediation loop before completion.
@@ -53,7 +53,7 @@ Choose exactly one workflow from the user's authorized outcome:
 
 - Use `task-plan` when the current outcome is an implementation-ready plan or decisions-only handoff for later execution, including investigation or requirement resolution that serves that plan.
 - Use `task-queue` when the user wants multiple independently acceptable outcomes managed and executed as an ordered parent-child workflow.
-- Use `task` for one execution outcome, including standalone analysis whose findings are the requested deliverable, and for all other file-changing work.
+- Use `task-execute` for one execution outcome, including standalone analysis whose findings are the requested deliverable, and for all other file-changing work. `task` is the core-concept and routing entry, not the detailed execution procedure.
 - Skip Task workflows only for simple factual answers, open-ended conversation without a concrete outcome, and other explicit skip boundaries owned by the selected Skill.
 
 An explicit compatible user selection wins. Complexity, step count, or file count alone does not make a Queue. If a user-owned ambiguity prevents choosing the workflow honestly, ask one focused question rather than silently selecting a workflow.
@@ -68,9 +68,9 @@ The shared state-transition protocol owns the full transition table; task Skills
 
 ## Persistent Topics
 
-When the user names a persistent maintenance Topic or the owning task has an explicit Topic binding, load `topic` for shared specification and association rules. Topic is an optional context/ownership layer, not a fourth execution family: select task-plan, task or task-queue from the current authorized outcome as usual. Standalone tasks remain fully supported. Topic may span implementation, improvement, bug fixes and bounded reviews over time; it is not restricted to multi-platform delivery.
+When the user names a persistent maintenance Topic or the owning task has an explicit Topic binding, load `task-topic` for shared specification and association rules. Topic is an optional context/ownership layer, not a fourth execution family: select task-plan, task-execute or task-queue from the current authorized outcome as usual. Standalone tasks remain fully supported. Topic may span implementation, improvement, bug fixes and bounded reviews over time; it is not restricted to multi-platform delivery.
 
-Use only the alignment protocol's narrow selected-Topic read before forming a Target; substantive work still waits for alignment. Membership, lifecycle state and shared specifications never grant execution authorization. Resume against the adopted and current specification, resolve material changes before dependent work, and preserve existing evidence/review gates. Keep project Memory for durable project facts, Topic for shared current requirements, and Task Summary for task-owned component changes. Completing members does not close the Topic; archival is explicit. Do not turn Topic membership into automatic Queue ordering, parallel delegation, cross-workspace write permission or cached task status.
+Use only the alignment protocol's narrow selected-Topic read before forming a Target; substantive work still waits for alignment. Membership, lifecycle state and shared specifications never grant execution authorization. Resume against the adopted and current specification, resolve material changes before dependent work, and preserve existing evidence/review gates. Keep Topic for shared current requirements and Task Summary for task-owned component changes. Completing members does not close the Topic; archival is explicit. Do not turn Topic membership into automatic Queue ordering, parallel delegation, cross-workspace write permission or cached task status.
 
 ## Task Confirmation Preference
 
@@ -94,23 +94,11 @@ After alignment, continue independently within the accepted outcome and boundari
 
 ## Unified Data Ownership
 
-CSL Agent Kit-owned persistent data belongs under the workspace `.csl-agent-kit/` or the user data root (`CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`). Package source, bundled resources and host-required discovery entries stay in their native locations. Follow the authoritative storage specification and the owning Skill's transition gate: a new target path is not proof that installed readers and writers support it. Preserve the existing runtime workflow until verified cutover; never dual-write or silently migrate legacy projects. Explicit old-project migration belongs to `agent-migration`, not routine task activation or memory housekeeping.
+CSL Agent Kit-owned persistent data belongs under the workspace `.csl-agent-kit/` or the user data root (`CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`). Package source, bundled resources and host-required discovery entries stay in their native locations. Follow the authoritative storage specification and the owning Skill's transition gate: a new target path is not proof that installed readers and writers support it. Preserve the existing runtime workflow until verified cutover; never dual-write or silently migrate legacy projects. Explicit old-project migration belongs to `agent-migration`, not routine task activation.
 
-## Task and Memory
+## Task Record Ownership
 
-Keep responsibilities distinct:
-
-- **Task** owns the current outcome, scope, plan, status, evidence, and completion state.
-- **Memory** owns durable user/project knowledge, including applicable experience. Use `agent-memory` for its read/write contract. Project memory keeps `context` for project basics and `lessons` for reusable lessons; `temp` is the explicit short-term exception for the last seven UTC calendar dates of user intent and necessary context. It is background, not task state or execution permission. Other topics remain available. These are current Memory files, not the retired Task stores. All memory cases follow that Skill's BCP 14 requirement-level convention; facts stay descriptive, and keywords do not grant authority.
-- **Rules, SOPs and Topics** retain their authoritative instructions, procedures and shared requirements. Memory cannot silently replace them.
-
-At session start, resume or compaction, use the small user/project indexes for orientation. After Task Target alignment, use ordinary file tools to search and read relevant Markdown bodies, applying sources, conditions and reusable experience. Follow explicit pagination; do not assume the first page is complete or load all bodies by default. Source authority and the user's current instructions override recalled content.
-
-The background service manages an isolated reusable Memory Agent session per workspace. After stable foreground replies it consumes durable visible conversation increments, maintains both scopes without per-entry user approval, and records actual effects. Foreground Task Agents do not perform routine extraction or memory housekeeping; preserve meaningful facts and corrections in the normal task evidence instead. Apply user corrections immediately regardless of when background maintenance finishes.
-
-Existing legacy Memory stores remain readable but read-only. A format conversion requires explicit scope authorization, validates current knowledge and active writers, and permanently removes that scope's old sources, history, tombstones and recovery copies without creating backups or relocating them. New stores use current knowledge files and a current-content index only. When storage or the model is unavailable, disclose the exact limitation and continue independent foreground work; never invent remembered facts or claim unpersisted events were processed. Ordinary Agent exit must not terminate the independent Memory service.
-
-Memory files retain only title, summary and dated current-knowledge cases, identified by filename. They do not retain source records, historical versions, reviews, tombstones or restoration copies. Lack of recent use is not a reason to delete long-term knowledge; expired `temp` cases are removed under the `agent-memory` retention rule and are not archived or given a new date. Concurrent changes require current-file hash checks and temporary locks; partial failures require checking actual current files, not assuming rollback. Task progress, credentials, hidden reasoning and speculative claims do not belong in Memory.
+The canonical task owns the current outcome, scope, plan, decisions, progress, evidence, and completion state. Rules, SOPs, and Topics retain their own authoritative requirements. Keep task-owned progress in its record and recheck actual artifacts after resume. Detailed record and recovery contracts belong to task-execute.
 
 ## Simplicity First
 
@@ -140,7 +128,7 @@ Touch only what the aligned outcome requires:
 
 ## Mandatory Modification Review
 
-Classify the actual result under the shared Task Review Grading protocol before choosing a completion gate. R0 has no requested deliverable file changes; lifecycle records alone do not count. R1 permits simple, low-risk changes, including small logic changes, with concrete grounds for clear results, bounded impact, low consequences and sufficient authorized verification. R2 covers complex, high-risk or materially uncertain changes and requires `task-review`. Diff size or confidence alone cannot justify exemption. `task` and `task-review` own the detailed assessment, handoff, evidence, ledger and recovery procedures.
+Classify the actual result under the shared Task Review Grading protocol before choosing a completion gate. R0 has no requested deliverable file changes; lifecycle records alone do not count. R1 permits simple, low-risk changes, including small logic changes, with concrete grounds for clear results, bounded impact, low consequences and sufficient authorized verification. R2 covers complex, high-risk or materially uncertain changes and requires `task-review`. Diff size or confidence alone cannot justify exemption. `task-execute` and `task-review` own the detailed assessment, handoff, evidence, ledger and recovery procedures.
 
 - The main Agent compares original requirements, effective revisions and accepted constraints with the actual result, fixes known failures, and records current per-Target observations, checks and limitations before review. Do not outsource known unfinished fixes or claim unperformed checks.
 - For R2 or explicit ordinary review, mark Required, enter In Review and dispatch one read-only `task-review` pass using an actual fresh subagent. Supply factual requirements, artifacts and accessible evidence, not the author's implementation conversation or desired verdict. The Reviewer checks requirements and artifacts before detailed author evidence; previously checked behavior is not exempt.
@@ -148,10 +136,9 @@ Classify the actual result under the shared Task Review Grading protocol before 
 - Bind assessment, self-check, review and final verification to actual content and evidence. Freeze the review scope during a pass. Relevant drift invalidates affected conclusions: refresh self-check, assessment and any required fresh review. Recheck actual external artifacts before terminal gates and completion; core checks do not establish semantic risk, complete scope or continuous filesystem freshness.
 - Direct task specification edits require sync, which invalidates assessment, terminal review and Verification evidence. Reopen a Completed task before changing its specification.
 - Any confirmed finding returns the task to In Progress for remediation. A missing-evidence risk also returns it when the gap prevents Target verification. The main Agent verifies findings against actual evidence; a suspected false positive needs counterevidence checked by a fresh pass, not unilateral removal. Refresh affected self-check and stale evidence and repeat with a fresh pass without a fixed total round limit.
-- Preserve stable finding IDs and the task-local Review ledger under `task` and `task-review` rules. Their stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition, and returns the needed decision/input to the user. Never disguise no progress, bypass the unblock condition or convert a stall to Passed. Those Skills own ledger schemas, counters, resolution and resume rules.
+- Preserve stable finding IDs and the task-local Review ledger under `task-execute` and `task-review` rules. Their stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition, and returns the needed decision/input to the user. Never disguise no progress, bypass the unblock condition or convert a stall to Passed. Those Skills own ledger schemas, counters, resolution and resume rules.
 - Only the interaction owner records Passed, after a current independent pass has no confirmed finding or Target-blocking evidence gap. The Reviewer is feedback-only: it never grants approval or changes task state.
-- R0/R1 may skip independent review only with a current evidenced assessment and no explicit or existing review obligation; final verification remains required. Explicit adversarial review uses In Review and Approved; R0/R1 do not gain an automatic ordinary pass, while R2 must complete mandatory `task-review` first and identify both outcomes.
-- Independent adversarial review, a two-Agent Reviewer–Editor loop and independent approval remain separate and require an explicit user request.
+- R0/R1 may skip independent review only with a current evidenced assessment and no explicit or existing review obligation; final verification remains required. Historical Approved states remain readable without authorizing a new approval workflow; preserve existing obligations and report unavailable capabilities rather than silently substituting ordinary review.
 
 ## Verification Before Done
 
@@ -166,7 +153,7 @@ Before delivery:
 - inspect the result from a skeptical reviewer’s perspective;
 - check key assumptions, likely failure modes, and avoidable complexity;
 - disclose any material verification that could not be performed;
-- automatically perform and record the owning Task's three-dimension S/A/B/C Self Assessment (Simplicity, Stability, Completeness) before review assessment, recheck it against final verification, and keep the grades with evidence and limitations in the canonical task record. Do not display self-assessment grades in user-facing replies unless explicitly requested; still report material verification results, risks, limitations and unfinished work. Follow `task` for scoring, no-file/Queue/planning boundaries and invalidation; self-assessment grades never replace verification or independent review.
+- automatically perform and record the owning Task's three-dimension S/A/B/C Self Assessment (Simplicity, Stability, Completeness) before review assessment, recheck it against final verification, and keep the grades with evidence and limitations in the canonical task record. Do not display self-assessment grades in user-facing replies unless explicitly requested; still report material verification results, risks, limitations and unfinished work. Follow `task-execute` for scoring, no-file/Queue/planning boundaries and invalidation; self-assessment grades never replace verification or independent review.
 
 ## Contract Boundary
 

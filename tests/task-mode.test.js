@@ -6,12 +6,12 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { modePaths, resolveTaskMode, saveTaskMode, taskModePrompt } = require("../skills/meta/csl-tasks/shared/lib/task-mode.js");
+const { modePaths, resolveTaskMode, saveTaskMode, taskModePrompt } = require("../skills/meta/task-core-lib/shared/lib/task-mode.js");
 
 test("task-mode is a distributed Skill sharing the existing CLI", () => {
   const skill = fs.readFileSync(path.resolve("skills/meta/task-mode/SKILL.md"), "utf8");
   assert.match(skill, /name: task-mode/);
-  assert.match(skill, /\.\.\/csl-tasks\/shared\/scripts\/task-mode\.js/);
+  assert.match(skill, /\.\.\/task-core-lib\/shared\/scripts\/task-mode\.js/);
   assert.match(skill, /project\/global only/);
   assert.match(skill, /Do not.*invent an ID/);
   const claude = JSON.parse(fs.readFileSync(path.resolve(".claude-plugin/plugin.json"), "utf8"));
@@ -108,7 +108,7 @@ test("legacy autonomous storage resolves to SOLO without modifying user files", 
 });
 
 test("SOLO contracts bypass grading and SOP-only pauses while keeping real boundaries", () => {
-  const protocol = fs.readFileSync("skills/meta/csl-tasks/shared/protocols/task-target-alignment.md", "utf8");
+  const protocol = fs.readFileSync("skills/meta/task-core-lib/shared/protocols/task-target-alignment.md", "utf8");
   const sops = fs.readFileSync("skills/meta/agent-sops/SKILL.md", "utf8");
   assert.match(protocol, /Resolve the runtime mode \*\*before\*\* selecting any L0-L4 level/);
   assert.match(protocol, /Resolve mode first: if `solo`/);
@@ -122,7 +122,7 @@ test("SOLO contracts bypass grading and SOP-only pauses while keeping real bound
 test("CLI persists between processes and contract hook resolves native session identity", () => {
   const f = fixture();
   try {
-    const script = path.resolve("skills/meta/csl-tasks/shared/scripts/task-mode.js");
+    const script = path.resolve("skills/meta/task-core-lib/shared/scripts/task-mode.js");
     const args = ["--workspace", f.root, "--host", "pi", "--session", f.options.sessionId];
     const saved = spawnSync(process.execPath, [script, "set", "session", "solo", ...args], { encoding: "utf8" });
     assert.equal(saved.status, 0, saved.stderr);

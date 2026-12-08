@@ -295,7 +295,7 @@ test("task-review pairs owner self-check with isolated omission review", () => {
   const skillDir = path.join(root, "skills", "meta", "task-review");
   const skill = readFileSync(path.join(skillDir, "SKILL.md"), "utf8");
   const workflow = readFileSync(path.join(skillDir, "references", "review_workflow.md"), "utf8");
-  const owner = readFileSync(path.join(root, "skills", "meta", "task", "SKILL.md"), "utf8");
+  const owner = readFileSync(path.join(root, "skills", "meta", "task-execute", "references", "review-loop.md"), "utf8");
   const contract = JSON.parse(readFileSync(path.join(skillDir, "evals", "contract_cases.json"), "utf8"));
   const cases = Object.fromEntries(contract.cases.map(({ id, expect }) => [id, expect]));
 
@@ -403,7 +403,7 @@ test("project SOPs override user and built-in SOPs in routing and summaries", ()
   const directory = mkdtempSync(path.join(tmpdir(), "csl-project-sops-"));
   const workspace = path.join(directory, "workspace");
   const userSops = path.join(directory, "user-sops");
-  const projectSops = path.join(workspace, ".agents", "sops");
+  const projectSops = path.join(workspace, ".csl-agent-kit", "sops");
   const summaryScript = path.join(root, "skills", "meta", "agent-sops", "scripts", "sop-summaries.sh");
   const sop = (name, whenToUse) => `---\nname: ${name}\ndescription: Test SOP.\nwhen_to_use: ${whenToUse}\n---\n`;
 

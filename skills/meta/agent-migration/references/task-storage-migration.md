@@ -1,19 +1,19 @@
 # Task Root Migration
 
-Move the complete old Task tree to the workspace's unified data root. Do not reorganize it or upgrade/rewrite Memory at the same time. Keep old Task Context/Lessons in the tree as historical sources, without reimporting them.
+Move the complete old Task tree to the workspace's unified data root. Preserve its internal structure and keep old Task Context/Lessons as historical sources.
 
 Follow the main Skill's authorization, writer coordination, manifest, and compatibility requirements.
 
 ## Existing Component Support
 
-- `csl-tasks/shared/lib/task-storage.js` resolves paths for Task core, Topic, evidence, archives, and the Pi panel.
+- `task-core-lib/shared/lib/task-storage.js` resolves paths for Task core, Topic, evidence, archives, and the Pi panel.
 - Unmigrated workspaces keep their old Task root. Do not migrate other projects implicitly. If the target exists without a valid cutover marker, fail. Do not choose between copies automatically.
 - `.csl-agent-kit/task-storage.json` records `migrating` or `unified`, with the relative manifest path and digest. Migration rejects ordinary Task access. After cutover, use only the new root. If the old index reappears, stop without fallback or dual writes.
 - Resolve historical `tasks/...` references as logical identities through the new root. Do not retain old paths or symlinks. New snapshot references use actual unified-root relative paths.
 
 ## Commands and Steps
 
-Resolve `../../csl-tasks/shared/scripts/migrate-task-storage.js` relative to this reference. Verify its actual absolute path and version first.
+Resolve `../../task-core-lib/shared/scripts/migrate-task-storage.js` relative to this reference. Verify its actual absolute path and version first.
 
 ```text
 node <script> prepare <workspace> <migration-id>

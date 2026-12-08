@@ -1,0 +1,489 @@
+--- a/pi/extensions/csl-guard.ts
++++ b/pi/extensions/csl-guard.ts
+@@ -2,10 +2,11 @@
+ import { join } from "node:path";
+ import { getAgentDir, getPackageDir, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
+ import { truncateToWidth } from "@earendil-works/pi-tui";
++import { bindGuardStatus } from "../lib/guard-status.ts";
+ import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
+ 
+ const require = createRequire(import.meta.url);
+-for (const name of ["bridge", "navigation", "schedule", "runtime"]) {
++for (const name of ["bridge", "deployment", "navigation", "schedule", "runtime"]) {
+ 	const file = require.resolve(`../../bin/guards/${name}.js`);
+ 	delete require.cache[file];
+ }
+@@ -14,6 +15,7 @@
+ const navigation = require("../../bin/guards/navigation.js");
+ 
+ type GuardSummary = { guardId: string; name: string; role: string; phase: string; nextWakeAt: number | null; lastAction: string };
++const GUARD_STATUS_KEY = "!csl-guard";
+ function messageText(message: unknown): string {
+ 	const content = (message as { content?: unknown } | undefined)?.content;
+ 	if (typeof content === "string") return content;
+@@ -54,9 +56,14 @@
+ 	let bridge: InstanceType<typeof TargetBridge> | undefined;
+ 	let context: ExtensionContext | undefined;
+ 	let panelReady = false;
++	let statusLabel = "🛡 Guard · idle";
++	let entryOpening: Promise<unknown> | undefined;
+ 	const notify = (error: unknown) => context?.ui.notify(runtime.clean(error instanceof Error ? error.message : error), "error");
+ 	const paint = (rows: GuardSummary[]) => {
+ 		if (!context?.hasUI) return;
++		const phases = [...new Set(rows.map(row => row.phase))].map(phase => `${rows.filter(row => row.phase === phase).length} ${phase}`);
++		statusLabel = `🛡 Guard · ${rows.length === 0 ? "idle" : rows.length === 1 ? rows[0].phase : phases.join(" · ")}`;
++		context.ui.setStatus(GUARD_STATUS_KEY, statusLabel);
+ 		pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: rows.length ? context.mode === "tui"
+ 			? (_tui: unknown, theme: Theme) => new GuardSection(rows, theme, guardId => { void navigation.open(bridge, guardId).catch(notify); })
+ 			: rows.map(row => `Guard ${row.name}: ${row.phase} · ${row.guardId}`) : undefined });
+@@ -80,6 +87,20 @@
+ 		bridge.adapter.thinkingLevel = ctx.thinkingLevel;
+ 		return bridge;
+ 	};
++	const openEntry = (ctx: ExtensionContext): Promise<unknown> => {
++		if (entryOpening) return entryOpening;
++		const operation = async () => {
++			const current = getBridge(ctx);
++			const rows: GuardSummary[] = current.summaries();
++			if (!rows.length) return navigation.openDeployment(current);
++			if (rows.length === 1) return navigation.open(current, rows[0].guardId);
++			const labels = rows.map(row => `${row.name} · ${row.phase} · ${row.guardId}`);
++			const selected = await ctx.ui.select("选择 Guard 会话", labels);
++			if (selected) return navigation.open(current, rows[labels.indexOf(selected)].guardId);
++		};
++		entryOpening = operation().finally(() => { entryOpening = undefined; });
++		return entryOpening;
++	};
+ 	const wizard = async (ctx: ExtensionContext) => {
+ 		if (!ctx.hasUI) throw new Error("非交互模式请使用 /guard create <JSON>。");
+ 		const name = await ctx.ui.input("Guard 名称"); if (!name?.trim()) return;
+@@ -126,7 +147,8 @@
+ 		handler: async (args, ctx) => {
+ 			try {
+ 				const text = args.trim();
+-				if (!text) { await choose(ctx); return; }
++				if (!text) { await openEntry(ctx); return; }
++				if (text === "manage") { await choose(ctx); return; }
+ 				const [action, rest = ""] = [text.split(/\s/, 1)[0], text.slice(text.split(/\s/, 1)[0].length).trim()];
+ 				const guardId = action === "create" ? undefined : rest.split(/\s/, 1)[0];
+ 				const json = action === "create" ? rest : rest.slice((guardId || "").length).trim();
+@@ -135,7 +157,6 @@
+ 			} catch (error) { notify(error); }
+ 		},
+ 	});
+-	pi.registerShortcut("super+shift+g", { description: "选择并打开 Session Guard", handler: choose });
+ 	pi.registerTool({
+ 		name: "guard_manage", label: "Session Guard", exposure: "model-only", executionMode: "sequential",
+ 		description: "按用户要求管理绑定当前 Pi 会话的 Guard；创建不会扩大目标任务授权。配置使用JSON字符串。",
+@@ -148,6 +169,11 @@
+ 	});
+ 	pi.on("session_start", async (event, ctx) => {
+ 		context = ctx;
++		paint([]);
++		if (ctx.mode === "tui") ctx.ui.setWidget("csl-guard-status", tui => {
++			const release = bindGuardStatus(tui, () => statusLabel, () => { if (context) void openEntry(context).catch(notify); });
++			return { render: () => [], invalidate() {}, dispose: release };
++		}, { placement: "belowEditor" });
+ 		if (!ctx.sessionManager.getSessionFile()) return;
+ 		try {
+ 			const current = getBridge(ctx);
+@@ -183,6 +209,10 @@
+ 		unsubscribe();
+ 		try { await bridge?.shutdown(event.reason); } finally {
+ 			pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: undefined });
++			if (context?.hasUI) {
++				context.ui.setWidget("csl-guard-status", undefined, { placement: "belowEditor" });
++				context.ui.setStatus(GUARD_STATUS_KEY, undefined);
++			}
+ 			context = undefined; bridge = undefined;
+ 		}
+ 	});
+--- a/pi/lib/guard-status.ts
++++ b/pi/lib/guard-status.ts
+@@ -0,0 +1,48 @@
++import { stripVTControlCharacters } from "node:util";
++import { visibleWidth, type Component, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
++
++/** Preserve the mounted footer, including replacements made by other extensions. */
++export function bindGuardStatus(tui: TUI, label: () => string, open: () => void): () => void {
++	// Pi 1.8 mounts the footer last in both renderer modes. Its container survives setFooter().
++	const footer = tui.children.at(-1);
++	if (!footer || !("children" in footer)) throw new Error("当前 Pi 布局无法绑定 Guard 状态栏；请使用 /guard。");
++	const originalRender = footer.render;
++	const originalMouse = footer.handleMouse;
++	let regions: { y: number; start: number; end: number }[] = [];
++	let renderedLabel = "";
++	let pressed = false;
++	const render: Component["render"] = function (this: Component, width) {
++		const lines = originalRender.call(this, width);
++		renderedLabel = label();
++		regions = [];
++		for (const [y, line] of lines.entries()) {
++			const plain = stripVTControlCharacters(line);
++			const index = plain.indexOf("🛡 Guard");
++			if (index < 0) continue;
++			const start = visibleWidth(plain.slice(0, index));
++			regions.push({ y, start, end: Math.min(width, start + visibleWidth(renderedLabel)) });
++		}
++		return lines;
++	};
++	const mouse = function (this: Component, event: TuiMouseEvent) {
++		if (pressed && (event.type === "release" || event.type === "drag")) {
++			if (event.type === "release") pressed = false;
++			return { handled: true, render: false };
++		}
++		if (tui.mode === "fullscreen" && renderedLabel === label() && event.button === "left" && !event.ctrl && !event.alt && !event.shift
++			&& regions.some(region => event.y === region.y && event.x >= region.start && event.x < region.end)
++			&& (event.type === "press" || event.type === "click")) {
++			if (event.type === "press") pressed = true;
++			if (event.type === "click") open();
++			return { handled: true, render: false };
++		}
++		return originalMouse?.call(this, event);
++	};
++	footer.render = render;
++	footer.handleMouse = mouse;
++	return () => {
++		regions = []; pressed = false;
++		if (footer.render === render) footer.render = originalRender;
++		if (footer.handleMouse === mouse) footer.handleMouse = originalMouse;
++	};
++}
+--- a/pi/GUARDS.md
++++ b/pi/GUARDS.md
+@@ -26,6 +26,22 @@
+ 
+ 自然语言入口需要宿主已提供 `guard_manage`。当前由完整 Pi 包中的扩展提供；单独安装 Skill、或在未提供该工具的其他宿主加载 Skill，不能启动 Guard。更新后需要宿主重新加载技能和扩展；Agent 不会因此自动为已有任务部署 Guard。
+ 
++## 状态栏入口与会话内部署
++
++底部状态行始终显示 Guard 入口。尚未创建时显示 `🛡 Guard · idle`，不会创建监督进程或自动调用模型。fullscreen 模式可直接点击图标；regular 模式使用 `/guard` 打开相同入口。Guard 不再注册快捷键。
++
++首次打开会进入未部署的配置窗口：
++
++```text
++/setup
++/status
++/start
++```
++
++`/setup` 逐项配置名称、角色、目标、职责、完成条件和检查计划；任一项输入 `/cancel` 可取消，原配置保留。`/status` 查看已保存配置，`/start` 或“启动”才会创建并启动监督。也可用 `/configure <JSON>` 保存部分配置，例如 `{"goal":"检查已有授权任务的完成情况"}`。配置窗口只处理部署命令；启动后同一窗口接入 Guard 会话，普通文字才作为 Guard 对话发送。
++
++关闭未部署窗口仅断开连接，草稿保留，再次打开可继续配置。重复点击复用窗口，重复启动复用可核实的现有 Guard。已有一个 Guard 时，点击直接进入其会话；多个 Guard 时先选择实例。状态栏显示各实例的实际状态，停止的实例不会因打开窗口而自动恢复。`/guard manage` 保留原管理菜单。
++
+ ## 命令入口与查看
+ 
+ 正常加载本包时，`csl-panel`、`csl-task-overlay` 和 `csl-guard` 一起被发现。若手动筛选扩展，应保留这三个入口。更新源码不会自动刷新已运行会话；首次加载需要 Pi `/reload` 或新会话。
+@@ -51,9 +67,9 @@
+ /guard back <完整ID>
+ ```
+ 
+-统一面板固定先显示任务/Topic，再显示 Guard。默认最多三行，其余通过 `/guard list` 查看。每行显示名称、角色、状态、下次唤醒和最近行动。`sleeping` 表示有下一次计时唤醒，只有事件 hook 时显示 `watching`。`fullscreen` 模式可点击 Guard 行；regular 模式使用命令、`/guard` 选择菜单或 `Command+Shift+G`（`⌘⇧G`，Pi 注册名 `super+shift+g`）。不要求 regular 模式接管终端鼠标。
++统一面板固定先显示任务/Topic，再显示 Guard。默认最多三行，其余通过 `/guard list` 查看。每行显示名称、角色、状态、下次唤醒和最近行动。`sleeping` 表示有下一次计时唤醒，只有事件 hook 时显示 `watching`。fullscreen 模式可点击面板中的 Guard 行或底部状态栏入口；regular 模式使用命令入口。现有任务、确认模式、Git、MCP 等状态内容保留。
+ 
+-Command 快捷键需要终端单独上报 `super` 修饰键，通常通过 Kitty 键盘协议；未支持时可使用 `/guard` 菜单。
++状态栏点击依赖 fullscreen 的组件鼠标支持；regular 保留状态文字与 `/guard` 命令。打开部署窗口不启动监督，目标停止、等待用户或存在未确认投递时，启动会被拒绝。
+ 
+ `open` 创建或聚焦连接同一 daemon 的查看终端。再次打开会复用已连接客户端，不创建第二个 Agent 执行者。一个客户端可输入，其余客户端只读。Guard 不可达时显示 `disconnected`，普通打开不会重启它。
+ 
+--- a/bin/guards/bridge.js
++++ b/bin/guards/bridge.js
+@@ -6,6 +6,7 @@
+ const { spawn } = require("node:child_process");
+ const r = require("./runtime.js");
+ const schedules = require("./schedule.js");
++const { GuardDeployment } = require("./deployment.js");
+ 
+ class TargetBridge {
+   constructor(adapter) {
+@@ -23,6 +24,7 @@
+     this.controls = new Map();
+     this.viewers = new Map();
+     this.viewerBindings = new WeakMap();
++    this.deployment = new GuardDeployment(this);
+   }
+   configs() { return r.list(this.targetId); }
+   history(after = 0, limit = 20) {
+@@ -44,10 +46,18 @@
+     r.write(path.join(this.dir, "inbox.json"), { schema: "csl-guard-inbox/v1", entries: this.ledger });
+   }
+   async start(options = {}) {
++    if (this.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard execution");
+     if (this.closeServer) return;
+     if (this.starting) return this.starting;
+     this.starting = this.startOwned(options);
+-    try { return await this.starting; }
++    try {
++      await this.starting;
++      if (this.closed) {
++        clearInterval(this.timer); this.timer = null;
++        if (this.closeServer) { await this.closeServer(); this.closeServer = null; }
++        r.fail("OWNER_GONE", "The main session closed during Guard initialization");
++      }
++    }
+     catch (error) { this.release?.(); throw error; }
+     finally { this.starting = null; }
+   }
+@@ -98,9 +108,12 @@
+     if (!config || config.targetId !== this.targetId || config.targetSessionId !== this.adapter.sessionId) r.fail("NOT_FOUND", "Guard does not belong to this target");
+     return config;
+   }
+-  async create(input) {
++  async create(input, { preserveTargetHold = false } = {}) {
+     if (!input || typeof input !== "object" || Array.isArray(input) || Buffer.byteLength(JSON.stringify(input)) > 16000) r.fail("INVALID_INPUT", "Guard creation requires an object of at most 16 KiB");
+     await this.start();
++    if (this.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard execution");
++    if (preserveTargetHold && ["stopped", "closed", "waiting_user"].includes(this.status().phase)) r.fail("TARGET_HELD", "Clear the target stop or pending decision before deploying Guard");
++    if (preserveTargetHold && this.ledger.some(entry => ["unknown", "claimed", "observed"].includes(entry.state))) r.fail("UNKNOWN_DELIVERY", "Inspect unresolved target deliveries before deploying Guard");
+     const guardId = r.id(), dir = r.location(this.targetId, guardId);
+     const model = input.model || this.adapter.model;
+     if (!model?.provider || !model?.id) r.fail("MODEL_REQUIRED", "Select a provider and model before creating a Guard");
+@@ -128,6 +141,7 @@
+     child.unref(); fs.closeSync(log);
+   }
+   handle(method, params, envelope, client) {
++    if (method.startsWith("deployment_")) return this.deployment.handle(method, params, client, envelope);
+     const config = this.guard(envelope.guardId);
+     if (envelope.generation !== config.generation) r.fail("IDENTITY_MISMATCH", "Guard execution generation changed; reopen its viewer");
+     if (method === "viewer_attach") return this.attachViewer(config, params, client);
+--- a/bin/guards/deployment.js
++++ b/bin/guards/deployment.js
+@@ -0,0 +1,85 @@
++"use strict";
++
++const path = require("node:path");
++const r = require("./runtime.js");
++const schedules = require("./schedule.js");
++
++/** A deployment draft is not a Guard definition and owns no executor or timer. */
++class GuardDeployment {
++  constructor(bridge) { this.bridge = bridge; this.file = path.join(bridge.dir, "deployment.json"); }
++  async prepare() {
++    await this.bridge.start();
++    if (this.bridge.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard deployment");
++    if (this.data?.ownerId === this.bridge.owner.instanceId) return this.data;
++    const previous = r.read(this.file);
++    const sameOwner = previous?.ownerId === this.bridge.owner.instanceId;
++    const candidate = { schema: "csl-guard-deployment/v1", targetId: this.bridge.targetId, ownerId: this.bridge.owner.instanceId, token: sameOwner ? previous.token : r.id(), draft: previous?.draft || { name: "Session Guard", role: "Session Guard", responsibilities: [], completionCriteria: [], schedule: { intervalSeconds: 300 } }, guardId: sameOwner ? previous.guardId : null, viewerBlock: sameOwner ? previous.viewerBlock : null };
++    this.save(candidate);
++    return this.data;
++  }
++  save(candidate) { r.write(this.file, candidate); this.data = candidate; }
++  snapshot() {
++    const configs = this.bridge.configs();
++    const guardId = configs.some(config => config.guardId === this.data.guardId) ? this.data.guardId : configs.length === 1 ? configs[0].guardId : null;
++    return { phase: guardId ? "deployed" : "idle", draft: this.data.draft, guardId, targetSessionId: this.bridge.adapter.sessionId, targetBlock: this.bridge.adapter.targetBlock || null };
++  }
++  configure(input) {
++    if (!input || typeof input !== "object" || Array.isArray(input) || Buffer.byteLength(JSON.stringify(input)) > 16000) r.fail("INVALID_INPUT", "Provide a deployment configuration object of at most 16 KiB");
++    const draft = { ...this.data.draft };
++    for (const [key, value] of Object.entries(input)) {
++      if (["name", "role", "goal"].includes(key)) draft[key] = r.text(value, key, key === "name" ? 100 : key === "role" ? 1000 : 8000);
++      else if (["responsibilities", "completionCriteria"].includes(key)) {
++        if (!Array.isArray(value) || !value.length || value.length > 20) r.fail("INVALID_INPUT", `${key} requires 1-20 text values`);
++        draft[key] = value.map(item => r.text(item, key, 2000));
++      } else if (key === "schedule") { draft.schedule = schedules.normalize(value); schedules.next(draft.schedule); }
++      else r.fail("INVALID_INPUT", `Cannot change ${key} in the deployment window`);
++    }
++    if (Buffer.byteLength(JSON.stringify(draft)) > 16000) r.fail("INVALID_INPUT", "Deployment draft exceeds 16 KiB");
++    this.save({ ...this.data, draft });
++    return this.snapshot();
++  }
++  async handle(method, params, client, envelope) {
++    await this.prepare();
++    if (this.bridge.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard deployment");
++    if (envelope.guardId !== undefined || params.token !== this.data.token) r.fail("READ_ONLY", "This connection does not own the deployment window");
++    if (envelope.ownerId !== this.data.ownerId) r.fail("IDENTITY_MISMATCH", "Deployment belongs to a different main-session instance");
++    if (method === "deployment_attach") {
++      const writable = !this.viewer || this.viewer === client;
++      if (writable) {
++        this.viewer = client;
++        this.save({ ...this.data, viewerBlock: /^block:[a-f0-9-]{36}$/.test(params.block || "") ? params.block : null });
++        client.onClose(() => {
++          if (this.viewer !== client) return;
++          this.viewer = null;
++          if (!this.bridge.owner?.reloading) {
++            try { this.save({ ...this.data, viewerBlock: null }); } catch (error) { this.bridge.adapter.error?.(error); }
++          }
++        });
++      }
++      return { ...this.snapshot(), writable };
++    }
++    if (method === "deployment_inspect") return this.snapshot();
++    if (this.viewer !== client) r.fail("READ_ONLY", "Only the writable deployment window may configure or start Guard");
++    if (method === "deployment_configure") {
++      if (this.starting || this.snapshot().guardId) r.fail("ALREADY_DEPLOYED", "Open the deployed Guard before changing its configuration");
++      return this.configure(params.config);
++    }
++    if (method !== "deployment_start") r.fail("METHOD_DENIED", "Unknown Guard deployment operation");
++    if (this.starting) return this.starting;
++    const operation = async () => {
++      const existing = this.snapshot().guardId;
++      if (existing) return { ...this.snapshot(), phase: this.bridge.summaries().find(row => row.guardId === existing)?.phase || "disconnected", generation: this.bridge.guard(existing).generation, reused: true };
++      if (!this.data.draft.responsibilities.length) r.fail("INVALID_INPUT", "Configure at least one responsibility before starting Guard");
++      if (this.bridge.configs().length) r.fail("ALREADY_DEPLOYED", "Select an existing Guard from the main session");
++      const result = await this.bridge.create(this.data.draft, { preserveTargetHold: true });
++      const config = this.bridge.guard(result.guardId);
++      this.save({ ...this.data, guardId: result.guardId });
++      this.bridge.clientBlocks ||= new Map();
++      if (this.data.viewerBlock) this.bridge.clientBlocks.set(result.guardId, { block: this.data.viewerBlock, generation: config.generation, created: Date.now() });
++      return { ...result, generation: config.generation };
++    };
++    this.starting = operation();
++    try { return await this.starting; } finally { this.starting = null; }
++  }
++}
++module.exports = { GuardDeployment };
+--- a/bin/guards/deployment-client.js
++++ b/bin/guards/deployment-client.js
+@@ -0,0 +1,109 @@
++#!/usr/bin/env node
++"use strict";
++
++const path = require("node:path");
++const readline = require("node:readline");
++const r = require("./runtime.js");
++const navigation = require("./navigation.js");
++
++async function main(targetId = process.argv[2]) {
++  const file = path.join(r.location(targetId), "deployment.json");
++  const deployment = r.read(file);
++  if (!deployment) r.fail("NOT_FOUND", "Open the Guard deployment window from the main session");
++  const input = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: !!process.stdin.isTTY });
++  const print = text => process.stdout.write(r.clean(text, 12000));
++  let peer, reconnectTimer, closed = false, writable = false, connecting = false, version = 0, snapshot;
++  const detach = () => {
++    if (closed) return;
++    closed = true; version++; writable = false;
++    clearTimeout(reconnectTimer); peer?.close(); input.close();
++    for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.removeListener(signal, detach);
++  };
++  const handoff = async guardId => {
++    if (closed) return;
++    print(`\nGuard 已部署：${guardId}。正在连接现有会话；初始化状态以实际回执为准。\n`);
++    detach();
++    await require("./client.js").main(targetId, guardId);
++  };
++  const help = () => print("\nGuard · idle（尚未部署）\n/setup：逐项配置目标、职责与完成条件\n/configure JSON：保存配置；/status：查看配置\n/start 或“启动”：创建并启动监督\n/guard back：返回工作会话；/detach：关闭连接\n配置和打开窗口均不会启动监督。\n");
++  const show = value => {
++    snapshot = value;
++    print(`\n状态：${value.phase}；${writable ? "可配置" : "只读"}\n当前配置：${JSON.stringify(value.draft, null, 2)}\n`);
++  };
++  const reconnect = () => {
++    clearTimeout(reconnectTimer);
++    if (!closed) reconnectTimer = setTimeout(() => void attach(), 2000);
++  };
++  const request = (method, params = {}) => {
++    if (!peer || !writable) r.fail("READ_ONLY", "This deployment window is read-only or disconnected");
++    return peer.request(method, { ...params, token: deployment.token }, 20000);
++  };
++  async function attach() {
++    if (closed || connecting) return;
++    connecting = true;
++    try {
++      const owner = r.read(path.join(r.location(targetId), "owner.json"));
++      const target = r.read(path.join(r.location(targetId), "target.json"));
++      if (!owner || owner.instanceId !== deployment.ownerId || target?.phase === "closed" || r.alive(owner) === false) {
++        print("\n主会话已退出或更换实例，请从当前主会话重新打开 Guard 入口。\n"); detach(); return;
++      }
++      const current = ++version;
++      peer?.close();
++      peer = r.connect(r.credentials({ targetId, owner }, "target"), event => {
++        if (closed || current !== version || event.type !== "disconnected") return;
++        writable = false; print("\n部署控制连接断开；只重连与检查状态，不重放启动或配置请求。\n"); reconnect();
++      });
++      const value = await peer.request("deployment_attach", { token: deployment.token, block: process.env.REX_BLOCK || null });
++      if (closed) return;
++      writable = value.writable;
++      clearTimeout(reconnectTimer);
++      if (value.guardId) { await handoff(value.guardId); return; }
++      show(value); help();
++    } catch (error) { if (!closed) { print(`\n${error.message}\n`); reconnect(); } }
++    finally { connecting = false; }
++  }
++  const ask = (label, fallback = "") => new Promise((resolve, reject) => {
++    if (closed) { reject(new Error("Deployment window closed")); return; }
++    input.question(`${label}${fallback ? ` [${fallback}]` : ""}（/cancel 取消）：`, answer => {
++      if (answer.trim() === "/cancel") reject(new Error("配置已取消，原配置保留。"));
++      else resolve(answer.trim() || fallback);
++    });
++  });
++  const setup = async () => {
++    const current = await request("deployment_inspect");
++    const draft = current.draft;
++    const name = await ask("Guard 名称", draft.name);
++    const role = await ask("角色", draft.role);
++    const goal = await ask("监督目标", draft.goal);
++    const duties = await ask("职责，用；分隔", draft.responsibilities.join("；") || "检查进度与未满足的完成条件");
++    const criteria = await ask("可观察的完成条件，用；分隔", draft.completionCriteria.join("；"));
++    const scheduleText = await ask("检查间隔秒数或计划 JSON", draft.schedule.intervalSeconds ? String(draft.schedule.intervalSeconds) : JSON.stringify(draft.schedule));
++    const schedule = /^\d+$/.test(scheduleText) ? { intervalSeconds: Number(scheduleText) } : JSON.parse(scheduleText);
++    show(await request("deployment_configure", { config: { name, role, goal, responsibilities: duties.split(/[；;]/).filter(Boolean), completionCriteria: criteria.split(/[；;]/).filter(Boolean), schedule } }));
++    print("\n配置已保存。输入 /start 或“启动”后才会开始监督。\n");
++  };
++  let queue = Promise.resolve();
++  input.on("line", line => {
++    queue = queue.then(async () => {
++      const text = line.trim();
++      if (!text || closed) return;
++      if (text === "/detach") { detach(); return; }
++      if (text === "/guard back" || text === "/back") { await navigation.back(snapshot?.targetBlock); return; }
++      if (text === "/help" || text === "help" || text === "帮助") { help(); return; }
++      if (!writable) r.fail("READ_ONLY", "This deployment window is read-only or disconnected");
++      if (text === "/setup") { await setup(); return; }
++      if (text === "/status") { show(await request("deployment_inspect")); return; }
++      if (text.startsWith("/configure ")) { show(await request("deployment_configure", { config: JSON.parse(text.slice(11)) })); print("\n配置已保存，监督尚未启动。\n"); return; }
++      if (/^(?:\/start|start(?:\s+(?:the\s+)?guard)?|启动(?:guard|监督)?|开始监督)[.!。！]?$/i.test(text)) {
++        const result = await request("deployment_start");
++        await handoff(result.guardId); return;
++      }
++      print("\n尚未部署。先输入 /setup 配置，完成后输入 /start；启动后可与 Guard 普通对话。\n");
++    }).catch(error => print(`\n${error.code ? `${error.code}: ` : ""}${error.message}；结果未知时请先 /status 检查，不要重复启动。\n`));
++  });
++  input.on("close", detach);
++  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, detach);
++  await attach();
++}
++if (require.main === module) main().catch(error => { console.error(r.clean(error.message)); process.exitCode = 1; });
++module.exports = { main };
+--- a/bin/guards/navigation.js
++++ b/bin/guards/navigation.js
+@@ -41,4 +41,25 @@
+   bridge.opening.set(guardId, operation);
+   try { return await operation; } finally { bridge.opening.delete(guardId); }
+ }
+-module.exports = { open, back, BLOCK };
++async function openDeployment(bridge) {
++  const key = "deployment";
++  if (bridge.opening.has(key)) return bridge.opening.get(key);
++  const operation = (async () => {
++    const deployment = await bridge.deployment.prepare();
++    if (!BLOCK.test(bridge.adapter.targetBlock || "")) r.fail("NO_REX", "The Guard deployment window requires a Rex target terminal");
++    const cached = bridge.deploymentBlock;
++    const block = deployment.viewerBlock || (cached && Date.now() - cached.created < 5000 ? cached.block : null);
++    if (BLOCK.test(block || "")) {
++      try { await rex(["block", "inspect", block, "-s", bridge.adapter.targetBlock, "--json"]); await back(block); return { blockId: block, reused: true }; }
++      catch { bridge.deploymentBlock = null; }
++    }
++    const created = await rex(["window", "new", "Guard · idle", "-s", bridge.adapter.targetBlock, "-c", bridge.adapter.cwd, "--shell=none", "--env", `CSL_AGENT_KIT_HOME=${path.dirname(r.root())}`, "--json", "--", process.execPath, path.join(__dirname, "deployment-client.js"), bridge.targetId]);
++    const createdBlock = created?.block_ids?.[0];
++    if (!BLOCK.test(createdBlock || "")) r.fail("NAVIGATION_UNKNOWN", "Rex did not return a deployment terminal ID; inspect before retrying");
++    bridge.deploymentBlock = { block: createdBlock, created: Date.now() };
++    return { blockId: createdBlock, reused: false };
++  })();
++  bridge.opening.set(key, operation);
++  try { return await operation; } finally { bridge.opening.delete(key); }
++}
++module.exports = { open, openDeployment, back, BLOCK };
+--- a/bin/guards/client.js
++++ b/bin/guards/client.js
+@@ -15,8 +15,7 @@
+   return chinese ? { 暂停: "pause", 恢复: "resume", 停止: "stop", 重启: "restart" }[chinese[1]] : null;
+ }
+ 
+-async function main() {
+-  const [targetId, guardId] = process.argv.slice(2);
++async function main(targetId = process.argv[2], guardId = process.argv[3]) {
+   const configFile = path.join(r.location(targetId, guardId), "config.json");
+   let config = r.read(configFile);
+   if (!config) r.fail("NOT_FOUND", "Guard definition does not exist");

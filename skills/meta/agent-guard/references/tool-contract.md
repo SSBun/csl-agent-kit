@@ -32,7 +32,7 @@ For an explicit all-Guards request, process the current list individually and re
 
 ## Creation Object
 
-Required fields are `name`, `goal`, and a non-empty `completionCriteria` array. Also provide `role`, `responsibilities`, and `schedule` explicitly, without an interactive wizard.
+Required fields are `name`, `goal`, and a non-empty `completionCriteria` array. Also provide `role`, `responsibilities`, and `schedule` explicitly, without an interactive wizard. This is the fully configured tool path. Interactive `/guard create` in Pi instead collects the name and opens a Guard conversation with the built-in role. That conversation accepts setup details and requires an explicit start before automatic supervision.
 
 Responsibilities and criteria each allow at most 20 entries. Criteria require at least one. Include only currently authorized checks and progress. Configuration grants no new implementation, publication, or approval authority.
 
@@ -82,6 +82,32 @@ Without a timezone, runtime uses the machine timezone. Confirm a reliable timezo
 `configure` accepts only `role`, `goal`, `responsibilities`, and `completionCriteria`. Use `schedule` for timing. Name and hooks are creation-only. The tool cannot change them later. Configuration cannot change the model, target session, or timer.
 
 Preserve unrequested fields. Updating responsibilities does not resume supervision. On an explicit `BUSY`, retry only after the current turn finishes. For an unknown result, inspect first. Do not repeat the request, pause, or resume automatically.
+
+## Direct Configuration in Guard Chat
+
+A new Guard in `configuring` accepts direct chat to set a goal, responsibilities, completion criteria, or a schedule. While awaiting setup, the daemon has no automatic checks or intervention tools. `guard_schedule` can save a schedule without arming it. The user can review saved values with `查看配置` or `/status`, then explicitly send `启动监督` or `/start`. The viewer sends this activation directly to the daemon. A model reply cannot activate supervision. The target may still be waiting for the user while the chat overlay is open. Automatic interventions retain the normal target hold.
+
+For Guards created with interactive `/guard create`, users can keep editing these fields and reading them back in the same chat after starting. The current direct user turn temporarily enables `guard_configure_supervision`, which accepts only the fields the user asks to change and the current input ID. Saved changes apply to later rounds. After activation, direct chat can read target status and history. Only automatic wakes can request a target prompt or report a supervision outcome. Direct conversation leaves supervision enabled or paused as it was while the target remains connected, including when a chat turn times out. A timed out input has an unknown result and is never replayed automatically.
+
+For Guards created through other paths, the current direct user turn temporarily enables `guard_update_responsibilities`. It accepts the complete responsibility list and the current input ID. The viewer displays the saved list. Other supported fields use the existing `configure` path. Automatic turns, old input IDs, and read-only clients cannot change these fields through chat. These tools belong to the Guard session, separate from `guard_manage` in the main Agent.
+
+Runtime source updates do not replace running daemons or viewers. First load the updated main extension, then restart the same Guard and reopen its viewer. Do not create a replacement to bypass a hold.
+
+## Manual Dispatch from Guard Chat
+
+The writable viewer accepts an explicit natural-language dispatch request with the exact instruction in the current user's message. The manual chat tool `guard_dispatch_instruction` checks the current input ID and a verbatim excerpt, then returns the request to its original writable viewer once. The viewer also accepts `/send <instruction>` or the prefix `发给目标会话：` directly. Dispatch forwards the instruction to the bound target without waiting for automatic supervision. In the Pi overlay, the viewer closes the overlay before the bridge checks whether the target is idle. A running, held, stopped, or closed target and an unresolved delivery prevent submission. The target receives a message marked `手动派发` and retains its existing authorization and confirmation rules. The viewer reports receipt only after the target starts processing the message. An unknown result is recorded and never replayed automatically.
+
+## Viewer Lifecycle Control
+
+Users can enter complete requests such as `pause`, `please stop this guard`, `restart`, or the corresponding Chinese phrases in the viewer. `/pause`, `/resume`, `/stop`, and `/restart` are equivalent. Other text remains Guard chat. Model output and historical messages cannot trigger these controls.
+
+The viewer uses a separate connection to the owning main session. A live Guard verifies its writable viewer. Read-only viewers receive no control token. A stopped Guard can grant one viewer the control connection. Closing that viewer releases it. Old generations cannot control a newer executor.
+
+Pause cancels automatic supervision but retains the executor and manual chat. Resume re-enables supervision. Stop confirms executor exit while preserving the viewer's control connection. Restart waits for that exit, then starts one new executor with the same Guard ID, responsibilities, schedule, and session. A restart accepted by the owner can finish after the viewer closes. Main-session exit still prevents activation.
+
+A stopped Guard's viewer can remain open or be reopened without starting it automatically. Restart is explicit. The same viewer reconnects after its confirmed restart. A restart from another controller requires reopening the stale viewer. Main-session reload can reconnect control after a fresh explicit request; it never replays an old action.
+
+Viewer activation cannot clear a target user stop or pending decision. Restart also refuses pending or unknown deliveries. Resolve those conditions first. Timeouts or connection loss can leave a control result unknown. Inspect actual state before another explicit request; never replay automatically.
 
 ## Runtime Verification and Failures
 

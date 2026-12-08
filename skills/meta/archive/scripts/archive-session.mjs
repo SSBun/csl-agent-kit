@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import storage from "../../csl-tasks/shared/lib/task-storage.js";
+import storage from "../../task-core-lib/shared/lib/task-storage.js";
 
 const { positionals, values } = parseArgs({
 	allowPositionals: true,

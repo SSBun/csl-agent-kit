@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const { taskModePrompt } = require("../../csl-tasks/shared/lib/task-mode.js");
+const { taskModePrompt } = require("../../task-core-lib/shared/lib/task-mode.js");
 const file = path.join(__dirname, "..", "references", "csl-agent-kit-contract.md");
 
 try {

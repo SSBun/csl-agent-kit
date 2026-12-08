@@ -63,7 +63,7 @@ function listMarkdown(dir) {
 }
 
 function loadSops({ workspace = process.cwd(), userSopDir = resolveUserSopDir() } = {}) {
-  const projectSopDir = path.join(path.resolve(workspace), '.agents', 'sops');
+  const projectSopDir = path.join(path.resolve(workspace), '.csl-agent-kit', 'sops');
   const builtIn = listMarkdown(path.join(repoSkillDir, 'sops')).map((file) => ({ file, source: 'built-in' }));
   const user = listMarkdown(userSopDir).map((file) => ({ file, source: 'user' }));
   const project = listMarkdown(projectSopDir).map((file) => ({ file, source: 'project' }));

@@ -8,11 +8,9 @@ The current Task runtime supports explicit handoff from the old root through a s
 
 Unmigrated workspaces retain their existing workflow. Do not create a second authority. Runtime support and a workspace's completed migration are separate observations.
 
-Legacy Memory libraries are read-only by default. Explicit conversion applies only to the selected scope. It permanently removes old history, provenance, and recovery material, without backups. `agent-migration` coordinates preflight, runtime calls, and verification. Do not reimplement the upgrader. Memory authorization does not migrate Task, SOP, or other carriers.
+The retired Memory system's existing files remain at their original paths. Omit both the legacy project and user Memory directories from migrations.
 
-Generic migration backups, manifests, and recovery rules do not apply to Memory current-content conversion. Do not preserve Memory history through a generic migration directory.
-
-This contract covers Kit-owned persistent Task, Topic, archive, SOP, Rules, Hooks, Memory, configuration, and recovery data.
+This contract covers Kit-owned persistent Task, Topic, archive, SOP, Rules, Hooks, configuration, and recovery data.
 
 - Project data belongs under `<workspace>/.csl-agent-kit/`.
 - User data belongs under `$CSL_AGENT_KIT_HOME/`, default `~/.csl-agent-kit/`.
@@ -31,7 +29,6 @@ This contract covers Kit-owned persistent Task, Topic, archive, SOP, Rules, Hook
 | SOPs | `.csl-agent-kit/sops/` | `sops/` |
 | Agent Rules | `.csl-agent-kit/agent-rules.md` | `agent-rules.md` |
 | Hook rules and scripts | `.csl-agent-kit/hooks/` | `hooks/` |
-| Memory | `.csl-agent-kit/memory/` | `memory/` |
 | Migration manifests, logs, and recovery material | `.csl-agent-kit/migrations/<migration-id>/` | `migrations/<migration-id>/` |
 
 Preserve the Task subtree's internal structure. Avoid unnecessary link rewrites. Machine-local project and session preferences remain in user-root `projects/` and `sessions/`. Do not move authorization settings into repository-controlled storage.

@@ -210,7 +210,7 @@ test("rebuilds Pi Agent Hooks context before every agent turn", async () => {
 test("loads project SOPs from the active Pi workspace", async () => {
   const root = createFixture();
   const workspace = join(root, "workspace");
-  const projectSops = join(workspace, ".agents", "sops");
+  const projectSops = join(workspace, ".csl-agent-kit", "sops");
   mkdirSync(projectSops, { recursive: true });
   writeFileSync(join(projectSops, "verify-project.md"), `---
 name: verify-project
@@ -228,7 +228,7 @@ when_to_use: Use when verifying this project.
     await handlers.get("session_start")({}, context);
     const result = await handlers.get("before_agent_start")({ prompt: "verify this project", systemPrompt: "base prompt" }, context);
     assert.match(result.systemPrompt, /verify-project/);
-    assert.match(result.systemPrompt, /\(project: .*\.agents\/sops\/verify-project\.md\)/);
+    assert.match(result.systemPrompt, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;

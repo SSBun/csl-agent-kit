@@ -268,9 +268,9 @@ test("non-TUI lifecycle does not write a footer status", async () => {
 test("reloading the settings helper evicts only its stale native task-mode dependency", async () => {
   const f = fixture();
   const require = createRequire(import.meta.url);
-  const sharedPath = require.resolve("../skills/meta/csl-tasks/shared/lib/task-mode.js");
+  const sharedPath = require.resolve("../skills/meta/task-core-lib/shared/lib/task-mode.js");
   const previous = require.cache[sharedPath];
-  const unrelatedPath = require.resolve("../skills/meta/csl-tasks/shared/lib/task-core.js");
+  const unrelatedPath = require.resolve("../skills/meta/task-core-lib/shared/lib/task-core.js");
   require(unrelatedPath);
   const unrelated = require.cache[unrelatedPath];
   try {

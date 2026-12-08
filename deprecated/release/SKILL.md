@@ -1,9 +1,13 @@
 ---
 name: release
+metadata:
+  internal: true
 description: Use when the user wants to release a project. This skill only routes to the matching release SOP, checks readiness, and gathers confirmation items; it does not perform ecosystem-specific publishing itself.
 ---
 
 # Release Skill Router
+
+本技能已停用，仅保留归档内容；不得作为活动技能加载或执行。
 
 这是发布入口 skill。它只路由到真实存在的具体发布 SOP；没有匹配 SOP 时停止，不临时编造发布流程。
 

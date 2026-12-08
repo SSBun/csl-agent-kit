@@ -32,6 +32,10 @@ function normalizeSgr(parameters: string): string {
 
 function validateAnsi(value: unknown): { ansi: string; plain: string } {
 	if (typeof value !== "string") throw new Error("text 必须是 ANSI 字符串。");
+	// Fail closed on escape notation that was never decoded to a real ESC byte.
+	if (/\\u001[bB]|\\x1[bB]|\\033/.test(value)) {
+		throw new Error("检测到字面转义文本（如 \\u001b、\\x1b、\\033）；渲染器只解析真实 ESC 字节 0x1B。请在 JSON 中写 \\u001b 让传输层生成 ESC，而不是把反斜杠序列当作可见文本传入。");
+	}
 	if (new TextEncoder().encode(value).length > 32768 || value.split("\n").length > 200) {
 		throw new Error("输入上限为 32 KiB、200 行（含 ANSI 序列）。");
 	}

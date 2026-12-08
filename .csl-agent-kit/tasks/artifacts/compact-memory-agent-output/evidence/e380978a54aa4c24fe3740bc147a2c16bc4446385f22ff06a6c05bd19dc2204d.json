@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "compact-memory-agent-output",
+  "files": [
+    {
+      "path": "skills/meta/agent-memory/references/recording-prompt.md",
+      "sha256": "f00e6b4fd83b265cf7edfe39ba6db223b7a67557a2a5b16d58912351c5e5c6ec",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "538864878bcb9673cf7c42f7b0322ddcef49865c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "538864878bcb9673cf7c42f7b0322ddcef49865c",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

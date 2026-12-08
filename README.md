@@ -41,9 +41,8 @@ These are example prompts. The host and model generate the replies. The CLI help
 $ csl-agent-kit --help
 Usage:
   csl-agent-kit install [options]
-  csl-agent-kit memory <command> [options]
 
-Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
+Run "csl-agent-kit install --help" for details.
 ```
 
 ## Quick start
@@ -105,7 +104,6 @@ Replace `-a codex` with your host, for example `-a cursor`. This method installs
 | Explore an unfamiliar repository or diagnose a failure | `repo-map`, `bug-fix`, `git-conflict` | Start from entry points, calls, and error evidence to understand the code or fix the problem. |
 | Stop work and resume it later | `task`, `task-plan`, `task-queue` | Keep goals, progress, evidence, and recovery notes in task records. |
 | Apply shared requirements across tasks | `topic`, `agent-rules`, `agent-sops` | Maintain long-lived specifications, persistent rules, and procedures for specific situations. |
-| Reuse knowledge across tasks | `agent-memory` | Read current knowledge from user and project Markdown. Pi can maintain it in the background. |
 | Check and deliver skills | `task-review`, `skill-quality`, `commit-guard` | Review outcomes, run deterministic checks on skill packages, and keep temporary review notes out of commits. |
 
 The task workflow can prepare a plan, execute one outcome, or coordinate several outcomes. The default confirmation mode shows the goal before substantial implementation. SOLO reduces repeated workflow confirmations within the scope the user authorized. Review is based on risk. Complex or high-risk work needs an independent review and a host that supports subagents.
@@ -119,8 +117,8 @@ Shared skills follow the open [Agent Skills](https://agentskills.io) standard. T
 | Understanding and explanation | [repo-map](skills/dev/repo-map/SKILL.md), [project-index](skills/dev/project-index/SKILL.md), [tldr](skills/dev/tldr/SKILL.md), [align](skills/dev/align/SKILL.md), [eli5](skills/dev/eli5/SKILL.md) |
 | Development and collaboration | [brainstorming](skills/dev/brainstorming/SKILL.md), [bug-fix](skills/dev/bug-fix/SKILL.md), [git-conflict](skills/dev/git-conflict/SKILL.md), [code-inline-review](skills/dev/code-inline-review/SKILL.md), [commit-guard](skills/dev/commit-guard/SKILL.md) |
 | Tasks and topics | [task](skills/meta/task/SKILL.md), [task-plan](skills/meta/task-plan/SKILL.md), [task-queue](skills/meta/task-queue/SKILL.md), [task-review](skills/meta/task-review/SKILL.md), [task-grill](skills/meta/task-grill/SKILL.md), [task-mode](skills/meta/task-mode/SKILL.md), [topic](skills/meta/topic/SKILL.md) |
-| Rules and data | [agent-rules](skills/meta/agent-rules/SKILL.md), [agent-hooks](skills/meta/agent-hooks/SKILL.md), [agent-sops](skills/meta/agent-sops/SKILL.md), [agent-memory](skills/meta/agent-memory/SKILL.md), [agent-migration](skills/meta/agent-migration/SKILL.md), [archive](skills/meta/archive/SKILL.md), [skill-quality](skills/meta/skill-quality/SKILL.md) |
-| Graphics and design | [beautiful-mermaid](skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](skills/domain/create-app-icon/SKILL.md), [figma-describe](skills/domain/figma-describe/SKILL.md) |
+| Rules and data | [agent-rules](skills/meta/agent-rules/SKILL.md), [agent-hooks](skills/meta/agent-hooks/SKILL.md), [agent-sops](skills/meta/agent-sops/SKILL.md), [agent-migration](skills/meta/agent-migration/SKILL.md), [archive](skills/meta/archive/SKILL.md), [skill-quality](skills/meta/skill-quality/SKILL.md) |
+| Graphics and design | [beautiful-mermaid](skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](skills/domain/figma-describe/SKILL.md) |
 | Internal workflows | [venom-cli](skills/domain/venom-cli/SKILL.md), [yunxiao](skills/domain/yunxiao/SKILL.md) — These skills need Zhihu tools, accounts, and permissions. |
 
 `code-inline-review` adds temporary source review notes only on request. `archive` preserves a selected range of visible messages in the current Pi session. `deliberate`, `adversarial-review`, `analyze-project`, `release`, and `zhihu` are listed in the [archive](deprecated/README.md). The archived implementations of `deliberate` and `adversarial-review` are pending on `main`. The regular `task-review` skill remains available.
@@ -142,14 +140,14 @@ In Pi with the extensions loaded, use these commands.
 
 Session Guard requires Pi to load the Guard extension from CSL Agent Kit. `/guard create` starts a guard with its own daemon, session, and timer. `/guard` opens the picker. Guards share a panel with tasks and topics. The initial version uses Rex to view its terminal. See the [Session Guard guide](pi/GUARDS.md) for usage, lifecycle, and support limits.
 
-The user data directory defaults to `~/.csl-agent-kit/` and can be set with `CSL_AGENT_KIT_HOME`. The target layout for project data uses `.csl-agent-kit/`. Before moving data in an older workspace, check what the installed readers and writers support and use `agent-migration` for an explicit migration. Old Memory formats stay read-only and need an explicit upgrade. Memory does not automatically import legacy Context/Lessons or create historical backups.
+The user data directory defaults to `~/.csl-agent-kit/` and can be set with `CSL_AGENT_KIT_HOME`. The target layout for project data uses `.csl-agent-kit/`. Before moving data in an older workspace, check what the installed readers and writers support and use `agent-migration` for an explicit migration.
 
-See the [configuration guide](docs/guide.md), [storage specification](docs/storage.md), and [Memory documentation](docs/memory.md).
+See the [configuration guide](docs/guide.md) and [storage specification](docs/storage.md).
 
 ## Support and limits
 
 - This is a personal toolkit with general-purpose skills and internal workflows. Choose the skills that apply to your work.
-- Context injection, commands, and tools vary by host. Background maintenance of session Memory is available in Pi.
+- Context injection, commands, and tools vary by host.
 - After an update, reload the host as directed. A session that is already running may still use cached skills or extensions.
 - Models, image generation, design platforms, and internal workflows may require separate credentials, services, or quota. Installation does not grant this access.
 - The language switcher applies to the project README. Interface and reference documentation languages vary.
@@ -161,7 +159,6 @@ See the [configuration guide](docs/guide.md), [storage specification](docs/stora
 | --- | --- |
 | Choose an installation method, configure rules, or use Pi extensions | [Configuration guide](docs/guide.md) |
 | Understand data locations and migration limits | [Storage specification](docs/storage.md) |
-| Find knowledge, configure maintenance, or upgrade an old Memory library | [Memory](docs/memory.md) |
 | Manage long-lived topics and shared specifications | [Topic contract](skills/meta/topic/references/topic-contract.md) |
 | Create or manage automation hooks | [Agent Hooks](skills/meta/agent-hooks/SKILL.md), [Design notes](docs/rfcs/agent-hooks.md) |
 | Check third-party skill sources and upstream changes | [Project procedure for third-party skills](.agents/skills/integrate-third-skills/SKILL.md) |

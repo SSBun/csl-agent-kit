@@ -41,9 +41,8 @@
 $ csl-agent-kit --help
 Usage:
   csl-agent-kit install [options]
-  csl-agent-kit memory <command> [options]
 
-Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
+Run "csl-agent-kit install --help" for details.
 ```
 
 ## Быстрый старт
@@ -105,7 +104,6 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | Изучить незнакомый репозиторий или найти причину сбоя | `repo-map`, `bug-fix`, `git-conflict` | Используйте точки входа, вызовы и сведения об ошибках, чтобы понять код или устранить проблему. |
 | Прервать работу и вернуться к ней позже | `task`, `task-plan`, `task-queue` | Сохраняйте цели, прогресс, доказательства и сведения для возобновления в записях задач. |
 | Применить общие требования к нескольким задачам | `topic`, `agent-rules`, `agent-sops` | Поддерживайте долгосрочные спецификации, постоянные правила и процедуры для отдельных ситуаций. |
-| Повторно использовать знания в разных задачах | `agent-memory` | Читайте актуальные знания в пользовательских и проектных файлах Markdown. Pi может обновлять их в фоновом режиме. |
 | Проверить и подготовить навыки к поставке | `task-review`, `skill-quality`, `commit-guard` | Проверяйте результаты и запускайте детерминированные проверки пакетов навыков. Временные комментарии ревью можно держать вне коммитов. |
 
 Рабочий процесс позволяет подготовить план, выполнить один результат или скоординировать несколько результатов. В режиме подтверждения по умолчанию цель показывается до начала существенных изменений. SOLO сокращает повторные подтверждения в рамках разрешения пользователя. Глубина ревью зависит от риска. Сложная или рискованная работа требует независимого ревью и среды с поддержкой субагентов.
@@ -119,8 +117,8 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | Понимание и объяснение | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
 | Разработка и совместная работа | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | Задачи и темы | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| Правила и данные | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Графика и дизайн | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| Правила и данные | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
+| Графика и дизайн | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | Внутренние процессы | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Для этих навыков нужны инструменты, учётные записи и разрешения Zhihu. |
 
 `code-inline-review` добавляет временные комментарии ревью в исходный код по запросу. `archive` сохраняет выбранный диапазон видимых сообщений текущего сеанса Pi. `deliberate`, `adversarial-review`, `analyze-project`, `release` и `zhihu` перечислены в [архиве](../../../deprecated/README.md). Архивные реализации `deliberate` и `adversarial-review` пока не вошли в `main`. Обычный навык `task-review` по-прежнему доступен.
@@ -142,14 +140,14 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 
 Чтобы использовать Session Guard, загрузите в Pi расширение Guard из CSL Agent Kit. `/guard create` запускает Guard с отдельным демоном, сеансом и таймером. `/guard` открывает меню выбора. Guard делит панель с задачами и темами. В первой версии терминал открывается в Rex. Порядок работы, жизненный цикл и ограничения описаны в [руководстве по Session Guard](../../../pi/GUARDS.md).
 
-Каталог пользовательских данных по умолчанию — `~/.csl-agent-kit/`. Чтобы изменить его, задайте `CSL_AGENT_KIT_HOME`. Целевая схема хранения данных проекта использует корень `.csl-agent-kit/`. Перед переносом данных из старой рабочей области проверьте поддержку у установленных компонентов чтения и записи, затем явно запустите миграцию через `agent-migration`. Старые форматы Memory доступны только для чтения и требуют явного обновления. Memory не импортирует старые Context/Lessons автоматически и не создаёт архивные резервные копии.
+Каталог пользовательских данных по умолчанию — `~/.csl-agent-kit/`. Чтобы изменить его, задайте `CSL_AGENT_KIT_HOME`. Целевая схема хранения данных проекта использует корень `.csl-agent-kit/`. Перед переносом данных из старой рабочей области проверьте поддержку у установленных компонентов чтения и записи, затем явно запустите миграцию через `agent-migration`.
 
-См. [руководство по настройке](../../../docs/guide.md), [спецификацию хранения](../../../docs/storage.md) и [документацию Memory](../../../docs/memory.md).
+См. [руководство по настройке](../../../docs/guide.md) и [спецификацию хранения](../../../docs/storage.md).
 
 ## Поддержка и ограничения
 
 - Это персональный набор с навыками общего назначения и внутренними процессами. Выбирайте навыки, которые подходят для вашей работы.
-- Поддержка контекста, команд и инструментов зависит от среды. Pi поддерживает фоновое обслуживание памяти сеансов.
+- Поддержка контекста, команд и инструментов зависит от среды.
 - После обновления перезагрузите среду по её инструкции. В уже открытом сеансе могут сохраниться кешированные навыки или расширения.
 - Для моделей, генерации изображений, дизайнерских платформ и внутренних процессов могут понадобиться отдельные данные для входа, сервисы или квоты. Установка сама по себе не предоставляет этот доступ.
 - Переключатель языка относится к README проекта. Языки интерфейса и справочных документов могут отличаться.
@@ -161,7 +159,6 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | --- | --- |
 | Выбрать способ установки, настроить правила или использовать расширения Pi | [Руководство по настройке](../../../docs/guide.md) |
 | Разобраться в расположении данных и ограничениях миграции | [Спецификация хранения](../../../docs/storage.md) |
-| Найти знания, настроить обслуживание или обновить старую библиотеку Memory | [Memory](../../../docs/memory.md) |
 | Управлять долгосрочными темами и общими спецификациями | [Спецификация Topic](../../../skills/meta/topic/references/topic-contract.md) |
 | Создавать хуки автоматизации или управлять ими | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [Описание проекта](../../../docs/rfcs/agent-hooks.md) |
 | Проверить источники сторонних навыков и изменения в исходных проектах | [Процедура интеграции сторонних навыков](../../../.agents/skills/integrate-third-skills/SKILL.md) |

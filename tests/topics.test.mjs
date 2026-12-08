@@ -8,9 +8,9 @@ import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const core = require("../skills/meta/csl-tasks/shared/lib/task-core.js");
-const topics = require("../skills/meta/csl-tasks/shared/lib/topic-core.js");
-const cli = path.resolve("skills/meta/csl-tasks/shared/scripts/csl-tasks.js");
+const core = require("../skills/meta/task-core-lib/shared/lib/task-core.js");
+const topics = require("../skills/meta/task-core-lib/shared/lib/topic-core.js");
+const cli = path.resolve("skills/meta/task-core-lib/shared/scripts/csl-tasks.js");
 const spec = { scope: "Persistent account capability", spec: "FR-1: Authenticate before deletion.", decisions: "Shared interface.", dependencies: [] };
 
 function workspace(t) {
@@ -625,6 +625,6 @@ test("new CLI entry, spec package and manifest expose Topic without adding a tas
   assert.match(help, /topic <command>/);
   assert.match(help, /--kind task\|plan\|queue/);
   const manifest = JSON.parse(fs.readFileSync(path.resolve(".claude-plugin/plugin.json"), "utf8"));
-  assert.ok(manifest.skills.includes("./skills/meta/topic"));
-  assert.match(fs.readFileSync(path.resolve("skills/meta/topic/SKILL.md"), "utf8"), /Completing all members never closes a Topic/);
+  assert.ok(manifest.skills.includes("./skills/meta/task-topic"));
+  assert.match(fs.readFileSync(path.resolve("skills/meta/task-topic/SKILL.md"), "utf8"), /Completing all members never closes a Topic/);
 });

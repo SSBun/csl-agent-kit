@@ -1,0 +1,18 @@
+{
+  "toolTimeoutSeconds": 60,
+  "observed": [
+    {
+      "guardId": "7896194977c67ed5f9a7",
+      "ownerDead": true,
+      "executorDead": true,
+      "ownerElapsedMs": 30763.30615234375,
+      "executorStarted": "Mon Dec  7 20:32:42 2026",
+      "revision": 6,
+      "phase": "stopped",
+      "schedule": {
+        "intervalSeconds": 600
+      }
+    }
+  ],
+  "cleanup": "verified dead then removed"
+}

@@ -5,7 +5,7 @@ script_dir="$(cd "$(dirname "$0")" && pwd -P)"
 skill_dir="$(cd "$script_dir/.." && pwd -P)"
 data_dir="${CSL_AGENT_KIT_HOME:-$HOME/.csl-agent-kit}"
 user_sop_dir="${CSL_AGENT_KIT_SOPS_DIR:-$data_dir/sops}"
-project_sop_dir="$PWD/.agents/sops"
+project_sop_dir="$PWD/.csl-agent-kit/sops"
 
 field() {
   local key="$1"

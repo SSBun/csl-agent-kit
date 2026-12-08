@@ -41,9 +41,8 @@ Ces requêtes sont des exemples. L’hôte et le modèle génèrent les réponse
 $ csl-agent-kit --help
 Usage:
   csl-agent-kit install [options]
-  csl-agent-kit memory <command> [options]
 
-Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
+Run "csl-agent-kit install --help" for details.
 ```
 
 ## Démarrage rapide
@@ -105,7 +104,6 @@ Remplacez `-a codex` par l’option de votre hôte, par exemple `-a cursor`. Cet
 | Découvrir un dépôt ou diagnostiquer une panne | `repo-map`, `bug-fix`, `git-conflict` | Partez des points d’entrée, des appels et des traces d’erreur pour comprendre le code ou corriger le problème. |
 | Interrompre le travail et le reprendre plus tard | `task`, `task-plan`, `task-queue` | Conservez les objectifs, l’avancement, les preuves et les notes de reprise dans les dossiers de tâches. |
 | Appliquer des exigences communes à plusieurs tâches | `topic`, `agent-rules`, `agent-sops` | Maintenez des spécifications durables, des règles persistantes et des procédures adaptées à chaque situation. |
-| Réutiliser les connaissances entre les tâches | `agent-memory` | Lisez les connaissances actuelles dans les fichiers Markdown utilisateur et projet. Pi peut les maintenir en arrière-plan. |
 | Vérifier et livrer des compétences | `task-review`, `skill-quality`, `commit-guard` | Examinez les résultats, effectuez des contrôles déterministes sur les paquets et empêchez les notes de revue temporaires d’entrer dans les commits. |
 
 Le processus prend en charge la planification, la réalisation d’un résultat et la coordination de plusieurs résultats. Le mode de confirmation par défaut affiche l’objectif avant une mise en œuvre substantielle. SOLO réduit les confirmations répétées dans le périmètre autorisé par l’utilisateur. La revue dépend du risque. Les travaux complexes ou à risque élevé exigent une revue indépendante et un hôte capable de lancer des sous-agents.
@@ -119,8 +117,8 @@ Les compétences partagées suivent le standard ouvert [Agent Skills](https://ag
 | Compréhension et explications | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
 | Développement et collaboration | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | Tâches et thèmes | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| Règles et données | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Graphisme et design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| Règles et données | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
+| Graphisme et design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | Processus internes | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Ces compétences nécessitent les outils, les comptes et les autorisations de Zhihu. |
 
 `code-inline-review` ajoute des notes de revue temporaires au code source uniquement sur demande. `archive` conserve une plage sélectionnée de messages visibles dans la session Pi en cours. `deliberate`, `adversarial-review`, `analyze-project`, `release` et `zhihu` figurent dans les [archives](../../../deprecated/README.md). Les versions archivées de `deliberate` et `adversarial-review` restent à intégrer à `main`. La compétence habituelle `task-review` reste disponible.
@@ -142,14 +140,14 @@ Une fois les extensions chargées dans Pi, utilisez les commandes suivantes.
 
 Pour utiliser Session Guard, chargez l’extension Guard de CSL Agent Kit dans Pi. `/guard create` lance un Guard avec son propre démon, sa session et son minuteur. `/guard` ouvre le sélecteur. Les Guards partagent un panneau avec les tâches et les thèmes. La première version affiche le terminal dans Rex. Consultez le [guide Session Guard](../../../pi/GUARDS.md) pour l’usage, le cycle de vie et les limites de prise en charge.
 
-Le répertoire de données utilisateur est `~/.csl-agent-kit/` par défaut. Vous pouvez le définir avec `CSL_AGENT_KIT_HOME`. Les données de projet sont destinées à `.csl-agent-kit/`. Avant de déplacer les données d’un ancien espace de travail, vérifiez la prise en charge par les composants de lecture et d’écriture installés, puis lancez une migration explicite avec `agent-migration`. Les anciens formats Memory restent en lecture seule et nécessitent une mise à niveau explicite. Memory n’importe pas automatiquement les anciens Context/Lessons et ne crée pas de sauvegardes historiques.
+Le répertoire de données utilisateur est `~/.csl-agent-kit/` par défaut. Vous pouvez le définir avec `CSL_AGENT_KIT_HOME`. Les données de projet sont destinées à `.csl-agent-kit/`. Avant de déplacer les données d’un ancien espace de travail, vérifiez la prise en charge par les composants de lecture et d’écriture installés, puis lancez une migration explicite avec `agent-migration`.
 
-Consultez le [guide de configuration](../../../docs/guide.md), la [spécification de stockage](../../../docs/storage.md) et la [documentation Memory](../../../docs/memory.md).
+Consultez le [guide de configuration](../../../docs/guide.md) et la [spécification de stockage](../../../docs/storage.md).
 
 ## Prise en charge et limites
 
 - Cette boîte à outils personnelle propose des compétences génériques et des processus internes. Choisissez les compétences adaptées à votre travail.
-- L’injection de contexte, les commandes et les outils varient selon l’hôte. Pi prend en charge la maintenance de la mémoire de session en arrière-plan.
+- L’injection de contexte, les commandes et les outils varient selon l’hôte.
 - Après une mise à jour, rechargez l’hôte selon ses instructions. Une session déjà ouverte peut continuer à utiliser des compétences ou extensions en cache.
 - Les modèles, la génération d’images, les plateformes de design et les processus internes peuvent nécessiter des identifiants, des services ou des quotas distincts. L’installation ne confère pas ces accès.
 - Le sélecteur de langue s’applique au README du projet. Les langues disponibles pour l’interface et les documents de référence peuvent varier.
@@ -161,7 +159,6 @@ Consultez le [guide de configuration](../../../docs/guide.md), la [spécificatio
 | --- | --- |
 | Choisir le mode d’installation, configurer des règles ou utiliser les extensions Pi | [Guide de configuration](../../../docs/guide.md) |
 | Comprendre l’emplacement des données et les limites de migration | [Spécification de stockage](../../../docs/storage.md) |
-| Rechercher des connaissances, régler la maintenance ou mettre à niveau une ancienne bibliothèque Memory | [Memory](../../../docs/memory.md) |
 | Gérer des thèmes durables et des spécifications partagées | [Contrat Topic](../../../skills/meta/topic/references/topic-contract.md) |
 | Créer ou gérer les hooks d’automatisation | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [Notes de conception](../../../docs/rfcs/agent-hooks.md) |
 | Vérifier les sources des compétences tierces et les changements en amont | [Procédure d’intégration des compétences tierces](../../../.agents/skills/integrate-third-skills/SKILL.md) |

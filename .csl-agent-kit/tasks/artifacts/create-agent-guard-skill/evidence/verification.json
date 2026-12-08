@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-07T09:58:09.171Z",
+  "scope": [
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "skills/meta/agent-guard/evals/trigger_cases.json",
+    ".claude-plugin/plugin.json 中新增的 agent-guard 条目",
+    "pi/GUARDS.md 中新增的自然语言入口和相邻标题"
+  ],
+  "observations": {
+    "skillQuality": {
+      "status": "pass",
+      "failures": 0,
+      "warnings": 0,
+      "estimatedInitialTokens": 850,
+      "routingFixtureSchemaCases": 21,
+      "routingSemanticScoringConfigured": false
+    },
+    "piDiscovery": {
+      "sdkVersion": "1.8.0",
+      "entry": "loadSkillsFromDir({dir:workspace/skills,source:package})",
+      "matchingSkills": 1,
+      "name": "agent-guard",
+      "filePath": "skills/meta/agent-guard/SKILL.md",
+      "modelVisible": true,
+      "diagnosticsForNewSkill": []
+    },
+    "claudeDiscovery": {
+      "entry": "./skills/meta/agent-guard",
+      "occurrences": 1
+    },
+    "packagePreview": {
+      "command": "npm pack --dry-run --ignore-scripts --json",
+      "newSkillFiles": [
+        "skills/meta/agent-guard/evals/trigger_cases.json",
+        "skills/meta/agent-guard/references/tool-contract.md",
+        "skills/meta/agent-guard/SKILL.md"
+      ],
+      "guardRuntimeFilesPresent": true
+    },
+    "markdown": {
+      "filesParsed": 3,
+      "validLocalLinks": 3,
+      "creationJsonExamplesParsed": 2,
+      "exampleSchedulesAcceptedByProductionNormalizer": true
+    },
+    "contractComparison": {
+      "sources": [
+        "pi/extensions/csl-guard.ts:manage 和 guard_manage 注册",
+        "bin/guards/bridge.js:create、summaries、control 和投递保护",
+        "bin/guards/daemon.js:prompt、工具集、初始化、configure 和生命周期",
+        "bin/guards/schedule.js:normalize 和 next"
+      ],
+      "checked": [
+        "工具直接调用，config 为 JSON 字符串，完整 ID 来自返回值",
+        "绑定当前持久会话，工具不可用不启动替代进程",
+        "创建回执 starting 与实际运行核验分开，不自动重放未知创建",
+        "职责、目标、完成条件和计划使用当前受支持字段",
+        "configure 仅支持 role、goal、responsibilities、completionCriteria；名称及 hooks 只能创建时设置",
+        "用户中止、恢复授权、无进展与未知投递保护保留",
+        "主会话执行实际业务、退出停止 Guard，查看终端关闭不停止 Guard"
+      ]
+    }
+  },
+  "limitations": [
+    "未运行单元测试或项目测试套件，未运行会连带测试的 npm run check",
+    "未调用模型验证自然语言自动选技和管理调用，21 个路由夹具仅作结构检查",
+    "未在用户真实工作会话中部署 Guard 或重新加载会话",
+    "未执行安装、提交、推送或发布；发现和打包证据针对当前源码",
+    "README 被并行重写覆盖了本次新增行，旧 README 检查和快照失效；最终交付范围排除 README，使用说明位于 pi/GUARDS.md"
+  ]
+}

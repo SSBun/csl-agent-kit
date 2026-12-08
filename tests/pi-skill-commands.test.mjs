@@ -34,7 +34,6 @@ test("registers nested skill commands without removed Matt Pocock skills", () =>
     "task-queue",
     "git-conflict",
     "tldr",
-    "agent-memory",
   ];
   const removedNames = [
     "domain-modeling",

@@ -9,13 +9,13 @@ import { pathToFileURL } from "node:url";
 import { resetCapabilitiesCache, setCapabilities, visibleWidth } from "@earendil-works/pi-tui";
 
 const require = createRequire(import.meta.url);
-const topics = require("../skills/meta/csl-tasks/shared/lib/topic-core.js");
-const taskCore = require("../skills/meta/csl-tasks/shared/lib/task-core.js");
+const topics = require("../skills/meta/task-core-lib/shared/lib/topic-core.js");
+const taskCore = require("../skills/meta/task-core-lib/shared/lib/task-core.js");
 import cslTaskOverlay from "../pi/extensions/csl-task-overlay.ts";
 
 test("panel and session focus follow an explicit Task root cutover", { concurrency: false }, async () => {
   const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-panel-cutover-"));
-  const migration = require("../skills/meta/csl-tasks/shared/scripts/migrate-task-storage.js");
+  const migration = require("../skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js");
   mkdirSync(path.join(cwd, ".csl-agent-kit/migrations"), { recursive: true });
   taskCore.createTask(cwd, { id: "sample", title: "Migration task", kind: "task", targets: ["T1: Preserve focus"] });
   const { handlers, tools, entries } = installFakeExtension();
@@ -61,7 +61,7 @@ test("storage drift cannot escape widget rendering or timer refresh", { concurre
     notify() {},
   } };
   const { handlers } = installFakeExtension();
-  const storage = require("../skills/meta/csl-tasks/shared/lib/task-storage.js");
+  const storage = require("../skills/meta/task-core-lib/shared/lib/task-storage.js");
   const originalLayout = storage.layout;
   setCapabilities({ images: null, trueColor: true, hyperlinks: true });
   try {
@@ -106,9 +106,23 @@ function installFakeExtension() {
   const commands = new Map();
   const tools = new Map();
   const entries = [];
+  let currentContext;
+  const listeners = new Map();
   cslTaskOverlay({
+    events: {
+      on(name, listener) {
+        if (!listeners.has(name)) listeners.set(name, new Set());
+        listeners.get(name).add(listener);
+        return () => listeners.get(name)?.delete(listener);
+      },
+      emit(name, data) {
+        // This harness checks the Task section. The SDK smoke covers composition.
+        if (name === "csl:panel:section" && data.id === "tasks") currentContext?.ui.setWidget("csl-panel", data.content);
+        for (const listener of listeners.get(name) || []) listener(data);
+      },
+    },
     on(name, handler) {
-      handlers.set(name, handler);
+      handlers.set(name, (event, ctx) => { currentContext = ctx; return handler(event, ctx); });
     },
     registerCommand(name, command) {
       commands.set(name, command);

@@ -5,17 +5,18 @@ description: Review a canonical task or supplied result once and return feedback
 
 # Task Review
 
-遵守[统一存储规范](../agent-migration/references/storage.md)及 owning Task 的存储过渡状态；审查证据与记录使用同一实际数据根。审查过程不执行迁移，也不改写不可变历史证据以适配新路径。
+Use the owning task's active storage root under the [storage contract](../agent-migration/references/storage.md). Review never migrates data or rewrites immutable evidence to fit a new path.
 
 Run one evidence-based review pass without changing the reviewed work. The owning task's main Agent self-checks first; the Reviewer independently looks for omissions and unsupported assumptions, not a predetermined verdict.
 
 ## Contract
 
-- Enter only from an explicit user review request or an explicit mandatory review dispatch from the owning `task` workflow. Never infer a pass solely from risk or task state.
+- Enter only from an explicit user review request or an explicit mandatory review dispatch from the owning `task-execute` workflow. Never infer a pass solely from risk or task state.
 - Return feedback only: no edits, task-state changes, report-file writes, remediation, re-review, or approval. The owning task handles every transition, fix, and later pass. It persists returned feedback under its Review Reports contract. This does not give the Reviewer write access.
 - Review any task state as its snapshot; explicit unfinished work is not a defect.
 - The owning Task classifies R0/R1/R2 before dispatch. R2 requires an independent pass; R0/R1 exemptions never suppress an explicit user review request. The Reviewer does not downgrade the task or rewrite its assessment.
-- Route explicitly requested Reviewer–Editor approval to `adversarial-review`, and whole-subject audits elsewhere.
+- A feedback-only pass never supplies independent approval. Return requests for an unavailable approval capability to the owner; do not substitute an ordinary review or load archived workflows.
+- The owner follows [Owner Review Loop](../task-execute/references/review-loop.md) for classification, persistence, remediation, and completion. This Skill owns only one pass.
 
 ## Workflow
 

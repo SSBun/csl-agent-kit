@@ -7,8 +7,8 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
-const core = require("../skills/meta/csl-tasks/shared/lib/task-core.js");
-const cli = path.resolve("skills/meta/csl-tasks/shared/scripts/csl-tasks.js");
+const core = require("../skills/meta/task-core-lib/shared/lib/task-core.js");
+const cli = path.resolve("skills/meta/task-core-lib/shared/scripts/csl-tasks.js");
 
 function workspace(t) {
   const root = mkdtempSync(path.join(os.tmpdir(), "csl-tasks-"));
@@ -283,7 +283,7 @@ test("finalize rejects snapshot drift at its terminal check without partial evid
 
 test("finalize retains Topic freshness and unfinished Queue child gates", (t) => {
   const root = workspace(t);
-  const topics = require("../skills/meta/csl-tasks/shared/lib/topic-core.js");
+  const topics = require("../skills/meta/task-core-lib/shared/lib/topic-core.js");
   const spec = { scope: "Shared scope", spec: "FR-1: Original contract", decisions: "", dependencies: [] };
   topics.createTopic(root, "contract", "Contract", spec);
   core.createTask(root, { id: "topic-task", title: "Topic task", targets: ["T1: Finish"] });
@@ -498,7 +498,7 @@ test("writes recheck original versions after staging and preserve external edits
 });
 
 test("finalize preserves concurrent task or index edits instead of overwriting them", (t) => {
-  const topics = require("../skills/meta/csl-tasks/shared/lib/topic-core.js");
+  const topics = require("../skills/meta/task-core-lib/shared/lib/topic-core.js");
   for (const [target, at] of [["task", 1], ["task", 2], ["index", 2]]) {
     const root = workspace(t);
     core.createTask(root, { id: "concurrent", title: "Concurrent", targets: ["T1: Finish"] });

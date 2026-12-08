@@ -9,7 +9,7 @@ Manage the existing shared confirmation preference, not a second settings store.
 
 ## Authority and commands
 
-Resolve paths from this Skill directory, not the user's working directory. Read [Confirmation Modes](../csl-tasks/shared/protocols/task-target-alignment.md) before applying mode semantics. Use the bundled [CLI](../csl-tasks/shared/scripts/task-mode.js); run it with `node` and an absolute path.
+Resolve paths from this Skill directory, not the user's working directory. Read [Confirmation Modes](../task-core-lib/shared/protocols/task-target-alignment.md) before applying mode semantics. Use the bundled [CLI](../task-core-lib/shared/scripts/task-mode.js); run it with `node` and an absolute path. Read [configuration details](references/configuration.md) when resolving setting paths, precedence, identity, or runtime refresh.
 
 ```text
 node <cli> show --workspace <actual-workspace> [--host <actual-host> --session <actual-session-id>]

@@ -41,9 +41,8 @@
 $ csl-agent-kit --help
 Usage:
   csl-agent-kit install [options]
-  csl-agent-kit memory <command> [options]
 
-Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
+Run "csl-agent-kit install --help" for details.
 ```
 
 ## 快速开始
@@ -105,7 +104,6 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 接手陌生仓库或定位故障 | `repo-map`, `bug-fix`, `git-conflict` | 从入口、调用关系和错误证据着手，理解项目或修复问题。 |
 | 让工作可以中断与接续 | `task`, `task-plan`, `task-queue` | 将目标、进展、证据和恢复信息保存在任务记录中。 |
 | 让多个任务遵循同一约定 | `topic`, `agent-rules`, `agent-sops` | 维护长期规格、持久规则和按场景加载的流程规范。 |
-| 保留跨任务知识 | `agent-memory` | 从用户级与项目级 Markdown 检索当前知识。Pi 可接入后台维护。 |
 | 检查与交付技能 | `task-review`, `skill-quality`, `commit-guard` | 审查结果、对技能包执行确定性检查，并防止临时审查说明进入提交。 |
 
 任务流程区分先规划、执行一个结果和管理多个结果。默认确认模式会在非平凡实施前展示目标。SOLO 在用户授权范围内减少框架内的重复确认。审查按实际风险分级。复杂或高风险结果需要独立审查，也需要宿主具备相应子 Agent 能力。
@@ -119,8 +117,8 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 理解与讲解 | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
 | 开发与协作 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | 任务与主题 | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| 规范与数据 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 图形与设计 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| 规范与数据 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
+| 图形与设计 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | 内部业务 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 面向知乎业务环境，需要相应工具、账号与权限。 |
 
 `code-inline-review` 仅在明确要求时添加临时源码审查说明。`archive` 保存当前 Pi 会话中指定范围的可见消息。`deliberate`、`adversarial-review`、`analyze-project`、`release` 和 `zhihu` 列在[归档目录](../../../deprecated/README.md)。`deliberate` 和 `adversarial-review` 的归档实现尚未进入 `main`。普通 `task-review` 保持可用。
@@ -142,14 +140,14 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 
 Session Guard 需要 Pi 加载 CSL Agent Kit 提供的 Guard 扩展。`/guard create` 创建具有独立 daemon、会话和计时器的 Guard，`/guard` 打开选择菜单。Guard 与任务及 Topic 共用面板，首版通过 Rex 查看终端。用法、生命周期与支持边界见 [Session Guard 指南](../../../pi/GUARDS.md)。
 
-用户数据根默认是 `~/.csl-agent-kit/`，可通过 `CSL_AGENT_KIT_HOME` 指定。项目级数据目标根是 `.csl-agent-kit/`。迁移旧工作区前，先核对实际读写方支持，再通过 `agent-migration` 显式迁移。Memory 旧格式库保持只读，升级需显式执行。Memory 不自动导入旧 Context/Lessons 或创建历史备份。
+用户数据根默认是 `~/.csl-agent-kit/`，可通过 `CSL_AGENT_KIT_HOME` 指定。项目级数据目标根是 `.csl-agent-kit/`。迁移旧工作区前，先核对实际读写方支持，再通过 `agent-migration` 显式迁移。
 
-详见[配置指南](../../../docs/guide.md)、[统一存储规范](../../../docs/storage.md)和 [Memory 文档](../../../docs/memory.md)。
+详见[配置指南](../../../docs/guide.md)和[统一存储规范](../../../docs/storage.md)。
 
 ## 支持范围与限制
 
 - 这是个人工具集，包含通用技能与内部业务技能。请选择适合自己的技能。
-- 不同宿主的上下文注入、命令和工具能力有差异。Pi 支持 Memory 会话后台维护。
+- 不同宿主的上下文注入、命令和工具能力有差异。
 - 更新后按宿主要求重载。已运行的会话可能仍使用缓存的技能或扩展。
 - 模型、图像生成、设计平台和内部业务等能力可能需要额外认证、服务或额度。安装本包不会提供这些权限。
 - 语言切换适用于项目 README。软件界面和专题文档的可用语言各有不同。
@@ -161,7 +159,6 @@ Session Guard 需要 Pi 加载 CSL Agent Kit 提供的 Guard 扩展。`/guard cr
 | --- | --- |
 | 选择安装方式、配置规则或使用 Pi 扩展 | [配置指南](../../../docs/guide.md) |
 | 理解数据位置与迁移边界 | [统一存储规范](../../../docs/storage.md) |
-| 检索知识、配置后台或升级旧 Memory | [Memory](../../../docs/memory.md) |
 | 管理长期主题及共享规格 | [Topic 契约](../../../skills/meta/topic/references/topic-contract.md) |
 | 创建或管理自动化 Hook | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [设计说明](../../../docs/rfcs/agent-hooks.md) |
 | 检查第三方技能源与上游更新 | [本仓库的第三方技能整合流程](../../../.agents/skills/integrate-third-skills/SKILL.md) |

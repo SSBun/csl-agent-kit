@@ -10,7 +10,7 @@ Operate this project-local suite without shared Skill distribution.
 ## Workspace Boundary
 
 1. Resolve the workspace with `git rev-parse --show-toplevel`.
-2. Read `<workspace>/evals/README.md`, `<workspace>/evals/task-target-alignment/README.md`, and the authoritative protocol at `<workspace>/skills/meta/csl-tasks/shared/protocols/task-target-alignment.md`.
+2. Read `<workspace>/evals/README.md`, `<workspace>/evals/task-target-alignment/README.md`, and the authoritative protocol at `<workspace>/skills/meta/task-core-lib/shared/protocols/task-target-alignment.md`.
 3. Treat `<workspace>/evals/` as canonical. The `.agents/skills/task-target-alignment-eval` entry is discovery-only and must remain a relative symlink to this package.
 4. Never copy this Skill into `<workspace>/skills/`, a global Skill directory, package manifests, or installer enumeration.
 

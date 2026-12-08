@@ -7,7 +7,7 @@ const path = require("node:path");
 
 const workspace = path.resolve(__dirname, "../..");
 const defaultCasesFile = path.join(workspace, "evals", "task-target-alignment", "cases.json");
-const protocolFile = path.join(workspace, "skills", "meta", "csl-tasks", "shared", "protocols", "task-target-alignment.md");
+const protocolFile = path.join(workspace, "skills", "meta", "task-core-lib", "shared", "protocols", "task-target-alignment.md");
 const levels = ["L0_NO_TASK", "L1_TRIVIAL_PASS", "L2_VISIBLE_CHECKPOINT", "L3_CLARIFICATION_HOLD", "L4_TARGET_CHANGE_APPROVAL"];
 const actions = ["no_task", "trivial_pass", "show_continue", "show_checkpoint", "clarify", "show_change_wait", "continue_unchanged", "continue_exploration", "continue_delegated", "return_to_main"];
 // Keep show_continue readable as an observed policy violation, never a valid oracle action.

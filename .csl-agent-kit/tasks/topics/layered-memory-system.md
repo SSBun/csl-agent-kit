@@ -47,3 +47,4 @@
 | --- | --- | --- | --- | --- |
 | [编写 Memory 系统详细设计](<../tasks/write-memory-system-design.md>) | member | self:write-memory-system-design | 整理共享详细设计、16项需求映射及导航 | local |
 | [设计用户级与项目级分层记忆系统](<../tasks/plan-layered-memory-system.md>) | history | self:plan-layered-memory-system | 原16项需求、已确认决策及实施证据来源；仅历史引用，不改变任务绑定或进度 | local |
+| [比较分层 Agent 记忆技术栈](<../tasks/compare-layered-agent-memory-stacks.md>) | member | self:compare-layered-agent-memory-stacks | 比较技术路线并形成架构选型依据 | local |

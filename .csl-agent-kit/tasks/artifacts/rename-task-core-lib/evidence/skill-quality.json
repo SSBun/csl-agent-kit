@@ -1,0 +1,382 @@
+[
+  {
+    "dir": "skills/meta/task-execute",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-execute",
+          "name": "task-execute",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 1808."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 1808,
+              "initialTokenLimit": 1000,
+              "skillLines": 67
+            },
+            "routing": {
+              "configured": true,
+              "cases": 20,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/task-plan",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-plan",
+          "name": "task-plan",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 1431."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 1431,
+              "initialTokenLimit": 1000,
+              "skillLines": 39
+            },
+            "routing": {
+              "configured": true,
+              "cases": 13,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/task-queue",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-queue",
+          "name": "task-queue",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 1943."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 1943,
+              "initialTokenLimit": 1000,
+              "skillLines": 50
+            },
+            "routing": {
+              "configured": true,
+              "cases": 12,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/task-topic",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-topic",
+          "name": "task-topic",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 2271."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 2271,
+              "initialTokenLimit": 1000,
+              "skillLines": 60
+            },
+            "routing": {
+              "configured": false,
+              "cases": 13,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/task-mode",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-mode",
+          "name": "task-mode",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 1354."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 1354,
+              "initialTokenLimit": 1000,
+              "skillLines": 34
+            },
+            "routing": {
+              "configured": false,
+              "cases": 12,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/agent-hooks",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-hooks",
+          "name": "agent-hooks",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 2090."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 2090,
+              "initialTokenLimit": 1000,
+              "skillLines": 71
+            },
+            "routing": {
+              "configured": true,
+              "cases": 11,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/agent-migration",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "pass",
+      "summary": {
+        "pass": 1,
+        "warning": 0,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-migration",
+          "name": "agent-migration",
+          "status": "pass",
+          "failures": [],
+          "warnings": [],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 893,
+              "initialTokenLimit": 1000,
+              "skillLines": 56
+            },
+            "routing": {
+              "configured": false,
+              "cases": 22,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/agent-sops",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-sops",
+          "name": "agent-sops",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 2238."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 2238,
+              "initialTokenLimit": 1000,
+              "skillLines": 142
+            },
+            "routing": {
+              "configured": false,
+              "cases": 0,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "skills/meta/archive",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "pass",
+      "summary": {
+        "pass": 1,
+        "warning": 0,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/archive",
+          "name": "archive",
+          "status": "pass",
+          "failures": [],
+          "warnings": [],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 803,
+              "initialTokenLimit": 1000,
+              "skillLines": 57
+            },
+            "routing": {
+              "configured": true,
+              "cases": 16,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dir": "evals/skills/task-target-alignment-eval",
+    "exit": 0,
+    "report": {
+      "ok": true,
+      "status": "warning",
+      "summary": {
+        "pass": 0,
+        "warning": 1,
+        "failure": 0
+      },
+      "packages": [
+        {
+          "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/evals/skills/task-target-alignment-eval",
+          "name": "task-target-alignment-eval",
+          "status": "warning",
+          "failures": [],
+          "warnings": [
+            {
+              "code": "context-budget",
+              "message": "Estimated initial-load tokens exceed the 1000-token budget: 1560."
+            }
+          ],
+          "stats": {
+            "context": {
+              "estimatedInitialLoadTokens": 1560,
+              "initialTokenLimit": 1000,
+              "skillLines": 57
+            },
+            "routing": {
+              "configured": false,
+              "cases": 0,
+              "misfires": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+]

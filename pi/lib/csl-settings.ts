@@ -14,7 +14,7 @@ export interface TaskModeState {
 	paths: Record<TaskModeScope, string | null>;
 }
 const require = createRequire(import.meta.url);
-const taskModesPath = require.resolve("../../skills/meta/csl-tasks/shared/lib/task-mode.js");
+const taskModesPath = require.resolve("../../skills/meta/task-core-lib/shared/lib/task-mode.js");
 // Pi reloads this TS module, but native createRequire keeps its own CommonJS cache.
 // Evict only this direct, stateless dependency so /reload also picks up mode changes.
 delete require.cache[taskModesPath];

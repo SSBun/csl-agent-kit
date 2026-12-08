@@ -44,7 +44,7 @@ npx skills remove task-grill -g -a cursor -y
 
 Codex 与 Claude Code 在 `SessionStart` 注入相关上下文，Pi 在每轮重新构建；Cursor 当前不支持这套 Prompt 注入。内置 `inner:csl-agent-kit-contract` 默认启用，用于任务路由、目标对齐、验证等约定。Hook 可通过 Agent Hooks 管理，当前 CLI 子命令以其技能说明为准，不假设所有技能名称都有对应顶层 CLI 命令。
 
-Task 的计划、执行日志、验收证据和审查记录留在任务中；长期 Topic 保存共享规格；Memory 保存跨任务可复用的当前知识。Topic 关联不代表执行授权，完成成员任务也不会自动归档 Topic。
+Task 的计划、执行日志、验收证据和审查记录留在任务中。长期 Topic 保存共享规格。Topic 关联不代表执行授权，完成成员任务也不会自动归档 Topic。
 
 ## Pi 资源与命令
 
@@ -60,7 +60,7 @@ Task 的计划、执行日志、验收证据和审查记录留在任务中；长
 | `/quick <prompt>` | 用 `quick` 预设执行一次请求后恢复原模型。 |
 | `/fast status` / `/fast` | 查询或选择 OpenAI Codex 请求速度档位。 |
 
-初次安装或更新扩展后执行 `/reload`；这不会下载新版插件，也不能保证旧模块缓存全部刷新。Memory 格式升级涉及旧 writer 时，遵循 [Memory 文档](memory.md) 的退出与重启边界。
+初次安装或更新扩展后执行 `/reload`；这不会下载新版插件，也不能保证旧模块缓存全部刷新。
 
 ### 审查设置与确认偏好
 
@@ -136,8 +136,8 @@ node .agents/skills/integrate-third-skills/scripts/third-party-skills.js diff SK
 | 路径 | 职责 |
 | --- | --- |
 | `skills/` | 跨宿主共享技能及随包资源。 |
-| `skills/meta/csl-tasks/shared/` | 任务状态、证据与关联的共享核心。 |
-| `bin/` | npm CLI、Memory 运行时及其他命令实现。 |
+| `skills/meta/task-core-lib/shared/` | 任务状态、证据与关联的共享核心。 |
+| `bin/` | npm CLI 与其他命令实现。 |
 | `pi/` | Pi 扩展与辅助模块。 |
 | `.claude-plugin/`、`.cursor-plugin/`、`.codex-plugin/` | 各宿主插件清单。 |
 | `.agents/plugins/` | Codex 仓库市场入口。 |

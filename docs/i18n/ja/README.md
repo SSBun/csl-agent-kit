@@ -41,9 +41,8 @@ task-plan を使って、この変更の実装計画を作ってください。�
 $ csl-agent-kit --help
 Usage:
   csl-agent-kit install [options]
-  csl-agent-kit memory <command> [options]
 
-Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.
+Run "csl-agent-kit install --help" for details.
 ```
 
 ## クイックスタート
@@ -105,7 +104,6 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 初めてのリポジトリを調べる、障害を診断する | `repo-map`, `bug-fix`, `git-conflict` | エントリーポイント、呼び出し、エラーの証拠を起点に、コードを理解し、問題を修正します。 |
 | 作業を中断し、後で再開する | `task`, `task-plan`, `task-queue` | 目標、進捗、証拠、再開に必要な情報をタスク記録に残します。 |
 | 複数のタスクに共通の要件を適用する | `topic`, `agent-rules`, `agent-sops` | 長期にわたる仕様、永続的なルール、場面ごとの手順を維持します。 |
-| タスク間で知識を再利用する | `agent-memory` | ユーザーやプロジェクトの Markdown から現在の知識を参照します。Pi ではバックグラウンドで保守できます。 |
 | スキルを確認して提供する | `task-review`, `skill-quality`, `commit-guard` | 結果をレビューし、スキルパッケージを決定的なチェックで検証します。一時的なレビュー注釈がコミットに入ることも防げます。 |
 
 タスクには、計画の作成、単一の成果の実行、複数の成果の調整という用途があります。既定の確認モードでは、実質的な実装の前に目標を提示します。SOLO はユーザーが許可した範囲で、ワークフロー上の繰り返しの確認を減らします。レビューはリスクに応じて行います。複雑な作業やリスクの高い作業には、独立したレビューとサブエージェントに対応したホストが必要です。
@@ -119,8 +117,8 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 理解と解説 | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
 | 開発と協業 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | タスクとトピック | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| ルールとデータ | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 画像とデザイン | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| ルールとデータ | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
+| 画像とデザイン | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | 社内業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 知乎の業務環境向けです。対応するツール、アカウント、権限が必要です。 |
 
 `code-inline-review` は明示的な依頼があった場合にだけ、一時的なソースレビュー注釈を追加します。`archive` は現在の Pi セッションで選んだ範囲の表示メッセージを保存します。`deliberate`、`adversarial-review`、`analyze-project`、`release`、`zhihu` は[アーカイブ](../../../deprecated/README.md)に掲載しています。`deliberate` と `adversarial-review` のアーカイブ版は、まだ `main` に含まれていません。通常の `task-review` は利用できます。
@@ -142,14 +140,14 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 
 Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を読み込んでください。 `/guard create` で独自のデーモン、セッション、タイマーを持つ Guard を起動し、`/guard` で選択メニューを開きます。Guard はタスクやトピックとパネルを共有します。初版は Rex で端末を表示します。使い方、ライフサイクル、対応範囲は [Session Guard ガイド](../../../pi/GUARDS.md)を参照してください。
 
-ユーザーデータの既定の場所は `~/.csl-agent-kit/` です。`CSL_AGENT_KIT_HOME` で変更できます。プロジェクトデータの配置先は `.csl-agent-kit/` です。古いワークスペースのデータを移す前に、インストール済みの読み書き機能が対応しているかを確認し、`agent-migration` で明示的に移行します。旧形式の Memory は読み取り専用で、明示的なアップグレードが必要です。旧 Context/Lessons の取り込みや履歴バックアップの作成は自動では行いません。
+ユーザーデータの既定の場所は `~/.csl-agent-kit/` です。`CSL_AGENT_KIT_HOME` で変更できます。プロジェクトデータの配置先は `.csl-agent-kit/` です。古いワークスペースのデータを移す前に、インストール済みの読み書き機能が対応しているかを確認し、`agent-migration` で明示的に移行します。
 
-詳細は[設定ガイド](../../../docs/guide.md)、[ストレージ仕様](../../../docs/storage.md)、[Memory ドキュメント](../../../docs/memory.md)を参照してください。
+詳細は[設定ガイド](../../../docs/guide.md)と[ストレージ仕様](../../../docs/storage.md)を参照してください。
 
 ## 対応範囲と制限
 
 - 汎用スキルと社内業務向けスキルを含む個人用ツールキットです。作業に合うものを選んでください。
-- コンテキスト注入、コマンド、ツールの対応状況はホストによって異なります。セッションの Memory は Pi でバックグラウンド保守に対応しています。
+- コンテキスト注入、コマンド、ツールの対応状況はホストによって異なります。
 - 更新後はホストの手順に従って再読み込みしてください。実行中のセッションはキャッシュ済みのスキルや拡張機能を使い続けることがあります。
 - モデル、画像生成、デザイン基盤、社内業務には、別途認証情報、サービス、利用枠が必要な場合があります。インストールだけではアクセス権は付与されません。
 - 言語の切り替えはプロジェクトの README に適用されます。画面やリファレンス文書の対応言語はそれぞれ異なります。
@@ -161,7 +159,6 @@ Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を�
 | --- | --- |
 | インストール方法を選ぶ、ルールを設定する、Pi 拡張機能を使う | [設定ガイド](../../../docs/guide.md) |
 | データの保存場所と移行の制約を理解する | [ストレージ仕様](../../../docs/storage.md) |
-| 知識を探す、保守を設定する、旧形式の Memory を更新する | [Memory](../../../docs/memory.md) |
 | 長期トピックと共通仕様を管理する | [Topic の仕様](../../../skills/meta/topic/references/topic-contract.md) |
 | 自動化フックを作る、管理する | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [設計ノート](../../../docs/rfcs/agent-hooks.md) |
 | サードパーティ製スキルの出所と上流の変更を確認する | [サードパーティ製スキルの取り込み手順](../../../.agents/skills/integrate-third-skills/SKILL.md) |

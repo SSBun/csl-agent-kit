@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "change-guard-command-shortcut",
+  "files": [
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "ea330ce618a9d632d7dd8f84452209e0a8fa92236a4af53dc8759a9e54437724",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "099e176496231cbce3da6017be958734151676cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "099e176496231cbce3da6017be958734151676cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "6e48abab375a687bf719be08803266acc417d9ed732164daf5918b6d87edce53",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

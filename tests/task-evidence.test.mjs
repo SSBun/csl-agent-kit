@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
-const { prepareSnapshot, verifySnapshot, isSnapshotReference } = require("../skills/meta/csl-tasks/shared/lib/task-evidence.js");
+const { prepareSnapshot, verifySnapshot, isSnapshotReference } = require("../skills/meta/task-core-lib/shared/lib/task-evidence.js");
 
 function workspace(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "csl-evidence-"));

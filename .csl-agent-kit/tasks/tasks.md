@@ -1,6 +1,107 @@
 # 任务索引
 
+- [让 Guard 在目标运行时按计时执行观察轮次](tasks/guard-timer-observes-running-target.md) — Cancelled (2026-12-08 21:55)
+
+- [从 Guard 会话手动向空闲目标派发指令](tasks/manually-dispatch-guard-instruction.md) — Completed (2026-12-08 21:08)
+
+- [解释 Pi Guard 与目标会话的监督循环](tasks/explain-guard-target-loop.md) — Completed (2026-12-08 19:33)
+
+- [查明 Guard 重启后的历史读取超时](tasks/diagnose-guard-history-timeout.md) — Completed (2026-12-08 18:58)
+
+- [查明 Guard 收到指令后停止监督的原因](tasks/diagnose-guard-needs-attention.md) — Completed (2026-12-08 17:19)
+
+- [简化 Guard 创建并在会话内配置监督](tasks/configure-guard-in-chat.md) — Completed (2026-12-08 19:04)
+
+- [为 Pi Guard 显示子命令提示](tasks/show-guard-subcommands.md) — Completed (2026-12-08 15:57)
+
+- [完整移除 CSL Agent Kit 旧记忆系统](tasks/remove-csl-agent-memory.md) — Completed (2026-12-08 15:09)
+
+- [比较分层 Agent 记忆技术栈](tasks/compare-layered-agent-memory-stacks.md) — Completed (2026-12-08 14:02)
+
+- [新增 Pi 内 Guard 会话命令](tasks/add-pi-guard-session-command.md) — Completed (2026-12-08 14:47)
+
+- [精简 agent-sops 入口并提取维护指南](tasks/optimize-agent-sops-entry.md) — Completed (2026-12-08 12:42)
+
+- [分析 agent-sops 入口精简与核心概念](tasks/analyze-agent-sops-entry.md) — Completed (2026-12-08 11:32)
+
+- [扩写 Concept Metro 长篇技术文章](tasks/expand-concept-metro-technical-article.md) — Completed (2026-12-08 11:34)
+
+- [建立海洋应用图标家族全局 SOP](tasks/marine-icon-family-sop.md) — Blocked (2026-12-08 14:11)
+
+- [将应用图标 Skill 迁移为内置 SOP](tasks/migrate-app-icon-sop.md) — Completed (2026-12-08 11:25)
+
+- [新增 Guard 状态栏入口与会话内部署](tasks/add-guard-status-bar-entry.md) — Completed (2026-12-08 13:24)
+
+- [将 Guard 快捷键改为 Command Shift G](tasks/change-guard-command-shortcut.md) — Completed (2026-12-08 10:43)
+
+- [支持 Guard 会话内暂停停止和重启](tasks/enable-guard-session-lifecycle-controls.md) — Completed (2026-12-07 20:52)
+
+- [支持在 Guard 对话中更新自身职责](tasks/enable-guard-chat-responsibility-updates.md) — Completed (2026-12-07 19:23)
+
 - [将所有内置技能统一为简洁清晰的英文](tasks/standardize-built-in-skill-english.md) — Completed (2026-12-07 21:18)
+
+- [复核全部 Task 与 Agent 技能的英文覆盖](tasks/audit-task-agent-skill-language.md) — Completed (2026-12-07 18:49)
+
+- [将 Task 共享运行层改名为 task-core-lib](tasks/rename-task-core-lib.md) — Completed (2026-12-07 18:32)
+
+- [修复 Codex Hook 配置与 CI 契约冲突](tasks/fix-codex-hooks-ci-contract.md) — Completed (2026-12-07 18:43)
+
+- [分析 GitHub Actions 47792641414 失败原因](tasks/diagnose-ci-47792641414.md) — Completed (2026-12-07 18:08)
+
+- [交付十种语言的项目 README](tasks/localize-project-readme.md) — Completed (2026-12-07 18:07)
+
+- [新增 Agent Guard 自然语言技能入口](tasks/create-agent-guard-skill.md) — Completed (2026-12-07 18:08)
+
+- [推送 README 改动](tasks/push-readme-changes.md) — Completed (2026-12-07 17:42)
+
+- [删除 README 第三第四组徽章](tasks/trim-readme-badge-groups.md) — Completed (2026-12-07 16:29)
+
+- [完善 README 项目徽章](tasks/expand-readme-badges.md) — Completed (2026-12-07 15:53)
+
+- [精简 Task 主技能并统一英文的优化方案](tasks/optimize-task-skill-context.md) — Completed (2026-12-07 17:01)
+
+- [按照 GitHub README SOP 重构项目 README](tasks/refactor-github-readme.md) — Completed (2026-12-07 15:50)
+
+- [实现 Pi Session Guard 与统一监控面板](tasks/implement-pi-session-guard.md) — Completed (2026-12-07 16:50)
+
+- [为 MyWiki Concept Metro 文章补充图解](tasks/illustrate-concept-metro-article.md) — Completed (2026-12-07 15:13)
+
+- [将 Concept Metro 文章保存到 MyWiki](tasks/save-concept-metro-mywiki.md) — Completed (2026-12-07 13:23)
+
+- [撰写 Concept Metro 方法介绍文章](tasks/introduce-concept-metro-article.md) — Completed (2026-12-07 12:59)
+
+- [将默认 DeepSeek Flash 思考级别设为 low](tasks/default-deepseek-flash-low.md) — Completed (2026-12-04 09:59)
+
+- [检查 Memory 临时停用方式与影响](tasks/investigate-disable-memory.md) — Completed (2026-12-03 15:24)
+
+- [拆分公共与个人使用组件](tasks/separate-public-personal-components.md) — Completed (2026-12-03 14:54)
+
+- [将概念地铁改为内置 SOP](tasks/migrate-concept-metro-to-sop.md) — Completed (2026-12-03 14:49)
+
+- [比较概念地铁的 Skill 与 SOP 定位](tasks/compare-concept-metro-skill-sop.md) — Completed (2026-12-03 14:42)
+
+- [停用并归档 deliberate 和 adversarial-review](tasks/archive-deliberate-adversarial-review.md) — Completed (2026-12-03 14:46)
+
+- [创建概念地铁技能](tasks/create-concept-metro.md) — Completed (2026-12-03 14:36)
+
+- [统一项目 SOP 存储目录](tasks/migrate-project-sop-directory.md) — Completed (2026-12-01 16:17)
+
+- [为 Task Target 渲染增加标准样例与字面转义拦截](tasks/harden-ansi-render-guidance.md) — Completed (2026-11-30 18:21)
+
+- [压缩 Memory Agent 输出](tasks/compact-memory-agent-output.md) — Completed (2026-11-24 14:31)
+
+- [分析 Memory 批次失败原因](tasks/analyze-memory-task-failures.md) — Completed (2026-11-24 14:15)
+
+- [修复记忆作用域路径重合](tasks/fix-memory-scope-collision.md) — Completed (2026-11-24 14:11)
+
+- [提高当前项目的 Autojump 优先级](tasks/prioritize-autojump-csl-agent-kit.md) — Completed (2026-11-23 15:25)
+
+- [让 Pi 底栏 Memory 标签整段可点击](tasks/pi-memory-full-label-link.md) — Completed (2026-11-19 16:32)
+
+- [为 Pi 底栏 Git 状态添加 Fork 超链接](tasks/pi-git-status-command-click.md) — Completed (2026-11-19 15:58)
+
+- [Pi Git 状态计数与客户端入口](tasks/pi-git-status-client-link.md) — Completed (2026-11-19 15:42)
+
 - [统一新增操作规则的英文格式](tasks/english-execution-evidence-rules.md) — Completed (2026-11-19 14:57)
 
 - [提示迁移旧路径 Agent Rules](tasks/warn-legacy-agent-rules.md) — Completed (2026-11-19 14:55)

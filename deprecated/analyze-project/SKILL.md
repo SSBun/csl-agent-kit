@@ -1,9 +1,13 @@
 ---
 name: analyze-project
+metadata:
+  internal: true
 description: Analyze one Git project or component and write one systematic, source-backed current-state report under docs/analysis/. Use for durable project maps, component maps, responsibility and functional-module models, core working flows, or architecture understanding needed for continued development. Exclude quick orientation, one-off implementation questions, audits, change plans, PR review, exhaustive inventories, and general courses.
 ---
 
 # Analyze Project
+
+本技能已停用，仅保留归档内容；不得作为活动技能加载或执行。
 
 Build one reusable current-state model for one Git project or component; never modify source.
 

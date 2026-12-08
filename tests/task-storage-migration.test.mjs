@@ -5,11 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const core = require('../skills/meta/csl-tasks/shared/lib/task-core.js');
-const storage = require('../skills/meta/csl-tasks/shared/lib/task-storage.js');
-const migration = require('../skills/meta/csl-tasks/shared/scripts/migrate-task-storage.js');
-const evidence = require('../skills/meta/csl-tasks/shared/lib/task-evidence.js');
-const topics = require('../skills/meta/csl-tasks/shared/lib/topic-core.js');
+const core = require('../skills/meta/task-core-lib/shared/lib/task-core.js');
+const storage = require('../skills/meta/task-core-lib/shared/lib/task-storage.js');
+const migration = require('../skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js');
+const evidence = require('../skills/meta/task-core-lib/shared/lib/task-evidence.js');
+const topics = require('../skills/meta/task-core-lib/shared/lib/topic-core.js');
 
 function fixture(t) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'csl-storage-')));

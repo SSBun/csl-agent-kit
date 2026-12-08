@@ -1,44 +1,26 @@
 ---
 name: agent-migration
-description: Migrate Memory format and CSL Agent Kit storage when explicitly invoked. By default, execute both branches for the current workspace after checking the latest Memory structure and runtime support. Also supports explicit inventory, single-branch migration, conflict recovery, and interruption recovery. Excludes ordinary startup, routine maintenance, unrelated skills, and host settings.
+description: Migrate old CSL Agent Kit data to the unified storage root. Use for explicit project or user storage migration, inventory, conflict handling, and interruption recovery. Excludes ordinary startup, source files, and host settings.
 ---
 
 # Agent Migration
 
-Coordinate storage-path and Memory-format migration for old projects or user data. Activate an owning Task and follow its alignment protocol. Old paths, old versions, or detector results do not authorize migration.
+Coordinate storage-path migration for old projects or user data. Activate an owning Task and follow its alignment protocol. Old paths, old versions, or detector results do not authorize migration.
 
-## Default Execution and Scope
+## Scope and Preflight
 
-An explicit invocation, including a bare invocation, selects both branches for the current workspace unless the user limits the request:
+An explicit invocation selects eligible directory migration for the current workspace. Follow an explicit category, user-scope, or read-only limit. A bare invocation does not include user data or other workspaces. Complete eligible migration after alignment. Stop at the preview when the user requests a preview only.
 
-- Memory system migration.
-- `.csl-agent-kit` directory migration.
+Read the [storage contract](references/storage.md) before any write. Check the actual source, target, readers, and writers. Report each item as needing migration, ready, inapplicable, conflicting, or blocked. For the complete Task tree, also read [Task root migration](references/task-storage-migration.md) and use its verified handoff. Preserve historical identities.
 
-Keep one owning Task for this combined result. After required Task alignment, preflight and execute each applicable ready branch. Do not stop at inventory, a plan, or dry-run. Do not ask again which branch to execute.
-
-Explicit limits take precedence. A read-only request permits no writes. A directory-only or Memory-only request does not authorize the other branch. Another workspace or user scope stays limited to that selected scope.
-
-Loading this Skill, ordinary startup, or detecting old data is not explicit invocation. Do not start migration from those events. Honor a user request to inspect and stop.
-
-## Preflight and Branches
-
-Before any migration write, complete the [Memory target preflight](references/memory-migration.md#check-the-latest-target-structure). Read the latest available authoritative specification. Check store, entry, and index versions, scope layout, and installed upgrader/reader/writer support. Then inventory actual data. Do not infer the latest format from historical versions or directory names here.
-
-Directory-only work still checks Memory source and recovery dependencies. It does not authorize Memory upgrade. Block affected items when dependencies cannot be verified.
-
-Report each item as needing migration, ready, inapplicable, conflicting, or blocked. Do not combine both branches into one completion flag.
-
-- **Directory paths:** Read the [storage contract](references/storage.md). Follow the process below. Existing target files do not prove reader/writer cutover. For the complete Task tree, also read [Task root migration](references/task-storage-migration.md). Use its verified handoff mechanism. Do not edit historical identities manually.
-- **Memory system:** Follow [Memory migration](references/memory-migration.md). Use the current upgrader for supported old knowledge, format conversion, and the selected scope's index. Do not copy a second library yourself.
-- **Combined work:** Check branch dependencies first. Memory conversion keeps current content only. It imports no old sources automatically and creates no backups or history. Generic directory migration retains its separate safeguards. Do not use them to preserve forbidden Memory history or recovery material. Verify already-current branches without migrating them. Complete unaffected work when another branch is blocked, but report partial completion.
+Existing files from the retired Memory system stay where they are. Exclude their directories from the migration manifest. A request to convert a legacy Memory library has no supported conversion path in this Skill.
 
 ## Boundaries
 
 - The project target is `<workspace>/.csl-agent-kit/`. The user root is `$CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`. Project work does not authorize user or other-project changes.
 - Migrate only verified Kit-owned content. Do not move the whole `.agents/` tree, Skill source, host discovery entries, third-party content, or files with uncertain ownership.
-- This Skill coordinates work. It does not provide a generic directory migration CLI. For Memory, use the verified current-content converter. Preserve scope, locks, current hashes, and knowledge. Do not create history or recovery mechanisms.
-- Generic backup and rollback rules below do not apply to Memory current-content conversion.
-- Loading this Skill does not authorize installing or starting Hooks, or repeating a host's completed Memory upgrade. Preserve Task gates, user pauses, and conflict decisions. Check other workspaces before shared-service operations.
+- This Skill coordinates the migration. Follow each component's supported migration procedure.
+- Loading this Skill does not authorize installing or starting Hooks. Preserve Task gates, user pauses, and conflict decisions.
 
 ## Directory Migration
 
@@ -62,10 +44,8 @@ Complete only when every approved item is migrated and verified, without unresol
 
 Report migrated, unmigrated, and retained items with reasons, evidence, and unperformed checks. Partial migration does not complete the whole Task.
 
-Memory uses its own acceptance criteria, not the directory branch's old-source cleanup. Combined work reports each branch and its unresolved items. Success in one branch does not prove the other.
-
 ## Maintainer Validation
 
-Run skill-quality after package changes. [Trigger cases](evals/trigger_cases.json) define routing. [Migration cases](evals/migration_cases.json) define default execution, preflight, and limited-scope expectations. Neither proves real migration safety or model behavior.
+Run skill-quality after package changes. [Trigger cases](evals/trigger_cases.json) define routing. [Migration cases](evals/migration_cases.json) cover execution, preflight, and limited scope. Neither proves real migration safety or model behavior.
 
 Keep storage contracts, Task consumers, and host registrations consistent. Do not present static checks as actual migration verification.
