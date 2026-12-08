@@ -6,11 +6,11 @@ The manifest is the only file input for one creation plan and must not contain a
 
 ```json
 {
-  "title": "收藏面板修复",
+  "title": "Collection panel fix",
   "workItem": "https://one.in.zhihu.com/task/detail/854385",
-  "description": "可选的主 MR 描述",
-  "changeDescription": "修复收藏面板不可选择的问题",
-  "testDescription": "收藏、取消收藏与回归测试通过",
+  "description": "Optional main MR description",
+  "changeDescription": "Fix collection panel selection",
+  "testDescription": "Collection, removal, and regression checks passed",
   "platform": "ios",
   "shellBranch": "dev",
   "shellRepo": "zhihu/osee2unified",
@@ -77,7 +77,7 @@ Authentication sources are checked in this order:
    export YUNXIAO_TOKEN='Bearer …'
    ```
 
-2. When the environment variable is absent, use `classic-level` to open a temporary read-only copy of Local Storage LevelDB from local Chrome/Chromium `Default` and `Profile N` profiles. Read the exact `one.in.zhihu.com/token` record and select a valid candidate through a One GET request.
+2. When the environment variable is absent, use `classic-level` to open a temporary read-only Local Storage LevelDB copy. Supported sources include local Chrome/Chromium `Default` and `Profile N` profiles. Read the exact `one.in.zhihu.com/token` record and select a valid candidate through a One GET request.
 
 The environment variable may omit the `Bearer ` prefix. Never place a real token in chat, a manifest, shell arguments, task records, or persistent logs. The script does not print or persist tokens, modify Chrome data, or pass a token to Git subprocesses. It deletes the temporary database copy immediately after reading it. If the dependency is missing, run `npm install` in the Skill repository or set the environment variable explicitly.
 
@@ -93,7 +93,7 @@ The create phase runs in this order:
 6. Mark self-test on each new MR and, when QA is provided, submit the QA check.
 7. When at least two single-repository MRs succeed and no existing-MR race occurs, call `POST /api/v1/app_releases` to create the union MR.
 
-If a race after preflight still makes the server return business code `11107`, the script reads the existing MR, returns `partial`, and does not sync its checks or create a union MR. No other failed write request is retried automatically.
+If a post-preflight race returns business code `11107`, the script reads the existing MR and returns `partial`. In that case, it neither syncs checks nor creates a union MR. No other failed write request is retried automatically.
 
 ## Output and Exit Codes
 

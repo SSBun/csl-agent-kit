@@ -9,7 +9,7 @@ Manage unconditional Agent behavior rules loaded at session start.
 
 ## Storage and loading
 
-遵守[统一存储规范](../agent-migration/references/storage.md)的目标布局与过渡门禁。当前注入器只读取项目的 `.csl-agent-kit/agent-rules.md`，不回退读取 `.agents/agent-rules.md`。新增和更新规则只写新路径；发现旧文件时，先按 `agent-migration` 核对并显式迁移，禁止双写或把未迁移的规则报告为已加载。
+Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. The injector reads only project `.csl-agent-kit/agent-rules.md`, without fallback to `.agents/agent-rules.md`. Write new or updated rules only to the new path. For old files, verify and explicitly migrate through `agent-migration` first. Never dual-write or describe unmigrated rules as loaded.
 
 | Scope | Path | Purpose |
 |---|---|---|

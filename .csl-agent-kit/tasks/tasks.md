@@ -1,5 +1,6 @@
 # 任务索引
 
+- [将所有内置技能统一为简洁清晰的英文](tasks/standardize-built-in-skill-english.md) — Completed (2026-12-07 21:18)
 - [统一新增操作规则的英文格式](tasks/english-execution-evidence-rules.md) — Completed (2026-11-19 14:57)
 
 - [提示迁移旧路径 Agent Rules](tasks/warn-legacy-agent-rules.md) — Completed (2026-11-19 14:55)

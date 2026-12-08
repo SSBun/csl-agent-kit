@@ -2,7 +2,7 @@
 schema: agent-hooks/v1
 event: before-tool
 action: run-script
-description: commit-guard 的审查标记规则；阻止 Agent 提交暂存内容中的临时说明，工作区可保留说明。
+description: Enforce commit-guard review-marker rules. Block temporary notes in staged content while permitting working-tree notes.
 enabled: true
 script: check-code-review-commit.js
 timeout: 30

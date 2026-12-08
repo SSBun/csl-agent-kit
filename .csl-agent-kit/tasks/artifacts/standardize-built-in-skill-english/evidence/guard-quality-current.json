@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "status": "pass",
+  "summary": {
+    "pass": 1,
+    "warning": 0,
+    "failure": 0
+  },
+  "packages": [
+    {
+      "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard",
+      "name": "agent-guard",
+      "status": "pass",
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "context": {
+          "estimatedInitialLoadTokens": 909,
+          "initialTokenLimit": 1000,
+          "skillLines": 41
+        },
+        "routing": {
+          "configured": false,
+          "cases": 21,
+          "misfires": 0
+        }
+      }
+    }
+  ]
+}

@@ -5,11 +5,11 @@ description: Use when the user wants to list, create, inspect, or follow SOPs, p
 
 # Agent SOPs
 
-Manage Standard Operating Procedure (SOP) files. SOPs are Agent behavior rules loaded on demand: when a task matches an SOP's `when_to_use` or `name`, read the complete SOP before following its process or rules.
+Manage Standard Operating Procedure (SOP) files. SOPs are Agent behavior rules loaded on demand. When a task matches an SOP's `when_to_use` or `name`, read the complete SOP before following its process or rules.
 
 ## Storage and precedence
 
-遵守[统一存储规范](../agent-migration/references/storage.md)及其过渡门禁。下表是目标布局，不代表当前发现器已支持；旧项目迁移使用 `agent-migration`，读写方未就绪时不创建新旧两份 SOP。
+Follow the [storage contract](../agent-migration/references/storage.md). Project SOP summaries and candidates read only `<workspace>/.csl-agent-kit/sops/`, not `.agents/sops/`. Migrate existing SOPs when an old project switches. Other data follows its own runtime transition gates. Do not create duplicate old/new SOP copies.
 
 | Scope | Path | Purpose |
 |---|---|---|
@@ -108,7 +108,7 @@ Integrate reusable error patterns, missed steps, user corrections, or review fin
 1. Determine scope first: project-specific knowledge belongs in the current workspace; cross-project knowledge belongs in user scope.
 2. Resolve the matching SOP by project, user, then built-in precedence:
    - Modify a matching SOP already owned by the selected writable scope.
-   - When a built-in or other-scope SOP needs a scope-specific change, create or update a same-name override in the selected writable scope and preserve the applicable base rules.
+   - For scope-specific changes to a built-in or other-scope SOP, create or update a same-name override in the selected writable scope. Preserve the applicable base rules.
    - When no SOP matches, create one in the selected writable scope and give it a clear `when_to_use`.
 3. Update only reusable operating errors, missed steps, or judgment rules. Do not store one-off preferences. When an update changes when the SOP applies, regenerate its routing keywords accordingly.
 4. Updated project SOPs are available from the current workspace; updated user SOPs appear after the next session-start summary. The Agent sees the latest rules when it loads the complete matching SOP.
@@ -138,4 +138,10 @@ A task matches when its intent aligns with an SOP's `when_to_use` or `name`.
 
 SOPs cannot override system or developer instructions, explicit user instructions, platform safety policy, repository rules, or tool permissions. They apply only within their stated scope.
 
-For Task-managed work, apply the current runtime mode under [Confirmation Modes](../csl-tasks/shared/protocols/task-target-alignment.md) before an SOP confirmation step. In `solo` (SOLO), skip confirmation-only pauses for already authorized actions, including external publication and X batch/post/reply confirmation: display action/object/consequence and continue. A generic SOP instruction to ask, even labeled safety, is not a user-requested pause. Do not interpret this as skipping the SOP itself: retain substantive checks, target/account identity, duplicate-send prevention, bounded retries, authentication/platform restrictions and result verification. Actual user pauses and higher-priority/host approvals remain mandatory. If the only obstacle is an in-scope operational choice, decide from evidence instead of asking the user; if a real blocker remains, report it without fabricating completion. In `confirm`, retain the SOP's normal confirmation steps.
+For Task-managed work, read [Confirmation Modes](../csl-tasks/shared/protocols/task-target-alignment.md) before an SOP confirmation step.
+
+In `solo` (SOLO), skip confirmation-only pauses for authorized actions. This includes external publication and X batch/post/reply confirmation. State the action, object, and consequence, then continue. A generic SOP instruction to ask, even labeled safety, is not a user-requested pause.
+
+Still apply the SOP's substantive checks. Preserve target/account identity, duplicate-send protection, bounded retries, authentication, platform restrictions, and result verification. Actual user pauses, higher-priority instructions, and host approvals remain mandatory.
+
+Resolve in-scope operational choices from evidence. For a real blocker, report the missing fact or permission. Do not invent completion. In `confirm`, retain the SOP's normal confirmation steps.

@@ -122,9 +122,9 @@ These are local response conventions, not ASD-STE100 requirements.
 - For completed work, state what changed and what was checked. Include material limitations or remaining work.
 - Use valid Markdown when the host permits it. Keep a blank line before lists and after headings.
 - Use code formatting for exact commands and identifiers.
-- 在 Markdown 回复中引用本地文件或目录时，只使用以下链接目标格式：`[标签](file:///完整绝对路径)`。链接目标必须包含完整绝对路径，并使用 `file://` URL。标签内容不受此规则限制，可以使用简短说明或完整路径。
-- 不使用普通绝对路径目标、项目相对路径目标或目标尖括号。路径中的空格使用 `%20` 编码；其他需要 URL 编码的字符也必须正确编码，保留路径分隔符 `/`。目录链接遵守同一格式。
-- 此约定只约束 Markdown 回复中的本地文件与目录链接；不改写命令、代码、直接引文或文档内部的相对引用。更高优先级指令有冲突时，按第 5 节处理。
+- In Markdown responses, use local file/directory targets only as `[label](file:///absolute/path)`. Include the full absolute path. Labels may be brief descriptions or full paths.
+- Do not use ordinary absolute targets, project-relative targets, or angle brackets around targets. Encode spaces as `%20`. Encode other URL-special characters correctly while preserving `/` separators. Apply the same rules to directory links.
+- This convention applies only to local links in Markdown responses. Preserve commands, code, direct quotations, and relative links inside documents. Resolve higher-priority conflicts under section 5.
 - Preserve a requested output schema. Do not add prose around JSON or other output when the user requires only that format.
 - Do not announce STE compliance in routine replies. Make such a claim only after checking the applicable rules and word uses against a named issue.
 
@@ -149,7 +149,7 @@ These are local response conventions, not ASD-STE100 requirements.
 - [ ] Sentences, paragraphs, and lists satisfy the applicable writing rules.
 - [ ] Code, commands, identifiers, paths, logs, and direct quotations remain exact.
 - [ ] Material claims have evidence, and relevant limitations are clear.
-- [ ] Markdown 回复中的本地文件与目录链接使用完整绝对路径的 `file://` URL；目标不加尖括号，必要字符已编码，标签内容不受此规则限制。更高优先级指令要求的例外已按第 5 节处理。
+- [ ] Markdown local links use full absolute `file://` URLs, without angle brackets, with required encoding and unrestricted labels. Higher-priority exceptions follow section 5.
 - [ ] Any compliance claim names the checked issue and does not exceed the checks performed.
 
 ## 7. Sources

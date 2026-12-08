@@ -12,71 +12,65 @@ do_not_use_when:
 alwaysApply: false
 ---
 
-# SOP: Swift API 命名审查
+# SOP: Swift API Naming Review
 
-## 1. 目的
+## 1. Purpose
 
-指导 agent 用一组判断规则审查 Swift API 是否清晰、符合调用点语义，并避免为了简短牺牲可读性。
+Review Swift APIs for clear meaning at call sites. Do not sacrifice readability for shorter names.
 
-## 2. 适用范围
+## 2. Scope
 
-适用：
+Apply to new or changed Swift declarations. Check methods, properties, argument labels, protocols, associated types, documentation comments, and overloads.
 
-- 新增或修改 Swift API declaration。
-- 审查方法、属性、参数标签、协议、关联类型、文档注释或重载设计。
+Exclude pure formatting, import order, file organization, and access-control style. Exclude concurrency models, error handling strategy, and performance details.
 
-不适用：
+## 3. Use
 
-- 纯格式化、import 排序、文件组织或访问控制风格。
-- 并发模型、错误处理策略、性能实现细节。
+1. Identify the changed API declarations.
+2. Find at least one real call site. If none exists, construct a minimal usage example first.
+3. Apply only rule groups relevant to this change.
+4. Resolve conflicts in this order: call-site clarity, official conventions, project style, then brevity.
+5. Verify the completion criteria.
 
-## 3. 使用方式
+## 4. Rule Groups
 
-1. 找到本次新增或修改的 API declaration。
-2. 找到至少一个真实调用点；没有调用点时，先构造最小调用示例。
-3. 只检查与本次变更相关的规则分组。
-4. 如果规则冲突，按“调用点清晰度 > 官方惯例 > 项目局部风格 > 简短性”处理。
-5. 最后用完成标准 checklist 验收。
+### Call-Site Clarity
 
-## 4. 规则分组
+- Calls must show the object, action, parameter roles, and return meaning.
+- Rename APIs that require reading the declaration to understand the call.
+- Do not sacrifice meaning to save characters.
 
-### 调用点清晰度
+### Parameters and Labels
 
-- 调用点必须让读者理解操作对象、动作、参数角色和返回含义。
-- 如果只看 declaration 才清楚，重新命名。
-- 不要为了少几个字符牺牲含义。
+- Name parameters by role, not type.
+- Give weak types such as `String`, `Int`, `Any`, and `AnyObject` clear role names.
+- Give defaulted parameters clear labels. Their omission must not make calls ambiguous.
 
-### 参数和标签
+### Documentation
 
-- 参数名按角色命名，不按类型命名。
-- 弱类型参数必须补偿角色名，例如 `String`、`Int`、`Any`、`AnyObject`。
-- 默认参数应有清楚标签，避免调用点省略后产生歧义。
+- Every public or shared API must support a short one-sentence summary.
+- If the summary needs a long explanation, prefer redesigning the API.
+- State the complexity of computed properties that are not O(1).
 
-### 文档注释
+### Overloads
 
-- 每个 public 或共享 API 必须能写出一句简短 summary。
-- 如果 summary 需要长段解释才能说清，优先重新设计 API。
-- 非 O(1) computed property 必须说明复杂度。
+- Share a base name only for matching semantics or clearly distinct domains.
+- Do not distinguish overloads only by return type.
+- If `Any`, `AnyObject`, or unconstrained generics cause ambiguity, use more specific names.
 
-### 重载
+## 5. Conflicts
 
-- 只在语义相同或领域明确不同时共享 base name。
-- 不要只靠返回类型区分 overload。
-- 如果 `Any`、`AnyObject` 或 unconstrained generic 下会歧义，改用更具体名称。
+| Conflict | Action |
+| --- | --- |
+| Official conventions versus project style | Prefer official conventions. Project style is secondary. |
+| Valid syntax but misleading calls | Follow call-site meaning and rename. |
+| Brevity versus clarity | Choose clarity. |
+| No concise summary is possible | Redesign the API. Do not hide problems in long comments. |
 
-## 5. 冲突处理
+## 6. Completion Criteria
 
-| 冲突 | 处理方式 |
-|---|---|
-| 官方惯例和项目局部风格冲突 | 先按官方惯例判断；项目局部风格只能作为次级约束。 |
-| 名称语法正确但调用点误导 | 以调用点含义为准，重命名。 |
-| 简短性和清晰性冲突 | 选择清晰性。 |
-| 无法写出简短 summary | 重新设计 API，不用长注释掩盖问题。 |
-
-## 6. 完成标准
-
-- [ ] 已检查至少一个真实或最小调用点。
-- [ ] API 名称表达角色和语义，而不是只表达类型。
-- [ ] 参数标签不会让调用点产生歧义。
-- [ ] 文档 summary 可以用一句话说明 API。
-- [ ] overload set 不依赖返回类型或弱类型猜测。
+- [ ] At least one real or minimal call site was checked.
+- [ ] API names express roles and semantics, rather than only types.
+- [ ] Argument labels make call sites unambiguous.
+- [ ] A one-sentence summary explains the API.
+- [ ] Overloads do not rely on return types or weak-type inference.

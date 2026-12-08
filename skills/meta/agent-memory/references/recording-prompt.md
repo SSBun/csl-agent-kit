@@ -35,7 +35,7 @@ Do not store credentials, hidden reasoning, conversation transcripts, task logs,
 
 Apply these checks to the cases you propose to save. The checks are local applications of selected principles, not a complete ISO assessment.
 
-**ISO/IEC/IEEE 29148:2018 — clear requirements.** When a case expresses a constraint or operating lesson, identify the relevant object or actor, trigger, action, and observable check where applicable. Preserve negation, exceptions, units, thresholds, and scope. Avoid vague instructions, but do not invent requirements or acceptance criteria. Facts can remain descriptive.
+**ISO/IEC/IEEE 29148:2018 — clear requirements.** For a constraint or operating lesson, identify the actor or object, trigger, action, and observable check where applicable. Preserve negation, exceptions, units, thresholds, and scope. Avoid vague instructions, but do not invent requirements or acceptance criteria. Facts can remain descriptive.
 
 **ISO/IEC 25012:2008 — data quality.** Check accuracy, necessary completeness, consistency, credibility, currentness, and understandability for the intended use. Separate observation from inference and recommendation. Resolve contradictions using current instructions and authoritative evidence, not date alone. Report uncertainty rather than replace established knowledge with speculation. Valid syntax, a successful tool response, and an existing file do not prove semantic correctness.
 
@@ -69,7 +69,7 @@ Read back affected content and inspect the current index before claiming success
 
 ## 6. Handle limits and report results
 
-普通记忆正文超过5000词时，先保存完整更新，再根据writer返回的compaction提示重新读取正文与最新hash，合并重复内容并精炼表达。保留有效知识、独有条件、否定、例外、关键数值和未变case日期；不要截断、删除待压缩文件或跨scope转移以绕过阈值。无法保真压缩时保留已保存更新并明确报告待压缩，后续批次继续处理；不要仅因词数拒绝更新或宣称已达标。项目temp不参与正文词数压缩，仍按其时间窗口维护。
+For ordinary memory above 5000 words, save the full update first. Then reread the body and latest hash after the writer's compaction signal. Merge repeated content and shorten expression. Preserve valid knowledge, unique conditions, negation, exceptions, key values, and unchanged dates. Do not truncate, delete pending-compaction files, or move content across scopes to bypass the threshold. If faithful compaction cannot meet the limit, keep the saved update and report pending work. Continue in later batches. Do not reject an update or claim compliance based only on word count. Project temp has no word-budget compaction. Its time window still applies.
 
 On `CONFLICT`, reread and reassess; do not force an overwrite. On `LOCKED`, do not remove an unknown active lock. On `INDEX_STALE` or a missing tool response, inspect current files before retrying: a write may already have succeeded, and rollback is not implied.
 

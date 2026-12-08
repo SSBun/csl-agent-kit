@@ -1,0 +1,73 @@
+{
+  "sops": [
+    {
+      "file": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+      "headerPreserved": true,
+      "requiredFields": true,
+      "sectionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "file": "skills/meta/agent-sops/sops/code-style.md",
+      "headerPreserved": true,
+      "requiredFields": true,
+      "sectionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "file": "skills/meta/agent-sops/sops/concept-metro.md",
+      "headerPreserved": true,
+      "requiredFields": true,
+      "sectionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "skills/meta/agent-sops/references/process-sop-example.md",
+      "headerPreserved": true,
+      "requiredFields": true,
+      "sectionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "skills/meta/agent-sops/references/rule-sop-example.md",
+      "headerPreserved": true,
+      "requiredFields": true,
+      "sectionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "hookSemanticsPreserved": true,
+  "testsRun": false
+}

@@ -1,44 +1,48 @@
 ---
 name: code-inline-review
-description: 仅在用户明确要求使用 code-inline-review 或为改动添加临时源码审查说明时使用。按逻辑变更组在源码中添加、维护或清理可在任意编辑器阅读的说明。不因普通编码、修复、提交或代码审查请求自动启用；不负责提交检查或 hook 管理。
+description: Add, maintain, or remove temporary source review notes only when the user explicitly requests this Skill or those notes. Group notes by logical change. Do not activate for ordinary coding, fixes, commits, or reviews. Excludes commit checks and Hook management.
 ---
 
 # Code Inline Review
 
-## 启用与范围
+## Activation and Scope
 
-默认不生成说明。用户明确调用本 Skill 才对当前授权任务的改动启用；不得因此扩大代码修改范围。沿用 owning Task，不创建另一套任务状态。
+Do not generate notes by default. Activate only on an explicit request, within the current authorized task. Keep the owning Task and its existing scope.
 
-“关闭”只停止新增，不隐含删除已有说明；已有说明失效时更新或移除，明确要求清理或准备提交时才执行清理。不要把单次启用变成全局默认。
+Disabling notes stops new notes. It does not request deletion of existing notes. Update or remove stale notes. Clean notes only when requested or when preparing a commit. Do not make one activation a global default.
 
-## 生成与维护
+## Generate and Maintain
 
-先读 [说明格式与示例](references/comment-format.md)。按逻辑意图分组，而不是机械对应 Git hunk：
+Read [format and examples](references/comment-format.md) first. Group by logical intent, rather than Git hunks:
 
-1. 每组一个主块，解释目标、背景、方案、本块职责和关联块。
-2. 关联块保留一句共同目标、本块职责和主块 ID；必要时补充审查重点。
-3. 有独立行为、约束或取舍的改动就地说明。机械透传、导入等集中交代；整文件或模块删除无需单独注释，其他删除在相关块说明。
-4. 每个标记区只容纳说明，业务代码始终在标记之外。普通长期代码注释保持原样。
-5. 只保存当前解释，问答在聊天中进行。代码变化时同步更新；“待检查”不能写成“已验证”。
+1. Give each group one main block. Explain its goal, context, approach, responsibility, and related blocks.
+2. Give each related block the shared goal, its responsibility, and the main block ID. Add review points when needed.
+3. Explain independent behavior, constraints, and trade-offs beside the change. Group mechanical forwarding and imports together. Whole-file or module deletion needs no separate note. Explain other deletions in the related block.
+4. Keep only explanations inside each marked region. Keep business code outside. Preserve ordinary permanent comments.
+5. Store only the current explanation. Discuss questions in chat. Update notes with code changes. Do not describe pending checks as verified.
 
-仅在支持注释、允许人工维护的源码中插入。标准 JSON、生成文件、二进制和不确定语法的区域不插入；在相关主块或聊天/PR 说明中交代。不要将标记放进字符串、模板字面量、文档字符串或业务代码行尾。
+Insert notes only in source that supports comments and manual maintenance. Exclude standard JSON, generated files, binaries, and uncertain syntax. Explain those changes in a related main block, chat, or PR description.
 
-## 清理
+Do not place markers inside strings, template literals, docstrings, or at the end of business code lines.
 
-本 Skill 只负责说明内容的生命周期；提交检查与阻断诊断由独立的 `commit-guard` 负责。
+## Cleanup
 
-工作区可以保留说明，只要待提交版本没有说明。不要为了提交无关文件而清理所有说明；不要调用 `git add .` 掩盖部分暂存选择。
+This Skill owns the notes' lifecycle. `commit-guard` owns commit checks and block diagnostics.
 
-准备清理当前授权范围时：
+Notes may remain in the working tree when absent from the committed version. Do not clean unrelated notes merely to commit other files. Do not use `git add .` to replace partial staging choices.
 
-1. 读取工作区和暂存区 diff，确认要清理的块；需要保留到 PR/MR 的解释先存入 owning Task 的讨论 artifact，按实际 Task 存储根管理，不放进源码提交。
-2. 运行 `node <skill-dir>/scripts/preview-clean.js <file>`，读取其 JSON 中的原文 SHA-256、删除范围和清理后内容。该命令只输出预览，不写文件或 index。
-3. 确认每个区域在对应语言中确实是注释，且属于本任务。标记残缺、嵌套、ID 不匹配、含代码或来源不明时停止自动清理，报告位置。
-4. 重读确认原文未变化，再用精确编辑删除确认的说明区。保留其他字节与普通注释；对照预览检查 diff。
-5. 仅按用户授权的提交范围暂存。已有部分暂存时保留其选择，不整文件重新暂存；无法确定时报告问题。
+For authorized cleanup:
 
-远端需要这些说明时，基于实际提交重新核对保存的解释，再按用户授权整理进 PR/MR。第一版不自动发布评论或同步旧说明。
+1. Read working-tree and staged diffs. Identify the blocks to remove. First save explanations needed for a PR/MR in the owning Task's discussion artifact. Use its actual storage root. Keep that artifact out of source commits.
+2. Run `node <skill-dir>/scripts/preview-clean.js <file>`. Read the original SHA-256, deletion ranges, and cleaned content from its JSON. This command only previews. It writes neither files nor the index.
+3. Confirm each region is a real comment in its language and belongs to this task. Stop automatic cleanup for incomplete or nested markers, mismatched IDs, code, or unknown ownership. Report the location.
+4. Reread the source and confirm it has not changed. Remove only the confirmed note regions with exact edits. Preserve all other bytes and ordinary comments. Compare the diff with the preview.
+5. Stage only the authorized commit scope. Preserve existing partial staging. Do not restage whole files. Report uncertainty instead of guessing.
 
-## 验证
+Before using saved explanations remotely, compare them with the actual commit. Then prepare the authorized PR/MR content. The first version does not publish comments or synchronize old notes automatically.
 
-确认主块与关联 ID 可搜索且一致，清理只删除确认的说明，普通代码不变；说明不在提交版本中时允许工作区继续保留。路由边界见 `evals/trigger_cases.json`；维护后执行 skill-quality。
+## Verify
+
+Check that main and related IDs are searchable and consistent. Cleanup must remove only confirmed notes and preserve ordinary code. Working-tree notes may remain when absent from the commit.
+
+Routing boundaries are in `evals/trigger_cases.json`. Run skill-quality after package maintenance.

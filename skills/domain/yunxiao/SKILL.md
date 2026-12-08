@@ -1,16 +1,17 @@
 ---
 name: yunxiao
-description: 创建知乎云效 One 普通任务或首次 MR，查询未合并 MR 和 QA，批量审批，以及管理 macOS 审批守护进程和 Dashboard。用户要求创建云效任务、工作项、Yunxiao task 或 One MR 时使用。不用于已有工作项或 MR 的元数据编辑、代码评审、join/restore，以及 GitHub/GitLab PR。
+description: Create a Yunxiao task or create a One MR for the first time. Supports Zhihu only. Also query unmerged MRs and QA, approve batches, and manage the macOS approval daemon and Dashboard. Excludes existing-item metadata edits, code review, join/restore, and GitHub/GitLab PRs.
 ---
 
 # Yunxiao
 
 ## Prerequisites
 
-- MR／审批脚本需要 Node.js 18+、Git、`classic-level`、`mqtt`，并使用 `YUNXIAO_TOKEN` 或已登录 `one.in.zhihu.com` 的 Chrome/Chromium。Daemon needs `terminal-notifier` on `PATH` for clickable notifications. 普通任务 API 示例仅需 Node.js 18+ 和有效凭据。
+- MR and approval scripts require Node.js 18+, Git, `classic-level`, and `mqtt`. Authentication uses `YUNXIAO_TOKEN` or Chrome/Chromium signed into `one.in.zhihu.com`.
+- The daemon needs `terminal-notifier` on `PATH` for clickable notifications. The ordinary-task API example needs only Node.js 18+ and valid credentials.
 - Prefer the environment variable. Otherwise the script copies Chrome Local Storage LevelDB to a temporary directory, reads the exact `one.in.zhihu.com/token` record, and validates candidates with a One GET. Never request a token in chat, command arguments, a manifest, or logs.
-- 创建普通任务时直接使用 [普通任务创建流程](references/task-creation.md)，无需 Git 仓库、MR manifest 或项目链接。现有 `yunxiao.mjs create` 仍仅创建 MR，不能用于创建任务。
-- MR 创建才需读取 `references/manifest-schema.md` 并按契约收集输入。Never read or invoke `zspec`, and never use `zspec.json` as runtime input.
+- For ordinary tasks, follow [task creation](references/task-creation.md). No Git repository, MR manifest, or project link is required. `yunxiao.mjs create` creates only MRs, not tasks.
+- Read `references/manifest-schema.md` only for MR creation and collect its required inputs. Never read or invoke `zspec`. Never use `zspec.json` as runtime input.
 
 ## Read-Only Queries
 
@@ -54,7 +55,7 @@ Follow `references/daemon-workflow.md`. Confirm unattended approval of every eli
 - `plan` checks the same work item for a matching MR and fails before any push. Otherwise all branches are pushed first; one failed push prevents MR creation, without rolling back prior pushes.
 - Write requests are not replayed. If a post-preflight race returns an existing MR, the result is `partial`; no checks or union MR are written. Inspect remote state before retrying.
 - Multi-repository work may partially succeed. A union MR failure does not delete created single-repository MRs.
-- `plan`, `plan-approvals`, `list-unmerged`, `list-qa`, `daemon status`, and `daemon install --dry-run` perform only local reads plus Yunxiao GETs where applicable. 远端写入限于已授权的普通任务创建、`create --yes`、`approve-all --yes` 和明确安装或重启的 daemon；各自遵守对应流程。
+- `plan`, `plan-approvals`, `list-unmerged`, `list-qa`, `daemon status`, and `daemon install --dry-run` only read locally and use applicable Yunxiao GETs. Remote writes require authorized task creation, `create --yes`, `approve-all --yes`, or explicit daemon installation/restart. Follow each operation's own workflow.
 - Chrome fallback does not modify browser data, persists no token, deletes its temporary copy, and passes no credential to Git.
 - Manual existing-MR approval uses the bounded bulk workflow. Unattended approval is allowed only through the separately confirmed daemon workflow. Neither path merges MRs, edits their metadata, performs join/restore, or modifies workspace configuration.
 

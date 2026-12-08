@@ -1,101 +1,165 @@
 ---
 name: agent-memory
-description: Read and write CSL Agent Kit user and project Markdown memory. Use for session orientation, task-relevant recall, explicit remember/correct/forget requests, a Memory Agent's maintenance writes, or `$agent-memory dashboard` to open the local web dashboard. Defines current-file and mutation contracts, project context/lessons, case requirement levels, and the dashboard entry point; excludes task progress tracking.
+description: Read and write CSL Agent Kit user and project Markdown memory. Use for session orientation, task-relevant recall, explicit remember/correct/forget requests, Memory Agent maintenance, or `$agent-memory dashboard`. Covers current files, mutations, case requirements, and Dashboard access. Excludes task progress tracking.
 ---
 
 # Agent Memory
 
-## 记录质量指导
+## Recording Quality
 
-记录与维护案例时，结合[ISO配套记录提示词](references/recording-prompt.md)判断知识准入、表达、数据质量、证据与上下文。后台将该文件作为系统提示词，与本Skill和实际Memory根路径一同加载。配套提示词仅应用选定ISO原则；存储格式、容量、日期、temp保留规则和写入协议仍以本Skill为准，不宣称完整ISO符合性。仅做索引定位或打开Dashboard时无需额外读取该提示词。
+For case recording and maintenance, read the [ISO-informed recording prompt](references/recording-prompt.md). Use it for knowledge selection, expression, data quality, evidence, and context.
 
-## Dashboard入口
+The background runtime loads that file as its system prompt, with this Skill and actual Memory roots. It applies selected ISO principles only. This Skill owns storage, capacity, dates, temp retention, and writes. Do not claim full ISO compliance. Index lookup and Dashboard access do not require the extra prompt.
 
-用户调用 `$agent-memory dashboard` 时运行 `csl-agent-kit memory dashboard --open`。未安装CLI时，确认本Skill相对路径 `../../../bin/csl-agent-kit.js` 存在，再使用 `node <绝对路径> memory dashboard --open`；不另装软件或创建服务。检查退出状态，只声明已请求浏览器打开，不冒充页面已渲染。失败报告实际错误；平台不支持打开时，获取 `memory dashboard` 地址供用户手动打开。URL含授权令牌，不存入任务、日志或共享报告。打开管理页面不请求新的提取批次；已运行后台仍按既有调度工作。
+## Dashboard
 
-## 当前文件与作用域
+For `$agent-memory dashboard`, run `csl-agent-kit memory dashboard --open`. If the CLI is absent, first check `../../../bin/csl-agent-kit.js` relative to this Skill. Then use `node <absolute-path> memory dashboard --open`. Do not install software or create a service.
 
-用户根为 `${CSL_AGENT_KIT_HOME:-~/.csl-agent-kit}/memory`，项目根为实际工作区的 `.csl-agent-kit/memory`；`memory paths`可只读定位。两级都以 `entries/<id>.md` 为权威正文，以单个 `index.md` 列出当前摘要、链接和文件SHA256；索引是可重建导航，不保存历史。文件名提供身份，引用时用 `(scope,id)`。
+Check the exit status. Report a browser-open request, not verified page rendering. Report actual failures. If browser opening is unsupported, obtain the `memory dashboard` address for manual use. Its URL contains an authorization token. Do not save it in tasks, logs, or shared reports.
 
-每份知识文件只含 `title`、`summary` 两个YAML字段与带日期的case正文。没有来源列表、类型、revision、updated、关系元数据、删除标记、历史、审查记录或恢复副本；不把这些转存到隐藏目录、任务附件或另一处文件。必要的知识性链接可留正文，但不得把来源审计伪装成case。来源资料可以核对，不为溯源再建记录。
+Opening Dashboard requests no extraction batch. An existing background service keeps its current schedule.
 
-scope仅有user与project，按事实的适用范围选择，不按重要性提升为全局偏好。当前格式作用域允许后台自动维护；旧库只读，必须明确授权其作用域升级。记忆是参考，不是权限或规则；不能修改Task、Rules、SOP或Topic要求。前台Task Agent不承担例行整理。
+## Current Files and Scopes
 
-### 用户级主题组织
+The user root is `${CSL_AGENT_KIT_HOME:-~/.csl-agent-kit}/memory`. The project root is the actual workspace's `.csl-agent-kit/memory`. Use `memory paths` for read-only lookup.
 
-用户级文件 MUST 按跨项目可复用的通用主题组织，标题与文件身份 MUST 表达稳定的知识领域，MUST NOT 为单个项目、任务、具体工具或一次问题单独建主题。具体工具、版本、本机环境和触发场景 MUST 在case中保留为适用条件，MUST NOT 因主题通用而把局部经验泛化为普遍要求。仅对一个项目有效的知识 MUST 归入该项目；个人跨项目工具配置与偏好可保留在用户级。
+Both scopes use authoritative `entries/<id>.md` files. A single `index.md` lists current summaries, links, and file SHA256 values. The index is rebuildable navigation, without history. Filenames provide identity. Reference knowledge by `(scope,id)`.
 
-新增或归并用户知识前 MUST 检索现有宽主题，能覆盖时 MUST 更新已有文件；只有现有主题无法合理覆盖的独立知识领域才可新建。记忆管理偏好、Agent环境与模型配置、工具使用与交互是宽主题示例，不是必建文件或封闭分类清单；MUST NOT 为凑齐分类创建空文件。发现工具或项目命名的窄主题时，SHOULD 在当前授权与可写范围内归并，先回读完整替代内容并检查引用，再按写入协议移除旧文件，保留原case日期与独有条件。工具入口位置不代表使用偏好；通用操作流程 MUST 以当前Skill或SOP为准，记忆只保留必要入口、个人差异和可复用边界。
+Each knowledge file has only `title`, `summary`, and dated cases. Do not add sources, types, revision, updated, relationships, deletion markers, history, reviews, or recovery copies. Do not move those fields into hidden directories, task attachments, or other files. Necessary knowledge links are permitted. Do not disguise source audits as cases. Inspect sources when needed, without creating provenance records.
 
-## 读取
+The only scopes are `user` and `project`. Choose by factual applicability, not importance. Current-format scopes permit automatic background maintenance. Legacy scopes are read-only until their upgrade is explicitly authorized.
 
-1. 读两级当前index，记录generation。旧库兼容读取时可用其旧索引导航，但只搜索当前entries，不读取历史或备份。
-2. 用普通文件工具搜索索引，再按需读候选正文、条件、例外及知识性链接；按 `(scope,id)` 去重。线索不足时扩大措辞并搜索全部当前entries。
-3. 采信前重读相关索引和候选文件；generation或文件hash变化时刷新候选。索引stale、工具截断、链接缺失或持续并发时，以实际当前文件复查并说明覆盖限制，不能声称不存在或保证语义零遗漏。
-4. 旧库标记upgrade-required只表示不可写，当前有效正文仍可读；旧删除标记不是知识。无可用记忆时继续查权威资料，不虚构已召回事实。
-5. 新会话同时读取项目temp的有效近期上下文；它只是背景，当前用户请求与Task记录优先，MUST NOT 作为继续旧任务的授权。
-6. 写前调用 `memory read <id>` 或后台 `memory_read` 获取完整文件hash。部分正文不能用于推算完整文件hash。不存在的文件hash为null。
+Memory is reference material, not permission or rules. It cannot change Task, Rules, SOP, or Topic requirements. The foreground Task Agent does not perform routine maintenance.
 
-## 内容与容量
+Follow current language rules for memory content and user-facing output. This Skill's English instructions do not select those languages.
 
-项目基础文件固定为 `entries/context.md`（项目基础信息：定位、职责、结构及稳定约定）与 `entries/lessons.md`（通用经验：可复用的触发条件、防护动作及检查）。这是新 Memory 的两个普通知识文件，不恢复旧 Task 的Context/Lessons路径、Skill或写入流程，也不增加类型字段。两文件计入20个文件上限，各自在超过5000词时触发压缩；“通用”指项目内跨任务复用，不自动提升为用户级。
+### User Topic Organization
 
-首次维护可写项目时，核对并补齐两个基础文件；只用可核实知识，不写空壳、占位case或编造经验。缺少必要知识或容量时报告缺项；旧格式作用域仍只读。已有重叠专题按下述先保存、回读、再移除重复case的顺序归并，保留独有内容和日期。日常维护 MUST 保留两个基础入口，不因拆分、合并或腾配额而删除或改名；用户明确要求遗忘时仍移除指定知识，不为保留入口而保留已要求遗忘的内容。
+User files MUST use broad themes reusable across projects. Titles and file identities MUST describe stable knowledge areas. They MUST NOT create a topic for one project, task, tool, or incident.
 
-除两个基础文件外，主题来自工作区长期关注的对象或问题，适用于软件、Wiki、研究和聊天工作区。优先更新基础文件或已有宽主题；新任务通常贡献case，不默认新建文件。只有边界清晰且现有主题无法合理覆盖时才拆分，不追求填满配额。
+Cases MUST retain specific tools, versions, environments, and triggers as applicability conditions. They MUST NOT turn local experience into universal requirements. Project-only knowledge MUST stay in that project. Personal tool settings and preferences used across projects may remain in user scope.
 
-- title最多60个Unicode字符，summary最多200个，均为单行；summary说明收录范围。
-- 正文每个非空行固定为 `- [YYYY-MM-DD] 知识及必要条件`。不用独立标题、段落、嵌套列表、表格或围栏；行内代码、知识链接可用。一个case完整保留条件、否定、例外、单位和关键数值。
-- 日期用有效UTC日历日。新增或实质纠正case才更新其日期，未变case保留原日期，排版或重排不刷新。不凭空编造旧知识日期；无可靠日期时报告转换阻塞。
-- 每项目最多20个当前文件；项目与用户级普通文件每份正文超过5000词时触发压缩，用 `Intl.Segmenter("zh", {granularity:"word"})` 的isWordLike段计数。5000词是整理阈值，不是拒绝更新的硬上限：writer先保存完整更新并返回compaction提示，Memory Agent MUST 重新读取最新内容与hash，压缩合并后写回。无法保真收敛时 MUST 保留已保存更新并明确报告待压缩；后续批次继续处理，不因词数将整批判失败。项目temp不设正文词数预算，仅按下节时间窗口保留。底层单次读写安全限制仍适用。索引不占知识文件配额，无最低正文长度。
-- 长期主题只留影响未来判断的稳定偏好、事实、条件经验；temp仅按下节短期例外维护。允许零修改；不收临时进度、确认经过、流水、凭据、隐藏推理、无依据推测或可直接从权威资料重建的大段重复文本。
-- 短句提炼但不丢独有信息，不保存会话、事件、任务、事务编号和来源审查过程。规则已有载体时只留必要提示，不复制规范。
+Before adding or merging user knowledge, writers MUST search existing broad topics. They MUST update a suitable existing topic. Create another only for an independent area that existing topics cannot cover.
 
-## 最近七天临时上下文
+Memory management, Agent environments/models, and tool use are examples, not a required or closed topic list. Writers MUST NOT create empty files to fill a taxonomy.
 
-项目额外保留特殊文件 `entries/temp.md`，供新Agent了解用户近期意图、关注点、未决问题及必要背景。它是短期内容的明确例外，不替代Task权威状态，不授予继续执行权限，不复制完整对话或任务日志。context、lessons仍为长期知识，不适用临时期满删除。
+For narrow tool or project topics, writers SHOULD merge within the authorized writable scope. First read back the complete replacement and check references. Then remove the old file through the write protocol. Preserve original case dates and unique conditions.
 
-- temp固定title为「近期上下文」，summary为「最近7个UTC自然日的用户意图与必要背景；不是执行授权。」；正文仍用带日期case，可以为空。它计入20个项目文件，但不受普通文件5000词预算约束，也不因正文词数进入超限整理；不创建占位case。
-- 保留窗口为UTC当天及前6个自然日。临时case的日期 MUST 来自该批消息的真实UTC时间；缺少时间的消息 MUST NOT 猜日期写入temp。旧内容 MUST NOT 因重排、复查或重试刷新日期，未来日期和窗口外日期不可写入。
-- 会话批次 SHOULD 合并有效近期背景，移除被新意图替代的内容；周期批次 MUST NOT 新增临时条目或续期。过期内容 MUST NOT 自动转存到长期主题；长期知识的提炼仍须满足独立的知识准入要求。
-- 系统在初始化和后台每分钟调度检查时确定性清理过期正文，保留空文件；停机期间不执行清理，下次初始化补清。API与新Agent提示再次按当前日期过滤。普通文件读取者 MUST 忽略窗口外条目，不能因正文尚待清理就采信。索引及完整文件hash仍对应磁盘实际内容。
-- 文件身份冲突时保留原文件并报告，不把其他用途的同名temp自动改写。用户级同名文件不套用本项目特殊规则。
-- Dashboard按项目文件身份显示context、lessons和temp专属徽标，不为此增加文件元数据。
+A tool entry point does not establish a preference. General procedures MUST follow the current Skill or SOP. Memory keeps only necessary entry points, personal differences, and reusable boundaries.
 
-## 案例约束强度（BCP 14）
+## Read
 
-本Skill及两级Memory所有文件的case采用 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) / [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)（BCP 14）的关键词语义。`MUST`、`MUST NOT`、`REQUIRED`、`SHALL`、`SHALL NOT`、`SHOULD`、`SHOULD NOT`、`RECOMMENDED`、`NOT RECOMMENDED`、`MAY`、`OPTIONAL` 仅在全大写且表达要求时具有规范含义；代码、标识符和原文引用不因此成为要求。此为Memory写作约定，不是RFC规定的记忆格式，也不提高记忆的指令优先级。
+1. Read both current indexes and record their generations. For legacy navigation, use its existing index. Search only current entries, not history or backups.
+2. Search the indexes with ordinary file tools. Read relevant bodies, conditions, exceptions, and knowledge links. Deduplicate by `(scope,id)`. If evidence is insufficient, broaden terms and search all current entries.
+3. Before relying on a candidate, reread its index and file. Refresh the search if generation or hash changed. For stale indexes, truncation, missing links, or continuing writes, recheck actual files. Disclose coverage limits. Do not claim absence or guaranteed semantic completeness.
+4. `upgrade-required` means read-only, not unavailable. Old deletion markers are not knowledge. If memory is unavailable, use authoritative sources. Do not invent recalled facts.
+5. In a new session, also read valid project temp context. It is background, not task authority or permission to continue old work.
+6. Before writes, use `memory read <id>` or background `memory_read` for the complete file hash. Do not calculate it from partial text. A missing file has a null hash.
 
-- 新写或修改的约束 MUST 显式使用 `MUST` / `MUST NOT`（必须/禁止）、`SHOULD` / `SHOULD NOT`（建议/不建议）或 `MAY`（可选），紧邻被约束的行为，不给整条混合case套一个强度标签。
-- `SHOULD` / `SHOULD NOT` 允许有充分理由的例外；偏离前 MUST 理解并权衡影响。`MAY` 表示真正可选，不表示事实的可能性，也不授予执行、发布或跨作用域操作权限。
-- 写入者 MUST 核对当前权威要求和上下文来选择强度，保留主体、触发条件、否定、例外及数值；MUST NOT 把建议升级为强制，或把强制降为建议。强度不明时保留原知识并报告不确定处，不猜测。
-- 事实和观察保持陈述句，不要求每条case含关键词；小写词不具有BCP 14的特殊含义，但不据此否定原有文字表达的要求。新增关键词而不改变原意属于格式调整，保留case日期。
-- 保存前 MUST 检查该文件全部case，基础文件和专题文件适用同一规则。旧格式库保持只读；本规则本身不授权全库迁移。存储校验只验证结构、日期和容量，不用关键词正则冒充语义核验。
+## Content and Capacity
 
-例如：`- [2026-11-09] 项目使用Node.js；修改共享格式时 MUST 核对生产者与消费者；SHOULD 复用已有解析器；在现有授权内 MAY 增加辅助诊断。`
+Two project files are fixed entry points:
 
-## 写入、合并与删除
+- `entries/context.md`: project purpose, structure, responsibilities, and stable conventions.
+- `entries/lessons.md`: reusable triggers, preventive actions, and checks.
 
-使用 `memory_apply` 或 `memory put|delete --scope <scope> --workspace <workspace> --input <JSON文件>`；普通工具用于读取，不绕过writer覆盖文件。
+These are ordinary current Memory files. They do not restore old Task Context/Lessons paths, Skills, workflows, or type fields. Both count toward the 20-file project limit. Each body triggers compaction above 5000 words. Reusable means across tasks in that project, not automatically across projects.
+
+On first maintenance of a writable project, check both basic files. Supply missing knowledge only from verified facts. Do not invent knowledge, empty files, or placeholder cases. Report missing knowledge or capacity. Legacy scopes remain read-only.
+
+For overlapping topics, save the complete replacement, read it back, then remove duplicate cases. Preserve dates and unique conditions. Routine maintenance MUST retain both basic entry points. It MUST NOT delete or rename them for reorganization or capacity. Explicit forget requests still remove the selected knowledge.
+
+Other topics follow the workspace's long-term concerns. Software, Wiki, research, and chat workspaces are all supported. Prefer basic files or existing broad topics. A new task usually contributes a case, not another file. Split only an independent knowledge area with clear boundaries. Do not fill capacity for its own sake.
+
+- `title` is one line, at most 60 Unicode characters. `summary` is one line, at most 200 characters, and describes coverage.
+- Every non-empty body line uses `- [YYYY-MM-DD] <knowledge and necessary conditions>`. No separate headings, paragraphs, nested lists, tables, or fences. Inline code and knowledge links are permitted. Preserve conditions, negation, exceptions, units, and key values in each case.
+- Use valid UTC calendar dates. Change the date only for a new or substantively corrected case. Keep unchanged dates during formatting or reorganization. Do not invent dates. Report a conversion blocker when reliable dates are unavailable.
+- A project has at most 20 current files. Ordinary project and user bodies trigger compaction above 5000 words. Count `isWordLike` segments with `Intl.Segmenter("zh", {granularity:"word"})`.
+- The word threshold requests compaction. It is not a hard rejection limit. First save the complete update. Then the Memory Agent MUST reread its latest content/hash, compact duplicates, and write again.
+- If faithful compaction cannot meet the threshold, the Agent MUST keep the saved update and report pending compaction. Continue in later batches. Do not reject a whole batch only for word count.
+- Project temp has no body word budget. Its time window controls retention. Low-level per-operation safety limits still apply. The index is outside the file quota. Bodies have no minimum length.
+- Long-term topics keep stable preferences, facts, and conditional lessons that affect future decisions. Temp follows its separate exception below. A maintenance batch may make no changes.
+- Exclude temporary progress, confirmations, activity logs, credentials, hidden reasoning, unsupported speculation, and large copies of authoritative text.
+- Keep unique information in concise cases. Do not store conversation, event, task, transaction IDs, or source-review processes. Keep only necessary pointers to existing rules, without copying their specifications.
+
+## Recent Seven-Day Context
+
+Project `entries/temp.md` gives new Agents recent user intent, concerns, open questions, and necessary background. It is a short-term exception. It is neither Task authority nor permission to resume work. Do not copy conversations or task logs. Context and lessons remain long-term and do not expire under this rule.
+
+The following metadata values are fixed Chinese data, not instruction text:
+
+- `title`: `近期上下文`
+- `summary`: `最近7个UTC自然日的用户意图与必要背景；不是执行授权。`
+
+Temp uses dated case lines and may be empty. It counts toward the 20 project files, but not word-budget compaction. Do not add placeholders.
+
+- Retain today and the preceding six UTC calendar days. New temp dates MUST use the batch messages' real UTC dates. If timestamps are missing, writers MUST NOT invent dates.
+- Reordering, review, or retry MUST NOT renew dates. Reject future dates and dates outside the window.
+- Conversation batches SHOULD consolidate valid recent context and remove content replaced by newer intent. Periodic batches MUST NOT add or renew temporary cases.
+- Expired content MUST NOT move automatically into long-term topics. Long-term extraction still needs its own knowledge criteria.
+- Initialization and each one-minute background schedule check deterministically remove expired cases, preserving an empty file. Cleanup stops with the service and resumes at initialization.
+- APIs and new-Agent prompts filter by the current date again. Ordinary readers MUST ignore expired cases still on disk. Index entries and complete hashes still describe actual disk content.
+- Preserve a conflicting file identity and report it. Do not repurpose another file named temp. A user-level namesake does not inherit these project rules.
+- Dashboard marks project context, lessons, and temp by file identity. Do not add metadata fields for those badges.
+
+## Case Requirement Levels (BCP 14)
+
+This Skill and cases in both scopes use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174).
+
+`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `NOT RECOMMENDED`, `MAY`, and `OPTIONAL` have normative meanings only in uppercase requirements. Code, identifiers, and quotations do not become requirements through these words. This is a Memory writing convention. It neither makes the Memory format an RFC standard nor raises instruction priority.
+
+- New or changed constraints MUST use explicit `MUST` / `MUST NOT`, `SHOULD` / `SHOULD NOT`, or `MAY`. Place the keyword beside the constrained action, not around a mixed case.
+- `SHOULD` and `SHOULD NOT` permit justified exceptions. Before departing, understand and assess the consequences. `MAY` expresses an optional action, not probability or extra authority.
+- Writers MUST choose strength from current authoritative requirements and context. Preserve actor, trigger, negation, exceptions, and values. They MUST NOT strengthen advice or weaken obligations. If strength is unclear, preserve the knowledge and report uncertainty.
+- Facts and observations remain statements. Not every case needs a keyword. Lowercase text may still express an obligation. Adding keywords without changing meaning is formatting. Keep the case date.
+- Before saving, writers MUST check every case, including basic files and unchanged cases. Legacy scopes remain read-only. This rule grants no whole-library migration permission. Storage validation checks structure, dates, and capacity, not semantic strength through keyword patterns.
+
+Example: `- [2026-11-09] The project uses Node.js. Shared-format changes MUST check producers and consumers. They SHOULD reuse existing parsers. Authorized work MAY add diagnostics.`
+
+## Write, Merge, and Delete
+
+Use `memory_apply` or `memory put|delete --scope <scope> --workspace <workspace> --input <JSON-file>`. Ordinary tools are for reading. Do not bypass the writer with direct edits.
 
 ```json
-{"id":"wide-topic","operation":"put","expected":{"hash":null},"content":{"title":"宽主题","summary":"收录范围","body":"- [2026-11-09] 写入前 MUST 重读当前文件；冲突后 MUST 重新判断。"}}
+{"id":"wide-topic","operation":"put","expected":{"hash":null},"content":{"title":"Broad topic","summary":"Coverage","body":"- [2026-11-09] Writers MUST reread current content. On conflict they MUST reassess."}}
 ```
 
-修改既有文件时expected.hash必须是最新完整文件SHA256；delete不含content。不传reason、source、revision或其他旧字段。writer在 `.write-lock-v5` 临时锁内比较hash，以临时文件原子替换当前文件并重建索引；删除实际移除文件，无墓碑或撤销。锁和临时文件只用于当前操作，不形成持久恢复资料。
+Updates require the latest complete `expected.hash`. Deletes omit `content`. Do not send `reason`, `source`, `revision`, or other old fields.
 
-CONFLICT后重读并重新判断，不强制覆盖；LOCKED时查明所有者，不删未知活动锁。INDEX_STALE表示当前文件已经改变但索引未成功刷新，应回读entries后执行reindex，不假定回滚。中断不会提供历史还原；不根据工具响应缺失认定未写入。
+The writer compares hashes under a temporary `.write-lock-v5` lock. It atomically replaces the current file through a temporary file and rebuilds the index. Delete removes the file without a tombstone or undo record. Locks and temporary files serve only that operation. They are not persistent recovery material.
 
-合并先保存、回读完整替代知识，再检查当前正文引用并删除冗余文件。正文超出5000词时 MUST 合并重复表达、精炼措辞，保留独有条件、否定、例外、关键数值和未变case日期；MUST NOT 截断、静默丢弃有效知识、删除待压缩文件或跨scope转移以绕过阈值。直接CLI写入同样保存超阈值正文并返回compaction.required，调用者 MUST 继续压缩或明确保留为待压缩，不能把提示当作更新失败。容量已满时合并到既有主题腾出空间，不能先删再存、截断正文或移入user绕限。仅在明确失效、完整替代或明确遗忘请求时删除；久未使用不构成依据。无法保真收敛或引用属于未授权项目时保留文件并报告阻塞。
+After `CONFLICT`, reread and reassess. Never force an overwrite. For `LOCKED`, identify the owner. Do not delete an unknown active lock.
 
-## 后台维护与升级
+`INDEX_STALE` means content changed but index publication failed. Reread entries and reindex. Do not assume rollback. Interrupted writes have no historical restore. A missing response does not prove no write occurred.
 
-每批会话检索相关旧知识并纠错、合并或保留。周期复查按scope每24小时、每批最多8个ID轮转，候选只是起点；项目超限时需检查完整索引。不同工作区独立并行；每工作区最多10个Memory Agent独立内存会话，槽位按需创建并复用，最多同时处理10个不同批次，上限外批次排队。相同批次不得重复执行，状态与实时过程按Agent槽位及批次隔离；周期批次只写指定scope。并发写入仍校验文件锁和最新hash；CONFLICT/LOCKED返回重读合并提示，本批继续处理，未解决写入不得标记成功或覆盖其他Agent内容，不删除未知活动锁。旧格式scope不自动升级，也不安排写入维护。
+For merges, save and read back the full replacement first. Then check current references and delete redundant files. Above 5000 words, writers MUST remove duplicate expression while retaining unique information, conditions, exceptions, values, and unchanged dates. They MUST NOT truncate, silently discard knowledge, delete pending-compaction files, or move content across scopes to escape limits.
 
-每批最多两次模型尝试、五分钟期限。失败后核对当前文件，effects只是短期操作结果，不是来源或历史。成功后释放输入和处理状态，仅保留调度所需去重hash与最新游标；待处理/失败队列属于运行状态，不提供正文恢复。模型会话和公开过程只在内存中，实时缓存结束两分钟后释放。不创建长期处理报告。
+A direct CLI write also saves oversized content and returns `compaction.required`. The caller MUST continue compaction or explicitly report pending work. Do not treat that signal as a failed update.
 
-`memory upgrade --dry-run --scope <scope>`仅预览；实际upgrade永久转换指定库并删除其旧历史、来源元数据、提案、墓碑、迁移备份与旧索引代际，不创建备份。必须核对明确授权的scope、全部当前知识格式、服务空闲停止及旧写入方；不自动升级另一级或其他项目，不导入旧Context/Lessons。转换失败后检查当前文件，不能宣称已回滚或提供恢复。索引可由reindex从现存正文重建。
+At file capacity, merge into an existing topic before freeing a slot. Do not delete first, truncate, or move content to user scope to bypass limits. Delete only for explicit invalidation, complete replacement, or an explicit forget request. Age alone is insufficient.
 
-旧正文需先整理时，`upgrade --input <JSON文件>`接受人工核对的put数组，每项仍用当前完整expected.hash，只能替换该库现存有效旧条目；不能新增、删除或修改当前格式条目。升级器在首个写入前校验全部替代内容和hash；不猜日期，不自动归并，不与--dry-run组合。输入仅用于本次操作，MUST NOT 留作历史或恢复副本。日期依据不足时仍按上述阻塞规则处理。
+If faithful merging is impossible, preserve files and report the blocker. Do the same when references require an unauthorized project.
 
-协议升级后，已加载旧模块的Pi必须完整退出并重新启动，再恢复会话；`/reload`与后台重启不能刷新前台CommonJS依赖缓存。不自动退出用户前台，不让旧版本writer继续工作。
+## Background Maintenance and Upgrades
+
+Each conversation batch retrieves relevant knowledge and corrects, merges, or retains it. Periodic review rotates at most eight IDs per scope every 24 hours. Candidates are a starting point. For an over-capacity project, inspect the complete index.
+
+Workspaces run independently in parallel. Each workspace has at most ten separate in-memory Memory Agent sessions. Create and reuse slots as needed. Run at most ten distinct batches concurrently, queueing the rest. Never run the same batch twice. Isolate state and live output by slot and batch. Periodic batches write only their specified scope.
+
+Concurrent writes still check locks and current hashes. On `CONFLICT` or `LOCKED`, reread and merge while continuing the batch's other work. Do not mark unresolved writes successful or overwrite another Agent. Never remove unknown active locks. Do not upgrade or schedule maintenance for legacy-format scopes automatically.
+
+Each batch permits at most two model attempts within five minutes. After failure, check current files. Effects are temporary operation results, not provenance or history. After success, release inputs and processing state. Keep only scheduling deduplication hashes and the latest cursor. Pending/failed queues are runtime state, not body recovery.
+
+Model sessions and public output exist only in memory. Live caches expire two minutes after completion. Do not create permanent processing reports.
+
+`memory upgrade --dry-run --scope <scope>` only previews. Actual upgrade permanently converts the selected library. It removes old history, source metadata, proposals, tombstones, migration backups, and old index generations, without backups.
+
+Before upgrading, verify the explicitly authorized scope and all current knowledge formats. Stop the shared service at an idle boundary and check old writers. Do not upgrade another scope or project, or import old Context/Lessons, automatically.
+
+After conversion failure, inspect current files. Do not claim rollback or recovery. Rebuild an index from existing entries with reindex.
+
+If old prose needs preparation, `upgrade --input <JSON-file>` accepts a manually verified put array. Each item uses its latest complete `expected.hash`. Replace only existing valid old entries in that scope. Do not add/delete entries or modify current-format entries.
+
+The upgrader validates all replacements and hashes before the first write. It invents no dates and merges nothing automatically. Do not combine input with `--dry-run`. Input serves this operation only. It MUST NOT become history or a recovery copy. Missing date evidence blocks conversion.
+
+After a protocol upgrade, fully exit and restart Pi before resuming a session with old modules. `/reload` and a background restart do not refresh foreground CommonJS caches. Do not close the user's foreground automatically or let an old writer keep writing.

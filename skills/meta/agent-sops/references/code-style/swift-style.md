@@ -1,18 +1,18 @@
-# Swift 代码风格规则
+# Swift Code Style Rules
 
-## 类型与状态
+## Types and State
 
-1. 类型主体放存储状态、静态常量和初始化；只有职责清晰的成员组才拆到 extension。
-2. 只读需求优先暴露真实状态为 `private(set)`，不要新增只转发同一值的 readonly wrapper。
-3. 属性、`static let` 和 `static var` 使用 lowerCamelCase；类型名使用 UpperCamelCase。
-4. 默认使用 `T?` 表示可空值；`T!` 只可位于 `IBOutlet`、ObjC 互操作、受控生命周期或测试边界，并将范围限制到最小。
-5. 集合和可选类型使用 `[Element]`、`[Key: Value]` 和 `T?` 简写，不写等价的 `Array<Element>`、`Dictionary<Key, Value>` 或 `Optional<T>`。
+1. Keep stored state, static constants, and initialization in the type body. Extract only member groups with clear responsibilities into extensions.
+2. For read-only access, prefer real state with `private(set)`. Do not add wrappers that only forward the same value.
+3. Use lowerCamelCase for properties, `static let`, and `static var`. Use UpperCamelCase for types.
+4. Use `T?` by default. Limit `T!` to `IBOutlet`, ObjC interoperability, controlled lifecycles, or test boundaries. Keep its scope minimal.
+5. Use `[Element]`, `[Key: Value]`, and `T?`. Avoid equivalent `Array<Element>`, `Dictionary<Key, Value>`, and `Optional<T>` spellings.
 
-## 可选值与失败路径
+## Optionals and Failure Paths
 
-1. 不要无说明地使用 `!`、`as!` 或 `try!`；只有当前作用域可证明不变量时才可使用，并在该处说明原因。
-2. 只需判断值是否存在时使用 `value != nil`；需要取得值时使用 `if let` 或 `guard let`。
-3. 失败条件会退出当前作用域时，使用 `guard` 尽早返回，避免嵌套的条件金字塔。
+1. Do not use unexplained `!`, `as!`, or `try!`. Use them only with a proven local invariant. Explain the reason there.
+2. For existence checks only, use `value != nil`. To obtain the value, use `if let` or `guard let`.
+3. If failure exits the current scope, use `guard` early instead of nested conditionals.
 
 ```swift
 guard let retryCount = Int(text) else {
@@ -20,9 +20,9 @@ guard let retryCount = Int(text) else {
 }
 ```
 
-## 控制流
+## Control Flow
 
-1. 循环体只有一层筛选条件时，使用 `for ... where`，不要在循环体内包一层 `if`。
+1. For one filter condition in a loop, use `for ... where` instead of an inner `if`.
 
 ```swift
 for request in requests where request.isRetryable {
@@ -30,8 +30,8 @@ for request in requests where request.isRetryable {
 }
 ```
 
-2. 合并具有相同行为的 `switch` case 或范围；不要用只包含 `fallthrough` 的 case 串联控制流。
-3. 对来自 ObjC 或系统框架、未来可能增加 case 的 enum，如需兜底，使用 `@unknown default`，不要用普通 `default` 掩盖已知 case 的遗漏。
+2. Combine `switch` cases or ranges with identical behavior. Do not link cases using only `fallthrough`.
+3. For extensible ObjC/framework enums, use `@unknown default` when a fallback is needed. Do not hide missing known cases with ordinary `default`.
 
 ```swift
 switch status {
@@ -42,9 +42,9 @@ case .ready, .running:
 }
 ```
 
-## enum 与 MARK
+## Enums and MARK
 
-1. 对表示状态、行为或带有关联值的 enum case，在 case 正上方使用 `///` 描述语义或结果，不要只重复 case 名称。
+1. Put a `///` explanation directly above enum cases that represent state, behavior, or associated values. Explain meaning or results, not just the case name.
 
 ```swift
 enum RetryDecision {
@@ -53,15 +53,15 @@ enum RetryDecision {
 }
 ```
 
-2. 在职责分组或 extension 前使用 `// MARK: - <分组名>`；不要写成 `//MARK:` 或 `// MARK:-`。
+2. Use `// MARK: - <group-name>` before responsibility groups or extensions. Do not use `//MARK:` or `// MARK:-`.
 
 ```swift
 // MARK: - Retry Actions
 ```
 
-## extension 组织
+## Extensions
 
-1. 多个方法按功能模块拆分 extension，例如“派生状态”“重试操作”“报告”；同一职责的成员留在同一个 extension。
+1. Group multiple methods by function, such as derived state, retry actions, or reporting. Keep members with the same responsibility together.
 
 ```swift
 // MARK: - Retry Actions
@@ -73,8 +73,8 @@ extension RetryState {
 }
 ```
 
-2. 不要为单个小方法创建独立 extension，也不要为了整齐把相关状态和行为分散到远处。
-3. 每个 protocol conformance 使用一个独立 extension，并以 protocol 名称作为 MARK；不要把无关协议合并到同一个 extension。
+2. Do not create an extension for one small method. Do not scatter related state and behavior for appearance alone.
+3. Give each protocol conformance its own extension. Use the protocol name as MARK. Do not combine unrelated protocols.
 
 ```swift
 // MARK: - CustomStringConvertible
@@ -92,9 +92,9 @@ extension RetryState: Equatable {
 }
 ```
 
-## 方法布局
+## Method Layout
 
-1. 多参数方法声明在一行内无法清楚阅读时，开括号后换行，每个参数独占一行，闭括号和返回类型单独对齐。
+1. If a multi-parameter declaration is unclear on one line, split after the opening parenthesis. Put each parameter, the closing parenthesis, and return type on separate lines.
 
 ```swift
 func retrySummary(
@@ -106,16 +106,16 @@ func retrySummary(
 }
 ```
 
-2. 不要用固定字符数强制所有短方法换行。
-3. 只读计算属性省略 `get`；不返回值的方法省略 `-> Void`；直接构造对象时省略 `Type.init(...)` 中冗余的 `.init`。
+2. Do not force short methods onto multiple lines using a fixed character threshold.
+3. Omit `get` for read-only computed properties and `-> Void` for no-result methods. In direct construction, omit redundant `.init` from `Type.init(...)`.
 
-## 文档注释
+## Documentation Comments
 
-1. 跨模块或公开使用的声明使用 `///` 写一条说明其语义的简短 summary；不要只重复类型、方法或 case 名称。
+1. Use `///` for public or cross-module declarations. Give a short semantic summary, rather than repeating type, method, or case names.
 
-## 改动边界与验证
+## Scope and Verification
 
-1. 项目已有稳定的分组、MARK 或成员排列时，采用项目风格。
-2. 不新增单一用途的 wrapper、helper、抽象或重复状态；无关成员不移动、不重命名、不格式化。
-3. 移动成员会影响 `override`、访问控制或兼容 API 时，不移动实现；readonly wrapper 已是外部 API 时，不在纯风格改动中删除。
-4. 运行 `git diff --check`；Swift 文件可独立解析时运行 `swiftc -parse`，否则说明原因。
+1. Follow established project groups, MARK usage, and member order.
+2. Add no single-use wrapper, helper, abstraction, or duplicate state. Do not move, rename, or format unrelated members.
+3. Do not move implementations if doing so affects overrides, access control, or compatibility. Keep existing API wrappers during style-only work.
+4. Run `git diff --check`. If Swift files support standalone parsing, run `swiftc -parse`. Otherwise explain why parsing was unavailable.

@@ -1,0 +1,11 @@
+{
+  "finding": "TR-1",
+  "original": "允许零修改",
+  "incorrect": "No change is valid.",
+  "corrected": "A maintenance batch may make no changes.",
+  "onlySentenceChanged": true,
+  "beforeSha256": "a3b895799b95b935297a23ec1daed113dbd767de23bdcc70ea0f33f8f283f77c",
+  "afterSha256": "db87059988836434cd1df975a7ae9fba90bc33e8746cbdc6a3c4cbb3b17a9739",
+  "meaning": "允许维护批次产生零修改；不是否定所有修改的有效性。",
+  "runtimeOrDataActions": false
+}

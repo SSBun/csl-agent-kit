@@ -1,43 +1,67 @@
-# Memory系统转换
+# Memory System Conversion
 
-本流程协调显式Memory格式转换，读写契约见[agent-memory](../../agent-memory/SKILL.md)，数据边界见[统一存储规范](storage.md)。当前格式只保存有效知识，不保留历史、来源审计、墓碑、审查或恢复副本。与通用目录搬迁不同，本分支不创建备份或持久转换日志。
+Coordinate explicit Memory format conversion. Read [agent-memory](../../agent-memory/SKILL.md) for writes and the [storage contract](storage.md) for data boundaries.
 
-## 核对最新目标结构
+The current format keeps valid knowledge only. It retains no history, provenance audits, tombstones, reviews, or recovery copies. Unlike generic directory migration, this branch creates no backups or permanent conversion logs.
 
-1. 阅读当前可用的[Memory说明](../../../../docs/memory.md)与agent-memory契约，再核对实际安装CLI及 `bin/memory/store.js`、`recall-index.js`、`migration.js`、`cli.js` 的能力。文档较新不等于已安装运行时支持，不自动安装替代程序。
-2. 当前目标是store/service协议5，知识文件只含title、summary与带日期case，文件名作为身份；两级均为entries加单个当前index，索引schema为 `csl-memory-index/v4`。版本标识在当前索引，不另存 `.format.json`。
-3. 核对实际scope、全部当前正文、旧格式、历史目录、待决写入与锁。旧库可读但默认不可写，不因宿主启动或后台维护自动升级。project请求不授权user及其他项目。
-4. 检查写入方兼容性。先在空闲边界停止共享旧服务，不中断其他工作区批次；Pi旧模块需完整重启，不支持跨版本热更新。不用旧writer继续写新格式。
+## Check the Latest Target Structure
 
-## 预览与执行
+1. Read the latest available [Memory description](../../../../docs/memory.md) and agent-memory contract. Check the installed CLI and `bin/memory/store.js`, `recall-index.js`, `migration.js`, and `cli.js`. Newer documents do not prove installed support. Do not install a replacement automatically.
+2. The current target uses store/service protocol 5. Knowledge files contain only title, summary, and dated cases. Filenames provide identity. Both scopes use entries and one current index, with schema `csl-memory-index/v4`. Version metadata belongs in that index, not a separate `.format.json`.
+3. Check the actual scope, all current bodies, old formats, history paths, pending writes, and locks. Legacy libraries are readable but read-only by default. Startup and background maintenance do not authorize upgrades. Project requests exclude user scope and other projects.
+4. Check writer compatibility. Stop the shared old service at an idle boundary, without interrupting other workspaces' batches. Old Pi modules need a full restart. Cross-version hot reload is unsupported. Do not let old writers use the new format.
 
-使用已安装的 `csl-agent-kit memory`；未安装时，只有确认本包 `../../../../bin/csl-agent-kit.js` 存在，才使用 `node <绝对路径> memory`。
+## Preview and Execute
+
+Use installed `csl-agent-kit memory`. If absent, first verify package `../../../../bin/csl-agent-kit.js`. Only then use `node <absolute-path> memory`.
 
 ```text
 <memory-cli> service status
-<memory-cli> paths --scope project --workspace <工作区>
-<memory-cli> upgrade --dry-run --scope project --workspace <工作区>
-<memory-cli> index-status --scope project --workspace <工作区>
+<memory-cli> paths --scope project --workspace <workspace>
+<memory-cli> upgrade --dry-run --scope project --workspace <workspace>
+<memory-cli> index-status --scope project --workspace <workspace>
 ```
 
-dry-run只读，报告当前条目身份、hash、动作、计数和旧路径，不复制正文。明确列出永久删除旧历史、来源元数据、墓碑、提案及恢复资料的后果，按已有用户授权与当前Task模式执行；已明确接受本分支范围时不重复确认。只读请求止于预览。
+Dry-run is read-only. It reports current entry identities, hashes, actions, counts, and old paths, without copying bodies.
 
-执行前对全部有效正文校验日期与预算；未知格式、未决旧pending、活跃或无法识别的旧锁、知识无法完整转换时停止受影响项。不要为了通过验证丢弃条件、编造日期或截断知识。
+State that old history, provenance, tombstones, proposals, and recovery material will be deleted permanently. Follow existing authorization and the current Task mode. Do not request the same accepted branch authorization again. Stop at preview for read-only requests.
+
+Before execution, validate dates and budgets for all valid bodies. Stop affected items for unknown formats, unresolved old pending records, active or unidentified old locks, or incomplete knowledge conversion. Do not discard conditions, invent dates, or truncate knowledge to pass checks.
 
 ```text
-<memory-cli> upgrade --scope project --workspace <工作区>
+<memory-cli> upgrade --scope project --workspace <workspace>
 ```
 
-旧段落正文可通过 `upgrade --input <JSON文件>` 提交人工整理的put数组，沿用`id/operation/expected.hash/content`结构。只允许当前scope中现存有效旧条目的替代内容；全部hash、正文日期和预算在首个写入前校验，未知ID、重复ID、非put、过期hash及当前格式条目均拒绝。调用方必须先核实日期和语义；升级器不自动补日期或合并。`--input`不与`--dry-run`组合，输入不得保留为历史或恢复资料。编程调用对应`migration.upgrade({...scopeOptions, prepared: puts})`，可仅在内存中构造输入。
+Use `upgrade --input <JSON-file>` for a manually prepared put array for old paragraphs. Preserve `id/operation/expected.hash/content`. It accepts only replacements for existing valid legacy entries in the selected scope.
 
-升级器仅清理指定Memory根的已知旧内部路径，不导入旧Context/Lessons，也不扫描Task附件或外部目录。若用户另行要求清理Memory历史副本，先列出具体Memory所属文件；不扩大删除无关Task记录、用户级或其他项目数据，不迁移被删除的副本。不得另存前后正文、来源清单、审查内容或恢复镜像。验证证据仅保留必要计数、当前内容身份和局限。
+The upgrader validates every hash, date, and budget before its first write. It rejects unknown or duplicate IDs, non-put operations, stale hashes, and current-format entries. The caller verifies dates and meaning first. The upgrader does not invent dates or merge automatically.
 
-## 失败与验收
+Do not combine `--input` with `--dry-run`. Do not retain input as history or recovery material. The programming equivalent is `migration.upgrade({...scopeOptions, prepared: puts})`. For programmatic calls, you can also build the input entirely in memory.
 
-转换不是多文件事务，没有回滚或restore。失败后读取实际当前文件，确认哪些条目仍是旧格式；不根据未返回响应判断未写入，不用旧备份覆盖新知识。符合原授权时可重新检查并继续转换；未知冲突停止。当前索引过期使用reindex，从现存正文重建，无需历史恢复。
+The upgrader removes only known old internal paths in the selected Memory root. It neither imports old Context/Lessons nor scans Task attachments or external directories.
 
-验收核对：当前有效文件数量与title/summary/case语义保持；旧字段已消失；当前索引完整覆盖并与文件hash相符；指定旧目录已删除；未授权作用域文件hash未变。不要为了比较保存旧正文副本。预算、语法或结构通过不等于语义无遗漏，实际比较与未执行检查分别报告。
+For separately requested cleanup of Memory history copies, identify exact Memory-owned files first. Do not delete unrelated Task records, user data, or other projects. Do not migrate copies selected for deletion.
 
-运行时验证核对协议5及已移除历史/恢复接口，旧只读scope仍可检索。需要恢复后台时确认剩余队列与模型调用边界，不为验收额外调用模型。已加载旧模块的Pi由用户完整退出并重启，不替用户关闭前台；后台重启不等于前台已激活。
+Do not save before/after bodies, provenance manifests, reviews, or recovery images elsewhere. Verification evidence keeps only necessary counts, current content identities, and limitations.
 
-交付说明已转换范围、永久删除范围、保留的未授权数据、当前索引与服务状态及必要激活步骤。没有恢复材料属于目标行为，不能套用通用目录迁移的“备份可恢复”验收项。
+## Failure and Acceptance
+
+Conversion is not a multi-file transaction. It provides no rollback or restore. After failure, inspect actual files and identify entries still in the old format. A missing response does not prove no write occurred. Do not overwrite new knowledge with old backups.
+
+Within the original authorization, recheck and continue where safe. Stop unknown conflicts. Rebuild a stale index from current entries with reindex, without historical recovery.
+
+Verify:
+
+- Valid file counts and title/summary/case meaning are preserved.
+- Old fields are absent.
+- The current index covers all current files and matches their hashes.
+- Selected old directories are removed.
+- Unauthorized scopes retain their file hashes.
+
+Do not keep old bodies merely for comparison. Budget, syntax, and structure checks do not prove semantic completeness. Report actual comparisons and unperformed checks separately.
+
+Check runtime protocol 5 and removal of history/recovery interfaces. Legacy read-only scopes must remain searchable. Before resuming background work, check pending queues and model-call boundaries. Do not make extra model calls for acceptance.
+
+The user must fully exit and restart Pi with old modules. Do not close their foreground automatically. A background restart does not activate the foreground version.
+
+Report converted scope, permanent deletions, retained unauthorized data, current index/service status, and required activation steps. No recovery material is an intended result here. Do not apply generic directory-backup acceptance criteria.

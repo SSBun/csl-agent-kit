@@ -5,7 +5,7 @@ description: Archives an exact user-selected range of visible User and Agent mes
 
 # Archive Conversation
 
-遵守[统一存储规范](../agent-migration/references/storage.md)的目标布局与过渡门禁。归档与 owning Task 使用同一实际数据根；不得在旧项目未切换时另建新根，也不迁移或改写既有逐字归档。
+Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. Archives and the owning Task use the same actual data root. Do not create a second root before an old project completes cutover. Do not migrate or rewrite existing verbatim archives.
 
 Save a verbatim historical transcript from the current Pi session. The command argument is a selection instruction, never transcript content.
 
