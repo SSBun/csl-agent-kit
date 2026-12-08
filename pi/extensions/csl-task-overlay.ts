@@ -25,6 +25,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ExtensionAPI, Theme } from "@earendil-works/pi-coding-agent";
 import { Container, getCapabilities, hyperlink, Text, truncateToWidth, visibleWidth, type TUI } from "@earendil-works/pi-tui";
+import { PANEL_READY_EVENT, PANEL_SECTION_EVENT, type PanelContent } from "../lib/panel.ts";
 
 const require = createRequire(import.meta.url);
 // Reload the complete Task dependency group, not just the panel's direct module.
@@ -385,6 +386,12 @@ class TaskWidget extends Container {
 interface RefreshState {
 	widget?: TaskWidget;
 	focusedTaskId?: string;
+	publish?: (content: PanelContent) => void;
+}
+
+function setTaskSection(ctx: RefreshCtx, state: RefreshState, content: PanelContent): void {
+	if (state.publish) state.publish(content);
+	else ctx.ui.setWidget(WIDGET_KEY, content as Parameters<ExtensionUIContext["setWidget"]>[1], { placement: "aboveEditor" });
 }
 
 /**
@@ -400,7 +407,7 @@ function refresh(ctx: RefreshCtx, state: RefreshState): void {
 		state.widget = undefined;
 		const message = panelError(error);
 		try {
-			ctx.ui.setWidget(WIDGET_KEY, [message], { placement: "aboveEditor" });
+			setTaskSection(ctx, state, [message]);
 		} catch {
 			// A failed UI update must not escape the standalone interval callback.
 			console.error(message);
@@ -419,27 +426,25 @@ function refreshWidget(ctx: RefreshCtx, state: RefreshState): void {
 	);
 
 	if (ctx.mode !== "tui") {
-		ctx.ui.setWidget(WIDGET_KEY, rows.length > 0 ? rows : undefined, { placement: "aboveEditor" });
+		setTaskSection(ctx, state, rows.length > 0 ? rows : undefined);
 		return;
 	}
 	const topicRows = loadTopicRows(ctx.cwd, state.focusedTaskId);
 	if (rows.length === 0 && topicRows.length === 0) {
 		state.widget = undefined;
-		ctx.ui.setWidget(WIDGET_KEY, undefined, { placement: "aboveEditor" });
+		setTaskSection(ctx, state, undefined);
 		return;
 	}
 	if (state.widget) {
 		state.widget.setLines(rows, topicRows);
 		return;
 	}
-	ctx.ui.setWidget(
-		WIDGET_KEY,
+	setTaskSection(ctx, state,
 		(tui, theme) => {
 			const widget = new TaskWidget(rows, topicRows, theme, ctx.cwd, () => tui.requestRender());
 			state.widget = widget;
 			return widget;
 		},
-		{ placement: "aboveEditor" },
 	);
 }
 
@@ -479,7 +484,12 @@ function restoreFocusedTask(entries: readonly unknown[]): string | undefined {
 
 export default function cslTaskOverlay(pi: ExtensionAPI): void {
 	let refreshTimer: ReturnType<typeof setInterval> | undefined;
-	const refreshState: RefreshState = {};
+	const refreshState: RefreshState = { publish: content => pi.events.emit(PANEL_SECTION_EVENT, { id: "tasks", content }) };
+	let lastContext: RefreshCtx | undefined;
+	const unsubscribePanel = pi.events.on(PANEL_READY_EVENT, () => {
+		refreshState.widget = undefined;
+		if (lastContext) refresh(lastContext, refreshState);
+	});
 
 	const stopRefreshTimer = () => {
 		if (!refreshTimer) return;
@@ -541,6 +551,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI): void {
 		if (!ctx.hasUI) return;
 
 		const refreshCtx = ctx as RefreshCtx;
+		lastContext = refreshCtx;
 		refresh(refreshCtx, refreshState);
 		refreshTimer = setInterval(() => refresh(refreshCtx, refreshState), REFRESH_INTERVAL_MS);
 		refreshTimer.unref?.();
@@ -551,7 +562,12 @@ export default function cslTaskOverlay(pi: ExtensionAPI): void {
 		refresh(ctx as RefreshCtx, refreshState);
 	});
 
-	pi.on("session_shutdown", stopRefreshTimer);
+	pi.on("session_shutdown", () => {
+		stopRefreshTimer();
+		unsubscribePanel();
+		pi.events.emit(PANEL_SECTION_EVENT, { id: "tasks", content: undefined });
+		lastContext = undefined;
+	});
 
 	pi.registerCommand("task-focus", {
 		description: "Focus this session on a task ID, or clear the current focus.",

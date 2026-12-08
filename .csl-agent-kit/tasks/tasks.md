@@ -1,5 +1,7 @@
 # 任务索引
 
+- [从 Guard 会话手动向空闲目标派发指令](tasks/manually-dispatch-guard-instruction.md) — Completed (2026-12-08 21:08)
+
 - [统一新增操作规则的英文格式](tasks/english-execution-evidence-rules.md) — Completed (2026-11-19 14:57)
 
 - [提示迁移旧路径 Agent Rules](tasks/warn-legacy-agent-rules.md) — Completed (2026-11-19 14:55)

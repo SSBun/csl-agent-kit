@@ -1,0 +1,20 @@
+{
+  "sdkVersion": "1.8.0",
+  "realInteractiveMode": true,
+  "testsRun": false,
+  "realBusinessOperations": false,
+  "fullscreenMouseClose": true,
+  "idleWithoutGuardOrModel": true,
+  "nativeChatStreamingAndContextIsolation": true,
+  "resizeAndHistoryKeys": true,
+  "closePreservesExecutorAndInFlightReply": true,
+  "reopenUsesSameGuardHistory": true,
+  "readOnlyOwnershipPreserved": true,
+  "pendingRequestDoesNotReplayDraft": true,
+  "regularModeLifecycleAndTargetHolds": true,
+  "defaultCliClientRegression": true,
+  "closeDuringInitialAttach": true,
+  "rexCalls": 0,
+  "modelCalls": 3,
+  "status": "passed"
+}
