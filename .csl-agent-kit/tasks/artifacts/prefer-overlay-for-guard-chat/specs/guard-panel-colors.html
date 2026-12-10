@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Pi Guards 面板配色</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    background: #101318;
+    color: #f0f3f8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100%, 1100px); margin: 0 auto; padding: 38px clamp(16px, 4vw, 56px) 40px; }
+  main > header { margin-bottom: 28px; }
+  h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 36px); letter-spacing: -.03em; }
+  main > header p { margin: 0; color: #a7b2c3; line-height: 1.6; font-size: 14px; }
+  .option { margin-top: 15px; border: 1px solid #2b3443; border-radius: 10px; overflow: hidden; background: #191e27; }
+  .option-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 12px 17px; }
+  .option-head h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 14px; }
+  .key { border-radius: 4px; padding: 1px 6px; border: 1px solid #43506a; font: 600 12px/1.5 ui-monospace, monospace; color: var(--title); }
+  .note { margin: 0; color: #a7b2c3; font-size: 13px; }
+  .panel {
+    background: #0c1016;
+    border-top: 1px solid #2b3443;
+    padding: 13px 17px 14px;
+    font: 14px/1.75 "SF Mono", Menlo, Consolas, monospace;
+  }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 4px; }
+  .panel-name { color: var(--title); font-weight: 700; }
+  .hint, .role { color: var(--role, #939fb2); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 3ch minmax(18ch, 32ch) 2ch 17ch 2ch 5ch 2ch minmax(0, 1fr);
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .identity, .event { overflow: hidden; text-overflow: ellipsis; }
+  .tree, .divider { color: var(--tree, #7787a1); }
+  .name { color: var(--name, #f2f5fa); font-weight: 650; }
+  .phase { color: var(--phase); font-weight: 650; }
+  .time { color: var(--time, #b0bed0); font-variant-numeric: tabular-nums; }
+  .event { color: var(--event, #939fb2); }
+  .waiting { --phase: var(--waiting); }
+  .sleeping { --phase: var(--sleeping); }
+  .attention { --phase: var(--attention); }
+  .semantic { --title: #7dd3fc; --waiting: #facc69; --sleeping: #78dfac; --attention: #fda4af; }
+  .spectrum {
+    --title: #d6b3ff; --tree: #9c8bd9; --name: #8ebcff; --role: #afa4c6;
+    --time: #80e6e1; --event: #b9b4da;
+    --waiting: #ffd478; --sleeping: #9dedb0; --attention: #ffa6cf;
+  }
+  .row-accent { --title: #8af3d2; --waiting: #ffc57a; --sleeping: #8bd3ff; --attention: #ff9ead; }
+  .row-accent .tree, .row-accent .name { color: var(--phase); }
+  .row-accent .phase { font-weight: 500; }
+  @media (max-width: 740px) {
+    .panel { font-size: 13px; }
+    .row { grid-template-columns: 3ch minmax(12ch, 1.5fr) 2ch 17ch 2ch 5ch; }
+    .event, .end-divider { display: none; }
+  }
+  @media (max-width: 450px) {
+    main { padding-top: 24px; }
+    .panel { padding-inline: 10px; font-size: 12px; }
+    .row { grid-template-columns: 2ch minmax(8ch, 1fr) 1ch 17ch 1ch 5ch; }
+    .role { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Guards 面板配色</h1>
+    <p>同一组 Guard，三种配色。选择 A、B 或 C。</p>
+  </header>
+  <section class="option semantic" aria-labelledby="option-a">
+    <header class="option-head">
+      <h2 id="option-a"><span class="key">A</span> 状态优先</h2>
+      <p class="note">青色标题，琥珀、绿和粉红分别标识等待、定时与需关注。</p>
+    </header>
+  </section>
+  <section class="option spectrum" aria-labelledby="option-b">
+    <header class="option-head">
+      <h2 id="option-b"><span class="key">B</span> 多彩字段</h2>
+      <p class="note">紫色标题、蓝色名称、青色时间，状态各有自己的颜色。</p>
+    </header>
+  </section>
+  <section class="option row-accent" aria-labelledby="option-c">
+    <header class="option-head">
+      <h2 id="option-c"><span class="key">C</span> 整行呼应</h2>
+      <p class="note">树形线和 Guard 名称跟随状态变色，便于扫读多行。</p>
+    </header>
+  </section>
+</main>
+<template id="sample">
+  <div class="panel" lang="en">
+    <header class="panel-head">
+      <span class="panel-name">🛡 Guards</span>
+      <span class="hint">Click a Guard to chat</span>
+    </header>
+    <ul class="rows">
+      <li class="row waiting">
+        <span class="tree" aria-hidden="true">├─</span>
+        <span class="identity"><strong class="name">guard</strong> <span class="role">(Session Guard)</span></span>
+        <span class="divider" aria-hidden="true">·</span><span class="phase">Waiting for user</span>
+        <span class="divider" aria-hidden="true">·</span><time class="time" datetime="16:42">16:42</time>
+        <span class="divider end-divider" aria-hidden="true">·</span><span class="event">Target is waiting for user input</span>
+      </li>
+      <li class="row sleeping">
+        <span class="tree" aria-hidden="true">├─</span>
+        <span class="identity"><strong class="name">Batch monitor</strong> <span class="role">(Session Guard)</span></span>
+        <span class="divider" aria-hidden="true">·</span><span class="phase">Sleeping</span>
+        <span class="divider" aria-hidden="true">·</span><time class="time" datetime="16:45">16:45</time>
+        <span class="divider end-divider" aria-hidden="true">·</span><span class="event">Next check in 5 minutes</span>
+      </li>
+      <li class="row attention">
+        <span class="tree" aria-hidden="true">└─</span>
+        <span class="identity"><strong class="name">Review monitor</strong> <span class="role">(Session Guard)</span></span>
+        <span class="divider" aria-hidden="true">·</span><span class="phase">Needs attention</span>
+        <span class="divider" aria-hidden="true">·</span><span class="time">—</span>
+        <span class="divider end-divider" aria-hidden="true">·</span><span class="event">Check the latest report</span>
+      </li>
+    </ul>
+  </div>
+</template>
+<script>
+  const sample = document.querySelector('#sample');
+  for (const option of document.querySelectorAll('.option')) {
+    option.append(sample.content.cloneNode(true));
+  }
+</script>
+</body>
+</html>

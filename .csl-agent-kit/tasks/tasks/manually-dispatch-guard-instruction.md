@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Completed (2026-12-08 21:08) |
+| Status | Completed (2026-12-09 15:57) |
 | Artifacts | [Artifacts](../artifacts/manually-dispatch-guard-instruction/) |
 | Kind | Task |
 
@@ -11,6 +11,7 @@
 - [x] T2: 从 Pi 浮窗提交后，可结束这一个浮窗造成的等待并复查目标；真实的忙碌、等待用户、停止或未确认投递会阻止发送，并明确反馈原因。
 - [x] T3: 手动派发保留用户指定的指令、记录接收或未确认的结果，原自动监督设置及任务授权不变。
 - [x] T4: 可写查看端的当前用户用自然语言明确要求派发并提供指令原文时，Guard 可主动提交同一手动投递，无需命令或固定前缀。
+- [x] T5: 当前用户明确要求传达自己的目标或限制时，Guard 可按需查公开进展并组织转述，将当条原要求及转述交给空闲目标，无需用户先拟好逐字指令。
 
 ## Scope
 
@@ -22,6 +23,7 @@
 2. 由目标桥接验证当前查看者、目标状态与投递记录，沿用来源标记和接收回执。
 3. 验证空闲、暂停的 Guard、各种目标等待、只读查看端和重复请求，更新使用说明并完成独立复核。
 4. 补齐 Guard Agent 对自然语言派发的处理，使用已有目标投递路径，验证当前原文和可写连接约束。
+5. 支持按同一条用户输入转述要求，保留原文范围，与旧原样发送及目标空闲检查一起复验。
 
 ## Execution Log
 
@@ -37,17 +39,21 @@
 
 用户明确希望直接告诉 Guard Agent，无需记住命令。新版工具只在支持该能力的原可写查看端发起的当前人工轮次开放，验证输入编号和逐字指令，从同一查看端提交一次请求。人工消息与历史可以继续存在，派发授权不随历史或断开的客户端保存。查看端仍等关闭当前浮窗后由目标桥接判定空闲和接收。隔离 Pi 验证了普通自然语言、多行原文、锁定当前输入、防重复、断开查看端、目标忙碌及外部查看端。旧自动和显式命令入口回归通过。早期回归脚本等待旧的帮助文案，按新文案更新探针后，继续执行原有行为断言并全部通过。
 
+### 004 — 根据当条要求组织转述
+
+用户确认可直接说出预期目标，让 Guard 按需查看进度并将转述发给空闲目标。对同一手动工具增加可选的当前要求原文。转述携带可校验的原文摘录，目标按原要求和既有授权处理。保留当前输入与查看者检查、原样派发、目标状态、一次性回执和自动监督边界。隔离 Pi 与模拟模型观察到 Guard 先查到目标记录的断点，再向目标发送原要求及转述；旧输入内容无法授权本轮，目标忙碌被拒绝，原样与自动投递复验通过。类型、语法、空白和技能质量检查通过。未运行真实业务实例或项目测试套件。
+
 ## Task Summary
 
-**Guard 查看端与执行器**在 [Pi 浮窗](../../../pi/lib/guard-chat.ts)、[Guard 客户端](../../../bin/guards/client.js) 和 [执行器](../../../bin/guards/daemon.js) 接收用户的手动派发请求，支持自然语言和显式命令。**目标会话**在 [目标桥接](../../../bin/guards/bridge.js) 确认可写连接、目标空闲及投递回执。**使用说明**更新 [Guard 指南](../../../pi/GUARDS.md) 和技能工具契约。
+**Guard 查看端与执行器**在 [Pi 浮窗](../../../pi/lib/guard-chat.ts)、[Guard 客户端](../../../bin/guards/client.js) 和 [执行器](../../../bin/guards/daemon.js) 接收用户的手动派发请求，支持自然语言转述、原样派发和显式命令。**目标会话**在 [目标桥接](../../../bin/guards/bridge.js) 确认可写连接、目标空闲及投递回执。**使用说明**更新 [Guard 指南](../../../pi/GUARDS.md) 和技能工具契约。
 
 ## Self Assessment
 
 | 维度 | 等级 | 依据与证据 | 局限 |
 | --- | --- | --- | --- |
-| 简洁性 | A | 自然语言调用复用查看端、目标桥接、投递账本和 Pi 输入队列。 | Pi 浮窗需要在关闭到回执之间保留连接。 |
-| 稳定性 | A | 隔离 SDK 核对当前人工输入、原文、重复、旧查看端、目标状态、回执及自动回归。 | 使用本机模型替身，未核验实际模型的自然语言识别。 |
-| 完整性 | S | 自然语言及原命令都能走同一路径，保留多行原文、目标约束、接收验证及计时。 | 已运行的 Guard 需要加载新版执行器。 |
+| 简洁性 | A | 转述只在原工具增加可选的当前用户要求，复用查看端和投递。 | Pi 浮窗需要在关闭到回执之间保留连接。 |
+| 稳定性 | A | SDK 核对进度读取、当前原文、重复、目标状态与回执，原样和自动回归通过。 | 使用本机模型替身，未核验真实模型的意图识别与表述质量。 |
+| 完整性 | S | 可查进度并转述，也可原样发送；目标收到原要求及转述，既有条件各有观察。 | 已运行的 Guard 需要加载新版执行器。 |
 
 ## Result
 
@@ -55,16 +61,17 @@
 - T2: 原生浮窗完成提交后退出其等待。目标忙碌、另有 UI 等待、已停止、只读或失去写入权均拒绝。未知投递阻止后续提交。证据 manual-dispatch.json。
 - T3: 接收和不明结果可回读；相同请求编号只发一次且不能借号改原文。自动暂停和原计时均保持，自动回归照常投递。证据 manual-dispatch.json 和 automatic-regression.json。
 - T4: Pi 1.8.0 原生浮窗和独立查看端中，合成模型从自然语言调用手动派发，保留原文和接收回执。验证重复调用、陈旧输入、改写、关闭查看端及目标忙碌无投递，停用监督仍能派发，旧查看端无自然语言派发工具。证据 natural-dispatch.json。
-- Review gate: Passed — 两次独立复核均无阻塞发现。主会话校验本轮前后快照。自然语言与命令观察使用真实 Pi、本机模拟模型；自动回归的超时探针仅通过启动预加载脚本将 daemon 的 120000 毫秒期限换为 1800 毫秒，不修改产品源码。
+- T5: Pi 1.8.0 隔离验证用户给要求无需逐字指令，Guard 读取目标已记录的断点后组织转述，实际目标收到原要求和转述，观察到接收和 settled 回执。引用旧输入及忙碌目标未派发。原样和自动路径复验通过。证据 restate-dispatch.json、restate-manual-regression.json 与 restate-automatic-regression.json。
+- Review gate: Passed — 独立转述复核无确认问题。前后快照一致；真实模型的显式意图识别和转述质量仍未实践检验，模拟只证明流程及运行时边界。
 ## Review Assessment
 
 - Schema: task-review-assessment/v1
 - Level: R2
 - State: Current
-- Reason: 扩充自然语言工具和原查看端的一次性派发路径，涉及直接输入授权、文本保真、连接归属和实际投递。
-- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/manually-dispatch-guard-instruction/evidence/dad8398c707163cf3fc596071cd08f5dc4b01644b8a07748e2f024af36d56d97.json#dad8398c707163cf3fc596071cd08f5dc4b01644b8a07748e2f024af36d56d97
-- Evidence: 自然语言运行观察、命令与自动投递回归、类型语法与技能质量。
-- Task fingerprint: a2f170ebf413f5cb6d90a771db0ad5fe44cfe31b97cd41691ae816316a91cfe2
+- Reason: 转述由模型组织并可能触发目标会话，需要核查当前输入授权、原要求和转述的边界，以及此前冻结的派发条件。
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/manually-dispatch-guard-instruction/evidence/95d3999fcf17128d19b001e1b2dcfce49651e23621047659c5ae2160d938c7bc.json#95d3999fcf17128d19b001e1b2dcfce49651e23621047659c5ae2160d938c7bc
+- Evidence: 隔离真实 SDK、只读目标状态与实际投递回执，当前原文和既有命令回归，类型、语法和技能质量。
+- Task fingerprint: 3e887a865e1a72dbe32c94fe6a8b45bee04bf43d76264c1f066e6fe659648b13
 ## Review Reports
 
 - Schema: task-review-reports/v1
@@ -73,7 +80,8 @@
 | --- | --- | --- | --- | --- |
 | 01 | [Round 01](../artifacts/manually-dispatch-guard-instruction/reviews/round-01.md) | snapshot:.csl-agent-kit/tasks/artifacts/manually-dispatch-guard-instruction/evidence/baf96abe9662d926e2f65ff546ed98cf48233e932c72e215587edee224de6ed3.json#baf96abe9662d926e2f65ff546ed98cf48233e932c72e215587edee224de6ed3 | no blocking findings | 71028671f7b4ea43477f3aea744f2cab7116a04d5aad71f6bb8692e6eee1e73f |
 | 02 | [Round 02](../artifacts/manually-dispatch-guard-instruction/reviews/round-02.md) | snapshot:.csl-agent-kit/tasks/artifacts/manually-dispatch-guard-instruction/evidence/dad8398c707163cf3fc596071cd08f5dc4b01644b8a07748e2f024af36d56d97.json#dad8398c707163cf3fc596071cd08f5dc4b01644b8a07748e2f024af36d56d97 | no blocking findings | f5641782462bd0f662a40bc2b3ed4c4fa609ad508a4f573355aedb9eed28fa52 |
+| 03 | [Round 03](../artifacts/manually-dispatch-guard-instruction/reviews/round-03.md) | snapshot:.csl-agent-kit/tasks/artifacts/manually-dispatch-guard-instruction/evidence/95d3999fcf17128d19b001e1b2dcfce49651e23621047659c5ae2160d938c7bc.json#95d3999fcf17128d19b001e1b2dcfce49651e23621047659c5ae2160d938c7bc | no blocking findings | 3ef9681f80830413ec09ef98329ef97e83d0739f0b8a79d96b5193ccab3d9a6c |
 
 ## Verification
 
-- Passed: Pi 1.8.0 隔离观测确认新查看端的自然语言手动派发、原文、同轮一次、当前输入和连接、目标忙碌保护。原命令与自动投递复验通过，Node 语法、严格 TypeScript、差异空白与技能质量检查通过。未操作业务实例或运行项目测试套件，未验证真实模型对自然语言的识别。
+- Passed: 最终内容通过原生 Pi 1.8.0 隔离验证，原要求与转述接收、记录断点、陈旧要求与忙碌保护及原样和自动派发通过。语法、类型、差异空白及技能质量通过。未操作业务模型、业务 Guard 或运行项目测试套件。

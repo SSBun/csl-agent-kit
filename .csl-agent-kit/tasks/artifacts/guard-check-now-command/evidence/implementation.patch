@@ -1,0 +1,88 @@
+--- a/bin/guards/client.js
++++ b/bin/guards/client.js
+@@ -65,7 +65,7 @@
+     changed();
+     const controls = !controller ? "生命周期控制不可用或只读" : "控制：/pause 暂停 /resume 恢复监督 /stop 停止 /restart 重启进程";
+     const dispatch = !controller || !writable ? "" : naturalDispatch ? "；可直接请 Guard 派发指令，或输入 /send <指令>" : "；/send <指令> 手动派发到目标会话";
+-    print(`\n${writable ? "可输入消息" : "当前不可输入模型消息"}；${controls}${dispatch}；/schedule JSON /configure JSON /guard back /detach\n`);
++    print(`\n${writable ? "可输入消息" : "当前不可输入模型消息"}；${controls}${dispatch}；/check 立即监督 /schedule JSON /configure JSON /guard back /detach\n`);
+   };
+   const reconnect = () => {
+     clearTimeout(reconnectTimer);
+@@ -229,6 +229,15 @@
+       if (text === "/guard back" || text === "/back") { if (options.input === false) detach(); else await navigation.back(config.targetBlock); return; }
+       const instruction = /^(?:\/send(?=\s|$)|(?:请)?(?:把以下指令)?发给目标会话[：:])[ \t]*(?:\r?\n)?([\s\S]*)$/.exec(line.trimStart());
+       if (instruction) { await dispatch(instruction[1]); return; }
++      if (text === "/check") {
++        if (!writable) r.fail("READ_ONLY", "请在可写且已连接的 Guard 聊天中请求立即监督。");
++        const guardPeer = peer;
++        await performTargetAction(async () => {
++          const result = await guardPeer.request("check");
++          return { message: `已请求立即监督；${result.pending ? "已加入 Guard 队列，按顺序执行" : "无需等待下次计划时间"}。原检查计划保持不变。`, type: "info" };
++        });
++        return;
++      }
+       if (canStartNewSupervision && /^(?:\/start|(?:请\s*)?(?:(?:重新|再)?(?:启动|开始)(?:新一轮)?监督|重启监督)|(?:please\s+)?(?:start (?:a )?(?:new (?:round of )?)?supervision|restart supervision))[。.!！]?$/i.test(text)) {
+         if (!writable) r.fail("READ_ONLY", "请在可写的 Guard 聊天中开始新一轮监督。");
+         const guardPeer = peer;
+--- a/bin/guards/daemon.js
++++ b/bin/guards/daemon.js
+@@ -403,6 +403,19 @@
+       if (params.supportsDispatch === true) this.dispatchViewers.set(input, client);
+       this.inputs.push(input); this.saveInputs(); this.manual.push(input); void this.drain(); return { queued: true, inputId: input.id };
+     }
++    if (method === "check") {
++      if (client !== this.writer) r.fail("READ_ONLY", "只有当前可写查看端可以请求立即监督。");
++      if (this.config.setupRequired || !this.state.enabled) r.fail("PAUSED", "监督尚未开启，请先完成配置并使用 /resume。");
++      if (!this.session) r.fail("BUSY", "Guard 正在初始化，请稍后再请求检查。");
++      const epoch = this.epoch;
++      const status = await this.target("status");
++      if (client !== this.writer || this.stopping || !this.state.enabled || epoch !== this.epoch) r.fail("CANCELLED", "Guard 状态已变化，立即监督请求未提交。");
++      if (status.lastIntervention?.state === "unknown") r.fail("UNKNOWN_DELIVERY", "请先核对未确认的投递。");
++      if (status.phase !== "idle") r.fail("TARGET_HELD", `目标会话处于 ${status.phase}，暂不能执行监督检查。`);
++      const pending = !!this.busy || this.manual.length > 0;
++      this.enqueue("manual_check");
++      return { queued: true, pending, phase: this.state.phase, nextWakeAt: this.state.nextWakeAt };
++    }
+     if (method === "activate") {
+       if (client !== this.writer) r.fail("READ_ONLY", "Only the attached writer may start supervision");
+       return this.activate();
+--- a/pi/lib/guard-chat.ts
++++ b/pi/lib/guard-chat.ts
+@@ -5,6 +5,7 @@
+ const require = createRequire(import.meta.url);
+ const chatCommands: (AutocompleteItem & { parameter?: string })[] = [
+ 	{ value: "/send", label: "/send", description: "手动派发给空闲的目标会话", parameter: "<指令原文>" },
++	{ value: "/check", label: "/check", description: "跳过计划等待，立即请求一轮监督" },
+ 	{ value: "/status", label: "/status", description: "查看已保存的监督配置" },
+ 	{ value: "/start", label: "/start", description: "开启已配置的首次或新一轮监督" },
+ 	{ value: "/schedule", label: "/schedule", description: "更改检查计划", parameter: '<JSON，例如 {"intervalSeconds":120}>' },
+@@ -60,6 +61,7 @@
+ 				const { writable, controller, phase, canStartNewSupervision } = this.state;
+ 				const available: Record<string, boolean> = {
+ 					"/send": writable && controller,
++					"/check": writable,
+ 					"/status": phase !== "stopped" && (this.setupRequired !== undefined || !!canStartNewSupervision),
+ 					"/start": writable && (this.setupRequired === true || !!canStartNewSupervision),
+ 					"/schedule": writable,
+--- a/pi/GUARDS.md
++++ b/pi/GUARDS.md
+@@ -130,6 +130,7 @@
+ 
+ | 命令 | 用途 | 条件或说明 |
+ | --- | --- | --- |
++| `/check` | 跳过计划等待，立即请求一轮监督 | 监督须已开启；沿用原计划，不并行执行多个 Guard 轮次 |
+ | `/resume` | 恢复当前 Guard 的自动监督 | 支持任意已有 Guard 状态；缺失配置、关闭的目标、未决或未知投递仍会阻止恢复 |
+ | `/pause` | 暂停自动监督 | 保留进程和人工聊天 |
+ | `/stop` | 停止 Guard 进程 | 保留会话、配置和查看端控制入口 |
+@@ -166,6 +167,10 @@
+ 
+ ## 定时与事件
+ 
++在已开启监督的 Guard 会话中输入 `/check`，可跳过下一次计划时间，立即请求一轮监督。Pi 浮窗会先关闭，再检查目标状态并提交请求；Rex 查看端直接提交。目标必须空闲，等待用户、运行中、已停止或已关闭时会说明原因。未确认投递保护仍生效。
++
++`/check` 不修改检查间隔、cron 或原定的下一次唤醒时间，也不重置完成条件、进展计数或恢复暂停的监督。Guard 已在处理一轮工作时，请求进入现有串行队列；同类待执行请求会合并。排队期间若监督暂停、停止或完成，待执行请求随监督队列清除。回执表示已请求检查，检查结论仍以随后 Guard 的输出为准。
++
+ 每个 Guard 最多一个 timer，支持 10 秒至 365 天的间隔，或五字段数字 cron：
+ 
+ ```text

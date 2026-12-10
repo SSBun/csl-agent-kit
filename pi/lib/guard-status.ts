@@ -5,7 +5,7 @@ import { visibleWidth, type Component, type TUI, type TuiMouseEvent } from "@ear
 export function bindGuardStatus(tui: TUI, label: () => string, open: () => void): () => void {
 	// Pi 1.8 mounts the footer last in both renderer modes. Its container survives setFooter().
 	const footer = tui.children.at(-1);
-	if (!footer || !("children" in footer)) throw new Error("当前 Pi 布局无法绑定 Guard 状态栏；请使用 /guard。");
+	if (!footer || !("children" in footer)) throw new Error("当前 Pi 布局无法绑定 Guard 状态栏；请使用 /guard chat 或 /guard create。");
 	const originalRender = footer.render;
 	const originalMouse = footer.handleMouse;
 	let regions: { y: number; start: number; end: number }[] = [];

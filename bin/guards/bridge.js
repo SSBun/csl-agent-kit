@@ -7,7 +7,10 @@ const { spawn } = require("node:child_process");
 const r = require("./runtime.js");
 const schedules = require("./schedule.js");
 const { GuardDeployment } = require("./deployment.js");
+const { loadDefaults } = require("./model-settings.js");
 const RECEIPT_MS = 15000;
+const DELIVERY_MARKER = /^\[CSL Guard [^\n]+ \| guard=([a-f0-9]{20}) \| wake=([^\]\n]+)\]/;
+const TERMINAL_DELIVERIES = ["settled", "discarded", "acknowledged"];
 
 class TargetBridge {
   constructor(adapter) {
@@ -28,23 +31,24 @@ class TargetBridge {
     this.deployment = new GuardDeployment(this);
   }
   configs() { return r.list(this.targetId); }
-  history(after = 0, limit = 20) {
+  history(after = 0, limit = 20, supervisionStartedAt) {
     if (!Number.isSafeInteger(after) || after < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 40) r.fail("INVALID_CURSOR", "History requires a nonnegative cursor and limit 1-40");
-    const all = this.adapter.history();
+    const all = this.adapter.history(supervisionStartedAt);
     const items = all.slice(after, after + limit);
     return { items, cursor: after + items.length, total: all.length, truncated: after + items.length < all.length, revision: this.revision };
   }
   status() {
     const current = this.adapter.status();
     const phase = this.closed ? "closed" : this.stopped ? "stopped" : this.waiting ? "waiting_user" : current.idle && !current.pending ? "idle" : "running";
-    const last = [...this.ledger].reverse().find(item => ["settled", "unknown"].includes(item.state));
+    const last = this.ledger.findLast(item => item.state === "unknown") ?? this.ledger.findLast(item => item.state === "settled");
     return { targetId: this.targetId, sessionId: this.adapter.sessionId, sessionFile: this.targetFile, ownerId: this.owner?.instanceId, phase, revision: this.revision, task: current.task || null, lastResult: current.lastResult || "", lastIntervention: last ? { wakeId: last.wakeId, guardId: last.guardId, state: last.state, evidence: last.evidence || "", revision: last.observedRevision } : null };
   }
   saveLedger() {
-    const terminal = this.ledger.filter(entry => ["settled", "discarded"].includes(entry.state)).slice(-64);
+    const terminal = this.ledger.filter(entry => TERMINAL_DELIVERIES.includes(entry.state)).slice(-64);
     const keep = new Set(terminal);
-    this.ledger = this.ledger.filter(entry => !["settled", "discarded"].includes(entry.state) || keep.has(entry));
-    r.write(path.join(this.dir, "inbox.json"), { schema: "csl-guard-inbox/v1", entries: this.ledger });
+    const entries = this.ledger.filter(entry => !TERMINAL_DELIVERIES.includes(entry.state) || keep.has(entry));
+    r.write(path.join(this.dir, "inbox.json"), { schema: "csl-guard-inbox/v1", entries });
+    this.ledger = entries;
   }
   async start(options = {}) {
     if (this.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard execution");
@@ -100,7 +104,7 @@ class TargetBridge {
       const state = r.read(path.join(r.location(this.targetId, config.guardId), "state.json"));
       const currentOwner = config.owner.instanceId === this.owner?.instanceId;
       const fresh = currentOwner && state?.generation === config.generation && Date.now() - state.heartbeat < 10000;
-      return { guardId: config.guardId, name: config.name, role: config.role, goal: config.goal, responsibilities: config.responsibilities, completionCriteria: config.completionCriteria, hooks: config.hooks, model: config.model, schedule: state?.schedule || config.schedule, phase: fresh ? state.phase : state?.phase === "stopped" ? "stopped" : "disconnected", nextWakeAt: fresh ? state.nextWakeAt : null, lastAction: r.clean(state?.lastAction || ""), error: r.clean(state?.error || ""), heartbeat: state?.heartbeat || null, sessionFile: state?.sessionFile || null };
+      return { guardId: config.guardId, name: config.name, role: config.role, goal: config.goal, responsibilities: config.responsibilities, completionCriteria: config.completionCriteria, noProgressLimit: r.noProgressLimit(config.noProgressLimit), hooks: config.hooks, model: config.model, thinkingLevel: config.thinkingLevel, schedule: state?.schedule || config.schedule, phase: fresh ? state.phase : state?.phase === "stopped" ? "stopped" : "disconnected", nextWakeAt: fresh ? state.nextWakeAt : null, lastAction: r.clean(state?.lastAction || ""), error: r.clean(state?.error || ""), heartbeat: state?.heartbeat || null, sessionFile: state?.sessionFile || null };
     });
   }
   guard(guardId) {
@@ -116,7 +120,8 @@ class TargetBridge {
     if (preserveTargetHold && ["stopped", "closed", "waiting_user"].includes(this.status().phase)) r.fail("TARGET_HELD", "Clear the target stop or pending decision before deploying Guard");
     if (preserveTargetHold && this.ledger.some(entry => ["unknown", "claimed", "observed"].includes(entry.state))) r.fail("UNKNOWN_DELIVERY", "Inspect unresolved target deliveries before deploying Guard");
     const guardId = r.id(), dir = r.location(this.targetId, guardId);
-    const model = input.model || this.adapter.model;
+    const defaults = loadDefaults();
+    const model = input.model || defaults?.model || this.adapter.model;
     if (!model?.provider || !model?.id) r.fail("MODEL_REQUIRED", "Select a provider and model before creating a Guard");
     const responsibilities = setupRequired ? [] : Array.isArray(input.responsibilities) ? input.responsibilities.map(value => r.text(value, "responsibility", 2000)) : [r.text(input.responsibilities || "Observe progress and report unmet completion conditions", "responsibilities")];
     const completionCriteria = setupRequired ? [] : Array.isArray(input.completionCriteria) ? input.completionCriteria.map(value => r.text(value, "completion criterion", 2000)) : [r.text(input.completionCriteria, "completionCriteria")];
@@ -125,7 +130,7 @@ class TargetBridge {
     schedules.next(schedule);
     const hooks = input.hooks || ["timer", "target_settled", "target_error"];
     if (!Array.isArray(hooks) || hooks.length > 3 || hooks.some(hook => !["timer", "target_settled", "target_error"].includes(hook))) r.fail("INVALID_HOOK", "Supported hooks: timer, target_settled, target_error");
-    const config = { schema: "csl-guard/v1", version: r.VERSION, guardId, targetId: this.targetId, targetSessionId: this.adapter.sessionId, targetSessionFile: this.targetFile, cwd: this.adapter.cwd, name: r.text(input.name, "name", 100), role: r.text(input.role || "Session Guard", "role", 1000), goal: setupRequired ? "" : r.text(input.goal, "goal"), responsibilities, completionCriteria, ...(setupRequired && { setupRequired: true }), hooks: [...new Set(hooks)], schedule, model: { provider: r.text(model.provider, "model provider", 100), id: r.text(model.id, "model ID", 200) }, thinkingLevel: input.thinkingLevel || this.adapter.thinkingLevel || "medium", owner: this.owner, generation: r.id(), endpoint: r.socketPath(guardId), token: crypto.randomBytes(32).toString("hex"), sdkEntry: this.adapter.sdkEntry, sdkVersion: this.adapter.sdkVersion, agentDir: this.adapter.agentDir, targetBlock: this.adapter.targetBlock || null };
+    const config = { schema: "csl-guard/v1", version: r.VERSION, guardId, targetId: this.targetId, targetSessionId: this.adapter.sessionId, targetSessionFile: this.targetFile, cwd: this.adapter.cwd, name: r.text(input.name, "name", 100), role: r.text(input.role || "Session Guard", "role", 1000), goal: setupRequired ? "" : r.text(input.goal, "goal"), responsibilities, completionCriteria, ...(setupRequired && { setupRequired: true }), hooks: [...new Set(hooks)], schedule, model: { provider: r.text(model.provider, "model provider", 100), id: r.text(model.id, "model ID", 200) }, thinkingLevel: input.thinkingLevel || defaults?.thinkingLevel || this.adapter.thinkingLevel || "medium", owner: this.owner, generation: r.id(), endpoint: r.socketPath(guardId), token: crypto.randomBytes(32).toString("hex"), sdkEntry: this.adapter.sdkEntry, sdkVersion: this.adapter.sdkVersion, agentDir: this.adapter.agentDir, targetBlock: this.adapter.targetBlock || null };
     if (!["off", "minimal", "low", "medium", "high", "xhigh", "max"].includes(config.thinkingLevel)) r.fail("INVALID_THINKING", "Unsupported thinking level");
     if (!fs.existsSync(config.sdkEntry)) r.fail("SDK_UNAVAILABLE", "The running Pi installation does not provide an importable SDK");
     r.privateDir(dir); r.write(path.join(dir, "config.json"), config);
@@ -149,19 +154,31 @@ class TargetBridge {
     if (method === "viewer_control") {
       const viewer = this.viewers.get(config.guardId);
       if (!viewer || viewer.client !== client || viewer.generation !== config.generation) r.fail("READ_ONLY", "This viewer does not own lifecycle control");
-      if (!["pause", "resume", "stop", "restart"].includes(params.action)) r.fail("METHOD_DENIED", "Viewer control supports pause, resume, stop and restart");
-      return this.control(config.guardId, params.action, {}, { viewer, generation: config.generation, preserveTargetHold: true }).then(result => {
-        if (this.viewers.get(config.guardId) === viewer) viewer.generation = result.generation;
+      const { action, wakeId, confirmed } = params;
+      if (!["pause", "resume", "stop", "restart", "deliveries", "resolve_delivery"].includes(action)) r.fail("METHOD_DENIED", "Unsupported Guard viewer control");
+      return this.control(config.guardId, action, { wakeId, confirmed }, { viewer, generation: config.generation, preserveTargetHold: true }).then(result => {
+        if (result.generation && this.viewers.get(config.guardId) === viewer) viewer.generation = result.generation;
         return result;
       });
     }
     if (config.owner.instanceId !== this.owner.instanceId) r.fail("IDENTITY_MISMATCH", "Guard does not belong to the current main-session instance");
     if (method === "viewer_dispatch") return this.dispatchFromViewer(config, params, client);
     if (method === "status") {
-      const last = this.ledger.findLast(entry => entry.guardId === config.guardId && (entry.state === "unknown" || entry.state === "settled" && entry.source !== "manual"));
-      return { ...this.status(), lastIntervention: last ? { wakeId: last.wakeId, guardId: last.guardId, state: last.state, evidence: last.evidence || "" } : null };
+      const status = this.status();
+      if (params.startingNewSupervision === true) {
+        if (["waiting_user", "stopped", "closed"].includes(status.phase)) r.fail("TARGET_HELD", `目标会话处于 ${status.phase}，暂不能开始新一轮监督。`);
+        if (this.ledger.some(entry => entry.state === "unknown")) r.fail("UNKNOWN_DELIVERY", "请先核对未确认的投递。");
+        if (this.delivering || this.ledger.some(entry => ["proposed", "claimed", "observed"].includes(entry.state))) r.fail("PENDING_DELIVERY", "请等上一条投递结束再开始新一轮监督。");
+        return { ...status, newSupervisionReady: true };
+      }
+      const startsAt = params.supervisionStartedAt;
+      if (startsAt) status.lastResult = this.adapter.history(startsAt).findLast(message => message.role === "assistant")?.text || "";
+      const deliveries = this.ledger.filter(entry => entry.guardId === config.guardId);
+      const last = deliveries.findLast(entry => entry.state === "unknown") ?? deliveries.findLast(entry =>
+        (entry.state === "acknowledged" || entry.state === "settled" && entry.source !== "manual") && (!startsAt || entry.created > startsAt));
+      return { ...status, lastIntervention: last ? { wakeId: last.wakeId, guardId: last.guardId, state: last.state, evidence: last.evidence || "" } : null };
     }
-    if (method === "history") return this.history(params.after ?? 0, params.limit ?? 20);
+    if (method === "history") return this.history(params.after ?? 0, params.limit ?? 20, params.supervisionStartedAt);
     if (method === "propose") return this.propose(config, params);
     r.fail("METHOD_DENIED", "Guard bridge exposes only status, history and propose");
   }
@@ -233,10 +250,73 @@ class TargetBridge {
     } finally { this.delivering = false; }
   }
   received(content) {
-    const match = /^\[CSL Guard [^\n]+ \| guard=([a-f0-9]{20}) \| wake=([^\]\n]+)\]/.exec(content);
+    const match = DELIVERY_MARKER.exec(content);
     if (!match) return;
     const entry = this.ledger.find(item => item.guardId === match[1] && item.wakeId === match[2] && item.state === "claimed");
     if (entry) { entry.state = "observed"; entry.observedAt = Date.now(); this.saveLedger(); }
+  }
+  deliveryDetails(entry, history) {
+    const { wakeId, state, source, created, reason, observedAt } = entry;
+    const index = history.findIndex(message => {
+      if (message.role !== "user") return false;
+      const marker = DELIVERY_MARKER.exec(message.text);
+      return marker?.[1] === entry.guardId && marker[2] === wakeId && message.at >= (entry.claimedAt ?? created);
+    });
+    const receipt = history[index];
+    let last;
+    const activity = [];
+    if (receipt) {
+      for (let offset = index + 1; offset < history.length; offset++) {
+        const message = history[offset];
+        if (message.role === "user" || message.role === "custom") break;
+        if (!["assistant", "toolResult"].includes(message.role)) continue;
+        last = message;
+        if (message.text) {
+          activity.push({ id: message.id, at: message.at, role: message.role, text: r.clean(message.text, 360) });
+          if (activity.length > 3) activity.shift();
+        }
+      }
+    }
+    // A tool-use response or tool result records partial progress, not the end of the turn.
+    const result = last?.stopReason === "stop" && last.at >= receipt.at ? last : undefined;
+    return {
+      wakeId, state, source, created, observedAt, reason: r.clean(reason, 500), prompt: r.clean(entry.prompt, 1500),
+      receipt: receipt && { id: receipt.id, at: receipt.at },
+      result: result && { id: result.id, at: result.at, text: r.clean(result.text, 1500) },
+      ...(result ? {} : { activity }),
+    };
+  }
+  resolveDelivery(guardId, { wakeId, confirmed }, viewer, stopped) {
+    const id = r.text(wakeId, "wakeId", 100);
+    const entry = this.ledger.find(item => item.guardId === guardId && item.wakeId === id);
+    if (!entry) r.fail("NOT_FOUND", "该投递编号不属于此 Guard 的保留记录。");
+    if (entry.recovery) return { wakeId: id, state: entry.state };
+    if (entry.state !== "unknown") r.fail("DELIVERY_NOT_UNKNOWN", `投递状态为 ${entry.state}，无需处置。`);
+    const details = this.deliveryDetails(entry, this.adapter.deliveryHistory?.() ?? []);
+    if (!details.result && confirmed !== true) {
+      viewer.reviewedDelivery = entry;
+      return { ...details, confirmationRequired: true };
+    }
+    if (!details.result && viewer.reviewedDelivery !== entry) r.fail("REVIEW_REQUIRED", "请先用 /resolve <投递编号> 核对这条投递，再确认处置。");
+    const state = r.read(path.join(r.location(this.targetId, guardId), "state.json"));
+    if (!stopped && state?.enabled) r.fail("SUPERVISION_ACTIVE", "请先暂停监督，再处置旧投递。");
+    const { idle, pending } = this.adapter.status();
+    if (!idle || pending || this.delivering) r.fail("PENDING_DELIVERY", "主会话仍在运行或有排队消息，请等待它空闲后再处置。");
+    const at = Date.now();
+    const updated = {
+      ...entry,
+      state: details.result ? "settled" : "acknowledged",
+      evidence: details.result ? details.result.text : "The user closed this uncertain delivery. Check its actual effects and do not replay it.",
+      recovery: { at, mode: details.result ? "history" : "confirmed", receiptId: details.receipt?.id, resultId: details.result?.id },
+      ...(details.result && { settledAt: details.result.at }),
+    };
+    const previous = this.ledger;
+    this.ledger = previous.map(item => item === entry ? updated : item);
+    try { this.saveLedger(); }
+    catch (error) { this.ledger = previous; throw error; }
+    this.revision++;
+    this.tick();
+    return { wakeId: id, state: updated.state };
   }
   async event(kind, { aborted = false } = {}) {
     this.revision++;
@@ -307,39 +387,56 @@ class TargetBridge {
       const verified = await r.request(r.credentials(config), "viewer_authorize", { controlToken: options.viewer.controlToken });
       if (!verified.authorized || this.viewers.get(guardId) !== options.viewer) r.fail("READ_ONLY", "Viewer no longer owns Guard input");
     }
-    const activating = method === "restart" || options.preserveTargetHold && method === "resume";
-    if (activating && ["stopped", "closed", "waiting_user"].includes(this.status().phase)) r.fail("TARGET_HELD", "Target is held; lifecycle control cannot clear a user stop or pending decision");
-    if (activating && this.ledger.some(entry => entry.guardId === guardId && entry.state === "unknown")) r.fail("UNKNOWN_DELIVERY", "Inspect unknown delivery before activating the Guard");
-    if (activating && this.ledger.some(entry => entry.guardId === guardId && ["claimed", "observed"].includes(entry.state))) r.fail("PENDING_DELIVERY", "Wait for the pending target delivery before activating the Guard");
+    if (stopped) {
+      const pending = this.ledger.filter(entry => entry.guardId === guardId && ["claimed", "observed"].includes(entry.state));
+      if (pending.length) {
+        const target = this.adapter.status();
+        if (target.idle && !target.pending) {
+          for (const entry of pending) { entry.state = "unknown"; entry.reason = "Guard executor exited before delivery was settled"; }
+          this.saveLedger();
+        }
+      }
+    }
+    if (method === "deliveries" || method === "resolve_delivery") {
+      if (!options.viewer) r.fail("READ_ONLY", "投递处置需要当前可控制的 Guard 查看端。");
+      if (method === "resolve_delivery") return this.resolveDelivery(guardId, params, options.viewer, stopped);
+      const unknown = this.ledger.filter(entry => entry.guardId === guardId && entry.state === "unknown");
+      const history = unknown.length ? this.adapter.deliveryHistory?.() ?? [] : [];
+      return { count: unknown.length, entries: unknown.slice(-5).map(entry => this.deliveryDetails(entry, history)) };
+    }
+    if (method === "restart" || options.preserveTargetHold && method === "resume") {
+      const { phase } = this.status();
+      if (["closed", "stopped"].includes(phase) || phase === "waiting_user" && (method === "restart" || options.restarting)) {
+        r.fail("TARGET_HELD", `主会话处于 ${phase}，请先处理主会话的停止或待确认事项。`);
+      }
+    }
+    if (method === "restart" || method === "resume") {
+      if (this.ledger.some(entry => entry.guardId === guardId && entry.state === "unknown")) r.fail("UNKNOWN_DELIVERY", "请在当前 Guard 中用 /deliveries 查看未确认的投递，再用 /resolve 处置。");
+      if (this.ledger.some(entry => entry.guardId === guardId && ["claimed", "observed"].includes(entry.state))) r.fail("PENDING_DELIVERY", "请等待上一条投递结束后再启用 Guard。");
+    }
     if (method === "restart") {
       // Finish an accepted restart in the owner, even if its viewer detaches.
-      const accepted = { ...options, viewer: undefined, preserveTargetHold: true };
+      const completedAt = state?.completedAt ?? (state?.phase === "completed" ? Date.now() : null);
+      const accepted = { ...options, viewer: undefined, preserveTargetHold: true, restarting: true, completedAt };
       await this.controlOwned(guardId, "stop", {}, accepted);
       return { ...await this.controlOwned(guardId, "resume", {}, accepted), restarted: true };
-    }
-    if (stopped) {
-      for (const entry of this.ledger) if (entry.guardId === guardId && ["claimed", "observed"].includes(entry.state)) { entry.state = "unknown"; entry.reason = "Guard executor exited before delivery was settled"; }
-      this.saveLedger();
     }
     if (["pause", "stop", "delete"].includes(method) && stopped) {
       if (method === "delete") fs.unlinkSync(path.join(r.location(this.targetId, guardId), "config.json"));
       this.adapter.changed?.(this.summaries());
       return { phase: "stopped", guardId, generation: config.generation };
     }
-    if (method === "resume") {
-      await this.start();
-      if (this.ledger.some(entry => entry.guardId === guardId && entry.state === "unknown")) r.fail("UNKNOWN_DELIVERY", "An unknown submission must be inspected before any further automatic intervention");
-      if (stopped) {
-        config = { ...config, owner: this.owner, generation: r.id(), token: crypto.randomBytes(32).toString("hex"), sdkEntry: this.adapter.sdkEntry, sdkVersion: this.adapter.sdkVersion, agentDir: this.adapter.agentDir };
-        r.write(path.join(r.location(this.targetId, guardId), "config.json"), config);
-        r.write(path.join(r.location(this.targetId, guardId), "state.json"), { ...state, phase: "starting", generation: config.generation, noProgress: 0, process: null, heartbeat: Date.now() });
-        if (!config.setupRequired) this.stopped = false;
-        this.revision++; this.tick(); this.spawn(config);
-        return { phase: "starting", guardId, generation: config.generation, resumedSessionFile: state.sessionFile };
-      }
+    if (method === "resume" && stopped) {
+      config = { ...config, owner: this.owner, generation: r.id(), token: crypto.randomBytes(32).toString("hex"), sdkEntry: this.adapter.sdkEntry, sdkVersion: this.adapter.sdkVersion, agentDir: this.adapter.agentDir };
+      r.write(path.join(r.location(this.targetId, guardId), "config.json"), config);
+      const completedAt = options.restarting ? state.completedAt ?? options.completedAt : null;
+      r.write(path.join(r.location(this.targetId, guardId), "state.json"), { ...state, phase: "starting", generation: config.generation, completedAt, noProgress: 0, process: null, spawnFailed: false, heartbeat: Date.now(), error: null });
+      if (!options.preserveTargetHold && !config.setupRequired && !completedAt) this.stopped = false;
+      this.revision++; this.tick(); this.spawn(config);
+      return { phase: "starting", guardId, generation: config.generation, resumedSessionFile: state.sessionFile };
     }
     if (config.owner.instanceId !== this.owner?.instanceId) r.fail("OLD_INSTANCE", "The previous Guard must be confirmed stopped before explicit resume");
-    if (method === "resume" && !config.setupRequired) {
+    if (method === "resume" && !options.preserveTargetHold && !config.setupRequired && this.stopped) {
       this.stopped = false; this.revision++; this.tick();
     }
     const result = await r.request(r.credentials(config), method === "delete" ? "stop" : method, params);

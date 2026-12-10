@@ -1,8 +1,52 @@
 # 任务索引
 
+- [真实 Guard 浮层采用 Signal rail 设计](tasks/guard-overlay-signal-rail.md) — Blocked (2026-12-10 14:29)
+
+- [Guard 预览采用状态色边栏设计](tasks/guard-preview-signal-rail.md) — Completed (2026-12-10 14:12)
+
+- [Guard 顶部面板四种设计对比](tasks/guard-header-four-designs.md) — Completed (2026-12-10 14:00)
+
+- [Guard 终端原型多类型消息样例](tasks/guard-preview-message-gallery.md) — Completed (2026-12-10 13:28)
+
+- [建立 Guard UI 设计 Topic 并收录相关任务与 HTML 预览](tasks/organize-guard-ui-design-topic.md) — Completed (2026-12-10 13:26)
+
+- [Guard 原生终端浮层原型](tasks/guard-terminal-prototype.md) — Completed (2026-12-10 13:19)
+
+- [从 Guard 浮窗完成监督控制与故障恢复](tasks/recover-guard-from-overlay.md) — Blocked (2026-12-10 13:32)
+
+- [Guard 浮层单文件 HTML 设计评审](tasks/guard-overlay-html-redesign.md) — Completed (2026-12-10 13:10)
+
+- [将 Guard 的内置模型提示词改为英文](tasks/use-english-guard-prompts.md) — Completed (2026-12-10 12:22)
+
+- [把 Guard 状态图标和配色应用到 Pi 面板与状态栏](tasks/apply-guard-status-icons-and-colors.md) — Completed (2026-12-10 13:19)
+
+- [预览 Guard 会话状态的颜色与图标](tasks/preview-guard-status-icons-and-colors.md) — Completed (2026-12-10 10:31)
+
+- [核对 Guard 立即检查后的历史读取循环](tasks/diagnose-guard-check-now-history-loop.md) — Completed (2026-12-09 20:38)
+
+- [为 Guard 会话添加模型与思考等级配置](tasks/guard-model-thinking-selector.md) — Blocked (2026-12-09 20:34)
+
+- [新增 Guard 立即监督命令](tasks/guard-check-now-command.md) — Completed (2026-12-09 20:21)
+
+- [核对 Guard 聊天设计在 Pi 终端中的可实现性](tasks/verify-pi-guard-overlay-design-feasibility.md) — Completed (2026-12-09 17:17)
+
+- [用单页 HTML 展示 Guard 聊天浮窗组件与对比设计](tasks/preview-guard-overlay-components.md) — Completed (2026-12-09 17:13)
+
+- [支持从任意 Guard 状态恢复监督](tasks/guard-resume-from-any-state.md) — Blocked (2026-12-09 17:09)
+
+- [让 Pi 的 Guard 默认入口统一打开聊天浮窗](tasks/prefer-overlay-for-guard-chat.md) — Completed (2026-12-09 17:04)
+
+- [定位 Guard 浮窗只读和目标等待状态的原因](tasks/diagnose-guard-read-only-overlay.md) — Completed (2026-12-09 16:37)
+
+- [在已完成的 Guard 会话里配置并启动新监督](tasks/reuse-completed-guard-for-new-supervision.md) — Completed (2026-12-09 16:34)
+
+- [为 Guard 聊天浮窗添加命令补全和参数提示](tasks/guard-chat-command-autocomplete.md) — Completed (2026-12-09 14:24)
+
+- [点击 Pi 的 Guard 状态在原会话中打开浮窗](tasks/open-guard-overlay-from-status.md) — Completed (2026-12-09 10:59)
+
 - [让 Guard 在目标运行时按计时执行观察轮次](tasks/guard-timer-observes-running-target.md) — Cancelled (2026-12-08 21:55)
 
-- [从 Guard 会话手动向空闲目标派发指令](tasks/manually-dispatch-guard-instruction.md) — Completed (2026-12-08 21:08)
+- [从 Guard 会话手动向空闲目标派发指令](tasks/manually-dispatch-guard-instruction.md) — Completed (2026-12-09 15:57)
 
 - [解释 Pi Guard 与目标会话的监督循环](tasks/explain-guard-target-loop.md) — Completed (2026-12-08 19:33)
 

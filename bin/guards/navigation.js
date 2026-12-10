@@ -51,28 +51,4 @@ async function open(bridge, guardId) {
   bridge.opening.set(guardId, operation);
   try { return await operation; } finally { bridge.opening.delete(guardId); }
 }
-async function openDeployment(bridge) {
-  const key = "deployment";
-  if (bridge.opening.has(key)) return bridge.opening.get(key);
-  const operation = (async () => {
-    const deployment = await bridge.deployment.prepare();
-    if (!BLOCK.test(bridge.adapter.targetBlock || "")) r.fail("NO_REX", "The Guard deployment window requires a Rex target terminal");
-    const cached = bridge.deploymentBlock;
-    const block = deployment.viewerBlock || (cached && Date.now() - cached.created < 5000 ? cached.block : null);
-    if (BLOCK.test(block || "")) {
-      let exists = false;
-      try { await rex(["block", "inspect", block, "-s", bridge.adapter.targetBlock, "--json"]); exists = true; }
-      catch { bridge.deploymentBlock = null; }
-      if (exists) { await back(block, bridge.adapter.targetBlock); return { blockId: block, reused: true }; }
-    }
-    const created = await rex(["window", "new", "Guard · idle", "-s", bridge.adapter.targetBlock, "-c", bridge.adapter.cwd, "--shell=none", "--env", `CSL_AGENT_KIT_HOME=${path.dirname(r.root())}`, "--json", "--", process.execPath, path.join(__dirname, "deployment-client.js"), bridge.targetId]);
-    const createdBlock = created?.block_ids?.[0];
-    if (!BLOCK.test(createdBlock || "")) r.fail("NAVIGATION_UNKNOWN", "Rex did not return a deployment terminal ID; inspect before retrying");
-    bridge.deploymentBlock = { block: createdBlock, created: Date.now() };
-    await back(createdBlock, bridge.adapter.targetBlock);
-    return { blockId: createdBlock, reused: false };
-  })();
-  bridge.opening.set(key, operation);
-  try { return await operation; } finally { bridge.opening.delete(key); }
-}
-module.exports = { open, openDeployment, back, BLOCK };
+module.exports = { open, back, BLOCK };

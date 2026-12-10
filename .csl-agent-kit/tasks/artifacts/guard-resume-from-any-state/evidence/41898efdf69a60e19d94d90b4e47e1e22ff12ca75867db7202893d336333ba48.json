@@ -1,0 +1,91 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "guard-resume-from-any-state",
+  "files": [
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "bfb42a3a5673f1cf81c6061f5bb41a2fa644e261aa03f8605e2e6f6f7c3c6973",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cd6a8f75c0216f9d2c96d3ee8480b96aedcf80ac"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cd6a8f75c0216f9d2c96d3ee8480b96aedcf80ac",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "36c080491864f21883434a73420c0c1a188d0f3bafc3a0c9f4dc60806f1d3dcb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "640048c7f8fb1a495ac8354318e7373e98f9350acb35cebee27e7023c91b3085",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4378e1c5f97e2b249bfe8e89ee0424f47fe96a6c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4378e1c5f97e2b249bfe8e89ee0424f47fe96a6c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "3b1e93cf475677e5f5eec739d11177e1cfd468cc1c9e0a29f020fea344c8834f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "494d16173ef9aedfde2e8a1f595f34c828095660"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "494d16173ef9aedfde2e8a1f595f34c828095660",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "a68f5a1aea1ede0fef5ca5bfa0372445bd79ac3b6cc4d9925e666845d0dad609",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

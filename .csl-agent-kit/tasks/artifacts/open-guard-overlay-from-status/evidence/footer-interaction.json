@@ -1,0 +1,18 @@
+{
+  "sdkVersion": "1.8.0",
+  "realInteractiveMode": true,
+  "testsRun": false,
+  "realBusinessOperations": false,
+  "cancelCreatesNothing": true,
+  "overlappingEntriesShareOneDialog": true,
+  "singleFieldCreatesUnstartedGuard": true,
+  "singleGuardOpensSameNativeChat": true,
+  "multipleGuardsShowCancellablePicker": true,
+  "selectedGuardUsesNativeChat": true,
+  "explicitRexCommandsRetained": true,
+  "clickNeverNavigatesRex": true,
+  "parentDraftAndMessagesPreserved": true,
+  "physicalTerminalUsed": false,
+  "modelCalls": 1,
+  "status": "passed"
+}

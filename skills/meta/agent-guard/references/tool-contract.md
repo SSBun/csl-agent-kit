@@ -79,7 +79,9 @@ Supported syntax includes `*`, commas, ranges, and steps. Seconds, weekday names
 
 Without a timezone, runtime uses the machine timezone. Confirm a reliable timezone for region-specific requirements. Use the default interval only when frequency is unspecified. Never replace an explicit unsupported frequency or calendar constraint with that default silently.
 
-`configure` accepts only `role`, `goal`, `responsibilities`, and `completionCriteria`. Use `schedule` for timing. Name and hooks are creation-only. The tool cannot change them later. Configuration cannot change the model, target session, or timer.
+`configure` accepts `role`, `goal`, `responsibilities`, `completionCriteria`, and `noProgressLimit`. Use `schedule` for timing. Name and hooks are creation-only. Configuration cannot change the model, target session, or timer.
+
+The consecutive no-progress limit applies to one Guard and defaults to 2. Use a positive safe integer, or `null` to turn off this cutoff. The user can ask in writable Guard chat, or use `/configure {"noProgressLimit":4}`. Read the effective value with `/status` or `inspect`. A change keeps the current count and supervision state. The runtime applies the new limit on the next valid report. Completion, blocked reports, target holds, and unknown deliveries still follow their existing rules.
 
 Preserve unrequested fields. Updating responsibilities does not resume supervision. On an explicit `BUSY`, retry only after the current turn finishes. For an unknown result, inspect first. Do not repeat the request, pause, or resume automatically.
 
@@ -89,13 +91,15 @@ A new Guard in `configuring` accepts direct chat to set a goal, responsibilities
 
 For Guards created with interactive `/guard create`, users can keep editing these fields and reading them back in the same chat after starting. The current direct user turn temporarily enables `guard_configure_supervision`, which accepts only the fields the user asks to change and the current input ID. Saved changes apply to later rounds. After activation, direct chat can read target status and history. Only automatic wakes can request a target prompt or report a supervision outcome. Direct conversation leaves supervision enabled or paused as it was while the target remains connected, including when a chat turn times out. A timed out input has an unknown result and is never replayed automatically.
 
-For Guards created through other paths, the current direct user turn temporarily enables `guard_update_responsibilities`. It accepts the complete responsibility list and the current input ID. The viewer displays the saved list. Other supported fields use the existing `configure` path. Automatic turns, old input IDs, and read-only clients cannot change these fields through chat. These tools belong to the Guard session, separate from `guard_manage` in the main Agent.
+通过完整 JSON 或 Rex 部署的 Guard，在进入已完成状态前，直接用户回合暂时开放 `guard_update_responsibilities`。它接受完整职责列表和当前输入 ID。查看端显示已保存的职责，其他字段可用现有 `configure` 入口调整。自动轮次、旧输入 ID 和只读查看端不能通过聊天修改字段。这些工具属于 Guard 会话，与主 Agent 的 `guard_manage` 分开。
+
+监督已完成时，当前可写查看端可以在原 Guard 聊天中设置新目标、职责和完成条件。配置和查询期间监督保持关闭。单独发送「开始新一轮监督」或 `/start` 可按已保存的配置和计划开启下一轮。Pi 浮窗先关闭，再由目标桥检查真实的用户等待、停止和未结投递。新轮次保留 Guard ID、目标绑定和聊天历史，重新计算进展，并以启动后的目标结果作为自动监督的证据。
 
 Runtime source updates do not replace running daemons or viewers. First load the updated main extension, then restart the same Guard and reopen its viewer. Do not create a replacement to bypass a hold.
 
 ## Manual Dispatch from Guard Chat
 
-The writable viewer accepts an explicit natural-language dispatch request with the exact instruction in the current user's message. The manual chat tool `guard_dispatch_instruction` checks the current input ID and a verbatim excerpt, then returns the request to its original writable viewer once. The viewer also accepts `/send <instruction>` or the prefix `发给目标会话：` directly. Dispatch forwards the instruction to the bound target without waiting for automatic supervision. In the Pi overlay, the viewer closes the overlay before the bridge checks whether the target is idle. A running, held, stopped, or closed target and an unresolved delivery prevent submission. The target receives a message marked `手动派发` and retains its existing authorization and confirmation rules. The viewer reports receipt only after the target starts processing the message. An unknown result is recorded and never replayed automatically.
+The writable viewer accepts a current user's explicit natural-language request to dispatch. If the user specifies exact text to send, `guard_dispatch_instruction` verifies and forwards that text. If the user states the outcome or asks for a restatement, the tool checks a verbatim excerpt of the current requirement and its limits, then sends it with the Guard's labeled restatement. Guard may use visible target progress to inform the restatement. The target applies the original requirement and its existing authorizations. The tool checks the current input ID and submits to the original writable viewer once. The viewer also accepts `/send <instruction>` or the prefix `发给目标会话：` directly. Dispatch sends the instruction to the bound target without waiting for automatic supervision. In the Pi overlay, the viewer closes the overlay before the bridge checks whether the target is idle. A running, held, stopped, or closed target and an unresolved delivery prevent submission. The target receives a message marked `手动派发`. The viewer reports receipt only after the target starts processing the message. An unknown result is recorded and never replayed automatically.
 
 ## Viewer Lifecycle Control
 
@@ -103,7 +107,7 @@ Users can enter complete requests such as `pause`, `please stop this guard`, `re
 
 The viewer uses a separate connection to the owning main session. A live Guard verifies its writable viewer. Read-only viewers receive no control token. A stopped Guard can grant one viewer the control connection. Closing that viewer releases it. Old generations cannot control a newer executor.
 
-Pause cancels automatic supervision but retains the executor and manual chat. Resume re-enables supervision. Stop confirms executor exit while preserving the viewer's control connection. Restart waits for that exit, then starts one new executor with the same Guard ID, responsibilities, schedule, and session. A restart accepted by the owner can finish after the viewer closes. Main-session exit still prevents activation.
+暂停会关闭自动监督，保留进程和聊天。恢复会重新开启监督。停止会确认进程退出，并保留查看端的控制连接。重启会先等待旧进程退出，再用相同的 Guard ID、职责、计划和聊天记录启动新进程。已完成的 Guard 重启进程后仍保持已完成，可以先在原聊天配置下一轮。主会话接收重启请求后，可以在查看端关闭后继续处理。主会话退出后无法开启监督。
 
 A stopped Guard's viewer can remain open or be reopened without starting it automatically. Restart is explicit. The same viewer reconnects after its confirmed restart. A restart from another controller requires reopening the stale viewer. Main-session reload can reconnect control after a fresh explicit request; it never replays an old action.
 
@@ -123,7 +127,7 @@ If the tool is unavailable, report the missing host capability. It requires the 
 
 Do not make users enter Guard commands instead of performing available tool actions. Do not install dependencies, write startup entries, or launch replacement daemons automatically. Report necessary state/configuration only. Exclude control tokens, credentials, and complete private configuration.
 
-`paused`, `needs_attention`, and `stopped` are not normal automatic supervision. `disconnected` does not prove the process exited. Two consecutive consumed interventions without substantive progress stop at `needs_attention`.
+`paused`, `needs_attention`, and `stopped` mean automatic supervision has stopped. The Guard process can still be alive when the viewer shows `disconnected`. A valid report that reaches the configured consecutive no-progress limit stops supervision at `needs_attention`.
 
 Resume only on an explicit request. A second-instance request must not bypass the first Guard's authorization hold or unknown-result protection.
 
