@@ -17,6 +17,8 @@ SOPs are operating procedures or judgment rules loaded on demand.
 
 For the same frontmatter `name`, resolve project > user > built-in. List and route only the highest-precedence version.
 
+Discovery recursively scans classification directories for `.md` files. It skips every `references` directory and symbolic links. An SOP must start with valid YAML frontmatter containing non-empty string values for `name`, `description`, and `when_to_use`; other Markdown files are not candidates. Names identify SOPs independently of their paths. Duplicate names within one scope produce a diagnostic with the conflicting paths and exclude that name at that scope, including lower-precedence versions. A unique higher-precedence definition can still override the conflict. The candidate loader and summary script use the same discovery rules.
+
 | Scope | Directory |
 | --- | --- |
 | Project | `<workspace>/.csl-agent-kit/sops/` |
@@ -33,6 +35,10 @@ Resolve relative resource paths from this Skill's directory.
 - **See `<name>`**: Search in precedence order, preferring an exact filename, then frontmatter `name`. Read and summarize the complete winning SOP. Do not edit without a request.
 - **Create**: Read [SOP maintenance](references/sop-maintenance.md), then create in the appropriate scope.
 - **Learn**: Read [SOP maintenance](references/sop-maintenance.md), then integrate reusable corrections into the relevant SOP or a same-name scope override.
+
+## SOP 正文边界
+
+每份 SOP 的正文只包含其领域流程、判断规则、异常处理和领域验收条件。frontmatter 校验、自动发现、存储目录、配置同步和备份命令等通用编写与维护检查，由维护流程统一执行，不复制到生成的 SOP 正文或完成清单。维护时仍须实际执行这些检查。仅当这些操作属于 SOP 的主题时才写入正文，例如备份流程或 SOP 编写指南。具体区分见 [SOP 编写与维护](references/sop-maintenance.md)。
 
 ## Boundaries
 

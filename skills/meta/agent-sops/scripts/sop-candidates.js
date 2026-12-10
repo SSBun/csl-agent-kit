@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const YAML = require('yaml');
 
 const repoSkillDir = path.resolve(__dirname, '..');
 
@@ -15,73 +16,63 @@ function readStdin() {
 }
 
 function parseFrontmatter(text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---/);
+  const match = text.replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) return {};
-  const lines = match[1].split('\n');
-  const data = {};
-  let listKey = null;
-
-  for (const line of lines) {
-    const listMatch = line.match(/^\s*-\s*(.*)$/);
-    if (listKey && listMatch) {
-      data[listKey].push(stripQuotes(listMatch[1].trim()));
-      continue;
-    }
-
-    const kv = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
-    if (!kv) {
-      if (!/^\s/.test(line)) listKey = null;
-      continue;
-    }
-
-    listKey = null;
-    const key = kv[1];
-    const value = kv[2].trim();
-    if (value === '') {
-      data[key] = [];
-      listKey = key;
-    } else {
-      data[key] = stripQuotes(value);
-    }
-  }
-
-  return data;
-}
-
-function stripQuotes(value) {
-  return value.replace(/^["']|["']$/g, '');
+  const data = YAML.parse(match[1]);
+  return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
 }
 
 function listMarkdown(dir) {
+  let entries;
   try {
-    return fs.readdirSync(dir)
-      .filter((name) => name.endsWith('.md'))
-      .map((name) => path.join(dir, name));
-  } catch {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error(`Cannot scan SOP directory ${dir}: ${error.message}`);
     return [];
   }
+
+  return entries.sort((a, b) => a.name.localeCompare(b.name)).flatMap((entry) => {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory() && entry.name !== 'references') return listMarkdown(file);
+    return entry.isFile() && entry.name.endsWith('.md') ? [file] : [];
+  });
 }
 
 function loadSops({ workspace = process.cwd(), userSopDir = resolveUserSopDir() } = {}) {
   const projectSopDir = path.join(path.resolve(workspace), '.csl-agent-kit', 'sops');
-  const builtIn = listMarkdown(path.join(repoSkillDir, 'sops')).map((file) => ({ file, source: 'built-in' }));
-  const user = listMarkdown(userSopDir).map((file) => ({ file, source: 'user' }));
-  const project = listMarkdown(projectSopDir).map((file) => ({ file, source: 'project' }));
+  const sources = [
+    { dir: path.join(repoSkillDir, 'sops'), source: 'built-in' },
+    { dir: userSopDir, source: 'user' },
+    { dir: projectSopDir, source: 'project' },
+  ];
   const byName = new Map();
 
-  for (const item of [...builtIn, ...user, ...project]) {
-    try {
-      const fm = parseFrontmatter(fs.readFileSync(item.file, 'utf8'));
-      const name = typeof fm.name === 'string' && fm.name.trim()
-        ? fm.name
-        : path.basename(item.file, '.md');
-      const whenToUse = typeof fm.when_to_use === 'string' ? fm.when_to_use : undefined;
-      const globs = Array.isArray(fm.globs)
-        ? fm.globs.filter((glob) => typeof glob === 'string')
-        : typeof fm.globs === 'string' ? [fm.globs] : [];
-      byName.set(name, { ...item, ...fm, name, when_to_use: whenToUse, globs });
-    } catch {
-      // One malformed or unreadable SOP must not disable all routing.
+  for (const { dir, source } of sources) {
+    const groups = new Map();
+    for (const file of listMarkdown(dir)) {
+      try {
+        const fm = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+        if (!['name', 'description', 'when_to_use'].every((key) =>
+          typeof fm[key] === 'string' && fm[key].trim())) continue;
+        const name = fm.name.trim();
+        const globs = Array.isArray(fm.globs)
+          ? fm.globs.filter((glob) => typeof glob === 'string')
+          : typeof fm.globs === 'string' ? [fm.globs] : [];
+        const sop = { ...fm, file, source, name, globs };
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(sop);
+      } catch (error) {
+        console.error(`Cannot load SOP ${file}: ${error.message}`);
+      }
+    }
+    for (const [name, matches] of groups) {
+      if (matches.length > 1) {
+        console.error(`Duplicate SOP name "${name}" in ${source}: ${matches.map(({ file }) => file).join(', ')}`);
+        // Do not select an ambiguous definition or expose a lower-precedence fallback.
+        byName.delete(name);
+        continue;
+      }
+      byName.set(name, matches[0]);
     }
   }
 
@@ -151,6 +142,18 @@ function printCandidates(candidates) {
 }
 
 async function main() {
+  if (process.argv.includes('--summaries')) {
+    console.log('Agent SOPs is available.');
+    console.log('Apply an SOP only when the user task matches its when_to_use or name.');
+    console.log('Available SOP summaries:');
+    for (const sop of loadSops()) {
+      const globs = sop.globs.length ? sop.globs.join(', ') : 'none';
+      console.log(`- ${sop.name}: ${sop.when_to_use} [globs: ${globs}] (${sop.source}: ${sop.file})`);
+    }
+    console.log('Read the full SOP before following it. SOPs never override higher-priority instructions or tool permissions.');
+    return;
+  }
+
   try {
     const raw = await readStdin();
     const data = raw.trim() ? JSON.parse(raw.replace(/^\uFEFF/, '')) : {};

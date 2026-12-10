@@ -1,8 +1,12 @@
 # 任务索引
 
+- [提交 Guard 界面优化及配套改动](tasks/commit-guard-ui-optimization.md) — Completed (2026-12-10 14:41)
+
 - [真实 Guard 浮层采用 Signal rail 设计](tasks/guard-overlay-signal-rail.md) — Blocked (2026-12-10 14:29)
 
 - [Guard 预览采用状态色边栏设计](tasks/guard-preview-signal-rail.md) — Completed (2026-12-10 14:12)
+
+- [精简会话工作流契约的 HTML 实施方案](tasks/slim-session-workflow-contract.md) — Pending (2026-12-10 14:06)
 
 - [Guard 顶部面板四种设计对比](tasks/guard-header-four-designs.md) — Completed (2026-12-10 14:00)
 
@@ -16,7 +20,13 @@
 
 - [Guard 浮层单文件 HTML 设计评审](tasks/guard-overlay-html-redesign.md) — Completed (2026-12-10 13:10)
 
+- [明确SOP领域正文与维护要求边界](tasks/separate-sop-content-from-maintenance.md) — Completed (2026-12-10 12:17)
+
 - [将 Guard 的内置模型提示词改为英文](tasks/use-english-guard-prompts.md) — Completed (2026-12-10 12:22)
+
+- [将长期记忆接入 Task 统一入口的实施方案](tasks/integrate-memory-task-entry.md) — Pending (2026-12-10 10:59)
+
+- [支持分类目录中的 SOP 自动发现](tasks/recursive-sop-discovery.md) — Completed (2026-12-10 10:59)
 
 - [把 Guard 状态图标和配色应用到 Pi 面板与状态栏](tasks/apply-guard-status-icons-and-colors.md) — Completed (2026-12-10 13:19)
 
@@ -25,6 +35,8 @@
 - [核对 Guard 立即检查后的历史读取循环](tasks/diagnose-guard-check-now-history-loop.md) — Completed (2026-12-09 20:38)
 
 - [为 Guard 会话添加模型与思考等级配置](tasks/guard-model-thinking-selector.md) — Blocked (2026-12-09 20:34)
+
+- [保存内置 Skill 使用英文的项目规则](tasks/builtin-skills-english-rule.md) — Completed (2026-12-09 17:18)
 
 - [新增 Guard 立即监督命令](tasks/guard-check-now-command.md) — Completed (2026-12-09 20:21)
 
@@ -39,6 +51,8 @@
 - [定位 Guard 浮窗只读和目标等待状态的原因](tasks/diagnose-guard-read-only-overlay.md) — Completed (2026-12-09 16:37)
 
 - [在已完成的 Guard 会话里配置并启动新监督](tasks/reuse-completed-guard-for-new-supervision.md) — Completed (2026-12-09 16:34)
+
+- [本地跨 Harness 共享记忆架构设计](tasks/local-cross-harness-memory-design.md) — Blocked (2026-12-09 17:14)
 
 - [为 Guard 聊天浮窗添加命令补全和参数提示](tasks/guard-chat-command-autocomplete.md) — Completed (2026-12-09 14:24)
 

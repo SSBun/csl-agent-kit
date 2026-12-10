@@ -35,6 +35,10 @@ const targets = {
 async function main() {
   const [command = "help", ...args] = process.argv.slice(2);
 
+  if (command === "memory") {
+    process.exit(require("./memory/cli.js").runCli(args));
+  }
+
   if (command === "agent-hooks") {
     process.exit(agentHooks.runCli(args));
   }
@@ -563,7 +567,7 @@ function printHelp(colorMode = "auto") {
     else update = colors.green("up to date");
   }
 
-  console.log(`${colors.bold(colors.cyan("CSL Agent Kit CLI"))} ${colors.dim(`v${packageManifest.version}`)}\n${colors.bold("Update")}  ${update}\n\nUsage:\n  csl-agent-kit install [options]\n\nRun \"csl-agent-kit install --help\" for details.`);
+  console.log(`${colors.bold(colors.cyan("CSL Agent Kit CLI"))} ${colors.dim(`v${packageManifest.version}`)}\n${colors.bold("Update")}  ${update}\n\nUsage:\n  csl-agent-kit install [options]\n  csl-agent-kit memory <command> [options]\n\nRun \"csl-agent-kit install --help\" or \"csl-agent-kit memory --help\" for details.`);
 }
 
 function printInstallHelp() {

@@ -1,0 +1,1 @@
+- Write all built-in Skills in English, including SKILL.md, instructions, and bundled documentation.

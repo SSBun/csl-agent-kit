@@ -1,0 +1,103 @@
+const fs = require("fs");
+const path = require("path");
+const { runMemory } = require("./core.js");
+const { MemoryError } = require("./store.js");
+
+const help = `用法：
+  csl-agent-kit memory init [--name <名称>] [--workspace <目录>] --json
+  csl-agent-kit memory <命令> --input-file <文件|-> --json
+  csl-agent-kit memory retrieve --query <查询> [--scope user|project] --json
+  csl-agent-kit memory get --id <ID> [--scope user|project] --json
+
+命令：init、remember、retrieve、get、revise、forget、feedback
+
+选项：
+  --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
+  --workspace <目录>       项目解析起点，默认当前目录
+  --scope user|project     指定记忆范围，默认当前项目
+  --project <ID>           指定已在本机登记的项目
+  --query <文本>           retrieve 查询
+  --id <ID>                get 或写操作的记忆 ID
+  --name <名称>            init 项目名称
+  --dry-run                仅用于 forget，预览操作
+  --json                   输出版本化 JSON；错误写入 stderr
+  --help                   显示帮助
+
+需要 PATH 中存在启用 FTS5 和 JSON 的 sqlite3（>=3.35）。
+默认存储：$CSL_AGENT_KIT_HOME/memory/memory.sqlite；未设置时使用用户 .csl-agent-kit 目录。
+项目身份：.csl-agent-kit/memory.json。所有操作均不弹出交互提示。
+完整请求格式见 agent-memory Skill 的 references/cli.md。
+`;
+
+function parse(args) {
+  const options = { json: args.includes("--json"), workspace: process.cwd(), values: {} };
+  const valueFlags = new Set(["--input-file", "--workspace", "--scope", "--project", "--query", "--id", "--name"]);
+  const seen = new Set();
+  for (let i = 0; i < args.length; i += 1) {
+    const flag = args[i];
+    if (seen.has(flag)) throw new MemoryError("INVALID_INPUT", `重复参数：${flag}`);
+    seen.add(flag);
+    if (flag === "--json") continue;
+    if (flag === "--dry-run") { options.dryRun = true; continue; }
+    if (!valueFlags.has(flag)) throw new MemoryError("INVALID_INPUT", `未知参数：${flag}`);
+    const value = args[++i];
+    if (!value || value.startsWith("--")) throw new MemoryError("INVALID_INPUT", `${flag} 缺少值。`);
+    if (flag === "--input-file") options.inputFile = value;
+    else if (flag === "--workspace") options.workspace = path.resolve(value);
+    else options.values[flag.slice(2)] = value;
+  }
+  return options;
+}
+
+function request(options) {
+  let input = {};
+  if (options.inputFile) {
+    const content = fs.readFileSync(options.inputFile === "-" ? 0 : options.inputFile, "utf8");
+    if (Buffer.byteLength(content) > 1024 * 1024) throw new MemoryError("INVALID_INPUT", "请求不能超过 1 MiB。");
+    try { input = JSON.parse(content); } catch { throw new MemoryError("INVALID_INPUT", "请求不是有效 JSON。"); }
+    if (!input || typeof input !== "object" || Array.isArray(input)) throw new MemoryError("INVALID_INPUT", "请求必须是 JSON 对象。");
+  }
+  const { scope, project, ...values } = options.values;
+  for (const [key, value] of Object.entries(values)) {
+    if (Object.hasOwn(input, key)) throw new MemoryError("INVALID_INPUT", `${key} 同时出现在 JSON 和命令参数中。`);
+    input[key] = value;
+  }
+  if (scope !== undefined || project !== undefined) {
+    if (Object.hasOwn(input, "scope")) throw new MemoryError("INVALID_INPUT", "scope 同时出现在 JSON 和命令参数中。");
+    input.scope = { kind: scope || "project", ...(project ? { projectId: project } : {}) };
+  }
+  if (options.dryRun) {
+    if (Object.hasOwn(input, "dryRun")) throw new MemoryError("INVALID_INPUT", "dryRun 重复指定。");
+    input.dryRun = true;
+  }
+  return input;
+}
+
+function runCli(args) {
+  if (!args.length || args[0] === "help" || args.includes("--help")) {
+    console.log(help);
+    return 0;
+  }
+  const [operation, ...flags] = args;
+  const json = flags.includes("--json");
+  try {
+    const options = parse(flags);
+    const result = { apiVersion: 1, ...runMemory(operation, request(options), options) };
+    if (result.ok) console.log(JSON.stringify(result, null, 2));
+    else console.error(JSON.stringify(result, null, 2));
+    return result.ok ? 0 : 1;
+  } catch (error) {
+    const result = {
+      apiVersion: 1,
+      ok: false,
+      error: {
+        code: error instanceof MemoryError ? error.code : "IO_ERROR",
+        message: error.message,
+      },
+    };
+    console.error(json ? JSON.stringify(result, null, 2) : `${result.error.code}: ${result.error.message}`);
+    return 1;
+  }
+}
+
+module.exports = { runCli };
