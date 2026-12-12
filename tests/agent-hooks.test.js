@@ -338,14 +338,16 @@ test("maps script success, failure, timeout, signal, post-event exit two, and sy
   const scripts = path.join(data, "hooks", "scripts");
   const hooks = path.join(data, "hooks");
   fs.mkdirSync(scripts, { recursive: true });
-  fs.mkdirSync(hooks, { recursive: true });
-  // This fixture asserts global-script exit mapping, not optional bundled observers.
-  fs.writeFileSync(path.join(hooks, "config.json"), JSON.stringify({
-    schema: "agent-hooks.config/v1",
-    disabledHooks: ["inner:itermate-codex-before-tool", "inner:itermate-codex-after-tool"],
-  }));
-  const payload = (event) => agentHooks.normalizePayload({ hook_event_name: event === "before-tool" ? "PreToolUse" : "PostToolUse", session_id: "s", tool_name: "Bash" }, "codex", event, data);
   const writeRule = (name, event, script) => fs.writeFileSync(path.join(hooks, `${name}.md`), `---\nschema: agent-hooks/v1\nevent: ${event}\naction: run-script\nenabled: true\nscript: ${script}\n---\n`);
+  function runRule(name, event, eventBudgetMs = 2000) {
+    const payload = agentHooks.normalizePayload({
+      hook_event_name: event === "before-tool" ? "PreToolUse" : "PostToolUse",
+      session_id: "s",
+      tool_name: "Bash",
+      tool_input: { command: "printf probe" },
+    }, "codex", event, data);
+    return agentHooks.runEvent(payload, { host: "codex", workspace: data, eventBudgetMs, onlyHooks: [`global:${name}`] });
+  }
 
   try {
     const cases = [
@@ -356,27 +358,24 @@ test("maps script success, failure, timeout, signal, post-event exit two, and sy
       ["post-block", "#!/bin/sh\nexit 2\n", "after-tool", false, ["global:post-block:block-unsupported"]],
     ];
     for (const [name, source, event, blocked, diagnostics] of cases) {
-      for (const file of fs.readdirSync(hooks).filter((file) => file.endsWith(".md"))) fs.unlinkSync(path.join(hooks, file));
       fs.writeFileSync(path.join(scripts, `${name}.sh`), source, { mode: 0o700 });
       writeRule(name, event, `${name}.sh`);
-      const result = agentHooks.runEvent(payload(event), { host: "codex", workspace: data, eventBudgetMs: 2000 });
+      const result = runRule(name, event);
       assert.equal(result.blocked, blocked);
       assert.deepEqual(result.diagnostics, diagnostics);
     }
 
-    for (const file of fs.readdirSync(hooks).filter((file) => file.endsWith(".md"))) fs.unlinkSync(path.join(hooks, file));
     fs.writeFileSync(path.join(scripts, "timeout.js"), "#!/usr/bin/env node\nsetTimeout(() => {}, 2000);\n", { mode: 0o700 });
     writeRule("timeout", "before-tool", "timeout.js");
-    const timed = agentHooks.runEvent(payload("before-tool"), { host: "codex", workspace: data, eventBudgetMs: 100 });
+    const timed = runRule("timeout", "before-tool", 100);
     assert.equal(timed.blocked, false);
     assert.deepEqual(timed.diagnostics, ["global:timeout:runtime-error"]);
 
-    for (const file of fs.readdirSync(hooks).filter((file) => file.endsWith(".md"))) fs.unlinkSync(path.join(hooks, file));
     const outside = path.join(data, "outside.sh");
     fs.writeFileSync(outside, "#!/bin/sh\nexit 0\n", { mode: 0o700 });
     fs.symlinkSync(outside, path.join(scripts, "escape.sh"));
     writeRule("escape", "before-tool", "escape.sh");
-    const escaped = agentHooks.runEvent(payload("before-tool"), { host: "codex", workspace: data });
+    const escaped = runRule("escape", "before-tool");
     assert.equal(escaped.blocked, false);
     assert.deepEqual(escaped.diagnostics, ["global:escape:script-escape"]);
   } finally {
@@ -576,7 +575,7 @@ test("inject-output is validated as boolean and rejected on inject-prompt", () =
 test("inner scope injects built-in, user, and project agent-rules.md in order", { concurrency: false }, () => {
   const data = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hooks-inner-"));
   const previous = process.env.CSL_AGENT_KIT_HOME;
-  const builtInRule = "display every local file or directory reference as its full absolute path";
+  const builtInRule = "as Markdown links with absolute file:/// URLs";
   process.env.CSL_AGENT_KIT_HOME = data;
   try {
     // Built-in rules require no user or project file and reach every supported session host.
@@ -586,8 +585,7 @@ test("inner scope injects built-in, user, and project agent-rules.md in order", 
       const prompt = result.prompts.find((item) => item.id === "inner:agent-rules");
       assert.ok(prompt, `expected inner:agent-rules prompt for ${host}`);
       assert.match(prompt.content, /^## Agent Rules\n/);
-      assert.ok(prompt.content.includes(builtInRule));
-      assert.match(prompt.content, /absolute `file:\/\/` URL/);
+      assert.ok(prompt.content.includes(builtInRule), `expected built-in file URL rule for ${host}`);
     }
 
     const cursorPayload = agentHooks.createEvent({ event: "session-start", host: "cursor", workspace: data });
