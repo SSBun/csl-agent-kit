@@ -8,6 +8,8 @@
 
 - [统一 Guard 会话与 TUI 的状态来源](tasks/unify-guard-session-state.md) — Blocked (2026-12-12 11:33)
 
+- [创建 csl-skills 的 GitHub 远端仓库](tasks/create-csl-skills-github-remote.md) — Completed (2026-12-12 00:04)
+
 - [让 Guard 浮窗以 Goal 和当前推进状态为中心](tasks/adapt-guard-overlay-to-goal-mode.md) — Completed (2026-12-12 00:07)
 
 - [让 Guard 持有 Goal 并持续指导主 Agent](tasks/persist-guard-goal-until-complete-or-stopped.md) — Blocked (2026-12-11 23:52)
@@ -15,6 +17,8 @@
 - [查明 Guard 没有回答追问的原因](tasks/diagnose-guard-question-routing.md) — Completed (2026-12-11 23:09)
 
 - [让 Guard 像目标监督者一样判断进展并继续派发](tasks/make-guard-drive-goal-to-completion.md) — Blocked (2026-12-11 23:15)
+
+- [拆分 CSL Agent Kit 内置技能到 csl-skills](tasks/extract-csl-skills-repository.md) — Blocked (2026-12-11 23:17)
 
 - [让 Guard 直接下达任务指令并在主会话标出来源](tasks/dispatch-guard-instructions-with-source-indicator.md) — Blocked (2026-12-11 22:25)
 
