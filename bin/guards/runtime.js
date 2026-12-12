@@ -18,9 +18,26 @@ function text(value, name, max = 8000) {
   if (typeof value !== "string" || !value.trim() || value.length > max) fail("INVALID_INPUT", `${name} must contain 1-${max} characters`);
   return value.trim();
 }
-function noProgressLimit(value = 2) {
-  if (value !== null && (!Number.isSafeInteger(value) || value < 1)) fail("INVALID_CONFIG", "noProgressLimit must be a positive safe integer or null");
+function goalMode(value) {
+  if (value !== "single" && value !== "scheduled") fail("INVALID_CONFIG", "goalMode must be single or scheduled");
   return value;
+}
+const GUARD_HOOKS = ["timer", "target_settled", "target_error"];
+function normalizeDispatchHooks(value, hooks = GUARD_HOOKS) {
+  if (!Array.isArray(value) || value.length > GUARD_HOOKS.length || value.some(hook => !GUARD_HOOKS.includes(hook) || !hooks.includes(hook))) {
+    fail("INVALID_HOOK", "Dispatch hooks must be enabled Guard hooks: timer, target_settled, or target_error.");
+  }
+  return [...new Set(value)];
+}
+function dispatchHooks(config) {
+  const hooks = config.hooks ?? [];
+  return config.dispatchHooks ?? (hooks.includes("timer") ? ["timer"] : hooks);
+}
+function normalizedInstruction(text) {
+  return text.normalize("NFKC").trim().toLowerCase().replace(/[\s\p{P}]+/gu, " ").trim();
+}
+function missingSupervisionFields(config) {
+  return config.goal?.trim() ? [] : ["监督目标"];
 }
 function clean(value, max = 2000) { return String(value ?? "").replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, " ").replace(/\bBearer\s+\S+/gi, "Bearer [redacted]").replace(/\bsk-[A-Za-z0-9_-]+/g, "[redacted-key]").slice(0, max); }
 function root() { return path.resolve(process.env.CSL_AGENT_KIT_HOME || path.join(os.homedir(), ".csl-agent-kit"), "guards"); }
@@ -190,4 +207,4 @@ async function request(auth, method, params, timeout) {
   const peer = connect(auth);
   try { return await peer.request(method, params, timeout); } finally { peer.close(); }
 }
-module.exports = { VERSION, PROTOCOL, MAX_FRAME, ID, fail, hash, id, text, noProgressLimit, clean, root, privateDir, location, socketPath, read, write, processIdentity, alive, acquire, list, credentials, listen, connect, request };
+module.exports = { VERSION, PROTOCOL, MAX_FRAME, ID, fail, hash, id, text, goalMode, normalizeDispatchHooks, dispatchHooks, normalizedInstruction, missingSupervisionFields, clean, root, privateDir, location, socketPath, read, write, processIdentity, alive, acquire, list, credentials, listen, connect, request };

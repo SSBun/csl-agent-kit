@@ -1,14 +1,16 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { getAgentDir, getPackageDir, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, getMarkdownTheme, getPackageDir, UserMessageComponent, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
 import { parseColor, truncateToWidth, visibleWidth, type TUI } from "@earendil-works/pi-tui";
 import { bindGuardStatus } from "../lib/guard-status.ts";
-import { showGuardChat } from "../lib/guard-chat.ts";
+import { guardDelivery, guardInstructionType, type GuardDelivery } from "../lib/guard-delivery.ts";
+import { guardStatuses, guardStatusText, type GuardDisplay } from "../lib/guard-state.ts";
+import { GuardChatSession, showGuardChat } from "../lib/guard-chat.ts";
 import { selectGuardModel } from "../lib/guard-model.ts";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
 
 const require = createRequire(import.meta.url);
-for (const name of ["bridge", "deployment", "navigation", "schedule", "runtime", "client", "model-settings"]) {
+for (const name of ["bridge", "core", "deployment", "navigation", "schedule", "runtime", "client", "model-settings", "combined-request", "combined-dispatches", "intent"]) {
 	const file = require.resolve(`../../bin/guards/${name}.js`);
 	delete require.cache[file];
 }
@@ -17,29 +19,13 @@ const runtime = require("../../bin/guards/runtime.js");
 const navigation = require("../../bin/guards/navigation.js");
 const modelSettings = require("../../bin/guards/model-settings.js");
 
-type GuardSummary = { guardId: string; name: string; role: string; phase: string; nextWakeAt: number | null; lastAction: string };
+type GuardSummary = GuardDisplay & { guardId: string; name: string; role: string; nextWakeAt: number | null; error?: string };
 const GUARD_STATUS_KEY = "!csl-guard";
 const GUARD_PANEL_TITLE = { dark: parseColor("#7dd3fc"), light: parseColor("#075985") };
-const GUARD_PHASES = new Map([
-	["idle", { icon: "○", label: "Idle", dark: parseColor("#94a3b8"), light: parseColor("#475569") }],
-	["starting", { icon: "◌", label: "Starting", dark: parseColor("#8bbaff"), light: parseColor("#1e4c95") }],
-	["configuring", { icon: "◇", label: "Setting up", dark: parseColor("#b9a9f4"), light: parseColor("#5b3e98") }],
-	["sleeping", { icon: "◷", label: "Sleeping", dark: parseColor("#78dfac"), light: parseColor("#166534") }],
-	["watching", { icon: "◎", label: "Watching", dark: parseColor("#68ded9"), light: parseColor("#0d655f") }],
-	["waiting_user", { icon: "?", label: "Waiting for user", dark: parseColor("#facc69"), light: parseColor("#854d0e") }],
-	["thinking", { icon: "⋯", label: "Thinking", dark: parseColor("#e0a9ff"), light: parseColor("#7c3296") }],
-	["tool_running", { icon: "⚙", label: "Running tool", dark: parseColor("#ffac77"), light: parseColor("#974115") }],
-	["paused", { icon: "‖", label: "Paused", dark: parseColor("#b1bdd2"), light: parseColor("#475779") }],
-	["completed", { icon: "✓", label: "Completed", dark: parseColor("#b8e788"), light: parseColor("#486916") }],
-	["needs_attention", { icon: "!", label: "Needs attention", dark: parseColor("#fda4af"), light: parseColor("#9f1239") }],
-	["disconnected", { icon: "↯", label: "Disconnected", dark: parseColor("#ff8c86"), light: parseColor("#9c332b") }],
-	["stopped", { icon: "■", label: "Stopped", dark: parseColor("#cdb39e"), light: parseColor("#68523e") }],
-]);
 
-function formatGuardPhase(phase: string, theme?: Theme): string {
-	const style = GUARD_PHASES.get(phase);
-	const text = style ? `${style.icon} ${style.label}` : runtime.clean(phase, 100).replace(/\s+/g, " ").trim();
-	return theme ? theme.style(text, { fg: style?.[theme.appearance] ?? "text", bold: true }) : text;
+function formatGuardStatus(state: GuardDisplay, theme?: Theme): string {
+	const text = guardStatusText(state);
+	return theme ? theme.style(text, { fg: parseColor(guardStatuses[state.status][theme.appearance]), bold: true }) : text;
 }
 const GUARD_SUBCOMMANDS = [
 	{ value: "model", label: "model", description: "设置新 Guard 的全局默认模型和 thinking 等级" },
@@ -67,10 +53,15 @@ function messageText(message: unknown): string {
 }
 function history(ctx: ExtensionContext, supervisionStartedAt?: number) {
 	return ctx.sessionManager.buildSessionProjection().entries
-		.filter(({ sourceEntry }) => !supervisionStartedAt || sourceEntry.type === "message" && Date.parse(sourceEntry.timestamp) > supervisionStartedAt)
+		.filter(({ sourceEntry }) => !supervisionStartedAt || (sourceEntry.type === "message" || sourceEntry.type === "custom_message" && guardDelivery(sourceEntry)) && Date.parse(sourceEntry.timestamp) > supervisionStartedAt)
 		.flatMap(entry => entry.messages
 			.filter(message => ["user", "assistant", "toolResult", "custom"].includes(message.role))
-			.map(message => ({ id: entry.sourceEntry.id, role: message.role, text: runtime.clean(messageText(message), 1500), truncated: messageText(message).length > 1500 })));
+			.map(message => {
+				const output = messageText(message);
+				const error = message.role === "assistant" && message.stopReason === "error" ? message.errorMessage : undefined;
+				const text = [output, error].filter(Boolean).join("\n");
+				return { id: entry.sourceEntry.id, at: Date.parse(entry.sourceEntry.timestamp), role: message.role === "custom" && guardDelivery(message) ? "user" : message.role, text: runtime.clean(text, 1500), truncated: text.length > 1500 };
+			}));
 }
 function taskReference(ctx: ExtensionContext): string | null {
 	for (const entry of [...ctx.sessionManager.getBranch()].reverse()) {
@@ -88,14 +79,15 @@ class GuardSection {
 		const extra = this.rows.length - visible.length;
 		return [`${heading} · ${hint}`, ...visible.map((row, index) => {
 			const branch = this.theme.fg("muted", index === visible.length - 1 ? "└─" : "├─");
-			const status = formatGuardPhase(row.phase, this.theme);
+			const status = formatGuardStatus(row, this.theme);
 			const wake = row.nextWakeAt ? new Date(row.nextWakeAt).toLocaleTimeString() : "—";
 			const suffix = ` · ${status} · ${wake}`;
 			const name = this.theme.bold(runtime.clean(row.name, 100).replace(/\n/g, " "));
 			const role = this.theme.fg("muted", `(${runtime.clean(row.role, 100).replace(/\n/g, " ")})`);
 			const identity = truncateToWidth(`${name} ${role}`, Math.max(8, width - visibleWidth(`${branch} ${suffix}`)), "…");
-			const action = runtime.clean(row.lastAction, 500).replace(/\n/g, " ");
-			return `${branch} ${identity}${suffix}${action ? ` · ${this.theme.fg("muted", action)}` : ""}`;
+			const detail = runtime.clean(row.error || row.detail || (row.status === "need_attention" ? "Open chat for details" : ""), 120).replace(/\s+/g, " ").trim();
+			const hint = truncateToWidth(detail, 56, "…");
+			return `${branch} ${identity}${suffix}${hint ? ` · ${this.theme.fg("muted", hint)}` : ""}`;
 		}), ...(extra > 0 ? [this.theme.fg("muted", `   ${extra} more · /guard list`)] : [])]
 			.map(line => truncateToWidth(line, Math.max(0, width), ""));
 	}
@@ -113,16 +105,21 @@ export default function cslGuard(pi: ExtensionAPI): void {
 	let panelReady = false;
 	let statusLabel = "";
 	let statusRows: GuardSummary[] = [];
+	let guardTui: TUI | undefined;
 	let chatOpening: Promise<void> | undefined;
 	let chatAbort: AbortController | undefined;
+	const chats = new Map<string, GuardChatSession>();
 	let modelAbort: AbortController | undefined;
 	const notify = (error: unknown) => context?.ui.notify(runtime.clean(error instanceof Error ? error.message : error), "error");
 	const updateStatus = (ctx: ExtensionContext) => {
 		const theme = ctx.mode === "tui" ? ctx.ui.theme : undefined;
-		const counts = new Map<string, number>();
-		for (const { phase } of statusRows) counts.set(phase, (counts.get(phase) ?? 0) + 1);
-		const phases = [...counts].map(([phase, count]) => `${statusRows.length > 1 ? `${count} ` : ""}${formatGuardPhase(phase, theme)}`);
-		const label = `🛡 Guard · ${phases.join(" · ") || formatGuardPhase("idle", theme)}`;
+		const counts = new Map<string, { count: number; state: GuardDisplay }>();
+		for (const state of statusRows) {
+			const key = guardStatusText(state);
+			counts.set(key, { state, count: (counts.get(key)?.count ?? 0) + 1 });
+		}
+		const phases = [...counts.values()].map(({ count, state }) => `${statusRows.length > 1 ? `${count} ` : ""}${formatGuardStatus(state, theme)}`);
+		const label = `🛡 Guard · ${phases.join(" · ") || formatGuardStatus({ status: "idle" }, theme)}`;
 		if (label === statusLabel) return;
 		statusLabel = label;
 		ctx.ui.setStatus(GUARD_STATUS_KEY, label);
@@ -130,12 +127,12 @@ export default function cslGuard(pi: ExtensionAPI): void {
 	const paint = (rows: GuardSummary[]) => {
 		const ctx = context;
 		if (!ctx?.hasUI) return;
-		statusRows = rows;
+		statusRows = [...rows].sort((a, b) => Number(b.status === "need_attention") - Number(a.status === "need_attention"));
 		updateStatus(ctx);
 		const open = (guardId: string) => { void openChat(ctx, { guardId }).catch(notify); };
 		pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: rows.length ? ctx.mode === "tui"
-			? (tui: TUI, theme: Theme) => new GuardSection(rows, theme, tui.mode === "fullscreen" ? open : undefined)
-			: rows.map(row => `Guard ${row.name}: ${formatGuardPhase(row.phase)} · ${row.guardId}`) : undefined });
+			? (tui: TUI, theme: Theme) => new GuardSection(statusRows, theme, tui.mode === "fullscreen" ? open : undefined)
+			: statusRows.map(row => `Guard ${row.name}: ${formatGuardStatus(row)} · ${row.guardId}`) : undefined });
 	};
 	const unsubscribe = pi.events.on(PANEL_READY_EVENT, () => { panelReady = true; if (bridge) paint(bridge.summaries()); });
 	const getBridge = (ctx: ExtensionContext) => {
@@ -151,14 +148,18 @@ export default function cslGuard(pi: ExtensionAPI): void {
 			deliveryHistory: () => context!.sessionManager.getBranch().flatMap(entry => {
 				const { id, timestamp } = entry;
 				const at = Date.parse(timestamp);
-				if (entry.type === "custom_message" || entry.type === "branch_summary") return [{ id, at, role: "custom", text: "" }];
+				if (entry.type === "custom_message") {
+					const delivery = guardDelivery(entry);
+					return [{ id, at, role: delivery ? "user" : "custom", text: delivery ? messageText(entry) : "", guardDelivery: delivery }];
+				}
+				if (entry.type === "branch_summary") return [{ id, at, role: "custom", text: "" }];
 				if (entry.type !== "message") return [];
 				const { message } = entry;
 				const stopReason = message.role === "assistant" ? message.stopReason : undefined;
 				return [{ id, at, role: message.role, stopReason, text: messageText(message) }];
 			}),
 			status: () => ({ idle: context!.isIdle(), pending: context!.hasPendingMessages(), task: taskReference(context!), lastResult: [...history(context!)].reverse().find(message => message.role === "assistant")?.text || "" }),
-			sendPrompt: (prompt: string) => pi.sendUserMessage(prompt, { deliverAs: "followUp", expandPromptTemplates: false }),
+			sendPrompt: (prompt: string, delivery: GuardDelivery) => pi.sendMessage({ customType: guardInstructionType, content: prompt, display: true, details: delivery }, { triggerTurn: true, deliverAs: "followUp" }),
 			changed: paint, error: notify,
 		});
 		bridge.adapter.model = ctx.model && { provider: ctx.model.provider, id: ctx.model.id };
@@ -177,20 +178,27 @@ export default function cslGuard(pi: ExtensionAPI): void {
 			const current = getBridge(ctx);
 			const rows: GuardSummary[] = current.summaries();
 			if (create === "always" || (create === "if-empty" && !rows.length)) {
-				const name = await ctx.ui.input("Guard 名称 · 内置角色 Session Guard", undefined, { signal: abort.signal });
+				const name = await ctx.ui.input("Guard name · Next, describe your Goal in chat", undefined, { signal: abort.signal });
 				if (!name?.trim() || abort.signal.aborted) return;
 				const guard = await current.create({ name }, { setupRequired: true });
 				guardId = guard.guardId;
 			} else if (guardId) current.guard(guardId);
 			else if (rows.length === 1) guardId = rows[0].guardId;
 			else if (rows.length > 1) {
-				const labels = rows.map(row => `${row.name} · ${row.phase} · ${row.guardId}`);
+				const labels = rows.map(row => `${row.name} · ${guardStatusText(row)} · ${row.guardId}`);
 				const selected = await ctx.ui.select("选择 Guard 聊天", labels, { signal: abort.signal });
 				if (!selected) return;
 				guardId = rows[labels.indexOf(selected)].guardId;
 			}
 			if (guardId) await current.start();
-			if (!abort.signal.aborted) await showGuardChat(ctx, current.targetId, guardId, abort.signal);
+			if (!guardTui) throw new Error("Guard 聊天需要已加载的 Pi 终端界面。");
+			if (abort.signal.aborted) return;
+			let chat = guardId ? chats.get(guardId) : undefined;
+			if (!chat) {
+				chat = new GuardChatSession(current.targetId, guardId);
+				if (guardId) chats.set(guardId, chat);
+			}
+			await showGuardChat(ctx, guardTui, chat, abort.signal);
 		};
 		chatOpening = operation().finally(() => { if (chatAbort === abort) chatAbort = undefined; chatOpening = undefined; });
 		return chatOpening;
@@ -199,7 +207,7 @@ export default function cslGuard(pi: ExtensionAPI): void {
 		const current = getBridge(ctx);
 		const rows: GuardSummary[] = current.summaries();
 		if (!rows.length) { ctx.ui.notify("暂无 Guard。用 /guard create 创建。", "info"); return; }
-		const labels = rows.map(row => `${row.name} · ${row.phase} · ${row.guardId}`);
+		const labels = rows.map(row => `${row.name} · ${guardStatusText(row)} · ${row.guardId}`);
 		const selected = await ctx.ui.select("选择 Guard", labels);
 		if (!selected) return;
 		const row = rows[labels.indexOf(selected)];
@@ -221,9 +229,20 @@ export default function cslGuard(pi: ExtensionAPI): void {
 		if (action === "inspect") return current.summaries().find((row: GuardSummary) => row.guardId === guardId) || current.guard(guardId);
 		if (action === "open" || action === "attach") return navigation.open(current, guardId);
 		if (action === "back") return navigation.back(current.guard(guardId).targetBlock);
-		if (["pause", "resume", "stop", "restart", "delete", "schedule", "configure"].includes(action)) return current.control(guardId, action, input || {});
+		if (["pause", "resume", "stop", "restart", "delete", "schedule", "configure"].includes(action)) {
+			const result = await current.control(guardId, action, input || {});
+			const chat = chats.get(guardId);
+			if (action === "delete") {
+				chat?.dispose();
+				chats.delete(guardId);
+			} else if (action === "stop" || action === "restart") chat?.interrupt();
+			return result;
+		}
 		throw new Error("支持 create/list/inspect/open/back/pause/resume/stop/restart/delete/schedule/configure。");
 	};
+
+	pi.registerMessageRenderer<GuardDelivery>(guardInstructionType, (message, { outputPad }) =>
+		new UserMessageComponent(`🛡 ${messageText(message)}`, getMarkdownTheme(), outputPad));
 
 	pi.registerCommand("guard", {
 		description: "管理 Session Guard · 点击查看全部子命令",
@@ -264,8 +283,22 @@ export default function cslGuard(pi: ExtensionAPI): void {
 		},
 	});
 	pi.registerTool({
+		name: "guard_record_progress", label: "Record Guard Progress", exposure: "model-only", executionMode: "sequential",
+		description: "Record cumulative verified progress for the active automatic Guard attempt. Cite a specific record or artifact. Mark complete only if every agreed condition is verified.",
+		parameters: {
+			type: "object", additionalProperties: false,
+			properties: { wakeId: { type: "string", description: "Optional delivery ID. Omit it to use the active attempt." }, completedUnits: { type: "integer", minimum: 0 }, complete: { type: "boolean" }, evidence: { type: "string" } },
+			required: ["completedUnits", "evidence"],
+		},
+		async execute(_id, params) {
+			if (!bridge?.closeServer) throw new Error("There is no active Guard attempt in this session.");
+			const value = bridge.recordSupervisionProgress(params);
+			return { content: [{ type: "text", text: JSON.stringify(value) }], details: value };
+		},
+	});
+	pi.registerTool({
 		name: "guard_manage", label: "Session Guard", exposure: "model-only", executionMode: "sequential",
-		description: "按用户要求管理绑定当前 Pi 会话的 Guard；创建不会扩大目标任务授权。配置使用JSON字符串。",
+		description: "按用户要求管理绑定当前 Pi 会话的 Guard。创建前告知用户缺少的监督目标、职责或完成条件，已知值和默认值无需再问。创建不会扩大目标任务授权。配置使用 JSON 字符串。",
 		parameters: { type: "object", properties: { action: { type: "string", enum: ["create", "list", "inspect", "open", "pause", "resume", "stop", "restart", "delete", "schedule", "configure"] }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
 		async execute(_id, params, _signal, _update, ctx) {
 			const input = params as unknown as { action: string; guardId?: string; config?: string };
@@ -299,8 +332,9 @@ export default function cslGuard(pi: ExtensionAPI): void {
 				},
 			}));
 			ctx.ui.setWidget("csl-guard-status", tui => {
+				guardTui = tui;
 				const release = bindGuardStatus(tui, () => statusLabel, () => { if (context) void openChat(context, { create: "if-empty" }).catch(notify); });
-				return { render: () => [], invalidate() { if (context) updateStatus(context); }, dispose: release };
+				return { render: () => [], invalidate() { if (context) updateStatus(context); }, dispose() { release(); if (guardTui === tui) guardTui = undefined; } };
 			}, { placement: "belowEditor" });
 		}
 		if (!ctx.sessionManager.getSessionFile()) return;
@@ -308,6 +342,7 @@ export default function cslGuard(pi: ExtensionAPI): void {
 			const current = getBridge(ctx);
 			const owner = runtime.read(join(current.dir, "owner.json"));
 			if (event.reason === "reload" && owner?.pid === process.pid && owner.reloading) await current.start({ reload: true });
+			else if (current.configs().length) await current.start();
 			paint(current.summaries());
 		} catch (error) { notify(error); }
 	});
@@ -315,27 +350,38 @@ export default function cslGuard(pi: ExtensionAPI): void {
 	pi.on("input", async (event, ctx) => {
 		context = ctx;
 		if (!bridge?.closeServer) return;
-		if (event.source === "extension" && /^\[CSL Guard /.test(event.text)) {
-			if (bridge.stopped || bridge.closed || bridge.waiting) return { action: "handled" as const };
-			return;
-		}
 		if (event.source !== "extension") await bridge.event("input");
 	});
-	pi.on("before_agent_start", async (_event, ctx) => { context = ctx; if (bridge?.closeServer) await bridge.event("running"); });
-	pi.on("message_start", event => { if (bridge?.closeServer && event.message.role === "user") bridge.received(messageText(event.message)); });
+	pi.on("before_agent_start", async (event, ctx) => {
+		context = ctx;
+		if (event.messageType === "custom" && event.message.customType === guardInstructionType) {
+			const delivery = guardDelivery(event.message);
+			if (!delivery || !bridge?.closeServer || !bridge.canReceive(delivery, messageText(event.message))) { ctx.abort(); return; }
+		}
+		if (bridge?.closeServer) await bridge.event("running");
+	});
+	pi.on("message_start", (event, ctx) => {
+		if (!bridge?.closeServer || event.message.role !== "custom" || event.message.customType !== guardInstructionType) return;
+		const delivery = guardDelivery(event.message);
+		const text = messageText(event.message);
+		if (!delivery || !bridge.canReceive(delivery, text)) { ctx.abort(); return; }
+		bridge.received(delivery, text);
+	});
 	pi.on("message_end", async (_event, ctx) => { context = ctx; if (bridge?.closeServer) await bridge.event("progress"); });
 	pi.on("ui_prompt_start", () => { if (bridge?.closeServer) { bridge.waiting++; bridge.revision++; bridge.tick(); } });
 	pi.on("ui_prompt_end", () => { if (bridge?.closeServer) { bridge.waiting = Math.max(0, bridge.waiting - 1); bridge.revision++; bridge.tick(); } });
 	pi.on("agent_settled", async (event, ctx) => {
 		context = ctx;
 		if (!bridge?.closeServer) return;
-		await bridge.event("settled", { aborted: event.aborted });
-		const last = [...ctx.sessionManager.buildSessionProjection().messages].reverse().find(message => message.role === "assistant");
-		if (last?.role === "assistant" && last.stopReason === "error" && !event.aborted) await bridge.event("error");
+		const result = [...ctx.sessionManager.getBranch()].reverse().find(entry => entry.type === "message" && entry.message.role === "assistant");
+		const failed = result?.type === "message" && result.message.role === "assistant" && result.message.stopReason !== "stop";
+		await bridge.event("settled", { aborted: event.aborted, failed, eventId: result?.id });
 	});
 	pi.on("session_tree", async (_event, ctx) => { context = ctx; if (bridge?.closeServer) await bridge.event("tree"); });
 	pi.on("session_shutdown", async event => {
 		chatAbort?.abort();
+		for (const chat of chats.values()) chat.dispose();
+		chats.clear();
 		modelAbort?.abort();
 		unsubscribe();
 		try { await bridge?.shutdown(event.reason); } finally {

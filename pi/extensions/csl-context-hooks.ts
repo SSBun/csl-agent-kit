@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, SessionEntry } from "@earendil-works/pi-coding-agent";
+import { guardDelivery } from "../lib/guard-delivery.ts";
 
 interface SopSummary {
 	name: string;
@@ -328,7 +329,8 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 
 	pi.on("before_agent_start", async (event, ctx) => {
 		refresh(ctx.cwd);
-		const prompt = event.messageType === "user" ? event.prompt : "";
+		const prompt = event.messageType === "user" ? event.prompt
+			: guardDelivery(event.message) && typeof event.message.content === "string" ? event.message.content : "";
 		try {
 			activeCandidates = candidateModule.findCandidates(prompt, sops);
 		} catch {
