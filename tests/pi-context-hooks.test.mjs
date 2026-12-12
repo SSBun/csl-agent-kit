@@ -31,14 +31,14 @@ function writeSessionPrompt(root, name, body) {
   writeFileSync(join(hooks, `${name}.md`), `---\nschema: agent-hooks/v1\nevent: session-start\naction: inject-prompt\nenabled: true\n---\n${body}\n`);
 }
 
-function writeCaptureRule(root) {
+function writeCaptureRule(root, event = "after-tool") {
   const hooks = join(root, "hooks");
   const scripts = join(root, "hooks", "scripts");
   mkdirSync(hooks, { recursive: true });
   mkdirSync(scripts, { recursive: true });
-  writeFileSync(join(hooks, "capture.md"), `---
+  writeFileSync(join(hooks, `capture-${event}.md`), `---
 schema: agent-hooks/v1
-event: after-tool
+event: ${event}
 action: run-script
 enabled: true
 script: capture.js
@@ -66,6 +66,10 @@ function fakePi() {
       registerCommand: (name, command) => commands.set(name, command),
     },
   };
+}
+
+function userTurn(prompt) {
+  return { type: "before_agent_start", messageType: "user", prompt, systemPrompt: "base prompt", systemPromptOptions: { sections: {} } };
 }
 
 function fakeContext(cwd, entries = []) {
@@ -163,46 +167,96 @@ test("formats Agent Hooks session prompts into Pi context", () => {
   assert.match(context, /Prefer concise reports/);
 });
 
-test("rebuilds Pi Agent Hooks context before every agent turn", async () => {
+test("loads startup rules once and dispatches prompt rules for each delivered user message", async () => {
   const root = createFixture();
+  const capture = join(root, "captured.jsonl");
+  writeCaptureRule(root, "session-start");
+  writeCaptureRule(root, "prompt-submit");
+  writeFileSync(join(root, "hooks", "submission.md"), `---
+schema: agent-hooks/v1
+event: prompt-submit
+action: inject-prompt
+when:
+  path: /prompt
+  op: eq
+  value: queued request
+---
+Queued request guidance.
+`);
+  writeFileSync(join(root, "hooks", "config.json"), JSON.stringify({
+    schema: "agent-hooks.config/v1", disabledHooks: ["inner:refresh-tab-title"],
+  }));
   writeFileSync(join(root, "agent-rules.md"), "- User Agent Rule.\n");
   mkdirSync(join(root, ".csl-agent-kit"), { recursive: true });
   writeFileSync(join(root, ".csl-agent-kit", "agent-rules.md"), "- Project Agent Rule.\n");
   const previous = process.env.CSL_AGENT_KIT_HOME;
+  const previousCapture = process.env.AGENT_HOOKS_CAPTURE_PATH;
   process.env.CSL_AGENT_KIT_HOME = root;
+  process.env.AGENT_HOOKS_CAPTURE_PATH = capture;
   const { api, handlers } = fakePi();
   const context = fakeContext(root);
+  const deliverUser = (content) => handlers.get("message_start")({ message: { role: "user", content } }, context);
   try {
     cslContextHooks(api);
-    for (const event of ["session_start", "session_compact", "before_agent_start", "tool_call", "tool_execution_start", "tool_result"]) {
+    for (const event of ["session_start", "session_compact", "before_agent_start", "message_start", "context_with_system", "tool_call", "tool_execution_start", "tool_result"]) {
       assert.equal(typeof handlers.get(event), "function", `missing ${event} handler`);
     }
-    await handlers.get("session_start")({}, context);
+    await handlers.get("session_start")({ reason: "startup" }, context);
     await handlers.get("session_compact")({}, context);
-    const first = await handlers.get("before_agent_start")({ prompt: "deploy frobnicator production", systemPrompt: "base prompt" }, context);
-    assert.match(first.systemPrompt, /Prefer concise reports/);
-    assert.match(first.systemPrompt, /full absolute path/);
-    assert.match(first.systemPrompt, /User Agent Rule/);
-    assert.match(first.systemPrompt, /Project Agent Rule/);
-    assert.ok(first.systemPrompt.indexOf("full absolute path") < first.systemPrompt.indexOf("User Agent Rule"));
-    assert.ok(first.systemPrompt.indexOf("User Agent Rule") < first.systemPrompt.indexOf("Project Agent Rule"));
-    assert.match(first.systemPrompt, /deploy-production/);
-    assert.match(first.systemPrompt, /CSL AGENT KIT CONTRACT ACTIVE/);
-    assert.match(first.systemPrompt, /Use Task workflows automatically for every eligible request/);
-    assert.match(first.systemPrompt, /activate and focus its owning record before task-direct exploration or requested deliverable changes/);
-    assert.match(first.systemPrompt, /apply every relevant Lesson/);
-    assert.doesNotMatch(first.systemPrompt, /Task Target Alignment Protocol/);
+    const builtInRule = "as Markdown links with absolute file:/// URLs";
+    const first = userTurn("deploy frobnicator production");
+    await handlers.get("before_agent_start")(first, context);
+    deliverUser(first.prompt);
+    const firstSections = first.systemPromptOptions.sections;
+    assert.match(firstSections.csl_session_context, /Prefer concise reports/);
+    assert.ok(firstSections.csl_session_context.includes(builtInRule));
+    assert.ok(firstSections.csl_session_context.indexOf(builtInRule) < firstSections.csl_session_context.indexOf("User Agent Rule"));
+    assert.ok(firstSections.csl_session_context.indexOf("User Agent Rule") < firstSections.csl_session_context.indexOf("Project Agent Rule"));
+    assert.match(firstSections.csl_prompt_context, /deploy-production/);
+    assert.match(firstSections.csl_session_context, /CSL AGENT KIT CONTRACT ACTIVE/);
+    assert.match(firstSections.csl_session_context, /Use Task workflows automatically for every eligible request/);
+    assert.match(firstSections.csl_session_context, /Read Task Entry Guidance/);
+    assert.match(firstSections.csl_session_context, /follow the \[shared memory protocol\]/);
+    assert.doesNotMatch(firstSections.csl_session_context, /Task Target Alignment Protocol|Effective mode:/);
+    assert.match(firstSections.csl_task_mode, /Effective mode: confirm/);
+
+    deliverUser("queued request");
+    const messages = [{ role: "system", content: "base prompt", timestamp: 1 }];
+    const withQueued = await handlers.get("context_with_system")({ messages }, context);
+    assert.match(withQueued.messages.at(-1).sections.csl_prompt_context, /Queued request guidance/);
+    await handlers.get("context_with_system")({ messages }, context);
 
     writeSessionPrompt(root, "directive-output", "Show absolute paths.");
-    const second = await handlers.get("before_agent_start")({ prompt: "show a path", systemPrompt: "base prompt" }, context);
-    assert.match(second.systemPrompt, /Show absolute paths/);
-    assert.match(second.systemPrompt, /full absolute path/);
-    assert.match(second.systemPrompt, /User Agent Rule/);
-    assert.match(second.systemPrompt, /Project Agent Rule/);
-    assert.doesNotMatch(second.systemPrompt, /Prefer concise reports/);
+    writeFileSync(join(root, "settings.json"), JSON.stringify({ task: { mode: "solo" } }));
+    const second = userTurn("show a path");
+    await handlers.get("before_agent_start")(second, context);
+    deliverUser(second.prompt);
+    const secondSections = second.systemPromptOptions.sections;
+    assert.equal(secondSections.csl_session_context, firstSections.csl_session_context);
+    assert.match(secondSections.csl_task_mode, /Effective mode: solo; source: global/);
+    assert.equal(await handlers.get("context_with_system")({ messages }, context), undefined);
+
+    const submitted = capturedPayloads(capture);
+    assert.deepEqual(submitted.map(({ event, prompt }) => [event, prompt]), [
+      ["session-start", null],
+      ["prompt-submit", first.prompt],
+      ["prompt-submit", "queued request"],
+      ["prompt-submit", second.prompt],
+    ]);
+    assert.equal(submitted[0].native.event, "session_start");
+    assert.equal(submitted[0].native.payload.source, "startup");
+    assert.ok(submitted.every(({ session }) => session.id === "context-hooks-session"));
+
+    await handlers.get("session_start")({ reason: "reload" }, context);
+    const reloaded = userTurn("continue");
+    await handlers.get("before_agent_start")(reloaded, context);
+    assert.match(reloaded.systemPromptOptions.sections.csl_session_context, /Show absolute paths/);
+    assert.doesNotMatch(reloaded.systemPromptOptions.sections.csl_session_context, /Prefer concise reports/);
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;
+    if (previousCapture === undefined) delete process.env.AGENT_HOOKS_CAPTURE_PATH;
+    else process.env.AGENT_HOOKS_CAPTURE_PATH = previousCapture;
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -226,9 +280,10 @@ when_to_use: Use when verifying this project.
   try {
     cslContextHooks(api);
     await handlers.get("session_start")({}, context);
-    const result = await handlers.get("before_agent_start")({ prompt: "verify this project", systemPrompt: "base prompt" }, context);
-    assert.match(result.systemPrompt, /verify-project/);
-    assert.match(result.systemPrompt, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
+    const event = userTurn("verify this project");
+    await handlers.get("before_agent_start")(event, context);
+    assert.match(event.systemPromptOptions.sections.csl_prompt_context, /verify-project/);
+    assert.match(event.systemPromptOptions.sections.csl_sops, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;

@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ExtensionAPI, SessionEntry } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext, SessionEntry } from "@earendil-works/pi-coding-agent";
 import { guardDelivery } from "../lib/guard-delivery.ts";
 
 interface SopSummary {
@@ -19,6 +19,7 @@ interface SopCandidateModule {
 	findCandidates(prompt: string, sops?: SopSummary[]): SopSummary[];
 	loadSops(options?: { workspace?: string }): SopSummary[];
 }
+
 
 interface TriggerPrompt {
 	id: string;
@@ -39,6 +40,7 @@ interface TriggerContext {
 	compactTrigger?: string;
 	changedFiles?: ChangedFile[] | null;
 	nativeEvent?: string;
+	nativePayload?: object;
 }
 
 interface TitleHookModule {
@@ -56,10 +58,11 @@ interface AgentHooksModule {
 		compact?: object | null;
 		changedFiles?: ChangedFile[] | null;
 		nativeEvent?: string | null;
+		nativePayload?: object;
 	}): object;
 	runEvent(
 		payload: object,
-		options: { host: string; workspace: string; hookInputs?: Record<string, object> },
+		options: { host: string; workspace: string; hookInputs?: Record<string, object>; onlyHooks?: string[] },
 	): { prompts: TriggerPrompt[]; diagnostics: string[]; blocked: boolean; reason?: string };
 }
 
@@ -89,6 +92,9 @@ const agentHooks = require(
 const titleHook = require(
 	join(packageRoot, "skills", "meta", "agent-hooks", "scripts", "refresh-tab-title.js"),
 ) as TitleHookModule;
+const { taskModePrompt } = require(
+	join(packageRoot, "skills", "meta", "task-core-lib", "shared", "lib", "task-mode.js"),
+) as { taskModePrompt(options: { workspace: string; host: string; sessionId: string }): string };
 
 const MUTATING_TOOLS = new Set(["bash", "edit", "write", "apply_patch"]);
 const PI_FILE_TOOLS = new Set(["edit", "write"]);
@@ -102,6 +108,8 @@ const DESIGN_REMINDER = [
 const DEFAULT_SCRIPT_TIMEOUT = 10;
 const MAX_OUTPUT = 64 * 1024;
 const TITLE_HOOK_ID = "inner:refresh-tab-title";
+const CONTRACT_HOOK_ID = "inner:csl-agent-kit-contract";
+const PROMPT_CONTEXT_SECTION = "csl_prompt_context";
 const MAX_TITLE_CONTEXT = 12_000;
 const TITLE_RESULT_TIMEOUT = 25_000;
 const TITLE_RESULT_POLL_INTERVAL = 100;
@@ -145,6 +153,7 @@ function buildPayload(
 		compact,
 		changedFiles: context.changedFiles ?? null,
 		nativeEvent: context.nativeEvent ?? null,
+		nativePayload: context.nativePayload,
 	});
 }
 
@@ -266,6 +275,10 @@ function watchTitleResult(requestId: string, ctx: { ui: { notify(message: string
 
 export default function cslContextHooks(pi: ExtensionAPI) {
 	let sops: SopSummary[] = [];
+	let sessionPrompts: TriggerPrompt[] = [];
+	let initialSubmissionDispatched = false;
+	let queuedPromptContexts: string[] | undefined;
+	let queuedBatchApplied = false;
 	let activeCandidates: SopSummary[] = [];
 	let toolReminderShown = false;
 	const pendingFileChanges = new Map<string, ChangedFile>();
@@ -286,17 +299,32 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		event: string,
 		workspace: string,
 		context: TriggerContext = {},
-		hookInputs?: Record<string, object>,
-		onError?: (error: unknown) => void,
+		options: { hookInputs?: Record<string, object>; onlyHooks?: string[]; onError?: (error: unknown) => void } = {},
 	): TriggerPrompt[] {
 		try {
 			const payload = buildPayload(event, workspace, context);
-			const result = agentHooks.runEvent(payload, { host: "pi", workspace, hookInputs });
+			const result = agentHooks.runEvent(payload, { host: "pi", workspace, hookInputs: options.hookInputs, onlyHooks: options.onlyHooks });
 			return result.prompts;
 		} catch (error) {
-			onError?.(error);
+			options.onError?.(error);
 			return [];
 		}
+	}
+
+	function submittedPromptContext(prompt: string, ctx: ExtensionContext, nativeEvent: string): string {
+		try {
+			activeCandidates = candidateModule.findCandidates(prompt, sops);
+		} catch {
+			activeCandidates = [];
+		}
+		toolReminderShown = false;
+		const sessionContext = buildTitleContext(ctx.sessionManager.buildContextEntries(), prompt);
+		const prompts = triggerPrompts("prompt-submit", ctx.cwd, {
+			prompt,
+			sessionId: ctx.sessionManager.getSessionId(),
+			nativeEvent,
+		}, { hookInputs: { [TITLE_HOOK_ID]: { sessionContext } } });
+		return formatTriggerContext(prompts, [], activeCandidates);
 	}
 
 	/**
@@ -316,9 +344,14 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		}
 	}
 
-	pi.on("session_start", async (_event, ctx) => {
+	pi.on("session_start", async (event, ctx) => {
 		pendingFileChanges.clear();
 		refresh(ctx.cwd);
+		sessionPrompts = triggerPrompts("session-start", ctx.cwd, {
+			sessionId: ctx.sessionManager.getSessionId(),
+			nativeEvent: "session_start",
+			nativePayload: { source: event.reason },
+		}, { hookInputs: { [CONTRACT_HOOK_ID]: { deferTaskMode: true } } });
 	});
 
 	pi.on("session_compact", async (_event, ctx) => {
@@ -330,36 +363,57 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 	pi.on("before_agent_start", async (event, ctx) => {
 		refresh(ctx.cwd);
 		const prompt = event.messageType === "user" ? event.prompt
-			: guardDelivery(event.message) && typeof event.message.content === "string" ? event.message.content : "";
-		try {
-			activeCandidates = candidateModule.findCandidates(prompt, sops);
-		} catch {
-			activeCandidates = [];
-		}
+			: guardDelivery(event.message) && typeof event.message.content === "string" ? event.message.content : undefined;
+		activeCandidates = [];
 		toolReminderShown = false;
-
-		// session-start inject (session_start) + prompt-submit inject (when a
-		// prompt is present, before_agent_start fires per turn).
-		const sessionPrompts = triggerPrompts("session-start", ctx.cwd, {
-			sessionId: ctx.sessionManager.getSessionId(),
-		});
-		const titleContext = prompt
-			? buildTitleContext(ctx.sessionManager.buildContextEntries(), prompt)
+		queuedPromptContexts = undefined;
+		queuedBatchApplied = false;
+		initialSubmissionDispatched = prompt !== undefined;
+		const promptContext = prompt === undefined ? "" : submittedPromptContext(prompt, ctx, "before_agent_start");
+		const sessionContext = formatTriggerContext(sessionPrompts, [], []);
+		const sopContext = formatTriggerContext([], sops, []);
+		const mode = sessionPrompts.some(({ id }) => id === CONTRACT_HOOK_ID)
+			? taskModePrompt({ workspace: ctx.cwd, host: "pi", sessionId: ctx.sessionManager.getSessionId() })
 			: "";
-		const promptPrompts = prompt
-			? triggerPrompts(
-					"prompt-submit",
-					ctx.cwd,
-					{ prompt },
-					{ [TITLE_HOOK_ID]: { sessionContext: titleContext } },
-				)
-			: [];
 
-		const triggerContext = formatTriggerContext([...sessionPrompts, ...promptPrompts], sops, activeCandidates);
-		if (!triggerContext) return undefined;
+		// Pi persists a system patch only when a named section changes.
+		const { sections, forceSystemPrompt } = event.systemPromptOptions;
+		if (sessionContext) sections.csl_session_context = sessionContext;
+		if (sopContext) sections.csl_sops = sopContext;
+		if (mode) sections.csl_task_mode = mode;
+		if (promptContext) sections[PROMPT_CONTEXT_SECTION] = promptContext;
+		if (forceSystemPrompt !== undefined) {
+			const additions = [sessionContext, sopContext, mode, promptContext].filter(Boolean);
+			if (additions.length > 0) return { systemPrompt: [event.systemPrompt, ...additions].join("\n\n") };
+		}
+	});
 
+	pi.on("message_start", (event, ctx) => {
+		const { message } = event;
+		const prompt = message.role === "user" ? messageText(message.content)
+			: message.role === "custom" && guardDelivery(message) && typeof message.content === "string" ? message.content : undefined;
+		if (prompt === undefined) return;
+		// The run's first submission was dispatched before the message entered the loop.
+		if (initialSubmissionDispatched) {
+			initialSubmissionDispatched = false;
+			return;
+		}
+		if (!queuedPromptContexts || queuedBatchApplied) queuedPromptContexts = [];
+		queuedBatchApplied = false;
+		const context = submittedPromptContext(prompt, ctx, "message_start");
+		if (context) queuedPromptContexts.push(context);
+	});
+
+	pi.on("context_with_system", (event) => {
+		if (!queuedPromptContexts) return;
+		queuedBatchApplied = true;
 		return {
-			systemPrompt: `${event.systemPrompt}\n\n${triggerContext}`,
+			messages: [...event.messages, {
+				role: "system",
+				content: "",
+				sections: { [PROMPT_CONTEXT_SECTION]: queuedPromptContexts.join("\n\n") || null },
+				timestamp: Date.now(),
+			}],
 		};
 	});
 
@@ -449,14 +503,17 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 			triggerPrompts(
 				"prompt-submit",
 				ctx.cwd,
-				{ prompt },
-				{ [TITLE_HOOK_ID]: { sessionContext, requestId } },
-				(error) => {
-					dispatchFailed = true;
-					ctx.ui.notify(
-						`Tab title refresh failed: ${error instanceof Error ? error.message : String(error)}`,
-						"error",
-					);
+				{ prompt, sessionId: ctx.sessionManager.getSessionId() },
+				{
+					onlyHooks: [TITLE_HOOK_ID],
+					hookInputs: { [TITLE_HOOK_ID]: { sessionContext, requestId } },
+					onError(error) {
+						dispatchFailed = true;
+						ctx.ui.notify(
+							`Tab title refresh failed: ${error instanceof Error ? error.message : String(error)}`,
+							"error",
+						);
+					},
 				},
 			);
 			if (!dispatchFailed) watchTitleResult(requestId, ctx);

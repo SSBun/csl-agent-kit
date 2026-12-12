@@ -43,7 +43,7 @@ csl-agent-kit install --yes
 
 用户 Rules 位于 `<data-root>/agent-rules.md`，项目 Rules 位于 `.csl-agent-kit/agent-rules.md`；项目 `AGENTS.md` / `CLAUDE.md` 仍由宿主读取，不属于该 Rules 系统。用户 SOP 位于 `<data-root>/sops/`，项目 SOP 位于 `.csl-agent-kit/sops/`。跨会话指令可通过用户数据根 `hooks/` 中的 `session-start` Prompt 规则持久化。
 
-Codex 与 Claude Code 在 `SessionStart` 注入相关上下文，Pi 在每轮重新构建；Cursor 当前不支持这套 Prompt 注入。内置 `inner:csl-agent-kit-contract` 默认启用，用于任务路由、目标对齐、验证等约定。Hook 可通过 Agent Hooks 管理，当前 CLI 子命令以其技能说明为准，不假设所有技能名称都有对应顶层 CLI 命令。
+Codex 与 Claude Code 在 `SessionStart` 注入相关上下文。Pi 在原生 `session_start` 运行启动规则，并在后续轮次复用提示词区段。`/reload` 会重新加载这些规则，Task 确认偏好每轮重新读取。Cursor 当前不支持这套 Prompt 注入。内置 `inner:csl-agent-kit-contract` 默认启用，用于任务路由、目标对齐、验证等约定。Hook 可通过 Agent Hooks 管理，当前 CLI 子命令以其技能说明为准，不假设所有技能名称都有对应顶层 CLI 命令。
 
 Task 的计划、执行日志、验收证据和审查记录留在任务中。长期 Topic 保存共享规格。Topic 关联不代表执行授权，完成成员任务也不会自动归档 Topic。
 
