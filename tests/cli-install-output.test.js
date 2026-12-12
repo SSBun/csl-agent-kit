@@ -409,17 +409,17 @@ test("project SOPs override user and built-in SOPs in routing and summaries", ()
 
   mkdirSync(userSops, { recursive: true });
   mkdirSync(projectSops, { recursive: true });
-  writeFileSync(path.join(userSops, "user-code-style.md"), sop("code-style", "Use the user code style SOP."));
+  writeFileSync(path.join(userSops, "user-writing.md"), sop("asd-ste100-writing", "Use the user writing SOP."));
   writeFileSync(path.join(userSops, "user-only.md"), sop("user-only", "Use the user-only SOP."));
-  writeFileSync(path.join(projectSops, "project-code-style.md"), sop("code-style", "Use the project code style SOP."));
+  writeFileSync(path.join(projectSops, "project-writing.md"), sop("asd-ste100-writing", "Use the project writing SOP."));
   writeFileSync(path.join(projectSops, "project-swift-api.md"), sop("swift-api-design", "Use the project Swift API SOP."));
   writeFileSync(path.join(projectSops, "project-only.md"), sop("project-only", "Use the project-only SOP."));
 
   try {
     const loaded = loadSops({ workspace, userSopDir: userSops });
     const byName = new Map(loaded.map((item) => [item.name, item]));
-    assert.equal(byName.get("code-style").source, "project");
-    assert.equal(byName.get("code-style").when_to_use, "Use the project code style SOP.");
+    assert.equal(byName.get("asd-ste100-writing").source, "project");
+    assert.equal(byName.get("asd-ste100-writing").when_to_use, "Use the project writing SOP.");
     assert.equal(byName.get("user-only").source, "user");
     assert.equal(byName.get("swift-api-design").source, "project");
     assert.equal(byName.get("swift-api-design").when_to_use, "Use the project Swift API SOP.");
@@ -430,9 +430,9 @@ test("project SOPs override user and built-in SOPs in routing and summaries", ()
       env: { ...process.env, CSL_AGENT_KIT_SOPS_DIR: userSops },
     });
     assert.equal(summary.status, 0, summary.stderr);
-    const codeStyleLines = summary.stdout.split("\n").filter((line) => line.startsWith("- code-style:"));
-    assert.equal(codeStyleLines.length, 1);
-    assert.match(codeStyleLines[0], /project code style SOP.*\(project:/);
+    const writingLines = summary.stdout.split("\n").filter((line) => line.startsWith("- asd-ste100-writing:"));
+    assert.equal(writingLines.length, 1);
+    assert.match(writingLines[0], /project writing SOP.*\(project:/);
     const swiftApiLines = summary.stdout.split("\n").filter((line) => line.startsWith("- swift-api-design:"));
     assert.equal(swiftApiLines.length, 1);
     assert.match(swiftApiLines[0], /project Swift API SOP.*\(project:/);
