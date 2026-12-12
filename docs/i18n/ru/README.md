@@ -88,14 +88,7 @@ csl-agent-kit install
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-Чтобы установить только навыки, воспользуйтесь отдельной [Agent Skills CLI](https://skills.sh/).
-
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-Замените `-a codex` параметром вашей среды, например `-a cursor`. Этот способ устанавливает только навыки. Для хуков и расширений Pi отдельно установите полный плагин. Храните одну копию каждого навыка, чтобы среда загружала нужную версию. Другие варианты установки описаны в [руководстве по настройке](../../../docs/guide.md#安装选项).
+Чтобы установить только навыки, используйте установщик `csl-skills`. [Руководство по установке](../../guide.md#源码检出与技能安装)
 
 ## Возможности
 
@@ -118,7 +111,7 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | Разработка и совместная работа | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | Задачи и темы | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
 | Правила и данные | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Графика и дизайн | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| Графика и дизайн | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | Внутренние процессы | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Для этих навыков нужны инструменты, учётные записи и разрешения Zhihu. |
 
 `code-inline-review` добавляет временные комментарии ревью в исходный код по запросу. `archive` сохраняет выбранный диапазон видимых сообщений текущего сеанса Pi. `deliberate`, `adversarial-review`, `analyze-project`, `release` и `zhihu` перечислены в [архиве](../../../deprecated/README.md). Архивные реализации `deliberate` и `adversarial-review` пока не вошли в `main`. Обычный навык `task-review` по-прежнему доступен.
@@ -167,7 +160,7 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 ## Разработка и участие
 
 ```bash
-git clone https://github.com/SSBun/csl-agent-kit.git
+git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js

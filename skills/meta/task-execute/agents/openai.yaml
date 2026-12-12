@@ -1,4 +1,0 @@
-interface:
-  display_name: "Task Execute"
-  short_description: "Execute one canonical workspace outcome"
-  default_prompt: "Use $task-execute to activate the owning task, align its Target, execute, verify, and complete its required gates."

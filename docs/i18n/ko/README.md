@@ -88,14 +88,7 @@ Claude Code는 자체 플러그인 마켓플레이스에서 설치합니다.
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-스킬만 설치하려면 독립 실행형 [Agent Skills CLI](https://skills.sh/)를 사용합니다.
-
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-`-a codex`를 사용하는 호스트에 맞게 바꾸세요. 예를 들어 `-a cursor`를 사용할 수 있습니다. 이 방법은 스킬만 설치합니다. 훅과 Pi 확장 기능을 사용하려면 전체 플러그인을 별도로 설치하세요. 다른 버전이 로드되지 않도록 스킬마다 사본을 하나만 유지하세요. 추가 옵션은 [설정 가이드](../../../docs/guide.md#安装选项)를 참고하세요.
+스킬만 설치하려면 `csl-skills` 설치 프로그램을 사용하세요. [설치 가이드](../../guide.md#源码检出与技能安装)
 
 ## 활용 사례
 
@@ -118,7 +111,7 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 개발과 협업 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | 작업과 주제 | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
 | 규칙과 데이터 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 그래픽과 디자인 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| 그래픽과 디자인 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | 내부 업무 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 知乎 업무 환경용 스킬입니다. 해당 도구, 계정, 권한이 필요합니다. |
 
 `code-inline-review`는 명시적으로 요청받았을 때만 소스에 임시 검토 주석을 추가합니다. `archive`는 현재 Pi 세션에서 선택한 범위의 표시 메시지를 보관합니다. `deliberate`, `adversarial-review`, `analyze-project`, `release`, `zhihu`는 [보관 목록](../../../deprecated/README.md)에 있습니다. `deliberate`와 `adversarial-review`의 보관용 구현은 아직 `main`에 들어 있지 않습니다. 일반적인 `task-review`는 계속 사용할 수 있습니다.
@@ -167,7 +160,7 @@ Session Guard를 사용하려면 Pi에서 CSL Agent Kit의 Guard 확장 기능�
 ## 개발과 기여
 
 ```bash
-git clone https://github.com/SSBun/csl-agent-kit.git
+git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js

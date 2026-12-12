@@ -3,7 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const agentHooks = require("../skills/meta/agent-hooks/scripts/agent-hooks.js");
+const { assertSkillTree } = require("./check-skill-tree.js");
 const packageManifest = require("../package.json");
 
 const repoRoot = path.resolve(__dirname, "..");
@@ -40,11 +40,14 @@ async function main() {
   }
 
   if (command === "agent-hooks") {
+    assertSkillTree();
+    const agentHooks = require("../skills/meta/agent-hooks/scripts/agent-hooks.js");
     process.exit(agentHooks.runCli(args));
   }
 
   if (command === "install") {
     const options = parseInstallArgs(args);
+    assertSkillTree();
     const selected = await resolveInstallTargets(options);
     if (options.verbose && !options.json) {
       printInstallHeading(options, options.dryRun ? "install preview" : "installing");

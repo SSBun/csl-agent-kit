@@ -4,6 +4,19 @@
 
 本文补充安装选项、规范入口和 Pi 常用功能。具体技能行为以对应 `SKILL.md` 为准，持久数据位置以[统一存储规范](storage.md)和实际读写方为准。
 
+## 源码检出与技能安装
+
+`skills/` 是独立的 `csl-skills` Git 子模块。两个仓库均可从远端读取后，可使用 `git clone --recurse-submodules`，或在已有工作副本执行 `git submodule update --init -- skills`。npm 包携带固定版本的技能文件，安装 npm 包时无需另行获取子模块。
+
+如果 `csl-skills` 只有本机副本，先在 Agent Kit 根目录把当前工作副本的子模块来源指向该仓库，再检出固定提交。
+
+```bash
+git config --local submodule.skills.url "$(cd ../csl-skills && pwd -P)"
+git -c protocol.file.allow=always submodule update --init -- skills
+```
+
+只安装 Skill 时，在独立的 `csl-skills` 目录执行 `npm ci` 和 `npm run install:skills`。默认安装到 Pi。用 `-- --target agents` 选择 Codex／Cursor，用 `-- --target claude` 选择 Claude Code。每个宿主启用一套来源。
+
 ## 安装选项
 
 ```bash
@@ -18,18 +31,6 @@ csl-agent-kit install --yes
 交互确认的选择保存在 `~/.csl-agent-kit/install-selection.json`；设置了 `CSL_AGENT_KIT_HOME` 时使用对应数据根。显式 `--target`、`--all`、`--yes` 是一次性选择，不改写该记录。默认人类输出展示详细进度，`--verbose` / `-v` 保持兼容；`--no-color` 或 `NO_COLOR=1` 关闭颜色，JSON 输出不含颜色。旧 `scripts/install.sh` 仅转发参数给 npm CLI。
 
 安装器会调整宿主文件与注册。Codex 默认目标为 `csl-agent-kit@csl-agent-market`，插件同时包含共享技能与 `hooks/hooks.json`；安装成功后会清理仍指向本包技能树的旧 CSL 符号链接，包括失效链接，保留普通文件、目录和外部链接。先用 `--dry-run` 核对动作。旧 `csl@CSL` 和 `csl@csl` 注册也由安装器处理。
-
-使用 Agent Skills CLI 安装全部或指定技能：
-
-```bash
-npx skills add SSBun/csl-agent-kit --all -a cursor -g -y
-npx skills add SSBun/csl-agent-kit --skill task-grill -a cursor -g -y
-npx skills list -g -a cursor
-npx skills update -g -y
-npx skills remove task-grill -g -a cursor -y
-```
-
-本地开发可从仓库根目录执行 `npx skills add . --all -a cursor -g -y`。不要同时启用多个来源的同名技能。
 
 ## 规则、SOP 与 Hook
 

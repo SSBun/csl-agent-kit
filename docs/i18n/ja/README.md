@@ -88,14 +88,7 @@ Claude Code には専用のプラグインマーケットプレイスからイ�
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-スキルだけを導入する場合は、独立した [Agent Skills CLI](https://skills.sh/) を使います。
-
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-`-a codex` は利用するホストに置き換えてください。たとえば `-a cursor` です。この方法ではスキルだけをインストールします。フックや Pi 拡張機能には完全なプラグインが必要です。意図しないバージョンを読み込まないよう、同じスキルは一つだけ残してください。詳細は[設定ガイド](../../../docs/guide.md#安装选项)を参照してください。
+スキルのみをインストールする場合は `csl-skills` のインストーラーを使用してください。 [インストールガイド](../../guide.md#源码检出与技能安装)
 
 ## できること
 
@@ -118,7 +111,7 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 開発と協業 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | タスクとトピック | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
 | ルールとデータ | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 画像とデザイン | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| 画像とデザイン | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | 社内業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 知乎の業務環境向けです。対応するツール、アカウント、権限が必要です。 |
 
 `code-inline-review` は明示的な依頼があった場合にだけ、一時的なソースレビュー注釈を追加します。`archive` は現在の Pi セッションで選んだ範囲の表示メッセージを保存します。`deliberate`、`adversarial-review`、`analyze-project`、`release`、`zhihu` は[アーカイブ](../../../deprecated/README.md)に掲載しています。`deliberate` と `adversarial-review` のアーカイブ版は、まだ `main` に含まれていません。通常の `task-review` は利用できます。
@@ -167,7 +160,7 @@ Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を�
 ## 開発とコントリビューション
 
 ```bash
-git clone https://github.com/SSBun/csl-agent-kit.git
+git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js

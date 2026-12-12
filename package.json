@@ -25,7 +25,9 @@
     "pi/",
     "prompts/",
     "scripts/install.sh",
-    "skills/",
+    "skills/dev/",
+    "skills/domain/",
+    "skills/meta/",
     ".agents/plugins/",
     ".claude-plugin/",
     ".codex-plugin/",
@@ -39,6 +41,7 @@
     "yunxiao": "skills/domain/yunxiao/scripts/yunxiao.mjs"
   },
   "scripts": {
+    "prepack": "node bin/check-skill-tree.js",
     "test": "npm run test:cli && npm run test:agent-hooks && npm run test:tasks && npm run test:archive",
     "test:all": "npm test && npm run test:pi",
     "test:cli": "node --test tests/cli-install-output.test.js tests/third-party-skills.test.js",
@@ -61,7 +64,6 @@
     "ios",
     "macos",
     "swift",
-    "app-icon",
     "release",
     "project-analysis",
     "task-review",

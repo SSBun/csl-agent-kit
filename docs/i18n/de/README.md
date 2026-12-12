@@ -88,14 +88,7 @@ Installiere das Plugin für Claude Code über dessen Plugin-Marketplace.
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-Für eine reine Skill-Installation verwende die eigenständige [Agent Skills CLI](https://skills.sh/).
-
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-Ersetze `-a codex` durch die Option für deinen Host, etwa `-a cursor`. Diese Methode installiert nur Skills. Für Hooks und Pi-Erweiterungen installiere das vollständige Plugin separat. Behalte pro Skill eine Kopie, damit der Host die gewünschte Version lädt. Weitere Optionen stehen im [Konfigurationsleitfaden](../../../docs/guide.md#安装选项).
+Für eine reine Skill-Installation verwenden Sie den Installer von `csl-skills`. [Installationsanleitung](../../guide.md#源码检出与技能安装)
 
 ## Einsatzmöglichkeiten
 
@@ -118,7 +111,7 @@ Gemeinsame Skills folgen dem offenen [Agent Skills](https://agentskills.io)-Stan
 | Entwicklung und Zusammenarbeit | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | Aufgaben und Themen | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
 | Regeln und Daten | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Grafik und Design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| Grafik und Design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | Interne Abläufe | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Diese Skills benötigen Werkzeuge, Konten und Berechtigungen von Zhihu. |
 
 `code-inline-review` fügt vorläufige Review-Kommentare im Quellcode nur auf Anfrage hinzu. `archive` speichert einen ausgewählten Bereich sichtbarer Nachrichten aus der aktuellen Pi-Sitzung. `deliberate`, `adversarial-review`, `analyze-project`, `release` und `zhihu` stehen im [Archiv](../../../deprecated/README.md). Die archivierten Implementierungen von `deliberate` und `adversarial-review` fehlen noch auf `main`. Das reguläre `task-review` bleibt verfügbar.
@@ -167,7 +160,7 @@ Siehe [Konfigurationsleitfaden](../../../docs/guide.md) und [Speicherspezifikati
 ## Entwicklung und Beiträge
 
 ```bash
-git clone https://github.com/SSBun/csl-agent-kit.git
+git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js

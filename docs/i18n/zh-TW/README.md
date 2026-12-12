@@ -88,14 +88,7 @@ Claude Code 透過自己的外掛市場安裝。
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-只安裝技能時，可使用獨立的 [Agent Skills CLI](https://skills.sh/)。
-
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-依照使用的宿主替換 `-a codex`，例如 `-a cursor`。此方式只安裝技能。使用 Hook 或 Pi 擴充功能時需另行安裝完整外掛。同一個技能保留一份以免載入錯誤版本。更多安裝選項見[設定指南](../../../docs/guide.md#安装选项)。
+只安裝技能時，使用 `csl-skills` 安裝腳本。 [安裝指南](../../guide.md#源码检出与技能安装)
 
 ## 能解決什麼問題
 
@@ -118,7 +111,7 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 | 開發與協作 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
 | 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
 | 規範與資料 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 圖形與設計 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon SOP](../../../skills/meta/agent-sops/sops/create-app-icon.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
+| 圖形與設計 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
 | 內部業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 面向知乎業務環境，需要相應工具、帳號與權限。 |
 
 `code-inline-review` 僅在明確要求時在原始碼加入暫時的審查註解。`archive` 保留目前 Pi 工作階段中指定範圍的可見訊息。`deliberate`、`adversarial-review`、`analyze-project`、`release` 和 `zhihu` 列在[封存目錄](../../../deprecated/README.md)。`deliberate` 和 `adversarial-review` 的封存版本尚未進入 `main`。普通 `task-review` 保持可用。
@@ -167,7 +160,7 @@ Session Guard 需要 Pi 載入 CSL Agent Kit 提供的 Guard 擴充功能。`/gu
 ## 開發與貢獻
 
 ```bash
-git clone https://github.com/SSBun/csl-agent-kit.git
+git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js
