@@ -1,5 +1,7 @@
 # 任务索引
 
+- [删除旧版项目记忆文件](tasks/remove-legacy-project-memory-files.md) — Completed (2026-12-11 12:38)
+
 - [提交 Guard 界面优化及配套改动](tasks/commit-guard-ui-optimization.md) — Completed (2026-12-10 14:41)
 
 - [真实 Guard 浮层采用 Signal rail 设计](tasks/guard-overlay-signal-rail.md) — Blocked (2026-12-10 14:29)
@@ -24,7 +26,7 @@
 
 - [将 Guard 的内置模型提示词改为英文](tasks/use-english-guard-prompts.md) — Completed (2026-12-10 12:22)
 
-- [将长期记忆接入 Task 统一入口的实施方案](tasks/integrate-memory-task-entry.md) — Pending (2026-12-10 10:59)
+- [将长期记忆接入 Task 统一入口的实施方案](tasks/integrate-memory-task-entry.md) — Blocked (2026-12-11 14:33)
 
 - [支持分类目录中的 SOP 自动发现](tasks/recursive-sop-discovery.md) — Completed (2026-12-10 10:59)
 
