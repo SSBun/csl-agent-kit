@@ -1,5 +1,7 @@
 # 任务索引
 
+- [按关注点拆分并提交主仓库与 Skills 的本地改动](tasks/group-local-changes-by-concern.md) — Completed (2026-12-12 15:31)
+
 - [规划 Pi 按阶段发现 SOP 并减少常驻上下文](tasks/plan-pi-sop-discovery-without-full-catalog.md) — Blocked (2026-12-12 15:19)
 
 - [将 Pi 的 SOP 候选检索迁入内置 Agent Hooks](tasks/migrate-pi-sop-candidates-to-agent-hooks.md) — Completed (2026-12-12 13:41)
