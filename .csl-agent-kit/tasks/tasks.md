@@ -1,5 +1,9 @@
 # 任务索引
 
+- [规划 Pi 按阶段发现 SOP 并减少常驻上下文](tasks/plan-pi-sop-discovery-without-full-catalog.md) — Blocked (2026-12-12 15:19)
+
+- [将 Pi 的 SOP 候选检索迁入内置 Agent Hooks](tasks/migrate-pi-sop-candidates-to-agent-hooks.md) — Completed (2026-12-12 13:41)
+
 - [显示 Guard 聊天消息的处理进度](tasks/show-guard-chat-response-progress.md) — Blocked (2026-12-12 13:48)
 
 - [拆分 Pi 的会话启动与消息提交 Hook](tasks/separate-pi-session-start-and-prompt-submit.md) — Blocked (2026-12-12 12:29)
@@ -27,6 +31,8 @@
 - [让 Guard 像目标监督者一样判断进展并继续派发](tasks/make-guard-drive-goal-to-completion.md) — Blocked (2026-12-11 23:15)
 
 - [拆分 CSL Agent Kit 内置技能到 csl-skills](tasks/extract-csl-skills-repository.md) — Blocked (2026-12-11 23:17)
+
+- [将三份内置 SOP 迁到用户全局](tasks/move-three-sops-to-user.md) — Blocked (2026-12-11 22:16)
 
 - [让 Guard 直接下达任务指令并在主会话标出来源](tasks/dispatch-guard-instructions-with-source-indicator.md) — Blocked (2026-12-11 22:25)
 

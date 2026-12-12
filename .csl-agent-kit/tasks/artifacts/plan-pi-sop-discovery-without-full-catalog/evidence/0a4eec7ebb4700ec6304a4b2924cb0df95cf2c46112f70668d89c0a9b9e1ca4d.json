@@ -1,0 +1,139 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "plan-pi-sop-discovery-without-full-catalog",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "8101b06e8dffdaca31d4206b3278ddc83b49592b6374960adca8c9868fecb3fa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "c304863cb268a060d314d8c7d85aea34c57ae3f74e69986735f9ab42ca7c1953",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de486886d73e9ac13eaca271d9711e58d336c22f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de486886d73e9ac13eaca271d9711e58d336c22f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "819efa3fd80de73ee4f8a8487fbaad32e6031d08ee8ec885662b20c0eed1f179",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "910a48e74547a0338d49eec092704771846aee8b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "910a48e74547a0338d49eec092704771846aee8b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/sop-discovery.ts",
+      "sha256": "9c8a8422d58ebcc85ec4921fb176c17377ce38a90710dcea79571e634fb0dae4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "1a89270bf84936e2984c4c0928e89b13d74f60cb9f1a5734d0d27bd25bd07dfd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2c9d48c6b1f8f00dd7318710322ee329b39886b3"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/sop-candidates.md",
+      "sha256": "7bd134a59c43d2eef619b25d84a8ad2e01422e1208afecae99357ac3c7419f1c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/match-sop-candidates.js",
+      "sha256": "aaf71a9d00d4f144b4b1e4cf4a585c8187290c6acbb91ff463591f4f146c3be4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "2dffb87bc6e5c382098cf612ad6468f3bb85809045f6d74b7f5452f9cb11327a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bd694462b6051f037eaf2c774e315dafc5001b53"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+      "sha256": "7096b7b2814ce1bbfafd056de586a306a9f01e80e9bd8fbac64397e8f11bfa50",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "b74c6e77c2e4759497e7f67d4ed2c45cc7c658a8"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-context-hooks.test.mjs",
+      "sha256": "44415f9185d58ae520106e0f2554bee6ffae07ca854a31e0f08d9faeb007d046",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}
