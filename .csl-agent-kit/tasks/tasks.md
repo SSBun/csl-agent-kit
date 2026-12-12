@@ -6,6 +6,10 @@
 
 - [在 Pi 浮窗预览新 Guard 执行流程](tasks/preview-guard-goal-execution.md) — Completed (2026-12-12 11:01)
 
+- [验证目标确认提示词的两条 P0 规则](tasks/test-task-target-prompt-p0.md) — Completed (2026-12-12 10:46)
+
+- [修正工作契约重构后的目标确认展示](tasks/fix-task-target-presentation-after-contract-refactor.md) — Completed (2026-12-12 10:25)
+
 - [统一 Guard 会话与 TUI 的状态来源](tasks/unify-guard-session-state.md) — Blocked (2026-12-12 11:33)
 
 - [创建 csl-skills 的 GitHub 远端仓库](tasks/create-csl-skills-github-remote.md) — Completed (2026-12-12 00:04)
@@ -23,6 +27,8 @@
 - [让 Guard 直接下达任务指令并在主会话标出来源](tasks/dispatch-guard-instructions-with-source-indicator.md) — Blocked (2026-12-11 22:25)
 
 - [在隔离 Pi 主会话演示 Guard 直接下达任务指令](tasks/demonstrate-guard-delegated-instruction.md) — Completed (2026-12-11 18:18)
+
+- [移除任务文件变更系统消息](tasks/remove-task-file-change-notice.md) — Completed (2026-12-11 17:09)
 
 - [关闭 Guard 浮窗后继续处理已提交的聊天回合](tasks/keep-guard-turn-on-overlay-close.md) — Blocked (2026-12-11 17:14)
 
@@ -64,7 +70,7 @@
 
 - [Guard 预览采用状态色边栏设计](tasks/guard-preview-signal-rail.md) — Completed (2026-12-10 14:12)
 
-- [精简会话工作流契约的 HTML 实施方案](tasks/slim-session-workflow-contract.md) — Pending (2026-12-10 14:06)
+- [精简会话工作流契约的 HTML 实施方案](tasks/slim-session-workflow-contract.md) — Blocked (2026-12-10 14:55)
 
 - [Guard 顶部面板四种设计对比](tasks/guard-header-four-designs.md) — Completed (2026-12-10 14:00)
 

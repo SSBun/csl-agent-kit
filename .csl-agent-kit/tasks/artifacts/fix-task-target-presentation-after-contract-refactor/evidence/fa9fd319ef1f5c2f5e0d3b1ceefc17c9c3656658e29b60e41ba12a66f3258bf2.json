@@ -1,0 +1,17 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-task-target-presentation-after-contract-refactor",
+  "files": [
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "aad43ce9b5e1dcd156a82a804145458c044cd4ecfc3c81140597f7ca14d937dd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e38c90a2277c13b5e44598717796b29f95beb52"
+        },
+        "index": []
+      }
+    }
+  ]
+}
