@@ -1,271 +1,326 @@
 import { getSelectListTheme, type ExtensionAPI, type KeybindingsManager, type Theme } from "@earendil-works/pi-coding-agent";
-import { CURSOR_MARKER, Editor, ScrollView, Text, matchesKey, parseColor, truncateToWidth, visibleWidth, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
-import { createPreviewMessages, type PreviewMessage } from "../lib/guard-preview-messages.ts";
+import { Editor, matchesKey, parseColor, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
+import type { GuardMessage } from "../lib/guard-messages.ts";
+import { GuardOverlay, guardOverlayOptions, type GuardOverlayContent } from "../lib/guard-overlay.ts";
+import { createPreviewMessages } from "../lib/guard-preview-messages.ts";
+import { guardStatuses, guardStatusText, type GuardStatus } from "../lib/guard-state.ts";
 
-type Phase = "waiting_user" | "watching" | "paused" | "stopped";
-const phases = {
-	waiting_user: { label: "? Waiting for you", color: "warning", note: "Supervision is on hold until you resume." },
-	watching: { label: "◎ Watching session", color: "success", note: "Automatic supervision is active (simulated)." },
-	paused: { label: "Ⅱ Paused", color: "warning", note: "Automatic checks are paused. Chat is still available." },
-	stopped: { label: "■ Stopped", color: "error", note: "Supervision is stopped (simulated)." },
-} as const;
-const tabs = ["Conversation", "Activity", "Configuration"];
+const releaseGoal = "Ship CSV export with verified output.";
+const reportGoal = "Publish the daily reconciliation report.";
+const releaseCriteria = ["Export includes the agreed columns", "Sample output verifies field escaping"];
+const reportCriteria = ["Report published", "Totals match the source records"];
+const previewKey = "csl-guard-preview";
+
+type Frame = {
+	status: GuardStatus;
+	now: string;
+	next: string;
+	events: string[];
+	batch?: string;
+	wake?: string;
+	reply?: string;
+	idle?: "ready" | "paused" | "stopped";
+};
+
+type Scenario = {
+	name: string;
+	goal?: string;
+	criteria?: string[];
+	frames: Frame[];
+	sample?: number;
+};
+
+const release = { name: "Release Guard", goal: releaseGoal, criteria: releaseCriteria };
+const targetStopped: Frame = {
+	status: "monitoring",
+	now: "The main agent stopped. Guard received the result.",
+	next: "Review the result and evidence.",
+	events: ["Main agent stopped. Result recorded."],
+};
+const reviewing: Frame = {
+	status: "monitoring",
+	now: "Guard is reviewing the result and evidence.",
+	next: "Decide whether to continue, finish, or report a blocker.",
+	events: ["Guard started reviewing the evidence."],
+};
+const working: Frame = {
+	status: "monitoring",
+	now: "The main agent is verifying the CSV output.",
+	next: "Review the result when the main agent stops.",
+	events: ["Main agent received the verification instruction."],
+	reply: "CSV export is implemented. I asked the main agent to verify field escaping and attach the sample output.",
+};
+const scenarios = {
+	working: { ...release, sample: 2, frames: [targetStopped, reviewing, working] },
+	reviewing: { ...release, frames: [targetStopped, {
+		...reviewing,
+		now: "Guard is reviewing the main agent’s error.",
+		events: ["Guard started reviewing the evidence.", "Review in progress. Inspecting the export fixture error."],
+	}], sample: 1 },
+	scheduled: { name: "Report Guard", goal: reportGoal, criteria: reportCriteria, frames: [
+		{
+			status: "monitoring", batch: "Tuesday report · verified",
+			now: "Guard is asleep until the next scheduled wake.", next: "At wake, evaluate the next report.", wake: "Next wake Wed 09:00 local",
+			events: ["Guard verified the Tuesday report.", "Next wake set for Wed 09:00 local."],
+		},
+		{
+			status: "monitoring", batch: "Tuesday report · verified",
+			now: "Guard woke and is reviewing the plan.", next: "Choose the next task.",
+			events: ["Scheduled timer fired. Guard started reviewing the plan."],
+		},
+		{
+			status: "monitoring", batch: "Wednesday report",
+			now: "The main agent is preparing the Wednesday report.", next: "Verify the report when the main agent stops.",
+			events: ["Main agent received the instruction to prepare the Wednesday report."],
+		},
+	] },
+	blocked: { ...release, sample: 2, frames: [targetStopped, reviewing, {
+		status: "need_attention",
+		now: "Guard cannot read the verification sample.",
+		next: "Review the access request in the main session.",
+		events: ["Supervision blocked. Access to the sample is pending."],
+		reply: "I need the verification sample to check the output. Review the access request in the main session.",
+	}] },
+	complete: { ...release, sample: 2, frames: [targetStopped, reviewing, {
+		status: "completed",
+		now: "Guard verified the agreed completion criteria.",
+		next: "Open Activity to review the evidence.",
+		events: ["Guard verified the expected columns and field escaping. Goal completed."],
+		reply: "The export matches the expected columns. The attached sample verifies field escaping.",
+	}] },
+	setup: {
+		name: "Release Guard",
+		frames: [{ status: "configuring", now: "Describe the result you want to achieve.", next: "Confirm the Goal and completion criteria.", events: ["Guard is waiting for a Goal."] }],
+	},
+	ready: {
+		...release,
+		frames: [{ status: "idle", idle: "ready", now: "The Goal and completion criteria are saved.", next: "Start supervision.", events: ["Goal and completion criteria saved."] }],
+	},
+} satisfies Record<string, Scenario>;
+
+type ScenarioName = keyof typeof scenarios;
+const aliases: Record<string, ScenarioName> = { advancing: "working", retry: "reviewing", waiting: "blocked" };
+const sampleNames = Object.keys(scenarios) as ScenarioName[];
+const replayDelayMs = 2200;
+
+function scenarioName(value: string): ScenarioName | undefined {
+	if (Object.hasOwn(scenarios, value)) return value as ScenarioName;
+	return Object.hasOwn(aliases, value) ? aliases[value] : undefined;
+}
 
 export class GuardPreview {
 	readonly capturesViewportInput = true;
 	private editor: Editor;
-	private content = new Text("", 0, 0);
-	private scroll = new ScrollView(this.content, { follow: "end", overscroll: "contain" });
-	private phase: Phase = "waiting_user";
-	private tab = 0;
-	private interval = 120;
+	private overlay: GuardOverlay;
+	private sample: ScenarioName;
+	private scenario: Scenario;
+	private frame: Frame;
+	private events: string[] = [];
+	private messages: GuardMessage[] = [];
+	private replayTimer?: ReturnType<typeof setTimeout>;
+	private interval = 86400;
 	private model = "openai / gpt-6";
 	private thinking = "high";
-	private messages: PreviewMessage[] = createPreviewMessages();
-	private showSamplesFromStart = true;
-	private activity = ["13:01:54  Connection restored (sample).", "13:01:32  Waiting for user input.", "13:01:12  Session attached (sample)."];
-	private regions: { y: number; start: number; end: number; action: () => void }[] = [];
-	private editorTop = 0;
-	private editorOffset = 0;
-	private editorHeight = 0;
-	private bodyHeight = 1;
-	private bodyTop = 0;
-	private closed = false;
 
-	constructor(private tui: TUI, private theme: Theme, private keys: KeybindingsManager, private done: () => void) {
+	constructor(private tui: TUI, private theme: Theme, keys: KeybindingsManager, done: () => void,
+		initial: ScenarioName, private publish: (status: string, summary: string) => void) {
+		this.sample = initial;
+		this.scenario = scenarios[initial];
+		this.frame = this.scenario.frames[0];
 		this.editor = new Editor(tui, { borderColor: line => theme.fg("borderMuted", line), selectList: getSelectListTheme() }, { paddingX: 0 });
 		this.editor.onChange = () => tui.requestRender();
 		this.editor.onSubmit = text => this.submit(text);
+		this.overlay = new GuardOverlay(tui, theme, keys, this.editor, () => this.content(), done);
+		this.select(initial);
 	}
 
-	get focused(): boolean { return this.editor.focused; }
-	set focused(value: boolean) { this.editor.focused = value; }
+	get focused(): boolean { return this.overlay.focused; }
+	set focused(value: boolean) { this.overlay.focused = value; }
 
-	private close(): void {
-		if (this.closed) return;
-		this.closed = true;
-		this.done();
+	private status() {
+		const { status, idle } = this.frame;
+		const color = guardStatuses[status][this.theme.appearance];
+		const configurationReady = Boolean(this.scenario.goal);
+		return { color, label: guardStatusText({ status, configurationReady }) + (idle ? ` · ${idle}` : "") };
 	}
 
-	private record(text: string): void {
-		this.activity.unshift(`${new Date().toLocaleTimeString("en-GB")}  ${text}`);
-		this.activity = this.activity.slice(0, 100);
+	private primaryControl(): GuardOverlayContent["controls"][number] {
+		switch (this.frame.status) {
+			case "configuring": return [];
+			case "completed": return [{ label: "New goal", action: () => this.select("setup") }];
+			case "idle": return [{ label: this.frame.idle === "ready" ? "Start" : "Resume", action: this.resume }];
+			case "need_attention": return [{ label: "Restore sample access", color: "warning", action: () => this.select("working", true) }];
+			case "monitoring": return [{ label: "Pause", action: this.pause }];
+		}
+	}
+
+	private content(): GuardOverlayContent {
+		const { status, now, next, batch, wake } = this.frame;
+		const { color, label } = this.status();
+		const { name, goal, criteria } = this.scenario;
+		return {
+			name, caption: "DESIGN PREVIEW",
+			status: label, signal: color, now,
+			next: wake ? `${wake} · ${next}` : next,
+			tone: status === "monitoring" || status === "completed" ? "active" : status === "idle" ? "neutral" : "warning",
+			goal, batch,
+			controls: [[
+				...this.primaryControl(),
+				{ label: "Sample", action: () => this.select(sampleNames[(sampleNames.indexOf(this.sample) + 1) % sampleNames.length]) },
+				{ label: "Replay", action: this.scenario.frames.length > 1 ? () => this.select(this.sample, true) : undefined },
+				{ label: "Settings", action: () => this.overlay.openTab(2) },
+			]],
+			conversation: this.messages,
+			activity: this.events.join("\n\n") || "No events recorded.",
+			configuration: `**Goal**\n\n${goal || "Describe your Goal in chat."}\n\n**Completion criteria**\n\n${criteria?.map(item => `- ${item}`).join("\n") || "Set when you confirm the Goal."}\n\n**Schedule**\n\n${reportGoal === goal ? `Every ${this.interval} seconds · replay uses a short sample delay` : "Review when the main agent stops"}\n\n**Model**\n\n${this.model} · ${this.thinking}`,
+			inputHint: !this.editor.getText() ? "/sample, /replay, or message your Guard" : undefined,
+			shortcutHint: "/sample lists scenarios · /replay plays events",
+		};
+	}
+
+	private draw(): void {
+		const { label, color } = this.status();
+		const status = this.theme.style(label, { fg: parseColor(color), bold: true });
+		this.publish(status, `${this.scenario.name} · ${status} · ${this.frame.wake ?? this.frame.now}`);
 		this.tui.requestRender();
 	}
 
-	private setPhase(phase: Phase): void {
-		this.phase = phase;
-		this.record(`${phases[phase].label} (simulated).`);
+	private record(events: string[]): void {
+		if (!events.length) return;
+		const time = new Date().toLocaleTimeString("en-GB");
+		const entries = events.map(event => `${time}  ${event}`);
+		this.events = [...this.events, ...entries].slice(-100);
+		this.messages.push({ author: "Event processing", kind: "system", text: entries.join("\n") });
 	}
 
-	private resume = (): void => this.setPhase(this.phase === "watching" ? "paused" : "watching");
-	private check = (): void => {
-		this.messages.push({ author: "Engagement · CHECK", text: this.phase === "stopped"
-			? "Resume the Guard before checking. No live action was taken."
-			: "Preview check complete. The sample session is waiting for user input. No instruction was dispatched." });
+	private apply(frame: Frame): void {
+		this.frame = frame;
+		this.record(frame.events);
+		if (frame.reply) this.messages.push({ author: "Guard", finalResponse: true, text: frame.reply });
 		this.messages = this.messages.slice(-100);
-		this.tab = 0;
-		this.scroll.scrollToEnd();
-		this.record("Manual check requested (simulated).");
+		this.draw();
+	}
+
+	private select(sample: ScenarioName, replay = false): void {
+		this.cancelReplay();
+		this.sample = sample;
+		this.scenario = scenarios[sample];
+		this.events = [];
+		this.messages = [];
+		const { frames, sample: index = 0 } = this.scenario;
+		if (replay) {
+			this.replay(0);
+		} else {
+			this.apply({ ...frames[index], events: frames.slice(0, index + 1).flatMap(frame => frame.events) });
+		}
+		this.overlay.showConversation("end");
+	}
+
+	private replay(index: number): void {
+		const { frames } = this.scenario;
+		this.apply(frames[index]);
+		if (index + 1 < frames.length) this.replayTimer = setTimeout(() => this.replay(index + 1), replayDelayMs);
+	}
+
+	private pause = (): void => this.hold("paused");
+	private resume = (): void => {
+		if (this.frame.status === "completed") this.select("setup");
+		else this.select(this.sample === "setup" || this.sample === "ready" || this.sample === "blocked" ? "working" : this.sample, true);
 	};
+	private hold(idle: "paused" | "stopped"): void {
+		if (this.frame.status === "completed") return;
+		this.cancelReplay();
+		this.apply({ status: "idle", idle, batch: this.frame.batch,
+			now: idle === "paused" ? "Supervision paused." : "Guard stopped.", next: "Resume when ready.",
+			events: [idle === "paused" ? "Preview supervision paused." : "Preview worker stopped."],
+		});
+	}
+
+	private reply(text: string): void {
+		this.messages.push({ author: "Guard preview", finalResponse: true, text });
+		this.messages = this.messages.slice(-100);
+		this.overlay.showConversation("end");
+	}
+
+	private check = (): void => this.reply(`${this.frame.now}\n\n${this.frame.next}`);
 
 	private submit(text: string): void {
 		const value = text.trim();
 		if (!value) return;
 		this.editor.setText("");
 		this.editor.addToHistory(text);
-		if (value === "/resume") this.setPhase("watching");
-		else if (value === "/pause") this.setPhase("paused");
-		else if (value === "/stop") this.setPhase("stopped");
+		const [command, argument] = value.split(/\s+/, 2);
+		const sample = argument && scenarioName(argument);
+		if (command === "/sample" && sample) this.select(sample);
+		else if (command === "/replay" && (!argument || sample)) this.select(sample || this.sample, true);
+		else if (command === "/sample" && (argument === "paused" || argument === "stopped")) this.hold(argument);
+		else if (value === "/resume" || value === "/start") this.resume();
+		else if (value === "/pause") this.pause();
+		else if (value === "/stop") this.hold("stopped");
 		else if (value === "/check") this.check();
-		else if (value === "/configure") this.tab = 2;
+		else if (value === "/configure") this.overlay.openTab(2);
 		else if (value === "/samples") {
+			this.cancelReplay();
 			this.messages = createPreviewMessages();
-			this.tab = 0;
-			this.showSamplesFromStart = true;
-			this.record("Message gallery restored (preview only).");
-		}
-		else if (/^\/schedule\s+\d+$/.test(value) && Number(value.split(/\s+/)[1]) >= 10 && Number(value.split(/\s+/)[1]) <= 86400) {
-			this.interval = Number(value.split(/\s+/)[1]);
-			this.record(`Check interval changed to ${this.interval}s (preview only).`);
+			this.overlay.showConversation("start");
+		} else if (/^\/schedule \d+$/.test(value) && Number(argument) >= 10 && Number(argument) <= 86400) {
+			this.interval = Number(argument);
+			this.reply(`Sample schedule changed to every ${this.interval} seconds.`);
 		} else if (/^\/thinking (low|medium|high)$/.test(value)) {
-			this.thinking = value.split(" ")[1];
-			this.record(`Thinking changed to ${this.thinking} (preview only).`);
-		} else if (/^\/model\s+\S/.test(value) && value.length <= 120) {
+			this.thinking = argument;
+			this.reply(`Sample thinking level changed to ${this.thinking}.`);
+		} else if (/^\/model \S/.test(value) && value.length <= 120) {
 			this.model = value.slice(7).trim();
-			this.record("Model label updated (preview only).");
+			this.reply(`Sample model label changed to ${this.model}.`);
+		} else if (value.startsWith("/")) {
+			this.reply(`Scenarios: ${sampleNames.join(", ")}. Use /sample <scenario> or /replay <scenario>. /samples opens the message gallery.`);
 		} else {
-			this.messages.push({ author: "You", text: value }, { author: "Engagement · PREVIEW", text: value.startsWith("/")
-				? "Commands: /samples, /resume, /pause, /stop, /check, /configure, /schedule <10–86400 seconds>, /thinking <low|medium|high>, /model <label>."
-				: "Message received in this preview. Nothing was sent to a live Guard." });
-			this.messages = this.messages.slice(-100);
-			this.tab = 0;
-			this.scroll.scrollToEnd();
+			this.messages.push({ author: "You", text: value });
+			this.reply("Message added to the preview conversation.");
 		}
-		this.tui.requestRender();
-	}
-
-	private renderMessage(message: PreviewMessage): string {
-		const th = this.theme;
-		const styles = {
-			thinking: { icon: "⋯", label: "THINKING", color: "muted" },
-			"tool-call": { icon: "↗", label: "TOOL CALL", color: "accent" },
-			"tool-result": { icon: "↙", label: "TOOL RESULT", color: "success" },
-			mcp: { icon: "◇", label: "MCP INVOKE", color: "accent" },
-			permission: { icon: "?", label: "PERMISSION", color: "warning" },
-			error: { icon: "✕", label: "ERROR", color: "error" },
-			system: { icon: "○", label: "SYSTEM", color: "muted" },
-			progress: { icon: "◌", label: "PROGRESS", color: "warning" },
-			retry: { icon: "↻", label: "RETRY", color: "warning" },
-			cancelled: { icon: "■", label: "CANCELLED", color: "muted" },
-			attachment: { icon: "▧", label: "ATTACHMENT", color: "accent" },
-			summary: { icon: "✓", label: "SUMMARY", color: "success" },
-		} as const;
-		const style = message.kind ? styles[message.kind] : { icon: message.author === "You" ? "›" : "◆", label: message.author === "You" ? "USER" : "ASSISTANT", color: message.author === "You" ? "success" : "accent" } as const;
-		const color = message.status === "ERROR" ? "error" : message.status === "RUNNING" ? "warning" : style.color;
-		const heading = th.bold(th.fg(color, `${style.icon} ${style.label}  ${message.author}`));
-		const status = message.status ? `  ${th.fg(color, `[${message.status}]`)}` : "";
-		const lines = [heading + status];
-		if (message.meta) lines.push(th.fg("dim", `  ${message.meta}`));
-		lines.push(`  ${message.text}`);
-		if (message.detail) {
-			lines.push(th.fg("borderMuted", "  ├─ Details"));
-			lines.push(...message.detail.split("\n").map(line => th.fg("borderMuted", "  │ ") + th.fg("muted", line)));
-			lines.push(th.fg("borderMuted", "  ╰─"));
-		}
-		return lines.join("\n");
 	}
 
 	handleInput(data: string): void {
-		if (this.keys.matches(data, "tui.select.cancel") || matchesKey(data, "ctrl+c")) { this.close(); return; }
-		if (matchesKey(data, "ctrl+r")) this.resume();
-		else if (matchesKey(data, "ctrl+k")) this.check();
-		else if (matchesKey(data, "ctrl+s")) this.setPhase("stopped");
-		else if (matchesKey(data, "tab") || matchesKey(data, "shift+tab")) {
-			this.tab = (this.tab + (matchesKey(data, "shift+tab") ? 2 : 1)) % 3;
-			this.scroll.scrollToStart();
-		} else if (matchesKey(data, "pageUp")) this.scroll.scrollBy(-this.bodyHeight);
-		else if (matchesKey(data, "pageDown")) this.scroll.scrollBy(this.bodyHeight);
-		else this.editor.handleInput(data);
-		this.tui.requestRender();
+		if (matchesKey(data, "ctrl+r")) {
+			if (this.frame.status === "monitoring") this.pause();
+			else this.resume();
+		} else if (matchesKey(data, "ctrl+k")) this.check();
+		else if (matchesKey(data, "ctrl+s")) this.hold("stopped");
+		else this.overlay.handleInput(data);
 	}
 
-	handleMouse(event: TuiMouseEvent) {
-		if (event.type === "wheel" && event.y >= this.bodyTop && event.y < this.editorTop) {
-			this.scroll.scrollBy(event.wheelDelta || 0);
-			this.tui.requestRender();
-		} else if (event.type === "click" && event.button === "left") {
-			const region = this.regions.find(item => item.y === event.y && event.x >= item.start && event.x < item.end);
-			if (region) { region.action(); this.tui.requestRender(); }
-			else if (event.y >= this.editorTop && event.y < this.editorTop + this.editorHeight) {
-				this.editor.handleMouse({ ...event, x: event.x - 2, y: event.y - this.editorTop + this.editorOffset });
-			}
-		}
-		return { handled: true };
+	handleMouse(event: TuiMouseEvent) { return this.overlay.handleMouse(event); }
+	render(width: number): string[] { return this.overlay.render(width); }
+	invalidate(): void { this.overlay.invalidate(); }
+	private cancelReplay(): void {
+		clearTimeout(this.replayTimer);
+		this.replayTimer = undefined;
 	}
 
-	render(width: number): string[] {
-		this.regions = [];
-		const height = Math.max(1, Math.floor(this.tui.terminal.rows * 0.85) - 2);
-		if (width < 38 || height < 22) return [truncateToWidth("Guard preview · Enlarge terminal · Esc closes", Math.max(0, width), "")];
-		const inner = width - 2, contentWidth = width - 4;
-		const th = this.theme, state = phases[this.phase];
-		const border = (text: string) => th.fg("borderMuted", text);
-		const signalColors = {
-			waiting_user: { dark: "#e6bf72", light: "#93631e", darkBg: "#252218", lightBg: "#f7f0df" },
-			watching: { dark: "#82ceaa", light: "#426f5a", darkBg: "#19251f", lightBg: "#eaf3ec" },
-			paused: { dark: "#a4b1bd", light: "#67756f", darkBg: "#202429", lightBg: "#edf0ed" },
-			stopped: { dark: "#dd918c", light: "#a4564a", darkBg: "#2b1e1d", lightBg: "#f8eae7" },
-		}[this.phase];
-		const signal = parseColor(signalColors[th.appearance]);
-		const statusBackground = parseColor(th.appearance === "dark" ? signalColors.darkBg : signalColors.lightBg);
-		const row = (text = "", header = false, status = false) => {
-			const padded = truncateToWidth(` ${text}`, inner, "", true);
-			return (header ? th.style("┃", { fg: signal }) : border("│"))
-				+ (status ? th.style(padded, { bg: statusBackground }) : padded) + border("│");
-		};
-		const rule = () => border(`├${"─".repeat(inner)}┤`);
-		const tint = (dark: string, light: string, text: string) => th.style(text, { fg: parseColor(th.appearance === "dark" ? dark : light), bold: true });
-		const title = "◇ SESSION GUARD / Engagement ";
-		const lines = [border(`╭${"─".repeat(inner)}╮`), row(`${tint("#b5d6ca", "#436761", title)}${th.fg("muted", "  DESIGN PREVIEW")}`, true)];
-		lines.push(row(th.fg("muted", "csl-agent-kit / sample session · No live connection"), true));
-		lines.push(row(th.style(state.label, { fg: signal, bold: true }) + th.fg("muted", this.phase === "watching" ? ` · Next check: in ${this.interval}s (sample)` : " · Next check: on resume"), true, true));
-		if (width >= 90 && height >= 28) lines.push(row(th.fg("muted", state.note), true));
-		const label = (text: string) => tint("#8fb9ac", "#436761", text);
-		const cells = [
-			[label("MODEL"), this.model, `Thinking: ${this.thinking}`],
-			[label("SCHEDULE"), `Every ${this.interval}s`, "Automatic supervision"],
-			[label("ROLE"), "Task supervisor", "Observe · assess · prompt"],
-			[label("COMPLETION"), "Target verified", "Keep approval boundaries"],
-		];
-		const columns = width >= 116 ? 4 : 2;
-		const cellWidth = Math.floor((contentWidth - (columns - 1) * 3) / columns);
-		for (let start = 0; start < cells.length; start += columns) {
-			const group = cells.slice(start, start + columns);
-			for (let line = 0; line < (height >= 30 ? 3 : 2); line++) {
-				lines.push(row(group.map(cell => truncateToWidth(cell[line] + (line === 1 && height < 30 && start === 0 && cell === group[0] ? ` · ${this.thinking}` : ""), cellWidth, "…", true)).join(border(" │ ")), true));
-			}
-		}
-		const controls = [
-			{ label: this.phase === "watching" ? " Pause " : " Resume ", color: "success", action: this.resume },
-			{ label: " Check ", color: "success", action: this.check },
-			{ label: " Config ", color: "warning", action: () => { this.tab = 2; this.scroll.scrollToStart(); } },
-			{ label: " Stop ", color: "error", action: () => this.setPhase("stopped") },
-		] as const;
-		let x = 2;
-		const controlsY = lines.length;
-		lines.push(row(controls.map(control => {
-			this.regions.push({ y: controlsY, start: x, end: x + control.label.length, action: control.action });
-			x += control.label.length + 1;
-			return th.fg(control.color, `[${control.label.trim()}]`);
-		}).join(" "), true));
-		lines.push(rule());
-		x = 2;
-		const tabsY = lines.length;
-		lines.push(row(tabs.map((name, index) => {
-			const label = `${index === this.tab ? "●" : "○"} ${name}`;
-			this.regions.push({ y: tabsY, start: x, end: x + visibleWidth(label), action: () => { this.tab = index; this.scroll.scrollToStart(); } });
-			x += visibleWidth(label) + 3;
-			return index === this.tab ? tint("#7fc9ac", "#436761", label) : th.fg("muted", label);
-		}).join("   ")));
-		lines.push(rule());
-		this.bodyTop = lines.length;
-		const body = this.tab === 0 ? this.messages.map(message => this.renderMessage(message)).join("\n\n")
-			: this.tab === 1 ? `${th.bold("ACTIVITY · SIMULATED")}\n\n${this.activity.join("\n\n")}`
-			: `${th.bold("CONFIGURATION · PREVIEW ONLY")}\n\nModel: ${this.model}\nThinking: ${this.thinking}\nSchedule: every ${this.interval} seconds\nRole: Task supervisor\nCompletion: target verified\n\nObjective: keep the session moving toward its agreed target.\nPreserve user decisions and approval boundaries.\n\nEdit with:\n/schedule 180\n/thinking medium\n/model provider / model-id\n\nAll changes stay in this preview. Closing discards them.`;
-		this.content.setText(body);
-		const input = [...this.editor.render(contentWidth)];
-		this.editorHeight = Math.min(input.length, 4);
-		const cursor = input.findIndex(line => line.includes(CURSOR_MARKER));
-		this.editorOffset = Math.max(0, Math.min(input.length - this.editorHeight, cursor - this.editorHeight + 1));
-		this.bodyHeight = Math.max(1, height - lines.length - this.editorHeight - 5);
-		const rendered = this.scroll.render(contentWidth);
-		this.scroll.updateLayout(rendered.length, this.bodyHeight, () => this.tui.requestRender());
-		if (this.showSamplesFromStart) {
-			this.scroll.scrollToStart();
-			this.showSamplesFromStart = false;
-		}
-		const visible = rendered.slice(this.scroll.scrollTop, this.scroll.scrollTop + this.bodyHeight);
-		while (visible.length < this.bodyHeight) visible.push("");
-		lines.push(...visible.map(text => row(text)), rule(), row(th.fg("muted", "MESSAGE YOUR GUARD · /samples resets gallery")));
-		this.editorTop = lines.length;
-		lines.push(...input.slice(this.editorOffset, this.editorOffset + this.editorHeight).map(text => row(text)));
-		lines.push(row(th.fg("muted", "Enter send · Tab views · PgUp/PgDn scroll · Esc close")));
-		lines.push(row(th.fg("dim", "Ctrl+R resume/pause · Ctrl+K check · Ctrl+S stop")), border(`╰${"─".repeat(inner)}╯`));
-		return lines;
-	}
-
-	invalidate(): void { this.content.invalidate(); this.editor.invalidate(); }
+	dispose(): void { this.cancelReplay(); }
 }
 
 export default function guardPreview(pi: ExtensionAPI): void {
 	pi.registerCommand("guard-preview", {
-		description: "Preview the Guard terminal UI with sample data; no live Guard actions",
-		handler: async (_args, ctx) => {
+		description: "Inspect the Guard overlay and replay sample events in Pi",
+		handler: async (args, ctx) => {
 			if (ctx.mode !== "tui") { ctx.ui.notify("Guard preview requires Pi interactive mode.", "error"); return; }
-			await ctx.ui.custom<void>((tui, theme, keys, done) => new GuardPreview(tui, theme, keys, done), {
-				overlay: true, overlayOptions: { anchor: "center", width: "92%", maxHeight: "90%", margin: 1 },
-			});
+			const initial = args.trim() ? scenarioName(args.trim()) : "working";
+			if (!initial) { ctx.ui.notify(`Preview scenarios: ${sampleNames.join(", ")}.`, "info"); return; }
+			let preview: GuardPreview | undefined;
+			try {
+				await ctx.ui.custom<void>((tui, theme, keys, done) => {
+					preview = new GuardPreview(tui, theme, keys, done, initial, (status, summary) => {
+						ctx.ui.setStatus(previewKey, `🛡 Guard preview · ${status}`);
+						ctx.ui.setWidget(previewKey, [summary]);
+					});
+					return preview;
+				}, { overlay: true, overlayOptions: guardOverlayOptions });
+			} finally {
+				preview?.dispose();
+				ctx.ui.setStatus(previewKey, undefined);
+				ctx.ui.setWidget(previewKey, undefined);
+			}
 		},
 	});
 }

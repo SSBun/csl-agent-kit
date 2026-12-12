@@ -1,17 +1,12 @@
-export type PreviewMessage = {
-	author: string;
-	text: string;
-	kind?: "thinking" | "tool-call" | "tool-result" | "mcp" | "permission" | "error" | "system" | "progress" | "retry" | "cancelled" | "attachment" | "summary";
-	status?: string;
-	meta?: string;
-	detail?: string;
-};
+import type { GuardMessage } from "./guard-messages.ts";
+
+export type PreviewMessage = GuardMessage & { intermediate?: boolean };
 
 export function createPreviewMessages(): PreviewMessage[] {
 	return [
 		{ author: "Engagement", kind: "system", status: "CONNECTED", text: "Message gallery loaded. All calls, results, files and permissions below are fictional. No live connection.", meta: "Sample session · 13:01:12" },
 		{ author: "You", text: "Inspect the current task, check the workspace, and show me what needs attention.", meta: "13:01:20" },
-		{ author: "Engagement", text: "I'll inspect the task record and repository status, then compare the findings with the agreed target.", meta: "13:01:22" },
+		{ author: "Engagement", intermediate: true, text: "I'll inspect the task record and repository status, then compare the findings with the agreed target.", meta: "13:01:22" },
 		{ author: "Engagement", kind: "thinking", status: "ILLUSTRATIVE", text: "Synthetic reasoning-status sample: reviewing task constraints and selecting the next inspection step.", detail: "This is authored placeholder text, not a model's private reasoning.", meta: "Preview only · 1.2s" },
 		{ author: "read", kind: "tool-call", status: "SUCCEEDED", text: "Read the current task record.", detail: 'Arguments\n{ "path": "tasks/sample-task.md", "offset": 1, "limit": 80 }', meta: "call_read_01 · 24ms" },
 		{ author: "read", kind: "tool-result", status: "SUCCESS", text: "Loaded 42 lines · 1.8 KB", detail: "# Sample task\nStatus: In Progress\nTarget: deliver the agreed interface and verify the result.", meta: "call_read_01 · text/plain" },
@@ -27,10 +22,10 @@ export function createPreviewMessages(): PreviewMessage[] {
 		{ author: "bash", kind: "cancelled", status: "CANCELLED", text: "The example command was cancelled before completion.", detail: "Command: npm run build\nCancellation source: user\nPartial output: preparing assets…\nFinal result: unavailable", meta: "call_build_07 · no automatic replay" },
 		{ author: "Preview attachment", kind: "attachment", status: "IMAGE", text: "overlay-preview.png · 1280 × 800 · 184 KB", detail: "┌──────────────────────────────┐\n│  GUARD     [Waiting for you]  │\n│  MODEL     SCHEDULE    ROLE   │\n│  Message preview…            │\n└──────────────────────────────┘\nText placeholder only. No image file was created.", meta: "image/png · fictional attachment" },
 		{ author: "Engagement", kind: "system", status: "RECONNECTED", text: "Connection restored. Sample state: waiting_user. Automatic supervision remains on hold.", meta: "13:01:54 · session preserved" },
-		{ author: "Engagement", status: "STREAMING", text: "I've checked the task record. Next, I'm comparing the workspace changes with the agreed target… ▍", meta: "Frozen partial response · no stream is running" },
+		{ author: "Engagement", intermediate: true, status: "STREAMING", text: "I've checked the task record. Next, I'm comparing the workspace changes with the agreed target… ▍", meta: "Frozen partial response · no stream is running" },
 		{ author: "bash", kind: "tool-result", status: "TRUNCATED", text: "Showing the last 3 lines of a long sample output.", detail: "… 247 earlier lines omitted\nBundled 18 modules\nWrote output to dist/\nDone in 1.2s\n[Full output — fictional reference only]", meta: "call_output_08 · 250 lines total" },
-		{ author: "Context management", kind: "system", status: "COMPACTED", text: "Earlier sample messages were summarized to keep the current context concise.", detail: "Before: 48,200 tokens\nAfter: 12,400 tokens\nPreserved: task target, constraints, unresolved decisions\nIllustrative values only. This preview does not compact the parent session.", meta: "Sample context event" },
+		{ author: "Context management", intermediate: true, kind: "system", status: "COMPACTED", text: "Earlier sample messages were summarized to keep the current context concise.", detail: "Before: 48,200 tokens\nAfter: 12,400 tokens\nPreserved: task target, constraints, unresolved decisions\nIllustrative values only. This preview does not compact the parent session.", meta: "Sample context event" },
 		{ author: "Guard dispatch", kind: "system", status: "DELIVERED", text: "A sample continuation instruction was acknowledged by the target session.", detail: "Target: sample-session\nInstruction: continue the already authorized work\nReceipt: sample-receipt-09\nIllustration only. Nothing was actually dispatched.", meta: "Sample handoff and receipt" },
-		{ author: "Engagement", kind: "summary", status: "CHECK COMPLETE", text: "The task is waiting for a user decision. Keep automatic supervision on hold.", detail: "✓ Task and working tree inspected (sample)\n! Build error and service timeout shown as examples\n→ Suggested next step: resolve the pending decision\nNo instruction was dispatched and no live tool was invoked.", meta: "End of message gallery · /samples to reset" },
+		{ author: "Engagement", kind: "summary", status: "CHECK COMPLETE", finalResponse: true, text: "The task is waiting for a user decision. Keep automatic supervision on hold.", detail: "✓ Task and working tree inspected (sample)\n! Build error and service timeout shown as examples\n→ Suggested next step: resolve the pending decision\nNo instruction was dispatched and no live tool was invoked.", meta: "End of message gallery · /samples to reset" },
 	];
 }
