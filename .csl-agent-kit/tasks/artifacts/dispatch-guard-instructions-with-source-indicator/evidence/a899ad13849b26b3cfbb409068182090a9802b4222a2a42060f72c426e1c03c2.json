@@ -1,0 +1,216 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "dispatch-guard-instructions-with-source-indicator",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/dispatch-guard-instructions-with-source-indicator/evidence/intent-observations.json",
+      "sha256": "22483c7c0c5e374367a8c52c14fe210193e192ce04da4d67b5794936a08883cc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/dispatch-guard-instructions-with-source-indicator/evidence/observations.json",
+      "sha256": "e9d60579aa2a1ab791c0a88769da7f69bde38d06f3cab897392a3fddd65fcd89",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/dispatch-guard-instructions-with-source-indicator/evidence/observe.mjs",
+      "sha256": "2053c693e07e2c38fb7688429112f701bb5c9f91914b9b4e038190d90df2ea66",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "7ce70719447c11ac3ee0809d92d570e135c5449e3954f09f93bad585925aa8b5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "c14c2c95ccc8bacaf31e87ac3d8f98ea3e59620a9de83054f816a9c85bb20c0f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dc6823d084965a48adc039becbc3444a318823c4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dc6823d084965a48adc039becbc3444a318823c4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "e86b6c4d7d91f0c0f5af2c6e9cf2973c6f0342d00d5762181d90cef2859b1bfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d1a346c8b70372d0078665223e424e1932acbff0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d1a346c8b70372d0078665223e424e1932acbff0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/intent.js",
+      "sha256": "f4a36b1bf6b6e2dbe0f41940f57487d9a86b69646c87470a139ac10f772825ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/runtime.js",
+      "sha256": "5b9a70ebdb65137ddc1d8c283a2d0c46e38524aceff480e36a3a141ec35b3b99",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "65fdd56c415d4e887e1d1c0518b0cb696e4bac78"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "65fdd56c415d4e887e1d1c0518b0cb696e4bac78",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "ec16b86fbda5fe1f692f74f04763f3b3025fab90fcd8b3c5f6f0d8da10029fa9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a53c39133dd60510f462349a06b1e16f6ad5825"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a53c39133dd60510f462349a06b1e16f6ad5825",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "381ae9dc67e8b65ae6f4e1de405b62f8a1cba003a097ff84cecb1e6342df0ee2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de486886d73e9ac13eaca271d9711e58d336c22f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de486886d73e9ac13eaca271d9711e58d336c22f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "b050eee33e3d542b49c26af736094511fdd4fe0d562f7558a75a06765f0e135a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "22a9b13228cb995d247e9f184149c7871ef17053"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "22a9b13228cb995d247e9f184149c7871ef17053",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "c1a73b4a1c0a745e760387c05d2653604dd30fdedcd161aad90b9698296413c4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "c411383d17b4cab46a0f7c618507297f9a45c0d7a673f5377f3890d28638fc29",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2b70570227c11548955a53202d93dc0b4ea424cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2b70570227c11548955a53202d93dc0b4ea424cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "03d12ac1a4c7a8daae71b6cf8fa573447f7d74ab0b1ff10b5cd496f72a2ea995",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b7276c6e1086c13889e5578047fd278047039f96"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b7276c6e1086c13889e5578047fd278047039f96",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

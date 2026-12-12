@@ -1,6 +1,34 @@
 # 任务索引
 
+- [统一 Guard 会话与 TUI 的状态来源](tasks/unify-guard-session-state.md) — Blocked (2026-12-12 11:33)
+
+- [让 Guard 持有 Goal 并持续指导主 Agent](tasks/persist-guard-goal-until-complete-or-stopped.md) — Blocked (2026-12-11 23:52)
+
+- [查明 Guard 没有回答追问的原因](tasks/diagnose-guard-question-routing.md) — Completed (2026-12-11 23:09)
+
+- [让 Guard 像目标监督者一样判断进展并继续派发](tasks/make-guard-drive-goal-to-completion.md) — Blocked (2026-12-11 23:15)
+
+- [让 Guard 直接下达任务指令并在主会话标出来源](tasks/dispatch-guard-instructions-with-source-indicator.md) — Blocked (2026-12-11 22:25)
+
+- [在隔离 Pi 主会话演示 Guard 直接下达任务指令](tasks/demonstrate-guard-delegated-instruction.md) — Completed (2026-12-11 18:18)
+
+- [修复 Guard 对阻塞任务的重试和无进展停机](tasks/fix-guard-blocked-retry.md) — Blocked (2026-12-11 14:48)
+
 - [删除旧版项目记忆文件](tasks/remove-legacy-project-memory-files.md) — Completed (2026-12-11 12:38)
+
+- [让 Pi Guard 理解自然语言并在确认后执行操作](tasks/guard-intent-confirmation.md) — Blocked (2026-12-11 12:44)
+
+- [盘点 Guard 会话内命令及可合并入口](tasks/review-guard-inner-commands.md) — Completed (2026-12-11 11:28)
+
+- [定位 Guard 英文启动未生效及重复回复的原因](tasks/diagnose-guard-english-supervision.md) — Completed (2026-12-11 11:26)
+
+- [支持在一句 Guard 聊天中恢复监督并派发指令](tasks/guard-combined-chat-instructions.md) — Blocked (2026-12-11 11:25)
+
+- [将 Guard 创建提示改为英文并设置全局语言默认值](tasks/default-guard-and-built-ins-to-english.md) — Completed (2026-12-11 10:29)
+
+- [从 Guard 浮窗一次清理旧投递](tasks/clean-guard-deliveries.md) — Blocked (2026-12-10 17:11)
+
+- [补齐 Guard 配置提示并支持通过聊天启动监督](tasks/start-guard-supervision-from-message.md) — Blocked (2026-12-10 15:43)
 
 - [提交 Guard 界面优化及配套改动](tasks/commit-guard-ui-optimization.md) — Completed (2026-12-10 14:41)
 

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard 执行架构重写提案</title>
+<style>
+:root{--paper:#f4f7fb;--surface:#fff;--tint:#e8eef5;--focus:#e8f0fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--rule:#d3deeb;--accent:#1b4f9c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:4.5rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.25}h1{font-size:clamp(2.15rem,5.5vw,4rem);letter-spacing:-.04em}h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.025em}h3{font-size:1.04rem}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.23em}a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}code{font: .88em var(--mono);overflow-wrap:anywhere}p+ p{margin-top:.8rem}
+.wrap{width:min(100% - 48px,1376px);margin-inline:auto}.masthead{padding:45px 0 32px;background:var(--surface);border-top:5px solid var(--accent);border-bottom:1px solid var(--rule)}.status{color:var(--accent);font-weight:700;font-size:.86rem;margin-bottom:12px}.lead{font-size:1.14rem;max-width:65ch;color:var(--muted);margin-top:16px}.principle{margin-top:22px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--focus);width:fit-content;font-weight:600}.nav{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--rule)}.nav .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}.nav a{padding:12px 0;font-size:.9rem;font-weight:650;text-decoration:none}.nav a:hover{text-decoration:underline}section{padding:40px 0;border-bottom:1px solid var(--rule)}.intro{margin-top:10px;max-width:92ch;color:var(--muted)}.figure{margin-top:20px;background:var(--surface);border:1px solid var(--rule);border-radius:8px}.canvas{overflow-x:auto;border-radius:8px 8px 0 0}.canvas svg{display:block;width:100%;min-width:1280px;height:auto;background:#fff}.caption{padding:11px 18px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
+.figure .zone{fill:#f4f7fb;stroke:#d3deeb;stroke-dasharray:5 4}.figure .box{fill:#fff;stroke:#687d9d;stroke-width:1.25}.figure .key{fill:#e8f0fb;stroke:#1b4f9c;stroke-width:1.8}.figure .store{fill:#e8eef5;stroke:#687d9d;stroke-width:1.25}.figure .edge{fill:none;stroke:#3d4f72;stroke-width:1.6}.figure .async{stroke-dasharray:6 5}.figure .edge-main{stroke:#1b4f9c;stroke-width:2.1}.figure text{fill:#1a2744}.figure .node{font-size:21px;font-weight:680}.figure .sub{font-size:16px;fill:#3d4f72}.figure .tag{font-size:14px;font-weight:650;fill:#4a6285}.figure .label{fill:#1b4f9c;font-size:14px;font-weight:680;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.figure .code{font:15px var(--mono);fill:#3d4f72}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:20px}.panel{padding:19px 22px;background:var(--surface);border:1px solid var(--rule);border-radius:8px}.panel h3,.table-title{margin-bottom:8px}.panel dl{margin:0}.panel dt{font-weight:650;margin-top:.7rem}.panel dd{margin:0;color:var(--muted)}.panel ul,.panel ol,.steps{margin:.35rem 0 0;padding-left:1.28rem}.panel li+li,.steps li+li{margin-top:.5rem}.table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:660px;font-size:.91rem;text-align:left}th,td{padding:10px 15px;vertical-align:top;border-bottom:1px solid var(--rule)}th{background:var(--tint)}tbody tr:last-child td{border-bottom:0}.event th:first-child{width:25%}.event th:last-child{width:22%}.trace td:first-child{white-space:nowrap}.trace tr:last-child td{background:var(--focus)}.source{font-size:.9rem;color:var(--muted);margin-top:18px}.sources{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none}.steps{max-width:96ch}.steps li::marker{color:var(--accent);font-weight:700}footer{padding:18px 0 34px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.masthead{padding:30px 0 24px}.nav .wrap{gap:16px}section{padding:29px 0}.split{grid-template-columns:1fr}.panel{padding:15px}}
+.guard-demo{margin-top:20px;min-inline-size:0;padding:0;border:0}.guard-demo legend{padding:0 0 8px;font-weight:650}.demo-control{display:inline-flex;align-items:center;gap:6px;margin:0 9px 8px 0;padding:4px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);font-size:.88rem;cursor:pointer}.demo-control:has(:checked){border-color:var(--accent);background:var(--focus);color:var(--accent)}.demo-control input{margin:0;accent-color:var(--accent)}
+.guard-demo-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:16px;margin-top:8px}.guard-demo-view article{min-width:0}.guard-demo-view h3{margin-bottom:8px}.tty{border:1px solid #344461;border-radius:8px;background:#151e2e;color:#edf3fd;font:13px/1.65 var(--mono);overflow-wrap:anywhere}.tty-inner{padding:14px 16px}.tty-inner+.tty-inner{border-top:1px solid #344461}.tty-title{font-weight:700}.tty-muted{color:#b7c5dc}.tty-status{color:#97dcb9;font-weight:700}.tty-key{color:#b5cdff}.tty .field{display:grid;grid-template-columns:8ch 1fr;gap:8px;margin:0}.tty .field+.field{margin-top:4px}.tty .details{margin-top:8px}.tty-note{margin-top:8px;color:var(--muted);font-size:.86rem}
+.figure .attention{fill:#fff1df;stroke:#a9440c;stroke-width:1.8}.figure .attention-label{fill:#a9440c}.guard-event-log{margin-top:12px;padding-top:9px;border-top:1px solid #344461}.guard-event-log ol{margin:4px 0 0;padding:0;list-style:none}.guard-event-log time{margin-right:.75em;color:#b7c5dc}.tty .tty-warning{color:#ffab5c}.tty .field > span:first-child{color:#b7c5dc}
+#panel [data-sample]{display:none}
+#panel:has(#demo-working:checked) [data-sample~="working"],
+#panel:has(#demo-reviewing:checked) [data-sample~="reviewing"],
+#panel:has(#demo-scheduled:checked) [data-sample~="scheduled"],
+#panel:has(#demo-blocked:checked) [data-sample~="blocked"],
+#panel:has(#demo-complete:checked) [data-sample~="complete"]{display:revert}
+#panel:has(#demo-scheduled:checked) #panel-batch{display:grid}
+@media(max-width:760px){.guard-demo-view{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:10pt}.wrap{width:100%}.masthead{padding:14px 0}.nav{display:none}section{padding:18px 0}.figure,.panel,tr,.tty{break-inside:avoid}.canvas svg{min-width:0}.canvas,.table-wrap{overflow:visible}table{min-width:0}.split{gap:8px}a{color:inherit}.tty{background:#fff;color:var(--ink)}.tty .tty-status,.tty .tty-muted,.tty .tty-key,.tty .field > span:first-child,.guard-event-log time{color:var(--ink)}.tty .tty-warning{color:#a9440c}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="status">重写提案 · 待审阅</p>
+    <h1>Guard 执行架构</h1>
+    <p class="lead">主 Pi 会话为每个 Guard 持有一份权威状态。Guard worker 在主 Agent 停下或计划到期时，判断目标是否达成、工作是否受阻以及下一步怎么做。浮窗、状态栏、会话管理与系统回执使用同一份已提交快照。</p>
+    <p class="principle">命令和事实进入同一队列 → 状态机校验并提交 → 发布快照和回执 → 执行并收集结果</p>
+  </div>
+</header>
+<nav class="nav" aria-label="页面目录"><div class="wrap">
+  <a href="#architecture">系统架构</a><a href="#lifecycle">状态机</a><a href="#commands">命令执行</a><a href="#monitoring">监督与派发</a><a href="#panel">Guard 面板</a><a href="#cutover">切换与验收</a>
+</div></nav>
+<main class="wrap">
+<section id="architecture" aria-labelledby="architecture-heading">
+  <h2 id="architecture-heading">系统架构</h2>
+  <p class="intro">每个 Guard 只有一个状态写入者。主会话持有 Guard Core，独立 worker 退出后，Core 仍可提供已保存状态和控制入口。界面用同一个状态字段决定标签，并根据连接和操作权限显示当前可用操作。</p>
+  <figure class="figure">
+  <div class="canvas" tabindex="0" aria-label="系统架构图，可横向滚动">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 552" role="img" aria-labelledby="guard-execution-flow-architecture-title guard-execution-flow-architecture-desc">
+    <title id="guard-execution-flow-architecture-title">Guard 的统一状态与执行边界</title>
+    <desc id="guard-execution-flow-architecture-desc">管理入口向主会话内的 Guard Core 提交命令，调度器、独立 worker 和目标桥提交事实，Core 原子持久化状态并发布版本化快照和回执。</desc>
+    <defs><marker id="arch-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3d4f72"/></marker><marker id="arch-main-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1b4f9c"/></marker></defs>
+    <rect class="zone" x="388" y="28" width="508" height="492" rx="8"/>
+    <text class="tag" x="412" y="60">主 PI 会话内的 Guard 运行时</text>
+    <g>
+      <path class="edge" d="M308 147H344Q352 147 352 155V241Q352 249 360 249H432" marker-end="url(#arch-tip)"/>
+      <path class="edge async" d="M964 104H887Q879 104 879 112V221Q879 229 871 229H848" marker-end="url(#arch-tip)"/>
+      <line class="edge" x1="848" y1="257" x2="964" y2="257" marker-end="url(#arch-tip)"/>
+      <line class="edge async" x1="964" y1="313" x2="848" y2="313" marker-end="url(#arch-tip)"/>
+      <path class="edge" d="M848 349H916Q924 349 924 357V411Q924 419 932 419H964" marker-end="url(#arch-tip)"/>
+      <path class="edge async" d="M964 469H852Q844 469 844 461V388Q844 380 836 380H776Q768 380 768 372V360" marker-end="url(#arch-tip)"/>
+      <line class="edge" x1="640" y1="360" x2="640" y2="428" marker-end="url(#arch-tip)"/>
+    </g>
+    <path class="edge edge-main" d="M432 317H348Q340 317 340 325V411Q340 419 332 419H308" marker-end="url(#arch-main-tip)"/>
+    <g><rect class="box" x="36" y="88" width="272" height="120" rx="8"/>
+      <text class="node" x="56" y="124">命令入口</text><text class="sub" x="56" y="154">浮窗聊天、按钮与斜杠命令</text><text class="sub" x="56" y="180">会话管理、guard_manage、Rex</text></g>
+    <g><rect class="key" x="432" y="208" width="416" height="152" rx="8"/>
+      <text class="tag" x="456" y="237">每个 GUARD 一条串行队列</text><text class="node" x="456" y="273">Guard Core · 状态机</text><text class="sub" x="456" y="305">校验命令与事实，决定下一个状态</text><text class="sub" x="456" y="331">生成版本、回执和待执行操作</text></g>
+    <g><rect class="box" x="36" y="368" width="272" height="128" rx="8"/>
+      <text class="node" x="56" y="403">所有状态消费者</text><text class="sub" x="56" y="432">浮窗各面板、状态栏、汇总面板</text><text class="sub" x="56" y="458">管理列表、查看、系统回执、Rex</text><text class="sub" x="56" y="481">预览使用同一个快照契约</text></g>
+    <g><rect class="store" x="432" y="428" width="368" height="76" rx="8"/>
+      <text class="node" x="456" y="460">持久存储</text><text class="sub" x="456" y="485">状态、配置、回执、待执行记录一起提交</text></g>
+    <g><rect class="box" x="964" y="68" width="280" height="72" rx="8"/>
+      <text class="node" x="984" y="98">调度器</text><text class="sub" x="984" y="122">按计划唤醒休眠的 worker</text></g>
+    <g><rect class="box" x="964" y="224" width="280" height="112" rx="8"/>
+      <text class="node" x="984" y="257">独立 Guard worker</text><text class="sub" x="984" y="287">判断目标、批次、阻塞与下一步</text><text class="sub" x="984" y="313">回报有证据的决定和执行结果</text></g>
+    <g><rect class="box" x="964" y="388" width="280" height="116" rx="8"/>
+      <text class="node" x="984" y="422">目标桥 · 主 Agent</text><text class="sub" x="984" y="452">读取公开证据，处理目标事件</text><text class="sub" x="984" y="478">派发前复查，持有共享投递账本</text></g>
+    <text class="label" x="363" y="195">命令</text><text class="label" x="358" y="376">快照 / 回执</text>
+    <text class="label" x="654" y="403">原子提交</text><text class="label" x="892" y="179">到期</text>
+    <text class="label" x="906" y="247" text-anchor="middle">执行请求</text><text class="label" x="906" y="304" text-anchor="middle">执行结果</text>
+    <text class="label" x="908" y="369" text-anchor="end">观察 / 派发</text><text class="label" x="899" y="458" text-anchor="middle">目标事实</text>
+  </svg>
+  </div>
+  <figcaption class="caption">实线表示命令、执行请求或发布，虚线表示异步事实。目标桥和调度器也运行在主 Pi 进程中。聊天文本可独立传输，涉及监督状态的消息必须引用已提交快照。</figcaption>
+  </figure>
+  <div class="split">
+    <article class="panel"><h3>快照契约</h3><dl>
+      <dt>身份与顺序</dt><dd><code>guardId</code> 标识 Guard，<code>revision</code> 排序已提交快照，<code>generation</code> 隔离进程代次。主会话事件标识只用于去重，目标配置版本用于拒绝陈旧决定。工作进度由 Goal 和可核验证据表达。</dd>
+      <dt>状态与证据</dt><dd>同一快照包含状态、原因、Goal、目标类型和已核验结果。周期目标还包含当前任务范围和暂停到何时的计划。Core 提供生命周期允许的动作，连接层按权限收窄，Core 在执行时再校验。</dd>
+      <dt>订阅与重连</dt><dd>首次订阅取得快照和最近的事件进度，之后按版本接收更新。Core 发布已记录的触发、评估阶段、结论和动作回执。收到较旧的快照时保留较新版本。断线显示最后已知状态及连接说明，恢复时重新读取权威快照。</dd>
+    </dl></article>
+    <article class="panel"><h3>运行边界</h3><ul>
+      <li>worker 是唯一对目标是否达成、当前批次是否做完、主 Agent 是否卡住作业务判断的 LLM。Core 负责控制、保存决定以及安排计时和派发。</li>
+      <li>一个目标上的多个 Guard 共用目标桥和投递账本。UI 断线与主 Pi 会话关闭由不同事件处理。</li>
+      <li>自然语言先形成有版本绑定的动作提案，按现有交互规则取得确认。斜杠命令和按钮进入同一执行入口。</li>
+    </ul></article>
+  </div>
+</section>
+<section id="lifecycle" aria-labelledby="lifecycle-heading">
+  <h2 id="lifecycle-heading">Guard 状态机</h2>
+  <p class="intro">状态机维护七种生命周期状态，发布沿用 Pi 的五种用户状态。暂停和停止都发布 <code>idle</code>，通过原因和可用操作区分。周期目标等待下一批时保持 <code>monitoring</code>，显示等待计划与下次唤醒时间，worker 在此期间休眠。</p>
+  <figure class="figure">
+  <div class="canvas" tabindex="0" aria-label="Guard 生命周期图，可横向滚动">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="guard-execution-flow-lifecycle-title guard-execution-flow-lifecycle-desc">
+    <title id="guard-execution-flow-lifecycle-title">Guard 生命周期与公开状态</title>
+    <desc id="guard-execution-flow-lifecycle-desc">初次配置完成后就绪，启动后监督，达到验收条件后完成；暂停、停止和观察故障分别记录以支持恢复。</desc>
+    <defs><marker id="life-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3d4f72"/></marker></defs>
+    <g>
+      <line class="edge" x1="252" y1="155" x2="344" y2="155" marker-end="url(#life-tip)"/>
+      <line class="edge edge-main" x1="552" y1="155" x2="644" y2="155" marker-end="url(#life-tip)"/>
+      <line class="edge" x1="852" y1="155" x2="944" y2="155" marker-end="url(#life-tip)"/>
+      <path class="edge" d="M1048 108V64Q1048 56 1040 56H768Q760 56 760 64V108" marker-end="url(#life-tip)"/>
+      <path class="edge" d="M676 200V230Q676 238 668 238H376Q368 238 368 246V284" marker-end="url(#life-tip)"/>
+      <path class="edge" d="M720 200V246Q720 254 712 254H640Q632 254 632 262V284" marker-end="url(#life-tip)"/>
+      <path class="edge" d="M816 200V230Q816 238 824 238H972Q980 238 980 246V284" marker-end="url(#life-tip)"/>
+    </g>
+    <g><rect class="box" x="44" y="108" width="208" height="92" rx="8"/><text class="node" x="64" y="146">待配置</text><text class="code" x="64" y="174">configuring</text></g>
+    <g><rect class="box" x="344" y="108" width="208" height="92" rx="8"/><text class="node" x="364" y="146">已就绪</text><text class="code" x="364" y="174">idle · ready</text></g>
+    <g><rect class="key" x="644" y="108" width="208" height="92" rx="8"/><text class="node" x="664" y="146">监督中</text><text class="code" x="664" y="174">monitoring</text></g>
+    <g><rect class="box" x="944" y="108" width="208" height="92" rx="8"/><text class="node" x="964" y="146">目标已达成</text><text class="code" x="964" y="174">completed</text></g>
+    <g><rect class="box" x="260" y="284" width="216" height="92" rx="8"/><text class="node" x="280" y="322">已暂停</text><text class="code" x="280" y="350">idle · paused</text></g>
+    <g><rect class="box" x="524" y="284" width="216" height="92" rx="8"/><text class="node" x="544" y="322">已停止</text><text class="code" x="544" y="350">idle · stopped</text></g>
+    <g><rect class="attention" x="872" y="284" width="216" height="92" rx="8"/><text class="node" x="892" y="322">监督受阻</text><text class="code attention-label" x="892" y="350">! need_attention</text></g>
+    <text class="label" x="298" y="144" text-anchor="middle">配置齐全</text><text class="label" x="598" y="144" text-anchor="middle">启动生效</text><text class="label" x="898" y="144" text-anchor="middle">目标达成</text>
+    <text class="label" x="904" y="45" text-anchor="middle">确认启动新目标</text><text class="label" x="495" y="227" text-anchor="middle">暂停</text><text class="label" x="650" y="273">停止并确认退出</text><text class="label" x="902" y="227" text-anchor="middle">观察因故中断</text>
+  </svg>
+  </div>
+  <figcaption class="caption">图中展示首次启动、目标达成和主要中断。恢复、等待计划与 worker 重启的规则见下表。</figcaption>
+  </figure>
+  <div class="table-wrap" tabindex="0" aria-label="生命周期转换详表，可横向滚动">
+    <table class="event"><thead><tr><th scope="col">事件</th><th scope="col">Core 的转换规则</th><th scope="col">发布的状态</th></tr></thead><tbody>
+      <tr><td>创建或保存配置</td><td>必填项不足时进入待配置。首次配置齐全后进入已就绪。监督中变更计划、模型等设置时保留监督状态。若经授权修改当前 Goal 或完成判据，更新目标版本并重新核验旧证据的适用性。</td><td><code>configuring</code> / <code>idle</code> / 保持当前状态</td></tr>
+      <tr><td>首次启动、恢复或启动新目标</td><td>校验配置、权限和目标绑定。等 worker 就绪时发布启动原因。恢复沿用当前目标与状态，按已保存的计划处理。启动新目标需要显式确认，并从新目标的取证起点开始。</td><td>等待时保留提交前的状态，生效后 <code>monitoring</code></td></tr>
+      <tr><td>暂停、停止或目标关闭</td><td>撤销计时与未派发工作，拒收陈旧结果。暂停保留 worker 与聊天。停止等 worker 退出或确认已死亡。退出未确认时保留进行中或错误原因，并阻止创建第二个 worker。主会话关闭时保存状态并停止。</td><td><code>idle · paused</code> / <code>idle · stopped</code>；已达成目标保留 <code>completed</code></td></tr>
+      <tr><td>进程重启</td><td>确认旧 worker 退出后再启动新代次。沿用 Guard ID、历史、配置和投递账本，并恢复已保存的目标、启停意图、批次进度和下一次唤醒时间。</td><td>展示重启进度，完成后恢复对应状态</td></tr>
+      <tr><td>目标忙碌、审批待定、暂时失败或旧投递待核对</td><td>在观察仍可进行时发布等待原因并继续监督。由 worker 决定按什么证据继续或复查。</td><td><code>monitoring</code></td></tr>
+      <tr><td>监督受阻</td><td>Guard 无法继续监督时提交受阻原因和可用的恢复操作。阻塞解除后依据当前目标、授权和用户的暂停意图恢复。</td><td>橙色 <code>! need_attention</code></td></tr>
+      <tr><td>单次目标达成</td><td>Core 保存 worker 的结论与证据，取消该目标剩余的自动执行计划。</td><td><code>completed</code></td></tr>
+      <tr><td>周期目标的当前批次完成</td><td>Core 保存 worker 的结论与证据。计划还有后续工作时，设置一次延时唤醒，由 worker 到期后评估接下来要做什么。</td><td>等待时保持 <code>monitoring</code>；总体目标达到结束条件时为 <code>completed</code></td></tr>
+    </tbody></table>
+  </div>
+</section>
+<section id="commands" aria-labelledby="commands-heading">
+  <h2 id="commands-heading">一次命令如何生效</h2>
+  <p class="intro">配置、启动、暂停和重启都通过同一个命令入口。提交后，订阅更新与回执引用同一快照。系统可先回报「已受理」，并在 worker 就绪、退出或失败后回报真实结果。</p>
+  <figure class="figure">
+  <div class="canvas" tabindex="0" aria-label="统一命令执行流程图，可横向滚动">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 0 1280 640" role="img" aria-labelledby="guard-execution-flow-command-title guard-execution-flow-command-desc">
+    <title id="guard-execution-flow-command-title">统一命令执行流程</title>
+    <desc id="guard-execution-flow-command-desc">命令进入串行队列后去重和校验，通过后原子提交并发布同版本快照和回执，外部操作的结果再回到队列。</desc>
+    <defs><marker id="cmd-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3d4f72"/></marker></defs>
+    <g>
+      <line class="edge" x1="548" y1="92" x2="548" y2="124" marker-end="url(#cmd-tip)"/>
+      <line class="edge" x1="548" y1="188" x2="548" y2="220" marker-end="url(#cmd-tip)"/>
+      <line class="edge" x1="720" y1="274" x2="880" y2="274" marker-end="url(#cmd-tip)"/>
+      <line class="edge edge-main" x1="548" y1="328" x2="548" y2="372" marker-end="url(#cmd-tip)"/>
+      <line class="edge" x1="548" y1="444" x2="548" y2="512" marker-end="url(#cmd-tip)"/>
+      <line class="edge" x1="732" y1="548" x2="880" y2="548" marker-end="url(#cmd-tip)"/>
+      <path class="edge async" d="M1216 548H1232Q1240 548 1240 540V104Q1240 96 1232 96H788Q780 96 780 104V148Q780 156 772 156H732" marker-end="url(#cmd-tip)"/>
+    </g>
+    <g><rect class="box" x="364" y="36" width="368" height="56" rx="28"/><text class="node" x="548" y="72" text-anchor="middle">用户命令或已授权操作</text></g>
+    <g><rect class="box" x="364" y="124" width="368" height="64" rx="8"/><text class="node" x="548" y="151" text-anchor="middle">进入同一串行队列</text><text class="sub" x="548" y="175" text-anchor="middle">命令携带请求 ID；异步结果携带操作 ID</text></g>
+    <g><path class="box" d="M548 220L720 274L548 328L376 274Z"/><text class="node" x="548" y="270" text-anchor="middle">可执行？</text><text class="sub" x="548" y="294" text-anchor="middle">身份、权限、版本、状态</text></g>
+    <g><rect class="box" x="880" y="236" width="336" height="76" rx="8"/><text class="node" x="904" y="269">返回具体原因</text><text class="sub" x="904" y="295">同一请求重试返回已有回执</text></g>
+    <g><rect class="key" x="364" y="372" width="368" height="72" rx="8"/><text class="node" x="548" y="402" text-anchor="middle">原子提交新版本</text><text class="sub" x="548" y="427" text-anchor="middle">快照、回执、待执行操作</text></g>
+    <g><rect class="box" x="364" y="512" width="368" height="72" rx="8"/><text class="node" x="548" y="543" text-anchor="middle">发布快照并返回回执</text><text class="sub" x="548" y="568" text-anchor="middle">两者都引用这次提交的 revision</text></g>
+    <g><rect class="box" x="880" y="512" width="336" height="72" rx="8"/><text class="node" x="904" y="543">执行已提交的操作</text><text class="sub" x="904" y="568">启动 / 停止 worker，或安排检查</text></g>
+    <text class="label" x="800" y="263" text-anchor="middle">拒绝 / 重试</text><text class="label" x="566" y="350">通过</text><text class="label" x="566" y="483">提交成功</text><text class="label" x="806" y="538" text-anchor="middle">有执行操作</text><text class="label" x="1012" y="86" text-anchor="middle">就绪 / 失败 / 退出</text>
+  </svg>
+  </div>
+  <figcaption class="caption">持久化失败时，保留上一版状态并返回保存失败。相同身份用同一个请求 ID 重试同一命令时返回已有回执。若请求内容发生变化，则拒绝复用该 ID。恢复时先核对已提交操作，再决定是否继续执行。</figcaption>
+  </figure>
+  <div class="table-wrap" tabindex="0" aria-label="原问题回放与预期快照，可横向滚动">
+    <table class="trace"><thead><tr><th scope="col">复现路径</th><th scope="col">示例版本</th><th scope="col">TUI 与系统回执</th></tr></thead><tbody>
+      <tr><td>在浮窗创建 Guard</td><td><code>r10</code></td><td><code>configuring</code>，提示设置 Goal。</td></tr>
+      <tr><td>保存 Goal 和完成判据</td><td><code>r11</code></td><td><code>idle</code>，就绪并等待启动。</td></tr>
+      <tr><td>提交 <code>/start</code></td><td><code>r12</code></td><td>若启动需等待，显示「已受理，等待启动」，保留 <code>idle</code>。</td></tr>
+      <tr><td>启动条件满足</td><td><code>r13</code></td><td>同一次提交产生 <code>monitoring</code> 快照和启动成功回执。浮窗可显示“正在推进目标”。</td></tr>
+      <tr><td>监督中保存新计划</td><td><code>r14</code></td><td><code>monitoring</code>，各面板使用同一版计划和下次唤醒时间。</td></tr>
+    </tbody></table>
+  </div>
+</section>
+<section id="monitoring" aria-labelledby="monitoring-heading">
+  <h2 id="monitoring-heading">主 Agent 停下后，Guard 如何行动</h2>
+  <p class="intro">当前有待推进的目标或批次时，主 Agent 每次自然结束或因故障停下，Core 都唤醒 Guard worker。worker 阅读主会话的公开结果、错误和已有证据，判断是否达成、是否卡住，以及要发什么指令。目标进度由工作结果衡量，整个流程没有回合计数或回合上限。</p>
+  <figure class="figure">
+  <div class="canvas" tabindex="0" aria-label="目标推进与周期等待流程图，可横向滚动">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="guard-execution-flow-monitor-title guard-execution-flow-monitor-desc">
+    <title id="guard-execution-flow-monitor-title">主 Agent 停下后的判断与派发</title>
+    <desc id="guard-execution-flow-monitor-desc">主 Agent 停下或计划到期时，Guard worker 判断是否继续、是否受阻或工作是否完成。单次目标达成后结束，周期批次完成后休眠，计划到期再次评估。</desc>
+    <defs><marker id="mon-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3d4f72"/></marker></defs>
+    <g>
+      <line class="edge" x1="640" y1="116" x2="640" y2="156" marker-end="url(#mon-tip)"/>
+      <line class="edge edge-main" x1="640" y1="244" x2="640" y2="280" marker-end="url(#mon-tip)"/>
+      <line class="edge" x1="450" y1="340" x2="320" y2="340" marker-end="url(#mon-tip)"/>
+      <line class="edge" x1="830" y1="340" x2="960" y2="340" marker-end="url(#mon-tip)"/>
+      <line class="edge" x1="640" y1="400" x2="640" y2="460" marker-end="url(#mon-tip)"/>
+      <line class="edge" x1="470" y1="512" x2="320" y2="512" marker-end="url(#mon-tip)"/>
+      <line class="edge" x1="810" y1="512" x2="960" y2="512" marker-end="url(#mon-tip)"/>
+      <path class="edge async" d="M1240 512H1252Q1260 512 1260 504V40Q1260 32 1252 32H648Q640 32 640 40V60" marker-end="url(#mon-tip)"/>
+    </g>
+    <g><rect class="box" x="428" y="60" width="424" height="56" rx="28"/><text class="node" x="640" y="95" text-anchor="middle">主 Agent 停下或计划到期</text></g>
+    <g><rect class="key" x="428" y="156" width="424" height="88" rx="8"/><text class="node" x="640" y="191" text-anchor="middle">唤醒 Guard worker 判断下一步</text><text class="sub" x="640" y="220" text-anchor="middle">读取 Goal、当前任务、结果、错误和证据</text></g>
+    <g><path class="box" d="M640 280L830 340L640 400L450 340Z"/><text class="node" x="640" y="337" text-anchor="middle">当前工作怎么样？</text><text class="sub" x="640" y="363" text-anchor="middle">由 worker 根据证据判断</text></g>
+    <g><rect class="box" x="40" y="296" width="280" height="88" rx="8"/><text class="node" x="60" y="333">保存阻塞原因</text><text class="sub" x="60" y="360">等外部条件、复查或请用户决定</text></g>
+    <g><rect class="box" x="960" y="296" width="280" height="88" rx="8"/><text class="node" x="980" y="333">派发具体指令</text><text class="sub" x="980" y="360">继续、恢复或开始计划任务</text></g>
+    <g><path class="box" d="M640 460L810 512L640 564L470 512Z"/><text class="node" x="640" y="520" text-anchor="middle">还有计划任务？</text></g>
+    <g><rect class="box" x="40" y="468" width="280" height="88" rx="8"/><text class="node" x="60" y="505">记录目标达成</text><text class="sub" x="60" y="532">保存验收证据，结束监督</text></g>
+    <g><rect class="box" x="960" y="468" width="280" height="88" rx="8"/><text class="node" x="980" y="505">批次完成，worker 休眠</text><text class="sub" x="980" y="532">保存证据并设延时唤醒</text></g>
+    <text class="label" x="385" y="330" text-anchor="middle">当前受阻</text><text class="label" x="895" y="330" text-anchor="middle">有可执行下一步</text>
+    <text class="label" x="659" y="433">已核验完成</text><text class="label" x="395" y="502" text-anchor="middle">否</text><text class="label" x="885" y="502" text-anchor="middle">是</text>
+    <text class="label" x="985" y="21" text-anchor="middle">延时到期，重新评估</text>
+  </svg>
+  </div>
+  <figcaption class="caption">目标桥发出指令后，主 Agent 继续工作。它再次停下时回到图的入口。每次派发前，目标桥复核当前会话、分支、状态、授权和投递账本。</figcaption>
+  </figure>
+  <div class="table-wrap" tabindex="0" aria-label="目标模式与唤醒条件，可横向滚动">
+    <table class="event"><thead><tr><th scope="col">场景</th><th scope="col">worker 的判断与动作</th><th scope="col">Core 的下一步</th></tr></thead><tbody>
+      <tr><td>单次目标 · 实现功能或完成交付</td><td>每次主 Agent 停下，核验目标的完成判据。未完成时，结合当前证据给出具体的下一步。</td><td>派发继续指令；达成后保存证据并结束监督。</td></tr>
+      <tr><td>周期目标 · 当前批次未完成</td><td>主 Agent 停下后重新检查本批工作。能推进就给出继续或恢复指令。</td><td>继续推进当前批次，保持 <code>monitoring</code>。</td></tr>
+      <tr><td>周期目标 · 当前批次完全完成</td><td>核验本批的所有完成条件。若计划还有后续工作，给出下一次唤醒时间。</td><td>保存证据与时间，worker 休眠。等待期间的无关停止事件不会提前开启下一批。</td></tr>
+      <tr><td>周期目标 · 延时到期</td><td>读取上一批结果、最新状态和计划，决定下一项工作。通常会给出启动新任务的指令。若计划有明确结束条件且已满足，可确认总体目标达成。</td><td>有指令时经目标桥派发；已有任务在运行时等待；总体目标达成后结束监督。</td></tr>
+      <tr><td>主 Agent 失败或卡住</td><td>读取失败证据。可以恢复就提出具体做法。遇到权限、决策或外部条件缺失时，说明阻塞与所需输入。</td><td>按结论派发、安排复查或等待用户。保留当前任务和证据。</td></tr>
+    </tbody></table>
+  </div>
+  <div class="split">
+    <article class="panel"><h3>中断和恢复</h3><ul>
+      <li>主 Agent 的自然结束和失败归一为带原因的停止事件。同一停止事件只唤醒一次。用户主动中止则暂停自动推进，等待明确恢复。</li>
+      <li>暂停、停止和目标切换使待执行操作失效。目标桥保留已发出指令的回执，未确认时核对当前分支并暂缓可能重复的派发。</li>
+      <li>Core 持久化业务决定和下次唤醒时间。重启后重建计时，并用计划标识处理一次到期。陈旧的 worker 决定由进程代次、目标配置版本和观察依据判定。</li>
+    </ul></article>
+    <article class="panel"><h3>三种不同的用户动作</h3><ul>
+      <li><code>/check</code> 只读目标状态和公开结果，暂停时也可用。</li>
+      <li><code>/send</code> 经过同一个派发边界，仍要求明确授权、有效查看端和新鲜目标状态。</li>
+      <li>关闭浮窗只解除订阅，已接受的聊天、已提交的命令和监督计划可继续。带查看端绑定、尚未发送的组合指令仍按原规则取消。</li>
+    </ul></article>
+  </div>
+</section>
+<section id="panel" aria-labelledby="panel-heading">
+  <h2 id="panel-heading">Guard 面板</h2>
+  <p class="intro">主终端用一行看懂每个 Guard 的状态。打开浮窗即可跟进事件，看到 Guard 收到什么、正在处理哪一步、最后采取了什么动作。顶部固定显示 Goal、状态和下一步，周期目标另显示当前批次和下次唤醒时间。</p>
+  <fieldset class="guard-demo" id="guard-panel-demo">
+    <legend>切换预览场景</legend>
+    <label class="demo-control"><input type="radio" name="guard-panel-sample" id="demo-working" aria-controls="guard-panel-output" checked>主 Agent 执行中</label>
+    <label class="demo-control"><input type="radio" name="guard-panel-sample" id="demo-reviewing" aria-controls="guard-panel-output">Guard 正在评估</label>
+    <label class="demo-control"><input type="radio" name="guard-panel-sample" id="demo-scheduled" aria-controls="guard-panel-output">周期任务等待</label>
+    <label class="demo-control"><input type="radio" name="guard-panel-sample" id="demo-blocked" aria-controls="guard-panel-output">监督受阻</label>
+    <label class="demo-control"><input type="radio" name="guard-panel-sample" id="demo-complete" aria-controls="guard-panel-output">目标已达成</label>
+  </fieldset>
+  <div class="guard-demo-view" id="guard-panel-output" aria-live="polite">
+    <article><h3>主终端摘要</h3>
+      <div class="tty">
+        <div class="tty-inner"><span class="tty-muted">Status bar</span><br>🛡 Guard ·
+          <span class="tty-status" data-panel-value="status" data-sample="working reviewing scheduled">◎ Monitoring</span>
+          <span class="tty-status tty-warning" data-panel-value="status" data-sample="blocked">! need_attention</span>
+          <span class="tty-status" data-panel-value="status" data-sample="complete">✓ Completed</span>
+        </div>
+        <div class="tty-inner"><span class="tty-muted">Guards</span><br>
+          <span class="tty-title" data-sample="working reviewing blocked complete">Release Guard</span><span class="tty-title" data-sample="scheduled">Report Guard</span> ·
+          <span class="tty-status" data-panel-value="status" data-sample="working reviewing scheduled">◎ Monitoring</span>
+          <span class="tty-status tty-warning" data-panel-value="status" data-sample="blocked">! need_attention</span>
+          <span class="tty-status" data-panel-value="status" data-sample="complete">✓ Completed</span> ·
+          <span data-sample="working">Main agent working</span><span data-sample="reviewing">Guard reviewing</span><span data-sample="scheduled">Waiting until Wed 09:00</span><span class="tty-warning" data-sample="blocked">Evidence unavailable</span><span data-sample="complete">Goal verified</span>
+        </div>
+      </div>
+      <p class="tty-note">单个 Guard 时，状态栏显示当前状态。多个 Guard 时显示汇总，例如「2 监督中 · 1 需处理」。面板中每个 Guard 一行，需用户行动的排在前面，选择后打开详情。</p>
+    </article>
+    <article><h3>Guard 浮窗</h3>
+      <div class="tty">
+        <div class="tty-inner">
+          <div class="tty-title"><span data-sample="working reviewing blocked complete">Release Guard</span><span data-sample="scheduled">Report Guard</span></div>
+          <p class="field"><span>Goal</span><span><span data-sample="working reviewing blocked complete">Ship CSV export with verified output.</span><span data-sample="scheduled">Publish the daily reconciliation report.</span></span></p>
+          <p class="field" id="panel-batch" data-sample="scheduled"><span>Batch</span><span>Tuesday report · verified</span></p>
+          <p class="field"><span>Status</span><span>
+            <span class="tty-status" data-panel-value="status" data-sample="working reviewing scheduled">◎ Monitoring</span>
+            <span class="tty-status tty-warning" data-panel-value="status" data-sample="blocked">! need_attention</span>
+            <span class="tty-status" data-panel-value="status" data-sample="complete">✓ Completed</span>
+          </span></p>
+          <p class="field"><span>Now</span><span>
+            <span data-sample="working">Main agent is verifying the CSV output.</span>
+            <span data-sample="reviewing">Guard is reviewing the main agent’s error and latest evidence.</span>
+            <span data-sample="scheduled">Guard is asleep until the next scheduled wake.</span>
+            <span class="tty-warning" data-sample="blocked">Guard cannot verify the export. The sample is unavailable.</span>
+            <span data-sample="complete">Guard verified the agreed completion criteria.</span>
+          </span></p>
+          <p class="field"><span>Next</span><span>
+            <span data-sample="working">Guard reviews the result when the main agent stops.</span>
+            <span data-sample="reviewing">Guard checks whether work can continue or needs your input.</span>
+            <span data-sample="scheduled">Wed 09:00 local · Guard evaluates the next report.</span>
+            <span data-sample="blocked">Review the access request in the main session.</span>
+            <span data-sample="complete">Open Activity to review the evidence.</span>
+          </span></p>
+          <p class="details tty-key"><span data-sample="working reviewing scheduled">[Pause] [Settings] [More]</span><span data-sample="blocked">[Return to main session] [Pause] [More]</span><span data-sample="complete">[Start new goal] [Settings] [More]</span></p>
+        </div>
+        <div class="tty-inner">
+          <div class="tty-key">Conversation <span class="tty-muted">/ Activity / Settings</span></div>
+          <p class="details">
+            <span class="tty-title" data-sample="working scheduled blocked complete">Guard</span><span class="tty-title" data-sample="reviewing">Target event</span><br>
+            <span data-sample="working">Export is implemented. I asked the main agent to verify field escaping and attach the sample output.</span>
+            <span data-sample="reviewing">The main agent stopped after failing to write the export fixture.</span>
+            <span data-sample="scheduled">The Tuesday report was published and its totals match the source records.</span>
+            <span data-sample="blocked">I need the verification sample to check the output. The main session has an access request for you to review.</span>
+            <span data-sample="complete">The export matches the expected columns, and the attached sample verifies field escaping.</span>
+          </p>
+          <div class="guard-event-log" aria-label="Guard 事件处理进度">
+            <div class="tty-muted">Event processing</div>
+            <ol>
+              <li data-sample="working reviewing blocked complete"><time>10:42</time> Main agent stopped. Result recorded.</li>
+              <li data-sample="working reviewing blocked complete"><time>10:42</time> Guard started reviewing the evidence.</li>
+              <li data-sample="working"><time>10:43</time> Main agent received the verification instruction.</li>
+              <li data-sample="reviewing"><time>10:43</time> Review in progress. Inspecting the error.</li>
+              <li data-sample="scheduled"><time>09:12</time> Guard verified the Tuesday report.</li>
+              <li data-sample="scheduled"><time>09:12</time> Next wake scheduled for Wed 09:00 local.</li>
+              <li class="tty-warning" data-sample="blocked"><time>10:43</time> Supervision blocked. Access to the sample is pending.</li>
+              <li data-sample="complete"><time>10:43</time> Guard verified all criteria. Goal completed.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="tty-note">这是界面示例。上方场景切换同时更新两处预览。方括号展示该状态对应的操作。</p>
+    </article>
+  </div>
+  <div class="split">
+    <article class="panel"><h3>浮窗的信息顺序</h3><ul>
+      <li><strong>顶部。</strong> Goal、状态、谁在工作、接下来等什么。周期任务增加批次名称和真实唤醒时间。只在实际安排了唤醒时显示时间。</li>
+      <li><strong>Conversation。</strong> 保持为默认页。显示 Guard 的结论和用户需要回答的问题，并就地更新当前事件的处理进度。用户停在消息末尾时跟随新进展，回看历史时保留当前位置。</li>
+      <li><strong>Activity。</strong> 按时间查看完整记录，可展开核对触发事件、评估结论、证据、派发回执和唤醒时间。打开浮窗后先读取已发布的进度，再接收后续变化。</li>
+      <li><strong>Settings。</strong> 完整 Goal、完成判据、周期计划和模型设置。进程信息与投递账本通过「更多」查看。</li>
+    </ul></article>
+    <article class="panel"><h3>状态和操作来自同一快照</h3><ul>
+      <li>Core 发布状态、当前活动、等待原因、最近决定和可执行操作。状态栏、浮窗及会话管理共用状态名称和原因。事件进度按触发、评估、动作或阻塞串起来，可回看最新处理结果。</li>
+      <li>主 Agent 执行、Guard 评估和正常的计划等待都显示 <code>monitoring</code>。监督受阻则统一显示橙色 <code>! need_attention</code>，在顶部注明原因和恢复操作。需要主会话决定时提供返回入口。</li>
+      <li>「开始」「暂停」「恢复」「开始新目标」随状态切换。连接断开时标记最后已知状态，显示重连进度。未取得当前控制权时保留草稿，禁用提交。</li>
+    </ul></article>
+  </div>
+</section>
+<section id="cutover" aria-labelledby="cutover-heading">
+  <h2 id="cutover-heading">切换与验收</h2>
+  <p class="intro">先建立新执行流和版本契约，再整体替换 Guard 的写入入口。每个 Guard 在任一时刻由一套运行时写入。</p>
+  <ol class="steps">
+    <li><strong>固定契约。</strong> 明确状态与转换、权限、系统回执、观察结果及故障原因。用相同命令序列检查所有投影的 <code>revision</code> 与 <code>status</code>。</li>
+    <li><strong>连接执行边界。</strong> 让模型、调度器、目标桥和界面从 Core 收取快照与操作，向 Core 回报事件。接管时核对旧 worker 已退出，并将现有 Guard ID、启停意图、已完成结果、配置及账本一次性转换到新执行流。旧会话和历史按原身份读取。</li>
+    <li><strong>统一入口。</strong> Pi 浮窗、常规与全屏状态栏、面板、<code>guard_manage</code>、Rex 和预览使用同一快照契约，移除从旧配置、操作回执和本地 phase 推断公开状态的路径。</li>
+    <li><strong>验证目标推进。</strong> 回放单次目标在多次停下后逐步达到判据，正常结束与失败均触发 worker。回放周期任务未完成时继续当前批、完成后休眠、到期后选择并开启下一项工作的完整路径。</li>
+    <li><strong>核对面板。</strong> 在 Guard 处理事件期间打开浮窗。核对事件、当前评估阶段和最终动作按顺序可见。监督受阻时，各入口从同一快照显示橙色 <code>! need_attention</code> 和具体原因。</li>
+    <li><strong>回放故障和竞态。</strong> 覆盖配置后启动、暂停与恢复、停止与重启、结束后启动新目标、用户中止、审批阻止派发、旧决定迟到、重复停止通知、计时恢复和未知投递。</li>
+  </ol>
+  <div class="split">
+    <article class="panel"><h3>建议先审阅的设计选择</h3><ul>
+      <li>Guard Core 放在主 Pi 会话，用每个 Guard 的串行队列集中管理持久状态；目标桥继续串行处理同一目标的多 Guard 投递。</li>
+      <li>保留五种公开状态，用同一快照携带暂停、停止及等待原因。监督受阻时发布 <code>need_attention</code>，所有状态入口显示统一的橙色警示。</li>
+    </ul></article>
+    <article class="panel"><h3>现状依据</h3><p>现有浮窗读取守护进程事件，主会话摘要读取配置与运行文件，系统回执依据操作结果和查看端缓存计算。截图中的状态分歧可以由这两组输入重现。</p>
+      <ul class="sources"><li><a href="../../../../../bin/guards/client.js">查看端与回执</a></li><li><a href="../../../../../bin/guards/daemon.js">守护进程</a></li><li><a href="../../../../../bin/guards/bridge.js">主会话桥</a></li><li><a href="../../../../../pi/GUARDS.md">Guard 行为说明</a></li></ul>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="wrap">本页描述拟议执行流。示例版本用于核对提交和回执的关系。</footer>
+</body>
+</html>
