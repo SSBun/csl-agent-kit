@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -58,12 +59,15 @@ function capturedPayloads(file) {
 function fakePi() {
   const handlers = new Map();
   const commands = new Map();
+  const tools = new Map();
   return {
     handlers,
     commands,
+    tools,
     api: {
       on: (name, handler) => handlers.set(name, handler),
       registerCommand: (name, command) => commands.set(name, command),
+      registerTool: (tool) => tools.set(tool.name, tool),
     },
   };
 }
@@ -75,7 +79,7 @@ function userTurn(prompt) {
 function fakeContext(cwd, entries = []) {
   return {
     cwd,
-    sessionManager: { buildContextEntries: () => entries, getSessionId: () => "context-hooks-session" },
+    sessionManager: { buildContextEntries: () => entries, getBranch: () => entries, getSessionId: () => "context-hooks-session" },
     ui: { notify() {} },
   };
 }
@@ -160,7 +164,6 @@ test("reports manual title dispatch failures without starting timeout polling", 
 test("formats Agent Hooks session prompts into Pi context", () => {
   const context = formatTriggerContext(
     [{ id: "global:directive-output", content: "Prefer concise reports." }],
-    [],
     [],
   );
   assert.match(context, /Agent Hooks global:directive-output/);
@@ -272,11 +275,30 @@ description: Verify this project.
 when_to_use: Use when verifying this project.
 ---
 `);
+  writeFileSync(join(projectSops, "swift-decoder.md"), `---
+name: swift-decoder
+description: Decode Swift models.
+when_to_use: Use when implementing MonitoredDecoder models.
+globs: ["**/*.swift"]
+---
+`);
+
+  writeFileSync(join(projectSops, "xcode-launch.md"), `---
+name: xcode-launch
+description: Diagnose app startup failures.
+when_to_use: Use when diagnosing Xcode macOS app launching and startup failures.
+---
+`);
+  const core = createRequire(import.meta.url)("../skills/meta/task-core-lib/shared/lib/task-core.js");
+  core.createTask(workspace, { id: "launch", title: "修复 macOS Xcode 启动问题", kind: "task", targets: ["T1: Xcode 应用可以启动。"] });
+  core.resumeTask(workspace, "launch");
+
   const previous = process.env.CSL_AGENT_KIT_HOME;
   process.env.CSL_AGENT_KIT_HOME = root;
-  const { api, handlers } = fakePi();
+  const { api, handlers, tools } = fakePi();
   const notifications = [];
-  const context = { ...fakeContext(workspace), ui: { notify: (message) => notifications.push(message) } };
+  const branch = [];
+  const context = { ...fakeContext(workspace, branch), ui: { notify: (message) => notifications.push(message) } };
   const hookConfig = join(root, "hooks", "config.json");
   const configure = (disabledHooks) => writeFileSync(hookConfig, JSON.stringify({
     schema: "agent-hooks.config/v1", disabledHooks: ["inner:refresh-tab-title", ...disabledHooks],
@@ -287,9 +309,10 @@ when_to_use: Use when verifying this project.
     await handlers.get("session_start")({ reason: "startup" }, context);
     const event = userTurn("verify this project");
     await handlers.get("before_agent_start")(event, context);
-    const { csl_prompt_context: candidates, csl_sops: summaries } = event.systemPromptOptions.sections;
+    const { csl_prompt_context: candidates } = event.systemPromptOptions.sections;
     assert.match(candidates, /Likely SOP Candidates For This Prompt\n- verify-project:/);
-    assert.match(summaries, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
+    assert.equal(event.systemPromptOptions.sections.csl_sops, undefined);
+
     const toolCall = { toolName: "edit", input: { path: "example.md" } };
     await handlers.get("tool_call")(toolCall, context);
     await handlers.get("tool_call")(toolCall, context);
@@ -297,11 +320,45 @@ when_to_use: Use when verifying this project.
 
     configure(["inner:sop-candidates"]);
     const disabled = userTurn(event.prompt);
+    disabled.systemPromptOptions.sections.csl_sops = "legacy table";
     await handlers.get("before_agent_start")(disabled, context);
     assert.equal(disabled.systemPromptOptions.sections.csl_prompt_context, undefined);
-    assert.equal(disabled.systemPromptOptions.sections.csl_sops, summaries);
+    assert.equal(disabled.systemPromptOptions.sections.csl_sops, undefined);
+    const legacy = { role: "system", content: "base", sections: { csl_sops: "legacy table", keep: "other section" }, timestamp: 1 };
+    const request = await handlers.get("context_with_system")({ messages: [legacy] }, context);
+    assert.deepEqual(request.messages[0].sections, { keep: "other section" });
+    assert.equal(legacy.sections.csl_sops, "legacy table");
+    const exact = await tools.get("sop_search").execute("search", { query: "verify-project" }, undefined, undefined, context);
+    assert.match(exact.content[0].text, /verify-project\.md/);
     await handlers.get("tool_call")(toolCall, context);
     assert.equal(notifications.length, 1);
+
+    const read = { toolCallId: "read", toolName: "read", input: { path: "Sources/User.swift" }, isError: false,
+      content: [{ type: "text", text: "let decoder = MonitoredDecoder()" }] };
+    assert.equal(await handlers.get("tool_result")(read, context), undefined);
+
+    configure([]);
+    await handlers.get("session_tree")({}, context);
+    const run = userTurn("continue");
+    await handlers.get("before_agent_start")(run, context);
+    const deliverUser = (content) => handlers.get("message_start")({ message: { role: "user", content } }, context);
+    deliverUser(run.prompt);
+    deliverUser(event.prompt);
+    const messages = [{ role: "system", content: "base prompt", timestamp: 1 }];
+    const queued = await handlers.get("context_with_system")({ messages }, context);
+    assert.equal(queued.messages.at(-1).sections.csl_prompt_context, candidates);
+    await handlers.get("tool_call")(toolCall, context);
+    assert.deepEqual(notifications, ["SOP reminder: verify-project", "SOP reminder: verify-project"]);
+    const fileResult = await handlers.get("tool_result")(read, context);
+    assert.match(fileResult.content.at(-1).text, /swift-decoder[\s\S]*file uses MonitoredDecoder/);
+    assert.equal(await handlers.get("tool_result")(read, context), undefined);
+
+    branch.push({ type: "custom", customType: "csl-task-focus", data: { taskId: "launch" } });
+    const search = tools.get("sop_search");
+    const fromTask = await search.execute("search-task", { useTask: true, onlyNew: true }, undefined, undefined, context);
+    assert.match(fromTask.content[0].text, /xcode-launch/);
+    const duplicate = await search.execute("search-task-again", { useTask: true, onlyNew: true }, undefined, undefined, context);
+    assert.equal(duplicate.content[0].text, "No new matching SOPs.");
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;

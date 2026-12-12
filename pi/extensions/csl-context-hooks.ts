@@ -5,19 +5,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext, SessionEntry } from "@earendil-works/pi-coding-agent";
 import { guardDelivery } from "../lib/guard-delivery.ts";
-
-interface SopSummary {
-	name: string;
-	when_to_use?: string;
-	globs?: string[];
-	source: string;
-	file: string;
-}
-
-interface SopCatalogModule {
-	loadSops(options?: { workspace?: string }): SopSummary[];
-}
-
+import { formatSopLine, registerSopDiscovery, SOP_CANDIDATES_HOOK_ID, type SopCandidate } from "../lib/sop-discovery.ts";
 
 interface TriggerPrompt {
 	id: string;
@@ -81,9 +69,6 @@ interface AgentHooksRuleEntry {
 const require = createRequire(import.meta.url);
 const baseDir = dirname(fileURLToPath(import.meta.url));
 const packageRoot = join(baseDir, "..", "..");
-const sopCatalog = require(
-	join(packageRoot, "skills", "meta", "agent-sops", "scripts", "sop-candidates.js"),
-) as SopCatalogModule;
 const agentHooks = require(
 	join(packageRoot, "skills", "meta", "agent-hooks", "scripts", "agent-hooks.js"),
 ) as AgentHooksModule;
@@ -106,7 +91,6 @@ const DESIGN_REMINDER = [
 const DEFAULT_SCRIPT_TIMEOUT = 10;
 const MAX_OUTPUT = 64 * 1024;
 const TITLE_HOOK_ID = "inner:refresh-tab-title";
-const SOP_CANDIDATES_HOOK_ID = "inner:sop-candidates";
 const CONTRACT_HOOK_ID = "inner:csl-agent-kit-contract";
 const PROMPT_CONTEXT_SECTION = "csl_prompt_context";
 const MAX_TITLE_CONTEXT = 12_000;
@@ -273,22 +257,14 @@ function watchTitleResult(requestId: string, ctx: { ui: { notify(message: string
 }
 
 export default function cslContextHooks(pi: ExtensionAPI) {
-	let sops: SopSummary[] = [];
+	const sopDiscovery = registerSopDiscovery(pi);
 	let sessionPrompts: TriggerPrompt[] = [];
 	let initialSubmissionDispatched = false;
 	let queuedPromptContexts: string[] | undefined;
 	let queuedBatchApplied = false;
-	let activeCandidates: SopSummary[] = [];
+	let activeCandidates: SopCandidate[] = [];
 	let toolReminderShown = false;
 	const pendingFileChanges = new Map<string, ChangedFile>();
-
-	const refresh = (workspace?: string) => {
-		try {
-			sops = sopCatalog.loadSops({ workspace });
-		} catch {
-			sops = [];
-		}
-	};
 
 	/**
 	 * Run Agent Hooks for `event` and return the prompts to inject.
@@ -320,7 +296,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		}, {
 			hookInputs: {
 				[TITLE_HOOK_ID]: { sessionContext },
-				[SOP_CANDIDATES_HOOK_ID]: { structuredCandidates: true },
+				[SOP_CANDIDATES_HOOK_ID]: { structuredCandidates: true, seen: sopDiscovery.startSubmission(prompt, ctx) },
 			},
 		});
 		const candidates = prompts.find(({ id }) => id === SOP_CANDIDATES_HOOK_ID);
@@ -328,12 +304,12 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		if (candidates) {
 			try {
 				const parsed: unknown = JSON.parse(candidates.content);
-				if (Array.isArray(parsed)) activeCandidates = parsed;
+				if (Array.isArray(parsed)) activeCandidates = sopDiscovery.acceptNew(parsed);
 			} catch {
 				// An incomplete script response provides no candidates.
 			}
 		}
-		return formatTriggerContext(prompts.filter(({ id }) => id !== SOP_CANDIDATES_HOOK_ID), [], activeCandidates);
+		return formatTriggerContext(prompts.filter(({ id }) => id !== SOP_CANDIDATES_HOOK_ID), activeCandidates);
 	}
 
 	/**
@@ -355,7 +331,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 
 	pi.on("session_start", async (event, ctx) => {
 		pendingFileChanges.clear();
-		refresh(ctx.cwd);
+		sopDiscovery.reset();
 		sessionPrompts = triggerPrompts("session-start", ctx.cwd, {
 			sessionId: ctx.sessionManager.getSessionId(),
 			nativeEvent: "session_start",
@@ -363,14 +339,17 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		}, { hookInputs: { [CONTRACT_HOOK_ID]: { deferTaskMode: true } } });
 	});
 
+	pi.on("session_tree", () => {
+		sopDiscovery.reset();
+		activeCandidates = [];
+	});
+
 	pi.on("session_compact", async (_event, ctx) => {
-		refresh(ctx.cwd);
 		// after-compact: side-effect scripts only
 		triggerScripts("after-compact", ctx.cwd);
 	});
 
 	pi.on("before_agent_start", async (event, ctx) => {
-		refresh(ctx.cwd);
 		const prompt = event.messageType === "user" ? event.prompt
 			: guardDelivery(event.message) && typeof event.message.content === "string" ? event.message.content : undefined;
 		activeCandidates = [];
@@ -379,8 +358,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		queuedBatchApplied = false;
 		initialSubmissionDispatched = prompt !== undefined;
 		const promptContext = prompt === undefined ? "" : submittedPromptContext(prompt, ctx, "before_agent_start");
-		const sessionContext = formatTriggerContext(sessionPrompts, [], []);
-		const sopContext = formatTriggerContext([], sops, []);
+		const sessionContext = formatTriggerContext(sessionPrompts, []);
 		const mode = sessionPrompts.some(({ id }) => id === CONTRACT_HOOK_ID)
 			? taskModePrompt({ workspace: ctx.cwd, host: "pi", sessionId: ctx.sessionManager.getSessionId() })
 			: "";
@@ -388,11 +366,11 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		// Pi persists a system patch only when a named section changes.
 		const { sections, forceSystemPrompt } = event.systemPromptOptions;
 		if (sessionContext) sections.csl_session_context = sessionContext;
-		if (sopContext) sections.csl_sops = sopContext;
+		delete sections.csl_sops;
 		if (mode) sections.csl_task_mode = mode;
 		if (promptContext) sections[PROMPT_CONTEXT_SECTION] = promptContext;
 		if (forceSystemPrompt !== undefined) {
-			const additions = [sessionContext, sopContext, mode, promptContext].filter(Boolean);
+			const additions = [sessionContext, mode, promptContext].filter(Boolean);
 			if (additions.length > 0) return { systemPrompt: [event.systemPrompt, ...additions].join("\n\n") };
 		}
 	});
@@ -414,10 +392,19 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 	});
 
 	pi.on("context_with_system", (event) => {
-		if (!queuedPromptContexts) return;
+		// Strip old catalog text from request history as well as the active prompt state.
+		const hasLegacyCatalog = event.messages.some((message) => message.role === "system" && message.sections && "csl_sops" in message.sections);
+		if (!hasLegacyCatalog && !queuedPromptContexts) return;
+		const messages = hasLegacyCatalog ? event.messages.map((message) => {
+			if (message.role !== "system" || !message.sections || !("csl_sops" in message.sections)) return message;
+			const sections = { ...message.sections };
+			delete sections.csl_sops;
+			return { ...message, sections };
+		}) : event.messages;
+		if (!queuedPromptContexts) return { messages };
 		queuedBatchApplied = true;
 		return {
-			messages: [...event.messages, {
+			messages: [...messages, {
 				role: "system",
 				content: "",
 				sections: { [PROMPT_CONTEXT_SECTION]: queuedPromptContexts.join("\n\n") || null },
@@ -488,9 +475,17 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		);
 		const designBlock = isDesignFetch && !hasReminder ? DESIGN_REMINDER : "";
 
-		if (!triggerBlock && !designBlock) return undefined;
+		const fileCandidates = event.toolName === "read" && !event.isError && typeof input.path === "string"
+			? sopDiscovery.fileCandidates(input.path, messageText(event.content), ctx) : [];
+		if (fileCandidates.length > 0) {
+			activeCandidates = fileCandidates;
+			toolReminderShown = false;
+		}
+		const sopBlock = formatTriggerContext([], fileCandidates);
+		const addendum = [designBlock, triggerBlock.trim(), sopBlock].filter(Boolean).join("\n\n");
+		if (!addendum) return undefined;
 		return {
-			content: [...event.content, { type: "text" as const, text: `${designBlock}${triggerBlock}`.trim() }],
+			content: [...event.content, { type: "text" as const, text: addendum }],
 		};
 	});
 
@@ -530,12 +525,8 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 	});
 }
 
-export function formatTriggerContext(
-	triggerPrompts: TriggerPrompt[],
-	sops: SopSummary[],
-	candidates: SopSummary[],
-): string {
-	if (triggerPrompts.length === 0 && sops.length === 0 && candidates.length === 0) return "";
+export function formatTriggerContext(triggerPrompts: TriggerPrompt[], candidates: SopCandidate[]): string {
+	if (triggerPrompts.length === 0 && candidates.length === 0) return "";
 
 	const sections = ["## CSL Agent Kit User Context"];
 	if (triggerPrompts.length > 0) {
@@ -545,22 +536,9 @@ export function formatTriggerContext(
 		);
 	}
 
-	if (sops.length > 0) {
-		sections.push(
-			"### Available SOPs",
-			...sops
-				.filter((sop) => sop.when_to_use)
-				.sort((a, b) => a.name.localeCompare(b.name))
-				.map(formatSopLine),
-			"Apply an SOP only when the task matches its name or when_to_use. Read the full SOP before following it and verify its completion criteria before final.",
-		);
-	}
-
 	if (candidates.length > 0) {
-		sections.push(
-			"### Likely SOP Candidates For This Prompt",
-			...candidates.map(formatSopLine),
-		);
+		sections.push("### Likely SOP Candidates For This Prompt", ...candidates.map(formatSopLine),
+			"Read the full applicable SOP before acting and check its completion criteria.");
 	}
 
 	return sections.join("\n");
@@ -568,9 +546,4 @@ export function formatTriggerContext(
 
 export function isDesignFetchTool(toolName: string): boolean {
 	return DESIGN_FETCH_TOOL.test(toolName);
-}
-
-function formatSopLine(sop: SopSummary): string {
-	const globs = sop.globs?.length ? ` [globs: ${sop.globs.join(", ")}]` : "";
-	return `- ${sop.name}: ${sop.when_to_use || "Missing when_to_use frontmatter."}${globs} (${sop.source}: ${sop.file})`;
 }

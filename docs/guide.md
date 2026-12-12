@@ -45,6 +45,8 @@ csl-agent-kit install --yes
 
 Codex 与 Claude Code 在 `SessionStart` 注入相关上下文。Pi 在原生 `session_start` 运行启动规则，并在后续轮次复用提示词区段。`/reload` 会重新加载这些规则，Task 确认偏好每轮重新读取。Cursor 当前不支持这套 Prompt 注入。内置 `inner:csl-agent-kit-contract` 默认启用，用于任务路由、目标对齐、验证等约定。Hook 可通过 Agent Hooks 管理，当前 CLI 子命令以其技能说明为准，不假设所有技能名称都有对应顶层 CLI 命令。
 
+Pi 按消息、任务和文件线索发现 SOP。`inner:sop-candidates` 控制自动候选及对应提醒，`sop_search` 可按需查询或分页浏览目录。Agent 应读取适用的 SOP 全文，并验证完成条件。
+
 Task 的计划、执行日志、验收证据和审查记录留在任务中。长期 Topic 保存共享规格。Topic 关联不代表执行授权，完成成员任务也不会自动归档 Topic。
 
 ## Pi 资源与命令

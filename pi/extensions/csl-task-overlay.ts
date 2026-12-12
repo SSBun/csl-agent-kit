@@ -26,6 +26,7 @@ import { pathToFileURL } from "node:url";
 import type { ExtensionAPI, Theme } from "@earendil-works/pi-coding-agent";
 import { Container, getCapabilities, hyperlink, Text, truncateToWidth, visibleWidth, type TUI } from "@earendil-works/pi-tui";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT, type PanelContent } from "../lib/panel.ts";
+import { TASK_FOCUS_ENTRY_TYPE, restoreFocusedTask } from "../lib/task-focus.ts";
 
 const require = createRequire(import.meta.url);
 // Reload the complete Task dependency group, not just the panel's direct module.
@@ -103,7 +104,6 @@ function renderTopicLines(rows: TopicRow[], linkTitles: boolean, theme: Theme, c
 }
 
 const WIDGET_KEY = "csl-tasks";
-const FOCUS_ENTRY_TYPE = "csl-task-focus";
 const TASK_INDEX = "tasks.md";
 const REFRESH_INTERVAL_MS = 5_000;
 
@@ -471,17 +471,6 @@ interface FocusEntryData {
 	taskId: string | null;
 }
 
-/** Read the latest focus entry on the active session branch. */
-function restoreFocusedTask(entries: readonly unknown[]): string | undefined {
-	for (let index = entries.length - 1; index >= 0; index--) {
-		const entry = entries[index] as { type?: unknown; customType?: unknown; data?: unknown };
-		if (entry.type !== "custom" || entry.customType !== FOCUS_ENTRY_TYPE) continue;
-		const taskId = (entry.data as { taskId?: unknown } | undefined)?.taskId;
-		return typeof taskId === "string" && TASK_ID.test(taskId) ? taskId : undefined;
-	}
-	return undefined;
-}
-
 export default function cslTaskOverlay(pi: ExtensionAPI): void {
 	let refreshTimer: ReturnType<typeof setInterval> | undefined;
 	const refreshState: RefreshState = { publish: content => pi.events.emit(PANEL_SECTION_EVENT, { id: "tasks", content }) };
@@ -499,7 +488,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI): void {
 
 	const setFocusedTask = (taskId: string | undefined, ctx: RefreshCtx) => {
 		refreshState.focusedTaskId = taskId;
-		pi.appendEntry<FocusEntryData>(FOCUS_ENTRY_TYPE, { taskId: taskId ?? null });
+		pi.appendEntry<FocusEntryData>(TASK_FOCUS_ENTRY_TYPE, { taskId: taskId ?? null });
 		refresh(ctx, refreshState);
 	};
 
