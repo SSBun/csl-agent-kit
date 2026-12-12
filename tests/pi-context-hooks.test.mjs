@@ -261,7 +261,7 @@ Queued request guidance.
   }
 });
 
-test("loads project SOPs from the active Pi workspace", async () => {
+test("routes project SOP candidates and tool reminders through the built-in hook", async () => {
   const root = createFixture();
   const workspace = join(root, "workspace");
   const projectSops = join(workspace, ".csl-agent-kit", "sops");
@@ -272,18 +272,36 @@ description: Verify this project.
 when_to_use: Use when verifying this project.
 ---
 `);
-
   const previous = process.env.CSL_AGENT_KIT_HOME;
   process.env.CSL_AGENT_KIT_HOME = root;
   const { api, handlers } = fakePi();
-  const context = fakeContext(workspace);
+  const notifications = [];
+  const context = { ...fakeContext(workspace), ui: { notify: (message) => notifications.push(message) } };
+  const hookConfig = join(root, "hooks", "config.json");
+  const configure = (disabledHooks) => writeFileSync(hookConfig, JSON.stringify({
+    schema: "agent-hooks.config/v1", disabledHooks: ["inner:refresh-tab-title", ...disabledHooks],
+  }));
+  configure([]);
   try {
     cslContextHooks(api);
-    await handlers.get("session_start")({}, context);
+    await handlers.get("session_start")({ reason: "startup" }, context);
     const event = userTurn("verify this project");
     await handlers.get("before_agent_start")(event, context);
-    assert.match(event.systemPromptOptions.sections.csl_prompt_context, /verify-project/);
-    assert.match(event.systemPromptOptions.sections.csl_sops, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
+    const { csl_prompt_context: candidates, csl_sops: summaries } = event.systemPromptOptions.sections;
+    assert.match(candidates, /Likely SOP Candidates For This Prompt\n- verify-project:/);
+    assert.match(summaries, /\(project: .*\.csl-agent-kit\/sops\/verify-project\.md\)/);
+    const toolCall = { toolName: "edit", input: { path: "example.md" } };
+    await handlers.get("tool_call")(toolCall, context);
+    await handlers.get("tool_call")(toolCall, context);
+    assert.deepEqual(notifications, ["SOP reminder: verify-project"]);
+
+    configure(["inner:sop-candidates"]);
+    const disabled = userTurn(event.prompt);
+    await handlers.get("before_agent_start")(disabled, context);
+    assert.equal(disabled.systemPromptOptions.sections.csl_prompt_context, undefined);
+    assert.equal(disabled.systemPromptOptions.sections.csl_sops, summaries);
+    await handlers.get("tool_call")(toolCall, context);
+    assert.equal(notifications.length, 1);
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;

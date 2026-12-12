@@ -12,11 +12,9 @@ interface SopSummary {
 	globs?: string[];
 	source: string;
 	file: string;
-	score?: number;
 }
 
-interface SopCandidateModule {
-	findCandidates(prompt: string, sops?: SopSummary[]): SopSummary[];
+interface SopCatalogModule {
 	loadSops(options?: { workspace?: string }): SopSummary[];
 }
 
@@ -83,9 +81,9 @@ interface AgentHooksRuleEntry {
 const require = createRequire(import.meta.url);
 const baseDir = dirname(fileURLToPath(import.meta.url));
 const packageRoot = join(baseDir, "..", "..");
-const candidateModule = require(
+const sopCatalog = require(
 	join(packageRoot, "skills", "meta", "agent-sops", "scripts", "sop-candidates.js"),
-) as SopCandidateModule;
+) as SopCatalogModule;
 const agentHooks = require(
 	join(packageRoot, "skills", "meta", "agent-hooks", "scripts", "agent-hooks.js"),
 ) as AgentHooksModule;
@@ -108,6 +106,7 @@ const DESIGN_REMINDER = [
 const DEFAULT_SCRIPT_TIMEOUT = 10;
 const MAX_OUTPUT = 64 * 1024;
 const TITLE_HOOK_ID = "inner:refresh-tab-title";
+const SOP_CANDIDATES_HOOK_ID = "inner:sop-candidates";
 const CONTRACT_HOOK_ID = "inner:csl-agent-kit-contract";
 const PROMPT_CONTEXT_SECTION = "csl_prompt_context";
 const MAX_TITLE_CONTEXT = 12_000;
@@ -285,7 +284,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 
 	const refresh = (workspace?: string) => {
 		try {
-			sops = candidateModule.loadSops({ workspace });
+			sops = sopCatalog.loadSops({ workspace });
 		} catch {
 			sops = [];
 		}
@@ -312,19 +311,29 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 	}
 
 	function submittedPromptContext(prompt: string, ctx: ExtensionContext, nativeEvent: string): string {
-		try {
-			activeCandidates = candidateModule.findCandidates(prompt, sops);
-		} catch {
-			activeCandidates = [];
-		}
 		toolReminderShown = false;
 		const sessionContext = buildTitleContext(ctx.sessionManager.buildContextEntries(), prompt);
 		const prompts = triggerPrompts("prompt-submit", ctx.cwd, {
 			prompt,
 			sessionId: ctx.sessionManager.getSessionId(),
 			nativeEvent,
-		}, { hookInputs: { [TITLE_HOOK_ID]: { sessionContext } } });
-		return formatTriggerContext(prompts, [], activeCandidates);
+		}, {
+			hookInputs: {
+				[TITLE_HOOK_ID]: { sessionContext },
+				[SOP_CANDIDATES_HOOK_ID]: { structuredCandidates: true },
+			},
+		});
+		const candidates = prompts.find(({ id }) => id === SOP_CANDIDATES_HOOK_ID);
+		activeCandidates = [];
+		if (candidates) {
+			try {
+				const parsed: unknown = JSON.parse(candidates.content);
+				if (Array.isArray(parsed)) activeCandidates = parsed;
+			} catch {
+				// An incomplete script response provides no candidates.
+			}
+		}
+		return formatTriggerContext(prompts.filter(({ id }) => id !== SOP_CANDIDATES_HOOK_ID), [], activeCandidates);
 	}
 
 	/**
