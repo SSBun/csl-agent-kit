@@ -2,7 +2,11 @@
 
 - [显示 Guard 聊天消息的处理进度](tasks/show-guard-chat-response-progress.md) — Blocked (2026-12-12 13:48)
 
+- [拆分 Pi 的会话启动与消息提交 Hook](tasks/separate-pi-session-start-and-prompt-submit.md) — Blocked (2026-12-12 12:29)
+
 - [将新版 Guard 浮窗接入正式 Pi 入口](tasks/promote-guard-overlay-design.md) — Completed (2026-12-12 11:54)
+
+- [修复 Hook 单元测试的既有失败](tasks/fix-agent-hooks-unit-test-regressions.md) — Completed (2026-12-12 11:06)
 
 - [在 Pi 浮窗预览新 Guard 执行流程](tasks/preview-guard-goal-execution.md) — Completed (2026-12-12 11:01)
 
