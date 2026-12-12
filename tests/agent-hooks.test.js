@@ -631,12 +631,13 @@ test("inner scope injects built-in, user, and project agent-rules.md in order", 
   }
 });
 
-test("inner CSL Agent Kit contract injects on supported session starts", { concurrency: false }, () => {
+test("inner CSL Agent Kit contract injects on supported session starts", { concurrency: false }, async (t) => {
   const data = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hooks-csl-contract-"));
   const previous = process.env.CSL_AGENT_KIT_HOME;
   process.env.CSL_AGENT_KIT_HOME = data;
   const io = { log() {}, error() {} };
   try {
+    const prompts = new Map();
     for (const host of ["codex", "claude-code", "pi"]) {
       const payload = agentHooks.createEvent({ event: "session-start", host, workspace: data });
       const result = agentHooks.runEvent(payload, { host, workspace: data });
@@ -654,18 +655,49 @@ test("inner CSL Agent Kit contract injects on supported session starts", { concu
       assert.match(prompt.content, /Use `task-plan` when the current outcome is an implementation-ready plan/);
       assert.match(prompt.content, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);
       assert.match(prompt.content, /Complexity, step count, or file count alone does not make a Queue/);
-      assert.match(prompt.content, /activate and focus its owning record before task-direct exploration or requested deliverable changes/);
-      assert.match(prompt.content, /Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution/);
-      assert.match(prompt.content, /Only the main interaction owner handles user-facing alignment and independent safety gates/);
-      assert.match(prompt.content, /Do not repeat confirmation when the previously displayed Target has recoverable user acceptance/);
-      assert.match(prompt.content, /Delegated work covered by the current aligned Plan inherits its bounded scope/);
-      assert.match(prompt.content, /After Task Target alignment, establish sufficient task-relevant Context/);
-      assert.match(prompt.content, /apply every relevant Lesson/);
-      assert.match(prompt.content, /Implement the minimum solution/);
+      assert.match(prompt.content, /follow the \[shared memory protocol\]/);
+      assert.match(prompt.content, /Read Task Entry Guidance/);
+      assert.match(prompt.content, /Read Task Engineering Guidance/);
+      assert.match(prompt.content, /Read Task Completion Guidance/);
       assert.doesNotMatch(prompt.content, /Task Target Alignment Protocol/);
       assert.doesNotMatch(prompt.content, /task_focus/);
       assert.doesNotMatch(prompt.content, /\$(?:task|task-plan|task-queue|task-context|task-lessons)/);
+      prompts.set(host, prompt.content);
     }
+
+    const presentationLink = "../../task-core-lib/shared/protocols/task-target-presentation.md";
+    const presentationPath = path.resolve(__dirname, "../skills/meta/agent-hooks/references", presentationLink);
+    const presentation = fs.readFileSync(presentationPath, "utf8");
+
+    await t.test("P0: Task Target uses the shared confirmation format", () => {
+      for (const [host, content] of prompts) {
+        assert.ok(content.includes(`read and follow [Target Presentation](${presentationLink})`), host);
+        assert.match(content, /fixed `Task Target` title and localized Outcome, Done when, and Boundaries when needed/, host);
+      }
+      const markdownFallback = presentation.match(/^```markdown\n([\s\S]*?)^```$/m)?.[1].trimEnd();
+      assert.equal(markdownFallback, [
+        "**Task Target**",
+        "",
+        "- **Outcome**: <intended user-visible or system result>",
+        "- **Done when**:",
+        "  - <observable completion condition>",
+        "- **Boundaries**: <material scope boundary>",
+      ].join("\n"));
+      assert.match(presentation, /Outcome and Done when are required\. Include Boundaries only when omission could mislead/);
+      assert.match(presentation, /in Pi use `render_ansi`/);
+      assert.match(presentation, /pink `#FF78A5` .* for title\/labels, cyan `#73E1D2` .* for each bullet, and default foreground for text/);
+      assert.match(presentation, /use the Markdown fallback without raw ANSI/);
+    });
+
+    await t.test("P0: ordinary Task Target confirmation omits internal explanations", () => {
+      for (const [host, content] of prompts) {
+        assert.match(content, /An ordinary confirmation reply contains only the structured Target and one short question\./, host);
+        assert.match(content, /Do not explain why Task Target confirmation is required unless the user explicitly asks\./, host);
+        assert.match(content, /Do not append workflow, mode, rule-source or protocol explanations to a confirmation request\./, host);
+      }
+      assert.match(presentation, /For ordinary L2 confirmation, output the complete Target and one short neutral question/);
+      assert.match(presentation, /Omit internal guard levels, action\/reason codes, mode and bookkeeping explanations, rule sources, protocol text, and Skill paths unless the user explicitly asks about them/);
+    });
 
     assert.equal(agentHooks.runCli(["disable", "inner:csl-agent-kit-contract"], io), 0);
     const payload = agentHooks.createEvent({ event: "session-start", host: "pi", workspace: data });
