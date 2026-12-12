@@ -1,0 +1,28 @@
+{
+  "sdk": "1.10.0",
+  "checks": [
+    "The first frame after Enter shows the processing indicator",
+    "The input area shows progress throughout interpretation",
+    "Reopening keeps the in-flight interpretation indicator",
+    "Reopening during daemon reasoning restores the thinking indicator",
+    "Tool execution stage appears while the tool waits for its result",
+    "Processing status stays above the bottom border at 60 columns and 28 rows",
+    "Collapsed process cards retain tool and assistant headers without expanded content",
+    "Ctrl+D reveals the public intermediate text and tool details",
+    "Reply streaming updates the progress indicator",
+    "The reply indicator clears after settlement",
+    "Progress never exposes model reasoning text",
+    "Persisted history keeps compact headers and final reply",
+    "The configuration proposal replaces the processing indicator",
+    "Configuration still requires confirmation",
+    "The overlay displays the daemon queue independently of the local submission",
+    "The queue indicator survives closing and reopening the overlay",
+    "The queued input changes to a model turn without another submission",
+    "A failed model turn clears progress and leaves a visible error",
+    "The isolated preview shares compact headers and keeps status visible with truncated tool names",
+    "The preview also expands the public sample details"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "passed"
+}

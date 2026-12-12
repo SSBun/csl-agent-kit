@@ -1,6 +1,14 @@
 # 任务索引
 
+- [显示 Guard 聊天消息的处理进度](tasks/show-guard-chat-response-progress.md) — Blocked (2026-12-12 13:48)
+
+- [将新版 Guard 浮窗接入正式 Pi 入口](tasks/promote-guard-overlay-design.md) — Completed (2026-12-12 11:54)
+
+- [在 Pi 浮窗预览新 Guard 执行流程](tasks/preview-guard-goal-execution.md) — Completed (2026-12-12 11:01)
+
 - [统一 Guard 会话与 TUI 的状态来源](tasks/unify-guard-session-state.md) — Blocked (2026-12-12 11:33)
+
+- [让 Guard 浮窗以 Goal 和当前推进状态为中心](tasks/adapt-guard-overlay-to-goal-mode.md) — Completed (2026-12-12 00:07)
 
 - [让 Guard 持有 Goal 并持续指导主 Agent](tasks/persist-guard-goal-until-complete-or-stopped.md) — Blocked (2026-12-11 23:52)
 
@@ -11,6 +19,12 @@
 - [让 Guard 直接下达任务指令并在主会话标出来源](tasks/dispatch-guard-instructions-with-source-indicator.md) — Blocked (2026-12-11 22:25)
 
 - [在隔离 Pi 主会话演示 Guard 直接下达任务指令](tasks/demonstrate-guard-delegated-instruction.md) — Completed (2026-12-11 18:18)
+
+- [关闭 Guard 浮窗后继续处理已提交的聊天回合](tasks/keep-guard-turn-on-overlay-close.md) — Blocked (2026-12-11 17:14)
+
+- [将当前 Guard 预览的界面与交互同步到真实浮窗](tasks/sync-live-guard-with-preview.md) — Blocked (2026-12-11 15:53)
+
+- [查明新开 Guard 浮窗与预览的差异](tasks/diagnose-guard-preview-parity.md) — Completed (2026-12-11 14:52)
 
 - [修复 Guard 对阻塞任务的重试和无进展停机](tasks/fix-guard-blocked-retry.md) — Blocked (2026-12-11 14:48)
 
@@ -24,11 +38,21 @@
 
 - [支持在一句 Guard 聊天中恢复监督并派发指令](tasks/guard-combined-chat-instructions.md) — Blocked (2026-12-11 11:25)
 
+- [移除底部 Guard 行里的长报告](tasks/trim-guard-panel-report.md) — Completed (2026-12-11 10:55)
+
 - [将 Guard 创建提示改为英文并设置全局语言默认值](tasks/default-guard-and-built-ins-to-english.md) — Completed (2026-12-11 10:29)
+
+- [调整 Guard 预览的用户与助手前缀图标颜色](tasks/brighten-guard-preview-message-icons.md) — Completed (2026-12-10 18:17)
+
+- [让 Guard 浮窗默认聚焦用户输入和最终回复](tasks/collapse-guard-chat-details.md) — Completed (2026-12-10 17:18)
 
 - [从 Guard 浮窗一次清理旧投递](tasks/clean-guard-deliveries.md) — Blocked (2026-12-10 17:11)
 
+- [简化 Guard 状态、控制与投递恢复](tasks/simplify-guard-status-and-controls.md) — Blocked (2026-12-10 18:41)
+
 - [补齐 Guard 配置提示并支持通过聊天启动监督](tasks/start-guard-supervision-from-message.md) — Blocked (2026-12-10 15:43)
+
+- [修复真实 Guard 消息块和颜色与预览不一致](tasks/fix-guard-message-rendering.md) — Blocked (2026-12-10 15:24)
 
 - [提交 Guard 界面优化及配套改动](tasks/commit-guard-ui-optimization.md) — Completed (2026-12-10 14:41)
 

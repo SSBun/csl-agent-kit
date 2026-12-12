@@ -1,0 +1,11 @@
+{
+  "sdk": "1.10.0",
+  "checks": [
+    "Only the user-title pending tag appears during interpretation",
+    "Reopening during the accepted model turn shows no response progress",
+    "Folding removes tool headers with their details"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "reproduced"
+}

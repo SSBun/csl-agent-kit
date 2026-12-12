@@ -1,0 +1,131 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "adapt-guard-overlay-to-goal-mode",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/adapt-guard-overlay-to-goal-mode/evidence/live-observations.json",
+      "sha256": "a7384e4c6754e9d61d2bb0ab37d3cac09e3c056068066aa98ddb62c70a64fa38",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/adapt-guard-overlay-to-goal-mode/evidence/observe-live.mjs",
+      "sha256": "0a59565df1eafcde6e9bcb8ca10b03cc2023b8f5bfe013f7c8c66d97d79aa1e6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/adapt-guard-overlay-to-goal-mode/evidence/observe-preview.mjs",
+      "sha256": "033669928cffaebb42d08b84cdf7f17dd0ef5781390bbb23297aa96b65561a97",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/adapt-guard-overlay-to-goal-mode/evidence/preview-observations.json",
+      "sha256": "134d955a90a41cd664e916fd72cb0ce6089d0d782ea2fe2cb71333c003d25f7b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "fa875e4c7760630fdd81d88352110d0206bd5fa167f40cd6386c542f413e19ff",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dc6823d084965a48adc039becbc3444a318823c4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dc6823d084965a48adc039becbc3444a318823c4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "85d4d524436aa5c9456d0d0333129be543b6fc861c5a9b06b1029fbb206f9c01",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d1a346c8b70372d0078665223e424e1932acbff0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d1a346c8b70372d0078665223e424e1932acbff0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "e02ff9fa995e58b3ec0f22f46546a26b08652fa8b305c7976ecb3e6f344355dd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a53c39133dd60510f462349a06b1e16f6ad5825"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a53c39133dd60510f462349a06b1e16f6ad5825",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "4f21b94c1a87c426e229e6760b7dfae4253ad9dd8cef5f2a7a57d8c1d649d947",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "be810e5736ac3a088222895f6c4f1c2e5288c947a1cfe154579f56f864f2bcd5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-overlay.ts",
+      "sha256": "70a1c7561e2879999e03e384d129e2ec4fde1f6874dfdd9ff2b0bf4e08f30a5b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}
