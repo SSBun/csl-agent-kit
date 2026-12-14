@@ -30,9 +30,9 @@ Une boîte à outils personnelle pour Claude Code, Codex, Cursor et Pi. Utilisez
 Après l’installation, décrivez le travail à effectuer à un agent qui prend en charge les compétences, ou appelez une compétence par son nom.
 
 ```text
-Utilise repo-map pour trouver les points d’entrée, les modules principaux et les relations d’appel de ce dépôt.
-Utilise bug-fix pour trouver et corriger la cause de cette exception.
 Utilise task-plan pour préparer la mise en œuvre de ce changement. Laisse le code du produit intact pour le moment.
+Utilise task-review pour examiner mes modifications et signaler les problèmes sans modifier les fichiers.
+Utilise agent-rules pour afficher les règles applicables à ce projet.
 ```
 
 Ces requêtes sont des exemples. L’hôte et le modèle génèrent les réponses. La sortie de l’aide de la CLI ci-dessous omet les couleurs et l’avis de mise à jour.
@@ -89,43 +89,63 @@ Installez le plugin Claude Code depuis le catalogue de plugins de cet hôte.
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-Pour installer uniquement les compétences, utilisez la [CLI Agent Skills](https://skills.sh/) autonome.
+**Version** · Après la séparation, le paquet principal contiendra 16 compétences. La branche actuelle inclut encore les compétences de développement et spécialisées et utilise `task` et `topic`.
 
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-Remplacez `-a codex` par l’option de votre hôte, par exemple `-a cursor`. Cette méthode installe uniquement les compétences. Pour les hooks et les extensions Pi, installez le plugin complet séparément. Conservez une seule copie de chaque compétence pour éviter de charger la mauvaise version. Le [guide de configuration](../../../docs/guide.md#安装选项) détaille les autres options.
+Les compétences de base fonctionnent sans CSL Skills. Pour ajouter des compétences de développement ou spécialisées, suivez les instructions de ce dépôt. Son programme d’installation nécessite Node.js 22.18 ou version ultérieure et, pour Pi, la CLI de Pi. [Guide d’installation (en chinois)](../../guide.md#源码检出与技能安装)
 
 ## Cas d’usage
 
 | Situation | Fonctionnalités | Résultat |
 | --- | --- | --- |
-| Découvrir un dépôt ou diagnostiquer une panne | `repo-map`, `bug-fix`, `git-conflict` | Partez des points d’entrée, des appels et des traces d’erreur pour comprendre le code ou corriger le problème. |
-| Interrompre le travail et le reprendre plus tard | `task`, `task-plan`, `task-queue` | Conservez les objectifs, l’avancement, les preuves et les notes de reprise dans les dossiers de tâches. |
+| Planifier une modification | `task-plan`, `task-grill` | Définissez le résultat attendu et réglez les questions en suspens avant de modifier le code. |
+| Exécuter des tâches | `task`, `task-queue` | Traitez une tâche ou plusieurs dans l’ordre et enregistrez votre progression pour reprendre plus tard. |
 | Appliquer des exigences communes à plusieurs tâches | `topic`, `agent-rules`, `agent-sops` | Maintenez des spécifications durables, des règles persistantes et des procédures adaptées à chaque situation. |
-| Réutiliser les connaissances entre les tâches | `agent-memory` | Lisez les connaissances actuelles dans les fichiers Markdown utilisateur et projet. Pi peut les maintenir en arrière-plan. |
-| Vérifier et livrer des compétences | `task-review`, `skill-quality`, `commit-guard` | Examinez les résultats, effectuez des contrôles déterministes sur les paquets et empêchez les notes de revue temporaires d’entrer dans les commits. |
+| Examiner des modifications | `task-review`, `skill-quality` | Obtenez un rapport sans modifier les fichiers. Vérifiez séparément les paquets de compétences avec `skill-quality`. |
 
 Le processus prend en charge la planification, la réalisation d’un résultat et la coordination de plusieurs résultats. Le mode de confirmation par défaut affiche l’objectif avant une mise en œuvre substantielle. SOLO réduit les confirmations répétées dans le périmètre autorisé par l’utilisateur. La revue dépend du risque. Les travaux complexes ou à risque élevé exigent une revue indépendante et un hôte capable de lancer des sous-agents.
 
+## Session Guard · Superviser un export CSV dans Pi
+
+> **Version** · Cette section présente la prochaine version. Pour la version actuelle, consultez [Guide Session Guard (en chinois)](../../../pi/GUARDS.md) · `/guard create` · `/guard chat`
+
+Chargez l’extension Guard de CSL Agent Kit dans Pi et ouvrez le panneau avec `/guard`. Pour le premier Guard, appuyez sur Entrée pour accepter le nom `supervisor`, puis décrivez votre objectif dans la conversation.
+
+> Supervise l’export CSV. Vérifie que les noms des colonnes correspondent à la liste convenue et qu’une valeur contenant une virgule reste dans une seule colonne. Demande mon accord avant de publier.
+
+Confirmez les critères et lancez `/start` dans le panneau. Avec `/check`, consultez le dernier résultat sans envoyer de consigne. Si une autorisation est requise, revenez à la session principale pour décider.
+
+![Un contrôle CSV sur deux est validé et l’agent vérifie le fichier produit](../../assets/guard-preview.png)
+
+*Aperçu de l’interface avec des données simulées. Les noms des colonnes correspondent. Il reste à vérifier la valeur contenant une virgule sur un exemple.*
+
+<details>
+<summary>Comment Guard vérifie les résultats et gère les interruptions</summary>
+
+À la fin du tour de l’agent principal ou à l’heure prévue, Guard examine les résultats visibles. Si l’agent principal est disponible, Guard peut lui demander de passer à l’étape autorisée suivante. L’agent principal effectue le travail.
+
+Chaque critère exige une preuve. Un rapport d’avancement seul ne suffit pas. Guard peut réessayer après une panne temporaire. Il attend les autorisations requises et ne renvoie pas automatiquement une consigne si sa réception est incertaine.
+
+![Simulation des résultats des outils, d’une demande d’autorisation, d’erreurs et d’une nouvelle tentative](../../assets/guard-activity.png)
+
+*Événements simulés dans `/guard-preview`. L’aperçu n’exécute aucun des outils affichés.*
+
+</details>
+
+Le panneau Pi fonctionne sans Rex. Seule une fenêtre de terminal distincte nécessite Rex. La supervision s’arrête à la fermeture de la session principale. [Guide Session Guard (en chinois)](../../../pi/GUARDS.md)
+
 ## Catalogue des compétences
 
-Les compétences partagées suivent le standard ouvert [Agent Skills](https://agentskills.io). L’hôte découvre les compétences actives dans les fichiers `SKILL.md` des répertoires terminaux sous [skills](../../../skills/). La commande d’appel dépend de l’hôte.
+Après la séparation, le paquet principal contiendra 16 compétences. La branche actuelle inclut encore les compétences de développement et spécialisées et utilise `task` et `topic`. [Compétences actuelles](../../../skills/)
 
 | Catégorie | Compétences |
 | --- | --- |
-| Compréhension et explications | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
-| Développement et collaboration | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
-| Tâches et thèmes | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| Règles et données | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Graphisme et design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
-| Processus internes | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Ces compétences nécessitent les outils, les comptes et les autorisations de Zhihu. |
+| Tâches et sujets | [task](../../../skills/meta/task/SKILL.md), `task-execute`, [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), `task-topic` |
+| Outils de l’agent | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| Utilitaires | [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
 
-`code-inline-review` ajoute des notes de revue temporaires au code source uniquement sur demande. `archive` conserve une plage sélectionnée de messages visibles dans la session Pi en cours. `deliberate`, `adversarial-review`, `analyze-project`, `release` et `zhihu` figurent dans les [archives](../../../deprecated/README.md). Les versions archivées de `deliberate` et `adversarial-review` restent à intégrer à `main`. La compétence habituelle `task-review` reste disponible.
+**Version** · Cette section présente la prochaine version. Pour la version actuelle, consultez [Compétences actuelles](../../../skills/)
 
-La compétence distincte `task-execute` et le nom `task-topic` nécessitent une copie qui inclut la mise à jour du processus de gestion des tâches. Le catalogue pointe vers les entrées actuelles sur `main`.
+[CSL Skills](https://github.com/SSBun/csl-skills#readme) propose 14 compétences à installer séparément, dont `repo-map`, `bug-fix` et `git-conflict`. Le hook de commit intégré a été supprimé. Vous pouvez toujours lancer `commit-guard` manuellement depuis cette collection. **Dépôt privé accessible sur autorisation**.
 
 ## Réglages courants
 
@@ -140,18 +160,16 @@ Une fois les extensions chargées dans Pi, utilisez les commandes suivantes.
 
 `/csl-settings` règle le modèle de revue, son niveau de raisonnement et la préférence de confirmation des tâches. Le modèle de revue et le niveau de raisonnement héritent par défaut des réglages de la session parente. `solo` enregistre la préférence du projet courant. `inherit` supprime le réglage propre au projet. Ces commandes Pi nécessitent les extensions.
 
-Pour utiliser Session Guard, chargez l’extension Guard de CSL Agent Kit dans Pi. `/guard create` lance un Guard avec son propre démon, sa session et son minuteur. `/guard` ouvre le sélecteur. Les Guards partagent un panneau avec les tâches et les thèmes. La première version affiche le terminal dans Rex. Consultez le [guide Session Guard](../../../pi/GUARDS.md) pour l’usage, le cycle de vie et les limites de prise en charge.
-
 Le répertoire de données utilisateur est `~/.csl-agent-kit/` par défaut. Vous pouvez le définir avec `CSL_AGENT_KIT_HOME`. Les données de projet sont destinées à `.csl-agent-kit/`. Avant de déplacer les données d’un ancien espace de travail, vérifiez la prise en charge par les composants de lecture et d’écriture installés, puis lancez une migration explicite avec `agent-migration`. Les anciens formats Memory restent en lecture seule et nécessitent une mise à niveau explicite. Memory n’importe pas automatiquement les anciens Context/Lessons et ne crée pas de sauvegardes historiques.
 
 Consultez le [guide de configuration](../../../docs/guide.md), la [spécification de stockage](../../../docs/storage.md) et la [documentation Memory](../../../docs/memory.md).
 
 ## Prise en charge et limites
 
-- Cette boîte à outils personnelle propose des compétences génériques et des processus internes. Choisissez les compétences adaptées à votre travail.
+- `archive` enregistre les messages sélectionnés de la session Pi en cours. `agent-guard` nécessite l’extension Guard de Pi.
 - L’injection de contexte, les commandes et les outils varient selon l’hôte. Pi prend en charge la maintenance de la mémoire de session en arrière-plan.
 - Après une mise à jour, rechargez l’hôte selon ses instructions. Une session déjà ouverte peut continuer à utiliser des compétences ou extensions en cache.
-- Les modèles, la génération d’images, les plateformes de design et les processus internes peuvent nécessiter des identifiants, des services ou des quotas distincts. L’installation ne confère pas ces accès.
+- Les modèles et services externes peuvent nécessiter des identifiants ou des quotas distincts. L’installation ne donne aucun droit d’accès.
 - Le sélecteur de langue s’applique au README du projet. Les langues disponibles pour l’interface et les documents de référence peuvent varier.
 - Le dépôt contient une [image de partage](../../../docs/assets/social-preview.png) et son [SVG modifiable](../../../docs/assets/social-preview.svg). Le dépôt GitHub utilise encore son aperçu de partage par défaut.
 

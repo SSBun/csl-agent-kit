@@ -4,6 +4,16 @@
 
 本文补充安装选项、规范入口和 Pi 常用功能。具体技能行为以对应 `SKILL.md` 为准，持久数据位置以[统一存储规范](storage.md)和实际读写方为准。
 
+## 源码检出与技能安装
+
+> 以下是拆分后的安装方式预览。当前分支仍随包提供开发和领域技能，无需额外安装。独立的 CSL Skills 仓库需要访问权限。
+
+本仓库的 `skills/meta/` 是随包分发的普通目录，保留 Task、Agent、archive、skill-quality、任务共享库及内置 SOP。源码检出不需要 Git 子模块。核心扩展与 Hooks 直接读取本包资源，无需独立的 CSL Skills 仓库。
+
+`dev/` 和 `domain/` 的 14 个非核心 Skill 在独立的 `csl-skills` 仓库维护。需要它们时，在该仓库执行 `npm ci` 和 `npm run install:skills`。默认安装到 Pi；用 `-- --target agents` 选择 Codex／Cursor，用 `-- --target claude` 选择 Claude Code。两个项目分别安装和更新。
+
+内置 `inner:code-inline-review-commit` Hook 及其专用薄入口已移除。独立的 `commit-guard` Skill 仍可手动使用。
+
 ## 安装选项
 
 ```bash

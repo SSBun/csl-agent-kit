@@ -30,9 +30,9 @@
 安裝後，在支援技能呼叫的 Agent 中直接描述要完成的工作，或明確呼叫技能。
 
 ```text
-請使用 repo-map，幫我找到這個儲存庫的入口、核心模組和呼叫關係。
-請使用 bug-fix，找出這個例外狀況的原因並修正。
 請使用 task-plan，為這項需求擬定實作計畫，先別修改產品程式碼。
+請用 task-review 審查目前的變更，只回報問題，不修改檔案。
+請用 agent-rules 列出適用於這個專案的規則。
 ```
 
 這些是提示詞範例，回覆由宿主與模型產生。以下是 CLI 的說明輸出，省略了版本更新提示和顏色。
@@ -89,43 +89,63 @@ Claude Code 透過自己的外掛市場安裝。
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-只安裝技能時，可使用獨立的 [Agent Skills CLI](https://skills.sh/)。
+**版本說明** · 拆分後的核心套件包含 16 個技能。目前分支仍包含開發與領域技能，任務和主題入口為 `task` 和 `topic`。
 
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-依照使用的宿主替換 `-a codex`，例如 `-a cursor`。此方式只安裝技能。使用 Hook 或 Pi 擴充功能時需另行安裝完整外掛。同一個技能保留一份以免載入錯誤版本。更多安裝選項見[設定指南](../../../docs/guide.md#安装选项)。
+核心技能無需安裝 CSL Skills。如需其他開發與領域技能，請依該儲存庫的說明另行安裝。其安裝程式需要 Node.js 22.18 以上版本，Pi 使用者還需安裝 Pi CLI。 [安裝指南（簡體中文）](../../guide.md#源码检出与技能安装)
 
 ## 能解決什麼問題
 
 | 場景 | 能力 | 使用結果 |
 | --- | --- | --- |
-| 接手陌生儲存庫或定位故障 | `repo-map`, `bug-fix`, `git-conflict` | 從入口、呼叫關係和錯誤證據著手，理解專案或修復問題。 |
-| 讓工作可以中斷與接續 | `task`, `task-plan`, `task-queue` | 將目標、進展、證據和接續工作所需資訊儲存在任務紀錄中。 |
+| 規劃變更 | `task-plan`, `task-grill` | 修改程式碼前先確認預期成果，釐清待決事項。 |
+| 執行任務 | `task`, `task-queue` | 執行單一任務或依序協調多項任務，儲存進度以便日後繼續。 |
 | 讓多個任務遵循同一約定 | `topic`, `agent-rules`, `agent-sops` | 維護長期規格、持久規則和依情境載入的流程規範。 |
-| 保留跨任務知識 | `agent-memory` | 從適用於使用者和專案的 Markdown 查詢當前知識。Pi 可整合背景維護。 |
-| 檢查與交付技能 | `task-review`, `skill-quality`, `commit-guard` | 審查結果、對技能包執行確定性檢查，並防止臨時審查說明進入提交。 |
+| 審查變更 | `task-review`, `skill-quality` | 只回報問題，不修改檔案。可另用 `skill-quality` 檢查技能套件。 |
 
 任務流程區分先規劃、執行一個結果和管理多個結果。預設確認模式會在開始實質變更前顯示目標。SOLO 在使用者授權範圍內減少框架內的重複確認。審查按實際風險分級。複雜或高風險結果需要獨立審查，也需要宿主具備啟動子 Agent 的能力。
 
+## Session Guard · 在 Pi 中監督 CSV 匯出
+
+> **版本說明** · 本節預覽新版功能。目前版本請參閱 [Session Guard 指南（簡體中文）](../../../pi/GUARDS.md) · `/guard create` · `/guard chat`
+
+在 Pi 載入 CSL Agent Kit 的 Guard 擴充功能，輸入 `/guard` 開啟浮動視窗。首次建立時按 Enter 即可使用預設名稱 `supervisor`，再於對話中說明目標。
+
+> 請監督 CSV 匯出。核對欄名是否符合約定的清單，再確認含逗號的欄位值仍在同一欄。發布前請先取得我的同意。
+
+確認驗收條件後，在浮動視窗輸入 `/start`。用 `/check` 查看最新結果，不會派送指令。需要授權時，請回到主工作階段決定是否核准。
+
+![CSV 匯出的兩項檢查已通過一項，主 Agent 正在核對輸出](../../assets/guard-preview.png)
+
+*設計預覽，使用模擬資料。欄名已相符，含逗號的欄位值是否仍在同一欄，還需要範例佐證。*
+
+<details>
+<summary>Guard 如何驗收結果與處理阻礙</summary>
+
+主 Agent 結束一輪工作或到了檢查時間，Guard 會查看公開結果。主 Agent 閒置且授權允許時，Guard 可以要求它執行下一步。實際操作由主 Agent 完成。
+
+每項驗收條件都需要證據，僅憑進度報告無法判定目標完成。暫時性故障可稍後再查。需要授權時 Guard 會等候，傳送結果不明時不會自動重送指令。
+
+![模擬的工具結果、授權要求、錯誤與重試](../../assets/guard-activity.png)
+
+*`/guard-preview` 的模擬事件。預覽使用範例資料，不會呼叫圖中的工具。*
+
+</details>
+
+Pi 浮動視窗無需 Rex，只有獨立終端機視窗需要 Rex。結束主工作階段後，Guard 會停止監督。 [Session Guard 指南（簡體中文）](../../../pi/GUARDS.md)
+
 ## 技能目錄
 
-共用技能採用開放的 [Agent Skills](https://agentskills.io) 標準。宿主透過 [skills](../../../skills/) 最末層目錄中的 `SKILL.md` 找到啟用的技能。呼叫形式依宿主而定。
+拆分後的核心套件包含 16 個技能。目前分支仍包含開發與領域技能，任務和主題入口為 `task` 和 `topic`。 [目前技能目錄](../../../skills/)
 
 | 分類 | 技能 |
 | --- | --- |
-| 理解與講解 | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
-| 開發與協作 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
-| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| 規範與資料 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 圖形與設計 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
-| 內部業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 面向知乎業務環境，需要相應工具、帳號與權限。 |
+| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), `task-execute`, [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), `task-topic` |
+| Agent 工具 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| 輔助工具 | [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
 
-`code-inline-review` 僅在明確要求時在原始碼加入暫時的審查註解。`archive` 保留目前 Pi 工作階段中指定範圍的可見訊息。`deliberate`、`adversarial-review`、`analyze-project`、`release` 和 `zhihu` 列在[封存目錄](../../../deprecated/README.md)。`deliberate` 和 `adversarial-review` 的封存版本尚未進入 `main`。普通 `task-review` 保持可用。
+**版本說明** · 本節預覽新版功能。目前版本請參閱 [目前技能目錄](../../../skills/)
 
-獨立的 `task-execute` 技能和 `task-topic` 名稱需要包含任務工作流程更新的原始碼。上表連結至 `main` 目前的技能入口。
+[CSL Skills](https://github.com/SSBun/csl-skills#readme) 另提供 14 個技能，包括 `repo-map`、`bug-fix` 和 `git-conflict`，需另行安裝。內建的提交攔截 Hook 已移除，仍可手動執行該集合中的 `commit-guard`。 **私人儲存庫，需存取權限**。
 
 ## 常用設定
 
@@ -140,18 +160,16 @@ npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
 
 `/csl-settings` 管理審查模型、思考強度和任務確認偏好。預設審查模型與思考強度繼承上層工作階段。`solo` 儲存目前專案的偏好設定，`inherit` 移除專案覆寫。這些 Pi 命令依賴對應擴充功能。
 
-Session Guard 需要 Pi 載入 CSL Agent Kit 提供的 Guard 擴充功能。`/guard create` 建立具有獨立 daemon、工作階段和計時器的 Guard，`/guard` 開啟選單。Guard 與任務及 Topic 共用面板，首版透過 Rex 檢視終端機。用法、生命週期與支援邊界見 [Session Guard 指南](../../../pi/GUARDS.md)。
-
 使用者資料目錄預設為 `~/.csl-agent-kit/`，可透過 `CSL_AGENT_KIT_HOME` 指定。專案資料的目標目錄為 `.csl-agent-kit/`。遷移舊工作區前，先確認已安裝的讀寫元件支援哪些目錄，再透過 `agent-migration` 明確遷移。Memory 舊格式資料庫保持唯讀，升級需明確執行。Memory 不自動匯入舊 Context/Lessons 或建立歷史備份。
 
 詳見[設定指南](../../../docs/guide.md)、[統一儲存規範](../../../docs/storage.md)與 [Memory 文件](../../../docs/memory.md)。
 
 ## 支援範圍與限制
 
-- 這是個人工具組，包含通用技能與內部業務技能。請選擇適合自己的技能。
+- `archive` 可儲存目前 Pi 工作階段中選取的訊息。`agent-guard` 需要 Pi 的 Guard 擴充功能。
 - 不同宿主的上下文注入、命令和工具能力有差異。Pi 支援 Memory 工作階段背景維護。
 - 更新後按宿主的指示重新載入。已開啟的工作階段可能仍使用快取的技能或擴充功能。
-- 模型、影像生成、設計平台和內部業務等能力可能需要額外認證、服務或額度。安裝此套件不會提供這些權限。
+- 模型和外部服務可能需要額外憑證或配額。安裝本套件不會授予存取權限。
 - 語言切換適用於專案 README。軟體介面和專題文件的可用語言各有不同。
 - 儲存庫包含[分享封面](../../../docs/assets/social-preview.png)和[可編輯 SVG](../../../docs/assets/social-preview.svg)。GitHub 儲存庫目前仍使用預設的分享預覽。
 

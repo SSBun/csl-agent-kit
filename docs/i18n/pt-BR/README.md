@@ -30,9 +30,9 @@ Um kit pessoal de ferramentas para Claude Code, Codex, Cursor e Pi. Use habilida
 Depois de instalar, descreva o que você quer fazer em um agente com suporte a habilidades ou chame uma habilidade pelo nome.
 
 ```text
-Use repo-map para encontrar os pontos de entrada, módulos principais e relações de chamada deste repositório.
-Use bug-fix para encontrar e corrigir a causa desta exceção.
 Use task-plan para planejar esta mudança. Deixe o código do produto intacto por enquanto.
+Use task-review para revisar as alterações atuais e apontar problemas sem editar arquivos.
+Use agent-rules para listar as regras que se aplicam a este projeto.
 ```
 
 Essas solicitações são exemplos. O ambiente e o modelo geram as respostas. A saída de ajuda da CLI abaixo omite as cores e o aviso de atualização.
@@ -89,43 +89,63 @@ Instale o plugin do Claude Code pelo catálogo de plugins do próprio ambiente.
 /plugin install csl@SSBun-csl-agent-kit
 ```
 
-Para instalar só as habilidades, use a [CLI do Agent Skills](https://skills.sh/) independente.
+**Versão** · Após a separação, o pacote básico terá 16 habilidades. A ramificação atual ainda inclui habilidades de desenvolvimento e de áreas específicas e usa `task` e `topic`.
 
-```bash
-npx skills add SSBun/csl-agent-kit --list
-npx skills add SSBun/csl-agent-kit --skill repo-map -a codex -g -y
-```
-
-Troque `-a codex` pela opção do seu ambiente, como `-a cursor`. Esse método só instala as habilidades. Instale o plugin completo separadamente para usar hooks e extensões do Pi. Mantenha uma cópia de cada habilidade para evitar carregar a versão errada. Consulte o [guia de configuração](../../../docs/guide.md#安装选项) para outras opções de instalação.
+As habilidades básicas funcionam sem o CSL Skills. Para adicionar habilidades de desenvolvimento ou de áreas específicas, siga as instruções desse repositório. O instalador separado exige Node.js 22.18 ou superior e, para o Pi, a CLI do Pi. [Guia de instalação (em chinês)](../../guide.md#源码检出与技能安装)
 
 ## O que você pode fazer
 
 | Situação | Recursos | Resultado |
 | --- | --- | --- |
-| Explorar um repositório desconhecido ou diagnosticar uma falha | `repo-map`, `bug-fix`, `git-conflict` | Use pontos de entrada, chamadas e informações de erro para entender o código ou resolver o problema. |
-| Interromper o trabalho e retomá-lo depois | `task`, `task-plan`, `task-queue` | Guarde objetivos, progresso, evidências e notas de retomada nos registros das tarefas. |
+| Planejar uma mudança | `task-plan`, `task-grill` | Defina o resultado esperado e esclareça as dúvidas antes de alterar o código. |
+| Executar tarefas | `task`, `task-queue` | Execute uma tarefa ou coordene várias em sequência. Salve o progresso para continuar depois. |
 | Aplicar requisitos comuns a várias tarefas | `topic`, `agent-rules`, `agent-sops` | Mantenha especificações duradouras, regras persistentes e procedimentos para situações específicas. |
-| Reutilizar conhecimento entre tarefas | `agent-memory` | Consulte o conhecimento atualizado nos arquivos Markdown do usuário e do projeto. O Pi pode mantê-lo em segundo plano. |
-| Verificar e entregar habilidades | `task-review`, `skill-quality`, `commit-guard` | Revise resultados, execute verificações determinísticas nos pacotes de habilidades e impeça que anotações temporárias de revisão entrem nos commits. |
+| Revisar alterações | `task-review`, `skill-quality` | Receba observações sem editar arquivos. Verifique os pacotes de habilidades separadamente com `skill-quality`. |
 
 O fluxo de tarefas permite preparar um plano, executar um resultado ou coordenar vários resultados. O modo de confirmação padrão mostra o objetivo antes de uma implementação substancial. SOLO reduz confirmações repetidas dentro do escopo autorizado pelo usuário. A revisão depende do risco. Trabalhos complexos ou de alto risco exigem uma revisão independente e um ambiente com suporte a subagentes.
 
+## Session Guard · Supervisione uma exportação CSV no Pi
+
+> **Versão** · Esta seção apresenta a próxima versão. Para a versão atual, consulte [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md) · `/guard create` · `/guard chat`
+
+Carregue a extensão Guard do CSL Agent Kit no Pi e abra o painel com `/guard`. Ao criar o primeiro Guard, pressione Enter para aceitar o nome `supervisor` e descreva o objetivo no chat.
+
+> Supervisione a exportação CSV. Confira se os nomes das colunas correspondem à lista combinada e se um valor com vírgula fica em uma única coluna. Peça minha autorização antes de publicar.
+
+Confirme os critérios e execute `/start` no painel. Use `/check` para consultar o resultado mais recente sem enviar instruções. Se precisar de autorização, volte à sessão principal para decidir.
+
+![Uma das duas verificações do CSV foi concluída e o agente confere o arquivo](../../assets/guard-preview.png)
+
+*Prévia da interface com dados simulados. Os nomes das colunas conferem. Ainda é preciso verificar o valor com vírgula em uma amostra.*
+
+<details>
+<summary>Como o Guard verifica os resultados e lida com interrupções</summary>
+
+Quando o agente principal termina um turno ou chega a hora da verificação, o Guard analisa os resultados visíveis. Se o agente principal estiver livre, o Guard pode solicitar a próxima etapa autorizada. O agente principal executa o trabalho.
+
+Cada critério exige evidências. Um relatório de progresso por si só não basta. O Guard pode repetir a verificação após uma falha temporária. Ele aguarda as autorizações necessárias e não reenvia instruções automaticamente quando a entrega é incerta.
+
+![Simulação de resultados de ferramentas, pedido de autorização, erros e nova tentativa](../../assets/guard-activity.png)
+
+*Eventos simulados em `/guard-preview`. A prévia não executa as ferramentas exibidas.*
+
+</details>
+
+O painel do Pi funciona sem o Rex. Você só precisa do Rex para abrir uma janela de terminal separada. A supervisão termina quando a sessão principal é encerrada. [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md)
+
 ## Catálogo de habilidades
 
-As habilidades compartilhadas seguem o padrão aberto [Agent Skills](https://agentskills.io). O ambiente encontra as habilidades ativas nos arquivos `SKILL.md` dos diretórios finais em [skills](../../../skills/). A forma de chamar cada habilidade depende do ambiente.
+Após a separação, o pacote básico terá 16 habilidades. A ramificação atual ainda inclui habilidades de desenvolvimento e de áreas específicas e usa `task` e `topic`. [Habilidades atuais](../../../skills/)
 
 | Categoria | Habilidades |
 | --- | --- |
-| Compreensão e explicação | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
-| Desenvolvimento e colaboração | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
-| Tarefas e tópicos | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| Regras e dados | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| Gráficos e design | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [create-app-icon](../../../skills/domain/create-app-icon/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
-| Fluxos internos | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — Essas habilidades exigem ferramentas, contas e permissões do Zhihu. |
+| Tarefas e tópicos | [task](../../../skills/meta/task/SKILL.md), `task-execute`, [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), `task-topic` |
+| Ferramentas do agente | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| Utilitários | [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
 
-`code-inline-review` adiciona anotações temporárias de revisão ao código-fonte quando solicitado. `archive` guarda um intervalo selecionado de mensagens visíveis da sessão atual do Pi. `deliberate`, `adversarial-review`, `analyze-project`, `release` e `zhihu` estão listados no [arquivo](../../../deprecated/README.md). As implementações arquivadas de `deliberate` e `adversarial-review` ainda não fazem parte de `main`. A habilidade padrão `task-review` continua disponível.
+**Versão** · Esta seção apresenta a próxima versão. Para a versão atual, consulte [Habilidades atuais](../../../skills/)
 
-A habilidade separada `task-execute` e o nome `task-topic` exigem uma cópia que inclua a atualização do fluxo de tarefas. O catálogo aponta para as entradas atuais em `main`.
+O [CSL Skills](https://github.com/SSBun/csl-skills#readme) oferece 14 habilidades instaladas separadamente, incluindo `repo-map`, `bug-fix` e `git-conflict`. O hook de commit integrado foi removido. Você ainda pode executar `commit-guard` manualmente a partir dessa coleção. **Repositório privado. É necessário ter permissão de acesso**.
 
 ## Configurações comuns
 
@@ -140,18 +160,16 @@ Use estes comandos no Pi com as extensões carregadas.
 
 `/csl-settings` define o modelo de revisão, o nível de raciocínio e a preferência de confirmação de tarefas. Por padrão, o modelo e o nível de raciocínio vêm da sessão pai. `solo` salva a preferência do projeto atual. `inherit` remove a preferência específica do projeto. Esses comandos do Pi dependem das extensões.
 
-Para usar o Session Guard, carregue a extensão Guard do CSL Agent Kit no Pi. `/guard create` inicia um Guard com seu próprio daemon, sessão e temporizador. `/guard` abre o seletor. Os Guards compartilham um painel com as tarefas e os tópicos. A primeira versão usa o Rex para visualizar o terminal. Consulte o [guia do Session Guard](../../../pi/GUARDS.md) para conhecer o uso, o ciclo de vida e os limites de suporte.
-
 O diretório padrão dos dados do usuário é `~/.csl-agent-kit/`. Use `CSL_AGENT_KIT_HOME` para alterá-lo. O layout previsto para os dados do projeto usa `.csl-agent-kit/`. Antes de mover dados de um espaço de trabalho antigo, verifique o que os componentes de leitura e gravação instalados aceitam e execute a migração explicitamente com `agent-migration`. Formatos antigos do Memory ficam em modo somente leitura e exigem uma atualização explícita. O Memory não importa automaticamente Context/Lessons antigos nem cria backups históricos.
 
 Consulte o [guia de configuração](../../../docs/guide.md), a [especificação de armazenamento](../../../docs/storage.md) e a [documentação do Memory](../../../docs/memory.md).
 
 ## Suporte e limites
 
-- Este kit pessoal inclui habilidades de uso geral e fluxos internos. Escolha as que se aplicam ao seu trabalho.
+- `archive` salva mensagens selecionadas da sessão atual do Pi. `agent-guard` exige a extensão Guard do Pi.
 - A injeção de contexto, os comandos e as ferramentas variam conforme o ambiente. O Pi aceita manutenção em segundo plano da memória da sessão.
 - Após atualizar, recarregue o ambiente conforme as instruções dele. Uma sessão aberta pode continuar usando habilidades ou extensões em cache.
-- Modelos, geração de imagens, plataformas de design e fluxos internos podem exigir credenciais, serviços ou cotas próprias. A instalação não concede esse acesso.
+- Modelos e serviços externos podem exigir credenciais ou cotas próprias. A instalação não concede acesso.
 - O seletor de idioma se aplica ao README do projeto. Os idiomas disponíveis na interface e nos documentos de referência podem variar.
 - O repositório inclui uma [imagem para compartilhamento](../../../docs/assets/social-preview.png) e seu [SVG editável](../../../docs/assets/social-preview.svg). O repositório do GitHub ainda usa a prévia de compartilhamento padrão.
 
