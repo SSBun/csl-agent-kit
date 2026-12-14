@@ -1,5 +1,15 @@
 # 任务索引
 
+- [Guard 聊天状态行与连接提示](tasks/guard-status-lines.md) — Completed (2026-12-14 21:27)
+
+- [正式 Guard 与预览共享新版监督面板](tasks/unify-guard-overlay.md) — Completed (2026-12-14 20:10)
+
+- [为 Guard 预览输入框添加命令和场景补全](tasks/guard-preview-command-completion.md) — Completed (2026-12-14 18:49)
+
+- [改进 Guard 监督面板并用 guard-preview 验证设计](tasks/redesign-guard-supervision-overlay.md) — Completed (2026-12-14 17:25)
+
+- [在 Guard 消息标题后显示时间](tasks/show-guard-message-timestamps.md) — Completed (2026-12-12 17:53)
+
 - [按关注点拆分并提交主仓库与 Skills 的本地改动](tasks/group-local-changes-by-concern.md) — Completed (2026-12-12 15:31)
 
 - [规划 Pi 按阶段发现 SOP 并减少常驻上下文](tasks/plan-pi-sop-discovery-without-full-catalog.md) — Blocked (2026-12-12 15:19)

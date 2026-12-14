@@ -2,7 +2,8 @@ import { createRequire } from "node:module";
 import { getSelectListTheme, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
 import { Editor, getKeybindings, type AutocompleteItem, type KeybindingsManager, type OverlayHandle, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
 
-import { guardStatusText, guardStatuses, type GuardDisplay } from "./guard-state.ts";
+import type { GuardDisplay } from "./guard-state.ts";
+import { guardBadge, guardProgress, guardSignal, statusLine, type GuardSignal, type GuardCriterion } from "./guard-presentation.ts";
 import { guardOverlayOptions, GuardOverlay, type GuardOverlayContent } from "./guard-overlay.ts";
 
 import { guardHistoryMessages, type GuardMessage, type GuardHistoryItem } from "./guard-messages.ts";
@@ -56,7 +57,11 @@ type Snapshot = {
 	lastAction?: string;
 	goalMode?: "single" | "scheduled";
 	batch?: string | null;
-	execution?: { sleeping?: boolean; events?: { id: string; at: number; message: string }[] };
+	reportedUnits?: number | null;
+	execution?: {
+		criteria?: GuardCriterion[]; sleeping?: boolean; wakeAt?: number | null; timerAt?: number | null;
+		retryReason?: string | null; detail?: string; events?: { id: string; at: number; message: string }[];
+	};
 	dispatchHooks?: string[];
 	model?: GuardModelSettings["model"];
 	thinkingLevel?: GuardModelSettings["thinkingLevel"];
@@ -67,12 +72,6 @@ type Snapshot = {
 };
 
 const idleState = { status: "idle", phase: "connecting", writable: false, controller: false } as const;
-
-class GuardChatEditor extends Editor {
-	protected override confirmAutocomplete(): "none" | "applied" {
-		return super.confirmAutocomplete() === "none" ? "none" : "applied";
-	}
-}
 
 type ChatAttachment = { change(): void; close(): void; chooseModel(): Promise<void> };
 
@@ -85,6 +84,20 @@ export class GuardChatSession {
 	unfinishedInput?: GuardMessage;
 	private messages: GuardMessage[] = [];
 	private submissions: GuardMessage[] = [];
+	private transitions: GuardMessage[] = [];
+	private lastSignal?: GuardSignal;
+	connectionNotice?: GuardSignal;
+
+	private transition(signal: GuardSignal, detail?: string): void {
+		const row = statusLine(signal, detail && clean(detail, 500));
+		const previous = this.transitions.at(-1);
+		if (this.lastSignal === signal && previous?.text === row.text) return;
+		this.lastSignal = signal;
+		this.transitions = [...this.transitions.slice(-39), row];
+		this.noticeOpen = false;
+		this.attachment?.change();
+	}
+
 	private notices: GuardMessage[] = [];
 	private noticeOpen = false;
 	private intentState: { pending?: unknown; recentTurns: { user: string; guard: string }[] } = { recentTurns: [] };
@@ -104,7 +117,7 @@ export class GuardChatSession {
 		const events: GuardMessage[] = this.metadata.execution?.events?.map(event => ({
 			author: "Event processing", kind: "system", text: `${new Date(event.at).toLocaleTimeString("en-GB")} · ${event.message}`, at: event.at,
 		})) || [];
-		return [...this.messages, ...this.submissions, ...this.notices, ...events].sort((a, b) => (a.at || 0) - (b.at || 0));
+		return [...this.messages, ...this.submissions, ...this.transitions, ...this.notices, ...events].sort((a, b) => (a.at || 0) - (b.at || 0));
 	}
 
 	attach(attachment: ChatAttachment): () => void {
@@ -158,6 +171,7 @@ export class GuardChatSession {
 		if (!this.guardId || this.connection) return;
 		const connection = new AbortController();
 		this.connection = connection;
+		this.connectionNotice = undefined;
 		const current = () => this.connection === connection;
 		const { main } = require("../../bin/guards/client.js");
 		void main(this.targetId, this.guardId, {
@@ -173,7 +187,11 @@ export class GuardChatSession {
 				if (!this.attachment || !current()) throw new Error("Open the Guard chat to choose a model.");
 				return this.attachment.chooseModel();
 			},
-			onMetadata: (snapshot: Snapshot) => { if (current()) this.updateMetadata(snapshot); },
+			onMetadata: (snapshot: Snapshot) => {
+				if (!current()) return;
+				if (snapshot.phase && !["connecting", "reconnecting"].includes(snapshot.phase)) this.connectionNotice = undefined;
+				this.updateMetadata(snapshot);
+			},
 			onActivity: (event: PublicEvent) => { if (current() && this.recordActivity(event)) this.attachment?.change(); },
 			print: (text: string) => { if (current()) this.append(text); },
 			onHistory: (history: GuardHistoryItem[]) => {
@@ -185,12 +203,27 @@ export class GuardChatSession {
 				this.attachment?.change();
 			},
 			onMessage: (event: Parameters<GuardChatSession["receiveMessage"]>[0]) => { if (current()) this.receiveMessage(event); },
+			onConnection: (signal: GuardSignal, detail?: string) => {
+				if (!current()) return;
+				this.connectionNotice = signal === "Restored" ? undefined : signal;
+				this.transition(signal, detail);
+			},
 			onSnapshot: (snapshot: Snapshot) => {
+				if (current()) this.connectionNotice = undefined;
 				if (current() && snapshot.inputReceipts?.some(input => input.state === "unknown")) this.append("Some input results are unconfirmed. Check history before submitting again.\n");
 			},
 			onState: (state: ViewerState) => {
 				if (!current()) return;
 				this.state = state;
+				if (!this.connectionNotice && !["connecting", "reconnecting"].includes(state.phase)) {
+					const heading = GuardChat.goalStatus(state, this.metadata);
+					const signal = guardSignal(heading.status, state.status);
+					if (signal !== this.lastSignal) {
+						if (signal === "Configuring") this.lastSignal = signal;
+						else this.transition(signal, signal === "Scheduled" && this.metadata.nextWakeAt
+							? new Date(this.metadata.nextWakeAt).toLocaleString() : undefined);
+					}
+				}
 				this.attachment?.change();
 			},
 			onClose: () => {
@@ -206,7 +239,8 @@ export class GuardChatSession {
 			if (!current()) return;
 			this.disconnect();
 			this.state = { ...this.state, phase: "disconnected", detail: error.message };
-			this.append(`Unable to connect to Guard: ${error.message}`);
+			this.connectionNotice = "Disconnected";
+			this.transition("Disconnected", error.message);
 		});
 	}
 
@@ -316,46 +350,38 @@ export class GuardChat {
 	private more = false;
 	private disposed = false;
 	private finished = false;
+	private countdown?: ReturnType<typeof setInterval>;
 	private selectingModel = false;
 
 	constructor(private tui: TUI, private theme: Theme, private keys: KeybindingsManager, private done: () => void,
 		private signal: AbortSignal, private session: GuardChatSession,
 		private chooseModel?: (current: Partial<GuardModelSettings> | undefined, signal: AbortSignal) => Promise<GuardModelSettings | undefined>) {
-		this.editor = new GuardChatEditor(tui, { borderColor: line => theme.fg("borderMuted", line), selectList: getSelectListTheme() }, { paddingX: 0, autocompleteMaxVisible: 3 });
-		this.overlay = new GuardOverlay(tui, theme, keys, this.editor, () => this.overlayContent(), this.close);
-		this.editor.setAutocompleteProvider({
-			triggerCharacters: ["/"],
-			getSuggestions: async (lines, cursorLine, cursorCol) => {
-				const prefix = lines[0];
-				if (!this.viewer || cursorLine !== 0 || lines.length !== 1 || cursorCol !== prefix.length || !/^\/[a-z]*$/.test(prefix)) return null;
-				const { writable, controller, canStartNewSupervision } = this.state;
-				const available: Record<string, boolean> = {
-					"/model": writable && !!this.chooseModel,
-					"/send": writable && controller,
-					"/cancel-dispatch": controller,
-					"/check": writable || controller,
-					"/deliveries": controller,
-					"/review-deliveries": controller,
-					"/resolve": controller,
-					"/clean": controller,
-					"/start": (writable || controller) && (this.metadata.setupRequired === true || !!canStartNewSupervision),
-					"/schedule": writable,
-					"/configure": writable,
-					"/resume": controller,
-					"/restart": controller,
-					"/pause": controller,
-					"/stop": controller,
-				};
-				const items = chatCommands.filter(({ value }) => value.startsWith(prefix) && available[value] !== false);
-				return items.length ? { items, prefix } : null;
-			},
-			applyCompletion: (_lines, _cursorLine, _cursorCol, item) => {
-				const text = chatCommands.some(command => command.value === item.value && command.parameter) ? `${item.value} ` : item.value;
-				return { lines: [text], cursorLine: 0, cursorCol: text.length };
-			},
-		});
+		this.editor = new Editor(tui, { borderColor: line => theme.fg("borderMuted", line), selectList: getSelectListTheme() }, { paddingX: 0 });
+		this.overlay = new GuardOverlay(tui, theme, keys, this.editor, () => this.overlayContent(), this.close, prefix => {
+			if (!this.viewer || !/^\/[a-z-]*$/.test(prefix)) return [];
+			const { writable, controller, canStartNewSupervision } = this.state;
+			const available: Record<string, boolean> = {
+				"/model": writable && !!this.chooseModel,
+				"/send": writable && controller,
+				"/cancel-dispatch": controller,
+				"/check": writable || controller,
+				"/deliveries": controller,
+				"/review-deliveries": controller,
+				"/resolve": controller,
+				"/clean": controller,
+				"/start": (writable || controller) && (this.metadata.setupRequired === true || !!canStartNewSupervision),
+				"/schedule": writable,
+				"/configure": writable,
+				"/resume": controller,
+				"/restart": controller,
+				"/pause": controller,
+				"/stop": controller,
+			};
+			return chatCommands.filter(({ value }) => value.startsWith(prefix) && available[value] !== false)
+				.map(({ value, parameter, description }) => ({ name: value, hint: description ?? "", value: parameter ? `${value} ` : value }));
+		}, true);
 		this.editor.setText(session.draft);
-		this.editor.onChange = () => { session.draft = this.editor.getExpandedText(); this.tui.requestRender(); };
+		this.editor.onChange = () => { this.overlay.resetCompletion(); session.draft = this.editor.getExpandedText(); this.tui.requestRender(); };
 		this.refresh();
 		this.editor.onSubmit = text => this.submit(text);
 		if (signal.aborted) { this.close(); return; }
@@ -372,6 +398,13 @@ export class GuardChat {
 	private get unfinishedInput() { return this.session.unfinishedInput || this.selectingModel; }
 
 	private refresh = (): void => {
+		if (this.disposed) return;
+		if (this.metadata.nextWakeAt && this.state.status === "monitoring") {
+			this.countdown ??= setInterval(() => this.tui.requestRender(), 1000);
+		} else {
+			clearInterval(this.countdown);
+			this.countdown = undefined;
+		}
 		this.editor.disableSubmit = !this.viewer || !(this.state.writable || this.state.controller) || !!this.unfinishedInput;
 		this.tui.requestRender();
 	};
@@ -420,13 +453,14 @@ export class GuardChat {
 	dispose(): void {
 		if (this.disposed) return;
 		this.disposed = true;
+		clearInterval(this.countdown);
 		this.signal.removeEventListener("abort", this.close);
 		this.modelDialog.abort();
 		this.removeAttachment?.();
 	}
 
 	handleInput(data: string): void {
-		if (this.unfinishedInput && !this.editor.isShowingAutocomplete() && this.keys.matches(data, "tui.input.submit")) {
+		if (this.unfinishedInput && this.keys.matches(data, "tui.input.submit")) {
 			const draft = this.editor.getText().trim();
 			if (closeCommands.has(draft)) { this.close(); return; }
 			this.session.append("\nThe previous request is still pending. Your current draft was not sent.\n");
@@ -439,33 +473,39 @@ export class GuardChat {
 	render(width: number): string[] { return this.overlay.render(width); }
 	invalidate(): void { this.overlay.invalidate(); }
 
-	private goalStatus(): Pick<GuardOverlayContent, "status" | "tone" | "now" | "next"> {
-		const { status, phase, detail, deliveryReview } = this.state;
-		const { error, targetPhase, reviewingGoal, execution, nextWakeAt } = this.metadata;
-		const label = guardStatusText(this.state);
-		const result = { status: label, tone: "active" } as const;
+	static goalStatus(state: ViewerState, metadata: Snapshot, notice?: GuardSignal): Pick<GuardOverlayContent, "status" | "tone" | "now" | "next"> {
+		const { status, phase, detail, deliveryReview } = state;
+		const { error, targetPhase, reviewingGoal, execution, nextWakeAt } = metadata;
+		if (notice) return { status: notice, tone: notice === "Starting" ? "neutral" : "warning",
+			now: notice === "Starting" ? "Starting Guard…" : notice === "Reconnecting" ? "Reconnecting to Guard…" : "Check the connection details in Chat." };
+		const result = { status: "", tone: "active" } as const;
 		if (["connecting", "starting", "disconnected", "reconnecting"].includes(phase) && status !== "need_attention") {
-			return { ...result, tone: "neutral", now: detail || "Connecting to Guard." };
+			return { ...result, status: phase === "starting" ? "Starting" : phase === "disconnected" ? "Disconnected" : "Connecting", tone: "neutral", now: detail || "Connecting to Guard." };
 		}
-		if (status === "completed") return { ...result, now: "Guard verified the goal.", next: "Open Activity to review the evidence." };
+		if (status === "completed") return { ...result, now: "Guard verified the goal.", next: "Open Progress to review the evidence." };
 		if (status === "need_attention") return {
-			...result, tone: "warning", now: detail || error || "Supervision is blocked.",
+			...result, status: targetPhase === "waiting_user" ? "Needs approval" : "Needs attention", tone: "warning", now: detail || error || "Supervision is blocked.",
 			next: targetPhase === "waiting_user" ? "Review the request in the main session."
 				: phase === "disconnected" || phase === "stopped" ? "Resolve the issue and restart Guard."
 					: "Resolve the blocker, then resume supervision.",
 		};
 		if (phase === "paused" || phase === "stopped") return {
-			...result, tone: "neutral", now: phase === "paused" ? "Supervision paused." : "Guard stopped.", next: "Resume when ready.",
+			...result, status: phase === "paused" ? "Paused" : "Stopped", tone: "neutral", now: phase === "paused" ? "Supervision paused." : "Guard stopped.", next: "Resume when ready.",
 		};
 		if (status === "configuring") return { ...result, tone: "warning", now: "Guard is waiting for a goal.", next: "Describe the desired result in chat." };
-		if (status === "idle") return { ...result, tone: "neutral", now: "Ready to start.", next: "Start supervision." };
-		if (targetPhase === "waiting_user") return { ...result, now: "The main session is waiting for approval.", next: "Review the request in the main session." };
-		const wake = nextWakeAt && new Date(nextWakeAt).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
-		if (execution?.sleeping && wake) return { ...result, now: "Waiting for the next scheduled task.", next: `${wake} local · evaluate the next task.` };
-		if (reviewingGoal) return { ...result, now: "Guard is reviewing the result and evidence.", next: "Guard decides whether to continue, finish, or report a blocker." };
-		if (deliveryReview) return { ...result, now: "A prior delivery needs review.", next: "Open Deliveries to review the receipt." };
+		if (status === "idle") return { ...result, status: "Ready", tone: "neutral", now: "Ready to start.", next: "Start supervision." };
+		if (targetPhase === "waiting_user") return { ...result, status: "Needs approval", tone: "warning", now: "The main session is waiting for approval.", next: "Review the request in the main session." };
+		if (deliveryReview) return { ...result, status: "Needs attention", tone: "warning", now: "A prior delivery needs review.", next: "Open Deliveries to review the receipt." };
+		if (reviewingGoal) return { ...result, status: "Reviewing", now: "Guard is reviewing the result and evidence.", next: "Guard decides whether to continue, finish, or report a blocker." };
+		const seconds = nextWakeAt ? Math.ceil((nextWakeAt - Date.now()) / 1000) : 0;
+		const wake = nextWakeAt ? `${seconds > 0 ? `in ${seconds}s` : "due"} · ${new Date(nextWakeAt).toLocaleString()}` : "";
+		if (execution?.sleeping && !execution.retryReason && wake) return { ...result, status: "Scheduled", now: "Waiting for the next scheduled task.", next: `Next batch ${wake}` };
 		if (targetPhase === "running") return { ...result, now: "The main agent is working.", next: "Guard reviews the result when the main agent stops." };
-		return { ...result, now: detail || "Waiting for a main-session event.", next: wake ? `${wake} local · reassess the goal.` : undefined };
+		if (execution?.retryReason && execution.wakeAt && wake) return {
+			...result, status: "Retrying", now: execution.detail || detail || "Waiting to reassess the goal.",
+			next: `${nextWakeAt === execution.timerAt ? "Scheduled check" : "Retry"} ${wake}`,
+		};
+		return { ...result, now: detail || "Waiting for a main-session event.", next: wake ? `Scheduled check ${wake}` : "Review the next main-session result." };
 	}
 
 	private messageProgress(): string | undefined {
@@ -482,9 +522,9 @@ export class GuardChat {
 	private overlayContent(): GuardOverlayContent {
 		const { status, phase, controller, writable, deliveryReview } = this.state;
 		const metadata = this.metadata, schedule = metadata.schedule;
-		const plan = metadata.goalMode !== "scheduled" ? "On target events"
+		const plan = metadata.goalMode !== "scheduled" && !metadata.dispatchHooks?.includes("timer") ? "On target events"
 			: schedule?.intervalSeconds ? `After ${schedule.intervalSeconds}s` : schedule?.cron ? `${schedule.cron} (${schedule.timeZone || "UTC"})` : "Not configured";
-		const heading = this.goalStatus();
+		const heading = GuardChat.goalStatus(this.state, metadata, this.session.connectionNotice);
 		const model = this.modelSettings?.model;
 		const modelLabel = model ? `${model.provider} / ${model.id}` : "Not available";
 		const thinking = this.modelSettings?.thinkingLevel || "—";
@@ -502,7 +542,8 @@ export class GuardChat {
 		const controls: GuardOverlayContent["controls"] = [[
 			...(showReturn ? [{ label: "Return to main", color: "warning" as const, action: this.close }] : []),
 			...(status === "configuring" ? [] : [primary]),
-			{ label: "Settings", action: () => this.overlay.openTab(2) },
+			...(status === "completed" ? [{ label: "Evidence", action: () => this.overlay.openTab(1) }] : []),
+			{ label: "Settings", action: () => this.overlay.openTab(3) },
 			{ label: this.more ? "Less" : "More", action: controller ? () => { this.more = !this.more; this.tui.requestRender(); } : undefined },
 		]];
 		if (this.more && controller) controls.push([
@@ -532,11 +573,11 @@ export class GuardChat {
 		const inputHint = this.viewer && this.editor.getCursor().col === draft.length
 			? draft ? chatCommands.find(command => draft.trimEnd() === command.value)?.parameter : metadata.goal ? "Message your Guard · / for commands" : "Describe your Goal"
 			: undefined;
-		const appearance = this.theme.appearance;
-		const signal = guardStatuses[status][appearance];
+		const badge = guardBadge(this.theme, status, heading.status);
 		const mode = this.viewer && !writable ? controller ? "Lifecycle controls available" : "Read-only" : "";
 		return {
-			name: line(metadata.name || "Guard", 100), ...heading, signal,
+			name: line(metadata.name || "Guard", 100), ...heading, status: badge.label, signal: badge.color,
+			progress: guardProgress(metadata.completionCriteria, metadata.execution?.criteria, metadata.reportedUnits),
 			goal: line(metadata.goal, 4000).trim(),
 			batch: metadata.batch ? line(metadata.batch, 160) : undefined,
 			now: [line(heading.now, 240), mode].filter(Boolean).join(" · "),

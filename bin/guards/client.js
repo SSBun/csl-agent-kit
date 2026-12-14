@@ -205,6 +205,8 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       if (reportError && !closed && version === stream) print(`\n${error.message}\n`);
     });
   };
+  // Presentation only. An attach request never submits chat input.
+  let attachedOnce = false, lost = false, attachFailures = 0;
   const event = message => {
     if (closed) return;
     if (message.type === "disconnected") {
@@ -214,7 +216,10 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       if (!ended) { lastPhase = "reconnecting"; detail = "查看连接暂时断开，正在重连"; }
       options.onMetadata?.({ chatActivity: null });
       changed();
-      print(options.compact ? ended ? "\nGuard stopped. Lifecycle control remains available.\n" : "\nConnection lost. Reconnecting without restarting or replaying input.\n" : ended ? "\nGuard 已停止；此窗口保留控制入口，可输入“重启”或“恢复”。\n" : "\n查看连接断开；将重连同一实例，不自动重启或重发输入。\n");
+      if (options.onConnection && !ended) {
+        if (!lost) options.onConnection(attachedOnce ? "Reconnecting" : "Starting");
+        lost = true;
+      } else print(options.compact ? ended ? "\nGuard stopped. Lifecycle control remains available.\n" : "\nConnection lost. Reconnecting without restarting or replaying input.\n" : ended ? "\nGuard 已停止；此窗口保留控制入口，可输入“重启”或“恢复”。\n" : "\n查看连接断开；将重连同一实例，不自动重启或重发输入。\n");
       if (!ended) reconnect();
       return;
     }
@@ -278,7 +283,7 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       if (typeof message.value.canStartNewSupervision === "boolean") canStartNewSupervision = message.value.canStartNewSupervision;
       if (message.value.phase === "stopped") ended = true;
       changed();
-      if (previousStatus !== display.status) print(options.configurationPanel ? `\nStatus: ${display.status}\n` : `\n状态：${display.status}\n`);
+      if (!options.onConnection && previousStatus !== display.status) print(options.configurationPanel ? `\nStatus: ${display.status}\n` : `\n状态：${display.status}\n`);
       if (options.history && !["thinking", "tool_running"].includes(lastPhase)) refreshHistory();
     }
   };
@@ -307,6 +312,7 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
   async function attach() {
     if (closed || connecting) return false;
     connecting = true;
+    let waitingForAttach = false;
     try {
       const current = r.read(configFile);
       if (!current || current.generation !== config.generation) {
@@ -327,11 +333,15 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       const version = ++stream;
       peer?.close();
       peer = r.connect(r.credentials(config), message => { if (version === stream) event(message); });
+      waitingForAttach = true;
       const response = await peer.request("attach", { after: cursor, block });
+      waitingForAttach = false;
       if (closed || version !== stream) return false;
       writable = response.writable; controlToken = response.controlToken; naturalDispatch = response.supportsDispatch === true;
       supportsObservationChat = response.supportsObservationChat === true;
       ended = response.snapshot.phase === "stopped";
+      if (lost && (attachedOnce || attachFailures >= 3) && !ended && response.snapshot.generation === config.generation && response.snapshot.revision >= displayRevision) options.onConnection?.("Restored");
+      attachedOnce = true; lost = false; attachFailures = 0;
       if (!options.history || response.snapshot.seq >= cursor) show(response.snapshot);
       if (options.history) cursor = Math.max(cursor, response.snapshot.seq);
       if (writable) {
@@ -361,7 +371,14 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       await refreshRecovery().catch(() => {});
       return true;
     } catch (error) {
-      print(`\n${error.message}\n`);
+      if (!options.onConnection || (!waitingForAttach && !ended)) print(`\n${error.message}\n`);
+      else if (!closed) {
+        const transient = error.message === "Guard IPC disconnected; request outcome may be unknown";
+        if (ended) options.onConnection("Disconnected", error.message);
+        else if (!transient || ++attachFailures === 3) {
+          options.onConnection("Reconnecting", transient ? "Still waiting for Guard. Check its process if this continues." : error.message);
+        }
+      }
       peer?.close();
       if (!ended && !closed) reconnect();
       return false;

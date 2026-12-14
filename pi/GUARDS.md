@@ -38,7 +38,11 @@ Agent 从当前任务和对话中提取目标、职责与完成条件。创建�
 
 这些命令在原工作画面上打开独立浮窗。只有一个 Guard 时直接连接，多个时先选择，也可提供完整 ID。尚无 Guard 时，`/guard` 会显示名称输入框。仅在填写并提交名称后，Pi 才会创建待配置的 Guard。`/guard chat` 可以打开空状态，提示通过 `/guard create` 创建。
 
-浮窗顶部显示 Goal、Status、Now 和 Next。周期任务显示已记录的当前批次和实际唤醒时间。Conversation 默认打开，显示对话及 Guard 事件处理进度。Activity 提供近期事件和证据，Settings 显示完整 Goal、完成判据、计划和模型设置。监督受阻时，橙色 `need_attention` 旁会显示阻塞原因和恢复操作，可用 Return to main 回到主会话。
+`/guard` 和 `/guard-preview working` 共用同一套浮窗。正式浮窗使用当前 Guard 的数据和权限。标有 `DESIGN PREVIEW` 的预览使用模拟数据，Sample 和 Replay 只在预览中提供。输入 `/samples` 可查看消息示例。预览不会启动真实监督。
+
+浮窗默认打开 Chat。按 Tab 或 Shift+Tab 切换页面。输入 `/` 后用上下键选择命令，Tab 补全，Esc 收起菜单。Progress 按完成条件列出已验证、待验证和已失效的记录，已验证项可查看证据摘录和来源。顶部的比例只统计已验证的条件。Agent 自报数量单独列出，缺少记录时会明确提示。Activity 显示近期事件，Settings 显示目标、判据、计划和模型设置。
+
+顶部显示当前状态和下一步。有复查期限时可查看倒计时。Retrying 表示 Guard 会自动复查，Needs approval 表示主会话等待批准。点击 Return to main 可返回主会话处理请求。
 
 浮窗显示最近公开历史与流式回复。历史摘要最多 20 条，每条最多 1000 字符；窗口内的较早显示内容也有长度上限。输入只交给 Guard，不进入主 Agent 的对话上下文。Enter 发送，Shift+Enter 换行，PgUp/PgDn 查看历史；Esc、Ctrl+C、顶部关闭按钮或 `/guard back` 返回原工作画面。关闭只断开查看，已接收的对话继续处理，Guard 与计时器保留；重新打开可查看其结果。请求未确认或被拒绝时保留输入草稿，不自动重发。
 

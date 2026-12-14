@@ -4,7 +4,9 @@ import { GuardMessageList, type GuardMessage } from "./guard-messages.ts";
 
 export const guardOverlayOptions = { anchor: "center", width: "92%", maxHeight: "90%", margin: 1 } as const;
 
-const tabs = ["Conversation", "Activity", "Settings"];
+import type { guardProgress } from "./guard-presentation.ts";
+
+const tabs = ["Chat", "Progress", "Activity", "Settings"];
 const processKinds = new Set<GuardMessage["kind"]>(["thinking", "tool-call", "tool-result", "mcp", "progress", "retry"]);
 const backgrounds = {
 	neutral: ["#202429", "#edf0ed"],
@@ -16,6 +18,7 @@ const backgrounds = {
 type Control = { label: string; color?: "success" | "warning" | "error"; action?: () => void };
 export type GuardOverlayContent = {
 	name: string;
+	progress: ReturnType<typeof guardProgress>;
 	caption?: string;
 	status: string;
 	signal: string;
@@ -38,6 +41,8 @@ export class GuardOverlay {
 	private content: GuardMessageList;
 	private scroll: ScrollView;
 	private tab = 0;
+	private selected = 0;
+	private dismissed = false;
 	private showDetails = false;
 	private scrollAfterLayout?: "start" | "end";
 	private regions: { y: number; start: number; end: number; action: () => void }[] = [];
@@ -48,7 +53,8 @@ export class GuardOverlay {
 	private bodyHeight = 1;
 
 	constructor(private tui: TUI, private theme: Theme, private keys: KeybindingsManager, private editor: Editor,
-		private getContent: () => GuardOverlayContent, private close: () => void) {
+		private getContent: () => GuardOverlayContent, private close: () => void,
+		private suggest: (text: string) => { name: string; hint: string; value: string }[], private fillOnEnter = false) {
 		this.content = new GuardMessageList(theme, {
 			user: ["#4ade80", "#15803d"],
 			assistant: ["#60a5fa", "#2563eb"],
@@ -80,9 +86,31 @@ export class GuardOverlay {
 		this.tui.requestRender();
 	};
 
+	resetCompletion(): void {
+		this.selected = 0;
+		this.dismissed = false;
+	}
+
+	private completionMenu() {
+		const text = this.editor.getText();
+		if (this.dismissed || !text.startsWith("/") || text.includes("\n") || this.editor.getCursor().col !== text.length) return;
+		const items = this.suggest(text);
+		if (items.length) return { items, selected: Math.min(this.selected, items.length - 1) };
+	}
+
 	handleInput(data: string): void {
+		const menu = this.completionMenu();
 		const completing = this.editor.isShowingAutocomplete();
-		if ((!completing && this.keys.matches(data, "tui.select.cancel")) || matchesKey(data, "ctrl+c")) this.close();
+		if (menu && (matchesKey(data, "up") || matchesKey(data, "down"))) {
+			this.selected = (menu.selected + (matchesKey(data, "down") ? 1 : -1) + menu.items.length) % menu.items.length;
+		} else if (menu && matchesKey(data, "escape")) {
+			this.dismissed = true;
+		} else if (menu && (matchesKey(data, "tab") || (this.fillOnEnter && this.keys.matches(data, "tui.input.submit")))) {
+			const { value } = menu.items[menu.selected];
+			this.editor.setText(value);
+			this.selected = 0;
+			this.dismissed = !value.endsWith(" ");
+		} else if ((!completing && this.keys.matches(data, "tui.select.cancel")) || matchesKey(data, "ctrl+c")) this.close();
 		else if (!completing && matchesKey(data, "ctrl+d") && this.tab === 0) this.toggleDetails();
 		else if (!completing && (matchesKey(data, "tab") || matchesKey(data, "shift+tab"))) this.openTab((this.tab + (matchesKey(data, "shift+tab") ? tabs.length - 1 : 1)) % tabs.length);
 		else if (!completing && matchesKey(data, "pageUp")) this.scroll.scrollBy(-this.bodyHeight);
@@ -112,6 +140,8 @@ export class GuardOverlay {
 		const height = Math.floor(this.tui.terminal.rows * 0.85) - 2;
 		if (width < 34 || height < 16) return [truncateToWidth("Guard · Enlarge terminal · Esc closes", width, "")];
 		const view = this.getContent();
+		const compact = height < 22 || width < 55;
+		const shortHints = compact && width < 48;
 		const inner = width - 2, contentWidth = width - 4;
 		const th = this.theme;
 		const signal = parseColor(view.signal);
@@ -124,8 +154,11 @@ export class GuardOverlay {
 		};
 		const rule = () => border(`├${"─".repeat(inner)}┤`);
 		const tint = (dark: string, light: string, text: string) => th.style(text, { fg: parseColor(th.appearance === "dark" ? dark : light), bold: true });
-		const title = tint("#b5d6ca", "#436761", `◇ SESSION GUARD / ${view.name}`);
-		const lines = [border(`╭${"─".repeat(width - 4)}×─╮`), row(title + (view.caption ? th.fg("muted", `  ${view.caption}`) : ""), true)];
+		const title = tint("#b5d6ca", "#436761", `◇ ${view.name}`);
+		const badge = th.style(view.status, { fg: signal, bold: true });
+		const caption = view.caption && !compact ? th.fg("muted", `  ${view.caption}`) : "";
+		const heading = truncateToWidth(title + caption, Math.max(1, contentWidth - visibleWidth(badge) - 1), "…", true) + " " + badge;
+		const lines = [border(`╭${"─".repeat(width - 4)}×─╮`), row(heading, true, true)];
 		this.regions.push({ y: 0, start: width - 3, end: width - 2, action: this.close });
 		const label = (text: string) => tint("#8fb9ac", "#436761", text.padEnd(7));
 		const field = (name: string, value: string, highlighted = false) => row(`${label(name)}${truncateToWidth(value, contentWidth - 7, "…")}`, true, highlighted);
@@ -139,12 +172,21 @@ export class GuardOverlay {
 			lines.push(field(index === 0 ? "GOAL" : "", th.bold(text)));
 		}
 		if (view.batch && height >= 22) lines.push(field("BATCH", view.batch));
-		lines.push(field("STATUS", th.style(view.status, { fg: signal, bold: true }), true));
+		if (view.progress.total && !view.progress.available) lines.push(field("CHECKS", "Verification unavailable"));
+		else if (view.progress.total) {
+			const { verified, total } = view.progress;
+			const count = `${verified}/${total} verified`;
+			const size = Math.min(28, goalWidth - count.length - 2);
+			const filled = Math.floor(size * verified / total);
+			const bar = size >= 6 ? th.fg("success", "━".repeat(filled)) + th.fg("dim", "─".repeat(size - filled)) + "  " : "";
+			lines.push(field("CHECKS", bar + count));
+		}
 		if (view.now) lines.push(field("NOW", view.tone === "warning" ? th.style(view.now, { fg: signal }) : view.now));
-		if (view.next && height >= 19) lines.push(field("NEXT", view.next));
+		if (view.next) lines.push(field("NEXT", view.next));
 		const addButtons = (buttons: { text: string; action?: () => void }[], header: boolean, gap: string) => {
 			let text = "", x = 2;
-			for (const button of buttons) {
+			for (const [buttonIndex, button] of buttons.entries()) {
+				if (compact && header && buttonIndex > 1) break;
 				const span = visibleWidth(button.text);
 				if (x > 2 && x + span > width - 1) { lines.push(row(text, header)); text = ""; x = 2; }
 				if (button.action && x + span <= width - 1) this.regions.push({ y: lines.length, start: x, end: x + span, action: button.action });
@@ -159,26 +201,29 @@ export class GuardOverlay {
 				text: th.fg(control.action ? control.color || "success" : "dim", `[${control.label}]`), action: control.action,
 			})), true, " ");
 		}
-		lines.push(rule());
+		if (!compact) lines.push(rule());
 		addButtons(tabs.map((name, index) => ({
-			text: index === this.tab ? tint("#7fc9ac", "#436761", `● ${name}`) : th.fg("muted", `○ ${name}`),
+			text: compact ? th.fg(index === this.tab ? "accent" : "muted", index === this.tab ? `[${name}]` : name) : index === this.tab ? tint("#7fc9ac", "#436761", `● ${name}`) : th.fg("muted", `○ ${name}`),
 			action: () => this.openTab(index),
-		})), false, "   ");
-		lines.push(rule());
+		})), false, compact ? " " : "   ");
+		if (!compact) lines.push(rule());
 		this.bodyTop = lines.length;
 		const conversation = this.showDetails ? view.conversation : view.conversation.map(message => {
 			if (message.status !== "ERROR" && (message.intermediate || processKinds.has(message.kind))) return { ...message, collapsed: true };
 			return message.detail && message.kind !== "summary" ? { ...message, detail: undefined, meta: undefined } : message;
 		});
-		this.content.setMessages(this.tab === 0 ? conversation : [{ author: tabs[this.tab], kind: "system", text: this.tab === 1 ? view.activity : view.configuration }]);
+		const page = tabs[this.tab];
+		this.content.setMessages(this.tab === 0 ? conversation : [{ author: page, kind: "system", text: page === "Progress" ? view.progress.text : page === "Activity" ? view.activity : view.configuration }]);
 		const input = [...this.editor.render(contentWidth)];
 		const completing = this.editor.isShowingAutocomplete();
 		this.editorHeight = Math.min(input.length, completing ? 6 : 4, Math.max(1, height - lines.length - 6));
 		const cursor = input.findIndex(line => line.includes(CURSOR_MARKER));
-		if (view.inputHint && !completing && cursor >= 0) input[cursor] = `${input[cursor].trimEnd()}${th.fg("dim", view.inputHint)}`;
+		if (view.inputHint && !completing && cursor >= 0) input[cursor] = `${input[cursor].trimEnd()}${th.fg("dim", shortHints && view.goal && !this.editor.getText() ? "Message Guard · /" : view.inputHint)}`;
 		this.editorOffset = Math.max(0, Math.min(input.length - this.editorHeight, cursor - this.editorHeight + 1));
-		const footerHeight = this.tab === 0 ? 4 : 3;
-		const showShortcutHint = !!view.shortcutHint && height - lines.length - this.editorHeight >= footerHeight + 3;
+		const menu = this.completionMenu();
+		const showDetailButton = this.tab === 0 && !compact && !menu;
+		const footerHeight = showDetailButton ? 4 : 3;
+		const showShortcutHint = !compact && !!view.shortcutHint && height - lines.length - this.editorHeight >= footerHeight + 3;
 		this.bodyHeight = Math.max(1, height - lines.length - this.editorHeight - footerHeight - Number(showShortcutHint));
 		const rendered = this.scroll.render(contentWidth);
 		this.scroll.updateLayout(rendered.length, this.bodyHeight, () => this.tui.requestRender());
@@ -187,17 +232,28 @@ export class GuardOverlay {
 		this.scrollAfterLayout = undefined;
 		const visible = rendered.slice(this.scroll.scrollTop, this.scroll.scrollTop + this.bodyHeight);
 		while (visible.length < this.bodyHeight) visible.push("");
+		if (menu) {
+			const count = Math.min(6, this.bodyHeight, menu.items.length);
+			const start = Math.min(Math.max(0, menu.selected - Math.floor(count / 2)), menu.items.length - count);
+			const choices = menu.items.slice(start, start + count).map(({ name, hint }, index) => {
+				const active = start + index === menu.selected;
+				const labelWidth = Math.max(13, ...menu.items.map(item => item.name.length + 1));
+				const label = active ? th.fg("accent", `› ${th.bold(name.padEnd(labelWidth))}`) : `  ${name.padEnd(labelWidth)}`;
+				return label + th.fg("muted", truncateToWidth(hint, contentWidth - labelWidth - 2, "…"));
+			});
+			visible.splice(-count, count, ...choices);
+		}
 		lines.push(...visible.map(text => row(text)), rule());
-		if (this.tab === 0) {
+		if (showDetailButton) {
 			const details = this.showDetails ? "[− Hide details]" : "[+ Show details]";
 			this.regions.push({ y: lines.length, start: 2, end: 2 + visibleWidth(details), action: this.toggleDetails });
 			lines.push(row(th.fg("accent", details) + th.fg("muted", " · Ctrl+D")));
 		}
 		this.editorTop = lines.length;
 		lines.push(...input.slice(this.editorOffset, this.editorOffset + this.editorHeight).map(text => row(text)));
-		lines.push(row(view.messageProgress
+		lines.push(row(menu ? th.fg("muted", `↑↓ ${menu.selected + 1}/${menu.items.length} · Tab fill · Esc hide`) : view.messageProgress
 			? th.fg("accent", `◌ ${view.messageProgress}`)
-			: th.fg("muted", "Enter send · Tab views · PgUp/PgDn scroll · Esc close")));
+			: th.fg("muted", compact ? "Tab views · PgUp/Dn · Esc" : "Enter send · Tab views · PgUp/PgDn scroll · Esc close")));
 		if (showShortcutHint) lines.push(row(th.fg("dim", view.shortcutHint!)));
 		lines.push(border(`╰${"─".repeat(inner)}╯`));
 		return lines;

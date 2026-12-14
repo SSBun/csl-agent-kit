@@ -1,7 +1,10 @@
 import { getMarkdownTheme, type Theme } from "@earendil-works/pi-coding-agent";
 import { Markdown, Text, parseColor, truncateToWidth, visibleWidth, type Component } from "@earendil-works/pi-tui";
 
+import { statusTitle, type GuardSignal } from "./guard-presentation.ts";
+
 export type GuardMessage = {
+	signal?: GuardSignal;
 	author: string;
 	at?: number;
 	text: string;
@@ -44,6 +47,8 @@ export function guardHistoryMessages(history: GuardHistoryItem[], streaming = fa
 		return messages.map(message => ({ ...message, at: item.at }));
 	});
 }
+
+const messageTime = new Intl.DateTimeFormat("en-GB", { timeStyle: "medium" });
 
 const messageStyles = {
 	thinking: ["⋯", "THINKING", "#b1a1d6", "#675281"],
@@ -94,8 +99,18 @@ export class GuardMessageList implements Component {
 		const th = this.theme, output: string[] = [];
 		let expandedBefore = false;
 		for (const message of this.messages) {
-			if (output.length && (expandedBefore || !message.collapsed)) output.push("");
-			expandedBefore = !message.collapsed;
+			const compact = message.collapsed || !!message.signal;
+			if (output.length && (expandedBefore || !compact)) output.push("");
+			expandedBefore = !compact;
+			if (message.signal) {
+				const title = statusTitle(th, message.signal);
+				const line = title + (message.text ? ` ${message.text}` : "");
+				const stamp = message.at && Number.isFinite(message.at) ? messageTime.format(new Date(message.at)) : "";
+				const gap = width - visibleWidth(line) - visibleWidth(stamp);
+				if (stamp && gap >= 2 && !line.includes("\n")) output.push(line + " ".repeat(gap) + th.fg("dim", stamp));
+				else output.push(...new Text(line, 0, 0).render(width));
+				continue;
+			}
 			const appearance = th.appearance === "dark" ? 0 : 1;
 			const isUser = !message.kind && message.author === "You";
 			const style = message.kind ? messageStyles[message.kind] : isUser
@@ -119,16 +134,21 @@ export class GuardMessageList implements Component {
 			const title = prefixColor
 				? th.style(style[0], { fg: prefixColor, bold: true }) + " " + label
 				: paintTitle(`${style[0]} ${style[1]}${author}`);
+			const heading = message.collapsed ? `${th.fg("muted", "▸")} ${title}` : title;
+			const time = new Date(message.at ?? NaN);
+			const timestamp = Number.isFinite(time.getTime()) ? `  ${messageTime.format(time)}` : "";
+			const timeLabel = timestamp && visibleWidth(heading) + timestamp.length <= width ? th.fg("dim", timestamp) : "";
 			if (message.collapsed) {
-				output.push(truncateToWidth(`${th.fg("muted", "▸")} ${title}`, width, "…"));
+				output.push(truncateToWidth(heading, width, "…") + timeLabel);
 				continue;
 			}
-			const titleLines = new Text(title, 0, 0).render(width);
+			const titleLines = new Text(heading, 0, 0).render(width);
 			const bg = headerBackground && parseColor(headerBackground[appearance]);
-			output.push(...(bg ? titleLines.map(line => {
+			output.push(...titleLines.map((line, index) => {
 				const text = line.trimEnd();
-				return th.style(text, { bg }) + line.slice(text.length);
-			}) : titleLines));
+				const headingText = bg ? th.style(text, { bg }) : text;
+				return headingText + (index === 0 ? timeLabel : "");
+			}));
 			if (message.meta) output.push(...new Text(th.fg("dim", `  ${message.meta}`), 0, 0).render(width));
 			if (message.text) {
 				const body = new Markdown(message.text, 0, 0, getMarkdownTheme()).render(Math.max(1, width - 2));
