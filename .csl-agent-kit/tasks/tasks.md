@@ -1,5 +1,7 @@
 # 任务索引
 
+- [提交 Guard 状态行与连接提示相关改动](tasks/commit-guard-status-lines.md) — Completed (2026-12-14 21:31)
+
 - [Guard 聊天状态行与连接提示](tasks/guard-status-lines.md) — Completed (2026-12-14 21:27)
 
 - [正式 Guard 与预览共享新版监督面板](tasks/unify-guard-overlay.md) — Completed (2026-12-14 20:10)
