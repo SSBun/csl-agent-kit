@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "fix-guard-message-rendering",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复真实 Guard 消息块和颜色与预览不一致",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "真实 Guard 浮层与guard-preview共用消息块呈现，用户、助手、工具调用与结果、MCP及错误有一致的类型、颜色和详情层次；历史与实时输出均走该路径，限制长工具输出，保留Signal rail顶部和现有控制及输入行为。"
+    }
+  ],
+  "scope": "修复真实 Guard 浮层消息块与已确认预览不一致的问题。保留 Signal rail 顶部、现有控制权限、模型选择和输入行为；不修改当前生产 Guard、不自动重启、不提交本轮源码改动。真实消息只展示公开正文与工具元数据，不读取私有 thinking。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-guard-message-rendering.md",
+    "sha256": "b8b5f70bf7c7d4fa6e96bb94771f269dd801ce54d422dab9f0319c76b1539a75",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 15:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 复现单Markdown与预览独立着色的差异，恢复消息类型。\n2. 让真实浮层和预览共用消息渲染组件，保留原生Markdown正文，限制工具详情长度。\n3. 在隔离SDK、真实Guard进程及IPC验证实时消息、历史回放、颜色一致性与现有UI行为。\n4. 固定源码和证据，等待可用fresh/read-only独立审查，有发现则修复复查，通过后再最终验证。",
+    "result": "- T1: 当前Pi 1.9.0、隔离真实Guard和Unix IPC验证实时工具事件、流式正文、daemon公开历史与重开消息；同一消息在实际/预览渲染器中字节一致；RGB标题和长JSON限幅通过。MCP错误使用合成夹具，未连接真实服务。见observations.json和real-message-blocks.ansi；当前生产会话尚未重载。\n- Review gate: Required — 需要fresh/read-only独立审查；当前会话无调度能力，保留Required。",
+    "verification": "",
+    "block": "- Reason: 本次跨daemon公开历史、客户端事件与真实UI的修复需要R2独立只读审查；当前会话无可调用的fresh/read-only Reviewer调度能力，不能以作者自查代替Passed。\n- Unblock when: 在可验证的新上下文中调度实际只读Reviewer访问当前固定源码和证据，完成task-review；有发现则修复复查，通过后执行最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

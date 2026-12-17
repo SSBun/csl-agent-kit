@@ -1,0 +1,182 @@
+{
+  "schema": "task/v2",
+  "id": "task-planning-copy",
+  "title": "完善任务规划与面板文本复制",
+  "version": 18,
+  "updatedAt": "2026-12-15T16:22:11.276Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:14:33.578Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "planning",
+      "description": "普通实现任务先记录有意义的执行步骤"
+    },
+    {
+      "id": "copy",
+      "description": "列表和详情支持拖选、分级复制、清除选择与原有导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "policy",
+      "description": "更新规划契约及统一 Task Skill"
+    },
+    {
+      "id": "selection",
+      "description": "实现跨行拖选、选择高亮与键鼠交互"
+    },
+    {
+      "id": "export",
+      "description": "接入行、页签和完整 Markdown 复制"
+    },
+    {
+      "id": "validation",
+      "description": "隔离验证剪贴板、导航、类型和技能质量"
+    }
+  ],
+  "startedAt": "2026-12-15T16:14:44.707Z",
+  "states": {
+    "policy": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:15:08.406Z",
+      "result": "统一 Skill、操作协议、Agent 契约已明确单目标仍按实际阶段拆分。",
+      "finishedAt": "2026-12-15T16:15:24.676Z"
+    },
+    "selection": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:15:24.762Z",
+      "result": "可见视口、双向拖选、宽字符和高亮逻辑已接入。",
+      "finishedAt": "2026-12-15T16:16:32.852Z"
+    },
+    "export": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:16:32.948Z",
+      "result": "接入 Pi 剪贴板 API、选区、逻辑行、页签、Markdown 与失败提示。",
+      "finishedAt": "2026-12-15T16:17:18.699Z"
+    },
+    "validation": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:17:18.785Z",
+      "result": "严格类型检查、技能检查、组件模拟和计时器回归演练完成。",
+      "finishedAt": "2026-12-15T16:18:58.984Z"
+    }
+  },
+  "results": {
+    "planning": "Agent 契约与统一 Skill 写明普通实现即使单目标也先持久化步骤，保留真正原子操作与并行图。Task 质量门禁通过，agent-hooks 只有长度警告。",
+    "copy": "原生主题及鼠标分发模拟三轮各 11 次内存复制，含中文跨行反选、详情页、列表和主题、Ctrl+C、y/Y、增强键及备用键、失败提示；类型检查与动画回归通过。没有写入系统剪贴板，未运行单测。"
+  },
+  "childVersions": {},
+  "summary": "普通实现任务先规划，任务浏览器支持可见区域拖选、逻辑行、完整页签、Markdown 复制与失败提示。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨协议与 Pi 选择、剪贴板、键鼠事件及显示生命周期。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "48b13e23ba23f964c8dabc7a5e4e62a78939aef2d5dc8a5e0e48cf8209a60d6b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "b53ba0b2f8bacc1577c1aa5f7948c9164e2223bfbafc0f6c466981be4f3f6b1b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+        "sha256": "3cf83bed67b0a6824125cd4cfff10feb7ea68973a1e447ca0b6cc0f146f14612",
+        "git": "49aeda4385a069fd3237c5f6c2fd0e01e925c9275abdc7e827a1bebc5efd1991"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "c5f9a824105b8a76e9a067e0237112e6642ba30b892d3264d32333d746b2bf74",
+        "git": "92e6989bef5ea851a2766007bc1f1ca26645103a21413a36536a3e7ebd577bbc"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "9926fb4ff3cfd4bd37b28cda1414479afb826777484a5e6797227c8bafa1ecbb",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8c2e5693eaae2cab74cf5075fbf91b4b5de113a99289ec5e890daa5056d788c7",
+    "snapshot": "snapshot:task-planning-copy:8c2e5693eaae2cab74cf5075fbf91b4b5de113a99289ec5e890daa5056d788c7",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "20bb21326f16ec1d96f1360a4cd4a577650fb391ab3d705d1970017ba97502c3"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "7814171f33a93aee10bca577cc365f6b19d556726bcf90341e877c33877591ee"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "32364ebf4855fc4b3375ed81b19bfa7a0f5020d9067041578983d089591c0539"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "1661e01e9b628a86ee37990f54020e8b0476360230609980b7c1a6367be68229"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "40154cdb13c22d525ed67704296527e223b12c9ec323f8482cc377b3a13023aa"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/task-planning-copy/artifacts/snapshot.json",
+        "sha256": "35494b6e89689ff56f111fd20c9169411f0760d11707362131c2066b558ddb98"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/task-planning-copy/artifacts/pi-source.txt",
+        "sha256": "054d9c5603466f1ea1f3decef9cd0bb630160269de4f9d2b8df307cadfad3761"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/task-planning-copy/artifacts/walk.mjs",
+        "sha256": "5f106d3b538018eabf7be26f4f57b3ff46513ca38d2caee89f162579dbdba59e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/task-planning-copy/artifacts/output.txt",
+        "sha256": "e86282460a089f4ac501c6fea4d52f0a0f875b44a73c8ad0362a7e701ebb326d"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-15T16:22:08.135Z",
+      "kind": "review",
+      "text": "核对五项快照、十一项相关证据及宿主回传，无阻断，实机和系统剪贴板未验证。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "4e1a948e-58e4-4ce0-b7f1-8fa5b7e31609",
+      "snapshot": "snapshot:task-planning-copy:8c2e5693eaae2cab74cf5075fbf91b4b5de113a99289ec5e890daa5056d788c7",
+      "outcome": "no blocking findings",
+      "archiveHash": "f29efea4ba772cd9dbc798fa948f991fe05aa993fe6aa5c8f8e79f0dc904685f"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核后重跑严格类型检查、11 次模拟复制和失败路径，全部通过。未修改系统剪贴板，未跑单测。",
+    "at": "2026-12-15T16:22:11.069Z"
+  },
+  "completedAt": "2026-12-15T16:22:11.276Z"
+}

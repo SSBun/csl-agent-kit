@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "explain-pi-subagents-html",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "制作 Pi 子 Agent 插件实现原理双栏 HTML 教程",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付单文件离线中文HTML，左侧面向软件开发者详细解释本机pi-subagents实现，右侧解释对应术语与技术，内容简洁专业并附可核对的版本和源码依据。"
+    }
+  ],
+  "scope": "基于本机 pi-subagents 0.89.1 的源码调研报告，交付单个离线中文 HTML。保留左正文、右术语的双栏结构；不修改 Pi 配置或插件，不启动子 Agent，不创建 worktree，不运行项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/explain-pi-subagents-html.md",
+    "sha256": "6db7981c4419d63236b81eaccb84b1d769c1561d63d4bb0e28b9ba146929ac3e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 22:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 沿前台本地执行入口核查定义发现、参数归一化、能力计划、SDK 子会话、事件收敛与结果写入。\n2. 对照后台 runner 和 workflow 脚本的代码，明确进程／会话／Worker 的区别及隔离限度。\n3. 输出双栏教程：正文、代码片段、交互式生命周期与联动术语解释；附版本、源码路径与定位。\n4. 检查 HTML、内联脚本、离线依赖和浏览器显示；按静态报告的实际改动完成自检。",
+    "result": "- T1: 已交付69,574字节单文件中文HTML；左侧12章节解释本机pi-subagents 0.89.1实现，右侧25术语随章节联动并支持搜索与点击定位。正文17组源码定位对应26文件摘要。真实浏览器验证桌面双栏、390px窄屏、目录和术语交互；零外部页面资源，标签/锚点/脚本检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终HTML与来源/浏览器证据已固定为5文件快照；页面无外部依赖，桌面和390px均无横向溢出；未运行项目测试套件或插件执行。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

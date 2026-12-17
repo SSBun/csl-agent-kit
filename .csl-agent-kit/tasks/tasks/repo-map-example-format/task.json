@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-example-format",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Example Format",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a repo-map example markdown file as a reference resource."
+    },
+    {
+      "id": "s2",
+      "description": "Link the example from `skills/repo-map/SKILL.md`."
+    },
+    {
+      "id": "s3",
+      "description": "Make clear that example facts must not be copied into target reports."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the skill and reference."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-example-format.md",
+    "sha256": "e44e806878a2d6eaa3b46557871257bf18f8505edabf64b7549f77dfc7928db1",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a repo-map example markdown file as a reference resource.\n- [x] Link the example from `skills/repo-map/SKILL.md`.\n- [x] Make clear that example facts must not be copied into target reports.\n- [x] Validate the skill and reference.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

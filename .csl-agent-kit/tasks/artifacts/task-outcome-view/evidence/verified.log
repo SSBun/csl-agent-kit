@@ -1,0 +1,54 @@
++ node -v
+v22.22.3
++ xargs shasum -a 256
+8b233ff5e140596ac0407295e67b0195b8c198db367c88d9d8a23ea867a41cd9  pi/lib/current-plan.ts
+84085724e8a8333166b006a998f8be9df88c401a117b67a25e0b5abec798582e  pi/lib/task-browser.ts
+bac64c17f77a1f367049a2cc2f431dc264706341a3b54807f64d51cc48fa715e  pi/lib/task-copy.ts
+e5ba4a8bc66d84ad77281d4a2918d597c02373ca79a21659824831b9066ef347  pi/lib/task-detail.ts
+3dd0b32e02941c1ddb56f9ac8f0b6a13170a63e7ed46716a933b80fee29de874  pi/lib/task-outcomes.ts
+53cbf83247d3e0b4cdec30ca7b695b47895af86753220bbaa3ca7ee5a0d86840  docs/guide.md
+ebe83ddfc31b3286508b88c573652b565333820e4d63fb9e7fb5b068880cd436  skills/meta/task/references/operations.md
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ node evals/scripts/evals.js check skills/meta/task --json
+{
+  "ok": true,
+  "status": "pass",
+  "summary": {
+    "pass": 1,
+    "warning": 0,
+    "failure": 0
+  },
+  "packages": [
+    {
+      "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task",
+      "name": "task",
+      "status": "pass",
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "context": {
+          "estimatedInitialLoadTokens": 511,
+          "initialTokenLimit": 1000,
+          "skillLines": 16
+        },
+        "routing": {
+          "configured": true,
+          "cases": 14,
+          "misfires": 0
+        }
+      }
+    }
+  ]
+}
++ node --no-warnings --experimental-strip-types --input-type=module
+self / pending / open / closed / limitations / decisions OK
+F / p / preview / Esc twice / D / Tab / narrow width OK
+reviewer-suite Overview Plan Execution Results Review History
+task-open-status Overview Plan Execution Results History

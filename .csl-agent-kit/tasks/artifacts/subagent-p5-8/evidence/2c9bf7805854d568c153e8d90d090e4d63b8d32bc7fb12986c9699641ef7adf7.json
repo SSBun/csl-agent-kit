@@ -1,0 +1,38 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-p5-8",
+  "files": [
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "de58dea0fd47fd31c7b2976a7444efd43c780129997cb24517dda2e13e45c772",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "bfcb8ee2147b9d75aa0bcd2c716633317c085943836bcb06efa4f5daf19f87fd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-apply.test.mjs",
+      "sha256": "8c21fd027b00bec1d20b9ba6b5d313d5e9eea0cc1cf83d10246e759fdeb6b027",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

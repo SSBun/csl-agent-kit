@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "create-concept-metro",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "创建概念地铁技能",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供名为 concept-metro 的可发现技能，保留用户指定的四个教学模块、关系边界、术语顺序与表达约束"
+    },
+    {
+      "id": "t2",
+      "description": "技能通过本地 Skill Quality 检查"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/create-concept-metro.md",
+    "sha256": "c08b0b8ca476dd9473c850ec87f58dcbbe66331f15dc7dbfbdec04b10c2651ae",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 已完成技能定义与逐项要求核对；以标准 SKILL.md 及 frontmatter 提供发现入口。\n2. 完成本地质量检查、内容快照与最终验证后交付。",
+    "result": "- T1: 已新增标准 frontmatter 的 skills/dev/concept-metro/SKILL.md；逐项核对四模块、数量、术语顺序、解释长度、四种关系和跨领域聚焦要求均已写入。\n- T2: node skills/meta/skill-quality/scripts/check.js skills/dev/concept-metro 返回 1 passed、0 warning、0 failed。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已核对最终技能内容及快照，质量检查 0 警告 0 失败；未安装或刷新宿主，未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

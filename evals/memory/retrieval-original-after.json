@@ -1,0 +1,196 @@
+{
+  "suite": "b8c6929e690319a494a5691dd9a3759819a554fdadc5e9bed4245b236206e73b",
+  "implementation": "e97a9e0cd5aa2b26b13616fb2f4fcfe7cd1c6e086d42ca919c13bb5d9621eae4",
+  "node": "v22.22.3",
+  "platform": "darwin-arm64",
+  "sqlite": "3.51.0",
+  "metrics": {
+    "recallAt3": 0.9333,
+    "mrrAt3": 0.9,
+    "precisionAt3": 0.3333,
+    "returned": 16,
+    "staleRate": 0.0625,
+    "duplicateRate": 0,
+    "scopeLeaks": 0,
+    "inactiveLeaks": 0,
+    "falsePositives": 0,
+    "maxOutputBytes": 919,
+    "samples": 42,
+    "p95Ms": 65.2641,
+    "empty": 106496,
+    "populated": 163840,
+    "grown": 393216,
+    "growthAmplification": 6.9344
+  },
+  "rows": [
+    {
+      "name": "exact",
+      "expected": [
+        "deps"
+      ],
+      "labels": [
+        "deps"
+      ],
+      "bytes": 518
+    },
+    {
+      "name": "order",
+      "expected": [
+        "deps"
+      ],
+      "labels": [
+        "deps"
+      ],
+      "bytes": 530
+    },
+    {
+      "name": "synonym",
+      "expected": [
+        "deps"
+      ],
+      "labels": [
+        "deps"
+      ],
+      "bytes": 525
+    },
+    {
+      "name": "english",
+      "expected": [
+        "timeout"
+      ],
+      "labels": [
+        "timeout"
+      ],
+      "bytes": 528
+    },
+    {
+      "name": "paraphrase",
+      "expected": [
+        "timeout"
+      ],
+      "labels": [],
+      "bytes": 116
+    },
+    {
+      "name": "crossLanguage",
+      "expected": [
+        "timeout"
+      ],
+      "labels": [
+        "timeout"
+      ],
+      "bytes": 535
+    },
+    {
+      "name": "identifier",
+      "expected": [
+        "cache"
+      ],
+      "labels": [
+        "cache"
+      ],
+      "bytes": 525
+    },
+    {
+      "name": "mixed",
+      "expected": [
+        "cache"
+      ],
+      "labels": [
+        "cache"
+      ],
+      "bytes": 525
+    },
+    {
+      "name": "conflict",
+      "expected": [
+        "current"
+      ],
+      "labels": [
+        "old",
+        "current"
+      ],
+      "bytes": 908
+    },
+    {
+      "name": "duplicate",
+      "expected": [
+        "format"
+      ],
+      "labels": [
+        "format"
+      ],
+      "bytes": 520
+    },
+    {
+      "name": "feedback",
+      "expected": [
+        "deploy"
+      ],
+      "labels": [
+        "deploy"
+      ],
+      "bytes": 514
+    },
+    {
+      "name": "user",
+      "expected": [
+        "language"
+      ],
+      "labels": [
+        "language"
+      ],
+      "bytes": 463
+    },
+    {
+      "name": "localOnly",
+      "expected": [],
+      "labels": [],
+      "bytes": 116
+    },
+    {
+      "name": "scope",
+      "expected": [
+        "local"
+      ],
+      "labels": [
+        "local"
+      ],
+      "bytes": 509
+    },
+    {
+      "name": "foreignOnly",
+      "expected": [],
+      "labels": [],
+      "bytes": 116
+    },
+    {
+      "name": "inactive",
+      "expected": [],
+      "labels": [],
+      "bytes": 116
+    },
+    {
+      "name": "budget",
+      "expected": [
+        "verbose"
+      ],
+      "labels": [
+        "verbose"
+      ],
+      "bytes": 503
+    },
+    {
+      "name": "multiple",
+      "expected": [
+        "deploy",
+        "format"
+      ],
+      "labels": [
+        "format",
+        "deploy"
+      ],
+      "bytes": 919
+    }
+  ]
+}

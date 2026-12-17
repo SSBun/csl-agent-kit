@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-041",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 Codex Plugin Identity",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "将 Codex marketplace/plugin identity 改为 `csl-agent-kit@csl-agent-market`，不改 Claude、Cursor 或独立 skill 名称。"
+    },
+    {
+      "id": "s2",
+      "description": "修正 installer 的迁移流程和最小回归测试，清理 `csl@CSL`、`csl@csl` 旧注册。"
+    },
+    {
+      "id": "s3",
+      "description": "运行全量检查，迁移本机 Codex 配置并验证 hooks 只注册一次。"
+    },
+    {
+      "id": "s4",
+      "description": "更新复核；本轮未收到 commit/push 请求，因此保留仓库改动未提交。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-041.md",
+    "sha256": "84ab225de9030eab6921de1bcfb6f8274bd30beaa1611db7d76afb7ff2ce232b",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 将 Codex marketplace/plugin identity 改为 `csl-agent-kit@csl-agent-market`，不改 Claude、Cursor 或独立 skill 名称。\n- [x] 修正 installer 的迁移流程和最小回归测试，清理 `csl@CSL`、`csl@csl` 旧注册。\n- [x] 运行全量检查，迁移本机 Codex 配置并验证 hooks 只注册一次。\n- [x] 更新复核；本轮未收到 commit/push 请求，因此保留仓库改动未提交。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

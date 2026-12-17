@@ -1,0 +1,30 @@
+{
+  "schema": "topic/v2",
+  "id": "evals-system",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Evals System：框架质量与效果评估",
+  "status": "active",
+  "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "topics/evals-system.md",
+    "sha256": "75bce0427003065cb8785cb915583333664999da08babb939e1e27fcb746ab77",
+    "revisions": [
+      "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+    ],
+    "history": [
+      {
+        "reference": "self:internal-evals",
+        "repository": "local",
+        "purpose": "前置技能质量检查与评分工具",
+        "relation": "history",
+        "title": "将技能质量检查重构为仓库内部 Evals 系统",
+        "link": "../tasks/internal-evals.md"
+      }
+    ],
+    "resources": [],
+    "revision": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  }
+}

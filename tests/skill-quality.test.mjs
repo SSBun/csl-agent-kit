@@ -7,7 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const script = path.join(root, "skills", "meta", "skill-quality", "scripts", "check.js");
+const script = path.join(root, "evals", "scripts", "check-skills.js");
 
 function fixture(t) {
   const directory = mkdtempSync(path.join(os.tmpdir(), "skill-quality-"));
@@ -109,16 +109,14 @@ test("all mode discovers shared and project-local packages", (t) => {
   assert.deepEqual(result.report.packages.map(({ name }) => name).sort(), ["local-skill", "shared-skill"]);
 });
 
-test("current maintenance contracts use the built-in gate", () => {
+test("maintenance contracts use the internal gate", () => {
   const files = [
     "AGENTS.md",
-    "skills/meta/task/SKILL.md",
-    "skills/meta/task-review/SKILL.md",
     ".agents/skills/integrate-third-skills/SKILL.md",
   ];
   for (const file of files) {
     const content = readFileSync(path.join(root, file), "utf8");
-    assert.match(content, /skill-quality/);
+    assert.match(content, /csl-evals/);
   }
 });
 

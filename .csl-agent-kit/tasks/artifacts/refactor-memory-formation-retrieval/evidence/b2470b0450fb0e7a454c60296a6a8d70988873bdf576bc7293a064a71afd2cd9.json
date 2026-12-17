@@ -1,0 +1,152 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "refactor-memory-formation-retrieval",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "b2249754be93a39babbf1ab796b920db023743bd37dbf33f34c9fa6069d24222",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "1a0a2804e55c5e4c97af57a54dcf5556502f97b38c843210978577e8c413f9af",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "bb5f2b35543fe2302ebb7da2db76767428c221b6a12168d13a3dca077387c0bc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/knowledge.js",
+      "sha256": "37796849b2ad5af9e5939ebd8c90bf211b18daa7b83e90539d087aca1045cd76",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/retrieval.js",
+      "sha256": "3692f94a1a8015257312ca04f972770bd58adf0c3fc828ea1379f20a34b900c6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/formation-after.json",
+      "sha256": "c7bfec8729b89176fb95b499c9db8da30c3b28b50d8030b4fc0e305544766b45",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/formation-before.json",
+      "sha256": "72f06adc465c8f6525f9834df2093453c3214d9ad0c3c1c6f78fdc7414f3b7d9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/formation-flow.json",
+      "sha256": "52093145f8f5e6cff14c54d64929e548f415cac61882639c0204cc319f9bc03b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/formation.js",
+      "sha256": "6d17266e3c68dc468003b041c51439529c79d805f5a536214aa1c17001999b13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "286c8c641af4208a732310560f8248e467b8eaa34a24148fafd3b256f167a867",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "bf5517893be408ed237192e7df52997a59e5c1f2bbba05289e48bcbb2fb387eb",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md",
+      "sha256": "7ebc3885328044d322f149f3ec9ca7e74e744b7410ed87b256a1487613395a0a",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-memory.md",
+      "sha256": "a1e878aaa1cb6708bbfd58b2d317528bf6f552a08e62f7a164da070d65b90ac9",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

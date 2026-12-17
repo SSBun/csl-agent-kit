@@ -1,0 +1,18 @@
+{
+  "weights": {
+    "torch": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+    "mlx": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+    "llama": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+    "ort": "6d0ea863f78b4a84afa3c7fcba1ec341572b5e28121aef77b7092b1dfdf679c7"
+  },
+  "tokenizer": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+  "source": {
+    "runtime-cases.js": "6d377d44467848963cbd3c6c711a8b927e2e4db8474f32357fb8f3d639b5df8c",
+    "runtime-cases.json": "8d77a989cdde93ad091444fe4f933b7a1fa5a7a3806eab08e6cf999fa1ccb472",
+    "runtime-plan.json": "a94f90dc885cffe6ef359d45278d6448bb4ae842747b4abfd9f250282774060f",
+    "runtime-node.mjs": "277c52dcb52a106ba949c164d654b0a01d9dcb0ca005d3c74c58b7d258c6de07",
+    "runtime-python.py": "1d3ba7bcb7a8f2dc12b270fde9862b51de125871b8996b2822698f35fd337fab",
+    "runtime-bench.py": "65f2e26104262a63383aab2ee60c22adc80a156ab9da562015edd4f9a3b679e9",
+    "runtime-design.json": "f6ba2c0b02e065637296d29fddb533bc17d86557ff606a71fdc26e5e5aaf2880"
+  }
+}

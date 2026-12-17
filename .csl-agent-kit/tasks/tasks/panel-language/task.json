@@ -1,0 +1,218 @@
+{
+  "schema": "task/v2",
+  "id": "panel-language",
+  "title": "通用面板语言设置",
+  "version": 10,
+  "updatedAt": "2026-12-17T06:43:45.915Z",
+  "status": "in_review",
+  "createdAt": "2026-12-17T06:35:47.345Z",
+  "scope": "Pi 面板",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "首个通用标签可保存中英文选择并统一面板界面"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "settings",
+      "description": "增加通用设置与语言保存"
+    },
+    {
+      "id": "panels",
+      "description": "接入面板并验证"
+    }
+  ],
+  "startedAt": "2026-12-17T06:36:10.282Z",
+  "states": {
+    "settings": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:36:26.178Z",
+      "result": "通用标签、语言词典及用户级 panel.language 读写已接入",
+      "finishedAt": "2026-12-17T06:38:36.033Z"
+    },
+    "panels": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:38:36.300Z",
+      "result": "已连接任务、提案、监督、记忆和子代理。临时配置渲染及 Pi 1.10.0 类型检查通过。",
+      "finishedAt": "2026-12-17T06:43:45.490Z"
+    }
+  },
+  "results": {
+    "t1": "临时用户目录中 openSettings 从 General 切换简中后重开保留选择，40 列渲染未超宽，状态文字偏好保留，R 恢复英文。追踪各面板的词典调用，Pi 1.10.0 类型检查通过。仓库旧版 0.80.10 缺少导出，未运行测试或完整宿主。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": "pi/lib/csl-settings.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": "pi/lib/settings-overlay.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": "pi/lib/agent-activity.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": "pi/lib/guard-overlay.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": "pi/lib/run-detail.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "f11",
+      "kind": "file",
+      "path": "tests/pi-settings.test.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "新增通用语言设置，各主要面板共用。部分动态提示、错误和详情仍为英文，未运行测试。",
+  "review": {
+    "grade": "R2",
+    "reason": "涉及多个交互面板、保存和中文显示宽度",
+    "status": "required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "231c84f6f4037b6340e477d2cdc9dba52e83c689da8945cb4bf1d4ddd84629ab",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e60b4a098b98ecf7cbda613078bea2b03d864859fb651ebf5227f6ee508841d5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "33cd4ae3a7487d1d85a0d8df281b4799b59270c233ca62ccab5ad4811bac75aa",
+        "git": "973758c17d582337d7bc95860e63e59418e2b2c98e04670ed7c526521a869a69"
+      },
+      {
+        "file": "pi/lib/guard-overlay.ts",
+        "sha256": "d2d90db9fb6562a5ff638a8636d1a6ceb49def4de1a51f783ae7a10a88372ac1",
+        "git": "f3e3bec6efa352892620fd79d8d975f95ddc6f6f658180be2175c8ef06395320"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "6c1c4100b67b6ac8b9d75756a344dc412804d1d143012a680f73a019fc0caeb6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "70eda3e56ed61198c0270128e052ec5f055faba92373679fe63641a044b5c4b8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/run-detail.ts",
+        "sha256": "06b1aab1300e36e2e46ba7edf1cc2e8e13f819cca6084ca6435952eece9b0ebc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "7f5d1e0fb85c90d4fefa2636f9f1674c4c69d934488cbf3b0b6dbd7430298b7b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "21abf1a74dea10aba33bdfcf475e2f8aa6b5ed4e463e0f7d8b578db68eb995c2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "5e9a9ee34808b8d8a1e37367c9aed66b9bafcc1591bd9c311ac78d5b1ce61db7",
+        "git": "f2562b0a492e5870896ba964811c47da0c9fd35e4b9cc31dffa43097c9ee6b93"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a8e0cc0a91838637ffa1b9f47d434008b874096b0e5825c58f5818e7caf8413a",
+    "snapshot": "snapshot:panel-language:a8e0cc0a91838637ffa1b9f47d434008b874096b0e5825c58f5818e7caf8413a"
+  }
+}

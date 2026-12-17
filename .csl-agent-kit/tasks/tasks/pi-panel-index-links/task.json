@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "pi-panel-index-links",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Pi 任务与 Topic 分区标题添加索引链接",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Tasks/Workspace 分区标题链接到当前工作区任务索引，Topics 标题链接到当前工作区 Topic 索引，使用现有终端文件链接打开方式。"
+    },
+    {
+      "id": "t2",
+      "description": "保持现有列表、布局、当前项高亮和条目链接；不支持超链接的环境保持纯文本，不新增浮窗或管理操作。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-panel-index-links.md",
+    "sha256": "7dd0e880626bcbaaf8cb6a3fe88041b7f0610e52cff97e326077ecab0e5a4591",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 16:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 复用现有 OSC 8 超链接与 file URL 编码，只链接分区标题。\n2. 同步标题链接断言，检查语法、差异和纯文本回退。",
+    "result": "- T1: 静态核对 Tasks/Workspace 使用 cwd/tasks/tasks.md，Topics 使用 cwd/tasks/topics.md；均经 pathToFileURL 与原 hyperlink 编码，新增对应断言。\n- T2: 差异仅涉及标题链接与 cwd 传递，布局及条目链接未变；linkTitles=false 返回原标签；两份文件语法与差异检查通过。\n- Review gate: Skipped — R1：局部标题链接，静态核对与语法检查充分覆盖本次路径映射和回退，不声称实测外部应用。",
+    "verification": "- Passed: 当前文件 SHA-256 与 assessment 相符；语法和差异检查通过，标题目标与回退经静态核对；未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

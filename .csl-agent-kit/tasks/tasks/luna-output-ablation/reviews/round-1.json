@@ -1,0 +1,77 @@
+{
+  "taskId": "luna-output-ablation",
+  "snapshot": "snapshot:luna-output-ablation:2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/rubric.md",
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/score.py",
+    ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/scores.csv"
+  ],
+  "runId": "d223b094-21ee-4f0b-a0ee-0a286e55d4dd",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+      "sha256": "b72ee9e2dccbb5c24b8f84f25f2f4f5d3635578bd62ca52bcf59b19ef918b6d7"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p10-2E.json",
+      "sha256": "90e783583f66a859e73fdba914722270efbbb6f8a9ad4fe04371b28ca038146d"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p00-1D.json",
+      "sha256": "c3ed52aed0d971f8426fcf601486dbb14516e21c8ce4e1e849cb64d174accf90"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/q00-1E.json",
+      "sha256": "0cdc319635e353fcb200b1a45308e36d684899a2af7b02b578ac05935f97af92"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p01-2E.json",
+      "sha256": "c7fbeac1acc47fa6b9a686ed11fdf634fe48c80196abb8a912135cd1d8a0f62d"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p10-2C.json",
+      "sha256": "e7c3980255ebaf8fb63473209fe2c1471f78c85ab29bcb53b6440ed8e60b7a67"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/live.log",
+      "sha256": "357c391cddabd55886dff55b14e5f00addf48a47fa49615f0eb3d4f636229e4f"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/preview.log",
+      "sha256": "4c99da797402f3e33c687fd5da5bfb9be9597594a1d8bfebc60d3721e28fb76c"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Performed one read-only review of the supplied Luna ablation snapshot; no execution or mutations. Read all six review.files completely, plus all six additionally supplied source files, following every continuation. Traced candidate preparation, proposed-source overlays, workspace authorization, coverage validation, structured-report parsing, arm construction, per-run isolation, budgets, timeout handling, record persistence and scoring. The five arms implement the stated method/output comparisons; D asserts prompt equality with the production candidate prompt. Each run receives a fresh directory, session, ChangeBook and findings collection. Static tracing supports the fixture truth: only q10 permits a stale completion to delete a replacement; p's first bit controls caller-array mutation and its second bit controls numeric-zero substitution. Manually reconciled the hit, false-positive, failure, exact-result and paired-comparison counts in scores.csv with report.md and score.py. Sampled full raw records p00-1D, p10-2C, q00-1E, p01-2E and p10-2E. These support counting structured/tool findings as delivered signals despite contradictory prose, excluding an explicitly withdrawn text finding, retaining a correct pre-timeout tool diagnosis as a raw hit, and withholding delivery credit when normal completion fails. Findings: none.",
+  "authorEvidence": "Examined report.md, rubric.md, score.py, scores.csv, preview.log and live.log in full, and the five sampled raw records. The inherited logs record 80 runs and three E-arm aborts. The report's 10/10 delivered hits for A–D, 9 raw versus 8 delivered hits for E, false-positive counts of 1/0/1/5/2, and exact-result counts of 15/16/15/11/11 agree with the supplied scoring rows and encoding rules. The report explicitly limits interpretation to two synthetic projects, acknowledges recall saturation, visible-arm manual scoring, JSON's additional evidence requirements, E's append-only prototype, unmatched random sampling seeds and potentially missing timeout usage. Behavioral witness assertions and formal-validation success are author evidence; I inspected their implementation but did not rerun them.",
+  "limits": "Raw-record review was sampled rather than a fresh adjudication of all 80 records. I did not execute fixture witnesses, the benchmark, the scorer or schema validation, and did not independently recompute cryptographic hashes or all token/cost totals. Snapshot identity and coverage enforcement are delegated to the host, as requested. The reviewed identity is the supplied snapshot:luna-output-ablation:2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00. This review establishes no broader performance claim beyond the supplied experiment."
+}

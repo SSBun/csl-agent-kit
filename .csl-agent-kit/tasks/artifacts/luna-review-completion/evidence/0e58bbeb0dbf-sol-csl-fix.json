@@ -1,0 +1,1 @@
+{"id":"0e58bbeb0dbf6eb04c30813677d3f6cdba01ca4a0ecf8742c6ed30d16be1d5ce","arm":"sol-csl","kind":"fix","model":"codex/gpt-5.6-luna","calls":1,"tokens":7675,"usd":0.00098392,"prompt":"fe4b0d3c8fc6d2286712d87b32459ab39f6039970c35572bd655dc0a0648dfd7","value":{"cache.mjs":"export const cache=new Map();\nexport const key=(id,unit)=>JSON.stringify([unit,id]);"},"ms":3637}

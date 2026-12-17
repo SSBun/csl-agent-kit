@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "clean-workspace-preview",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "工作区预览仅保留新版设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "删除全部旧样例和旧渲染路径，仅保留三个新版场景并统一正式渲染，入口、编号、轮播与快捷键一致"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/clean-workspace-preview.md",
+    "sha256": "a7cfeda8f966c58438366ba0f73a4182f357816daf3078b8a897c4fa8f733887",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 19:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "收敛三种模拟数据到同一入口，保留标题和分栏工具，核对渲染与快捷键。",
+    "result": "- T1: 三个场景均用正式 ActivityView，模拟切换、轮播和旧名称提示通过\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 严格类型及正式渲染模拟通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

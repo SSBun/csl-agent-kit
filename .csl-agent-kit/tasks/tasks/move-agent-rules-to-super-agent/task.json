@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "move-agent-rules-to-super-agent",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Move agent rules into the super-agent directory",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "The canonical default rules and workspace lifecycle dispatcher live under `super-agent/`, with the obsolete root `references/` directory removed when empty."
+    },
+    {
+      "id": "t2",
+      "description": "Installer, hooks, package contents, documentation, tests, and durable workspace context consistently use the new paths and default-authoritative behavior."
+    },
+    {
+      "id": "t3",
+      "description": "Installing the `super-agent` target replaces existing instruction symlinks and backs up regular files by default, while dry-run remains non-mutating."
+    },
+    {
+      "id": "t4",
+      "description": "Focused CLI, rule-contract, package, and path-staleness checks pass without changing the user's installed global links."
+    }
+  ],
+  "scope": "- Include the canonical agent rules, workspace lifecycle injection, every active runtime/package consumer, and forced relinking behavior.\n- Include authoritative default installation: replace existing instruction symlinks and back up regular files without requiring `--force`.\n- Exclude running the real installer or changing the user's current global links; the user will perform that reset.",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/move-agent-rules-to-super-agent.md",
+    "sha256": "bec4b750cba50ba3da227db1a1e37ef6cdf9e3a42cad82e239543790026ded73",
+    "status": "completed",
+    "original": "Completed (2026-07-23 14:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. Move the two production rule assets into the new top-level ownership directory.\n2. Make the super-agent install target authoritative by default and update its focused regression coverage.\n3. Verify runtime paths, package contents, and dry-run behavior, then complete independent review.",
+    "result": "- T1: Moved the canonical rule source to `super-agent/AGENTS.md` and the injected dispatcher to `super-agent/workspace-workflow-gates.md`; the empty `references/` directory was removed.\n- T2: Installer, hooks, npm whitelist, README, `.gitignore`, rule tests, and durable workspace context now describe the new paths and authoritative default behavior. The compatibility wrapper already forwards all options to the Node CLI.\n- T3: `installSuperAgent` reuses the existing link routine with `force: true`. The regression test proves default dry-run leaves an unrelated symlink and regular file unchanged, while default real installation relinks the symlink and backs up the regular file before replacement.\n- T4: CLI tests passed 26/26, the two moved-rule contract tests passed, the real-HOME wrapper dry-run planned four default relinks without changing installed links, and package, syntax, JSON, tree, and `git diff --check` checks passed. local quality gate trigger evaluation remains 37/37 from the unchanged rule content. Full `npm test` remains red only in the two pre-existing task-suite contracts recorded earlier.\n- Review: `APPROVED` after three cumulative passes; report: [move-agent-rules-to-super-agent](../artifacts/move-agent-rules-to-super-agent/reports/adversarial-review.md)",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

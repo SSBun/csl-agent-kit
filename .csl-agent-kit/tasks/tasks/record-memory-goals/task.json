@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "record-memory-goals",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将记忆优化目标分析归档到分层记忆专题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "分层记忆专题可查阅上文的优化目标分析，并区分建议、基线和生效要求。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/record-memory-goals.md",
+    "sha256": "a92c905a41bf75d8947de8ace42fbc20c36706ab4ac1877563d96a155232f602",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对原始指标，归档分析，验证专题引用和规格版本。",
+    "result": "- T1: 专题列表中的 reference 可打开，基线与建议分列，三条文内链接有效，原资源与规格摘要不变。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 专题结构、采用版本和参考资料链接均已核对",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

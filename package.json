@@ -1,7 +1,7 @@
 {
   "name": "@ssbun/csl-agent-kit",
   "version": "5.2.0",
-  "description": "Personal agent toolkit for skills, plugins, commands, hooks, and Pi extensions across Claude Code, Codex, Cursor, and Pi.",
+  "description": "A native agent framework for Pi with task orchestration, subagents, memory, hooks and session supervision.",
   "author": {
     "name": "CSL"
   },
@@ -20,54 +20,41 @@
   "files": [
     "CHANGELOG.md",
     "bin/",
-    "commands/",
-    "hooks/",
     "pi/",
     "prompts/",
     "scripts/install.sh",
-    "skills/dev/",
-    "skills/domain/",
-    "skills/meta/",
-    ".agents/plugins/",
-    ".claude-plugin/",
-    ".codex-plugin/",
-    ".cursor-plugin/"
+    "skills/meta/"
   ],
   "publishConfig": {
     "access": "public"
   },
   "bin": {
-    "csl-agent-kit": "bin/csl-agent-kit.js",
-    "yunxiao": "skills/domain/yunxiao/scripts/yunxiao.mjs"
+    "csl-agent-kit": "bin/csl-agent-kit.js"
   },
   "scripts": {
+    "postinstall": "node bin/memory/providers/llama-install.js",
     "prepack": "node bin/check-skill-tree.js",
-    "test": "npm run test:cli && npm run test:agent-hooks && npm run test:tasks && npm run test:archive",
+    "evals": "node evals/scripts/evals.js",
+    "test:evals": "node evals/scripts/evals.js unit",
+    "test": "npm run test:evals && npm run test:cli && npm run test:agent-hooks && npm run test:tasks && npm run test:archive",
     "test:all": "npm test && npm run test:pi",
     "test:cli": "node --test tests/cli-install-output.test.js tests/third-party-skills.test.js",
-    "test:agent-hooks": "node --test tests/agent-hooks.test.js tests/commit-guard.test.js",
-    "test:commit-guard": "node --test tests/commit-guard.test.js",
-    "test:tasks": "node --test tests/task-files.test.mjs tests/csl-tasks-core.test.mjs tests/task-evidence.test.mjs tests/topics.test.mjs tests/task-mode.test.js",
+    "test:agent-hooks": "node --test tests/agent-hooks.test.js",
+    "test:tasks": "node --test tests/task-storage-v2.test.js tests/task-files.test.mjs tests/csl-tasks-core.test.mjs tests/task-evidence.test.mjs tests/topics.test.mjs tests/task-mode.test.js",
     "test:archive": "node --test tests/archive-session.test.mjs",
     "test:pi": "node tests/run-pi-tests.js",
-    "check": "node --check bin/csl-agent-kit.js && npm run test:all && node bin/csl-agent-kit.js install --yes --dry-run --json",
+    "check": "npm run evals -- validate && node --check bin/csl-agent-kit.js && npm run test:all && node bin/csl-agent-kit.js install --yes --dry-run --json",
     "check:cli": "node --check bin/csl-agent-kit.js && npm run test:cli && node bin/csl-agent-kit.js install --yes --dry-run --json"
   },
   "keywords": [
     "pi-package",
-    "skills",
+    "pi",
+    "agent-framework",
+    "subagents",
     "agent-skills",
-    "agent-toolkit",
-    "plugins",
-    "commands",
-    "hooks",
-    "ios",
-    "macos",
-    "swift",
-    "release",
-    "project-analysis",
     "task-review",
-    "figma",
+    "hooks",
+    "memory",
     "sop"
   ],
   "pi": {
@@ -75,25 +62,37 @@
       "./pi/extensions"
     ],
     "skills": [
-      "./skills"
+      "./skills/meta/agent-guard",
+      "./skills/meta/agent-hooks",
+      "./skills/meta/agent-memory",
+      "./skills/meta/agent-migration",
+      "./skills/meta/agent-rules",
+      "./skills/meta/agent-sops",
+      "./skills/meta/archive",
+      "./skills/meta/task",
+      "./skills/meta/task-mode"
     ],
     "prompts": [
       "./prompts"
     ]
   },
+  "optionalDependencies": {
+    "node-llama-cpp": "3.22.4"
+  },
   "dependencies": {
-    "classic-level": "^3.0.0",
-    "mqtt": "^5.15.2",
-    "prompts": "^2.4.2",
-    "sharp": "^0.32.6",
     "yaml": "^2.0.0"
   },
   "peerDependencies": {
+    "@earendil-works/pi-agent-core": "^1.4.0",
     "@earendil-works/pi-ai": "^1.4.0",
     "@earendil-works/pi-coding-agent": "^1.4.0",
-    "@earendil-works/pi-tui": "*"
+    "@earendil-works/pi-tui": "*",
+    "typebox": "^1.3.27"
   },
   "peerDependenciesMeta": {
+    "@earendil-works/pi-agent-core": {
+      "optional": true
+    },
     "@earendil-works/pi-ai": {
       "optional": true
     },
@@ -101,6 +100,9 @@
       "optional": true
     },
     "@earendil-works/pi-tui": {
+      "optional": true
+    },
+    "typebox": {
       "optional": true
     }
   },

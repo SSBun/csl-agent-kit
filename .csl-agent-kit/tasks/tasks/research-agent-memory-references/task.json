@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "research-agent-memory-references",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调研其他 Agent 记忆系统作为 Markdown Memory 设计参考",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于可核验的一手资料比较代表性Agent记忆系统的存储、读取、维护及一致性机制"
+    },
+    {
+      "id": "t2",
+      "description": "提炼适用于现有Markdown记忆方向的参考，区分来源事实、建议与未验证性能，不修改现有设计或实现"
+    }
+  ],
+  "scope": "用户已明确保留Markdown存储，本轮仅外部资料调研和会话内参考建议，不以调研为由改用数据库、不修改Topic、实现、真实记忆或用户设置，不安装或运行第三方Agent。建议不自动成为已采用设计。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/research-agent-memory-references.md",
+    "sha256": "16e91285f14cb8a8c0668e96d5fce4b36be34f1b5e7c5c19d0afe231253dcf47",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-02 17:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 查询并读取官方文档与官方仓库，比较文件存储、上下文加载、自动维护和写入保护。\n2. 区分五个文件型产品/方法与一个通用记忆框架，按本项目Markdown和后台维护约束提炼参考。\n3. 核对关键断言的原文与源码，披露版本、运行和性能验证边界后在会话交付。",
+    "result": "- T1: 已读取Claude Code、Letta MemFS、OpenClaw、Hermes、Cline及LangGraph六组官方正文；S1-S6记录URL和抓取结果。Hermes片段patch、审批原条目绑定及锁内重读补查实际源码；比较已区分文件内容、加载方式、维护触发和一致性限制。\n- T2: 参考建议保持Markdown权威、精简索引和按需直读，借鉴后台整理、精确patch与审批绑定；明确不照搬Cline全量加载、Hermes小容量全注入/多Agent共享限制，未将LangGraph JSON Store变为迁移建议。未修改Topic或实现，未运行基准或测试。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 逐项复核Markdown权威/索引读取/维护/写入约束六类对照，链接均来自实际获取的官方页面或仓库；区分Letta默认无向量、OpenClaw数据库派生层、Hermes审批默认关闭与共享限制、Cline文档方法及LangGraph机制对照。自评保持5/4/5/4/4，无运行验证或性能承诺。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

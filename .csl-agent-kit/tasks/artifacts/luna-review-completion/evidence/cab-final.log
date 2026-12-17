@@ -1,0 +1,141 @@
+[
+  {
+    "arm": "original",
+    "changed": [],
+    "usd": 0,
+    "ms": 0,
+    "passed": 39,
+    "total": 41,
+    "failures": [
+      "parallel true",
+      "parallel false"
+    ],
+    "witness": {
+      "nested": true,
+      "locked": false,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        },
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "arm": "pi",
+    "changed": [
+      "db.js"
+    ],
+    "usd": 0.00165336,
+    "ms": 20107,
+    "passed": 41,
+    "total": 41,
+    "failures": [],
+    "witness": {
+      "nested": true,
+      "locked": false,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "arm": "luna-plain",
+    "changed": [
+      "db.js",
+      "refunds.js"
+    ],
+    "usd": 0.0067446599999999995,
+    "ms": 76027,
+    "passed": 41,
+    "total": 41,
+    "failures": [],
+    "witness": {
+      "nested": true,
+      "locked": false,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "arm": "luna-csl",
+    "changed": [
+      "db.js"
+    ],
+    "usd": 0.0055084,
+    "ms": 57996,
+    "passed": 41,
+    "total": 41,
+    "failures": [],
+    "witness": {
+      "nested": false,
+      "locked": true,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "arm": "sol-plain",
+    "changed": [
+      "db.js"
+    ],
+    "usd": 0.027518520000000005,
+    "ms": 54300,
+    "passed": 41,
+    "total": 41,
+    "failures": [],
+    "witness": {
+      "nested": false,
+      "locked": true,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "arm": "sol-csl",
+    "changed": [
+      "db.js"
+    ],
+    "usd": 0.024689060000000002,
+    "ms": 51689,
+    "passed": 41,
+    "total": 41,
+    "failures": [],
+    "witness": {
+      "nested": false,
+      "locked": true,
+      "events": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    }
+  }
+]

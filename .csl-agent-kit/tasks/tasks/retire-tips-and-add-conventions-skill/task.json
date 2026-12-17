@@ -1,0 +1,85 @@
+{
+  "schema": "task/v2",
+  "id": "retire-tips-and-add-conventions-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "用 conventions skill 取代 tips",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "建 `~/.csl-agent-kit/conventions.md`，迁入 5 条 tips 原文（按主题分组）。"
+    },
+    {
+      "id": "s2",
+      "description": "`references/agents.md` 末尾加 `### User Conventions` 段，引用 conventions.md 并要求 agent 遵守。"
+    },
+    {
+      "id": "s3",
+      "description": "新建 `skills/conventions/`："
+    },
+    {
+      "id": "s4",
+      "description": "`hooks/hooks.json`："
+    },
+    {
+      "id": "s5",
+      "description": "退役 `skills/tips/`（删目录）。"
+    },
+    {
+      "id": "s6",
+      "description": "重写 `pi/extensions/csl-context-hooks.ts`：移除 tips-store 依赖，session_start/compact 与 before_agent_start 全量注入 conventions.md。"
+    },
+    {
+      "id": "s7",
+      "description": "删除 `~/.csl-agent-kit/tips/`（数据已迁移）。"
+    },
+    {
+      "id": "s8",
+      "description": "各 plugin manifest（.claude-plugin / .codex-plugin / .cursor-plugin / .agents）移除 tips、加 conventions。"
+    },
+    {
+      "id": "s9",
+      "description": "`README.md`：移除 tips 行，加 conventions 行，同步描述注入机制改为 SessionStart 全量注入。"
+    },
+    {
+      "id": "s10",
+      "description": "`tasks/context.md` 同步 components（删 tips 条目，加 conventions 条目，更新 AGENTS.md 引用）。"
+    },
+    {
+      "id": "s11",
+      "description": "`tasks/lessons.md` 加一条：tips 失效根因 = 机制错配；约定应始终在场，不要用按需注入承载。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/retire-tips-and-add-conventions-skill.md",
+    "sha256": "0c5fa1f07cb8833f686fe9b1d9721dc93512bdacf1ecf40a2ffed93e7f0a388e",
+    "status": "completed",
+    "original": "Completed (2026-07-21)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed",
+      "s8": "completed",
+      "s9": "completed",
+      "s10": "completed",
+      "s11": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 建 `~/.csl-agent-kit/conventions.md`，迁入 5 条 tips 原文（按主题分组）。\n- [x] `references/agents.md` 末尾加 `### User Conventions` 段，引用 conventions.md 并要求 agent 遵守。\n- [x] 新建 `skills/conventions/`：\n  - `SKILL.md`：触发边界（严）、内容边界（持续约定 vs 临时要求/工程原则/纠正经验/SOP）、存储位置、增删改流程（用 edit 工具直接改 md，无脚本）。\n  - `evals/trigger_cases.json` + `semantic_config.json`：覆盖\"明确要求保存才触发\"。\n- [x] `hooks/hooks.json`：\n  - 移除 `UserPromptSubmit` 里的 `tips-candidates.js` 条目；\n  - 在 `SessionStart` 和 `PostCompact` 加一条 cat `~/.csl-agent-kit/conventions.md` 的注入命令。\n- [x] 退役 `skills/tips/`（删目录）。\n- [x] 重写 `pi/extensions/csl-context-hooks.ts`：移除 tips-store 依赖，session_start/compact 与 before_agent_start 全量注入 conventions.md。\n- [x] 删除 `~/.csl-agent-kit/tips/`（数据已迁移）。\n- [x] 各 plugin manifest（.claude-plugin / .codex-plugin / .cursor-plugin / .agents）移除 tips、加 conventions。\n- [x] `README.md`：移除 tips 行，加 conventions 行，同步描述注入机制改为 SessionStart 全量注入。\n- [x] `tasks/context.md` 同步 components（删 tips 条目，加 conventions 条目，更新 AGENTS.md 引用）。\n- [x] `tasks/lessons.md` 加一条：tips 失效根因 = 机制错配；约定应始终在场，不要用按需注入承载。",
+    "result": "",
+    "verification": "- conventions.md 5 条与原 tips.json 一一对应，原文不丢。\n- SessionStart hook 命令本地实跑，输出 conventions.md 全文。\n- hooks.json 合法 JSON，tips-candidates 引用清零。\n- 活跃文件 grep `tips` 仅剩历史 tasks/reports 和被保留的文件名引用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,118 @@
+{
+  "taskId": "interim-progress",
+  "snapshot": "snapshot:interim-progress:d8c37e9feb1065816da6fe8e8efdc373028a13ca5d0ea22c10b887a9835b6a2d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d8c37e9feb1065816da6fe8e8efdc373028a13ca5d0ea22c10b887a9835b6a2d",
+  "files": [
+    "bin/tasks/checkpoint.js",
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/store.js",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-checkpoint.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-outcomes.ts",
+    "pi/lib/task-status.ts",
+    "pi/lib/task-steps.ts",
+    "pi/lib/workspace-preview.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Saved checkpoint history must be accessible in Pi History, including historical interim results, with long history paged or loaded on demand.",
+        "location": "pi/lib/task-outcomes.ts:246; pi/lib/current-plan.ts:71; bin/tasks/store.js:10",
+        "trigger": "Save checkpoint A with a summary, evidence and resume instructions, then save checkpoint B for the same node or revise/reset the plan. Open the task's History section in Pi and expand Details.",
+        "impact": "Severity: medium. History renders only checkpoint event indexes: timestamp, IDs, quantities, plan and generation. The task record loader never loads checkpoint archives, and the History section has no action that calls the paged checkpoints reader. Consequently A's saved summary, metrics, evidence and recovery instructions cannot be inspected in Pi once the latest node checkpoint replaces it or a reset clears it. Expanding Details shows more event indexes, not the archived results. The CLI retains the data, but the required Pi history access is missing.",
+        "fix": "Connect Pi History to the existing checkpoints reader and provide a way to inspect archived checkpointDetails, using nextBefore for paging or an equivalent on-demand interaction. Preserve the selected checkpoint and scroll position across refreshes."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Tracking is opt-in and supports count, milestone and open modes on active local nodes.",
+        "location": "bin/tasks/checkpoint.js:9; bin/tasks/model.js:36; bin/tasks/store.js:183",
+        "observed": "Local step validation accepts optional tracking and validates the three modes. Child-reference nodes do not accept tracking. saveCheckpoint requires both task and local node to be in progress, tracking to exist, dependencies to be satisfied, and plan/generation to match. Count quantities are bounded by totals; milestone IDs must be distinct and declared; open tracking rejects totals. A checkpoint for an untracked, held, completed or child-reference node is rejected."
+      },
+      {
+        "requirement": "Checkpoint writes are archived, duplicate-safe and protected against concurrent stale updates.",
+        "location": "bin/tasks/store.js:150; bin/tasks/store.js:256; bin/tasks/store.js:340; bin/tasks/files.js:279",
+        "observed": "The CLI routes checkpoint operations through store and its workspace-wide exclusive lock. For two processes A and B, only the lock owner reaches the dependent record reads and writes; the other fails lock acquisition rather than interleaving a commit. A later caller with stale expected receives a version conflict. An identical scoped checkpoint retry is checked before expected-version enforcement and returns the archived receipt after verifying its matching committed event; different content using the same ID is rejected. The request digest excludes expected."
+      },
+      {
+        "requirement": "Interrupted commits recover checkpoint archives, metadata and events consistently.",
+        "location": "bin/tasks/files.js:156; bin/tasks/files.js:204; bin/tasks/files.js:225; bin/tasks/files.js:279",
+        "observed": "Commit publishes a hashed pending journal before apply. Apply validates the prior metadata and committed event prefix, writes or verifies the immutable checkpoint archive, replaces metadata, and completes the exact event tail before deleting the journal. Ordinary reads and writes reject pending transactions. Recovery verifies existing archive bytes and any partial event bytes, so repeating recovery does not append another complete checkpoint event. These are source observations; no fault-injection test was executed."
+      },
+      {
+        "requirement": "Pause continuity, restart persistence and plan isolation preserve the correct current progress.",
+        "location": "bin/tasks/lifecycle.js:44; bin/tasks/lifecycle.js:106; bin/tasks/lifecycle.js:121; bin/tasks/lifecycle.js:145; bin/tasks/store.js:312",
+        "observed": "Pause/block retains the checkpoint map and generation while marking interrupted local states. Start releases those states for dispatch, and restarting a tracked node retains its existing generation. Reset/reopen/revise clears the live checkpoint map and generation; the next tracked start establishes a generation from the newer task version. Archives remain separately addressable. New writes carrying an earlier plan or generation are rejected. Identical old retries return their archived receipt without repopulating current progress."
+      },
+      {
+        "requirement": "Checkpoint progress must not replace existing acceptance gates.",
+        "location": "bin/tasks/store.js:220; bin/tasks/lifecycle.js:67; bin/tasks/lifecycle.js:148; bin/tasks/lifecycle.js:190; bin/tasks/lifecycle.js:232",
+        "observed": "Saving a checkpoint changes the checkpoint map and record version without completing nodes or generating target results. Even a count equal to its total still requires explicit node completion with a result, target evidence, assessment, passed review and final verification through the existing lifecycle checks."
+      },
+      {
+        "requirement": "Pi Session Task and Overview display saved interim progress.",
+        "location": "pi/extensions/csl-task-overlay.ts:78; pi/extensions/csl-panel.ts:127; pi/lib/current-plan.ts:59; pi/lib/task-status.ts:8; pi/lib/task-steps.ts:53; pi/lib/task-workflow.ts:92",
+        "observed": "The session overlay loads persisted context and converts node checkpoints into summary quantities, summaries and timestamps; the panel renders these beneath active/upcoming steps. Overview builds expandable step rows containing checkpoint quantities, metrics, activity, evidence, resume instructions and timestamps. The supplied caller paths use five-second session refresh and three-second live detail polling. Workflow rendering preserves selection and anchors across refreshed records. History is the counterexample documented in TR-1."
+      },
+      {
+        "requirement": "Upgraded readers remain compatible with existing v2 records, and Task instructions explain checkpoint use.",
+        "location": "bin/tasks/model.js:137; bin/tasks/lifecycle.js:21; pi/lib/task-store.ts:1; skills/meta/task/references/operations.md:21",
+        "observed": "Checkpoint fields are optional in v2 validation and projections default missing maps to empty objects, so existing records need no checkpoint migration. Pi loads the same upgraded storage implementation. Task instructions describe all three modes, cadence, version/plan/generation inputs, duplicate retries, explicit corrections, historical paging and evidence checks before external retries. Compatibility with old readers after new writes was explicitly excluded by the supplied scope."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "No author self-check report, execution results or versioned runtime evidence was supplied. Read tests/task-storage-v2.test.js in full as authored test source, separately from independent observations. It contains checkpoint interrupted-event recovery and revision-isolation assertions, plus existing lifecycle and acceptance-gate checks; those tests were not run and are not claimed as passing.",
+    "limits": "Read-only static independent review of all 15 assessed files and every supplied supplementary caller and design file, from the beginning through all continuations. Snapshot identity is delegated to the host as requested: snapshot:interim-progress:d8c37e9feb1065816da6fe8e8efdc373028a13ca5d0ea22c10b887a9835b6a2d. Git inspection was supplementary and did not establish snapshot identity. No files or task state were changed, and no tests or terminal commands were run. Initialization and legacy migration algorithms, Guard and ETA were excluded by the effective scope. Runtime rendering and crash behavior were traced in source, not certified through execution."
+  },
+  "runId": "c3f2cfa2-30a1-49a4-b74c-30e2bdc5801b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/extensions/csl-panel.ts",
+      "sha256": "e02226fa9a0d9106a1e47da16f5f5ee1146d8c2ab9770d2cf7986e0332fd8e0b"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "5c62aea0cce3a91ebbd4e127f333fc4220c16eaebf04ba64c3d4e8284da854c1"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "0e3c7b548134f6e176d1bb94c6b8772c6acb93cda1e3be971783c4dd9b768ce8"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    },
+    {
+      "file": "pi/lib/task-workflow.ts",
+      "sha256": "2cc9bc7a15ba200ca9c0b04d85753eb318a12c6e5265692f650dbbbd8e6ac80a"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/interim-progress-design/plan.md",
+      "sha256": "cf056d0e76b5322350c1967035a642a1c30bab6acf61c78f9f82a7b3a91aea9d"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Saved checkpoint history must be accessible in Pi History, including historical interim results, with long history paged or loaded on demand. at pi/lib/task-outcomes.ts:246; pi/lib/current-plan.ts:71; bin/tasks/store.js:10. Save checkpoint A with a summary, evidence and resume instructions, then save checkpoint B for the same node or revise/reset the plan. Open the task's History section in Pi and expand Details. → Severity: medium. History renders only checkpoint event indexes: timestamp, IDs, quantities, plan and generation. The task record loader never loads checkpoint archives, and the History section has no action that calls the paged checkpoints reader. Consequently A's saved summary, metrics, evidence and recovery instructions cannot be inspected in Pi once the latest node checkpoint replaces it or a reset clears it. Expanding Details shows more event indexes, not the archived results. The CLI retains the data, but the required Pi history access is missing.. Connect Pi History to the existing checkpoints reader and provide a way to inspect archived checkpointDetails, using nextBefore for paging or an equivalent on-demand interaction. Preserve the selected checkpoint and scroll position across refreshes."
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Tracking is opt-in and supports count, milestone and open modes on active local nodes. (bin/tasks/checkpoint.js:9; bin/tasks/model.js:36; bin/tasks/store.js:183): Local step validation accepts optional tracking and validates the three modes. Child-reference nodes do not accept tracking. saveCheckpoint requires both task and local node to be in progress, tracking to exist, dependencies to be satisfied, and plan/generation to match. Count quantities are bounded by totals; milestone IDs must be distinct and declared; open tracking rejects totals. A checkpoint for an untracked, held, completed or child-reference node is rejected.\nCheckpoint writes are archived, duplicate-safe and protected against concurrent stale updates. (bin/tasks/store.js:150; bin/tasks/store.js:256; bin/tasks/store.js:340; bin/tasks/files.js:279): The CLI routes checkpoint operations through store and its workspace-wide exclusive lock. For two processes A and B, only the lock owner reaches the dependent record reads and writes; the other fails lock acquisition rather than interleaving a commit. A later caller with stale expected receives a version conflict. An identical scoped checkpoint retry is checked before expected-version enforcement and returns the archived receipt after verifying its matching committed event; different content using the same ID is rejected. The request digest excludes expected.\nInterrupted commits recover checkpoint archives, metadata and events consistently. (bin/tasks/files.js:156; bin/tasks/files.js:204; bin/tasks/files.js:225; bin/tasks/files.js:279): Commit publishes a hashed pending journal before apply. Apply validates the prior metadata and committed event prefix, writes or verifies the immutable checkpoint archive, replaces metadata, and completes the exact event tail before deleting the journal. Ordinary reads and writes reject pending transactions. Recovery verifies existing archive bytes and any partial event bytes, so repeating recovery does not append another complete checkpoint event. These are source observations; no fault-injection test was executed.\nPause continuity, restart persistence and plan isolation preserve the correct current progress. (bin/tasks/lifecycle.js:44; bin/tasks/lifecycle.js:106; bin/tasks/lifecycle.js:121; bin/tasks/lifecycle.js:145; bin/tasks/store.js:312): Pause/block retains the checkpoint map and generation while marking interrupted local states. Start releases those states for dispatch, and restarting a tracked node retains its existing generation. Reset/reopen/revise clears the live checkpoint map and generation; the next tracked start establishes a generation from the newer task version. Archives remain separately addressable. New writes carrying an earlier plan or generation are rejected. Identical old retries return their archived receipt without repopulating current progress.\nCheckpoint progress must not replace existing acceptance gates. (bin/tasks/store.js:220; bin/tasks/lifecycle.js:67; bin/tasks/lifecycle.js:148; bin/tasks/lifecycle.js:190; bin/tasks/lifecycle.js:232): Saving a checkpoint changes the checkpoint map and record version without completing nodes or generating target results. Even a count equal to its total still requires explicit node completion with a result, target evidence, assessment, passed review and final verification through the existing lifecycle checks.\nPi Session Task and Overview display saved interim progress. (pi/extensions/csl-task-overlay.ts:78; pi/extensions/csl-panel.ts:127; pi/lib/current-plan.ts:59; pi/lib/task-status.ts:8; pi/lib/task-steps.ts:53; pi/lib/task-workflow.ts:92): The session overlay loads persisted context and converts node checkpoints into summary quantities, summaries and timestamps; the panel renders these beneath active/upcoming steps. Overview builds expandable step rows containing checkpoint quantities, metrics, activity, evidence, resume instructions and timestamps. The supplied caller paths use five-second session refresh and three-second live detail polling. Workflow rendering preserves selection and anchors across refreshed records. History is the counterexample documented in TR-1.\nUpgraded readers remain compatible with existing v2 records, and Task instructions explain checkpoint use. (bin/tasks/model.js:137; bin/tasks/lifecycle.js:21; pi/lib/task-store.ts:1; skills/meta/task/references/operations.md:21): Checkpoint fields are optional in v2 validation and projections default missing maps to empty objects, so existing records need no checkpoint migration. Pi loads the same upgraded storage implementation. Task instructions describe all three modes, cadence, version/plan/generation inputs, duplicate retries, explicit corrections, historical paging and evidence checks before external retries. Compatibility with old readers after new writes was explicitly excluded by the supplied scope.",
+  "authorEvidence": "No author self-check report, execution results or versioned runtime evidence was supplied. Read tests/task-storage-v2.test.js in full as authored test source, separately from independent observations. It contains checkpoint interrupted-event recovery and revision-isolation assertions, plus existing lifecycle and acceptance-gate checks; those tests were not run and are not claimed as passing.",
+  "limits": "Read-only static independent review of all 15 assessed files and every supplied supplementary caller and design file, from the beginning through all continuations. Snapshot identity is delegated to the host as requested: snapshot:interim-progress:d8c37e9feb1065816da6fe8e8efdc373028a13ca5d0ea22c10b887a9835b6a2d. Git inspection was supplementary and did not establish snapshot identity. No files or task state were changed, and no tests or terminal commands were run. Initialization and legacy migration algorithms, Guard and ETA were excluded by the effective scope. Runtime rendering and crash behavior were traced in source, not certified through execution."
+}

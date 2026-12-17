@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "inspect-pi-task-panel-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核对 Pi 任务面板的目录迁移兼容性",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据当前面板及Task核心源码，说明迁移任务目录后能否正确读取及所需配套变更，不修改运行时或数据。"
+    }
+  ],
+  "scope": "只读核对截图中的Pi任务面板与相关核心路径，不移动任务数据、不修改插件或运行测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inspect-pi-task-panel-storage.md",
+    "sha256": "44eb94cefb62d0ce326f3d3290d6eae63df1137c9ff23e6699b33198697c0429",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 19:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 面板旧索引/正文/Topic/链接/缓存路径写死；focus依赖旧索引。Task及Topic核心也使用旧树。因此只移动任务目录不能可靠读取，必须同步消费者与核心后再迁移。源码位置见Log001；未实施搬迁或修改。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已核对loadTasks缺失返回空数组及task_focus查索引拒绝行为；Task核心和Topic路径与结论一致。未运行测试或迁移。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

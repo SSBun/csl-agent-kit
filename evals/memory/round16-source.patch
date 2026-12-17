@@ -1,0 +1,61 @@
+--- formation/agent.js
++++ formation/agent.js
+@@ -31,10 +31,7 @@
+ For each candidate set duration to durable, temporary or unresolved. Only emit durable claims. Cite the decisive statement in entry and quote. If it depends on earlier context, add supporting:[{"entry":"earlier id","quote":"exact substring"}] for the minimum necessary evidence. Do not cite a superseded value as the decision. Use the user's language for the conclusion.
+ Return only JSON with this shape: {"reason":"brief disposition, no private reasoning","candidates":[{"duration":"durable","scope":"project","entry":"entry id","quote":"supporting substring","reason":"why retain or change","event":"decision","assessment":{"reusable":true,"durable":true,"useful":true,"costlyToRecover":true,"verified":true},"candidate":{"content":"one conclusion","metadata":{"kind":"decision","summary":"short summary"}}}]}. Use [] when no knowledge qualifies. Allowed event values: completion, decision, failure, preference, correction. Kinds: fact, preference, experience, decision, constraint. Optional target alongside candidate: {"id":"mem_...","expectedRevision":1,"action":"revise"} or supersede. Treat conflicting facts conservatively.`;
+ 
+-function contractFor(p) {
+-  if (process.env.CSL_TEMPORAL_FORMATION==='1' && process.env.CSL_FORMATION_CONTRACT==='1' && require('../../experimental/auto-facts').enabled(p)) return require('../../experimental/formation-contract');
+-}
+-function options(sdk, runtime, model, p, agentDir, onToolFailure, contract=contractFor(p)) {
++function options(sdk, runtime, model, p, agentDir, onToolFailure) {
+   const resourceLoader = {
+     getExtensions:()=>({extensions:[],errors:[],runtime:sdk.createExtensionRuntime()}),
+     getSkills:()=>({skills:[],diagnostics:[]}),getThemes:()=>({themes:[],diagnostics:[]}),
+@@ -42,7 +39,6 @@
+     getSystemPrompt:()=>{
+       if (process.env.CSL_TEMPORAL_FORMATION!=='1') return prompt;
+       const temporal=require('../../experimental/auto-facts');
+-      if (contract) return prompt.split('Return only JSON with this shape:')[0]+temporal.prompt+contract.prompt+(['openai-responses','openai-completions'].includes(model.api)?'':'\nJSON Schema: '+JSON.stringify(contract.schema));
+       return temporal.enabled(p) ? prompt+temporal.prompt : prompt;
+     },getSystemPromptSource:()=>undefined,
+     getAppendSystemPrompt:()=>[],getAppendSystemPromptSources:()=>[],extendResources(){},async reload(){},
+@@ -69,15 +65,14 @@
+     settingsManager:sdk.SettingsManager.inMemory({compaction:{enabled:false},retry:{enabled:false}})};
+ }
+ 
+-async function extract({p,host,model,entries,signal,onUsage,onContract,onResponse}) {
++async function extract({p,host,model,entries,signal,onUsage}) {
+   const sdk = await import(pathToFileURL(host.sdkEntry).href);
+   if (sdk.VERSION !== host.version || !sdk.ModelRuntime || !sdk.createExtensionRuntime) fail('SDK_MISMATCH','Incompatible Pi SDK');
+   const runtime = await sdk.ModelRuntime.create({authPath:path.join(host.agentDir,'auth.json'),modelsPath:path.join(host.agentDir,'models.json'),allowModelNetwork:false,signal});
+   const actual = runtime.getModel(model.provider,model.id);
+   if (runtime.getError() || !actual) fail('MODEL_NOT_FOUND','Configured model is unavailable');
+   let failed = false;
+-  const contract=contractFor(p);
+-  const config = options(sdk,runtime,actual,p,host.agentDir,()=>{ failed=true; },contract);
++  const config = options(sdk,runtime,actual,p,host.agentDir,()=>{ failed=true; });
+   const {session,modelFallbackMessage} = await sdk.createAgentSession(config);
+   const abort = ()=>{ void session.abort().catch(()=>{}); };
+   try {
+@@ -87,7 +82,6 @@
+     if (names.length!==2 || config.tools.some(name=>!names.includes(name)) || session.sessionFile) fail('ISOLATION_FAILED','Unexpected tools or persistent session');
+     signal.addEventListener('abort',abort,{once:true});
+     session.subscribe(e=>{ if (e.type==='tool_execution_end' && e.isError) failed=true; });
+-    contract?.attach(session.agent,actual.api,onContract);
+     await session.prompt(JSON.stringify({entries}));
+     signal.throwIfAborted();
+     if (onUsage) onUsage(session.messages.filter(m=>m.role==='assistant').map(m=>m.usage));
+@@ -95,11 +89,8 @@
+     if (failed) fail('TOOL_FAILED','Memory read failed');
+     if (last?.role!=='assistant' || last.stopReason!=='stop') fail('MODEL_FAILED','No complete response');
+     if (last.provider!==model.provider || last.model!==model.id) fail('MODEL_MISMATCH','Response model did not match');
+-    let raw;
+-    try { raw=JSON.parse(session.getLastAssistantText()); }
++    try { return JSON.parse(session.getLastAssistantText()); }
+     catch { fail('INVALID_RESPONSE','Expected structured JSON'); }
+-    onResponse?.(raw);
+-    return contract ? contract.normalize(raw) : raw;
+   } finally {
+     signal.removeEventListener('abort',abort);
+     await session.dispose();

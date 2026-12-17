@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "fix-task-browser-size",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "固定任务浏览浮层尺寸",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "同一终端中各页和详情等高等宽，底栏固定，内容可滚动并适配小窗口"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-task-browser-size.md",
+    "sha256": "b49ff02f2b61ef99f46c8c0763244d9dbdfc5a240aa8cc5ae09b98455792a020",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 16:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "对齐设置浮层的边框与终端比例，固定内容区并核对切页、滚动和缩放。",
+    "result": "- T1: 四组模拟尺寸各页宽高固定，详情可翻页，底栏位置不随条数变化\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后严格类型通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

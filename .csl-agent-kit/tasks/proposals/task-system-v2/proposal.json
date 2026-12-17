@@ -1,0 +1,43 @@
+{
+  "schema": "proposal/v2",
+  "id": "task-system-v2",
+  "version": 2,
+  "updatedAt": "2026-12-17T04:33:57.623Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.311Z",
+  "tags": [
+    "task-system-v2",
+    "task-system",
+    "task"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "文件存储决策",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/task-system-v2/resources/storage-decisions.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "早期存储草案（已取代）",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/task-system-v2/resources/local-storage.md"
+    },
+    {
+      "id": "interim-progress-design",
+      "kind": "artifact",
+      "label": "长任务阶段性进度与成果设计",
+      "taskId": "interim-progress-design",
+      "deliverableId": "plan"
+    }
+  ],
+  "sourceTopic": {
+    "id": "task-system-v2",
+    "hash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57",
+    "history": [],
+    "snapshot": "b8db590402bd763ad3758fe6fc16322b43d5ad6ac573fa9b47c3f39877519aa5"
+  },
+  "title": "Task System 2.0 · 可组合任务系统",
+  "bodyHash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+}

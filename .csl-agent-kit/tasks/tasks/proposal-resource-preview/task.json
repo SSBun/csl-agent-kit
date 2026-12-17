@@ -1,0 +1,157 @@
+{
+  "schema": "task/v2",
+  "id": "proposal-resource-preview",
+  "title": "Proposal 资源预览与打开",
+  "version": 13,
+  "updatedAt": "2026-12-16T08:13:35.152Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:07:55.851Z",
+  "scope": "Resources 浮层",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "资源选择、浮层预览与系统打开"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "实现选择预览与打开"
+    },
+    {
+      "id": "check",
+      "description": "核对交互及错误处理"
+    }
+  ],
+  "startedAt": "2026-12-16T08:07:55.897Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:07:55.971Z",
+      "result": "Resources 选择、预览、打开及预览返回接入。",
+      "finishedAt": "2026-12-16T08:10:18.157Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:10:18.245Z",
+      "result": "两份真实文档、鼠标键盘操作、模拟 open 调用和错误反馈核实。",
+      "finishedAt": "2026-12-16T08:11:01.680Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 模拟终端核实截图文档切换、预览返回恢复 2/2，鼠标及 o 传参一致。缺失和越界路径拒绝，tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "资源选择和预览，默认打开通过模拟调用验证，未启动真实应用或运行测试套件。",
+  "review": {
+    "grade": "R2",
+    "reason": "文件读取与外部应用调用",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1c7d533bc8f1089e67065026eea9171aebb6f43f2f7cc8c8048b83e11e6957f6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "7b561f921167bdbeef0df25f0b794549a8c2113801c808969ddf84ea6be1878a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "bd8d9051ec83461a3c850e220e31839dbf04e9a3342ce44fbae233f19ff73c06",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730",
+    "snapshot": "snapshot:proposal-resource-preview:b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "d93aa2ef0f1b34c4ec171d303770ac145258f46361f08180b323f2f0fb96c530"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "50241dccea0c53c34dd1be3ac1feb76a21a94a930b3fd85dbff13d93617567ca"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "4a80c0c205380f363557db4676ede6eabaa863b43313852324c36516aa4abb92"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "b728a1971c50666a7add5494740c4cca6cdc66ee32b2620d160c00be78003e4a"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "b3ddf71499e31904ab07174b2f12df79f4f87ecdaaa20c1064130c950a3dd2ee"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "66aa7901953f9360c486b382d174029dec3a137f11105b5be129c6fbca3821a6"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "7856d5c6b0da036a5c5fcb9dfc7e66bf750b4b634305891d1ec757298235add0"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T08:13:34.768Z",
+      "kind": "review",
+      "text": "核实输入、打开路径与返回逻辑，无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "a1af2881-0603-4fdb-8ecb-5bfb80ded7fe",
+      "snapshot": "snapshot:proposal-resource-preview:b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730",
+      "outcome": "no blocking findings",
+      "archiveHash": "2305f47b664d2fd76c2277570f6b16e0c1da1d6b993fda65dac7a60fc3c8748d"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "类型检查通过，模拟终端及模拟应用调用核对完整交互。",
+    "at": "2026-12-16T08:13:34.969Z"
+  },
+  "completedAt": "2026-12-16T08:13:35.152Z"
+}

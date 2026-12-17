@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "guide-sop-route-keywords",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "引导 SOP 生成可匹配关键词",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "SOP Manager 契约要求创建或更新 SOP 时生成利于路由匹配的关键词并说明提取规则"
+    },
+    {
+      "id": "t2",
+      "description": "skill 校验与相关验证通过"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guide-sop-route-keywords.md",
+    "sha256": "707157c345530b2660c43139e7c7c630ae3005c1733c018fb8524bea448ac86d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-18 19:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: SOP Manager SKILL.md 新增 Routing keywords 契约，并要求 create 步骤 5 与 learn 步骤 3 生成或再生可匹配关键词。\n- T2: local quality gate lint/governance/structure 通过，仅保留允许的初始加载 token 预算失败；test:tasks 与 git diff --check 通过。\n- Review gate: Skipped — 用户未要求独立审查。",
+    "verification": "- Passed: local quality gate 校验除允许的 token 预算外全部通过；npm run test:tasks 与 git diff --check 通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

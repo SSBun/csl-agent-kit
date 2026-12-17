@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "task-confirm-autonomous-mode",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Task 确认机制添加自主执行模式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供可显式启用和关闭的自主执行模式，启用后展示 Task Target 即继续执行，不等待框架级二次确认。"
+    },
+    {
+      "id": "t2",
+      "description": "自主模式覆盖各任务等级及用户命令范围内发布等操作的框架级确认，不能越过宿主权限与更高优先级安全限制。"
+    },
+    {
+      "id": "t3",
+      "description": "未启用时保留现有确认行为，自主执行保留任务记录、自动质量审查、结果验证及真实阻塞说明。"
+    },
+    {
+      "id": "t4",
+      "description": "支持会话级、项目级和全局级持久化配置，可查看当前有效模式与来源；会话恢复、项目重开及新会话分别按对应作用域恢复配置。"
+    },
+    {
+      "id": "t5",
+      "description": "task-mode 作为共享 Skill 可被 Codex 等受支持宿主发现并调用，复用现有三层配置，提供查询、切换及恢复继承操作，并明确当前会话生效状态与宿主限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-confirm-autonomous-mode.md",
+    "sha256": "e0bd250b3e31fe352360e46d8feca484e61571e50bb23e7dc8c711a8518adba8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 11:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-confirm-autonomous-mode/reviews/round-01.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/task-confirm-autonomous-mode/reviews/round-02.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. 实现三层配置存储、解析和可观察来源，保持现有审查设置。\n2. 接入 Pi 设置面板与会话身份，以及共享 Hook 运行时配置注入。\n3. 更新确认协议、稳定契约、使用说明及对应回归用例，保留质量审查和宿主权限边界。\n4. 运行允许的检查，完成自检、独立审查和最终验证。",
+    "result": "- T1: 共享协议与配置入口完成；CLI 和 Hook 隔离检查见 evidence/self-check.md，未做模型自由执行回放。\n- T2: 共享协议和稳定契约覆盖请求内发布确认，明确保留宿主审批及上级规则；未执行真实发布。\n- T3: 隔离 CLI 和 Hook 观察到默认及损坏配置返回 confirm；任务审查和验证核心未变，未改真实配置。\n- T4: 多进程 CLI 验证三级持久化、优先级、继承和身份隔离；Pi 真实 session ID 接入已检查，TUI 点击与重启未实测。\n- T5: 共享 task-mode Skill 已创建，manifest 与 npm pack dry-run 确认分发入口及 CLI；Pi alias 冲突已消除。self-check-02.md 记录限制：未更新或实测已安装 Codex 插件。\n- Review gate: Passed — fresh 只读 reviewer b8edcdb1-c5e0-43c8-94ad-434bf52dc90b 无发现，round-02.md 已保存；主会话逐项复算22文件和清单身份一致，补齐本轮版本绑定。",
+    "verification": "- Passed: 本轮 Skill Quality 无失败（1151 token预算警告）、语法、Context、diff检查通过；22/22文件与复审快照一致，round-02报告身份匹配。包清单包含Skill和依赖；未运行测试或更新实际Codex插件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

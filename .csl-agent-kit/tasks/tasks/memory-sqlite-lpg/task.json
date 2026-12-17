@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "memory-sqlite-lpg",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "第 14 轮：SQLite 属性图与派生图对照",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实现 SQLite 节点和边作为权威事务存储的方案 B，与第 13 轮保留原表并派生图的 A 同条件实测，报告差异和限制。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "scope": "只在新建隔离库验证属性图 B。以第 13 轮 SQL 权威属性和混合派生图 A 为基线。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-sqlite-lpg.md",
+    "sha256": "9f5b722064f0ebbc8879e022034934d978182c56ea83760f59134e212c06fb3a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 20:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "固定数据和预算，实现节点属性、关系事务、兼容视图和遍历。验证语义与成本后报告取舍。",
+    "result": "- T1: 日志 001 与专题第 14 轮，同序、写入回滚、耗时和文件大小。\n- Review gate: Skipped — [no-subagent] Pi 及 MCP 搜索均无独立调度能力，仅自动 R2。",
+    "verification": "- Passed: 实现锁与正式回归复算、快照通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

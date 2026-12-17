@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "click-reference-task",
+  "title": "单击参考任务打开详情",
+  "version": 11,
+  "updatedAt": "2026-12-16T07:17:38.009Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T07:15:17.140Z",
+  "scope": "Pi 提案任务列表鼠标导航",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "单击准确打开，返回恢复位置"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "click",
+      "description": "按渲染行映射任务"
+    },
+    {
+      "id": "verify",
+      "description": "模拟点击和返回"
+    }
+  ],
+  "startedAt": "2026-12-16T07:15:17.217Z",
+  "states": {
+    "click": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:15:17.324Z",
+      "result": "为 Owned 和 References 每个渲染行映射现有链接，单击调用 follow。",
+      "finishedAt": "2026-12-16T07:16:57.645Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:16:57.729Z",
+      "result": "43 列滚动后点击续行，详情显示正确任务 ID。Esc 恢复全部可见行。",
+      "finishedAt": "2026-12-16T07:17:37.498Z"
+    }
+  },
+  "results": {
+    "t1": "Guard UI 模拟终端，滚动 6 行单击第 3 条续行打开 apply-guard-status-icons-and-colors，返回后 ] Enter 打开 change-guard-command-shortcut，拖选和标题不跳转。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "提案任务列表支持单击，保留键盘导航。使用真实数据模拟终端，未运行单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "明确的单击跳转，仅提案列表渲染与行命中，复用既有只读导航，错误可返回无数据变更。模拟终端验证换行滚动、返回、拖选及键盘。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "f39ea6ea5e5c1026f336d946a21cf28df3712445fa9e3a6eb4da383f06e7cecb",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "104d585885ad4826efccb46c057438b1e5c7d016293df76095a013747a192741",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "8ab9ab0f4bf61afa1ea6fe01610abf03ddcc5ba124f1813f47970d766bc5dd83",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d68d2832cdc03fef8b49baa5d1b18b46533773ea8e0b553b0c195844a8e0e684",
+    "snapshot": "snapshot:click-reference-task:d68d2832cdc03fef8b49baa5d1b18b46533773ea8e0b553b0c195844a8e0e684"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "确认点击与键盘目标详情标题和 ID，Esc 恢复滚动位置。类型检查通过。",
+    "at": "2026-12-16T07:17:37.866Z"
+  },
+  "completedAt": "2026-12-16T07:17:38.009Z"
+}

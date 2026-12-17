@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260716-019",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "发布 CSL Agent Kit 3.1.0",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "更新版本元数据和 changelog，复核 npm 发布表面。"
+    },
+    {
+      "id": "s2",
+      "description": "运行项目检查、npm 发布演练及已改技能/钩子的 local quality gate 审计。"
+    },
+    {
+      "id": "s3",
+      "description": "提交全部本地改动，创建并推送 `v3.1.0`，发布 npm 包并验证 registry。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260716-019.md",
+    "sha256": "ef26f6dd02371b3605b11945ffbc89bec96fffaada1e32f783105568c8c0d19a",
+    "status": "completed",
+    "original": "已完成（2026-07-16）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 更新版本元数据和 changelog，复核 npm 发布表面。\n- [x] 运行项目检查、npm 发布演练及已改技能/钩子的 local quality gate 审计。\n- [x] 提交全部本地改动，创建并推送 `v3.1.0`，发布 npm 包并验证 registry。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,14 @@
+# Review round 01
+
+- Schema: task-review-report/v1
+- Task: subagent-session-ownership
+- Round: 01
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57.json#eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57
+- Task fingerprint: 276f4669a2718f9da24f7f7aa37663cc3704e48879a9068811df3ad6fd6a27d4
+- Outcome: findings
+- Mode: independent subagent
+- Run: a613d5f6-d268-49c2-8d76-2f6badb548e4
+
+## Reviewer feedback
+
+{"taskId":"subagent-session-ownership","snapshot":"snapshot:.csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57.json#eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"276f4669a2718f9da24f7f7aa37663cc3704e48879a9068811df3ad6fd6a27d4","files":[".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md","docs/guide.md","docs/subagent-storage.md","pi/extensions/csl-subagent.ts","pi/lib/subagent-inventory.ts","pi/lib/subagent-lock.ts","pi/lib/subagent-runtime.ts","pi/lib/subagent-store.ts","tests/pi-subagent-storage.test.mjs"],"runId":"a613d5f6-d268-49c2-8d76-2f6badb548e4","mode":"independent subagent","workspaceEvidence":[{"file":"pi/lib/subagent-roles.ts","sha256":"35d077ec875c779d6c392c2f77685ba7b82f7a0fca2762945787b692617ebad4"},{"file":"pi/extensions/csl-subagent-storage.ts","sha256":"6de256f87277b9a3ce11474538cda2206307ca653f14f19a797dea1c001e72b3"},{"file":".csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/observations.log","sha256":"a809d0cb5c26892cf9b014e5c4e434c2a19cec3d5b0e1673ff3ab85dfc4f41b8"},{"file":".csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/demo.sh","sha256":"e49823ab3791792b7fed99bf86d8d5343adb02ef48d996a0918c1ba396f3dd17"},{"file":".csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/owner.mjs","sha256":"fb4f2483891d5850675bcf2c33fa3eb3fcdcd3c2fc534404d4f7facc568fecfa"},{"file":".csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/cleanup.mjs","sha256":"780976e480ba08f1dc781a7c68ad650c92ee005e9fb50a0457c13ed284d35243"},{"file":".csl-agent-kit/tasks/artifacts/subagent-session-ownership/evidence/eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57.json","sha256":"eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57"}],"outcome":"findings","findings":["TR-1｜中｜runtime.ts:261、355（pi/lib/）：只读实例含归档身份时，lifecycle→snapshot→store.current仍读磁盘；写者更新后摘要不符即抛错，导致/subagents sessions无法查看冻结统计。应保留只读归档快照并补回归。"],"risks":[],"previous":[],"checks":"只读独立审查：顺序读完十个快照及两份补充源码，追踪写锁、清理、界面入口；五份源码Git差异为空。未运行测试。","authorEvidence":"已读evidence内清单、脚本和observations.log；日志记录双SDK严格检查、跨进程竞争及崩溃接管，未覆盖只读归档统计。","limits":"范围为指定快照eb9f78b…及授权补充文件。哈希一致性依赖宿主subagent-roles.ts自动复核；本次未独立执行哈希或复现实验。"}

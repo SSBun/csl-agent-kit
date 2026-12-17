@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260717-018",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Codex 收敛为单一 repository-root plugin",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "将 repository root 作为 Codex plugin，并由 manifest 导出 `./skills/`、默认发现 root hooks。"
+    },
+    {
+      "id": "s2",
+      "description": "移除 `codex-skills` target，增加 dry-run、所有权安全、失败顺序与幂等迁移测试。"
+    },
+    {
+      "id": "s3",
+      "description": "更新 README、hook lifecycle 测试与安装文档，运行聚焦、全量、打包及 plugin 检查。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260717-018.md",
+    "sha256": "c26e07b4809c5235d1a6e73aea5d46bbd3234136f81baf439ab0fdeb34208f2a",
+    "status": "completed",
+    "original": "已完成（2026-07-17）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 将 repository root 作为 Codex plugin，并由 manifest 导出 `./skills/`、默认发现 root hooks。\n- [x] 移除 `codex-skills` target，增加 dry-run、所有权安全、失败顺序与幂等迁移测试。\n- [x] 更新 README、hook lifecycle 测试与安装文档，运行聚焦、全量、打包及 plugin 检查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

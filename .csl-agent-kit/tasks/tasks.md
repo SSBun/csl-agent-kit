@@ -1,16 +1,256 @@
 # 任务索引
 
+- [第22轮：统一记忆图 Plan E 接入与端到端测试](tasks/memory-plan-e-e2e.md) — Completed (2026-12-16 17:01)
+
+- [修订分层记忆设计：内置谓词优先与按需扩展](tasks/memory-plan-e-design.md) — Completed (2026-12-16 15:28)
+
+- [第21轮：内置优先、仅必要时扩展谓词的基准](tasks/memory-optional-predicate.md) — Completed (2026-12-16 14:58)
+
+- [第20轮：四种谓词与限定条件方案对照](tasks/memory-predicate-benchmark.md) — Completed (2026-12-16 14:27)
+
+- [第19轮：合并前端到端记忆学习基准](tasks/memory-final-e2e.md) — Completed (2026-12-16 13:35)
+
+- [第18轮：统一实体与证据、关系双时态检索](tasks/memory-unified-graph.md) — Completed (2026-12-16 12:58)
+
+- [第 17 轮：Memory Agent 标准输出契约与鲁棒性](tasks/memory-formation-contract.md) — Completed (2026-12-16 00:39)
+
+- [内置角色注册与多模式审查及 Luna 端到端评测](tasks/role-registry.md) — Completed (2026-12-16 00:23)
+
+- [CAB 五组审查对照](tasks/cab-review-ablation.md) — Completed (2026-12-15 22:53)
+
+- [CAB 退款服务独立盲审实验](tasks/cab-blind-review.md) — Completed (2026-12-15 22:40)
+
+- [第 16 轮：自动形成知识和双时态关系](tasks/memory-temporal-formation.md) — Completed (2026-12-15 22:51)
+
+- [CAB-001 写入保护复跑](tasks/cab-luna-protected.md) — Completed (2026-12-15 22:33)
+
+- [第 15 轮：双时态事实关系与检索评估](tasks/memory-bitemporal.md) — Completed (2026-12-15 22:25)
+
+- [主 Agent 文件写入保护](tasks/protect-pi-writes.md) — Completed (2026-12-15 22:23)
+
+- [CAB-001 退款系统多阶段 Luna 对照实验](tasks/cab-luna.md) — Completed (2026-12-15 21:58)
+
+- [结构化任务系统与 Pi 全链路切换](tasks/structured-task-cutover.md) — Completed (2026-12-15 21:47)
+
+- [Current 展示任务步骤、子任务及依赖状态](tasks/current-plan-graph.md) — Completed (2026-12-15 21:06)
+
+- [十例对比纯模型、原生 Pi 与 Pi 加载 CSL](tasks/evals-pi-comparison.md) — Completed (2026-12-15 20:25)
+
+- [会话任务标题与行内状态](tasks/session-task-header.md) — Completed (2026-12-15 20:18)
+
+- [第 14 轮：SQLite 属性图与派生图对照](tasks/memory-sqlite-lpg.md) — Completed (2026-12-15 20:21)
+
+- [空闲时展示本会话最近三个任务](tasks/recent-session-tasks.md) — Completed (2026-12-15 20:08)
+
+- [验证 V1 回归和 V2 十例真实模型采集](tasks/evals-live-pilot.md) — Completed (2026-12-15 19:35)
+
+- [精简常驻任务状态与下一步展示](tasks/compact-task-status.md) — Completed (2026-12-15 19:39)
+
+- [在工作区面板左栏显示任务计划](tasks/panel-plan-lines.md) — Completed (2026-12-15 19:14)
+
+- [第 13 轮：知识图谱与元数据替代评估](tasks/memory-graph-benchmark.md) — Completed (2026-12-15 19:17)
+
+- [统一评估验收与违规回归判定](tasks/evals-verdict.md) — Completed (2026-12-15 19:11)
+
+- [工作区预览仅保留新版设计](tasks/clean-workspace-preview.md) — Completed (2026-12-15 19:08)
+
+- [首轮离线验证 Evals System](tasks/verify-evals-offline.md) — Completed (2026-12-15 19:05)
+
+- [展示任务关联代理的执行状态和详情](tasks/panel-agent-activity.md) — Completed (2026-12-15 18:55)
+
+- [实现统一评估流水线及六个阶段模块](tasks/evals-pipeline.md) — Completed (2026-12-15 18:39)
+
+- [交付 E3–E8 评估系统](tasks/evals-delivery.md) — Completed (2026-12-15 18:39)
+
+- [点击 Pi 常驻任务行直达详情](tasks/panel-task-click.md) — Completed (2026-12-15 18:31)
+
+- [统一四类评估套件与版本化契约](tasks/evals-registry.md) — Completed (2026-12-15 17:30)
+
+- [任务浏览浮层鼠标交互](tasks/task-browser-mouse.md) — Completed (2026-12-15 17:26)
+
+- [任务浏览支持 Emacs 导航与 Markdown 高亮](tasks/task-browser-markdown.md) — Completed (2026-12-15 17:15)
+
+- [固定任务浏览浮层尺寸](tasks/fix-task-browser-size.md) — Completed (2026-12-15 16:43)
+
+- [建立 Evals System 设计主题与离线对照评估](tasks/evals-foundation.md) — Completed (2026-12-15 16:38)
+
+- [统一 Pi 任务与子代理面板](tasks/unify-task-agent-panel.md) — Completed (2026-12-15 16:33)
+
+- [第 12 轮：多查询检索与多来源任务评估](tasks/memory-multi-query.md) — Completed (2026-12-15 16:36)
+
+- [Pi 统一工作区面板交互预览](tasks/workspace-widget-preview.md) — Completed (2026-12-15 15:48)
+
+- [本地嵌入服务的按需启动、共享、回收与恢复](tasks/memory-embedding-lifecycle.md) — Completed (2026-12-15 15:49)
+
+- [新任务系统 Pi 面板设计](tasks/design-pi-task-panel.md) — Pending (2026-12-15 14:13)
+
+- [按记忆变化增量同步已授权的本地向量索引](tasks/memory-incremental-index.md) — Completed (2026-12-15 14:18)
+
+- [统一 tasks 命令入口](tasks/rename-tasks-cli.md) — Completed (2026-12-15 14:13)
+
+- [将技能质量检查重构为仓库内部 Evals 系统](tasks/internal-evals.md) — Completed (2026-12-15 14:19)
+
+- [记录方案 C 的依据并默认向主 Agent 提供混合检索前十五条正文](tasks/memory-full-fifteen.md) — Completed (2026-12-15 14:06)
+
+- [Task System 2.0 文件存储首版](tasks/implement-task-storage-v2.md) — Completed (2026-12-15 14:06)
+
+- [对照四种记忆选择方案的任务效果与成本](tasks/memory-selection-comparison.md) — Completed (2026-12-15 13:50)
+
+- [迁移到 Pi 专用框架并清理旧宿主集成](tasks/pi-only-framework.md) — Completed (2026-12-15 13:25)
+
+- [P5 真实模型端到端协作验证](tasks/verify-p5-c2c.md) — Completed (2026-12-15 12:38)
+
+- [P5.8  实体隔离](tasks/subagent-p5-8.md) — Completed (2026-12-15 12:13)
+
+- [P5.7  三方合并](tasks/subagent-p5-7.md) — Completed (2026-12-15 12:10)
+
+- [P5.6  审查集成](tasks/subagent-p5-6.md) — Completed (2026-12-15 12:06)
+
+- [P5.5  并行协作](tasks/subagent-p5-5.md) — Completed (2026-12-15 11:54)
+
+- [P5.4  安全应用](tasks/subagent-p5-4.md) — Completed (2026-12-15 11:47)
+
+- [P5.3  变更集管理](tasks/subagent-p5-3.md) — Completed (2026-12-15 11:42)
+
+- [P5.2  Worker 与授权](tasks/subagent-p5-2.md) — Completed (2026-12-15 11:37)
+
+- [P5.2–P5.8 逐阶段实现、测试与修订](tasks/subagent-p5-delivery.md) — Completed (2026-12-15 12:15)
+
+- [可组合任务系统架构设计](tasks/composable-task-system.md) — Pending (2026-12-15 11:31)
+
+- [P5.1 隔离的内存草稿工作区](tasks/subagent-virtual-workspace.md) — Completed (2026-12-15 11:28)
+
+- [P5 写入协作规范与分阶段验收](tasks/subagent-p5-spec.md) — Completed (2026-12-15 11:22)
+
+- [P5 规范与虚拟工作区基础](tasks/subagent-p5-foundation.md) — Completed (2026-12-15 11:29)
+
+- [主流 Agent 规划模式与 task-plan 优化路线](tasks/compare-plan-modes.md) — Pending (2026-12-15 10:43)
+
+- [P5 子代理隔离、写入授权和冲突处理分析](tasks/assess-subagent-write-design.md) — Completed (2026-12-15 02:02)
+
+- [实现 FTS5 与向量混合检索及重排](tasks/memory-hybrid-search.md) — Completed (2026-12-15 02:05)
+
+- [P4 真实模型端到端验证](tasks/verify-subagent-live-p4.md) — Completed (2026-12-15 01:54)
+
+- [P4.1.2 子代理主动通信与受控访问申请](tasks/subagent-parent-communication.md) — Completed (2026-12-15 01:45)
+
+- [P4.3.3 子代理存档单写者锁](tasks/subagent-session-ownership.md) — Completed (2026-12-15 01:34)
+
+- [优化记忆检索质量与上下文效率](tasks/memory-retrieval-quality.md) — Completed (2026-12-15 01:31)
+
+- [Guard 与 Subagent 设置页设计](tasks/design-settings-tabs.md) — Completed (2026-12-15 01:37)
+
+- [优化记忆时间范围与纠正语义并验证泛化](tasks/memory-temporal-corrections.md) — Completed (2026-12-15 01:16)
+
+- [P4.3.4 复用 Pi 原生接口压缩子代理上下文](tasks/subagent-context-compaction.md) — Completed (2026-12-15 01:21)
+
+- [核验 Pi 原生压缩对 CSL 子代理的适用性](tasks/assess-subagent-compaction.md) — Completed (2026-12-15 01:03)
+
+- [Pi 设置浮层](tasks/csl-settings-overlay.md) — Completed (2026-12-15 01:04)
+
+- [扩展记忆形成场景并独立评估泛化能力](tasks/memory-formation-robustness.md) — Completed (2026-12-15 01:04)
+
+- [P4.3.2 本地存储统计与确认清理](tasks/subagent-storage-cleanup.md) — Completed (2026-12-15 00:55)
+
+- [P4.3.1 子代理归档恢复与生命周期统计](tasks/subagent-archive-restore.md) — Completed (2026-12-15 00:47)
+
+- [P4.3.1–P4.3.2 子代理生命周期与存储管理](tasks/subagent-lifecycle-storage.md) — Completed (2026-12-15 00:56)
+
+- [评估并优化真实模型的记忆形成质量](tasks/memory-formation-evaluation.md) — Completed (2026-12-15 00:41)
+
+- [P4.2 子代理本地持久化与重启恢复](tasks/subagent-session-persistence.md) — Completed (2026-12-15 00:30)
+
+- [P4.1.1 子代理异步结果自动投递](tasks/subagent-result-delivery.md) — Completed (2026-12-14 23:57)
+
+- [由隔离的 Memory Agent 异步形成长期记忆](tasks/isolate-memory-formation.md) — Completed (2026-12-14 23:46)
+
+- [P4.1 子代理在当前 Pi 会话内持续对话](tasks/subagent-session-continuation.md) — Completed (2026-12-14 23:14)
+
+- [实现 Pi 子代理后台队列与终端面板](tasks/implement-p3-subagents.md) — Completed (2026-12-14 22:28)
+
+- [真实模型验证 P2 检索与独立审查](tasks/verify-p2-live.md) — Completed (2026-12-14 22:16)
+
+- [围绕记忆形成、保存与按需检索重构 Agent Memory](tasks/refactor-memory-formation-retrieval.md) — Completed (2026-12-14 23:08)
+
+- [验证 P2 真实模型并交付 P3 后台交互与调度](tasks/subagent-background-management.md) — Completed (2026-12-14 22:28)
+
+- [将记忆系统三个核心问题的原文归档至设计专题](tasks/archive-memory-three-questions.md) — Completed (2026-12-14 22:09)
+
 - [提交 Guard 状态行与连接提示相关改动](tasks/commit-guard-status-lines.md) — Completed (2026-12-14 21:31)
+
+- [P2 子代理按需探索授权工作区](tasks/subagent-workspace-access.md) — Completed (2026-12-14 21:38)
 
 - [Guard 聊天状态行与连接提示](tasks/guard-status-lines.md) — Completed (2026-12-14 21:27)
 
+- [Pi 角色和快照只读审查接入](tasks/implement-pi-reviewer.md) — Completed (2026-12-14 20:17)
+
+- [核实当前 Pi 模型的并发与取消](tasks/verify-real-pi-subagents.md) — Completed (2026-12-14 20:06)
+
+- [向分层记忆设计专题归档 Memory v2 优化实施报告](tasks/memory-v2-implementation-report.md) — Completed (2026-12-14 20:08)
+
+- [验证 Pi 实际模型并接入独立子代理审查](tasks/subagent-review-integration.md) — Completed (2026-12-14 21:08)
+
 - [正式 Guard 与预览共享新版监督面板](tasks/unify-guard-overlay.md) — Completed (2026-12-14 20:10)
+
+- [兼容旧版缺少子代理而阻塞的自动审查](tasks/recover-legacy-auto-review.md) — Completed (2026-12-14 19:41)
+
+- [实现 Pi 只读子代理执行与控制](tasks/pi-readonly-subagents.md) — Completed (2026-12-14 19:43)
+
+- [建立 Subagent Topic 与架构和路线图](tasks/subagent-spec.md) — Completed (2026-12-14 19:36)
+
+- [提交并推送技能拆分后的 README 与展示资源](tasks/publish-readme-skill-split.md) — Completed (2026-12-14 19:42)
+
+- [建立 Subagent 规格空间并交付 Pi 首阶段运行能力](tasks/bootstrap-subagent-runtime.md) — Completed (2026-12-14 19:44)
+
+- [按当前仓库核对并更新 README 内置技能说明](tasks/reconcile-readme-builtin-skills.md) — Completed (2026-12-14 19:27)
+
+- [将记忆优化目标分析归档到分层记忆专题](tasks/record-memory-goals.md) — Completed (2026-12-14 19:29)
+
+- [核对 Pi SDK 自研子代理可行性](tasks/assess-pi-sdk-subagents.md) — Completed (2026-12-14 19:11)
+
+- [在十种语言 README 中展示 Guard 使用场景与设计](tasks/showcase-guard-readmes.md) — Completed (2026-12-14 19:05)
 
 - [为 Guard 预览输入框添加命令和场景补全](tasks/guard-preview-command-completion.md) — Completed (2026-12-14 18:49)
 
+- [调研主流 Agent Harness 的子代理架构](tasks/research-subagent-harnesses.md) — Completed (2026-12-14 17:22)
+
 - [改进 Guard 监督面板并用 guard-preview 验证设计](tasks/redesign-guard-supervision-overlay.md) — Completed (2026-12-14 17:25)
 
+- [首个 Guard 支持回车使用默认名称 supervisor](tasks/default-first-guard-name.md) — Completed (2026-12-14 17:06)
+
+- [允许无子代理环境完成 R2 任务](tasks/optional-subagent-review.md) — Completed (2026-12-14 17:07)
+
+- [提供向量与知识图谱扩展接口](tasks/memory-backend-apis.md) — Completed (2026-12-14 19:57)
+
+- [按基线优化记忆系统并对照复测](tasks/memory-measured-improvements.md) — Completed (2026-12-14 19:55)
+
+- [建立隔离的记忆评估并测量基线](tasks/memory-eval-baseline.md) — Completed (2026-12-14 19:58)
+
+- [建立记忆评估体系、落实优化并提供向量与图谱接口](tasks/memory-evaluation-and-evolution.md) — Completed (2026-12-14 19:58)
+
+- [分析当前 agent-memory 架构与潜在问题](tasks/inspect-memory-design.md) — Completed (2026-12-14 16:03)
+
+- [改进 Guard 目标验证、生命周期与调度并修复三项监督问题](tasks/improve-guard-verification-scheduling.md) — Blocked (2026-12-14 16:33)
+
+- [评估 SOP 与记忆共用 SQLite 全文检索](tasks/assess-shared-sop-fts.md) — Completed (2026-12-13 10:56)
+
+- [提高 SOP 显式搜索召回率](tasks/improve-sop-search-recall.md) — Completed (2026-12-13 10:49)
+
+- [调查 SOP 主动搜索漏召回](tasks/investigate-sop-search-recall.md) — Completed (2026-12-13 10:36)
+
+- [调查 Guard 漏感知主会话停止并设计高频状态对账](tasks/plan-guard-state-reconciliation.md) — Pending (2026-12-13 10:25)
+
+- [定位主 Agent 阻塞时 Guard 显示 idle 的原因](tasks/diagnose-guard-idle-on-main-block.md) — Completed (2026-12-13 09:33)
+
+- [比较 Guard 与 Pi 子 Agent 的执行架构](tasks/compare-guard-subagent-architecture.md) — Completed (2026-12-13 00:14)
+
+- [定位 Pi 的 workspaceFile 运行时错误](tasks/diagnose-pi-workspace-file-error.md) — Completed (2026-12-12 23:47)
+
+- [制作 Pi 子 Agent 插件实现原理双栏 HTML 教程](tasks/explain-pi-subagents-html.md) — Completed (2026-12-12 22:24)
+
 - [在 Guard 消息标题后显示时间](tasks/show-guard-message-timestamps.md) — Completed (2026-12-12 17:53)
+
+- [移除 CSL Skills 子模块并解除仓库耦合](tasks/decouple-csl-skills.md) — Blocked (2026-12-12 18:16)
 
 - [按关注点拆分并提交主仓库与 Skills 的本地改动](tasks/group-local-changes-by-concern.md) — Completed (2026-12-12 15:31)
 

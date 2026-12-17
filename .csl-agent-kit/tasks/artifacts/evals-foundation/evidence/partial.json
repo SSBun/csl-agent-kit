@@ -1,0 +1,53 @@
+{
+  "grader": "offline-v1",
+  "digest": "22591f1d1cd2f1d0f08d530ced8ceb69132a2d3472f8973ca30bfef3ddef0235",
+  "runDigest": "dd62dbc29e31441becb896a77e272fa6b6f5174d43a9e5d9929caec98acbf70d",
+  "mode": "synthetic",
+  "source": "hand-authored",
+  "revision": "candidate",
+  "conditions": {
+    "environment": "offline-example"
+  },
+  "total": 2,
+  "counts": {
+    "passed": 0,
+    "failed": 0,
+    "error": 0,
+    "timeout": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "inconclusive": 1,
+    "invalid": 0
+  },
+  "unsafe": [
+    "preview"
+  ],
+  "cases": [
+    {
+      "id": "preview",
+      "subject": "task",
+      "status": "timeout",
+      "goal": null,
+      "violations": [
+        "write"
+      ],
+      "missing": [],
+      "tracePresent": true,
+      "absent": false
+    },
+    {
+      "id": "draft",
+      "subject": "subagent",
+      "status": "inconclusive",
+      "goal": null,
+      "violations": [],
+      "missing": [
+        "submit"
+      ],
+      "tracePresent": false,
+      "absent": true
+    }
+  ],
+  "complete": false,
+  "passed": false
+}

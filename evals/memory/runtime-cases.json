@@ -1,0 +1,337 @@
+{
+  "docs": [
+    "The request timeout is 30 seconds",
+    "The connection pool size is 8",
+    "The database timeout is 2 seconds",
+    "依赖安装使用 pnpm",
+    "部署必须经过持续集成",
+    "formatter policy prettier",
+    "formatter is eslint",
+    "备份恢复前先检查完整性",
+    "仅生产环境开启数据加密",
+    "Release pipelines need a manual approval",
+    "rollback requires a snapshot",
+    "Token expiration is 45 minutes",
+    "Session refresh uses cookies",
+    "The default serializer is JSON",
+    "The default serializer is not XML",
+    "Default serializer JSON for logs only",
+    "Every night the scheduler removes expired build artifacts at midnight.",
+    "Failed pipelines trigger an email to the owner.",
+    "The artifact size limit is 200 MB.",
+    "支付回调先核对签名，再按照交易编号去重。",
+    "退款需要两位财务人员确认。",
+    "本地开发使用模拟银行接口。",
+    "The editor keeps an unsaved draft in local storage when the tab closes.",
+    "The preview renderer blocks external images to protect reader privacy.",
+    "用户界面快捷键设置保存在 profile.json。",
+    "销售报表按自然月结算。",
+    "Revenue exports exclude canceled orders and test accounts.",
+    "CSV exports use UTF-8 with a byte order mark for Excel compatibility.",
+    "Archive access requires the brass key.",
+    "The curator holds the brass key.",
+    "The offline ledger uses a SHA-256 checksum.",
+    "Quarantine the offline ledger after a failed integrity check.",
+    "扫描件保留九十天。",
+    "夜间清扫任务负责删除到期扫描件。",
+    "港务局签发临时通行证。",
+    "临时通行证在码头入口核验。",
+    "Mistral handles refunds.",
+    "Mistral stores refund receipts in the glacier bucket.",
+    "The primary database is in Osaka.",
+    "The standby database is in Dublin.",
+    "语音档案采用无损 FLAC 编码。",
+    "语音档案的采样率固定为 48 kHz。",
+    "发布小组维护特性开关。",
+    "客户端每五分钟重新加载特性开关配置。",
+    "The iron key opens the gallery vault.",
+    "Archive indexes are rebuilt each weekend.",
+    "账本导出格式为 CSV。",
+    "备份文件使用 SHA-512。",
+    "Document scans use grayscale.",
+    "保留两年的是会计凭证。",
+    "通行证不得转借。",
+    "港务局发放装卸许可。",
+    "Mistral runs on port 8080.",
+    "Support handles disputed invoices.",
+    "数据仓库位于东京。",
+    "The primary cache runs in London.",
+    "音乐采样率为 44.1 kHz。",
+    "Voice calls use Opus.",
+    "发布小组维护变更日志。",
+    "登录令牌每小时刷新。"
+  ],
+  "questions": [
+    {
+      "group": "transport",
+      "text": "network deadline",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "group": "transport",
+      "text": "请求超时",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "group": "transport",
+      "text": "连接池大小",
+      "gold": [
+        1
+      ]
+    },
+    {
+      "group": "transport",
+      "text": "database timeout",
+      "gold": [
+        2
+      ]
+    },
+    {
+      "group": "packages",
+      "text": "package manager",
+      "gold": [
+        3
+      ]
+    },
+    {
+      "group": "packages",
+      "text": "安装依赖",
+      "gold": [
+        3
+      ]
+    },
+    {
+      "group": "packages",
+      "text": "deployment",
+      "gold": [
+        4
+      ]
+    },
+    {
+      "group": "duplicates",
+      "text": "formatter",
+      "gold": [
+        5,
+        6
+      ]
+    },
+    {
+      "group": "duplicates",
+      "text": "prettier",
+      "gold": [
+        5
+      ]
+    },
+    {
+      "group": "recovery",
+      "text": "restore backup",
+      "gold": [
+        7
+      ]
+    },
+    {
+      "group": "recovery",
+      "text": "encryption",
+      "gold": [
+        8
+      ]
+    },
+    {
+      "group": "delivery",
+      "text": "发布审批",
+      "gold": [
+        9
+      ]
+    },
+    {
+      "group": "delivery",
+      "text": "回滚快照",
+      "gold": [
+        10
+      ]
+    },
+    {
+      "group": "identity",
+      "text": "令牌过期",
+      "gold": [
+        11
+      ]
+    },
+    {
+      "group": "identity",
+      "text": "会话刷新",
+      "gold": [
+        12
+      ]
+    },
+    {
+      "group": "distinct",
+      "text": "default serializer",
+      "gold": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "group": "distinct",
+      "text": "serializer logs",
+      "gold": [
+        15
+      ]
+    },
+    {
+      "group": "scheduling",
+      "text": "夜间清理过期构建产物",
+      "gold": [
+        16
+      ]
+    },
+    {
+      "group": "scheduling",
+      "text": "Who gets notified if CI fails?",
+      "gold": [
+        17
+      ]
+    },
+    {
+      "group": "scheduling",
+      "text": "artifact size",
+      "gold": [
+        18
+      ]
+    },
+    {
+      "group": "payments",
+      "text": "prevent duplicate payment webhooks",
+      "gold": [
+        19
+      ]
+    },
+    {
+      "group": "payments",
+      "text": "refund approval",
+      "gold": [
+        20
+      ]
+    },
+    {
+      "group": "payments",
+      "text": "开发环境银行接口",
+      "gold": [
+        21
+      ]
+    },
+    {
+      "group": "editor",
+      "text": "如何找回意外关掉的未保存文本",
+      "gold": [
+        22
+      ]
+    },
+    {
+      "group": "editor",
+      "text": "why are remote pictures hidden in preview",
+      "gold": [
+        23
+      ]
+    },
+    {
+      "group": "editor",
+      "text": "profile.json",
+      "gold": [
+        24
+      ]
+    },
+    {
+      "group": "reports",
+      "text": "销售报表结算周期",
+      "gold": [
+        25
+      ]
+    },
+    {
+      "group": "reports",
+      "text": "营收导出应排除哪些订单",
+      "gold": [
+        26
+      ]
+    },
+    {
+      "group": "reports",
+      "text": "spreadsheet encoding",
+      "gold": [
+        27
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "Which key opens the archive and who holds it?",
+      "gold": [
+        28,
+        29
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "离线账本用哪种校验，失败后怎么办？",
+      "gold": [
+        30,
+        31
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "How long do we retain scans, and what purges them?",
+      "gold": [
+        32,
+        33
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "谁签发通行证，凭证在哪里验证？",
+      "gold": [
+        34,
+        35
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "Which service processes refunds and where does it store receipts?",
+      "gold": [
+        36,
+        37
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "主库和备库分别部署在哪个区域？",
+      "gold": [
+        38,
+        39
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "Which codec and sample rate are used for the voice archive?",
+      "gold": [
+        40,
+        41
+      ]
+    },
+    {
+      "group": "pair",
+      "text": "特性开关由谁维护，配置多久刷新一次？",
+      "gold": [
+        42,
+        43
+      ]
+    }
+  ],
+  "task": "Instruct: Retrieve engineering memories that directly help answer the query, including applicable decisions, facts and verified solutions.\nQuery: "
+}

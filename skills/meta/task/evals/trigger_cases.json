@@ -1,0 +1,23 @@
+{
+  "recommended_threshold": 0.5,
+  "should_trigger": [
+    "Explain the CSL Agent Kit task system and its core concepts.",
+    "Which task workflow handles a single outcome?",
+    "Explain Task Target and the task lifecycle.",
+    "Plan a feature without implementing it yet.",
+    "Execute one task using a dependency graph with two parallel child tasks.",
+    "Resume the task and verify the targets.",
+    "Review my current changes without editing files.",
+    "Update a long-term proposal and its topic tags."
+  ],
+  "should_not_trigger": [
+    "What is two plus two?",
+    "Translate this unrelated sentence.",
+    "Discuss ideas without choosing a concrete outcome."
+  ],
+  "near_neighbor": [
+    "Set the global task confirmation mode.",
+    "List the available session guards.",
+    "Save this preference in memory."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-concept-metro-to-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将概念地铁改为内置 SOP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Concept Metro 作为内置规则型 SOP 可被现有 SOP 入口发现，保留已确定的教学方法与适用边界"
+    },
+    {
+      "id": "t2",
+      "description": "移除原 concept-metro Skill，避免双份正文，并验证相关活动引用与发现结果"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-concept-metro-to-sop.md",
+    "sha256": "1008793d00335720ecfb0f7635d153380c4cfbe6b10201ca46643afddb4ab2a1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新内置 concept-metro SOP 符合六章节规则模板，保留四模块教学方法；loadSops 返回 built-in，findCandidates 和摘要脚本实际命中。\n- T2: 原未跟踪 Skill 目录已删除，fs.existsSync 确认为 false；活动源码未发现其他必要引用；历史任务保持不变。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终 SOP 保留要求且英文 frontmatter 有效；旧 Skill 目录不存在；摘要和候选入口有效；未运行测试套件或真实会话模型行为评估。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

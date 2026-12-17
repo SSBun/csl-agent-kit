@@ -1,0 +1,2447 @@
+{
+  "design": {
+    "cases": "f92a12b7dc6c154573cc736b5e73d52e1711c824e1bfb3bcbe17ca4b7b693de8",
+    "scorer": "d4a803e748564cb9eb826df230b0a8b283e7fd618c0a708e47c52a51bd1a7a34",
+    "modes": [
+      "fts5",
+      "vector",
+      "hybrid",
+      "rerank"
+    ]
+  },
+  "code": {
+    "core.js": "86dcd5ee4d1a602d13ab352335925db6872cab4697053e940fe8a8b85eab4de9",
+    "retrieval.js": "cd3d22e2d5d76120394189b401ac6531e4577dd59166b0b9a41d5e0d5bde0d71",
+    "providers/local.js": "283aa1241bed28ef8205fc49a3597655071f34e571138498390c463504466d83",
+    "providers/qwen_local.py": "516e28dd0f6fbcf4e12edf6087e18c846c2df0b544872300d3e8075659f8adce"
+  },
+  "suites": [
+    "regression",
+    "holdout"
+  ],
+  "builds": [
+    {
+      "family": "transport",
+      "count": 3,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 28672,
+      "ms": 728.885458
+    },
+    {
+      "family": "packages",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 629.3286659999999
+    },
+    {
+      "family": "experience",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 172.43870799999968
+    },
+    {
+      "family": "versions",
+      "count": 3,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 28672,
+      "ms": 385.12466700000004
+    },
+    {
+      "family": "duplicates",
+      "count": 3,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 28672,
+      "ms": 324.7573330000005
+    },
+    {
+      "family": "budget",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 826.0048340000003
+    },
+    {
+      "family": "recovery",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 284.502708
+    },
+    {
+      "family": "delivery",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 54.096582999998645
+    },
+    {
+      "family": "isolation",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 130.37645800000064
+    },
+    {
+      "family": "identity",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 48.95270799999889
+    },
+    {
+      "family": "distinct",
+      "count": 4,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 32768,
+      "ms": 233.13925000000017
+    },
+    {
+      "family": "limits",
+      "count": 3,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 28672,
+      "ms": 179.5302499999998
+    },
+    {
+      "family": "compact",
+      "count": 2,
+      "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+      "bytes": 24576,
+      "ms": 455.42645900000025
+    }
+  ],
+  "rows": [
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "network deadline",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 16.009457999999995
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "network deadline",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 150.81233399999996
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "network deadline",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.10349999999994
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "network deadline",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 45.485833000000184
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "请求超时",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -0.000002064981949458484,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 12.887458000000152
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "请求超时",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.5619464362202666,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 71.07108399999993
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "请求超时",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.28054099999986
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "请求超时",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.8322367072105408,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 486.38599999999997
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "连接池大小",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -4.024493864201314,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 12.097917000000052
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "连接池大小",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.7273594685699355,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 74.76691699999992
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "连接池大小",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.109958000000006
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "连接池大小",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.991355836391449,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 153.80154100000004
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "database timeout",
+      "expected": [
+        "c"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "c",
+          "score": -1.3414989872247458,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 11.564542000000074
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "database timeout",
+      "expected": [
+        "c"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.783049534047679,
+          "cut": false,
+          "reason": "vector"
+        },
+        {
+          "label": "a",
+          "score": 0.5639617024613104,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 60.408750000000055
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "database timeout",
+      "expected": [
+        "c"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "a",
+          "score": 0.016129032258064516,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 44.22587499999963
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "database timeout",
+      "expected": [
+        "c"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.9155072569847107,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 197.9246250000001
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "request retries",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.138459000000239
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "request retries",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 43.763000000000375
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "request retries",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.23883300000034
+    },
+    {
+      "suite": "regression",
+      "family": "transport",
+      "query": "request retries",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 44.380709000000024
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package manager",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -0.5371971186831642,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 12.827792000000045
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package manager",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 46.52470900000026
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package manager",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.08741699999973
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package manager",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 133.00237500000003
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "安装依赖",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -1.0743942373663284,
+          "cut": false,
+          "reason": "lexical-fallback"
+        }
+      ],
+      "ms": 12.735959000000094
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "安装依赖",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.5601828669043257,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 72.20491600000014
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "安装依赖",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 49.887624999999844
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "安装依赖",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.894789457321167,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 131.677459
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "deployment",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -1.7206600996469812,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 12.702749999999924
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "deployment",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 68.20941700000003
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "deployment",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.73333300000013
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "deployment",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.7534666657447815,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 487.4328750000004
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package signature",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 15.214624999999614
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package signature",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 260.3364589999992
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package signature",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 263.2746669999997
+    },
+    {
+      "suite": "regression",
+      "family": "packages",
+      "query": "package signature",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 251.17904199999975
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "slow queries",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -2.155532710573143,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.79595800000061
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "slow queries",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6352791118424073,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 46.202416999999514
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "slow queries",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 57.49449999999979
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "slow queries",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.8910549879074097,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 128.43437499999982
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "数据库慢查询",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -2.933644934800033,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 11.78533299999981
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "数据库慢查询",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6498286670100304,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 50.48229100000026
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "数据库慢查询",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 44.6558329999998
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "数据库慢查询",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.7341195344924927,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 119.52362499999981
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "storage module",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -4.377697363499015,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 13.31237500000043
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "storage module",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 48.34112499999992
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "storage module",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 43.76258299999972
+    },
+    {
+      "suite": "regression",
+      "family": "experience",
+      "query": "storage module",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.8499711751937866,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 107.49920799999927
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -1.923650876140172,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.701332999999977
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.5756533296502603,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 45.829083999999966
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.397500000000036
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9887554049491882,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 113.09804199999962
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit 1",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 12.514625000000706
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit 1",
+      "expected": [],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6057380482683699,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 52.11358300000029
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit 1",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.00774999999976
+    },
+    {
+      "suite": "regression",
+      "family": "versions",
+      "query": "worker limit 1",
+      "expected": [],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9690910577774048,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 116.57841600000029
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "formatter",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -1.553746525432914,
+          "cut": false,
+          "reason": "fts5"
+        },
+        {
+          "label": "a",
+          "score": -1.553746525432914,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 19.217915999999605
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "formatter",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 55.296416000000136
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "formatter",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "a",
+          "score": 0.016129032258064516,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 49.91179100000045
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "formatter",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.815232515335083,
+          "cut": false,
+          "reason": "rerank"
+        },
+        {
+          "label": "a",
+          "score": 0.581303060054779,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 220.5565000000006
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "prettier",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -1.8171926763010782,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 14.376000000000204
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "prettier",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 56.66987499999959
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "prettier",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 46.89170899999954
+    },
+    {
+      "suite": "regression",
+      "family": "duplicates",
+      "query": "prettier",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.957912266254425,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 151.93270799999937
+    },
+    {
+      "suite": "regression",
+      "family": "budget",
+      "query": "compression policy",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -3.9893717128384494,
+          "cut": false,
+          "reason": "fts5"
+        },
+        {
+          "label": "a",
+          "score": -0.750160987630553,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.46308400000089
+    },
+    {
+      "suite": "regression",
+      "family": "budget",
+      "query": "compression policy",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 48.79729199999929
+    },
+    {
+      "suite": "regression",
+      "family": "budget",
+      "query": "compression policy",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "a",
+          "score": 0.016129032258064516,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 46.76900000000023
+    },
+    {
+      "suite": "regression",
+      "family": "budget",
+      "query": "compression policy",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9213575720787048,
+          "cut": false,
+          "reason": "rerank"
+        },
+        {
+          "label": "b",
+          "score": 0.685949444770813,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 154.8062919999993
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "restore backup",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -5.652738767494154,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 11.519874999999956
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "restore backup",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6134900997003649,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 48.90258399999948
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "restore backup",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 44.42199999999866
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "restore backup",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.7799928784370422,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 114.45166600000084
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "encryption",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 15.635082999999213
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "encryption",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 62.28504099999918
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "encryption",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.791541999999026
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "encryption",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 45.27654199999961
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "backup encryption",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 12.400125000000116
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "backup encryption",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 48.45879200000127
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "backup encryption",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 44.84108399999968
+    },
+    {
+      "suite": "holdout",
+      "family": "recovery",
+      "query": "backup encryption",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 46.042749999998705
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "发布审批",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.695749999998952
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "发布审批",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 50.60883400000057
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "发布审批",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 50.32916599999953
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "发布审批",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 44.804833000000144
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "回滚快照",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.752333999998882
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "回滚快照",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 52.32520900000054
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "回滚快照",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.196874999999636
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "回滚快照",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 44.86395899999843
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "release rollback",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 12.303499999999985
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "release rollback",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 49.205542000001515
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "release rollback",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.67000000000007
+    },
+    {
+      "suite": "holdout",
+      "family": "delivery",
+      "query": "release rollback",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 43.67937500000153
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -6.550926106361752,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 13.106458000000202
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6351541164113583,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 45.90220799999952
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 46.192041999998764
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9263036847114563,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 135.114458
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -6.550926106361752,
+          "cut": false,
+          "reason": "terminology"
+        }
+      ],
+      "ms": 12.167417000000569
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.6351541164113583,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 47.97412500000064
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 47.011875000000146
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9263036847114563,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 109.76300000000083
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "query plans",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -10.337007675314117,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.629582999999911
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "query plans",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 61.31170800000109
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "query plans",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.27900000000045
+    },
+    {
+      "suite": "holdout",
+      "family": "isolation",
+      "query": "query plans",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.8386797308921814,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 138.22095900000022
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "令牌过期",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.423083000001498
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "令牌过期",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.565840379625592,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 57.07616700000108
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "令牌过期",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 60.15941699999894
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "令牌过期",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.8807970285415649,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 114.61891599999944
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "会话刷新",
+      "expected": [
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.977833000000828
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "会话刷新",
+      "expected": [
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 44.192958000001454
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "会话刷新",
+      "expected": [
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 46.53520799999933
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "会话刷新",
+      "expected": [
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [],
+      "ms": 44.88470899999993
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "cookie expiration",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 11.31554099999994
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "cookie expiration",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 53.24516599999879
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "cookie expiration",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 45.07929200000035
+    },
+    {
+      "suite": "holdout",
+      "family": "identity",
+      "query": "cookie expiration",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 47.791417000000365
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "default serializer",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -5.29868159010872,
+          "cut": false,
+          "reason": "fts5"
+        },
+        {
+          "label": "c",
+          "score": -4.8805683813422265,
+          "cut": false,
+          "reason": "fts5"
+        },
+        {
+          "label": "b",
+          "score": -4.8805683813422265,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.612250000000131
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "default serializer",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.8077972717912274,
+          "cut": false,
+          "reason": "vector"
+        },
+        {
+          "label": "b",
+          "score": 0.7739628310802468,
+          "cut": false,
+          "reason": "vector"
+        },
+        {
+          "label": "c",
+          "score": 0.5693904860380228,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 44.67258299999958
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "default serializer",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "c",
+          "score": 0.03200204813108039,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "b",
+          "score": 0.03200204813108039,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 44.04058299999997
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "default serializer",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.9559813141822815,
+          "cut": false,
+          "reason": "rerank"
+        },
+        {
+          "label": "c",
+          "score": 0.9111796617507935,
+          "cut": false,
+          "reason": "rerank"
+        },
+        {
+          "label": "a",
+          "score": 0.7853085398674011,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 268.073042
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "serializer logs",
+      "expected": [
+        "c"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "c",
+          "score": -8.045844162402298,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.396249999999782
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "serializer logs",
+      "expected": [
+        "c"
+      ],
+      "mode": "vector",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.7328289249438957,
+          "cut": false,
+          "reason": "vector"
+        },
+        {
+          "label": "a",
+          "score": 0.5911326731489672,
+          "cut": false,
+          "reason": "vector"
+        },
+        {
+          "label": "b",
+          "score": 0.5553313411310206,
+          "cut": false,
+          "reason": "vector"
+        }
+      ],
+      "ms": 171.33716699999968
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "serializer logs",
+      "expected": [
+        "c"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.03278688524590164,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "a",
+          "score": 0.016129032258064516,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "b",
+          "score": 0.015873015873015872,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 70.49720800000068
+    },
+    {
+      "suite": "holdout",
+      "family": "distinct",
+      "query": "serializer logs",
+      "expected": [
+        "c"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "c",
+          "score": 0.7879311442375183,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 205.51045800000065
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "archive quota",
+      "expected": [
+        "a"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "a",
+          "score": -6.654297130497917,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 20.291457999999693
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "archive quota",
+      "expected": [
+        "a"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 128.65795799999978
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "archive quota",
+      "expected": [
+        "a"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 87.29424999999901
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "archive quota",
+      "expected": [
+        "a"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "a",
+          "score": 0.9788748621940613,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 211.54045899999983
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "quota 32",
+      "expected": [],
+      "mode": "fts5",
+      "items": [],
+      "ms": 19.86187500000051
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "quota 32",
+      "expected": [],
+      "mode": "vector",
+      "items": [],
+      "ms": 85.105540999999
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "quota 32",
+      "expected": [],
+      "mode": "hybrid",
+      "items": [],
+      "ms": 66.24025000000074
+    },
+    {
+      "suite": "holdout",
+      "family": "limits",
+      "query": "quota 32",
+      "expected": [],
+      "mode": "rerank",
+      "items": [],
+      "ms": 46.200167000000874
+    },
+    {
+      "suite": "holdout",
+      "family": "compact",
+      "query": "tracing",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "fts5",
+      "items": [
+        {
+          "label": "b",
+          "score": -3.7901189024526145,
+          "cut": false,
+          "reason": "fts5"
+        },
+        {
+          "label": "a",
+          "score": -0.755442955559794,
+          "cut": false,
+          "reason": "fts5"
+        }
+      ],
+      "ms": 12.314125000000786
+    },
+    {
+      "suite": "holdout",
+      "family": "compact",
+      "query": "tracing",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "vector",
+      "items": [],
+      "ms": 52.74512500000128
+    },
+    {
+      "suite": "holdout",
+      "family": "compact",
+      "query": "tracing",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "hybrid",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.01639344262295082,
+          "cut": false,
+          "reason": "rrf"
+        },
+        {
+          "label": "a",
+          "score": 0.016129032258064516,
+          "cut": false,
+          "reason": "rrf"
+        }
+      ],
+      "ms": 45.204625000000306
+    },
+    {
+      "suite": "holdout",
+      "family": "compact",
+      "query": "tracing",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "mode": "rerank",
+      "items": [
+        {
+          "label": "b",
+          "score": 0.8175744414329529,
+          "cut": false,
+          "reason": "rerank"
+        }
+      ],
+      "ms": 163.80691699999988
+    }
+  ],
+  "summary": [
+    {
+      "suite": "regression",
+      "mode": "fts5",
+      "positive": 14,
+      "hits": 15,
+      "returned": 15,
+      "recall": 0.9285714285714286,
+      "precision": 1,
+      "mrr": 0.9285714285714286,
+      "ndcg": 0.9285714285714286,
+      "negative": 3,
+      "fp": 0,
+      "stale": 0,
+      "dup": 0,
+      "p95": 19.217915999999605,
+      "misses": [
+        "network deadline"
+      ]
+    },
+    {
+      "suite": "regression",
+      "mode": "vector",
+      "positive": 14,
+      "hits": 7,
+      "returned": 9,
+      "recall": 0.5,
+      "precision": 0.7777777777777778,
+      "mrr": 0.5,
+      "ndcg": 0.5,
+      "negative": 3,
+      "fp": 1,
+      "stale": 0,
+      "dup": 0,
+      "p95": 260.3364589999992,
+      "misses": [
+        "network deadline",
+        "package manager",
+        "deployment",
+        "storage module",
+        "formatter",
+        "prettier",
+        "compression policy"
+      ]
+    },
+    {
+      "suite": "regression",
+      "mode": "hybrid",
+      "positive": 14,
+      "hits": 15,
+      "returned": 17,
+      "recall": 0.9285714285714286,
+      "precision": 0.8823529411764706,
+      "mrr": 0.9285714285714286,
+      "ndcg": 0.9285714285714286,
+      "negative": 3,
+      "fp": 1,
+      "stale": 0,
+      "dup": 0,
+      "p95": 263.2746669999997,
+      "misses": [
+        "network deadline"
+      ]
+    },
+    {
+      "suite": "regression",
+      "mode": "rerank",
+      "positive": 14,
+      "hits": 14,
+      "returned": 15,
+      "recall": 0.8571428571428571,
+      "precision": 0.9333333333333333,
+      "mrr": 0.8571428571428571,
+      "ndcg": 0.8571428571428571,
+      "negative": 3,
+      "fp": 1,
+      "stale": 0,
+      "dup": 0,
+      "p95": 487.4328750000004,
+      "misses": [
+        "network deadline",
+        "package manager"
+      ]
+    },
+    {
+      "suite": "holdout",
+      "mode": "fts5",
+      "positive": 13,
+      "hits": 11,
+      "returned": 11,
+      "recall": 0.6153846153846154,
+      "precision": 1,
+      "mrr": 0.6153846153846154,
+      "ndcg": 0.6153846153846154,
+      "negative": 4,
+      "fp": 0,
+      "stale": 0,
+      "dup": 0,
+      "p95": 20.291457999999693,
+      "misses": [
+        "encryption",
+        "发布审批",
+        "回滚快照",
+        "令牌过期",
+        "会话刷新"
+      ]
+    },
+    {
+      "suite": "holdout",
+      "mode": "vector",
+      "positive": 13,
+      "hits": 8,
+      "returned": 10,
+      "recall": 0.46153846153846156,
+      "precision": 0.8,
+      "mrr": 0.46153846153846156,
+      "ndcg": 0.46153846153846156,
+      "negative": 4,
+      "fp": 0,
+      "stale": 0,
+      "dup": 0,
+      "p95": 171.33716699999968,
+      "misses": [
+        "encryption",
+        "发布审批",
+        "回滚快照",
+        "query plans",
+        "会话刷新",
+        "archive quota",
+        "tracing"
+      ]
+    },
+    {
+      "suite": "holdout",
+      "mode": "hybrid",
+      "positive": 13,
+      "hits": 12,
+      "returned": 14,
+      "recall": 0.6923076923076923,
+      "precision": 0.8571428571428571,
+      "mrr": 0.6923076923076923,
+      "ndcg": 0.6923076923076923,
+      "negative": 4,
+      "fp": 0,
+      "stale": 0,
+      "dup": 0,
+      "p95": 87.29424999999901,
+      "misses": [
+        "encryption",
+        "发布审批",
+        "回滚快照",
+        "会话刷新"
+      ]
+    },
+    {
+      "suite": "holdout",
+      "mode": "rerank",
+      "positive": 13,
+      "hits": 11,
+      "returned": 11,
+      "recall": 0.6538461538461539,
+      "precision": 1,
+      "mrr": 0.6923076923076923,
+      "ndcg": 0.6625497840588814,
+      "negative": 4,
+      "fp": 0,
+      "stale": 0,
+      "dup": 0,
+      "p95": 268.073042,
+      "misses": [
+        "encryption",
+        "发布审批",
+        "回滚快照",
+        "会话刷新",
+        "tracing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "suppress-task-internal-explanations",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "禁止任务回复附带内部流程说明",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "三个任务技能统一遵循禁止附带内部流程说明的文案规则，保留必要确认和事实性阻断信息"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/suppress-task-internal-explanations.md",
+    "sha256": "48340fa725fb88cf1c2a65e717188d973971e2e6526c9e81101da8db6f8475cb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 11:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 共享协议覆盖全部回复场景并禁止附带说明及变体；三个消费者均有明确引用；三项技能质量检查无失败，四文件 diff --check 通过\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对四文件当前内容与快照，文案约束一致且既有确认门禁保留；不声称模型行为已验证",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

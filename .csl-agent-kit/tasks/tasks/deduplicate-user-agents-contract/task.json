@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "deduplicate-user-agents-contract",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简用户级 AGENTS 中与注入 Contract 重复的规则",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户级 AGENTS 中已由 CSL Agent Kit 注入 Contract 承担的重复规则被移除。"
+    },
+    {
+      "id": "t2",
+      "description": "用户级 AGENTS 中 Contract 未覆盖的独有约束保持有效，修改不扩展到仓库级规则或注入 Contract。"
+    }
+  ],
+  "scope": "- 只精简 `/Users/caishilin/AGENTS.md`；保留语言规则、plan mode 与子 Agent 偏好、3–5 个高概率失败模式的额外自检要求、主动修复 bug/CI 的偏好及 RTK 引用。\n- 不修改仓库级 AGENTS、Contract、hooks、其他宿主规则或发现的悬空软链接；不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/deduplicate-user-agents-contract.md",
+    "sha256": "ded209ebbfc587138946ecdb6d3a587fc5fb059f3e157998eba03c9485961a9f",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-09-11 15:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对实际注入来源、Contract 有效状态与逐段覆盖关系，保存用户级文件原文作为非 Git 修改的审查基线。\n2. 删除工程判断、任务/经验流程、最小改动与验收的重复描述，保留独有偏好。\n3. 检查保留条款、Markdown 结构、改动边界和内容身份；记录逐 Target 证据，执行 fresh 只读 task-review。\n4. 对最终审查快照重新核验并完成任务，披露 hook 依赖和未执行检查。",
+    "result": "- T1: 对照修改前原文与 Contract：工程判断、任务/经验管理、最小修改和验收的重复内容已移除，89行变30行；当前用户文件 SHA256=42754df2b02ac9ff9db940921569f07ebb2816f3fb069ac1008d7831fe7d601f。详见 Evidence 的原文与 checks.json；Pi Contract hook 为 active，注入脚本输出与 Contract 原文逐字节一致。\n- T2: 逐字比较语言、规划、子Agent、bug/CI偏好及RTK引用通过；3–5失败模式约束保留；目标普通文件身份及仓库AGENTS/Contract前后SHA256不变检查通过。Markdown结构和git diff --check通过；未运行测试、未检查新会话或其他宿主。\n- Review gate: Required — 主Agent已按T1/T2记录当前结果、原文基线、内容身份和检查局限；对用户级AGENTS修改派发一次fresh只读task-review，审查范围冻结。",
+    "verification": "",
+    "block": "- Reason: 必需的 fresh 只读 task-review 因 pi-subagents 缺少 `@earendil-works/pi-tui` 而无法启动；没有审查结果，不能以主 Agent 自检替代或标记 Passed。用户文件修改与自检证据已保留，未自动修改宿主依赖或切换执行模式。\n- Unblock when: pi-subagents 的依赖加载恢复正常，并能通过同一宿主协议成功启动新的 fresh 只读 Reviewer；恢复任务后重新核对当前内容身份和自检证据，再派发新审查。若改用其他执行模式，先取得用户明确授权。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

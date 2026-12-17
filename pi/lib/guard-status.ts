@@ -1,26 +1,38 @@
 import { stripVTControlCharacters } from "node:util";
-import { visibleWidth, type Component, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
+import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { visibleWidth } from "@earendil-works/pi-tui";
 
-/** Preserve the mounted footer, including replacements made by other extensions. */
-export function bindGuardStatus(tui: TUI, label: () => string, open: () => void): () => void {
-	// Pi 1.8 mounts the footer last in both renderer modes. Its container survives setFooter().
-	const footer = tui.children.at(-1);
-	if (!footer || !("children" in footer)) throw new Error("当前 Pi 布局无法绑定 Guard 状态栏；请使用 /guard chat 或 /guard create。");
+// Use the same TUI version as the host's widget callback.
+type Widget = NonNullable<Parameters<ExtensionContext["ui"]["setWidget"]>[1]>;
+type TUI = Parameters<Widget>[0];
+type Component = TUI["children"][number];
+type TuiMouseEvent = Parameters<NonNullable<Component["handleMouse"]>>[0];
+
+type Action = { label: () => string; open: () => void };
+// Pi can load the two extensions in separate module instances.
+const binding = Symbol.for("csl.footer.actions");
+type Footer = Component & { [binding]?: { actions: Set<Action>; dispose: () => void } };
+
+function attach(tui: TUI, footer: Footer) {
+	const actions = new Set<Action>();
 	const originalRender = footer.render;
 	const originalMouse = footer.handleMouse;
-	let regions: { y: number; start: number; end: number }[] = [];
-	let renderedLabel = "";
+	let regions: { action: Action; text: string; y: number; start: number; end: number }[] = [];
 	let pressed = false;
 	const render: Component["render"] = function (this: Component, width) {
 		const lines = originalRender.call(this, width);
-		renderedLabel = label();
 		regions = [];
-		for (const [y, line] of lines.entries()) {
-			const plain = stripVTControlCharacters(line);
-			const index = plain.indexOf("🛡 Guard");
-			if (index < 0) continue;
-			const start = visibleWidth(plain.slice(0, index));
-			regions.push({ y, start, end: Math.min(width, start + visibleWidth(renderedLabel)) });
+		for (const action of actions) {
+			const text = stripVTControlCharacters(action.label());
+			if (!text) continue;
+			for (let y = lines.length - 1; y >= 0; y--) {
+				const plain = stripVTControlCharacters(lines[y]);
+				const index = plain.indexOf(text);
+				if (index < 0 || /\w/.test(plain[index - 1] ?? "") || /\w/.test(plain[index + text.length] ?? "")) continue;
+				const start = visibleWidth(plain.slice(0, index));
+				regions.push({ action, text, y, start, end: Math.min(width, start + visibleWidth(text)) });
+				break;
+			}
 		}
 		return lines;
 	};
@@ -29,20 +41,35 @@ export function bindGuardStatus(tui: TUI, label: () => string, open: () => void)
 			if (event.type === "release") pressed = false;
 			return { handled: true, render: false };
 		}
-		if (tui.mode === "fullscreen" && renderedLabel === label() && event.button === "left" && !event.ctrl && !event.alt && !event.shift
-			&& regions.some(region => event.y === region.y && event.x >= region.start && event.x < region.end)
+		const hit = regions.find(r => event.y === r.y && event.x >= r.start && event.x < r.end
+			&& actions.has(r.action) && r.text === stripVTControlCharacters(r.action.label()));
+		if (tui.mode === "fullscreen" && hit && event.button === "left" && !event.ctrl && !event.alt && !event.shift
 			&& (event.type === "press" || event.type === "click")) {
 			if (event.type === "press") pressed = true;
-			if (event.type === "click") open();
+			if (event.type === "click") hit.action.open();
 			return { handled: true, render: false };
 		}
 		return originalMouse?.call(this, event);
 	};
 	footer.render = render;
 	footer.handleMouse = mouse;
-	return () => {
+	return { actions, dispose() {
 		regions = []; pressed = false;
 		if (footer.render === render) footer.render = originalRender;
 		if (footer.handleMouse === mouse) footer.handleMouse = originalMouse;
+		delete footer[binding];
+	} };
+}
+
+export function bindFooterStatus(tui: TUI, label: () => string, open: () => void): () => void {
+	const footer = tui.children.at(-1) as Footer | undefined;
+	if (!footer || !("children" in footer)) return () => {};
+	const shared = footer[binding] ??= attach(tui, footer);
+	const action = { label, open };
+	shared.actions.add(action);
+	return () => {
+		if (shared.actions.delete(action) && !shared.actions.size) shared.dispose();
 	};
 }
+
+export const bindGuardStatus = bindFooterStatus;

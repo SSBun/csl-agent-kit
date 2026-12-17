@@ -1,0 +1,671 @@
+[
+  {
+    "arm": "C",
+    "n": 1000,
+    "bytes": 57344,
+    "indexBytes": {
+      "base": 24576,
+      "edges": 28672,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 0,
+        "coarse": 0,
+        "fine": 0
+      }
+    },
+    "batchMs": 0.9843329999999924,
+    "singleUs": 217,
+    "us": {
+      "plain": [
+        11.083,
+        13.041
+      ],
+      "parent": [
+        5.792,
+        7.458
+      ],
+      "specific": [
+        3.5,
+        4.125
+      ],
+      "ranked": [
+        12.459,
+        14.375
+      ],
+      "equivalent": [
+        7.542,
+        9.25
+      ],
+      "broad": [
+        5.708,
+        7.334
+      ],
+      "traverse": [
+        99.25,
+        107.125
+      ]
+    }
+  },
+  {
+    "arm": "D",
+    "n": 1000,
+    "bytes": 57344,
+    "indexBytes": {
+      "base": 24576,
+      "edges": 28672,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 1.023208000000004,
+    "singleUs": 247,
+    "us": {
+      "plain": [
+        11.333,
+        16.25
+      ],
+      "parent": [
+        5.709,
+        7.542
+      ],
+      "specific": [
+        4.334,
+        5.917
+      ],
+      "ranked": [
+        12.292,
+        14.5
+      ],
+      "equivalent": [
+        4.416,
+        5.791
+      ],
+      "broad": [
+        9.125,
+        10.833
+      ],
+      "traverse": [
+        102.083,
+        104.667
+      ]
+    }
+  },
+  {
+    "arm": "E",
+    "n": 1000,
+    "bytes": 61440,
+    "indexBytes": {
+      "base": 24576,
+      "custom": 4096,
+      "edges": 28672,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 1.098290999999989,
+    "singleUs": 237,
+    "us": {
+      "plain": [
+        11.042,
+        28.584
+      ],
+      "parent": [
+        5.791,
+        16.417
+      ],
+      "specific": [
+        4.458,
+        12.458
+      ],
+      "ranked": [
+        20.792,
+        48.5
+      ],
+      "equivalent": [
+        4.583,
+        11.917
+      ],
+      "broad": [
+        5.625,
+        15.791
+      ],
+      "traverse": [
+        98.458,
+        153.125
+      ]
+    }
+  },
+  {
+    "arm": "C",
+    "n": 10000,
+    "bytes": 454656,
+    "indexBytes": {
+      "base": 204800,
+      "edges": 245760,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 0,
+        "coarse": 0,
+        "fine": 0
+      }
+    },
+    "batchMs": 7.853666999999973,
+    "singleUs": 230,
+    "us": {
+      "plain": [
+        10.667,
+        12.25
+      ],
+      "parent": [
+        5.5,
+        6.792
+      ],
+      "specific": [
+        3.375,
+        3.625
+      ],
+      "ranked": [
+        12.083,
+        13.833
+      ],
+      "equivalent": [
+        7.625,
+        8.167
+      ],
+      "broad": [
+        5.417,
+        6.792
+      ],
+      "traverse": [
+        99.542,
+        104.083
+      ]
+    }
+  },
+  {
+    "arm": "D",
+    "n": 10000,
+    "bytes": 442368,
+    "indexBytes": {
+      "base": 204800,
+      "edges": 233472,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 8.098833000000013,
+    "singleUs": 240,
+    "us": {
+      "plain": [
+        11.375,
+        12.833
+      ],
+      "parent": [
+        5.667,
+        6.917
+      ],
+      "specific": [
+        4.292,
+        4.958
+      ],
+      "ranked": [
+        12.333,
+        13.875
+      ],
+      "equivalent": [
+        4.375,
+        4.959
+      ],
+      "broad": [
+        9.084,
+        10.542
+      ],
+      "traverse": [
+        106.292,
+        110.459
+      ]
+    }
+  },
+  {
+    "arm": "E",
+    "n": 10000,
+    "bytes": 471040,
+    "indexBytes": {
+      "base": 204800,
+      "custom": 16384,
+      "edges": 245760,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 8.490749999999991,
+    "singleUs": 247,
+    "us": {
+      "plain": [
+        10.667,
+        12.292
+      ],
+      "parent": [
+        5.459,
+        6.958
+      ],
+      "specific": [
+        4.292,
+        5.333
+      ],
+      "ranked": [
+        21.5,
+        23.75
+      ],
+      "equivalent": [
+        4.375,
+        5.292
+      ],
+      "broad": [
+        5.375,
+        6.584
+      ],
+      "traverse": [
+        100.333,
+        105
+      ]
+    }
+  },
+  {
+    "arm": "C",
+    "n": 100000,
+    "bytes": 4866048,
+    "indexBytes": {
+      "base": 2199552,
+      "edges": 2662400,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 0,
+        "coarse": 0,
+        "fine": 0
+      }
+    },
+    "batchMs": 78.50266700000003,
+    "singleUs": 211,
+    "us": {
+      "plain": [
+        11.042,
+        12.709
+      ],
+      "parent": [
+        5.625,
+        7.459
+      ],
+      "specific": [
+        3.417,
+        4.458
+      ],
+      "ranked": [
+        12.292,
+        14.25
+      ],
+      "equivalent": [
+        9.166,
+        10.625
+      ],
+      "broad": [
+        5.5,
+        6.916
+      ],
+      "traverse": [
+        129.208,
+        137.75
+      ]
+    }
+  },
+  {
+    "arm": "D",
+    "n": 100000,
+    "bytes": 4755456,
+    "indexBytes": {
+      "base": 2203648,
+      "edges": 2547712,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 77.02133400000002,
+    "singleUs": 231,
+    "us": {
+      "plain": [
+        11.583,
+        13.916
+      ],
+      "parent": [
+        5.667,
+        7.458
+      ],
+      "specific": [
+        4.25,
+        5.834
+      ],
+      "ranked": [
+        12.375,
+        14.292
+      ],
+      "equivalent": [
+        4.375,
+        5.459
+      ],
+      "broad": [
+        9.125,
+        11.208
+      ],
+      "traverse": [
+        138.833,
+        146.667
+      ]
+    }
+  },
+  {
+    "arm": "E",
+    "n": 100000,
+    "bytes": 5005312,
+    "indexBytes": {
+      "base": 2199552,
+      "custom": 114688,
+      "edges": 2686976,
+      "sqlite_schema": 4096
+    },
+    "quality": {
+      "ranked": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 5
+      },
+      "equivalent": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      },
+      "broad": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "plain": {
+        "returned": 15,
+        "coarse": 3,
+        "fine": 0
+      },
+      "parent": {
+        "returned": 15,
+        "coarse": 15,
+        "fine": 0
+      },
+      "specific": {
+        "returned": 5,
+        "coarse": 5,
+        "fine": 5
+      }
+    },
+    "batchMs": 103.62529100000006,
+    "singleUs": 228,
+    "us": {
+      "plain": [
+        11.125,
+        13.208
+      ],
+      "parent": [
+        5.75,
+        7.584
+      ],
+      "specific": [
+        4.917,
+        5.958
+      ],
+      "ranked": [
+        24.5,
+        26.958
+      ],
+      "equivalent": [
+        4.667,
+        5.625
+      ],
+      "broad": [
+        5.667,
+        7.25
+      ],
+      "traverse": [
+        130.5,
+        140.458
+      ]
+    }
+  }
+]

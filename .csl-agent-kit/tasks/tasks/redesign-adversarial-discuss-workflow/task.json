@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "redesign-adversarial-discuss-workflow",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "重构 adversarial-discuss 的角色与批量讨论流程",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对当前 skill、评测、清单和仓库验证入口，确定最小变更范围。"
+    },
+    {
+      "id": "s2",
+      "description": "更新角色契约、内部优先路由、User Decision Gate 与完整批处理协议。"
+    },
+    {
+      "id": "s3",
+      "description": "更新相关评测、README/清单和工作区事实；记录本次用户纠正形成的可复用 lesson。"
+    },
+    {
+      "id": "s4",
+      "description": "运行 Skill Creator、Skill Quality、仓库测试、安装/打包检查及前向试用。"
+    },
+    {
+      "id": "s5",
+      "description": "对最终 artifact 与 diff 运行独立 adversarial review，修复全部阻塞项后完成任务。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/redesign-adversarial-discuss-workflow.md",
+    "sha256": "b789e85f1ed50d29e3529dc2e9122018c38ee7c007b661d6951f74bd2f34211e",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 核对当前 skill、评测、清单和仓库验证入口，确定最小变更范围。\n- [x] 更新角色契约、内部优先路由、User Decision Gate 与完整批处理协议。\n- [x] 更新相关评测、README/清单和工作区事实；记录本次用户纠正形成的可复用 lesson。\n- [x] 运行 Skill Creator、Skill Quality、仓库测试、安装/打包检查及前向试用。\n- [x] 对最终 artifact 与 diff 运行独立 adversarial review，修复全部阻塞项后完成任务。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

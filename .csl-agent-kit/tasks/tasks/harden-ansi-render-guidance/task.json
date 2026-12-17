@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "harden-ansi-render-guidance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Task Target 渲染增加标准样例与字面转义拦截",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Task Target 彩色渲染规范包含标准样例与字节级判定规则，且样例不会被误当可复制文本"
+    },
+    {
+      "id": "t2",
+      "description": "render_ansi 对字面 \\u001b、\\x1b、\\033 输入直接报错并给出正确传法"
+    },
+    {
+      "id": "t3",
+      "description": "合法 ANSI 输入、SGR 白名单、长度上限与 Markdown 回退行为保持不变"
+    },
+    {
+      "id": "t4",
+      "description": "记录变更内容与验证证据"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/harden-ansi-render-guidance.md",
+    "sha256": "f16877f3d5652c4755719dbbe47001bbc9880c1770881b89e71710141c67c579",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-30 18:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 在共享 Task Target 协议中补充字节级样例与字面转义判定。\n2. 让 `render_ansi` 对字面转义失败并说明正确传法。\n3. 用真实模块做行为验证，并跑受影响的 Skill 质量检查。",
+    "result": "- T1: 协议 Color Rendering 章节新增字节级样例（0x1B 起始、粉色标题完整字节序列）与“样例不可逐字复制”说明\n- T2: 加载真实扩展模块测试：字面 \\u001b、\\x1b、\\033 三种输入均抛错并返回正确传法提示\n- T3: 同一测试中真实 ESC 载荷与纯文本载荷均正常返回；SGR 白名单、上限与文档回退说明未改动\n- T4: Execution Log 001-002 记录根因与改动；git diff 显示三文件共 14 行新增\n- Review gate: Skipped — R1 四项依据齐备，用户未要求独立审查",
+    "verification": "- Passed: 真实模块 5 用例全部符合预期；git diff 显示三文件 14 行新增；SKILL 质量检查无失败",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "task/v2",
+  "id": "plan-layered-memory-system",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "设计用户级与项目级分层记忆系统",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "CSL Agent Kit 的记忆系统区分用户级与项目级作用域，明确各自保存和使用的信息。"
+    },
+    {
+      "id": "t2",
+      "description": "Context 与 Lessons 的独立记忆机制由 Memory 完全替代，仍有效的旧知识一次性导入新 Memory；新系统不保留并行运行的旧读写维护流程或长期兼容层。"
+    },
+    {
+      "id": "t3",
+      "description": "所有纳入记忆系统的文件由用户级与项目级各自的 CSL Agent Kit 数据根目录中的专用 memory 目录承载，项目记忆可随所属仓库管理。"
+    },
+    {
+      "id": "t4",
+      "description": "记忆系统及记忆文件具有可识别的版本契约，读取、写入与迁移的兼容性边界明确。"
+    },
+    {
+      "id": "t5",
+      "description": "用户级与项目级记忆均由Memory Agent按读写规范自主维护，不要求用户级逐条审批；保留来源、适用条件、并发校验、审计与恢复，不将上下文隔离宣称为操作系统沙箱。"
+    },
+    {
+      "id": "t6",
+      "description": "存储与维护权限仅区分 user/project，不设置 Core/Normal。内容采用 fact/preference/experience/reference 四种主要类型，仅作为元数据辅助检索，不增加分类目录、不改变权限，也不因类型不匹配就排除相关记忆。"
+    },
+    {
+      "id": "t7",
+      "description": "每个记忆文件具有版本与文件 hash，写入能够识别并拒绝基于过期内容的覆盖，防止并发修改丢失。"
+    },
+    {
+      "id": "t8",
+      "description": "项目级记忆持续维护当前有效内容，而非仅追加历史记录。"
+    },
+    {
+      "id": "t9",
+      "description": "每轮完整回复后异步持久化可见会话增量；后台服务为每个workspace管理独立、可复用的Memory Agent会话，同workspace串行、不同workspace可并行；Task Agent不承担例行维护、不等待处理，后台可恢复未完成事件。"
+    },
+    {
+      "id": "t10",
+      "description": "有 Agent 激活并需要 Memory 服务时，存在的服务可被复用，不存在时按需启动；任务会话或终端关闭后，服务仍能继续处理已入队工作。"
+    },
+    {
+      "id": "t11",
+      "description": "Memory Agent 使用独立于 Task Agent 的模型配置，用户可以通过命令单独配置该模型。"
+    },
+    {
+      "id": "t12",
+      "description": "用户级与项目级均提供精简索引，Agent使用普通read/grep/find工具自主按需读取Markdown；无需专用检索接口，索引过大时分页且不静默截断；读取不进入维护队列、不等待后台。"
+    },
+    {
+      "id": "t13",
+      "description": "项目级记忆可自动整理，但必须保留变更理由、差异与恢复能力；不因近期未使用就删除，不丢弃仍有效的独有信息。"
+    },
+    {
+      "id": "t14",
+      "description": "本地Web与CLI可观测各workspace的Memory Agent、处理状态、积压、失败、变更、来源与历史，并发起恢复；不以用户级提案审批作为日常维护的前置条件。"
+    },
+    {
+      "id": "t15",
+      "description": "Memory 服务或模型故障不默认阻断主任务；可读取有效本地记忆并暂存能够持久化的维护事件，失败和延迟必须如实可见。"
+    },
+    {
+      "id": "t16",
+      "description": "Memory 条目是权威内容，CLI 根据条目确定性生成并可重建索引；Memory Agent 不独立编辑索引。文件规范支持检索与渐进披露，Agent 无需先读取全部正文才能定位相关记忆。"
+    },
+    {
+      "id": "t17",
+      "description": "agent-memory Skill仅定义读写规范，不包含预设主题、主题示例或分类模板；使用title表示动态主题，按主题聚合而非每个事实创建一个文件。"
+    },
+    {
+      "id": "t18",
+      "description": "文件及索引有明确大小预算和整理/分页行为；不以限制总文件数或总知识量丢弃有效内容，拆分与合并保持有效知识及来源。"
+    },
+    {
+      "id": "t19",
+      "description": "升级后用户级首次启动、项目级首次进入workspace时自动转换旧Context/Lessons；迁移有版本、备份、幂等性和中断恢复，正确对照已导入内容并退出旧读写维护入口。"
+    }
+  ],
+  "scope": "实现已讨论的独立 Memory 子系统，覆盖 User/Project 存储、统一 CLI、派生索引、按需后台服务、独立 Memory Agent、Pi built-in hooks 接入、本地审计面板，以及旧知识一次性导入和旧机制替换。首版自动接入范围为 Pi，其他宿主后续扩展；服务与存储协议保持宿主无关。不引入 Core/Normal、专用 Pi 启动器或严格环境隔离，不防护本地文件修改绕过。不发布、不提交 Git，不改无关任务、规则或用户设置。按本会话确认的新版目标实现自动升级迁移：备份、去重、对账及恢复，不再逐次要求导入确认；不擅自删除原始资料。普通Agent退出不影响后台处理，用户级记忆不再逐条审批。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/plan-layered-memory-system.md",
+    "sha256": "54f031228776491f8dce73ddbc8e99d056ca971d18ef40898d0d6b3397b1ddcb",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-10-30 15:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending",
+      "t4": "pending",
+      "t5": "pending",
+      "t6": "pending",
+      "t7": "pending",
+      "t8": "pending",
+      "t9": "pending",
+      "t10": "pending",
+      "t11": "pending",
+      "t12": "pending",
+      "t13": "pending",
+      "t14": "pending",
+      "t15": "pending",
+      "t16": "pending",
+      "t17": "pending",
+      "t18": "pending",
+      "t19": "pending"
+    },
+    "reports": [],
+    "plan": "1. 先固定本轮改动基线，核对并更新Topic规范与任务绑定，保留其他会话的既有修改。读取Pi SDK及相关规则，预检独立审查能力。\n2. 实现agent-memory规范、Markdown主题预算与分页索引、两级自动维护及旧数据版本迁移；保留来源和恢复能力，避免把此前48条重复导入或覆盖。\n3. 将后台改为workspace隔离可复用会话，完善状态与恢复，接通Pi首次使用自动迁移及退出后处理链路；任务读取走普通文件工具。\n4. 完成Web/CLI观测与恢复入口、旧Context/Lessons消费者替换和包分发表面同步。旧原文保留备份，旧机制不再作为并行维护来源。\n5. 运行允许的语法/类型/质量与隔离环境行为检查，逐Target记录证据；完成R2独立task-review、必要修正与最终验证。测试套件未经授权不运行，无法满足的验收明确Blocked。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

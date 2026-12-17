@@ -1,0 +1,659 @@
+{
+  "summary": {
+    "four": {
+      "p50": 105.48,
+      "p95": 138.76,
+      "hitsOf16": 16
+    },
+    "rrf": {
+      "p50": 100.24,
+      "p95": 152.72,
+      "hitsOf16": 16
+    },
+    "serial": {
+      "p50": 166.58,
+      "p95": 249.92
+    },
+    "batch": {
+      "p50": 86.69,
+      "p95": 98.94
+    },
+    "one": {
+      "p50": 55.21,
+      "p95": 85.42,
+      "hitsOf16": 13
+    },
+    "two": {
+      "p50": 77.52,
+      "p95": 108.32,
+      "hitsOf16": 15
+    }
+  },
+  "minCosine": 0.999993385886243,
+  "raw": [
+    {
+      "j": 0,
+      "order": [
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf"
+      ],
+      "times": {
+        "serial": 187.68,
+        "batch": 136.36,
+        "one": 51.39,
+        "two": 107.8,
+        "four": 142.62,
+        "rrf": 98.26
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial"
+      ],
+      "times": {
+        "batch": 85.04,
+        "one": 58.71,
+        "two": 85.97,
+        "four": 95.08,
+        "rrf": 93.28,
+        "serial": 156.93
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch"
+      ],
+      "times": {
+        "one": 79.09,
+        "two": 78.86,
+        "four": 113.24,
+        "rrf": 99.91,
+        "serial": 147.2,
+        "batch": 88.03
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one"
+      ],
+      "times": {
+        "two": 70.73,
+        "four": 143.37,
+        "rrf": 102.29,
+        "serial": 192.43,
+        "batch": 109.04,
+        "one": 83.89
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 0,
+      "order": [
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two"
+      ],
+      "times": {
+        "four": 115.55,
+        "rrf": 146.3,
+        "serial": 249.92,
+        "batch": 78.99,
+        "one": 47.8,
+        "two": 86.85
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four"
+      ],
+      "times": {
+        "rrf": 105.6,
+        "serial": 175.26,
+        "batch": 87.13,
+        "one": 49.98,
+        "two": 67.86,
+        "four": 120.78
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf"
+      ],
+      "times": {
+        "serial": 167.82,
+        "batch": 97.66,
+        "one": 55.21,
+        "two": 83.28,
+        "four": 101.79,
+        "rrf": 108.77
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial"
+      ],
+      "times": {
+        "batch": 90.94,
+        "one": 60.08,
+        "two": 84.1,
+        "four": 95.23,
+        "rrf": 98.12,
+        "serial": 154.84
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 0,
+      "order": [
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch"
+      ],
+      "times": {
+        "one": 68,
+        "two": 68.59,
+        "four": 95.79,
+        "rrf": 91.93,
+        "serial": 141.7,
+        "batch": 87.87
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one"
+      ],
+      "times": {
+        "two": 77.52,
+        "four": 148.41,
+        "rrf": 94.92,
+        "serial": 152.55,
+        "batch": 78.4,
+        "one": 55.03
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two"
+      ],
+      "times": {
+        "four": 108.12,
+        "rrf": 110.23,
+        "serial": 168.02,
+        "batch": 84.94,
+        "one": 51.21,
+        "two": 108.32
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four"
+      ],
+      "times": {
+        "rrf": 121.45,
+        "serial": 183.83,
+        "batch": 74.91,
+        "one": 45.62,
+        "two": 65.67,
+        "four": 88.6
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 0,
+      "order": [
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf"
+      ],
+      "times": {
+        "serial": 149.52,
+        "batch": 82.77,
+        "one": 46.61,
+        "two": 60.88,
+        "four": 138.76,
+        "rrf": 92.88
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial"
+      ],
+      "times": {
+        "batch": 84.61,
+        "one": 53.38,
+        "two": 65.16,
+        "four": 92.02,
+        "rrf": 92.19,
+        "serial": 138.15
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch"
+      ],
+      "times": {
+        "one": 56.67,
+        "two": 78.43,
+        "four": 115.05,
+        "rrf": 103.21,
+        "serial": 166.58,
+        "batch": 86.69
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one"
+      ],
+      "times": {
+        "two": 69.69,
+        "four": 111.43,
+        "rrf": 88.49,
+        "serial": 165.14,
+        "batch": 77.22,
+        "one": 47.64
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 0,
+      "order": [
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two"
+      ],
+      "times": {
+        "four": 93.65,
+        "rrf": 94.56,
+        "serial": 156.54,
+        "batch": 98.94,
+        "one": 116.37,
+        "two": 136.43
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four"
+      ],
+      "times": {
+        "rrf": 152.72,
+        "serial": 305.51,
+        "batch": 97.83,
+        "one": 70.77,
+        "two": 77.37,
+        "four": 98.23
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf"
+      ],
+      "times": {
+        "serial": 238.21,
+        "batch": 105.65,
+        "one": 58.22,
+        "two": 88.64,
+        "four": 108.04,
+        "rrf": 104.33
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "batch",
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial"
+      ],
+      "times": {
+        "batch": 90.72,
+        "one": 59.54,
+        "two": 86.83,
+        "four": 99.11,
+        "rrf": 100.24,
+        "serial": 187.37
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 0,
+      "order": [
+        "one",
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch"
+      ],
+      "times": {
+        "one": 85.42,
+        "two": 69.31,
+        "four": 107.83,
+        "rrf": 96.36,
+        "serial": 148.69,
+        "batch": 86.02
+      },
+      "minCosine": 0.9999947962810013,
+      "hits": {
+        "one": 2,
+        "two": 3,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 1,
+      "order": [
+        "two",
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one"
+      ],
+      "times": {
+        "two": 77.12,
+        "four": 105.48,
+        "rrf": 99.06,
+        "serial": 174.81,
+        "batch": 80.54,
+        "one": 52.66
+      },
+      "minCosine": 0.999993385886243,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 2,
+      "order": [
+        "four",
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two"
+      ],
+      "times": {
+        "four": 115.66,
+        "rrf": 110.28,
+        "serial": 172.9,
+        "batch": 89.52,
+        "one": 59.13,
+        "two": 78.77
+      },
+      "minCosine": 0.9999937883695856,
+      "hits": {
+        "one": 4,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    },
+    {
+      "j": 3,
+      "order": [
+        "rrf",
+        "serial",
+        "batch",
+        "one",
+        "two",
+        "four"
+      ],
+      "times": {
+        "rrf": 165.23,
+        "serial": 162.36,
+        "batch": 91.35,
+        "one": 56.31,
+        "two": 104.67,
+        "four": 101.66
+      },
+      "minCosine": 0.9999942246208544,
+      "hits": {
+        "one": 3,
+        "two": 4,
+        "four": 4,
+        "rrf": 4
+      }
+    }
+  ]
+}

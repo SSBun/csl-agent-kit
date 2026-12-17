@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "test-session-task-focus-display",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "测试 Session 任务关注显示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务面板在当前 Pi session 的 This Session 分组中显示本任务。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/test-session-task-focus-display.md",
+    "sha256": "706158f7cab86c02a02a239b865c65b491ea3ddaf1dd03f1d6cda4ee505ff16e",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-08-11 13:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

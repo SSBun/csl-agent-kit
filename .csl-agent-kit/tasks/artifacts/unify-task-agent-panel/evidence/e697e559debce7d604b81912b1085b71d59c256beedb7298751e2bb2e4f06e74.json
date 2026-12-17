@@ -1,0 +1,89 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "unify-task-agent-panel",
+  "files": [
+    {
+      "path": "pi/extensions/csl-panel.ts",
+      "sha256": "04ee03d95700fe542c64abdbc20ae3a36e8b90a2fbdf46af605c865dec55d42b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "14c633cd949ca5fd26abde74de919edcb248cd19"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "14c633cd949ca5fd26abde74de919edcb248cd19",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "ed2fa85a99d6aa9ebb28a033680bdb60e7da0aa8199cf3a6077b47cb3edf9482",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "16d38978e97106c34a264bfcd416aa9b958656039aef33b9b99bc3a82c00436f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5834cbcb09a86fca783934b875db671568e894b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5834cbcb09a86fca783934b875db671568e894b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "a1d771c51169bc5f8d8c596942e57bb2eb4278adb9e73e8822acca48b9f00564",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/task-browser.ts",
+      "sha256": "f652d5a3e4cbd0f92a232140e7e0a578c868a385e5c81557fc1657fb47036694",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "e1eaa21760234f22465cdb01c68e712164e48b73c8e2721f95dbd63558f695c1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

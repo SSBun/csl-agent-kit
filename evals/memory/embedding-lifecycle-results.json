@@ -1,0 +1,57 @@
+{
+  "preflight": "INDEX_MISSING",
+  "before": {
+    "mode": "managed",
+    "idleSeconds": 5,
+    "state": "unavailable"
+  },
+  "cold": [
+    {
+      "count": 1,
+      "pid": 92408,
+      "ms": 25746
+    },
+    {
+      "count": 1,
+      "pid": 92408,
+      "ms": 25882
+    },
+    {
+      "count": 1,
+      "pid": 92408,
+      "ms": 25797
+    },
+    {
+      "count": 1,
+      "pid": 92408,
+      "ms": 25841
+    }
+  ],
+  "warm": "hybrid",
+  "warmMs": 115,
+  "service": {
+    "pid": 92408,
+    "device": "mps",
+    "model": "a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+    "torch": "2.9.1",
+    "transformers": "4.57.3",
+    "reranker": false,
+    "idleForSeconds": 0.05,
+    "mpsAllocatedBytes": 1191553280,
+    "mode": "managed",
+    "idleSeconds": 5,
+    "state": "ready",
+    "rssBytes": 756416512
+  },
+  "external": "SOCKET_UNAVAILABLE",
+  "invalid": "MODEL_START_FAILED",
+  "lexical": "fts5",
+  "afterCrash": "unavailable",
+  "recovered": "hybrid",
+  "restarted": 95893,
+  "afterIdle": "unavailable",
+  "socketRemoved": true,
+  "awake": "hybrid",
+  "newPid": 97058,
+  "final": "unavailable"
+}

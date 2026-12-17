@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "implement-p3-subagents",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现 Pi 子代理后台队列与终端面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 显示队列、进度、用量费用，按所属会话通知一次，支持独立取消与截断追溯，保留权限及审查约束。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "7016480d078dd1d50801f5a550bb9d65ca2249ba53798d39698a6e7ed6c9a8ac"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-p3-subagents.md",
+    "sha256": "41303800194fe2ac6d6ad7f52d31cb4d44fff61b2e530a9af24fc6495e017d46",
+    "kind": "task",
+    "parent": "subagent-background-management",
+    "status": "completed",
+    "original": "Completed (2026-12-14 22:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/implement-p3-subagents/reviews/round-01.md",
+        "hash": "79125eecdcdd1ce9bb52b3853d1abcf84902b871a7546675af9a4d04d096d8bd",
+        "snapshot": "artifacts/implement-p3-subagents/evidence/34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff.json",
+        "digest": "34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-p3-subagents/reviews/round-02.md",
+        "hash": "49ad3ec76b7f3c2d3deaba91a06712962991e5ae05883e976fc81b62046e8e64",
+        "snapshot": "artifacts/implement-p3-subagents/evidence/34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff.json",
+        "digest": "34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "四并发 FIFO，终态驱动补位。接入 Pi 组件、交互通知与取消，保留部分文本及缺失量。验证 SDK 和只读审查兼容性。",
+    "result": "- T1: 两版 SDK 观察见日志 001、002，生命周期模拟、调用行号、摘要和复查脚本见 lifecycle.log 和 lifecycle.mjs。\n- Review gate: Passed — 第二轮无阻断。TR-1 两版三种宿主关闭事件均清空组件、无迟到通知。TR-2 九项 SHA 和受管报告核验通过。",
+    "verification": "- Passed: 复审后快照和两份报告核验通过，双 SDK 验证与脚本见日志 002。未运行项目测试或目测终端。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

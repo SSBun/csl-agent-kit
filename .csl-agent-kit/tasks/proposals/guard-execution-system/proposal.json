@@ -1,0 +1,31 @@
+{
+  "schema": "proposal/v2",
+  "id": "guard-execution-system",
+  "version": 1,
+  "updatedAt": "2026-12-16T07:05:46.140Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.140Z",
+  "tags": [
+    "guard-execution-system",
+    "guard"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "Guard 执行架构与面板 HTML",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/unify-guard-session-state/specs/guard-execution-flow.html"
+    }
+  ],
+  "sourceTopic": {
+    "id": "guard-execution-system",
+    "hash": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b",
+    "history": [
+      "preview-guard-goal-execution"
+    ],
+    "snapshot": "2276ba57d594bff8ce41718da9808bb674a60effa367232f8ccc3fdc48e4e10d"
+  },
+  "title": "Guard 执行系统",
+  "bodyHash": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+}

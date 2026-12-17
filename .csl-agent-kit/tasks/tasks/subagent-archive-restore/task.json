@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-archive-restore",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.3.1 子代理归档恢复与生命周期统计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "空闲身份可归档释放内存和恢复续聊，展示活动时间、累计用量及大小，兼容旧存档并提供按身份删除预览和确认。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "d079145f5ef322236d2749f0a8f2f28c30b4cb9299b603aaaef104f63973ff09"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-archive-restore.md",
+    "sha256": "511f5a973df333f3273d5e5f495df0b68d26279685682cc51b344a108e15d4e9",
+    "kind": "task",
+    "parent": "subagent-lifecycle-storage",
+    "status": "completed",
+    "original": "Completed (2026-12-15 00:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-archive-restore/reviews/round-01.md",
+        "hash": "0d25570d662971a41d0b86e452687882d4896c768e08e272c33e743969c5ea79",
+        "snapshot": "artifacts/subagent-archive-restore/evidence/a5ca39b6810be54e5ebf57e30a3753cc7f0763bbac2c74e3833a3c6c9ea4ad37.json",
+        "digest": "a5ca39b6810be54e5ebf57e30a3753cc7f0763bbac2c74e3833a3c6c9ea4ad37",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "扩展存档并保留旧格式读取，写入归档后释放活动身份，加入查询和单项删除确认。仅在临时目录验证。",
+    "result": "- T1: 双版 SDK 的旧档归档、跨进程恢复、统计与确认删除见日志 001。\n- Review gate: Passed — 确认归档、恢复、删除与权限路径，独立审查无阻断。",
+    "verification": "- Passed: 五文件快照、报告和补充证据复核通过，双版观察见日志 001。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

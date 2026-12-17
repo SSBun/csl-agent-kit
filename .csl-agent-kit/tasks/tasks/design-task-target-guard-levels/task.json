@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "design-task-target-guard-levels",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现分级 Task Target Guard",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "共享协议实现 Authorization Ledger、L0–L4 ladder、compact decision packet 和 S0／S1 overlay，并成为唯一详细 Authority。"
+    },
+    {
+      "id": "t2",
+      "description": "canonical task record 激活后，每个新的或修订后的非平凡等价 Target 都以 L2 checkpoint 展示并等待一次用户确认；L4 使用独立 change-approval 样式，L3 与 S1 保持不同交互。"
+    },
+    {
+      "id": "t3",
+      "description": "三个 consumer 不复制 level 细节，稳定 Agent 规则、project-local v2 fixtures／scorer、静态断言和 Context 与新语义一致，task core schema 保持不变。"
+    }
+  ],
+  "scope": "- Included: 共享生产协议、稳定 Agent 规则、project-local eval schema／scorer／fixtures、静态断言与 Context 的分级迁移。\n- Excluded: 增加用户可选 relaxed／strict profiles、把 level 持久化到 canonical task core、修改独立 safety workflow 的执行逻辑，或让数值模型置信度直接决定 gate。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/design-task-target-guard-levels.md",
+    "sha256": "49ccb7b1d83bea322803043f13d6cad3ec8ff6001a19e45e55290bc665168334",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-08-29 20:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 在共享协议中加入 Authorization Ledger、commitment atom／delta 定义、L2 充要条件、双向反事实、compact decision packet、L0–L4 table、A 方案 activation→checkpoint→confirmation→execution 顺序、reason contract、状态转移和 S0／S1 overlay；保留统一 Task Target 主体模板，定义 L2 Checkpoint footer、L4 Changes requiring approval section／footer 和独立 S1 Safety Confirmation block。\n2. 精简并同步两份稳定 Agent 规则，只声明 level ladder 的触发、停止和独立安全不变量；确认三个 consumer 仍只引用共享 Authority，task core 无 schema 改动。\n3. 将 project-local cases schema 从 action-only 扩展为 level＋overlay oracle，先迁移 Luna 暴露的 ambiguity 与 safety cases，再覆盖等价、琐碎、material difference、revision 和 implementation-only contrast pairs。\n4. 更新 scorer，把现有 loose／tight 指标映射到 under-level／over-level，并新增 L2 acknowledgement miss、clarification-vs-change-approval mismatch、Safety Overlay miss、reason completeness 和 illegal transition；以 `show_checkpoint`／`show_change_wait` 替换旧 show actions，不保留兼容 schema 分支。\n5. 用当前 64-case corpus 重新生成 provisional baseline；固定要求所有非平凡等价 case 进入一次 L2 checkpoint、L3 ambiguity 与 S1 safety 不漏判、已确认且未变化的 Target 不重复 checkpoint。人工 adjudication 前继续 report-only。\n6. 运行协议静态断言、fixture validator／self-test、project-local Skill Quality、Context validate 和 diff check。项目测试与付费模型复测必须由执行请求另行授权。",
+    "result": "- T1: 共享协议已实现 Authorization Ledger、commitment delta、L0-L4 decision procedure、compact packet、L2 充要条件和 S0/S1 overlay，task core 无 schema diff。\n- T2: L2 现在在 internal task activation 后显示 neutral checkpoint 并等待一次确认；L4 使用 Changes requiring approval，L3 只澄清，L1 trivial pass，S1 独立 Safety Confirmation；稳定规则已同步。\n- T3: 三个 consumer 仍只引用共享 Authority；project-local cases/scorer 已迁移 v2 levels/actions/overlays/reasons/transitions，静态断言与 Context 同步，旧 auto-continue/action schema 搜索无生产残留。\n- Review gate: Skipped — 用户未要求 adversarial review、Reviewer–Editor 循环或独立批准。",
+    "verification": "- Passed: v2 fixture validate、oracle-free prepare、scorer self-test、真实 CLI perfect/regression samples、guard ownership check、Skill Quality 1 pass 0 warning、Context validate、JS syntax 和 diff check 均通过；未运行未授权项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

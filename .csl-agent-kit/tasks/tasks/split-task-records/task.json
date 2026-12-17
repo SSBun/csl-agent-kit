@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "split-task-records",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交当前改动并拆分任务记录",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "暂存、验证并独立审查当前全部本地改动，批准后创建 baseline commit。"
+    },
+    {
+      "id": "s2",
+      "description": "迁移现有任务为独立文件，并把 `tasks/todo.md` 收缩为导航索引。"
+    },
+    {
+      "id": "s3",
+      "description": "更新默认规则、adversarial-review 契约、固定场景和工作区上下文。"
+    },
+    {
+      "id": "s4",
+      "description": "运行规则/skill 审计、仓库检查和最终独立复审。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/split-task-records.md",
+    "sha256": "67fed643f2651733f9f33354cec25d623185a950f13c0df862d7c93c2339680e",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 暂存、验证并独立审查当前全部本地改动，批准后创建 baseline commit。\n- [x] 迁移现有任务为独立文件，并把 `tasks/todo.md` 收缩为导航索引。\n- [x] 更新默认规则、adversarial-review 契约、固定场景和工作区上下文。\n- [x] 运行规则/skill 审计、仓库检查和最终独立复审。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

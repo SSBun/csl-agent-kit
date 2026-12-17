@@ -1,0 +1,83 @@
+{
+  "schema": "task/v2",
+  "id": "pi-only-framework",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "迁移到 Pi 专用框架并清理旧宿主集成",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "安装、发布、运行时和当前文档只支持 Pi，清理弃用集成及专用代码，保留数据和模型兼容。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-only-framework.md",
+    "sha256": "36e807c06cab2cc3890396de8fe19f60e321e7d3b6b9a7abf6931f2b94c12a36",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 13:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-01.md",
+        "hash": "0e3933a7142e8508df38a40c50d16a765f96c6fac953c52ca7913fde2747837f",
+        "snapshot": "artifacts/pi-only-framework/evidence/8d2157498138b7740e05a6449010c15e95726a0052e558c71d1e06c015ec753f.json",
+        "digest": "8d2157498138b7740e05a6449010c15e95726a0052e558c71d1e06c015ec753f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-02.md",
+        "hash": "74ba9b6d56912f940b039890284eab06e96758974d8d0b79bb81d8d30bcf6e66",
+        "snapshot": "artifacts/pi-only-framework/evidence/8d2157498138b7740e05a6449010c15e95726a0052e558c71d1e06c015ec753f.json",
+        "digest": "8d2157498138b7740e05a6449010c15e95726a0052e558c71d1e06c015ec753f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-03.md",
+        "hash": "49a9196945d99f51f8905bcda83ceaf527fda8c06d1f59f809577b6e70de3b7c",
+        "snapshot": "artifacts/pi-only-framework/evidence/cbef342b4f7c4701e524acf0731dbcf8f4b834b53a36bc28ab93330cdbc3171d.json",
+        "digest": "cbef342b4f7c4701e524acf0731dbcf8f4b834b53a36bc28ab93330cdbc3171d",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-04.md",
+        "hash": "3164fbdf5c9818a38db0f8ded4e68bd9724f9186766bf15054d277cbc9bac2f6",
+        "snapshot": "artifacts/pi-only-framework/evidence/cbef342b4f7c4701e524acf0731dbcf8f4b834b53a36bc28ab93330cdbc3171d.json",
+        "digest": "cbef342b4f7c4701e524acf0731dbcf8f4b834b53a36bc28ab93330cdbc3171d",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-05.md",
+        "hash": "e3d3f37f5290bd8e29ea2a97839eee91fbd7d33f2732daccb46741fc65c00fe9",
+        "snapshot": "artifacts/pi-only-framework/evidence/c70ba05d44751eebfae4bdef6c534af89ea65b6fe03c48f5bbef690b474cd156.json",
+        "digest": "c70ba05d44751eebfae4bdef6c534af89ea65b6fe03c48f5bbef690b474cd156",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/pi-only-framework/reviews/round-06.md",
+        "hash": "97b723d7609a004f6d811abc20ef6f0f48af2282c40ca29ccc0633f16f8fbf73",
+        "snapshot": "artifacts/pi-only-framework/evidence/6b0936172bc8161a3fd91599d74def1d1a32af436a236760d134399834ec8a2a.json",
+        "digest": "6b0936172bc8161a3fd91599d74def1d1a32af436a236760d134399834ec8a2a",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "以 Pi 包配置作为技能分发和预检的同一来源。CLI 只注册 Pi，Hook 只接受 Pi 运行事件。删除旧清单、适配器与已停用代码，保留历史记录、用户设置、模型接口及当前 Task 重构。用隔离安装预览、打包清单、SDK 发现和技能检查验证。",
+    "result": "- T1: Pi 包预检、旧目标拒绝、两版 SDK 与 Hook 状态见验证记录。\n- Review gate: Passed — TR-1 至 TR-4 由独立读取、依赖扫描、脚本及摘要复核解决。TR-5 旧引用已清除，TR-6 空目录断言已更新，最终独立审查无阻断项。",
+    "verification": "- Passed: 最终复跑安装预览、拒绝旧宿主、模拟 Pi CLI、技能检查、本地 npm 打包和双版 SDK 发现，核对快照、主题与独立报告。未运行测试和真实安装。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

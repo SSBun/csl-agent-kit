@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-lessons-section-removal",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Lessons Section Removal",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove the `Lessons` section from the SOP example."
+    },
+    {
+      "id": "s2",
+      "description": "Remove `Lessons` from the SOP creation template and quality checklist."
+    },
+    {
+      "id": "s3",
+      "description": "Change `sop-manager learn` guidance so reusable corrections update the SOP directly."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the skill and audit with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-lessons-section-removal.md",
+    "sha256": "5ec2feed8d1840a7facbaff0367d5d7b7e64414c7e772bcca2b1a4c63238689b",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove the `Lessons` section from the SOP example.\n- [x] Remove `Lessons` from the SOP creation template and quality checklist.\n- [x] Change `sop-manager learn` guidance so reusable corrections update the SOP directly.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the skill and audit with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "sop-files-audit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Files Audit",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Identify built-in, current user, and legacy user SOP files."
+    },
+    {
+      "id": "s2",
+      "description": "Read every discovered SOP file."
+    },
+    {
+      "id": "s3",
+      "description": "Check frontmatter, trigger visibility, path consistency, and referenced SOP availability."
+    },
+    {
+      "id": "s4",
+      "description": "Report findings without modifying SOP behavior."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-files-audit.md",
+    "sha256": "338186a3b7b14c7f3aad7aed146895cdf0a3af95b9e65c77a47c653e525a4f15",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Identify built-in, current user, and legacy user SOP files.\n- [x] Read every discovered SOP file.\n- [x] Check frontmatter, trigger visibility, path consistency, and referenced SOP availability.\n- [x] Report findings without modifying SOP behavior.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

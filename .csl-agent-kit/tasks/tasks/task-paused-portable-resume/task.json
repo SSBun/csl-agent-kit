@@ -1,0 +1,54 @@
+{
+  "schema": "task/v2",
+  "id": "task-paused-portable-resume",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持任务暂停及跨会话跨电脑恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务支持明确的 Paused 状态以及暂停和恢复操作。"
+    },
+    {
+      "id": "t2",
+      "description": "暂停时持久保存工作进度、部分成果、验证情况、未完成项与恢复所需信息。"
+    },
+    {
+      "id": "t3",
+      "description": "全新 Agent 会话或其他电脑在取得任务记录及所需产物后，可以核对现场并继续原任务，不依赖旧聊天上下文。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-paused-portable-resume.md",
+    "sha256": "c180b278f8cd851a71715471e757f548d2bf5ae87b74589a242197eef157294c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 17:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-paused-portable-resume/reviews/round-01.md",
+        "hash": "b376e9261127722dde959201035af6fe3d0b2b74c06d7546539a6e1169876061",
+        "snapshot": "artifacts/task-paused-portable-resume/evidence/9125cef0741fd18a111539a697b55d1e98bb9baf0c987a974620ab580736e474.json",
+        "digest": "9125cef0741fd18a111539a697b55d1e98bb9baf0c987a974620ab580736e474",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 扩展任务核心与 CLI，暂停时原子保存恢复摘要及状态，恢复时重新核对证据。\n2. 更新任务、计划与队列的暂停恢复说明，并适配 Pi 列表展示。\n3. 使用隔离的临时目录进行 CLI 行为验证、语法及技能质量检查；不运行单元测试或项目测试套件。\n4. 完成当前内容自检与独立只读审查，处理发现后再最终验收。",
+    "result": "- T1: 暂停入口、Paused 状态、状态约束与恢复已通过临时目录 CLI 操作核对；见 evidence/verification.md。\n- T2: 八项摘要写入原任务并经 JSON 完整回读，包含多行 Markdown 数据；无摘要拒绝且不改写任务。\n- T3: 复制任务与部分成果到另一目录后新 CLI 进程可读取并恢复；技能明确新会话核对、相对路径、转移依赖及缺失项阻断。未进行真实第二台电脑或新 Agent 端到端回放。\n- Review gate: Passed — 独立 fresh 只读 Reviewer 7a86ce9a-dee7-4364-9274-4ca29a43a683 无确认 finding 或 Target 阻断风险；见 Review Reports round-01。",
+    "verification": "- Passed: 最终快照 9 文件及独立 round-01 报告摘要校验通过；核心与 CLI 语法、diff check 通过，原行为验证及三维自评仍适用。无确认 finding；未运行测试套件、真实多机/新 Agent 接续或运行中 Pi UI 回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "add-colors-to-npm-cli-output",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Add Colors To NPM CLI Output",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add regression tests for forced color and explicit no-color output."
+    },
+    {
+      "id": "s2",
+      "description": "Add terminal-aware ANSI colors without affecting alignment or JSON output."
+    },
+    {
+      "id": "s3",
+      "description": "Support `--color`, `--no-color`, and the `NO_COLOR` convention."
+    },
+    {
+      "id": "s4",
+      "description": "Update help and README documentation."
+    },
+    {
+      "id": "s5",
+      "description": "Run CLI tests, package checks, and diff verification."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-colors-to-npm-cli-output.md",
+    "sha256": "5ccc8a234dc51495141a8265f47631cd87fdd69f3239435dbd978a2067dfe253",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add regression tests for forced color and explicit no-color output.\n- [x] Add terminal-aware ANSI colors without affecting alignment or JSON output.\n- [x] Support `--color`, `--no-color`, and the `NO_COLOR` convention.\n- [x] Update help and README documentation.\n- [x] Run CLI tests, package checks, and diff verification.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

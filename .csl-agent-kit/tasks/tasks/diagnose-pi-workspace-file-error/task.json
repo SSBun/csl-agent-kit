@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-pi-workspace-file-error",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "定位 Pi 的 workspaceFile 运行时错误",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明截图中 workspaceFile is not a function 的触发条件、根因与可核查的证据"
+    }
+  ],
+  "scope": "排查截图所示的 Pi 扩展报错，交付根因和证据。源码和 Pi 安装保持只读。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-pi-workspace-file-error.md",
+    "sha256": "6aa8dd71b74f7a71df15576e3cbe7cc8fb3a86aa7d96ed1bc7c8227e71ef3660",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 23:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 从截图中的扩展入口追踪工具结果事件、方法注入和调用。\n2. 核对实际加载路径及运行时行为，按证据说明根因和影响范围。",
+    "result": "- T1: Pi 1.10.0 的真实扩展加载器和 tool_result 分发器在旧 CommonJS 缓存 5291b9d 下复现 workspaceFile is not a function，首两帧与截图一致。失败读取和 bash 不触发。当前 6af47b7 模块导出函数，重新加载扩展后同一成功读取事件不报错。事发进程的缓存状态未直接读取。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 对照 screenshot、旧缓存事件的报错和栈帧、当前模块的成功读取事件。核对三份源码的当前 blob 和引用行号，scope 内无源码改动。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

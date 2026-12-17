@@ -1,0 +1,17 @@
+set -eu
+D=$(dirname "$0"); E=.csl-agent-kit/tasks/artifacts/internal-evals/evidence
+for f in evals/scripts/*.js tests/{evals,skill-quality,pi-skill-commands}.test.mjs; do node --check "$f"; done
+node evals/scripts/check-project-evals.js
+node evals/scripts/evals.js validate
+node evals/scripts/evals.js prepare skills/meta/task-review >$D/requests
+node evals/scripts/evals.js contract skills/meta/task-review >$D/contract
+node - "$D" <<'JS'
+const d=process.argv[2], fs=require('fs');const get=f=>JSON.parse(fs.readFileSync(d+'/'+f));const blind=get('requests'), spec=get('contract'); if(blind.digest!==spec.digest||blind.requests.some(r=>Object.keys(r).sort().join()!=='id,input,kind'))throw Error('blind');console.log('blind',blind.requests.length);const data={digest:blind.digest,mode:'synthetic',source:'all false and empty behavior objects',results:blind.requests.map(r=>({id:r.id,actual:r.kind==='routing'?false:{}}))};fs.writeFileSync(d+'/obs',JSON.stringify(data));data.results.pop();fs.writeFileSync(d+'/partial',JSON.stringify(data));
+JS
+node evals/scripts/evals.js score skills/meta/task-review $D/obs >$D/report || test $? = 2
+node -e 'let r=JSON.parse(require("fs").readFileSync(process.argv[1])); console.log(r.mode,r.total,r.routing,r.behavior,r.misses.length);if(r.total!==57||r.behavior.total!==29||r.misses.length!==29+r.routing.fn)process.exit(1)' $D/report
+if node evals/scripts/evals.js score skills/meta/task-review $D/partial; then exit 1; else test $? = 1; fi
+npm pack --dry-run --offline --json >$D/package
+node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]))[0].files;const n=p.filter(f=>f.path.endsWith("/SKILL.md")).length;if(n!==15||p.some(f=>/skill-quality|csl-evals|^evals\//.test(f.path)))process.exit(1);console.log("npm dry run files",p.length,"skills",n,"internal entries 0")' $D/package
+readlink .agents/skills/csl-evals
+git diff --check

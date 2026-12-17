@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "organize-guard-ui-design-topic",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立 Guard UI 设计 Topic 并收录相关任务与 HTML 预览",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "建立 Guard UI 设计维护 Topic，收录相关任务和全部相关 HTML 设计预览，保留历史证据及现有文件位置。"
+    }
+  ],
+  "topic": {
+    "id": "guard-ui-design",
+    "specHash": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589"
+  },
+  "scope": "仅维护 Guard UI Topic 规范、资源与任务索引。保留原任务及 HTML 位置，不修改产品代码和既有任务证据。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/organize-guard-ui-design-topic.md",
+    "sha256": "d507d9554074e0706f6c40647f87ce32d35434601cb35445d5d5fd31c5ec54eb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 13:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Guard UI 设计 Topic 已创建且 Active，收录 18 个既有任务和 4 份原位 HTML。Topic check valid，无引用警告，maintenance 绑定 current，无待处理关联事务。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核 Topic 快照、任务关联及资源清单。未运行测试；全局 list 因既有非标准状态记录失败，本 Topic 专项检查通过。未重新执行历史任务或验证设计稿视觉。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

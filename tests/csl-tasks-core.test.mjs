@@ -753,7 +753,7 @@ test("the shared CLI creates and validates a host-neutral workspace", (t) => {
   const help = execFileSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
   assert.deepEqual(JSON.parse(output), { valid: true });
   assert.match(help, /--kind task\|plan\|queue/);
-  assert.match(help, /review <id> <skipped\|required\|passed\|approved>/);
+  assert.match(help, /review <id> <skipped\|no-subagent\|required\|passed\|approved>/);
   assert.doesNotMatch(help, /--kind task\|plan\|auto/);
 });
 
@@ -1397,6 +1397,22 @@ test("R1 requires all concrete grounds and a snapshot without partial writes", (
   assert.throws(() => assess(root, "grounds", "R1", { reason: "first\nsecond" }), /one line/);
 });
 
+test("automatic R2 without subagents preserves the grade and requires final verification", (t) => {
+  const root = workspace(t);
+  core.createTask(root, { id: "local", title: "Local change", targets: ["T1: Finish"] });
+  core.resumeTask(root, "local");
+  core.recordResult(root, "local", "T1", "Checked output");
+  assess(root, "local", "R2");
+  assert.throws(() => core.setReviewGate(root, "local", "no-subagent", ""), /evidence/);
+  const task = core.setReviewGate(root, "local", "no-subagent", "Host has no dispatch tool");
+  assert.equal(task.reviewAssessment.level, "R2");
+  assert.equal(task.review[1], "Skipped");
+  assert.equal(task.review[2], "[no-subagent] Host has no dispatch tool");
+  assert.throws(() => core.completeTask(root, "local"), /verification/);
+  core.recordVerification(root, "local", true, "Output verified");
+  core.completeTask(root, "local");
+});
+
 test("R2 and existing review obligations cannot be skipped or downgraded after failure", (t) => {
   const root = workspace(t);
   core.createTask(root, { id: "risk", title: "Permission change", targets: ["T1: Preserve access control"] });
@@ -1411,6 +1427,7 @@ test("R2 and existing review obligations cannot be skipped or downgraded after f
   core.resumeTask(root, "risk");
   assert.throws(() => assess(root, "risk", "R1"), /cannot downgrade/);
   assess(root, "risk", "R2");
+  assert.throws(() => core.setReviewGate(root, "risk", "no-subagent", "Reviewer unavailable"), /cannot skip/);
   assert.throws(() => core.setReviewGate(root, "risk", "skipped", "Reviewer unavailable"), /cannot skip/);
   core.setState(root, "risk", "in_review");
   assert.throws(() => core.setReviewGate(root, "risk", "approved", "Adversarial review only"), /requires Passed task-review first/);

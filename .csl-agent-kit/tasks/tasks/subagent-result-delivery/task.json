@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-result-delivery",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.1.1 子代理异步结果自动投递",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自动向所属主会话投递未领取的子代理终态结果，协调等待、中断、合并、唤醒与关闭，保留独立审查约束。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "c4c600e77670bba7c3ff4d26862a0c5186806fa9365a727fe7f89e84c2aedc27"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-result-delivery.md",
+    "sha256": "f6ac7f1cf66d436a0ba52d3ea536a89c22e64b31f3541ed1f2da2938e8287f36",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 23:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-result-delivery/reviews/round-01.md",
+        "hash": "df547b7b4b83b9e05d992a093c9d6379de3f7217fa80a6463d98ae6879fbaa1f",
+        "snapshot": "artifacts/subagent-result-delivery/evidence/995d074bf957947f6a324fa0be5ed5858609d9f91fa7a348eac252a29b658ee9.json",
+        "digest": "995d074bf957947f6a324fa0be5ed5858609d9f91fa7a348eac252a29b658ee9",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-result-delivery/reviews/round-02.md",
+        "hash": "97c8eca758b4845208927ac045ccc3cd50099f1eb135c7a9344383853af4e603",
+        "snapshot": "artifacts/subagent-result-delivery/evidence/995d074bf957947f6a324fa0be5ed5858609d9f91fa7a348eac252a29b658ee9.json",
+        "digest": "995d074bf957947f6a324fa0be5ed5858609d9f91fa7a348eac252a29b658ee9",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "由 SessionRuns 管理等待者和待发结果。忙时在本地排队，结算后批量唤醒，按宿主批次接收事件确认。验证关闭、失败和独立报告复核。",
+    "result": "- T1: 两版 SDK 自动投递、失败取回和审查复核见日志 001。真实 switchSession 替换会话后零旧发送、零新会话自定义消息见日志 002。\n- Review gate: Passed — 第二轮无阻断。TR-1 两版真实 switchSession 均在终态待发时清除旧发送，新会话零自定义消息。",
+    "verification": "- Passed: 快照、两轮报告、Topic、语法与差异复核通过。双版 SDK 检查和模拟观察见日志 001、002，未运行项目测试或真实模型自动唤醒。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

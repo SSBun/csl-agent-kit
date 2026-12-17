@@ -1,0 +1,17 @@
+{"id":"flash-multipass","version":1,"type":"task.created","at":"2026-12-16T10:00:28.110Z","change":{"status":"pending","planRevision":1}}
+{"id":"flash-multipass","version":2,"type":"task.start","at":"2026-12-16T10:00:28.187Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-multipass","version":3,"type":"task.node","at":"2026-12-16T10:00:28.393Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"in_progress"}}
+{"id":"flash-multipass","version":4,"type":"task.block","at":"2026-12-16T10:01:33.179Z","change":{"status":"blocked","planRevision":1}}
+{"id":"flash-multipass","version":5,"type":"task.start","at":"2026-12-16T10:09:44.854Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-multipass","version":6,"type":"task.node","at":"2026-12-16T10:10:03.478Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"in_progress"}}
+{"id":"flash-multipass","version":7,"type":"task.node","at":"2026-12-16T10:10:41.072Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"completed"}}
+{"id":"flash-multipass","version":8,"type":"task.node","at":"2026-12-16T10:10:41.268Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"flash-multipass","version":9,"type":"task.node","at":"2026-12-16T10:22:34.221Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"flash-multipass","version":10,"type":"task.describe","at":"2026-12-16T10:22:34.680Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-multipass","version":11,"type":"task.result","at":"2026-12-16T10:22:35.146Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"flash-multipass","version":12,"type":"task.note","at":"2026-12-16T10:22:35.595Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-multipass","version":13,"type":"task.assess","at":"2026-12-16T10:22:36.048Z","change":{"status":"in_review","planRevision":1}}
+{"id":"flash-multipass","version":14,"type":"task.feedback","at":"2026-12-16T10:24:16.094Z","change":{"status":"in_review","planRevision":1}}
+{"id":"flash-multipass","version":15,"type":"task.report","at":"2026-12-16T10:24:35.817Z","change":{"status":"in_review","planRevision":1}}
+{"id":"flash-multipass","version":16,"type":"task.verify","at":"2026-12-16T10:24:36.629Z","change":{"status":"in_review","planRevision":1}}
+{"id":"flash-multipass","version":17,"type":"task.complete","at":"2026-12-16T10:24:37.432Z","change":{"status":"completed","planRevision":1}}

@@ -1,0 +1,191 @@
+{
+  "schema": "topic/v2",
+  "id": "guard-ui-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard UI 设计",
+  "status": "active",
+  "specHash": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "topics/guard-ui-design.md",
+    "sha256": "3b0421205f67f212b58c93c7a9404d74f0810886ed7b1fb2af1dcd9fe683df19",
+    "revisions": [
+      "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589"
+    ],
+    "history": [
+      {
+        "reference": "self:guard-overlay-html-redesign",
+        "repository": "local",
+        "purpose": "新版英文浮层 HTML 与固定状态配置面板",
+        "relation": "history",
+        "title": "Guard 浮层单文件 HTML 设计评审",
+        "link": "../tasks/guard-overlay-html-redesign.md"
+      },
+      {
+        "reference": "self:preview-guard-status-icons-and-colors",
+        "repository": "local",
+        "purpose": "状态图标与深浅主题设计稿",
+        "relation": "history",
+        "title": "预览 Guard 会话状态的颜色与图标",
+        "link": "../tasks/preview-guard-status-icons-and-colors.md"
+      },
+      {
+        "reference": "self:apply-guard-status-icons-and-colors",
+        "repository": "local",
+        "purpose": "状态样式应用与 Idle 空状态实现",
+        "relation": "history",
+        "title": "把 Guard 状态图标和配色应用到 Pi 面板与状态栏",
+        "link": "../tasks/apply-guard-status-icons-and-colors.md"
+      },
+      {
+        "reference": "self:preview-guard-overlay-components",
+        "repository": "local",
+        "purpose": "浮窗组件与消息类型设计稿",
+        "relation": "history",
+        "title": "用单页 HTML 展示 Guard 聊天浮窗组件与对比设计",
+        "link": "../tasks/preview-guard-overlay-components.md"
+      },
+      {
+        "reference": "self:prefer-overlay-for-guard-chat",
+        "repository": "local",
+        "purpose": "浮窗默认入口与面板配色决策",
+        "relation": "history",
+        "title": "让 Pi 的 Guard 默认入口统一打开聊天浮窗",
+        "link": "../tasks/prefer-overlay-for-guard-chat.md"
+      },
+      {
+        "reference": "self:guard-terminal-prototype",
+        "repository": "local",
+        "purpose": "HTML 信息结构到原生终端的独立原型",
+        "relation": "history",
+        "title": "Guard 原生终端浮层原型",
+        "link": "../tasks/guard-terminal-prototype.md"
+      },
+      {
+        "reference": "self:guard-preview-message-gallery",
+        "repository": "local",
+        "purpose": "原生终端多类型消息样例；仅参考，不改变原任务状态",
+        "relation": "history",
+        "title": "Guard 终端原型多类型消息样例",
+        "link": "../tasks/guard-preview-message-gallery.md"
+      },
+      {
+        "reference": "self:verify-pi-guard-overlay-design-feasibility",
+        "repository": "local",
+        "purpose": "HTML 到终端组件的可行性与适配边界",
+        "relation": "history",
+        "title": "核对 Guard 聊天设计在 Pi 终端中的可实现性",
+        "link": "../tasks/verify-pi-guard-overlay-design-feasibility.md"
+      },
+      {
+        "reference": "self:open-guard-overlay-from-status",
+        "repository": "local",
+        "purpose": "底栏点击与创建表单交互",
+        "relation": "history",
+        "title": "点击 Pi 的 Guard 状态在原会话中打开浮窗",
+        "link": "../tasks/open-guard-overlay-from-status.md"
+      },
+      {
+        "reference": "self:add-guard-status-bar-entry",
+        "repository": "local",
+        "purpose": "底栏入口和实际鼠标交互历史",
+        "relation": "history",
+        "title": "新增 Guard 状态栏入口与会话内部署",
+        "link": "../tasks/add-guard-status-bar-entry.md"
+      },
+      {
+        "reference": "self:guard-chat-command-autocomplete",
+        "repository": "local",
+        "purpose": "浮窗命令补全与参数提示",
+        "relation": "history",
+        "title": "为 Guard 聊天浮窗添加命令补全和参数提示",
+        "link": "../tasks/guard-chat-command-autocomplete.md"
+      },
+      {
+        "reference": "self:show-guard-subcommands",
+        "repository": "local",
+        "purpose": "主输入框 Guard 子命令提示",
+        "relation": "history",
+        "title": "为 Pi Guard 显示子命令提示",
+        "link": "../tasks/show-guard-subcommands.md"
+      },
+      {
+        "reference": "self:diagnose-guard-read-only-overlay",
+        "repository": "local",
+        "purpose": "只读、等待状态与标题刷新问题的解释",
+        "relation": "history",
+        "title": "定位 Guard 浮窗只读和目标等待状态的原因",
+        "link": "../tasks/diagnose-guard-read-only-overlay.md"
+      },
+      {
+        "reference": "self:guard-model-thinking-selector",
+        "repository": "local",
+        "purpose": "模型及 thinking 选择界面；仅参考，不改变阻塞状态",
+        "relation": "history",
+        "title": "为 Guard 会话添加模型与思考等级配置",
+        "link": "../tasks/guard-model-thinking-selector.md"
+      },
+      {
+        "reference": "self:recover-guard-from-overlay",
+        "repository": "local",
+        "purpose": "浮窗控制与恢复反馈；仅参考，不介入正在执行的任务",
+        "relation": "history",
+        "title": "从 Guard 浮窗完成监督控制与故障恢复",
+        "link": "../tasks/recover-guard-from-overlay.md"
+      },
+      {
+        "reference": "self:guard-resume-from-any-state",
+        "repository": "local",
+        "purpose": "恢复命令及浮窗提示边界；仅参考，不改变阻塞状态",
+        "relation": "history",
+        "title": "支持从任意 Guard 状态恢复监督",
+        "link": "../tasks/guard-resume-from-any-state.md"
+      },
+      {
+        "reference": "self:change-guard-command-shortcut",
+        "repository": "local",
+        "purpose": "早期快捷键入口历史，后续底栏入口已替代",
+        "relation": "history",
+        "title": "将 Guard 快捷键改为 Command Shift G",
+        "link": "../tasks/change-guard-command-shortcut.md"
+      },
+      {
+        "reference": "self:implement-pi-session-guard",
+        "repository": "local",
+        "purpose": "统一监控面板与 Guard 查看界面的初始来源",
+        "relation": "history",
+        "title": "实现 Pi Session Guard 与统一监控面板",
+        "link": "../tasks/implement-pi-session-guard.md"
+      }
+    ],
+    "resources": [
+      {
+        "label": "浮层新版：固定状态与配置面板",
+        "target": "tasks/artifacts/guard-overlay-html-redesign/specs/guard-overlay.html",
+        "purpose": "最新独立英文浮层设计；示例交互，不代表已接入运行界面。",
+        "kind": "reference"
+      },
+      {
+        "label": "会话状态图标与深浅配色（含 Idle）",
+        "target": "tasks/artifacts/preview-guard-status-icons-and-colors/specs/guard-status-icons.html",
+        "purpose": "十二种实例状态及 Idle 空状态的图标、标签与配色预览。",
+        "kind": "reference"
+      },
+      {
+        "label": "聊天浮窗组件与消息类型",
+        "target": "tasks/artifacts/preview-guard-overlay-components/specs/guard-overlay.html",
+        "purpose": "较早组件方案，包含消息、工具、警告、输入与命令补全，用于追溯比较。",
+        "kind": "reference"
+      },
+      {
+        "label": "Guards 面板 A/B/C 配色比较",
+        "target": "tasks/artifacts/prefer-overlay-for-guard-chat/specs/guard-panel-colors.html",
+        "purpose": "早期配色比较；原任务采用 A 方案，其他选项保留为设计历史。",
+        "kind": "reference"
+      }
+    ],
+    "revision": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "task/v2",
+  "id": "rename-conventions-to-standing-orders",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Rename conventions to standing-orders and harden the skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Rename `skills/conventions/` → `skills/standing-orders/` (git mv)."
+    },
+    {
+      "id": "s2",
+      "description": "Rewrite `SKILL.md`:"
+    },
+    {
+      "id": "s3",
+      "description": "Update `evals/trigger_cases.json` + `semantic_config.json` wording (convention → standing order)."
+    },
+    {
+      "id": "s4",
+      "description": "Update `references/agents.md` `### 6. User Conventions` → `### 6. Standing Orders` + file path reference."
+    },
+    {
+      "id": "s5",
+      "description": "Update `hooks/hooks.json` (statusMessage wording, the `cat` command path unchanged since conventions.md filename stays)."
+    },
+    {
+      "id": "s6",
+      "description": "Update `pi/extensions/csl-context-hooks.ts` (section heading wording)."
+    },
+    {
+      "id": "s7",
+      "description": "Update 6 plugin manifests (keywords + skill path)."
+    },
+    {
+      "id": "s8",
+      "description": "Update `README.md` (skill table + data-location line)."
+    },
+    {
+      "id": "s9",
+      "description": "Update `tasks/context.md` (component entry + relationships)."
+    },
+    {
+      "id": "s10",
+      "description": "Keep `~/.csl-agent-kit/conventions.md` filename as-is (data file, not skill name; renaming would invalidate existing data; document the mapping in skill)."
+    },
+    {
+      "id": "s11",
+      "description": "After optimization, run `adversarial-review` against the final SKILL.md + agents.md section + hooks + Pi extension diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rename-conventions-to-standing-orders.md",
+    "sha256": "5dfd0b2b038b7c94ef7caeb9e56c0dcbcb37c33f31255ab730b66612c181f53d",
+    "status": "completed",
+    "original": "Completed",
+    "steps": {
+      "s1": "pending",
+      "s2": "pending",
+      "s3": "pending",
+      "s4": "pending",
+      "s5": "pending",
+      "s6": "pending",
+      "s7": "pending",
+      "s8": "pending",
+      "s9": "pending",
+      "s10": "pending",
+      "s11": "pending"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [ ] Rename `skills/conventions/` → `skills/standing-orders/` (git mv).\n- [ ] Rewrite `SKILL.md`:\n  - frontmatter `name` + description updated.\n  - add size spec section.\n  - replace ad-hoc add/remove sections with the 4-step CLASSIFY/DISTILL/CHECK/CONFIRM flow.\n  - keep non-goals and storage location.\n- [ ] Update `evals/trigger_cases.json` + `semantic_config.json` wording (convention → standing order).\n- [ ] Update `references/agents.md` `### 6. User Conventions` → `### 6. Standing Orders` + file path reference.\n- [ ] Update `hooks/hooks.json` (statusMessage wording, the `cat` command path unchanged since conventions.md filename stays).\n- [ ] Update `pi/extensions/csl-context-hooks.ts` (section heading wording).\n- [ ] Update 6 plugin manifests (keywords + skill path).\n- [ ] Update `README.md` (skill table + data-location line).\n- [ ] Update `tasks/context.md` (component entry + relationships).\n- [ ] Keep `~/.csl-agent-kit/conventions.md` filename as-is (data file, not skill name; renaming would invalidate existing data; document the mapping in skill).\n- [ ] After optimization, run `adversarial-review` against the final SKILL.md + agents.md section + hooks + Pi extension diff.",
+    "result": "",
+    "verification": "- All JSON valid; no `conventions` slug残留 in active config except the data filename.\n- SKILL.md passes adversarial-review.\n- grep standing-orders across active files consistent.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

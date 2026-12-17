@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-preview-message-gallery",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 终端原型多类型消息样例",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在现有英文 Guard 终端原型中展示可区分的多类型模拟消息，覆盖对话、thinking、工具调用及结果、MCP 调用、运行中、错误、权限等待和系统事件，保留固定顶部与滚动输入，不执行真实调用。"
+    }
+  ],
+  "scope": "扩充现有 `/guard-preview` 的模拟消息；保持全英文、固定顶部、独立消息滚动和输入，不连接模型、MCP 或真实 Guard。权限、附件、运行中和流式内容均为明确标记的展示样例。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-preview-message-gallery.md",
+    "sha256": "f15d1067de4aa855ddff220ff3cd7fcd794dc358d15dee645f7d454cd6198bf7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 13:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 用结构化示例数据覆盖常见消息及状态，增加类型化呈现。\n2. 通过当前 Pi SDK 观察完整消息集、恢复样例及原有交互，并核对类型和尺寸。\n3. 保存证据与使用提示，完成交付。",
+    "result": "- T1: 当前 Pi 1.9.0 InteractiveMode 逐页观察 23 条英文模拟消息，覆盖对话、thinking、工具调用及结果、MCP 成功/运行中/失败、权限、错误、重试、取消、附件、流式、截断、上下文压缩、回执和摘要；/samples 恢复完整消息集；固定顶部、滚动和输入保留。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 源文件与观察证据哈希一致；23 条样例及恢复入口已由实际 InteractiveMode 核对。未运行单元或项目测试，用户可见终端需 reload 后评审。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

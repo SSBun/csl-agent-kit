@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-031",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "收紧 Swift 风格参考边界",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "将 `swift-style.md` 改为仅含按主题分组的具体 Swift 规则与短示例。"
+    },
+    {
+      "id": "s2",
+      "description": "将适用边界和使用顺序移至 `code-style.md`，不重复保留在参考文件。"
+    },
+    {
+      "id": "s3",
+      "description": "更新 workspace context，并验证 Markdown、路由、差异格式与技能审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-031.md",
+    "sha256": "1bdcc7ed0365a372b16a06474f6584719fa0de39ffe8b4fb4b90864ce4d776c9",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 将 `swift-style.md` 改为仅含按主题分组的具体 Swift 规则与短示例。\n- [x] 将适用边界和使用顺序移至 `code-style.md`，不重复保留在参考文件。\n- [x] 更新 workspace context，并验证 Markdown、路由、差异格式与技能审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

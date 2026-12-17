@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "session-task-header",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "会话任务标题与行内状态",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "最近任务区显示可点击的 Session Task: 标题打开任务浏览器，状态紧随名称，保留行点击与右侧空白"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/session-task-header.md",
+    "sha256": "a03b0ffc0a8279e5054710a18e72e26eab4509311c5edce6fa026f15d43e23a3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 20:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "标题使用同一任务浏览入口。按可见字符宽度安排状态与点击区域。",
+    "result": "- T1: 标题打开任务浏览，状态紧随任务名，点击任务直达详情，右侧空白不响应。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后复查点击及 diff，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

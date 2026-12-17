@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "memory-commit-only-history",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "仅保留记忆提交历史并简化 Dashboard",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "持久历史只记录实际提交的记忆变更，不为无变更处理保留会话和检查流水"
+    },
+    {
+      "id": "t2",
+      "description": "Dashboard直接展示记忆提交，不再提供有变更/全部处理记录筛选"
+    },
+    {
+      "id": "t3",
+      "description": "保留真实提交的审计恢复及处理中的必要可靠性，不丢失部分成功提交"
+    }
+  ],
+  "scope": "用户原始要求：“不要任何处理记录都执行记录，这样会大幅增加硬盘消耗，只要被记忆系统认可的提交才执行记录，所以dashboard面板也要优化，现在不需要过滤记录成功的对象了,因为只有成功的记录存储才会被记录”。\n永久历史仅为committed记忆审计。暂留未完成、失败待重试输入；最小去重hash、工作区登记及最新周期游标属于必要协调状态，不是处理历史。旧的完成事件也按同一策略释放；不删除entries、审计或索引代际。既有失败队列不自动retry。已加载旧queue模块的Pi需完整重启识别完成凭据。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-commit-only-history.md",
+    "sha256": "23441227ddc165835e37d9f055e20ea7e33f131a98af93c0220d62e03fec58af",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 16:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-commit-only-history/reviews/round-01.md",
+        "hash": "9bac8a4797a0054f79e8ae29228dfefde64c678b533ff4c2563d5063f42764b2",
+        "snapshot": "artifacts/memory-commit-only-history/evidence/0e1d11b61ae4405a5719c6f32e98dd6e0a0732fcb27eb18d925fabe7d9ea7159.json",
+        "digest": "0e1d11b61ae4405a5719c6f32e98dd6e0a0732fcb27eb18d925fabe7d9ea7159",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-commit-only-history/reviews/round-02.md",
+        "hash": "d7d130171cedbd053f113bcfb21385734dfc5c89420bdf5579ba6737921c5949",
+        "snapshot": "artifacts/memory-commit-only-history/evidence/daabeaafe772ee82972557b97d76cc75495f73b9d72a92435093d17cfe1ca556.json",
+        "digest": "daabeaafe772ee82972557b97d76cc75495f73b9d72a92435093d17cfe1ca556",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 提交审计成为唯一历史源，完成批次释放对话与处理日志，保留最小协调状态。\n2. Dashboard去掉成功筛选及重复历史区，展示真实提交，待处理队列独立折叠。\n3. 隔离验证关键路径、浏览器观察和独立只读审查。\n4. 审查通过后空闲重启真实后台，核对清理与审计保留情况。",
+    "result": "- T1: queue.complete在隔离目录释放无变更/成功批次events和jobs，只保留hash与最新游标；commits从原审计读取，模型总结不再持久化。真实环境154完成批次454004字节仅做了预览，部署尚待审查后执行。\n- T2: 独立headless Chrome隔离页主列表3笔实际提交，changes-only与旧重复history面板均不存在；点击提交显示摘要、before/after和恢复入口，无页面错误。\n- T3: 隔离走查保留原去重、部分成功、周期与入链保护；TR-1临界2MiB追加拆分后15197凭据无丢失，中断恢复不重放；TR-2的205笔分页每次只读取205文件。原审计恢复路径不变；见verification-round-02.md，未跑套件。\n- Review gate: Passed — fresh只读Reviewer第二轮确认TR-1/TR-2 resolved，无新增问题和实现阻塞；check-evidence快照匹配。真实部署与清理进入最终Verification。",
+    "verification": "- Passed: 当前21文件快照及两份审查报告机械核验通过；第二轮TR-1/TR-2 resolved。空闲重启后PID30467、historyPolicy=commits-only/v1；158完成批次478135字节已释放，原493笔committed审计哈希全部一致，残留/凭据错误/未完成输入丢失均0，无调度错误。真实浏览器显示1—20/493，无成功筛选，详情与恢复入口正常。证据production-before.json、production-verification.json、production-ui.json。Self Assessment仍适用：未跑套件/模型，旧Pi须完整重启；既有1失败+50排队未擅自重试；skill-quality无failure但3329token预算warning。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

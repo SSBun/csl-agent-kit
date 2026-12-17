@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "show-guard-message-timestamps",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在 Guard 消息标题后显示时间",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "正式 Guard 对话有记录时间的消息在标题后显示低对比度灰色时间。时间与标题同一行，空间不足时优先保留标题和状态。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/show-guard-message-timestamps.md",
+    "sha256": "f7045910a38949c38d65a132c0b74f8e1cfee0c68affddafeddfa6b14a93bc85",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 17:53)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Pi 1.10.0 渲染观察中，Guard 回复、自动唤醒和折叠工具结果的标题均在有空间时追加低对比度的本地时间。46 列时保留工具状态，缺少时间戳的条目正常显示。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照、任务索引、渲染观察和类型检查相符。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

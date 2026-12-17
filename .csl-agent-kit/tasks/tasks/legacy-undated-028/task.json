@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-028",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "补充 Swift 小型代码风格规则",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "将已调研的十项可执行 Swift 规则按主题写入 `swift-style.md`。"
+    },
+    {
+      "id": "s2",
+      "description": "保留现有 API Design SOP 的语义边界，不加入行宽、`self`、import 排序等纯团队偏好。"
+    },
+    {
+      "id": "s3",
+      "description": "验证 Markdown、差异格式与技能规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-028.md",
+    "sha256": "9e0b1a19345b00fa5c9fd8087faed45d53377ca644675087d46e8e8445361efc",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 将已调研的十项可执行 Swift 规则按主题写入 `swift-style.md`。\n- [x] 保留现有 API Design SOP 的语义边界，不加入行宽、`self`、import 排序等纯团队偏好。\n- [x] 验证 Markdown、差异格式与技能规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

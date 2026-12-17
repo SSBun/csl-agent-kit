@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "design-settings-tabs",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 与 Subagent 设置页设计",
+  "targets": [
+    {
+      "id": "t2",
+      "description": "Guard 模型和思考等级成对提交，取消不写入。默认监督方式、计划和派发只能影响新建实例，显式参数优先。"
+    },
+    {
+      "id": "t3",
+      "description": "子代理按角色显示模型来源、回合、超时、Token 预算和本机保留期。新启动使用明确指定的参数或已保存默认值，续接沿用原契约，策略修改不触发清理。"
+    },
+    {
+      "id": "t1",
+      "description": "/csl-settings 采用 Guard 风格的分栏或标签导航，展示 Guard 与 Subagent 配置、来源及生效范围，保留原有选项。"
+    }
+  ],
+  "scope": "设计 Pi 设置浮层，保留任务模式与已有评审设置。只设计新建默认值、资源限制及只读信息。当前 Guard 的目标、判据、授权与调度操作留在实例页。按用户新指令实施并测试，使用隔离配置。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/design-settings-tabs.md",
+    "sha256": "a28c1a5a31d0067475d5e39d8854eed1e6a18d49625289462c9028a99bd297d7",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:37)",
+    "steps": {},
+    "targetStates": {
+      "t2": "done",
+      "t3": "done",
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/design-settings-tabs/reviews/round-01.md",
+        "hash": "ef2bfe8d7220cf519bb37d3d2d8209750e926bfd6fbcc3d9bcb3886cf8a694ca",
+        "snapshot": "artifacts/design-settings-tabs/evidence/81d04a3e1fad11aac55721a099830b285500e92f5eefb8631b196aabc3d22023.json",
+        "digest": "81d04a3e1fad11aac55721a099830b285500e92f5eefb8631b196aabc3d22023",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/design-settings-tabs/reviews/round-02.md",
+        "hash": "9397c858487fa8e0fadc305c4b91f077ba750c4253db435bfb44eb6965f8f656",
+        "snapshot": "artifacts/design-settings-tabs/evidence/16d8df69dc7f4b27c58490a446ea7a160c1820a6f81a2aa505c0d8709ff74c86.json",
+        "digest": "16d8df69dc7f4b27c58490a446ea7a160c1820a6f81a2aa505c0d8709ff74c86",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 将现有命令选择循环整合为单浮层，复用 Guard 布局规则和现有 Task、Review 校验与存储。区分已保存值、继承值与实际生效值，错误就地展示，关闭恢复会话焦点。\n2. 接入 Guard 模型设置及保留期，先提供已有能力。新增 Guard 策略和角色预算使用用户设置独立命名空间，读写保留未知键。各运行入口与 UI 共用解析器，显式值优先，其次用户默认，再回退现有行为。无效配置指出字段并允许修复。\n3. 在 Guard 创建时解析策略。子代理在新提交时解析角色默认，替换 Reviewer 提前填充的默认参数；续接和在途任务不重读新预算。保持 Reviewer 启动校验与只读权限。\n4. 验收覆盖窄屏、空模型列表、取消、重开、无效输入、旧配置兼容、显式参数覆盖、已有实例不变、仅观察不派发、续接预算不变和保留期不自动删除。未授权时不运行测试套件。",
+    "result": "- T1: 当前工作区四页命令按键测试、窄屏渲染和重开通过。Pi TUI 模拟终端合成及焦点恢复通过，未操作用户会话。\n- T2: 模型目录模拟验证取消、成对提交、重置，Bridge 在启动前捕获两份创建配置，计划、空派发和显式参数符合预期。\n- T3: 更新快照后严格类型检查、四文件 35 项全部通过，确认续接传递原 options，新提交解析角色预算，Reviewer 入口未填充旧默认。未调用付费模型。\n- Review gate: Passed — 复审完整读取 11 文件，TR-1 运行时身份与续接预算已核实，无阻断发现。",
+    "verification": "- Passed: 复审后严格类型检查和 35 项测试通过，快照与两份报告一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

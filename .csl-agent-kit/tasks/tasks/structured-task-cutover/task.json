@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "structured-task-cutover",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "结构化任务系统与 Pi 全链路切换",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "结构化任务生命周期、图调度、证据与复核、Agent 工作流和 Pi 统一使用新版存储，忽略旧数据且不迁移"
+    }
+  ],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "结构化生命周期与依赖解析、证据和复核"
+    },
+    {
+      "id": "s2",
+      "description": "Pi、Agent 和上下文入口切换"
+    },
+    {
+      "id": "s3",
+      "description": "隔离工作区验证"
+    },
+    {
+      "id": "s4",
+      "description": "独立复核和最终验证"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/structured-task-cutover.md",
+    "sha256": "a8acaf2aa92977cb416fba3f2bc9c7b58daff4ca5a5227c114a1084d1de6d3cf",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 21:47)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "in_progress"
+    },
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/structured-task-cutover/reviews/round-01.md",
+        "hash": "7bd5963b89cc96eafe785f9facdc2b0af85307abb041a27a0eeb0673e083d459",
+        "snapshot": "artifacts/structured-task-cutover/evidence/6f821a7192f28ee433af3c18ae05bef00f1c9743ae9a099d443c0538223839e9.json",
+        "digest": "6f821a7192f28ee433af3c18ae05bef00f1c9743ae9a099d443c0538223839e9",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/structured-task-cutover/reviews/round-02.md",
+        "hash": "2584554fe4a9f5e2368daf1b62b0615e69bcb5fbbf97dc3a6394d3e93a843e2d",
+        "snapshot": "artifacts/structured-task-cutover/evidence/39194492cdf2a6e7f41c492a471fac3e64d0a4bb742f82df902e1bf32bc1f2c6.json",
+        "digest": "39194492cdf2a6e7f41c492a471fac3e64d0a4bb742f82df902e1bf32bc1f2c6",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/structured-task-cutover/reviews/round-03.md",
+        "hash": "417bab62ef09ad2d06317ae031a8637a5c97f2a82328e8bbbaf1623bee7cacdc",
+        "snapshot": "artifacts/structured-task-cutover/evidence/1322d0ab5ca2fd04f5e37e694421a9d4dd4c395a5ae05ad6a89d8d58c0c900ff.json",
+        "digest": "1322d0ab5ca2fd04f5e37e694421a9d4dd4c395a5ae05ad6a89d8d58c0c900ff",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "- [x] 结构化生命周期与依赖解析、证据和复核\n- [x] Pi、Agent 和上下文入口切换\n- [x] 隔离工作区验证\n- [>] 独立复核和最终验证",
+    "result": "- T1: 日志 002–004，CLI 与 Pi 及三轮独立反馈模拟、哈希与类型核对\n- Review gate: Passed — TR-3 全链路确认，TR-4 三轮复核保留 TR-3 和 nextFinding 4；第三轮无阻断。宿主终审重新核对全部18+7哈希一致。",
+    "verification": "- Passed: 最终18+7摘要、tsc、Skill 注册、隔离 CLI 两类恢复和三轮 Pi 模拟通过，旧工作区新版列表空。未跑单测，真实模型新版未验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

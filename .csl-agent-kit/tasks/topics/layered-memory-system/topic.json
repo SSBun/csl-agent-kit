@@ -1,0 +1,58 @@
+{
+  "schema": "topic/v2",
+  "id": "layered-memory-system",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "用户级与项目级分层记忆系统",
+  "status": "active",
+  "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "topics/layered-memory-system.md",
+    "sha256": "925f35caff27be72c012eb2dc3f335a4dab9c53f74b14951802ae12deb67f7ed",
+    "revisions": [
+      "70d73e9e6009f5e0359cc55410711bf7d9a49774f61865a3d9713e3a695f6f05",
+      "90c934035ecfa4cff07e85ca968e6844632907abd9b4e49b4240da578902fbaf",
+      "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+    ],
+    "history": [
+      {
+        "reference": "self:plan-layered-memory-system",
+        "repository": "local",
+        "purpose": "原16项需求、已确认决策及实施证据来源；仅历史引用，不改变任务绑定或进度",
+        "relation": "history",
+        "title": "设计用户级与项目级分层记忆系统",
+        "link": "../tasks/plan-layered-memory-system.md"
+      }
+    ],
+    "resources": [
+      {
+        "label": "分层 Memory 系统详细设计",
+        "target": "tasks/topics/layered-memory-system/resources/detailed-design.md",
+        "purpose": "16项需求、架构协议、授权边界、迁移与验收规范；历史证据单独标注",
+        "kind": "normative",
+        "sha256": "5cbbd5f899123e049fb3a3d574da8bc5373361143c3efe9501e579a867e9d28f"
+      },
+      {
+        "label": "Memory v2 优化目标与评估提案",
+        "target": "tasks/topics/layered-memory-system/resources/memory-v2-goals.md",
+        "purpose": "对照实测基线、建议门槛、评估扩展及向量与图谱接口边界",
+        "kind": "reference"
+      },
+      {
+        "label": "Memory v2 优化实施报告",
+        "target": "tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+        "purpose": "按轮次记录问题、实现步骤、源码入口、性能排查、实测对照与复现方法",
+        "kind": "reference"
+      },
+      {
+        "label": "记忆系统的三个核心问题（回复原文）",
+        "target": "tasks/conversations/2026-12-14-2209-记忆系统的三个核心问题.md",
+        "purpose": "记住什么、如何保存、检索什么。历史讨论，仅供参考。",
+        "kind": "reference"
+      }
+    ],
+    "revision": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  }
+}

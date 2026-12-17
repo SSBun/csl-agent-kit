@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "trim-readme-badge-groups",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "删除 README 第三第四组徽章",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "删除使用与关注、仓库动态两组徽章，保留发布与环境、集成与标准两组共 9 个徽章。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/trim-readme-badge-groups.md",
+    "sha256": "3cbfda6d1f77a3114a1a5d0a83626b6b1c9dee1fc8c2563c65c2d4d188f6a14a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 16:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已删除第三第四组八个徽章；脚本核对仅剩两组，分别 4、5 个，Markdown 解析和 diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终 README 快照固定，剩余九个徽章符合要求；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

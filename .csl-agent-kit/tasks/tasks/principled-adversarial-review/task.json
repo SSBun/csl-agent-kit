@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "principled-adversarial-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 adversarial review 基于共同原则独立审议",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "在现有契约中定义共同原则、核心概念与裁决顺序。"
+    },
+    {
+      "id": "s2",
+      "description": "更新 Reviewer 输出和 Editor 回答契约，保留接受、缩小、拒绝、确认和用户决定路径。"
+    },
+    {
+      "id": "s3",
+      "description": "更新文件化报告格式和回归评测。"
+    },
+    {
+      "id": "s4",
+      "description": "运行 Skill Creator、local quality gate、仓库检查、前向试用与独立复审。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/principled-adversarial-review.md",
+    "sha256": "871b7aaef6c3f080e16c1b01f630fc8d8f5935a69021eff0bafea48f41d4c11c",
+    "status": "completed",
+    "original": "已完成（2026-07-20）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 在现有契约中定义共同原则、核心概念与裁决顺序。\n- [x] 更新 Reviewer 输出和 Editor 回答契约，保留接受、缩小、拒绝、确认和用户决定路径。\n- [x] 更新文件化报告格式和回归评测。\n- [x] 运行 Skill Creator、local quality gate、仓库检查、前向试用与独立复审。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

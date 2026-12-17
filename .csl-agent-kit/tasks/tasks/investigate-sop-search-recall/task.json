@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "investigate-sop-search-recall",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调查 SOP 主动搜索漏召回",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "解释截图中 MVP SOP 未被主动搜索返回的原因或证据缺口，并基于可复核案例给出有优先级的召回改进与验收建议。"
+    }
+  ],
+  "scope": "调查截图所示的 MyTwitter 项目 SOP 与当前 Pi 主动搜索链路。交付诊断与改进建议，源码和 SOP 文件只读。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/investigate-sop-search-recall.md",
+    "sha256": "4e126ddc7990d0d4ec5c4c6fdcb9114207685567ac88cd7a40ae491405ee1212",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-13 10:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对当前工具的目录、匹配、排序和过滤链路，并复核截图所指项目的 SOP 元数据。\n2. 用本地只读查询隔离可能的原因，给出分层改进与验收建议。",
+    "result": "- T1: 用当前工作树的 sop_search 注册处理函数和真实 MyTwitter 目录复现两个 mvp 空结果；MVP 和完整名称命中，复查正对照隔离去重。共享匹配器说明最低分 5 与大小写加分差异，并验证 dmg、description 词项和中文正文短语的漏召回。改进顺序和验收查询保存在 Decisions；历史会话的安装与任务焦点未读取。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核任务记录和三处实际调用依赖的 SHA256，与复现时一致；任务 check 和任务索引 diff --check 均通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "archive-memory-three-questions",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/conversations/2026-12-14-2209-记忆系统的三个核心问题.md",
+      "sha256": "8fd563915ae6460f92738c32b186c22665c9bf13ca0b9890696f339f3deeb234",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system.md",
+      "sha256": "d025bb788252bd337b058367ce6791358cd7198774d7d99a7e699a0f8231327c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9dbdd4d0288af048dd1675637148c88382b2962e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9dbdd4d0288af048dd1675637148c88382b2962e",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

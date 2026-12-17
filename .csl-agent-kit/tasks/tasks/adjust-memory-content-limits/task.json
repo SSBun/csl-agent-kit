@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "adjust-memory-content-limits",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调整普通与临时记忆内容限制",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "temp 记忆不设内容长度上限，保留现有时间限制"
+    },
+    {
+      "id": "t2",
+      "description": "普通记忆每个文件的内容上限由 1000 词提高至 5000 词，相关校验与说明一致"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/adjust-memory-content-limits.md",
+    "sha256": "c178e0e9be011de69ecd640dd14bf38136ef1a8ff2daa139d0f20cf21d3be686",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-12 16:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. 统一普通正文词数预算并排除项目temp。\n2. 核对写入、超限统计、说明与已有校验样例，执行允许的非测试验证。\n3. 后台空闲后安全重启并核对生效状态；当前重启被SERVICE_BUSY拒绝。",
+    "result": "",
+    "verification": "",
+    "block": "- Reason: 后台有活动Memory批次，安全重启返回SERVICE_BUSY，新长度策略尚未加载到运行中的后台。\n- Unblock when: 后台active为空，安全重启成功并确认新实例运行；前台缓存模块的限制另行告知用户。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

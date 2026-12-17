@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "compare-plan-modes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "主流 Agent 规划模式与 task-plan 优化路线",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依据主流编程 Agent 官方材料对比本仓库 task-plan，提供简短且可验收的优化路线。"
+    }
+  ],
+  "scope": "比较四个代表性产品的官方说明与当前仓库规划协议。仅研究与路线建议，不更改产品，不做市场排名。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compare-plan-modes.md",
+    "sha256": "63ff33b89beeaf06156e75eb6a4bf82decb9e27b30dbd845e618c6b96adad952",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-12-15 10:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. P0 在交付摘要中派生待决策或可执行提示，列出目标、关键选择、验证和未决问题。以存在和不存在阻断决策的两个场景验证，均不改产品文件。\n2. P1 支持修改、稍后继续、开始实施。反馈更新原记录并只展示差异。验收修改后不执行，显式开始后复用同一任务并应用既有对齐规则。\n3. P2 在恢复时复核计划依赖的关键事实，变化只提示受影响步骤。用跨会话恢复、依赖变更及无关变更验证。Pi 复用任务视图，其他宿主保留文本入口。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

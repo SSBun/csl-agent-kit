@@ -1,0 +1,657 @@
+--- cli.js
++++ cli.js
+@@ -12,14 +12,12 @@
+   csl-agent-kit memory init [--name <名称>] [--workspace <目录>] --json
+   csl-agent-kit memory <命令> --input-file <文件|-> --json
+   csl-agent-kit memory plan|propose --input-file <request.json|-> --json
+-  csl-agent-kit memory entity --input-file <request.json|-> [--dry-run] --json
+-  csl-agent-kit memory retrieve --input-file <request.json|-> --json
+   csl-agent-kit memory sync [--scope user|project] --json
+   csl-agent-kit memory reindex [--scope user|project] --json
+   csl-agent-kit memory retrieve --query <查询> [--search fts5|vector|hybrid|rerank] [--scope user|project] --json
+   csl-agent-kit memory get --id <ID> [--scope user|project] --json
+ 
+-命令：init、plan、propose、remember、retrieve、entity、sync、reindex、get、revise、forget、feedback、inspect、maintenance
++命令：init、plan、propose、remember、retrieve、sync、reindex、get、revise、forget、feedback、inspect、maintenance
+ 
+ 选项：
+   --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
+--- core.js
++++ core.js
+@@ -56,12 +56,10 @@
+   const normalized = query.normalize("NFKC").replace(/\p{Script=Han}+/gu, (run) => ` ${run} `);
+   const tokens = normalized.match(/\p{Script=Han}+|[\p{L}\p{N}_]+/gu) || [];
+   if (!tokens.length || tokens.length > 64) fail("query 必须包含 1 到 64 个可检索词项。");
+-  // Single Han characters have no bigram posting. Keep other searchable terms.
+-  const searchable=tokens.filter(token=>!/^\p{Script=Han}$/u.test(token));
+-  if (!searchable.length) fail('中文查询请使用至少两个连续汉字。');
+-  return searchable.map((token) => {
++  return tokens.map((token) => {
+     if (/^\p{Script=Han}+$/u.test(token)) {
+       const chars = Array.from(token);
++      if (chars.length === 1) fail("中文查询请使用至少两个连续汉字。");
+       token = chars.slice(0, -1).map((char, i) => char + chars[i + 1]).join(" ");
+     }
+     return `"${token.replace(/"/g, '""')}"`;
+@@ -273,13 +271,6 @@
+ function get(store, scope, input) {
+   fields(input, ["scope", "id", "revision", "history", "historyLimit", "beforeRevision"]);
+   const id = string(input.id, "id", 100);
+-  if (/^edge:[1-9]\d*$/.test(id)) {
+-    fields(input,['scope','id']);
+-    const result=require('./graph-search').searchGraph(store,scope,{edgeId:Number(id.slice(5)),search:'fts5'},null,{items:[],truncated:false},true);
+-    const memory=result.items.find(x=>x.id===id);
+-    if(!memory)throw new MemoryError('NOT_FOUND','No current relationship in scope');
+-    return {ok:true,data:{memory}};
+-  }
+   if (input.revision !== undefined) integer(input.revision, "revision", 1, 2147483647);
+   if (input.history !== undefined && typeof input.history !== "boolean") fail("history 必须是布尔值。");
+   const limit = integer(input.historyLimit ?? 20, "historyLimit", 1, 100);
+@@ -324,18 +315,7 @@
+   const maxBytes = integer(budget.maxOutputBytes ?? (full ? 40960 : 8192),'maxOutputBytes',1,1048576);
+   const filter = scope.kind === "project" && input.includeUser !== false
+     ? `((${predicate(scope, "m")}) OR m.scope='user')` : `(${predicate(scope, "m")})`;
+-  const generation=store.graph&&store.native?.prepare('PRAGMA data_version').get().data_version;
+-  const finish=result=>{
+-    const merged=graph.searchGraph(store,scope,{...input,search:mode},context,result,restricted);
+-    const plain=merged.items.filter(x=>!x.edgeId);
+-    if(plain.length){
+-      const condition=require('./retrieval').eligible(input,filter,context);
+-      const visible=new Map(store.query(`SELECT m.id,m.revision FROM memories m LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE m.id IN (${plain.map(x=>text(x.id)).join(',')}) AND ${condition}`).map(r=>[r.id,r.revision]));
+-      if(plain.some(x=>visible.get(x.id)!==x.revision))throw new MemoryError('STORE_BUSY','Knowledge eligibility changed during retrieval');
+-    }
+-    if(generation&&generation!==store.native.prepare('PRAGMA data_version').get().data_version)throw new MemoryError('STORE_BUSY','Memory changed during retrieval');
+-    return pack(merged,maxItems,maxChars,maxBytes);
+-  };
++  const finish=result=>pack(graph.searchGraph(store,scope,{...input,search:mode},context,result,restricted),maxItems,maxChars,maxBytes);
+   if (questions.length>1) {
+     if(mode==='rerank') fail('Use one query for reranking');
+     const plans=questions.map(query=>{
+@@ -400,7 +380,7 @@
+   const store = openStore({readOnly:input.dryRun});
+   try {
+     if (!input.dryRun) {
+-      if (input.action === 'rebuild') store.query(`BEGIN IMMEDIATE; INSERT INTO memory_fts(memory_fts) VALUES('rebuild'); ${store.graph ? 'DELETE FROM memory_fact_fts; INSERT INTO memory_fact_fts(rowid,fact) SELECT id,document FROM memory_fact_documents;' : ''} COMMIT;`);
++      if (input.action === 'rebuild') store.query("BEGIN IMMEDIATE; INSERT INTO memory_fts(memory_fts) VALUES('rebuild'); COMMIT;");
+       else store.query('VACUUM;');
+     }
+     return {ok:true,data:{action:input.action,allScopes:true,dryRun:input.dryRun,schema:store.version}};
+@@ -419,12 +399,8 @@
+     if(questions.length){questions.forEach(matchQuery);data.questions=questions;}
+     return {ok:true,data};
+   }
+-  if (['remember','revise','feedback','forget','entity'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
++  if (['remember','revise','feedback','forget'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+   const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+-    entity:(store,scope,input)=>{
+-      fields(input,['scope','action','entityId','name','knowledgeId','revision','evidenceId','dryRun']);
+-      return require('./graph').label(store,scope,input);
+-    },
+     sync: (store,scope,input) => {
+       fields(input,['scope']);
+       return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync),automaticSync) ?? {ok:true,data:null};
+--- formation/graph-contract.js
++++ formation/graph-contract.js
+@@ -18,8 +18,6 @@
+ const citation = { entry: str, quote: str };
+ const fact = obj({
+   source: str,
+-  sourceType: optional(str),
+-  targetType: optional(str),
+   predicate: choice(...predicates),
+   customPredicate: optional(str),
+   fact: str,
+@@ -88,19 +86,19 @@
+   facts: list(fact, 4),
+ });
+ const schema = obj({
+-  version: choice('formation_v3'),
++  version: choice('formation_v2'),
+   reason: str,
+   candidates: list(item, 8),
+ });
+ const prompt = `
+-Use formation_v3 only. Include every field. Use sourceType and targetType only for explicit literal object classes from the sentence, never roles, to distinguish namesakes. Otherwise set them to null. Only propose replace for a default database or model with explicit environment. Use null for unknown values, [] for empty arrays. Use true or false only for known qualifiers. All three identity strings or all null. Keep exact component names distinct from their parent. For each explicit durable directed project relationship, use the full verbatim statement for candidate.content and quote, and a verbatim complete sentence containing both literal endpoint names for fact. Preserve reasons and exceptions. No facts on user memories or saved-record edits. If evidence or endpoints are unclear, keep supported knowledge without a relationship. Never infer from negation, assistant guesses, withdrawals or temporary requests.
++Use formation_v2 only. Include every field. Use null for unknown values, [] for empty arrays. Use true or false only for known qualifiers. All three identity strings or all null. Keep exact component names distinct from their parent. For each explicit durable directed project relationship, use the full verbatim statement for candidate.content and quote, and a verbatim complete sentence containing both literal endpoint names for fact. Preserve reasons and exceptions. No facts on user memories or saved-record edits. If evidence or endpoints are unclear, keep supported knowledge without a relationship. Never infer from negation, assistant guesses, withdrawals or temporary requests.
+ Use a truthful built-in predicate first. Express sourceRole and targetRole on their respective endpoints, plus purpose, environment, condition, default, optional, version, instrument or language. For a default database use USES with targetRole database and default true. customPredicate MUST be null whenever this captures the essential relationship. Only if essential action semantics would be lost or distorted, add an UPPER_SNAKE_CASE verb implying the base predicate, using ASSOCIATED_WITH if needed. Do not encode qualifier values or names in verbs. Use unknown and null dates absent explicit time. Copy exact ISO instants including timezone for explicit dates, use uncertain for imprecise times. For an explicit switch submit a new decision, target null, replace with the verified numeric edge id from memory_list, retaining both old and new targets and effective timestamp in the quote. Otherwise replace is null. Never guess an id.`;
+ function attach(agent, api, observe) {
+   const prior = agent.onPayload;
+   if (!['openai-responses', 'openai-completions'].includes(api)) return 'local';
+   agent.onPayload = async (payload, model) => {
+     const body = (await prior?.call(agent, payload, model)) ?? payload;
+-    const format = { name: 'formation_v3', strict: true, schema };
++    const format = { name: 'formation_v2', strict: true, schema };
+     const result =
+       api === 'openai-responses'
+         ? {
+@@ -117,7 +115,7 @@
+   return api;
+ }
+ function invalid(path) {
+-  fail('INVALID_RESPONSE', `Invalid formation_v3 at ${path}`);
++  fail('INVALID_RESPONSE', `Invalid formation_v2 at ${path}`);
+ }
+ // Interpret only the closed vocabulary emitted above. Strip nulls after checking required keys.
+ function decode(s, x, path) {
+--- graph-search.js
++++ graph-search.js
+@@ -80,28 +80,20 @@
+     return restricted ? { items: [], truncated: false } : base;
+   const project = text(scope.projectId),
+     db = store.native;
++  const filter = eligible(
++    input,
++    `m.project_id=${project} AND m.scope='project'`,
++    { tags: { harnesses: ['pi'], ...context?.tags } },
++  );
++  const when = input.validAt ? instant(input.validAt) : Date.now();
+   const known = input.knownAt ? instant(input.knownAt) : null;
+-  function snapshot() {
+-    const filter = eligible(
+-      input,
+-      `m.project_id=${project} AND m.scope='project'`,
+-      { tags: { harnesses: ['pi'], ...context?.tags } },
+-    );
+-    const when = input.validAt ? instant(input.validAt) : Date.now();
+-    const time = `${known === null ? 'f.closed IS NULL' : `f.recorded<=${known} AND (f.closed IS NULL OR f.closed>${known})`} AND coalesce(f.start,f.first_seen)<=${when} AND (f.end IS NULL OR f.end>${when})`;
+-    // Current support authorizes the read. Only project the revision and evidence already observed at knownAt.
+-    const revision =
+-      known === null
+-        ? 'l.revision'
+-        : `(SELECT max(h.revision) FROM memory_links h WHERE h.edge=l.edge AND h.knowledge=l.knowledge AND h.evidence=l.evidence AND h.observed<=${known})`;
+-    const sql = `SELECT f.*,s.name AS sourceName,t.name AS targetName,s.type AS sourceType,t.type AS targetType,l.knowledge,${revision} AS revision,e.id AS evidence,e.kind,e.uri,e.digest,e.excerpt FROM memory_edges f
++  const time = `${known === null ? 'f.closed IS NULL' : `f.recorded<=${known} AND (f.closed IS NULL OR f.closed>${known})`} AND coalesce(f.start,f.first_seen)<=${when} AND (f.end IS NULL OR f.end>${when})`;
++  const sql = `SELECT f.*,s.name AS sourceName,t.name AS targetName,l.knowledge,l.revision,e.id AS evidence,e.kind,e.uri,e.digest,e.excerpt FROM memory_edges f
+     JOIN memory_entities s ON s.id=f.source JOIN memory_entities t ON t.id=f.target JOIN memory_links l ON l.edge=f.id JOIN memory_evidence e ON e.id=l.evidence AND e.owner=f.project
+     JOIN memories m ON m.id=l.knowledge AND m.revision=l.revision LEFT JOIN memory_attributes a ON a.memory_id=m.id
+-    WHERE f.project=${project} AND ${filter} AND ${time} AND ${revision} IS NOT NULL ORDER BY f.id,l.knowledge,e.id`;
+-    return { filter, time, rows: store.query(sql) };
+-  }
+-  const { filter, time, rows } = snapshot();
+-  const edges = new Map();
++    WHERE f.project=${project} AND ${filter} AND ${time} ORDER BY f.id`;
++  const rows = store.query(sql),
++    edges = new Map();
+   for (const r of rows) {
+     const edge = edges.get(r.id) || {
+       ...r,
+@@ -109,10 +101,7 @@
+       sources: [],
+       evidenceIds: [],
+     };
+-    if (
+-      !edge.refs.some((x) => x.id === r.knowledge && x.revision === r.revision)
+-    )
+-      edge.refs.push({ id: r.knowledge, revision: r.revision });
++    edge.refs.push({ id: r.knowledge, revision: r.revision });
+     if (!edge.evidenceIds.includes(r.evidence)) {
+       edge.evidenceIds.push(r.evidence);
+       edge.sources.push({
+@@ -145,45 +134,7 @@
+           x.scope.kind === 'user' ||
+           (authorized.get(x.id) === x.revision && !stale.has(x.id)),
+       );
+-  if (input.includeSources && knowledge.length) {
+-    const ids = knowledge.map((k) => text(k.id)).join(',');
+-    const evidence = store.query(
+-      `SELECT s.knowledge,s.revision,s.evidence FROM memory_support s JOIN memories m ON s.knowledge=m.id AND s.revision=m.revision WHERE s.knowledge IN (${ids}) AND m.project_id=${project}`,
+-    );
+-    for (const k of knowledge)
+-      if (k.scope.kind === 'project')
+-        k.evidenceIds = evidence
+-          .filter((r) => r.knowledge === k.id && r.revision === k.revision)
+-          .map((r) => r.evidence);
+-  }
+-  if (knowledge.length) {
+-    const bound = store.query(
+-      `SELECT knowledge,dimension,label,entity FROM memory_applicability_entities WHERE knowledge IN (${knowledge.map((x) => text(x.id)).join(',')})`,
+-    );
+-    const visible = new Set(
+-      [...edges.values()].flatMap((e) => [e.source, e.target]),
+-    );
+-    for (const item of knowledge) {
+-      const tags = bound.filter(
+-        (x) => x.knowledge === item.id && visible.has(x.entity),
+-      );
+-      if (tags.length)
+-        item.entityRefs = tags.map(({ dimension, label, entity }) => ({
+-          dimension,
+-          label,
+-          entityId: entity,
+-        }));
+-    }
+-  }
+   if (!edges.size) return { ...base, items: knowledge };
+-  const labels = input.validAt
+-    ? []
+-    : store.query(
+-        `SELECT entity,name,action FROM memory_live_labels WHERE project=${project} ORDER BY id`,
+-      );
+-  const display = new Map(
+-    labels.filter((x) => x.action === 'rename').map((x) => [x.entity, x.name]),
+-  );
+   const questions = [input.query, ...(input.queries || [])].filter(Boolean),
+     terms = [...new Set(questions.flatMap(tokens))].slice(0, 64);
+   const hits = new Map();
+@@ -196,22 +147,9 @@
+       hits.set(id, hit);
+     }
+   }
+-  if (input.edgeId) add(input.edgeId, 'identity', 0);
+   if (terms.length) {
+     const match = terms
+-      .map((x) => {
+-        const chars = Array.from(x);
+-        if (/^\p{Script=Han}{2,}$/u.test(x))
+-          return (
+-            '"' +
+-            chars
+-              .slice(1)
+-              .map((c, i) => chars[i] + c)
+-              .join(' ') +
+-            '"'
+-          );
+-        return '"' + x.replaceAll('"', '""') + '"';
+-      })
++      .map((x) => '"' + x.replaceAll('"', '""') + '"')
+       .join(' OR ');
+     store
+       .query(
+@@ -220,8 +158,6 @@
+       .filter((x) => edges.has(x.id))
+       .forEach((r, i) => add(r.id, 'fts5', i));
+   }
+-  if (!db && input.search !== 'fts5' && !base.fallback)
+-    base.fallback = 'FACT_INDEX_UNAVAILABLE';
+   if (
+     db &&
+     ['hybrid', 'vector', 'rerank'].includes(input.search) &&
+@@ -267,8 +203,6 @@
+   let frontier = new Set(input.entityId ? [input.entityId] : []);
+   const lower = questions.join(' ').toLowerCase();
+   if (!input.entityId) {
+-    for (const label of labels)
+-      if (lower.includes(label.name.toLowerCase())) frontier.add(label.entity);
+     for (const row of store.query(
+       `SELECT name,entity FROM memory_names WHERE project=${project}`,
+     )) {
+@@ -304,23 +238,17 @@
+   const items = knowledge.map((item, i) => ({ ...item, score: 1 / (61 + i) }));
+   for (const [id, hit] of hits) {
+     const e = edges.get(id);
+-    if (
+-      (input.edgeId && id !== input.edgeId) ||
+-      !matches(e) ||
+-      (input.entityId && !hit.channels.includes('graph'))
+-    )
++    if (!matches(e) || (input.entityId && !hit.channels.includes('graph')))
+       continue;
+     const item = {
+       id: 'edge:' + id,
+       edgeId: id,
+       identity: e.identity,
+       scope: { kind: 'project', projectId: e.project },
+-      sourceType: e.sourceType,
+-      targetType: e.targetType,
+       sourceId: e.source,
+       targetId: e.target,
+-      source: display.get(e.source) ?? e.sourceName,
+-      target: display.get(e.target) ?? e.targetName,
++      source: e.sourceName,
++      target: e.targetName,
+       predicate: e.predicate,
+       customPredicate: e.custom,
+       qualifiers: JSON.parse(e.qualifiers),
+@@ -328,7 +256,7 @@
+       validFrom: e.start,
+       validUntil: e.end,
+       recordedAt: e.recorded,
+-      supersededAt: known === null ? e.closed : null,
++      supersededAt: e.closed,
+       predecessorId: e.predecessor,
+       knowledgeRefs: e.refs,
+       evidenceIds: e.evidenceIds,
+@@ -344,21 +272,11 @@
+         e.refs.some((r) => r.id === k.id) &&
+         k.sourceCount === item.sourceCount,
+     );
+-    if (duplicate >= 0) {
+-      const original = items.splice(duplicate, 1)[0];
+-      item.knowledge = {
+-        id: original.id,
+-        revision: original.revision,
+-        entityRefs: original.entityRefs,
+-        metadata: original.metadata,
+-        applicability: original.applicability,
+-        warnings: original.warnings,
+-      };
+-    }
++    if (duplicate >= 0) items.splice(duplicate, 1);
+     items.push(item);
+   }
+   // Reject any concurrent change of authority or temporal eligibility during inference.
+-  if (JSON.stringify(snapshot().rows) !== JSON.stringify(rows))
++  if (JSON.stringify(store.query(sql)) !== JSON.stringify(rows))
+     throw new MemoryError('STORE_BUSY', 'Relationship snapshot changed');
+   return { ...base, items: items.sort((a, b) => b.score - a.score) };
+ }
+--- graph.js
++++ graph.js
+@@ -56,15 +56,6 @@
+     JOIN memories m ON m.id=l.knowledge AND m.revision=l.revision AND m.status='active' AND m.project_id=f.project
+     WHERE f.id=${id} AND f.project=${text(project)} AND f.closed IS NULL AND NOT EXISTS(SELECT 1 FROM memory_feedback b WHERE b.memory_id=m.id AND b.revision=m.revision AND b.kind IN ('incorrect','outdated')) ORDER BY m.id LIMIT 1`;
+ }
+-function singleValue(predicate, custom, q) {
+-  return (
+-    predicate === 'USES' &&
+-    custom === null &&
+-    q.default === true &&
+-    ['database', 'model'].includes(q.targetRole) &&
+-    !!q.environment
+-  );
+-}
+ function prepare(p, item, proposal, state) {
+   if (!proposal.write || !item.facts?.length) return state;
+   if (
+@@ -111,15 +102,6 @@
+     )
+       invalid('Unbound fact', 'EVIDENCE_MISMATCH');
+     const q = normalize(f.qualifiers);
+-    for (const type of [f.sourceType, f.targetType])
+-      if (
+-        type != null &&
+-        (typeof type !== 'string' ||
+-          !type.trim() ||
+-          type.length > 80 ||
+-          !fact.includes(type))
+-      )
+-        invalid('Unbound entity type', 'EVIDENCE_MISMATCH');
+     const date = (x) => {
+       if (x == null) return null;
+       if (!fact.includes(x)) invalid('Unbound date', 'EVIDENCE_MISMATCH');
+@@ -139,21 +121,7 @@
+     )
+       state = 'waiting';
+     let prior;
+-    if (
+-      custom &&
+-      [
+-        source,
+-        target,
+-        ...Object.values(q).filter((x) => typeof x === 'string'),
+-      ].some((value) => {
+-        const name = value.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
+-        return name.length > 2 && `_${custom}_`.includes(`_${name}_`);
+-      })
+-    )
+-      invalid('Predicate encodes an endpoint or qualifier');
+     if (replace != null) {
+-      if (!singleValue(predicate, custom, q))
+-        invalid('Not an exclusive configuration', 'NON_EXCLUSIVE');
+       if (!Number.isSafeInteger(replace) || replace < 1 || start == null)
+         invalid('Expected predecessor and effective date');
+       const store = openStore({ readOnly: true });
+@@ -179,8 +147,6 @@
+       target,
+       predicate,
+       custom,
+-      sourceType: f.sourceType ?? null,
+-      targetType: f.targetType ?? null,
+       qualifiers: JSON.stringify(q),
+       fact,
+       start,
+@@ -191,105 +157,21 @@
+   });
+   return state;
+ }
+-// Labels are explicit, project-local annotations of an existing Knowledge revision.
+-// Retraction, revision and negative feedback revoke the annotation via memory_live_labels.
+-function label(store, scope, input) {
+-  const { entityId, name, action, knowledgeId, revision, evidenceId, dryRun } =
+-    input;
+-  if (
+-    scope.kind !== 'project' ||
+-    !store.graph ||
+-    !store.native ||
+-    !['alias', 'rename'].includes(action) ||
+-    typeof name !== 'string' ||
+-    !name.trim() ||
+-    name !== name.trim() ||
+-    name.length > 200 ||
+-    name.includes('\0') ||
+-    typeof knowledgeId !== 'string' ||
+-    typeof dryRun !== 'boolean' ||
+-    ![entityId, revision, evidenceId].every(
+-      (x) => Number.isSafeInteger(x) && x > 0,
+-    )
+-  )
+-    invalid('Expected a supported project label');
+-  const db = store.native,
+-    project = scope.projectId;
+-  db.exec('BEGIN IMMEDIATE');
+-  try {
+-    const source = db
+-      .prepare(
+-        `SELECT n.name FROM memory_entities n JOIN memories m ON m.project_id=n.project
+-      JOIN memory_support s ON s.knowledge=m.id AND s.revision=m.revision JOIN memory_evidence e ON e.id=s.evidence AND e.owner=n.project
+-      WHERE n.project=? AND n.id=? AND m.id=? AND m.revision=? AND m.status='active' AND e.id=? AND instr(e.excerpt,n.name)>0 AND instr(e.excerpt,?)>0 AND instr(m.content,n.name)>0 AND instr(m.content,?)>0`,
+-      )
+-      .get(project, entityId, knowledgeId, revision, evidenceId, name, name);
+-    if (!source)
+-      invalid('Expected current evidence for both names', 'EVIDENCE_MISMATCH');
+-    const other = db
+-      .prepare(
+-        `SELECT entity FROM memory_names WHERE project=? AND name=? UNION SELECT entity FROM memory_live_labels WHERE project=? AND name=?`,
+-      )
+-      .all(project, name, project, name);
+-    if (other.some((r) => r.entity !== entityId))
+-      invalid('Name already bound', 'AMBIGUOUS_ENTITY');
+-    const args = [
+-      project,
+-      entityId,
+-      name,
+-      action,
+-      knowledgeId,
+-      revision,
+-      evidenceId,
+-    ];
+-    db.prepare(
+-      'INSERT OR IGNORE INTO memory_entity_labels(project,entity,name,action,knowledge,revision,evidence) VALUES(?,?,?,?,?,?,?)',
+-    ).run(...args);
+-    if (
+-      !db
+-        .prepare(
+-          'SELECT 1 FROM memory_live_labels WHERE project=? AND entity=? AND name=? AND action=? AND knowledge=? AND revision=? AND evidence=?',
+-        )
+-        .get(...args)
+-    )
+-      invalid('Label requires unconditional, unflagged support');
+-    db.exec(dryRun ? 'ROLLBACK' : 'COMMIT');
+-    return {
+-      ok: true,
+-      data: {
+-        entityId,
+-        original: source.name,
+-        name,
+-        action,
+-        knowledgeId,
+-        revision,
+-        evidenceId,
+-        dryRun,
+-      },
+-    };
+-  } catch (error) {
+-    if (db.isTransaction) db.exec('ROLLBACK');
+-    throw error;
+-  }
+-}
+-function resolve(db, project, name, type) {
++function resolve(db, project, name) {
+   const matches = db
+-    .prepare(
+-      `SELECT id entity FROM memory_entities WHERE project=? AND (? IS NULL OR type=? COLLATE NOCASE) AND id IN (
+-      SELECT entity FROM memory_names WHERE project=? AND name=? UNION SELECT entity FROM memory_live_labels WHERE project=? AND name=?)`,
+-    )
+-    .all(project, type, type, project, name, project, name);
++    .prepare('SELECT entity FROM memory_names WHERE project=? AND name=?')
++    .all(project, name);
+   if (matches.length > 1) invalid('Ambiguous entity', 'AMBIGUOUS_ENTITY');
+   if (matches.length) return matches[0].entity;
+   const id = db
+-    .prepare('INSERT INTO memory_entities(project,name,type) VALUES(?,?,?)')
+-    .run(project, name, type).lastInsertRowid;
++    .prepare('INSERT INTO memory_entities(project,name) VALUES(?,?)')
++    .run(project, name).lastInsertRowid;
+   db.prepare('INSERT INTO memory_names VALUES(?,?,?)').run(project, name, id);
+   return id;
+ }
+ function put(db, project, f) {
+-  const source = resolve(db, project, f.source, f.sourceType ?? null),
+-    target = resolve(db, project, f.target, f.targetType ?? null);
++  const source = resolve(db, project, f.source),
++    target = resolve(db, project, f.target);
+   if (source === target) invalid('Ambiguous self reference');
+   const now = Math.max(
+     Date.now(),
+@@ -304,8 +186,6 @@
+   );
+   const { predicate, custom, qualifiers: q, fact, start, end, prior } = f;
+   if (prior) {
+-    if (!singleValue(predicate, custom, JSON.parse(q)))
+-      invalid('Not an exclusive configuration', 'NON_EXCLUSIVE');
+     const current = db.prepare(priorSQL(prior.id, project)).get();
+     if (
+       JSON.stringify(current) !== JSON.stringify(prior) ||
+@@ -336,7 +216,7 @@
+         prior.id,
+       ).lastInsertRowid;
+       db.prepare(
+-        'INSERT INTO memory_links(edge,knowledge,revision,evidence) SELECT ?,knowledge,revision,evidence FROM memory_links WHERE edge=?',
++        'INSERT INTO memory_links SELECT ?,knowledge,revision,evidence FROM memory_links WHERE edge=?',
+       ).run(id, prior.id);
+     }
+     if (start > (prior.start ?? prior.first_seen)) retain(prior.start, start);
+@@ -350,7 +230,7 @@
+     .get(project, source, target, predicate, custom, q, fact, start, end);
+   if (existing) return existing.id;
+   if (
+-    singleValue(predicate, custom, JSON.parse(q)) &&
++    JSON.parse(q).default === true &&
+     db
+       .prepare(
+         `SELECT 1 FROM memory_edges f JOIN memory_links l ON l.edge=f.id JOIN memories m ON m.id=l.knowledge AND m.revision=l.revision AND m.status='active' WHERE f.project=? AND f.source=? AND f.target<>? AND f.predicate=? AND f.custom IS ? AND f.qualifiers=? AND f.closed IS NULL AND (f.end IS NULL OR f.end>?) AND (? IS NULL OR coalesce(f.start,f.first_seen)<?)`,
+@@ -408,11 +288,12 @@
+     if (!support) invalid('Missing current support', 'EVIDENCE_MISMATCH');
+     receipt.edges = proposal.graph.map((f) => {
+       const id = put(db, project, f);
+-      db.prepare(
+-        `INSERT OR IGNORE INTO memory_links(edge,knowledge,revision,evidence)
+-        SELECT ?,s.knowledge,s.revision,s.evidence FROM memory_support s JOIN memory_evidence e ON e.id=s.evidence
+-        WHERE s.knowledge=? AND s.revision=? AND e.owner=? AND instr(e.excerpt,?)>0`,
+-      ).run(id, m.id, m.revision, project, f.fact);
++      db.prepare('INSERT OR IGNORE INTO memory_links VALUES(?,?,?,?)').run(
++        id,
++        m.id,
++        m.revision,
++        support.id,
++      );
+       return id;
+     });
+     db.prepare('INSERT INTO memory_graph_receipts VALUES(?,?,?)').run(
+@@ -422,4 +303,4 @@
+     );
+   };
+ }
+-module.exports = { prepare, commit, instant, normalize, label };
++module.exports = { prepare, commit, instant, normalize };
+--- graph.sql
++++ graph.sql
+@@ -1,36 +1,16 @@
+--- Additive schema, installed in a dedicated transaction before the first native write.
+-CREATE TABLE IF NOT EXISTS memory_graph_schema(version INTEGER PRIMARY KEY CHECK(version=1));
+-INSERT OR IGNORE INTO memory_graph_schema VALUES(1);
++-- Additive schema, installed within the owning write transaction.
+ CREATE TABLE IF NOT EXISTS memory_entities(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL REFERENCES projects(id),
+  name TEXT NOT NULL, type TEXT, UNIQUE(project,id));
+ CREATE TABLE IF NOT EXISTS memory_names(
+  project TEXT NOT NULL, name TEXT NOT NULL COLLATE NOCASE, entity INTEGER NOT NULL,
+  PRIMARY KEY(project,name,entity), FOREIGN KEY(project,entity) REFERENCES memory_entities(project,id) ON DELETE CASCADE);
+-CREATE VIEW IF NOT EXISTS memory_applicability_entities AS
+- SELECT m.id knowledge,m.revision,d.key dimension,v.value label,min(n.entity) entity
+- FROM memory_attributes a JOIN memories m ON m.id=a.memory_id
+- JOIN json_each(a.metadata,'$.appliesTo') d JOIN json_each(d.value) v
+- JOIN memory_names n ON n.project=m.project_id AND n.name=v.value
+- WHERE m.status='active' AND d.key IN ('technologies','modules','topics')
+- GROUP BY m.id,m.revision,d.key,v.value HAVING count(DISTINCT n.entity)=1;
+ CREATE TABLE IF NOT EXISTS memory_evidence(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, kind TEXT NOT NULL, uri TEXT NOT NULL,
+  digest TEXT NOT NULL, excerpt TEXT NOT NULL, UNIQUE(owner,kind,uri,digest,excerpt));
+ CREATE TABLE IF NOT EXISTS memory_support(
+  knowledge TEXT NOT NULL, revision INTEGER NOT NULL, evidence INTEGER NOT NULL REFERENCES memory_evidence(id),
+  PRIMARY KEY(knowledge,revision,evidence), FOREIGN KEY(knowledge,revision) REFERENCES memory_revisions ON DELETE CASCADE);
+-CREATE TABLE IF NOT EXISTS memory_entity_labels(
+- id INTEGER PRIMARY KEY AUTOINCREMENT,project TEXT NOT NULL,entity INTEGER NOT NULL,name TEXT NOT NULL COLLATE NOCASE,
+- action TEXT NOT NULL CHECK(action IN ('alias','rename')),knowledge TEXT NOT NULL,revision INTEGER NOT NULL,evidence INTEGER NOT NULL,
+- UNIQUE(project,entity,name,action,knowledge,revision,evidence),
+- FOREIGN KEY(project,entity) REFERENCES memory_entities(project,id) ON DELETE CASCADE,
+- FOREIGN KEY(knowledge,revision,evidence) REFERENCES memory_support ON DELETE CASCADE);
+-CREATE VIEW IF NOT EXISTS memory_live_labels AS
+- SELECT b.* FROM memory_entity_labels b JOIN memories m ON m.id=b.knowledge AND m.revision=b.revision AND m.project_id=b.project AND m.status='active'
+- LEFT JOIN memory_attributes a ON a.memory_id=m.id
+- WHERE NOT EXISTS(SELECT 1 FROM memory_feedback f WHERE f.memory_id=m.id AND f.revision=m.revision AND f.kind IN ('outdated','incorrect'))
+- AND json_extract(a.metadata,'$.appliesTo.harnesses') IS NULL AND json_extract(a.metadata,'$.validFrom') IS NULL AND json_extract(a.metadata,'$.validUntil') IS NULL;
+ CREATE TABLE IF NOT EXISTS memory_edges(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL, identity TEXT NOT NULL,
+  source INTEGER NOT NULL,target INTEGER NOT NULL,predicate TEXT NOT NULL,custom TEXT,qualifiers TEXT NOT NULL CHECK(json_valid(qualifiers)),fact TEXT NOT NULL,
+@@ -42,27 +22,13 @@
+ CREATE INDEX IF NOT EXISTS memory_action ON memory_edges(project,custom) WHERE custom IS NOT NULL;
+ CREATE TABLE IF NOT EXISTS memory_links(
+  edge INTEGER NOT NULL REFERENCES memory_edges ON DELETE CASCADE,knowledge TEXT NOT NULL, revision INTEGER NOT NULL,evidence INTEGER NOT NULL,
+- observed INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(edge,knowledge,revision,evidence),FOREIGN KEY(knowledge,revision,evidence) REFERENCES memory_support ON DELETE CASCADE);
+-CREATE TRIGGER IF NOT EXISTS memory_link_observed AFTER INSERT ON memory_links WHEN new.observed=0 BEGIN
+- UPDATE memory_links SET observed=max((SELECT recorded FROM memory_edges WHERE id=new.edge),
+-   CASE WHEN EXISTS(SELECT 1 FROM memory_links WHERE edge=new.edge AND rowid<>new.rowid) THEN CAST(unixepoch('subsec')*1000 AS INTEGER) ELSE 0 END,
+-   coalesce((SELECT max(observed)+1 FROM memory_links WHERE edge=new.edge AND revision<new.revision AND knowledge=new.knowledge),0)) WHERE rowid=new.rowid;
+-END;
+-CREATE INDEX IF NOT EXISTS memory_support_evidence ON memory_support(evidence);
+-CREATE INDEX IF NOT EXISTS memory_version_identity ON memory_edges(identity,recorded);
+ CREATE INDEX IF NOT EXISTS memory_link_source ON memory_links(knowledge,revision);
+ CREATE TABLE IF NOT EXISTS memory_graph_receipts(request TEXT PRIMARY KEY,knowledge TEXT NOT NULL REFERENCES memories(id) ON DELETE CASCADE,edges TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS memory_fact_vectors(edge INTEGER PRIMARY KEY REFERENCES memory_edges ON DELETE CASCADE,model TEXT NOT NULL,embedding BLOB NOT NULL);
+-CREATE VIEW IF NOT EXISTS memory_fact_documents AS
+- SELECT id,fact||' '||(
+-  WITH RECURSIVE pairs(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM pairs WHERE i+1<length(fact))
+-  SELECT coalesce(group_concat(substr(fact,i,2),' '),'') FROM pairs
+-  WHERE substr(fact,i,2) GLOB '[㐀-鿿][㐀-鿿]'
+- ) AS document FROM memory_edges;
+ CREATE VIRTUAL TABLE IF NOT EXISTS memory_fact_fts USING fts5(fact);
+ CREATE TRIGGER IF NOT EXISTS memory_fact_added AFTER INSERT ON memory_edges BEGIN
+- INSERT INTO memory_fact_fts(rowid,fact) SELECT id,document FROM memory_fact_documents WHERE id=new.id;
++ INSERT INTO memory_fact_fts(rowid,fact) VALUES(new.id,new.fact);
+ END;
+ CREATE TRIGGER IF NOT EXISTS memory_fact_removed AFTER DELETE ON memory_edges BEGIN
+  DELETE FROM memory_fact_fts WHERE rowid=old.id;
+@@ -80,7 +46,7 @@
+  INSERT INTO memory_support SELECT DISTINCT m.id,new.revision,e.id FROM memories m,json_each(m.sources) s JOIN memory_evidence e
+  ON e.owner=coalesce(m.project_id,'user') AND e.kind=s.value->>'type' AND e.uri=s.value->>'uri' AND e.digest=coalesce(s.value->>'digest','') AND e.excerpt=coalesce(s.value->>'excerpt','') WHERE m.id=new.memory_id;
+  -- Only rebind unchanged, still supported verbatim facts. Historical links stay intact.
+- INSERT OR IGNORE INTO memory_links(edge,knowledge,revision,evidence) SELECT l.edge,l.knowledge,new.revision,l.evidence FROM memory_links l JOIN memory_edges f ON f.id=l.edge
++ INSERT OR IGNORE INTO memory_links SELECT l.edge,l.knowledge,new.revision,l.evidence FROM memory_links l JOIN memory_edges f ON f.id=l.edge
+  JOIN memories m ON m.id=l.knowledge JOIN memory_support s ON s.knowledge=m.id AND s.revision=new.revision AND s.evidence=l.evidence
+  WHERE l.knowledge=new.memory_id AND l.revision=new.revision-1 AND m.status='active' AND instr(m.content,f.fact)>0;
+ END;
+--- store.js
++++ store.js
+@@ -98,9 +98,7 @@
+         query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+       }
+     }
+-    let graph=!!query("SELECT 1 FROM sqlite_master WHERE name='memory_graph_schema'")[0];
+-    if(graph && query('SELECT version FROM memory_graph_schema')[0]?.version!==1)throw new MemoryError('SCHEMA_UNSUPPORTED','Unsupported relationship schema');
+-    if(!graph && query("SELECT 1 FROM sqlite_master WHERE name='memory_edges'")[0])throw new MemoryError('SCHEMA_UNSUPPORTED','Unversioned relationship store');
++    let graph=!!query("SELECT 1 FROM sqlite_master WHERE name='memory_edges'")[0];
+     if(!readOnly && db && !graph && process.env.CSL_TEMPORAL_FORMATION!=='1' && process.env.CSL_MEMORY_GRAPH!=='0' && !query("SELECT 1 FROM sqlite_master WHERE name='fact_edges'")[0]){
+       query('BEGIN IMMEDIATE;\n'+fs.readFileSync(path.join(__dirname,'graph.sql'),'utf8')+'\nCOMMIT;');
+       graph=true;

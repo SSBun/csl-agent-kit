@@ -1,0 +1,53 @@
+{
+  "schema": "task/v2",
+  "id": "panel-plan-lines",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在工作区面板左栏显示任务计划",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新版三个预览和正式聚焦任务展示计划内容，保留代理、主题及详情交互，不推测正式步骤状态"
+    }
+  ],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对正式计划结构及预览数据"
+    },
+    {
+      "id": "s2",
+      "description": "在正式与预览面板共用计划展示"
+    },
+    {
+      "id": "s3",
+      "description": "核对阶段、宽度与点击位置"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/panel-plan-lines.md",
+    "sha256": "f88135c2a34d0538a5b53aab562a05fbb54afe22cb30d936363b98c7d484f4aa",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 19:14)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "- [x] 核对正式计划结构及预览数据\n- [x] 在正式与预览面板共用计划展示\n- [x] 核对阶段、宽度与点击位置",
+    "result": "- T1: 三场景均有步骤；真实勾选计划可见且点击打开详情，保留主题及代理。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后严格类型与真实计划展示复核通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

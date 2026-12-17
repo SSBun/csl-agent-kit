@@ -1,0 +1,74 @@
+--- cli.js
++++ cli.js
+@@ -11,11 +11,10 @@
+   csl-agent-kit memory init [--name <名称>] [--workspace <目录>] --json
+   csl-agent-kit memory <命令> --input-file <文件|-> --json
+   csl-agent-kit memory plan|propose --input-file <request.json|-> --json
+-  csl-agent-kit memory reindex [--scope user|project] --json
+-  csl-agent-kit memory retrieve --query <查询> [--search fts5|vector|hybrid|rerank] [--scope user|project] --json
++  csl-agent-kit memory retrieve --query <查询> [--scope user|project] --json
+   csl-agent-kit memory get --id <ID> [--scope user|project] --json
+ 
+-命令：init、plan、propose、remember、retrieve、reindex、get、revise、forget、feedback、inspect、maintenance
++命令：init、plan、propose、remember、retrieve、get、revise、forget、feedback、inspect、maintenance
+ 
+ 选项：
+   --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
+@@ -37,7 +36,7 @@
+ 
+ function parse(args) {
+   const options = { json: args.includes("--json"), workspace: process.cwd(), values: {} };
+-  const valueFlags = new Set(["--input-file", "--workspace", "--scope", "--project", "--query", "--id", "--name", "--search"]);
++  const valueFlags = new Set(["--input-file", "--workspace", "--scope", "--project", "--query", "--id", "--name"]);
+   const seen = new Set();
+   for (let i = 0; i < args.length; i += 1) {
+     const flag = args[i];
+--- core.js
++++ core.js
+@@ -2,7 +2,7 @@
+ const { MemoryError, text, openStore } = require("./store.js");
+ const { initializeProject, resolveScope, registerProject } = require("./projects.js");
+ 
+-const { search, pack, feedback: votes, conflict, warnings } = require('./retrieval.js');
++const { rank, pack, feedback: votes, conflict, warnings } = require('./retrieval.js');
+ const knowledge = require('./knowledge.js');
+ const statuses = ["candidate", "active", "superseded", "retracted"];
+ const bases = ["user-stated", "observed", "inferred"];
+@@ -294,8 +294,7 @@
+ }
+ 
+ function retrieve(store, scope, input) {
+-  fields(input, ['scope','query','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search']);
+-  if(input.search!==undefined && !['fts5','vector','hybrid','rerank'].includes(input.search)) fail('Invalid search mode');
++  fields(input, ['scope','query','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context']);
+   for (const k of ['includeSources','includeExcerpts','includeFlagged']) if (input[k] !== undefined && typeof input[k] !== 'boolean') fail('Invalid source option');
+   if (input.includeExcerpts && !input.includeSources) fail('includeExcerpts requires includeSources');
+   const context = input.context === undefined ? null : knowledge.plan(input.context,input.query);
+@@ -308,7 +307,7 @@
+   const maxBytes = integer(budget.maxOutputBytes ?? 8192,'maxOutputBytes',1,1048576);
+   const filter = scope.kind === "project" && input.includeUser !== false
+     ? `((${predicate(scope, "m")}) OR m.scope='user')` : `(${predicate(scope, "m")})`;
+-  return pack(search(store,input,queries,filter,context),maxItems,maxChars,maxBytes);
++  return pack(rank(store,input,queries,filter,context),maxItems,maxChars,maxBytes);
+ }
+ 
+ function inspect(store,scope,input) {
+@@ -383,17 +382,13 @@
+   }
+   if (['remember','revise','feedback','forget'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+   const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+-    reindex: (store,scope,input) => {
+-      fields(input,['scope']);
+-      return require('./providers/local.js').rebuild(store,scope,predicate(scope,'m'));
+-    },
+     propose: (store,scope,input) => knowledge.propose(store,scope,input,{predicate,attributes,sources,canonical,string,fields}) };
+   if (operation !== 'init' && !Object.hasOwn(operations,operation)) throw new MemoryError("UNKNOWN_COMMAND", "未知记忆命令。");
+   if (operation === "init") {
+     fields(input, ["name"]);
+     if (input.name !== undefined) string(input.name, "name", 200);
+   }
+-  const readOnly = ['retrieve','get','inspect','propose','reindex'].includes(operation) || (operation==='forget' && input.dryRun===true);
++  const readOnly = ['retrieve','get','inspect','propose'].includes(operation) || (operation==='forget' && input.dryRun===true);
+   const store = openStore({readOnly});
+   try {
+     if (operation === 'init') {

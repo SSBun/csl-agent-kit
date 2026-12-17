@@ -1,0 +1,197 @@
+--- core.js
++++ core.js
+@@ -374,7 +374,7 @@
+   } finally { store.close(); }
+ }
+ 
+-function runMemory(operation, input, { workspace = process.cwd(), onIndexPending } = {}) {
++function runMemory(operation, input, { workspace = process.cwd() } = {}) {
+   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
+   if (operation === 'maintenance') return maintenance(input);
+   if (operation === 'plan') {
+@@ -386,10 +386,6 @@
+   }
+   if (['remember','revise','feedback','forget'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+   const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+-    sync: (store,scope,input) => {
+-      fields(input,['scope']);
+-      return require('./providers/local.js').sync(store,scope,predicate(scope,'m'));
+-    },
+     reindex: (store,scope,input) => {
+       fields(input,['scope']);
+       return require('./providers/local.js').rebuild(store,scope,predicate(scope,'m'));
+@@ -400,7 +396,7 @@
+     fields(input, ["name"]);
+     if (input.name !== undefined) string(input.name, "name", 200);
+   }
+-  const readOnly = ['retrieve','get','inspect','propose','reindex','sync'].includes(operation) || (operation==='forget' && input.dryRun===true);
++  const readOnly = ['retrieve','get','inspect','propose','reindex'].includes(operation) || (operation==='forget' && input.dryRun===true);
+   const store = openStore({readOnly});
+   try {
+     if (operation === 'init') {
+@@ -409,23 +405,7 @@
+       return { ok: true, data: { projectId: project.projectId, name: project.name, file: project.file, root: project.root } };
+     }
+     const scope = resolveScope(input, workspace, store, readOnly);
+-    const result = operations[operation](store, scope, input);
+-    if (result.ok && !readOnly && ['remember','revise','forget'].includes(operation)) {
+-      // The primary receipt is durable. A derived-index failure must not change
+-      // that receipt or turn a successful mutation into a failed write.
+-      let pending;
+-      try {
+-        const sync = require('./providers/local.js').sync(store,scope,predicate(scope,'m'),true);
+-        if (sync?.data.skipped) pending = 'INDEX_STALE';
+-      } catch (error) {
+-        pending = error instanceof MemoryError ? error.code : 'INDEX_UNAVAILABLE';
+-      }
+-      if (pending && onIndexPending) {
+-        // Reporting must not mask a committed write.
+-        try { onIndexPending(pending); } catch {}
+-      }
+-    }
+-    return result;
++    return operations[operation](store, scope, input);
+   } finally { store.close(); }
+ }
+ 
+--- cli.js
++++ cli.js
+@@ -11,12 +11,11 @@
+   csl-agent-kit memory init [--name <名称>] [--workspace <目录>] --json
+   csl-agent-kit memory <命令> --input-file <文件|-> --json
+   csl-agent-kit memory plan|propose --input-file <request.json|-> --json
+-  csl-agent-kit memory sync [--scope user|project] --json
+   csl-agent-kit memory reindex [--scope user|project] --json
+   csl-agent-kit memory retrieve --query <查询> [--search fts5|vector|hybrid|rerank] [--scope user|project] --json
+   csl-agent-kit memory get --id <ID> [--scope user|project] --json
+ 
+-命令：init、plan、propose、remember、retrieve、sync、reindex、get、revise、forget、feedback、inspect、maintenance
++命令：init、plan、propose、remember、retrieve、reindex、get、revise、forget、feedback、inspect、maintenance
+ 
+ 选项：
+   --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
+@@ -94,9 +93,7 @@
+     const options = parse(flags);
+     if (admin && (options.inputFile || options.dryRun || Object.keys(options.values).length)) throw new MemoryError('INVALID_INPUT','Use positional arguments for model and agent commands');
+     const response = admin ? {ok:true,data:require('./formation/control.js').control(operation,params,options.workspace)}
+-      : runMemory(operation, request(options), {...options,onIndexPending:code=>{
+-          console.error(`Memory saved. Vector index pending (${code}). Run memory sync for this scope.`);
+-        }});
++      : runMemory(operation, request(options), options);
+     const result = { apiVersion: 1, ...response };
+     if (result.ok) fs.writeFileSync(1,JSON.stringify(result)+'\n');
+     else console.error(JSON.stringify(result, null, 2));
+--- providers/local.js
++++ providers/local.js
+@@ -5,7 +5,7 @@
+ const path=require('node:path');
+ const {createHash,randomUUID}=require('node:crypto');
+ const {spawnSync}=require('node:child_process');
+-const {MemoryError,text}=require('../store');
++const {MemoryError}=require('../store');
+ const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ const fail=code=>{throw new MemoryError(code,'Local semantic search unavailable: '+code);};
+ const dimensions=1024;
+@@ -42,25 +42,7 @@
+   if(!sqlite)fail('NATIVE_SQLITE_REQUIRED');
+   return new sqlite.DatabaseSync(file,{readOnly});
+ }
+-// Use a stable lock file because a full rebuild replaces the index inode.
+-// Never hold a primary database transaction during inference.
+-function exclusive(scope,work){
+-  const file=fileFor(scope);
+-  const dir=path.resolve(path.dirname(file),'..','vector-locks');
+-  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+-  const lock=database(path.join(dir,path.basename(file)),false);
+-  try{
+-    lock.exec('PRAGMA busy_timeout=500; BEGIN IMMEDIATE');
+-    return work(file);
+-  }finally{lock.close();}
+-}
+-function documents(rows,timeout){
+-  return infer('documents',undefined,rows.map(r=>[r.content,r.applicability].filter(Boolean).join('\n')),timeout);
+-}
+ function rebuild(store,scope,filter){
+-  return exclusive(scope,()=>build(store,scope,filter));
+-}
+-function build(store,scope,filter){
+   if(store.version!==2)fail('INIT_REQUIRED');
+   const file=fileFor(scope),temp=file+'.'+randomUUID();
+   fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});
+@@ -74,7 +56,7 @@
+     for(;;){
+       const rows=store.query(`SELECT m.rowid AS pos,m.id,m.revision,m.content,m.applicability FROM memories m WHERE (${filter}) AND m.status='active' AND m.rowid>${last} ORDER BY m.rowid LIMIT 16`);
+       if(!rows.length)break;
+-      const batch=documents(rows,120000);
++      const batch=infer('documents',undefined,rows.map(r=>[r.content,r.applicability].filter(Boolean).join('\n')),120000);
+       if(model&&model!==batch.model)fail('MODEL_CHANGED');
+       model=batch.model;
+       rows.forEach((r,i)=>insert.run(r.id,r.revision,Buffer.from(batch.values[i].buffer)));
+@@ -86,61 +68,6 @@
+     return {ok:true,data:{scope,model,count,dimensions,bytes:fs.statSync(file).size}};
+   }finally{db?.close();fs.rmSync(temp,{force:true});}
+ }
+-function sync(store,scope,filter,automatic=false){
+-  if(!fs.existsSync(fileFor(scope))){
+-    if(automatic)return;
+-    fail('INDEX_MISSING');
+-  }
+-  if(store.version!==2)fail('INIT_REQUIRED');
+-  return exclusive(scope,file=>{
+-    if(!fs.existsSync(file))fail('INDEX_MISSING');
+-    const db=database(file,false);
+-    try{
+-      const meta=db.prepare('SELECT * FROM manifest').get();
+-      if(meta?.version!==1||meta.scope!==path.basename(file)||meta.dimensions!==dimensions)fail('INDEX_MISMATCH');
+-      const active=`(${filter}) AND m.status='active'`;
+-      const current=new Map(store.query(`SELECT m.id,m.revision FROM memories m WHERE ${active} ORDER BY m.rowid`)
+-        .map(r=>[r.id,r.revision]));
+-      const obsolete=[];
+-      for(const row of db.prepare('SELECT id,revision FROM vectors').iterate()){
+-        if(current.get(row.id)===row.revision)current.delete(row.id);
+-        else obsolete.push(row.id);
+-      }
+-      // Retire old revisions even if the embedding service is offline.
+-      if(obsolete.length){
+-        db.exec('BEGIN IMMEDIATE');
+-        const remove=db.prepare('DELETE FROM vectors WHERE id=?');
+-        for(const id of obsolete)remove.run(id);
+-        db.exec('COMMIT');
+-      }
+-      const pending=[...current.keys()];
+-      let updated=0;
+-      const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?)');
+-      for(let i=0;i<pending.length;i+=16){
+-        const ids=pending.slice(i,i+16).map(id=>text(id)).join(',');
+-        const where=`${active} AND m.id IN (${ids})`;
+-        const rows=store.query(`SELECT m.id,m.revision,m.content,m.applicability FROM memories m WHERE ${where}`);
+-        if(!rows.length)continue;
+-        const batch=documents(rows,automatic?10000:120000);
+-        if(meta.model&&meta.model!==batch.model)fail('MODEL_CHANGED');
+-        const latest=new Map(store.query(`SELECT m.id,m.revision FROM memories m WHERE ${where}`).map(r=>[r.id,r.revision]));
+-        db.exec('BEGIN IMMEDIATE');
+-        if(!meta.model){
+-          meta.model=batch.model;
+-          db.prepare('UPDATE manifest SET model=?').run(meta.model);
+-        }
+-        rows.forEach((row,j)=>{
+-          if(latest.get(row.id)!==row.revision)return;
+-          insert.run(row.id,row.revision,Buffer.from(batch.values[j].buffer));
+-          updated++;
+-        });
+-        db.exec('COMMIT');
+-        if(automatic)break; // Bound write latency after a long outage.
+-      }
+-      return {ok:true,data:{scope,model:meta.model,updated,removed:obsolete.length,skipped:pending.length-updated}};
+-    }finally{db.close();}
+-  });
+-}
+ function nearest(rows,query,minimum=.45){
+   const groups=new Map(),hits=[];
+   for(const row of rows){
+@@ -172,4 +99,4 @@
+   }
+   return hits.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,20);
+ }
+-module.exports={rebuild,sync,nearest,infer};
++module.exports={rebuild,nearest,infer};

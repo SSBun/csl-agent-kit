@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-040",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "复核并提交 Codex Plugin Identity",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "逐项审查当前 diff 的正确性、迁移兼容性、破坏性操作和测试覆盖。"
+    },
+    {
+      "id": "s2",
+      "description": "重跑全量检查，更新复核记录并提交全部当前仓库改动。"
+    },
+    {
+      "id": "s3",
+      "description": "验证提交后工作区 clean；不执行 push。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-040.md",
+    "sha256": "827617fd0a85ed608c9f6c8e9106835f7c9a1e9000b46b4ea6052de5eb94542c",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 逐项审查当前 diff 的正确性、迁移兼容性、破坏性操作和测试覆盖。\n- [x] 重跑全量检查，更新复核记录并提交全部当前仓库改动。\n- [x] 验证提交后工作区 clean；不执行 push。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

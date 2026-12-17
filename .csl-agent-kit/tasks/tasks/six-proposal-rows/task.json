@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "six-proposal-rows",
+  "title": "项目提案显示上限调整为六条",
+  "version": 7,
+  "updatedAt": "2026-12-16T10:55:34.092Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:55:04.330Z",
+  "scope": "Pi Project Proposals",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提案列表最多显示六条"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-16T10:55:04.374Z",
+  "results": {
+    "t1": "70 和 160 列均显示 6 项，第六项点击返回 evals-system。模拟第七项时标题计数 7，正文仍为六条。"
+  },
+  "childVersions": {},
+  "summary": "项目提案上限六条，任务上限保持三条。",
+  "review": {
+    "grade": "R1",
+    "reason": "单行显示常量，范围明确、只读可逆，无数据影响，类型和模拟界面已核对上限和点击。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "cac2b17ab236aa8a1e94455b6066c9fd2f60ddf7ce3132c3c715464bc1553500",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d89956a803ef6224bb5eaad889115a6ffac6a79b8a6ccd8cd6487421332e6c51",
+    "snapshot": "snapshot:six-proposal-rows:d89956a803ef6224bb5eaad889115a6ffac6a79b8a6ccd8cd6487421332e6c51"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "tsc 通过，核对项目列表输入及六条上限。",
+    "at": "2026-12-16T10:55:33.976Z"
+  },
+  "completedAt": "2026-12-16T10:55:34.092Z"
+}

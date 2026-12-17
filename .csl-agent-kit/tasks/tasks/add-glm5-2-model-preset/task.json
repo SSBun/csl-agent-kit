@@ -1,0 +1,29 @@
+{
+  "schema": "task/v2",
+  "id": "add-glm5-2-model-preset",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "添加 glm5.2 模型预设",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-glm5-2-model-preset.md",
+    "sha256": "4b431901f4b46c451435602b329602c8162e6b728b9c8c93e5c92b3c498c38ba",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-20 14:40)",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 在 presets.json 中追加 glm5.2 预设。\n2. 验证 JSON 有效，并确认扩展加载逻辑接受该条目（glm-5.2 非推理模型，off 合法）。",
+    "result": "- 已追加 `glm5.2` 预设并通过扩展真实加载路径验证：`/preset glm5.2` 通知 `Preset \"glm5.2\": glm/glm-5.2 · off`。",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

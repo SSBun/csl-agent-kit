@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "create-tldr-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "创建通用 tldr overview skill",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "`skills/tldr/SKILL.md` defines an input-agnostic overview workflow that resolves an explicit target or the current topic, gathers only necessary information, and produces a faithful one-screen overview."
+    },
+    {
+      "id": "t2",
+      "description": "The `tldr` skill is discoverable through the existing Claude, Codex, Cursor, and Pi integration paths, with README documentation and no new runtime dependency or script."
+    },
+    {
+      "id": "t3",
+      "description": "Positive and negative routing fixtures, Pi alias coverage, repository tests, local quality gate validation, resource-boundary validation, and `git diff --check` verify the implementation."
+    }
+  ],
+  "scope": "- Include the input-agnostic `tldr` skill, its routing fixtures, cross-host discovery, README entry, and deterministic validation.\n- Exclude deep research, code review, full repository analysis, recommendations, scripts, subagents, and automatic file output.\n- Preserve the approved design in `tasks/artifacts/create-tldr-skill/specs/2026-08-09-tldr-design.md` as the implementation handoff.",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/create-tldr-skill.md",
+    "sha256": "f10051680233fa8a2d5f0cd319e4af5cee4d4b6ede7d4d8275fcf4e504029ca8",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-08-09 22:00)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. Create the minimal English `skills/tldr/SKILL.md` contract from the approved design, including target resolution, information acquisition, overview construction, output, boundaries, and failure behavior.\n2. Add focused positive and negative routing fixtures that distinguish concise overview requests from research, review, tutorials, and full repository analysis.\n3. Add only the required discovery and documentation references: the Claude explicit skill list, README skill table, and Pi alias assertion; rely on existing recursive discovery for Codex, Cursor, and Pi.\n4. Run focused routing and Pi checks, the repository test suite, local quality gate validation, resource-boundary validation, and `git diff --check`; fix only failures caused by this task.",
+    "result": "- T1: 新增 input-agnostic `skills/tldr/SKILL.md`；OpenAI quick validation 与 local quality gate validate 均通过，resource boundary 初始加载估算为 993/1000 tokens。\n- T2: Claude 显式清单和 README 已加入 tldr；Codex、Cursor、Pi 继续递归发现，CLI leaf-skill 测试与 Pi `/tldr` alias 测试通过。\n- T3: Routing fixtures 28/28（precision/recall 1.0）、npm tests 83/83、Pi tests 8/8、local quality gate/resource checks、OpenAI quick validation、JSON/英文扫描及完整 `git diff --check` 均通过。\n- Review gate: Skipped — 用户未要求独立 adversarial review；按任务契约跳过。",
+    "verification": "- Passed: 最终验证通过：npm test、npm run test:pi、routing eval、OpenAI quick validation、local quality gate validate、resource boundary、manifest/package shape 与 git diff --check。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

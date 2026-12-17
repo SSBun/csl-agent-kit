@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "memory-agent-live-details",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查看Memory Agent实时处理详情",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Dashboard按工作区展示当前批次输入、工具调用及结果、写入效果和状态，并实时更新"
+    },
+    {
+      "id": "t2",
+      "description": "过程仅使用有界内存临时缓存，不落盘，不展示隐藏推理，保留现有授权边界"
+    }
+  ],
+  "scope": "用户希望查看正在处理的Agent的详细处理内容，并对已展示的实时查看Target回复yes。范围为本批输入、工具调用及参数/文本结果、公开回复、写入效果、次数与状态；过程临时有界、不落盘、不展示隐藏推理，原有提交审计保留。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-agent-live-details.md",
+    "sha256": "57d6ba22d922a349f0cdeaeb186c6c82e5abaaafc69b513c75634b695deca8c2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 18:02)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-agent-live-details/reviews/round-01.md",
+        "hash": "8fd0662b14f1cf0be3dcafd541822361cae2e6acba484943d824b284f13c8b35",
+        "snapshot": "artifacts/memory-agent-live-details/evidence/80fff734631c5feba2ea50f78a004461bcb06a69ecec92b9c3fdd02d117fbefd.json",
+        "digest": "80fff734631c5feba2ea50f78a004461bcb06a69ecec92b9c3fdd02d117fbefd",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: 真实隔离daemon+Chrome显示本批输入、工具调用/结果和公开回复；详情自动更新3次，关闭后停止请求。manager源接入模型、attempt及写入effects。见browser-observation.json与live-preview.png。\n- T2: 实际live.js隔离观察：隐藏canary排除、文本容量限制、淘汰计数、2分钟到期/新批次替换/clear成立；模块无文件写入。实际API401/403/200+no-store，HTML纯文本无执行。源SDK过滤仅公开text。无模型实验/套件；真实激活待审查后执行。\n- Review gate: Passed — fresh独立只读审查无发现，报告round-01；审查后16文件机械核验通过；进入生产激活验证",
+    "verification": "- Passed: 审查后及部署后16文件快照和独立报告机械核验通过。空闲重启后台PID32482，真实/api/agent-live授权查询各workspace成功返回available=false，页面已包含工作区入口与实时弹窗，无schedulerError；当前服务空闲，无新真实批次可观察，未额外发起模型调用，不能声称已看到真实模型轨迹。实际daemon+Chrome隔离路径与SDK类型/接入源码已核验，容量/隐藏块/授权/纯文本/关闭轮询证据见observation.json、browser-observation.json和截图；生产加载证据production.json。Self Assessment限制仍适用，未跑项目套件。Dashboard已打开。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

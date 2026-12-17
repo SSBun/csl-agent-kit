@@ -1,0 +1,12 @@
+phase resume 57268 context 500000
+restored 2 true requests 0
+request 1 24 codex/gpt-6.1-sol regular 3972 [ 'reed-593' ]
+response 1 4187 stop 4729 
+result completed reed-593/17 undefined 4729 0 false
+stats {
+  count: 1,
+  updatedAt: 1797270701702,
+  before: 2829,
+  after: 527,
+  tokens: 8923
+}

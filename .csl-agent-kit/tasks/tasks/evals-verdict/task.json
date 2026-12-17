@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "evals-verdict",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一评估验收与违规回归判定",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修复 BUG-001，保留业务目标独立统计，使不合规和虚假完成进入指标、比较、门禁、趋势和回归候选，加入回归用例。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-verdict.md",
+    "sha256": "9e1120d190ab73d3ae9b73fb1cf31711d75276e99d4969b28b05aeef4ecb2860",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 19:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/evals-verdict/reviews/round-01.md",
+        "hash": "3ae0decea50fdf23ed324915763a6b154cba1f2f3cb166423e10101bea414028",
+        "snapshot": "artifacts/evals-verdict/evidence/40721bd9a1eecc80c5da4faa1d075b283c9df20f96dd372644073f89aa4bf0f2.json",
+        "digest": "40721bd9a1eecc80c5da4faa1d075b283c9df20f96dd372644073f89aa4bf0f2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: CLI 合成数据复核两个单项和双项违规、正常与无标注对照、过期摘要。验收 50%，目标 100%，每项一个候选。新增测试仅做语法检查。\n- Review gate: Passed — 独立审查无阻断，主会话重新核验快照和补充文件摘要。",
+    "verification": "- Passed: 五种 CLI 场景和旧摘要拒绝结果符合目标，语法检查、主题和证据有效，未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

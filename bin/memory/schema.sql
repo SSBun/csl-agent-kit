@@ -63,4 +63,12 @@ CREATE TRIGGER IF NOT EXISTS memories_update AFTER UPDATE OF search_text ON memo
   INSERT INTO memory_fts(memory_fts, rowid, search_text) VALUES('delete', old.rowid, old.search_text);
   INSERT INTO memory_fts(rowid, search_text) VALUES(new.rowid, new.search_text);
 END;
+CREATE TABLE IF NOT EXISTS memory_attributes (
+  memory_id TEXT PRIMARY KEY REFERENCES memories(id) ON DELETE CASCADE,
+  metadata TEXT NOT NULL CHECK(json_valid(metadata))
+);
+CREATE INDEX IF NOT EXISTS attributes_identity ON memory_attributes(json_extract(metadata,'$.subject'),json_extract(metadata,'$.key'));
+CREATE INDEX IF NOT EXISTS feedback_version ON memory_feedback(memory_id,revision);
+CREATE INDEX IF NOT EXISTS requests_memory ON memory_requests(memory_id);
+UPDATE memory_schema SET version=2 WHERE version=1;
 COMMIT;

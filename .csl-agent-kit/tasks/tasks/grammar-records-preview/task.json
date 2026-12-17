@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-records-preview",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "规划语法自动记录与复习展示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自动保存插件后续生成的所有语法解析记录及其已有例句，供 /grammar 查看。"
+    },
+    {
+      "id": "t2",
+      "description": "实现前先向用户展示呈现示例并等待反馈，不提前修改插件。"
+    },
+    {
+      "id": "t3",
+      "description": "保留现有单词闪卡功能与数据。"
+    }
+  ],
+  "scope": "在本地 fork 实现 SQLite 自动记录及 /grammar 列表、搜索、类型筛选和详情；不生成额外例句、不恢复旧历史、不修改闪卡行为。用户已看过示例并明确要求实现。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-records-preview.md",
+    "sha256": "919450ca0625fa2dee476834927abcb307093fbea64b6ddb06ac1906b2342d1e",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-10-15 17:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/grammar-records-preview/reviews/round-01.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: 类型检查、oxlint、diff check 通过；临时 SQLite 冒烟确认纠错/教学保存、重复保留、Unicode往返、倒序和skip排除；真实 Glimpse WebView 确认列表、详情、搜索和脚本注入文本安全。未运行测试套件，尚未当前会话 reload。\n- T2: 用户在收到列表和详情示例后明确要求 first implement this plan。\n- T3: flashcards.ts、learn.ts 和闪卡数据未修改；新 SQLite 独立存储；Git diff 仅涉及记录、界面和入口声明。\n- Review gate: Required — 新增持久化与 UI 的独立反馈审查。",
+    "verification": "",
+    "block": "- Reason: 独立审查指出当前会话的加载链与命令生命周期尚缺实际验证；主代理不能直接输入当前 TUI 的 slash 命令。\n- Unblock when: 用户在当前会话执行 /reload、/grammar，关闭窗口后再次 /grammar，并提供成功或错误结果。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

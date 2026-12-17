@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-007",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 adversarial-discuss 部署到 Codex",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "运行本地 `codex-plugin` 安装目标。"
+    },
+    {
+      "id": "s2",
+      "description": "核对插件来源、启用状态和 Skill 文件。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-007.md",
+    "sha256": "f7bb40152ab58f5b2a589800c0bfa2b40150f4fc138c26b49f5ef63b1c1e3da9",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 运行本地 `codex-plugin` 安装目标。\n- [x] 核对插件来源、启用状态和 Skill 文件。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fast-command-options-menu",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 /fast 添加速度档位选择菜单",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 Pi 中执行不带参数的 /fast 时显示 ultrafast、fast、off 三个选项，选择后应用对应档位。"
+    },
+    {
+      "id": "t2",
+      "description": "取消菜单不改变当前档位；保留已有带参数命令、配置持久化和倍率展示。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fast-command-options-menu.md",
+    "sha256": "5849e44675172b686ec9acd987e06d2fbde8119d6486c41dd6b01e3368f1c191",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-29 17:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 使用 Pi 原生选择器替换无参数时的自动 toggle；取消或无 UI 时不修改配置。\n2. 菜单结果复用现有命令处理，更新 README，并做严格类型检查和分支差异核对；不运行测试或收费请求。",
+    "result": "- T1: 源码核对无参数路径调用ctx.ui.select，选项依次ultrafast/fast/off；fast映射原on，其余进入既有对应档位分支；严格类型检查通过。\n- T2: 取消/无UI在保存及赋值前返回；带参数处理、持久化、请求与倍率实现均未修改，README同步；未运行测试或实际TUI。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 收尾前再次运行严格ESNext/Bundler类型检查及git diff --check通过，当前两文件由managed snapshot绑定；未运行测试、TUI或模型请求。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

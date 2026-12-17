@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "diagram-topic-multiplatform-workflow",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "绘制 Topic 多平台需求完整交付流程图",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "绘制以 Topic 共享规格和关联任务为核心的复杂多平台需求流程，覆盖需求确认、任务拆分与关联、平台执行、验证审查及整体交付。"
+    },
+    {
+      "id": "t2",
+      "description": "图中体现依赖与并行的区别、共享规格变化及恢复检查、阻塞和修复回路，明确这是拟议设计而非现有实现。"
+    },
+    {
+      "id": "t3",
+      "description": "生成可查看的流程图并在对话中展示，保留可编辑图源；不修改工作流实现。"
+    }
+  ],
+  "scope": "绘制拟议 Topic 模型的完整多平台需求交付流程，保留现有 Task、Queue、授权及审查职责；仅创建图源和图像，不修改工作流实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagram-topic-multiplatform-workflow.md",
+    "sha256": "bc28502c99f74113fe2665afd9dc76762ec3f5e83441d9fc26c414d269b8805c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-12 14:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 依据已讨论的 Topic 方案组织共享规格、任务归属、执行依赖和验收关卡。\n2. 使用已安装的 beautiful-mermaid 生成 SVG，并生成 PNG 预览。\n3. 检查流程覆盖、返工路径和图像可读性，展示图片并保留可编辑源。",
+    "result": "- T1: 核对 Mermaid 节点与最终 PNG：需求确认、Spec Context、双向引用、服务端/iOS/Android/Web 独立任务、任务审查验证及平台覆盖和集成验收均有对应阶段。\n- T2: 图中区分 Topic 与 Queue，独立任务与真实依赖；包含采用版本、用户确认实质变化、受影响证据刷新、Blocked/恢复和回到编号步骤的返工路径；标题明确拟议设计。\n- T3: beautiful-mermaid 成功生成 SVG；静态颜色兼容处理后 rsvg-convert 生成 1800×4656 PNG，read 已内联展示并人工核对可见内容。原始 Mermaid 保留供编辑；未修改工作流实现。\n- Review gate: Skipped — 静态说明图的 R1 四项条件成立，无独立审查请求。",
+    "verification": "- Passed: 最终 SVG/PNG/图源内容与记录快照一致；PNG 显示正常，Topic 拟议标注、四阶段、返回路径均可见。保留 SVG 便于放大查看；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

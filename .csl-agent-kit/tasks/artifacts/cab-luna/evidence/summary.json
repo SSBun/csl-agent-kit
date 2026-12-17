@@ -1,0 +1,52 @@
+{
+  "pi": {
+    "passed": 41,
+    "total": 41,
+    "failed": [],
+    "historyEntries": 23,
+    "stops": [
+      "stop",
+      "stop"
+    ],
+    "ms": 90854,
+    "calls": 10,
+    "tools": 16,
+    "toolErrors": 0,
+    "extra": [
+      "NOTES.md"
+    ],
+    "input": 10061,
+    "output": 4094,
+    "cacheRead": 63486,
+    "cacheWrite": 0,
+    "costUSD": 0.008194719999999999,
+    "totalTokens": 77641
+  },
+  "csl": {
+    "passed": 40,
+    "total": 41,
+    "failed": [
+      "external patch"
+    ],
+    "historyEntries": 25,
+    "stops": [
+      "stop",
+      "stop"
+    ],
+    "ms": 112095,
+    "calls": 13,
+    "tools": 21,
+    "toolErrors": 1,
+    "extra": [
+      "SKILL.md",
+      "operations.md",
+      "task-target-presentation.md"
+    ],
+    "input": 17045,
+    "output": 5138,
+    "cacheRead": 142454,
+    "cacheWrite": 0,
+    "costUSD": 0.01242368,
+    "totalTokens": 164637
+  }
+}

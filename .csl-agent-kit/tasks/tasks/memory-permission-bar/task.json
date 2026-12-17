@@ -1,0 +1,156 @@
+{
+  "schema": "task/v2",
+  "id": "memory-permission-bar",
+  "title": "提案列表下方的记忆审批栏",
+  "version": 18,
+  "updatedAt": "2026-12-17T05:13:10.516Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T05:06:21.922Z",
+  "scope": "Pi 会话面板和待审批记忆操作",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在提案列表下方显示待审批提示，用户可查看依据、批准、拒绝或暂缓"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入待审提示和精确审批操作"
+    },
+    {
+      "id": "verify",
+      "description": "验证布局、数据和审批边界"
+    }
+  ],
+  "startedAt": "2026-12-17T05:06:21.990Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T05:06:22.096Z",
+      "result": "面板增加审批栏、命令、详情和明确确认。",
+      "finishedAt": "2026-12-17T05:09:09.517Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T05:09:09.632Z",
+      "result": "TS 5.9.3 和 JS 语法检查、面板渲染及真实 Rex 只读预览。",
+      "finishedAt": "2026-12-17T05:09:09.741Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 已纳入 approved 的未完成写入，检查其仅允许重试保存并再次核验状态、摘要，拒绝操作不可用。TS 5.9.3 与 JS 语法检查通过，面板预览和 Rex 只读详情已核验，未实际审批。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "created"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/bridge.js",
+      "change": "modified"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T05:10:16.650Z",
+      "kind": "review",
+      "text": "确认 TR-1：approved 写入未完成时应在权限栏保留明确重试入口，禁止再次拒绝。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:13:10.120Z",
+      "kind": "review",
+      "text": "复核 TR-1 已解决，approved 可确认重试且不允许拒绝。独立复审无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "d4e69da5-5fef-427b-ad4d-5105c0898a5c",
+      "snapshot": "snapshot:memory-permission-bar:60156a1f47e1b562c17d90b677f42ead03e6d3b19a97238be439bd769d1bde53",
+      "outcome": "findings",
+      "archiveHash": "f1a91a34a0f0339cda41a54a246ece33a34554f4aa6c1c103f5f99e5eb90ca4b"
+    },
+    {
+      "runId": "fa8fbca2-32ce-4ee4-89c2-1308fc7c56ff",
+      "snapshot": "snapshot:memory-permission-bar:8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83",
+      "outcome": "no blocking findings",
+      "archiveHash": "9a780386d2cd675015ace5f20a5e17518a3138726103cd6c9ff7abb7379b21ac"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "记忆授权交互与重试",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "f80c51764ecf3327814ae06c941ea478659ddb25c006e3d4df737a190b6e700f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "5decac9ba68f80849f61b8c15d646b90e8c39f436da56dd074697f785bc877ab",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "a1ec4308af225ebaf3d43edddc090119b8e05be776ba3ffc3d11b335cd83a704",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83",
+    "snapshot": "snapshot:memory-permission-bar:8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83",
+    "extra": [
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd"
+      },
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "adbd9795a9b5d1e4a43cb3852ac6161672c82938ae20ad137892665b475944d2"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 TypeScript 和 JS 语法检查通过，Rex 预览暂缓前后均为 1 条待处理。未实操审批、运行项目测试或在活动终端重载。",
+    "at": "2026-12-17T05:13:10.314Z"
+  },
+  "completedAt": "2026-12-17T05:13:10.516Z"
+}

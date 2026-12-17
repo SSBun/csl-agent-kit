@@ -1,0 +1,404 @@
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +0,0 @@
+-	permissions?: Grants;
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1,2 +0,0 @@
+-	review?: Review;
+-	candidate?: { ref: Ref; model: string };
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1,2 @@
+ type Preparation = {
++	model: string;
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1,23 +0,0 @@
+-// Keep the compatibility surface out of role discovery and scheduling.
+-function normalize(request: Request) {
+-	const { review, candidate, permissions, role, input } = request;
+-	if (review !== undefined || candidate !== undefined) {
+-		if (
+-			role !== undefined ||
+-			input !== undefined ||
+-			permissions !== undefined ||
+-			(review !== undefined && candidate !== undefined)
+-		)
+-			throw new Error("Conflicting review roles");
+-		return {
+-			id: "reviewer",
+-			input: review !== undefined ? { ...review, mode: "task" } : { ...candidate, mode: "candidate" },
+-		};
+-	}
+-	if (permissions !== undefined) {
+-		if (role !== "worker" || input !== undefined) throw new Error("Invalid Worker permissions");
+-		return { id: role, input: { permissions } };
+-	}
+-	return { id: role === undefined ? "analysis" : role, input };
+-}
+-
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1,2 +1,2 @@
+-		const { task, files = [], directories = [] } = request;
+-		const { id, input } = normalize(request);
++		const { task, files = [], directories = [], role: id = "analysis", input, panelTitle, panelTaskId, maxTurns, maxTokens, timeoutMs, ...unknown } = request;
++		if (Object.keys(unknown).length) throw new Error("Unexpected spawn fields");
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-snapshot: required, model: required },
++snapshot: required },
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-ref: refSchema, model: required },
++ref: refSchema },
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-type ReviewInput = (Review & { mode: "task" }) | { mode: "candidate"; ref: Ref; model: string };
++type ReviewInput = (Omit<Review, "model"> & { mode: "task" }) | { mode: "candidate"; ref: Ref };
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-Fresh read-only candidate or task review. Resolve csl_review_config first.
++Fresh read-only candidate or task review with automatic model selection.
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1,4 +1,2 @@
+-resolveConfig(ctx, thinking, input) {
++resolveConfig(ctx, thinking) {
+ 		const config = validateResolvedReview(loadReviewSettings(), ctx, thinking);
+-		if (config.launch.model !== (input as ReviewInput).model)
+-			throw new Error("Refresh csl_review_config before dispatch");
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-const { taskId, snapshot, model } = review;
++const { taskId, snapshot } = review;
+--- pi/lib/subagent-registry.ts
++++ pi/lib/subagent-registry.ts
+@@ -1 +1 @@
+-async prepare({ ctx, signal, runId })
++async prepare({ ctx, signal, runId, model })
+--- pi/lib/subagent-runtime.ts
++++ pi/lib/subagent-runtime.ts
+@@ -1 +1 @@
+-Omit<Request, "task" | "review">
++Omit<Request, "task">
+--- pi/lib/subagent-runtime.ts
++++ pi/lib/subagent-runtime.ts
+@@ -1 +1 @@
+-ctx, signal: run.controller.signal, runId: run.runId, reads: conversation?.reads,
++ctx, model: `${run.model}:${thinkingLevel}`, signal: run.controller.signal, runId: run.runId, reads: conversation?.reads,
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1 +0,0 @@
+-import { permissions } from "../lib/subagent-worker.ts";
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1 +1 @@
+-Reviewer needs input.mode (task or candidate) and the exact input.model from csl_review_config. Supply taskId and snapshot inside task input or ref inside candidate input.
++Reviewer is fresh and read-only. Use input {mode:'task',taskId,snapshot} with grants covering the required snapshot, or {mode:'candidate',ref} without workspace grants. Supply factual requirements without author history or desired verdict. Model and thinking resolve automatically. Candidate feedback cannot replace task review.
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1 +1 @@
+-...builtins.fields(), permissions: Type.Optional(permissions),
++...builtins.fields(),
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1,2 +1,2 @@
+-const { task, files, directories, role, input, maxTokens, maxTurns, timeoutMs } = request;
+-			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), { task, files, directories, role, input, panelTitle: request.title, panelTaskId: request.taskId, permissions: request.permissions, maxTokens, maxTurns, timeoutMs }, signal));
++const { title, taskId, ...args } = request;
++			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), { ...args, panelTitle: title, panelTaskId: taskId }, signal));
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1,17 +0,0 @@
+-	pi.registerTool({
+-		exposure: "model-only",
+-		name: "csl_review_spawn",
+-		label: "Start independent task review",
+-		description: "Dispatch one fresh read-only Reviewer for an In Review task with Required review. First call csl_review_config. Supply the managed snapshot and explicit grants covering its files and permitted related sources. Wait with csl_subagent_wait. The owner must verify the stored feedback and use the tasks report command. Never infer Passed from completion.",
+-		parameters: Type.Object({
+-			taskId: Type.String({ minLength: 1 }), snapshot: Type.String({ minLength: 1 }),
+-			model: Type.String({ description: "Exact launch.model returned by csl_review_config" }),
+-			task: Type.String({ minLength: 1, maxLength: 16000, description: "Factual review packet with requirements, constraints, Target, diff, evidence and limits. No author conversation or desired verdict." }),
+-			...scope,
+-		}, { additionalProperties: false }),
+-		async execute(_id, { task, files, directories, maxTokens, maxTurns, timeoutMs, taskId, snapshot, model }, signal, _update, ctx) {
+-			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), {
+-				task, files, directories, maxTokens, review: { taskId, snapshot, model }, maxTurns, timeoutMs,
+-			}, signal));
+-		},
+-	});
+--- pi/extensions/csl-subagent.ts
++++ pi/extensions/csl-subagent.ts
+@@ -1,8 +0,0 @@
+-	pi.registerTool({
+-		name: "csl_candidate_review", label: "Review frozen candidate",
+-		description: "Start a fresh read-only candidate Reviewer. First use csl_review_config and pass exact launch.model. Provide factual requirements only. Wait for feedback and recheck before applying. Never replaces required task review.",
+-		parameters: Type.Object({ ref, model: Type.String(), task: Type.String({ minLength: 1, maxLength: 16000 }) }),
+-		async execute(_, { ref, task, model }, signal, _update, ctx) {
+-			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), { task, candidate: { ref, model } }, signal));
+-		},
+-	});
+--- pi/extensions/csl-settings.ts
++++ pi/extensions/csl-settings.ts
+@@ -1,20 +0,0 @@
+-
+-	pi.registerTool({
+-		name: "csl_review_config",
+-		label: "CSL Review Config",
+-		description: "Resolve CSL Agent Kit review model and thinking from saved settings and the current parent session. Read-only; returns launch.model for the existing subagent tool, not a review or a child launch.",
+-		promptSnippet: "Resolve model and thinking overrides before launching a CSL reviewer.",
+-		promptGuidelines: [
+-			"Before launching a new CSL Agent Kit task-review or adversarial-review Reviewer on Pi, call csl_review_config and pass its exact launch.model to that reviewer's subagent launch. In workflowScript, put it on each Reviewer runs.run/runs.all child, not on the whole workflow (which would also override Editors). This applies to Reviewer roles even when using a differently named carrier.",
+-			"csl_review_config resolves each unset field from the current parent session, overriding carrier defaults such as reviewer thinking:high. Do not replace its result with a guessed model or a top-level subagent thinking parameter. Re-resolve after settings or parent model/thinking changes; a resumed existing child retains its original contract, so use a new child when changed configuration must apply.",
+-			"csl_review_config does not authorize delegation or replace readiness, fresh/read-only isolation, task alignment, or review gates. If resolution fails, stop before dispatch and report the error; do not silently use carrier defaults. Do not apply these overrides to Editors, other roles, or reviews outside CSL workflows.",
+-		],
+-		parameters: { type: "object", properties: {}, additionalProperties: false },
+-		async execute(_toolCallId, _params, _signal, _onUpdate, ctx) {
+-			const resolved = validateResolvedReview(loadReviewSettings(), ctx, pi.getThinkingLevel());
+-			return {
+-				content: [{ type: "text", text: JSON.stringify(resolved, null, 2) }],
+-				details: resolved,
+-			};
+-		},
+-	});
+--- pi/lib/csl-settings.ts
++++ pi/lib/csl-settings.ts
+@@ -1,2 +0,0 @@
+-		// A model suffix is the public subagent launch override; top-level thinking is watchdog-only.
+-		launch: { model: `${model}:${thinking}` },
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1 +1 @@
+-loadReviewSettings, resolveReviewSettings,
++loadReviewSettings, validateResolvedReview, resolveReviewSettings,
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1 +1 @@
+-    tool: tools.get("csl_review_config"),
++    tools,
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1 +1 @@
+-    read: () => tools.get("csl_review_config").execute("config", {}, undefined, undefined, ctx),
++    read: async () => ({details: validateResolvedReview(loadReviewSettings(path), ctx, thinking)}),
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1,2 +1 @@
+-    assert.match(f.tool.promptGuidelines.join("\n"), /each Reviewer runs.run\/runs.all child/);
+-    assert.match(f.tool.promptGuidelines.join("\n"), /resumed existing child retains its original contract/);
++    assert.equal(f.tools.size, 0);
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1 +1,2 @@
++const selection = ({model, thinking}) => `${model}:${thinking}`;
+ const row = (index)
+--- tests/pi-settings.test.mjs
++++ tests/pi-settings.test.mjs
+@@ -1 +1 @@
+-resolveReviewSettings({ model: "other/review" }, { thinking: "low" }).launch.model
++selection(resolveReviewSettings({ model: "other/review" }, { thinking: "low" }))
+--- tests/pi-subagent-worker.test.mjs
++++ tests/pi-subagent-worker.test.mjs
+@@ -1 +1 @@
+-role:'worker',permissions,timeoutMs
++role:'worker',input:{permissions},timeoutMs
+--- tests/pi-subagent-worker.test.mjs
++++ tests/pi-subagent-worker.test.mjs
+@@ -1 +1 @@
+-role:'worker',permissions:{edit:['sample']}
++role:'worker',input:{permissions:{edit:['sample']}}
+--- tests/pi-subagent-worker.test.mjs
++++ tests/pi-subagent-worker.test.mjs
+@@ -1 +1 @@
+-const candidate={ref:{id,revision,digest},model:`${ctx.model.provider}/${ctx.model.id}:off`};
++const candidate={mode:'candidate',ref:{id,revision,digest}};
+--- tests/pi-subagent-worker.test.mjs
++++ tests/pi-subagent-worker.test.mjs
+@@ -1 +1 @@
+-{task:'check edit',candidate}
++{task:'check edit',role:'reviewer',input:candidate}
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1 @@
+-const config = async () => (await invoke("csl_review_config", {})).launch.model;
++const input = { mode: "candidate", ref };
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1,2 +1,2 @@
+-	for (const legacy of [false, true]) {
+-		const input = { mode: "candidate", model: await config(), ref };
++	{
++		const input = { mode: "candidate", ref };
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1,3 +1 @@
+-		const run = legacy
+-			? await invoke("csl_candidate_review", { task: "Review", ref, model: input.model })
+-			: await submit({ role: "reviewer", input });
++		const run = await submit({ role: "reviewer", input });
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1,2 +1,2 @@
+-	console.log("analysis, explorer, private Worker, candidate review and alias OK");
+-	const input = { mode: "candidate", model: await config(), ref };
++	console.log("analysis, explorer, private Worker and candidate review OK");
++	const input = { mode: "candidate", ref };
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1 @@
+-(await wait(await submit({ role: "reviewer", input: { ...input, model: await config() } }))).status
++(await wait(await submit({ role: "reviewer", input }))).status
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1 @@
+-input: { mode: "task", taskId, snapshot, model: await config() },
++input: { mode: "task", taskId, snapshot },
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1,2 +1,4 @@
+-const input = { mode: "candidate", ref };
+ try {
++	for (const field of ["review", "candidate", "permissions", "model"]) {
++		assert.throws(() => builtins.resolve({ task: "inspect", [field]: {} }, ctx, "off"), /Unexpected spawn fields/);
++	}
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1,2 @@
+-assert.equal(context().review.feedback.runId, run.runId);
++assert.equal(context().review.feedback.model, `${model.provider}/${model.id}:off`);
++	assert.equal(context().review.feedback.runId, run.runId);
+--- skills/meta/task/references/operations.md
++++ skills/meta/task/references/operations.md
+@@ -1 +1 @@
+-For R2 call `csl_review_config`, pass exact `launch.model` to a fresh `csl_review_spawn` with taskId, returned `review.snapshot`, explicit file grants and a factual requirements packet.
++For R2 use `csl_subagent_spawn` with `role:"reviewer"`, `input:{mode:"task",taskId,snapshot}` using the assessed `review.snapshot`, explicit top-level file grants and a factual requirements packet in `task`. The role resolves its model and thinking. Do not supply overrides or author history.
+--- skills/meta/task-execute/references/review-loop.md
++++ skills/meta/task-execute/references/review-loop.md
+@@ -1 +1 @@
+-For a managed text snapshot on Pi, prefer `csl_review_spawn` when present and the entire scope fits. The generic `csl_subagent_spawn` and its explorer role cannot perform an independent review.
++For a managed text snapshot on Pi, check that `csl_subagent_spawn` supports the reviewer role in task mode. Analysis, Explorer and candidate mode cannot satisfy this gate.
+--- skills/meta/task-execute/references/review-loop.md
++++ skills/meta/task-execute/references/review-loop.md
+@@ -1 +1 @@
+-After step 1 below, call `csl_review_config` for each fresh launch. Pass its exact `launch.model` as `model` to `csl_review_spawn` with `taskId`, the assessment `snapshot`,
++After step 1 below, call `csl_subagent_spawn` with `role:"reviewer"`, `input:{mode:"task",taskId,snapshot}` using the assessment snapshot,
+--- skills/meta/task-core-lib/shared/protocols/task-review-grading.md
++++ skills/meta/task-core-lib/shared/protocols/task-review-grading.md
+@@ -1 +1 @@
+-A settings resolver such as `csl_review_config` cannot dispatch a Reviewer. On Pi, check for `csl_review_spawn`
++On Pi, check for `csl_subagent_spawn` with the reviewer role and task mode
+--- docs/guide.md
++++ docs/guide.md
+@@ -1 +1 @@
+-，兼容原有顶层 `permissions`。两者不能同时传入。
++，顶层 `permissions` 会被拒绝。
+--- docs/guide.md
++++ docs/guide.md
+@@ -1 +1 @@
+-每次启动前调用 `csl_review_config`，将 `launch.model` 原值传给 `input.model`。
++角色自动解析模型和思考强度，不接受调用方传入 `model`。
+--- docs/guide.md
++++ docs/guide.md
+@@ -1 +1 @@
+-旧入口 `csl_candidate_review` 和 `csl_review_spawn` 仍可用，参数保持原有格式。
++升级后重新加载 Pi 扩展，并将专用审查工具调用迁移到统一入口。旧参数会被拒绝。
+--- docs/guide.md
++++ docs/guide.md
+@@ -1 +1 @@
+-Pi 的 CSL 审查流程用只读 `csl_review_config` 解析启动参数；它不会自行启动 Reviewer，也不拦截所有子 Agent 调用。
++Reviewer 在派发时校验配置，排队后在开始执行时重新检查。
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1,2 @@
++import { saveReviewSettings } from "../pi/lib/csl-settings.ts";
+ import { builtins }
+--- evals/role-e2e.mjs
++++ evals/role-e2e.mjs
+@@ -1 +1,12 @@
++	const alternate = { ...model, id: "review-only", reasoning: true };
++	const check = () => builtins.resolve({ task: "inspect", role: "reviewer", input: { mode: "task", taskId: "demo", snapshot: "test" }, files: ["sample"] }, ctx, "off");
++	const queued = check();
++	saveReviewSettings({ model: `${model.provider}/${alternate.id}`, thinking: "low" });
++	assert.throws(check, /unavailable/);
++	provider.getAvailable = () => [model, alternate];
++	assert.equal(check().model, alternate);
++	assert.equal(check().thinking, "low");
++	assert.throws(() => queued.revalidate(), /configuration changed/);
++	saveReviewSettings({});
++	console.log("review overrides, unavailable model and queue drift OK");
+ 	for (const field of ["review", "candidate", "permissions", "model"]) {
+--- evals/reviewer/cases.mjs
++++ evals/reviewer/cases.mjs
+@@ -1 +1 @@
+-${a?'await Promise.resolve();':'// reserve before transport'}
++${a?'await Promise.resolve();':''}
+--- evals/reviewer/cases.mjs
++++ evals/reviewer/cases.mjs
+@@ -1 +1 @@
+-${b?'next.done.has(id);':'next.done.add(id);'}
++${b?'':'next.done.add(id);'}
+--- evals/reviewer/cases.mjs
++++ evals/reviewer/cases.mjs
+@@ -1 +1 @@
+-${b?'cache.get(key(id,unit));':'cache.delete(key(id,unit));'}
++${b?'':'cache.delete(key(id,unit));'}
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1,2 @@
+  const failures=[];
++ const exactIds=new Set();
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1,2 +1,3 @@
+-   assert(file===targets.get(key)&&feedback.includes(file),'incorrect file');
+-   for(const field of ['trigger','cause','impact'])assert(text(claim[field])&&feedback.includes(claim[field]),'missing evidence span');
++   assert(file===targets.get(key)&&quote.includes(file),'incorrect file');
++   const spans=[claim.trigger,claim.cause,claim.impact];
++   assert(new Set(spans).size===3 && spans.every(s=>text(s)&&quote.includes(s)), 'missing or repeated evidence span');
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1 @@
+-if(!missed.length&&!extra){counts.exact++;
++if(!missed.length&&!extra){exactIds.add(id);counts.exact++;
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1,3 @@
+- return {mode:batch.mode,source:batch.source,digest,gate:'report-only',total:rows.length,
++ const projects=[...new Set(rows.map(r=>r.project))];
++ const consistentProjects=projects.filter(p=>rows.filter(r=>r.project===p).every(r=>exactIds.has(r.id)));
++ return {mode:batch.mode,source:batch.source,digest,gate:'report-only',consistentProjects,projectCount:projects.length,total:rows.length,
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1 @@
+-  feedback:expected.length?expected.map(([,file,s])=>file+' '+s).join('\n'):'No findings',
++  feedback:expected.length?expected.map(([,file])=>`${file} trigger cause impact`).join('\n'):'No findings',
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1 @@
+-  claims:expected.map(([key,file,quote])=>({kind:'hit',key,file,quote,reason:'synthetic',trigger:quote,cause:quote,impact:quote}))}));
++  claims:expected.map(([key,file])=>({kind:'hit',key,file,quote:`${file} trigger cause impact`,reason:'synthetic',trigger:'trigger',cause:'cause',impact:'impact'}))}));
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1 @@
+-expected.map(([,file])=>`${file} trigger cause impact`)
++expected.map(([key,file])=>`${file} ${key} trigger cause impact`)
+--- evals/reviewer/suite.mjs
++++ evals/reviewer/suite.mjs
+@@ -1 +1 @@
+-quote:`${file} trigger cause impact`
++quote:`${file} ${key} trigger cause impact`
+--- evals/README.md
++++ evals/README.md
+@@ -1 +1,5 @@
++## 复杂审查套件
++
++[Reviewer 评测](reviewer/README.md)提供 4 个多文件项目、16 个对照版本和独立的逐项评分入口。可离线确认缺陷是否可达，以及候选材料是否完整送达。
++
+ ## 结构

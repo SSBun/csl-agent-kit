@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-current-memory-library",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 精简信息并增加当前记忆库",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移除截图标出的高级筛选、记忆索引、工作区Agents及历史/手工提案页面区块。"
+    },
+    {
+      "id": "t2",
+      "description": "提供记忆库入口，可按用户或项目浏览当前有效记忆并查看完整正文。"
+    },
+    {
+      "id": "t3",
+      "description": "保留记忆变更记录、顶部作用域筛选、服务状态及待处理队列，不删除实际记忆或审计数据。"
+    }
+  ],
+  "scope": "用户已确认移除截图标记的四个区块并增加当前记忆浏览。只调整Dashboard呈现及增加已授权只读列表接口；保留后端索引/Agent/提案数据和CLI能力，不编辑或删除实际记忆。当前有效条目沿用store语义，即exists且非deleted，不宣称知识语义永远正确。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-current-memory-library.md",
+    "sha256": "9998b10fa12f8082c6fc0d3eb08d961f1f4938682cbd15a6270ff0200516e542",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 17:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 增加当前记忆库列表，按用户/项目作用域聚合、过滤墓碑、排序后分页。\n2. 默认展示记忆库，保留变更记录切换入口，共用顶部范围筛选。\n3. 点击条目通过已有read接口读取最新完整正文与来源，只读单栏呈现；差异查看仍保留原模式。\n4. 去除四个多余面板及其请求/回调，在空闲时加载接口并验证真实页面。",
+    "result": "- T1: 真实DOM中高级筛选/索引/Agents/提案面板已不存在，浏览器不再请求index或proposals；后端数据及CLI能力未删除。\n- T2: 真实库总数223与已知roots的active集合一致、排除3条deleted；user1条、指定项目55条分页正确，正文/标题与最新read一致，来源保留；实际墓碑拒绝作为当前正文打开，未授权接口401。\n- T3: 实际Chrome验证切回变更记录后摘要和双栏恢复，顶部scope、服务状态和jobs仍可用；空闲重启端口55815及token保持，未执行记忆写入或数据删除。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终语法及git diff检查通过，截图和源码快照绑定当前内容；真实服务已加载接口，空闲重启端口及凭据稳定。task_focus异常已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

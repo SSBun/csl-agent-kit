@@ -1,16 +1,12 @@
 const assert = require("node:assert/strict");
-const { spawn, spawnSync } = require("node:child_process");
-const { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } = require("node:fs");
+const { spawnSync } = require("node:child_process");
+const { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 const cli = path.join(root, "bin/csl-agent-kit.js");
-const {
-  buildInstallChoices,
-  loadInstallSelection,
-} = require(cli);
 const { loadSops } = require(path.join(root, "skills", "meta", "agent-sops", "scripts", "sop-candidates.js"));
 
 function discoverProjectOwnedSkills(directory, relative = "skills") {
@@ -83,172 +79,32 @@ test("top-level help reports version and updates without advertising agent-hooks
   }
 });
 
-function createFakeCodex(directory) {
-  const bin = path.join(directory, "bin");
-  const executable = path.join(bin, "codex");
-  mkdirSync(bin, { recursive: true });
-  writeFileSync(executable, `#!/bin/sh
-if [ "$1" = "--version" ]; then exit 0; fi
-if [ "$WAIT_FOR_PROGRESS" = "1" ] && [ "$1" = "plugin" ] && [ "$2" = "marketplace" ] && [ "$3" = "add" ]; then
-  attempts=0
-  while [ ! -f "$PROGRESS_RELEASE" ] && [ "$attempts" -lt 5 ]; do
-    sleep 1
-    attempts=$((attempts + 1))
-  done
-  [ -f "$PROGRESS_RELEASE" ] || exit 8
-fi
-if [ "$FAIL_PLUGIN_ADD" = "1" ] && [ "$1" = "plugin" ] && [ "$2" = "add" ]; then
-  echo "plugin add failed" >&2
-  exit 9
-fi
-exit 0
-`);
-  chmodSync(executable, 0o755);
-  return bin;
-}
+test("the Pi installer rejects retired targets even with --all", () => {
+  for (const target of ["cursor", "codex-plugin", "claude-code", ""]) {
+    assert.equal(run(["install", "--all", "--dry-run", `--target=${target}`]).status, 2);
+  }
+});
 
-test("default install output streams colorful details and summarizes integrations", () => {
-  const result = run(["install", "--yes", "--dry-run"], { NO_COLOR: undefined });
-
+test("default dry run only installs Pi", () => {
+  const result = run(["install", "--dry-run", "--json"]);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /\u001b\[32m✓\u001b\[0m/);
-  assert.match(stripAnsi(result.stdout), /CSL Agent Kit · install preview/);
-  const plain = stripAnsi(result.stdout);
-  assert.match(plain, /→ Codex plugin/);
-  assert.equal(plain.includes(`↳ codex plugin marketplace add ${root} --json (dry run)`), true);
-  assert.match(plain, /✓ Codex plugin\s+8 commands planned/);
-  assert.doesNotMatch(plain, /Cursor local plugin/);
-  assert.doesNotMatch(plain, /Default agent instructions/);
-  assert.doesNotMatch(plain, /Codex skills symlinks/);
-  assert.doesNotMatch(plain, /Repo-local \.agents\/skills links/);
-  assert.doesNotMatch(plain, /\.agents\/skills\/analyze-project/);
+  assert.deepEqual(JSON.parse(result.stdout).results, [{target: "pi", ok: true, changes: [{action: "command", command: `pi install ${root}`, dryRun: true}]}]);
 });
 
-test("Codex plugin install migrates legacy identities", () => {
-  const result = run(["install", "--target", "codex-plugin", "--dry-run", "--json"]);
-
-  assert.equal(result.status, 0, result.stderr);
-  const commands = JSON.parse(result.stdout).results[0].changes
-    .filter((change) => change.action === "command")
-    .map((change) => change.command);
-  assert.deepEqual(commands, [
-    "codex plugin remove csl-agent-kit@csl-agent-market --json",
-    "codex plugin remove csl@CSL --json",
-    "codex plugin remove csl@csl --json",
-    "codex plugin marketplace remove csl-agent-market --json",
-    "codex plugin marketplace remove CSL --json",
-    "codex plugin marketplace remove csl --json",
-    `codex plugin marketplace add ${root} --json`,
-    "codex plugin add csl-agent-kit@csl-agent-market --json",
-  ]);
-});
-
-test("verbose install output includes underlying paths", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-codex-cleanup-"));
-  const home = path.join(directory, "home");
-  const legacySkills = path.join(home, ".agents", "skills");
-  mkdirSync(legacySkills, { recursive: true });
-  symlinkSync(path.join(root, "skills", "analyze-project"), path.join(legacySkills, "analyze-project"));
-  const result = run(["install", "--yes", "--dry-run", "--verbose"], { HOME: home });
-
-  try {
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Codex plugin/);
-    assert.match(result.stdout, /remove .*\.agents\/skills\/analyze-project → .*skills\/analyze-project \(dry run\)/);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("default install output reaches the caller before a command finishes", async () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-install-progress-"));
-  const home = path.join(directory, "home");
-  const release = path.join(directory, "release");
-  const fakeBin = createFakeCodex(directory);
-  mkdirSync(home, { recursive: true });
-
-  const child = spawn(process.execPath, [
-    cli,
-    "install",
-    "--target",
-    "codex-plugin",
-    "--no-color",
-  ], {
-    cwd: root,
-    env: {
-      ...process.env,
-      HOME: home,
-      PATH: `${fakeBin}${path.delimiter}${process.env.PATH || ""}`,
-      PROGRESS_RELEASE: release,
-      WAIT_FOR_PROGRESS: "1",
-    },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  let stdout = "";
-  let stderr = "";
-  let released = false;
-  child.stdout.on("data", (chunk) => {
-    stdout += chunk;
-    if (!released && stdout.includes(`↳ codex plugin marketplace add ${root} --json`)) {
-      released = true;
-      writeFileSync(release, "");
-    }
-  });
-  child.stderr.on("data", (chunk) => {
-    stderr += chunk;
-  });
-
-  try {
-    const status = await new Promise((resolve, reject) => {
-      child.on("error", reject);
-      child.on("close", resolve);
-    });
-    assert.equal(status, 0, stderr);
-    assert.equal(released, true, stdout);
-    assert.match(stdout, /Done · 1\/1 integrations ready/);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("Codex plugin exports root skills and declares shared and lifecycle hook manifests", () => {
-  const manifest = JSON.parse(readFileSync(path.join(root, ".codex-plugin", "plugin.json"), "utf8"));
-  const marketplace = JSON.parse(readFileSync(path.join(root, ".agents", "plugins", "marketplace.json"), "utf8"));
-  const hooks = JSON.parse(readFileSync(path.join(root, "hooks", "hooks.json"), "utf8"));
-  const commands = Object.values(hooks.hooks).flatMap((entries) => entries)
-    .flatMap((entry) => entry.hooks || [])
-    .map((hook) => hook.command || "");
-
-  assert.equal(manifest.skills, "./skills/");
-  assert.deepEqual(manifest.hooks, ["./hooks/hooks.json", "./hooks/codex-lifecycle.json"]);
-  for (const hookPath of manifest.hooks) {
-    const config = JSON.parse(readFileSync(path.join(root, hookPath), "utf8"));
-    assert.equal(typeof config.hooks, "object");
-    assert.notEqual(config.hooks, null);
-    assert.equal(Array.isArray(config.hooks), false);
-    assert.ok(Object.keys(config.hooks).length > 0);
-  }
-  assert.equal(marketplace.plugins[0].source.path, "./");
-  assert.equal(commands.some((command) => command.includes("PLUGIN_ROOT")), true);
-  assert.equal(commands.some((command) => command.includes("CLAUDE_PLUGIN_ROOT")), true);
-  assert.equal(commands.some((command) => command.includes(".agents/skills")), false);
-  assert.equal(existsSync(path.join(root, ".codex-plugin", "hooks", "hooks.json")), false);
-});
-
-test("Claude plugin exports every project-owned leaf skill", () => {
-  const manifest = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "plugin.json"), "utf8"));
+test("Pi package exports every project-owned leaf skill", () => {
+  const manifest = require("../package.json").pi;
   const expected = discoverProjectOwnedSkills(path.join(root, "skills")).sort();
 
   assert.deepEqual([...manifest.skills].sort(), expected);
 });
 
 test("does not ship retired skills", () => {
-  const manifest = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "plugin.json"), "utf8"));
+  const manifest = require("../package.json").pi;
 
   assert.equal(existsSync(path.join(root, "skills", "deep-explore")), false);
   assert.equal(manifest.skills.includes("./skills/deep-explore"), false);
   assert.equal(existsSync(path.join(root, "skills", "dev", "analyze-project")), false);
-  assert.equal(existsSync(path.join(root, "deprecated", "analyze-project", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(root, "deprecated", "analyze-project", "SKILL.md")), false);
   assert.equal(manifest.skills.includes("./skills/dev/analyze-project"), false);
 });
 
@@ -362,43 +218,6 @@ test("task-review pairs owner self-check with isolated omission review", () => {
   assert.match(workflow, /Do not defend the author, assume the author is wrong, or fill a finding quota/);
 });
 
-test("root hook commands execute bundled resources from plugin root variables", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-hook-root-"));
-  const pluginRoot = path.join(directory, "plugin");
-  const claudePluginRoot = path.join(directory, "claude-plugin");
-  const hookManifest = JSON.parse(readFileSync(path.join(root, "hooks", "hooks.json"), "utf8")).hooks;
-  const hooks = hookManifest.SessionStart.flatMap((entry) => entry.hooks);
-  const postCompactHooks = hookManifest.PostCompact.flatMap((entry) => entry.hooks);
-  const hook = hooks.find(({ command }) => command.includes("sop-summaries.sh")).command;
-  assert.ok(hookManifest.SessionStart.some(({ matcher }) => matcher.split("|").includes("compact")));
-  assert.equal([...hooks, ...postCompactHooks].some(({ command }) => command.includes("csl-agent-kit-contract.md")), false);
-  assert.ok(hooks.some(({ command }) => command.includes("skills/meta/agent-hooks/scripts/agent-hooks.js")));
-  try {
-    for (const [fakeRoot, output] of [[pluginRoot, "plugin-root"], [claudePluginRoot, "claude-plugin-root"]]) {
-      const script = path.join(fakeRoot, "skills", "meta", "agent-sops", "scripts", "sop-summaries.sh");
-      mkdirSync(path.dirname(script), { recursive: true });
-      writeFileSync(script, `#!/bin/sh\nprintf '%s\\n' '${output}'\n`);
-      chmodSync(script, 0o755);
-    }
-
-    const pluginResult = spawnSync("/bin/sh", ["-c", hook], {
-      encoding: "utf8",
-      env: { ...process.env, HOME: path.join(directory, "home"), PLUGIN_ROOT: pluginRoot, CLAUDE_PLUGIN_ROOT: claudePluginRoot },
-    });
-    assert.equal(pluginResult.status, 0, pluginResult.stderr);
-    assert.equal(pluginResult.stdout.trim(), "plugin-root");
-
-    const claudeResult = spawnSync("/bin/sh", ["-c", hook], {
-      encoding: "utf8",
-      env: { ...process.env, HOME: path.join(directory, "home"), PLUGIN_ROOT: "", CLAUDE_PLUGIN_ROOT: claudePluginRoot },
-    });
-    assert.equal(claudeResult.status, 0, claudeResult.stderr);
-    assert.equal(claudeResult.stdout.trim(), "claude-plugin-root");
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
 test("project SOPs override user and built-in SOPs in routing and summaries", () => {
   const directory = mkdtempSync(path.join(tmpdir(), "csl-project-sops-"));
   const workspace = path.join(directory, "workspace");
@@ -485,246 +304,8 @@ test("JSON output remains valid and color-free when --color is passed", () => {
   assert.equal(result.status, 0, result.stderr);
   const payload = JSON.parse(result.stdout);
   assert.equal(payload.ok, true);
-  assert.deepEqual(payload.results.map((item) => item.target), ["codex-plugin"]);
+  assert.deepEqual(payload.results.map((item) => item.target), ["pi"]);
   assert.doesNotMatch(result.stdout, /\u001b\[/);
-});
-
-test("obsolete super-agent selections retain only current install targets", () => {
-  const dataDir = mkdtempSync(path.join(tmpdir(), "csl-install-selection-"));
-  const selectionFile = path.join(dataDir, "install-selection.json");
-  try {
-    writeFileSync(selectionFile, `${JSON.stringify({ version: 1, selectedTargets: ["codex-plugin", "pi", "super-agent"] })}\n`);
-
-    assert.deepEqual(loadInstallSelection(selectionFile), ["codex-plugin", "pi"]);
-    assert.deepEqual(
-      buildInstallChoices(loadInstallSelection(selectionFile))
-        .filter((choice) => choice.selected)
-        .map((choice) => choice.value),
-      ["codex-plugin", "pi"],
-    );
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-  }
-});
-
-test("invalid saved selection falls back to the Codex default checklist", () => {
-  const dataDir = mkdtempSync(path.join(tmpdir(), "csl-install-selection-"));
-  const selectionFile = path.join(dataDir, "install-selection.json");
-  try {
-    writeFileSync(selectionFile, "not json\n");
-
-    assert.equal(loadInstallSelection(selectionFile), null);
-    assert.deepEqual(
-      buildInstallChoices(loadInstallSelection(selectionFile))
-        .filter((choice) => choice.selected)
-        .map((choice) => choice.value),
-      ["codex-plugin"],
-    );
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-  }
-});
-
-test("repo-local skills links are not an install target", () => {
-  const result = run(["install", "--target", "repo-link", "--dry-run"]);
-
-  assert.equal(result.status, 2);
-  assert.match(result.stderr, /Unknown target: repo-link/);
-  assert.doesNotMatch(result.stderr, /Valid targets: .*repo-link/);
-});
-
-test("Codex skill symlinks are no longer an install target or help option", () => {
-  const result = run(["install", "--target", "codex-skills", "--dry-run"]);
-  const help = run(["install", "--help"]);
-
-  assert.equal(result.status, 2);
-  assert.match(result.stderr, /Unknown target: codex-skills/);
-  assert.doesNotMatch(result.stderr, /Valid targets: .*codex-skills/);
-  assert.equal(help.status, 0, help.stderr);
-  assert.match(help.stdout, /codex-plugin/);
-  assert.doesNotMatch(help.stdout, /codex-skills/);
-});
-
-test("an obsolete repo-local saved selection falls back to the Codex defaults", () => {
-  const dataDir = mkdtempSync(path.join(tmpdir(), "csl-install-selection-"));
-  const selectionFile = path.join(dataDir, "install-selection.json");
-  try {
-    writeFileSync(selectionFile, `${JSON.stringify({ version: 1, selectedTargets: ["repo-link"] })}\n`);
-
-    assert.equal(loadInstallSelection(selectionFile), null);
-    assert.deepEqual(
-      buildInstallChoices(loadInstallSelection(selectionFile))
-        .filter((choice) => choice.selected)
-        .map((choice) => choice.value),
-      ["codex-plugin"],
-    );
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-  }
-});
-
-test("an obsolete Codex skills selection retains the valid plugin target", () => {
-  const dataDir = mkdtempSync(path.join(tmpdir(), "csl-install-selection-"));
-  const selectionFile = path.join(dataDir, "install-selection.json");
-  try {
-    writeFileSync(selectionFile, `${JSON.stringify({ version: 1, selectedTargets: ["codex-skills", "codex-plugin"] })}\n`);
-
-    assert.deepEqual(loadInstallSelection(selectionFile), ["codex-plugin"]);
-    assert.deepEqual(
-      buildInstallChoices(loadInstallSelection(selectionFile))
-        .filter((choice) => choice.selected)
-        .map((choice) => choice.value),
-      ["codex-plugin"],
-    );
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-  }
-});
-
-test("Codex plugin cleanup dry-run reports owned links without mutating them", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-codex-cleanup-"));
-  const home = path.join(directory, "home");
-  const legacySkills = path.join(home, ".agents", "skills");
-  const owned = path.join(legacySkills, "analyze-project");
-  const stale = path.join(legacySkills, "removed-csl-skill");
-  mkdirSync(legacySkills, { recursive: true });
-  symlinkSync(path.join(root, "skills", "analyze-project"), owned);
-  symlinkSync(path.join(root, "skills", "removed-csl-skill"), stale);
-
-  try {
-    const result = run(["install", "--target", "codex-plugin", "--dry-run", "--json"], { HOME: home });
-    assert.equal(result.status, 0, result.stderr);
-    const changes = JSON.parse(result.stdout).results[0].changes;
-    assert.equal(changes.slice(0, 8).every((change) => change.action === "command"), true);
-    assert.deepEqual(changes.slice(8).map((change) => ({
-      action: change.action,
-      target: path.basename(change.target),
-      dryRun: change.dryRun,
-    })), [
-      { action: "remove", target: "analyze-project", dryRun: true },
-      { action: "remove", target: "removed-csl-skill", dryRun: true },
-    ]);
-    assert.equal(lstatSync(owned).isSymbolicLink(), true);
-    assert.equal(lstatSync(stale).isSymbolicLink(), true);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("Codex plugin cleanup does not traverse a symlinked legacy skills directory", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-codex-cleanup-"));
-  const home = path.join(directory, "home");
-  const agentsDir = path.join(home, ".agents");
-  const legacySkills = path.join(agentsDir, "skills");
-  const externalSkills = path.join(directory, "external-skills");
-  const child = path.join(externalSkills, "analyze-project");
-  mkdirSync(agentsDir, { recursive: true });
-  mkdirSync(externalSkills);
-  symlinkSync(path.join(root, "skills", "analyze-project"), child);
-  symlinkSync(externalSkills, legacySkills);
-
-  try {
-    const result = run(["install", "--target", "codex-plugin", "--dry-run", "--json"], { HOME: home });
-    assert.equal(result.status, 0, result.stderr);
-    assert.equal(JSON.parse(result.stdout).results[0].changes.some((change) => change.action === "remove"), false);
-    assert.equal(lstatSync(legacySkills).isSymbolicLink(), true);
-    assert.equal(lstatSync(child).isSymbolicLink(), true);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("Codex plugin cleanup removes only owned links and is idempotent", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-codex-cleanup-"));
-  const home = path.join(directory, "home");
-  const legacySkills = path.join(home, ".agents", "skills");
-  const owned = path.join(legacySkills, "analyze-project");
-  const resolvedOwned = path.join(legacySkills, "repo-map");
-  const stale = path.join(legacySkills, "removed-csl-skill");
-  const regular = path.join(legacySkills, "tips");
-  const external = path.join(legacySkills, "release");
-  const brokenExternal = path.join(legacySkills, "broken-external");
-  const externalSource = path.join(directory, "external-release");
-  const ownedAlias = path.join(directory, "repo-map-alias");
-  const bin = createFakeCodex(directory);
-  mkdirSync(legacySkills, { recursive: true });
-  mkdirSync(regular);
-  mkdirSync(externalSource);
-  symlinkSync(path.join(root, "skills", "analyze-project"), owned);
-  symlinkSync(path.join(root, "skills", "removed-csl-skill"), stale);
-  symlinkSync(path.join(root, "skills", "dev", "repo-map"), ownedAlias);
-  symlinkSync(ownedAlias, resolvedOwned);
-  symlinkSync(externalSource, external);
-  symlinkSync(path.join(directory, "missing-external"), brokenExternal);
-  const env = { HOME: home, PATH: `${bin}${path.delimiter}${process.env.PATH}` };
-
-  try {
-    const first = run(["install", "--target", "codex-plugin", "--json"], env);
-    assert.equal(first.status, 0, first.stderr);
-    const changes = JSON.parse(first.stdout).results[0].changes;
-    assert.equal(changes.slice(0, 8).every((change) => change.action === "command"), true);
-    assert.deepEqual(changes.filter((change) => change.action === "remove")
-      .map((change) => path.basename(change.target)), ["analyze-project", "removed-csl-skill", "repo-map"]);
-    assert.equal(existsSync(owned), false);
-    assert.equal(existsSync(resolvedOwned), false);
-    assert.equal(existsSync(stale), false);
-    assert.equal(lstatSync(regular).isDirectory(), true);
-    assert.equal(lstatSync(external).isSymbolicLink(), true);
-    assert.equal(lstatSync(brokenExternal).isSymbolicLink(), true);
-
-    const second = run(["install", "--target", "codex-plugin", "--json"], env);
-    assert.equal(second.status, 0, second.stderr);
-    assert.equal(JSON.parse(second.stdout).results[0].changes.some((change) => change.action === "remove"), false);
-    assert.equal(lstatSync(regular).isDirectory(), true);
-    assert.equal(lstatSync(external).isSymbolicLink(), true);
-    assert.equal(lstatSync(brokenExternal).isSymbolicLink(), true);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("Codex plugin add failure leaves owned legacy links untouched", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "csl-codex-cleanup-"));
-  const home = path.join(directory, "home");
-  const stale = path.join(home, ".agents", "skills", "removed-csl-skill");
-  const bin = createFakeCodex(directory);
-  mkdirSync(path.dirname(stale), { recursive: true });
-  symlinkSync(path.join(root, "skills", "removed-csl-skill"), stale);
-
-  try {
-    const result = run(["install", "--target", "codex-plugin", "--json"], {
-      FAIL_PLUGIN_ADD: "1",
-      HOME: home,
-      PATH: `${bin}${path.delimiter}${process.env.PATH}`,
-    });
-    assert.equal(result.status, 1);
-    const pluginResult = JSON.parse(result.stdout).results[0];
-    assert.equal(pluginResult.ok, false);
-    assert.match(pluginResult.error, /codex plugin add .* failed: plugin add failed/);
-    assert.equal(lstatSync(stale).isSymbolicLink(), true);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test("explicit target installs do not overwrite the saved interactive selection", () => {
-  const dataDir = mkdtempSync(path.join(tmpdir(), "csl-install-selection-"));
-  const selectionFile = path.join(dataDir, "install-selection.json");
-  try {
-    writeFileSync(selectionFile, `${JSON.stringify({ version: 1, selectedTargets: ["cursor", "pi"] })}\n`);
-    const result = run(["install", "--target", "codex-plugin", "--dry-run", "--json"], {
-      CSL_AGENT_KIT_HOME: dataDir,
-    });
-
-    assert.equal(result.status, 0, result.stderr);
-    assert.equal(existsSync(selectionFile), true);
-    assert.deepEqual(JSON.parse(readFileSync(selectionFile, "utf8")), {
-      version: 1,
-      selectedTargets: ["cursor", "pi"],
-    });
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-  }
 });
 
 test("super-agent install surface is removed without compatibility entrypoints", () => {

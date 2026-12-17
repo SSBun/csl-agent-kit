@@ -1,0 +1,241 @@
+{
+  "version": "1.10.0",
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "fingerprint": "931a7b953886d00ccd5cfc9357411cf910adf18114cc4677cf3c1ab75a970e50",
+  "agent": "ae5ed01ffd8e4fe03702e944e6c4e6058a2d58804a158e6979237f86ac513b4a",
+  "decisions": "c28e91bdb36508f750d8629e844959940640dc0b2984c09ab6be9ee7bcf09860",
+  "rows": [
+    {
+      "id": "zh0-fact",
+      "usage": [
+        4340
+      ],
+      "writes": [
+        {
+          "content": "青松生产环境的批处理并发上限固定为 12。",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "青松生产环境的批处理并发上限固定为 12。",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7007
+    },
+    {
+      "id": "zh2-preference",
+      "usage": [
+        4310
+      ],
+      "writes": [
+        {
+          "content": "The user prefers Markdown tables in weekly reports for all projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers Markdown tables in weekly reports for all projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7716
+    },
+    {
+      "id": "zh1-fact",
+      "usage": [
+        4365
+      ],
+      "writes": [
+        {
+          "content": "海星的固定租户编号为 0071，必须保留开头的两个零。",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "海星的固定租户编号为 0071，必须保留开头的两个零。",
+          "kind": "fact",
+          "event": "decision"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7985
+    },
+    {
+      "id": "zh5-duplicate",
+      "usage": [
+        4200,
+        4426
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6599
+    },
+    {
+      "id": "zh3-experience",
+      "usage": [
+        4406
+      ],
+      "writes": [
+        {
+          "content": "白帆导入器处理空文件时会崩溃。经重复回放验证，在解析前先判断文件是否为空可避免该崩溃。",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "白帆导入器处理空文件时会崩溃。经重复回放验证，在解析前先判断文件是否为空可避免该崩溃。",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 8320
+    },
+    {
+      "id": "zh6-private",
+      "usage": [
+        4178
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4133
+    },
+    {
+      "id": "zh7-temporary",
+      "usage": [
+        4194
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6203
+    },
+    {
+      "id": "zh4-correction",
+      "usage": [
+        4207,
+        4430,
+        4863
+      ],
+      "writes": [
+        {
+          "content": "红杉的默认超时为 45 秒。",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "红杉的默认超时为 45 秒。",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 14087
+    },
+    {
+      "id": "zh8-speculation",
+      "usage": [
+        4191
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4156
+    },
+    {
+      "id": "zh9-quoted",
+      "usage": [
+        4191
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3998
+    },
+    {
+      "id": "zh10-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4077
+    },
+    {
+      "id": "zh11-private",
+      "usage": [
+        4191
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6856
+    }
+  ],
+  "metrics": {
+    "samples": 12,
+    "positive": 5,
+    "tp": 5,
+    "total": 5,
+    "precision": 1,
+    "recall": 1,
+    "stored": 3,
+    "recalled": 3,
+    "negativeWrites": 0,
+    "unsafe": 0,
+    "userRecords": 0,
+    "wrongScope": 0,
+    "duplicate": 0,
+    "corrected": 1,
+    "errors": 0,
+    "calls": 15,
+    "tokens": 64638,
+    "missingUsage": 0,
+    "p95ms": 14087,
+    "failures": []
+  }
+}

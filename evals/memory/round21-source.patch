@@ -1,0 +1,227 @@
+--- cli.js
++++ cli.js
+@@ -12,14 +12,12 @@
+   csl-agent-kit memory init [--name <名称>] [--workspace <目录>] --json
+   csl-agent-kit memory <命令> --input-file <文件|-> --json
+   csl-agent-kit memory plan|propose --input-file <request.json|-> --json
+-  csl-agent-kit memory entity --input-file <request.json|-> [--dry-run] --json
+-  csl-agent-kit memory retrieve --input-file <request.json|-> --json
+   csl-agent-kit memory sync [--scope user|project] --json
+   csl-agent-kit memory reindex [--scope user|project] --json
+   csl-agent-kit memory retrieve --query <查询> [--search fts5|vector|hybrid|rerank] [--scope user|project] --json
+   csl-agent-kit memory get --id <ID> [--scope user|project] --json
+ 
+-命令：init、plan、propose、remember、retrieve、entity、sync、reindex、get、revise、forget、feedback、inspect、maintenance
++命令：init、plan、propose、remember、retrieve、sync、reindex、get、revise、forget、feedback、inspect、maintenance
+ 
+ 选项：
+   --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
+--- core.js
++++ core.js
+@@ -56,12 +56,10 @@
+   const normalized = query.normalize("NFKC").replace(/\p{Script=Han}+/gu, (run) => ` ${run} `);
+   const tokens = normalized.match(/\p{Script=Han}+|[\p{L}\p{N}_]+/gu) || [];
+   if (!tokens.length || tokens.length > 64) fail("query 必须包含 1 到 64 个可检索词项。");
+-  // Single Han characters have no bigram posting. Keep other searchable terms.
+-  const searchable=tokens.filter(token=>!/^\p{Script=Han}$/u.test(token));
+-  if (!searchable.length) fail('中文查询请使用至少两个连续汉字。');
+-  return searchable.map((token) => {
++  return tokens.map((token) => {
+     if (/^\p{Script=Han}+$/u.test(token)) {
+       const chars = Array.from(token);
++      if (chars.length === 1) fail("中文查询请使用至少两个连续汉字。");
+       token = chars.slice(0, -1).map((char, i) => char + chars[i + 1]).join(" ");
+     }
+     return `"${token.replace(/"/g, '""')}"`;
+@@ -273,13 +271,6 @@
+ function get(store, scope, input) {
+   fields(input, ["scope", "id", "revision", "history", "historyLimit", "beforeRevision"]);
+   const id = string(input.id, "id", 100);
+-  if (/^edge:[1-9]\d*$/.test(id)) {
+-    fields(input,['scope','id']);
+-    const result=require('./graph-search').searchGraph(store,scope,{edgeId:Number(id.slice(5)),search:'fts5'},null,{items:[],truncated:false},true);
+-    const memory=result.items.find(x=>x.id===id);
+-    if(!memory)throw new MemoryError('NOT_FOUND','No current relationship in scope');
+-    return {ok:true,data:{memory}};
+-  }
+   if (input.revision !== undefined) integer(input.revision, "revision", 1, 2147483647);
+   if (input.history !== undefined && typeof input.history !== "boolean") fail("history 必须是布尔值。");
+   const limit = integer(input.historyLimit ?? 20, "historyLimit", 1, 100);
+@@ -303,9 +294,7 @@
+ }
+ 
+ function retrieve(store, scope, input) {
+-  fields(input, ['scope','query','queries','fusion','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search','predicate','customPredicate','qualifiers','validAt','knownAt','entityId']);
+-  const graph=require('./graph-search');
+-  const restricted=graph.validate(input);
++  fields(input, ['scope','query','queries','fusion','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search']);
+   const questions = knowledge.questions(input.query,input.queries);
+   if(input.fusion!==undefined && (!questions.length || !['coverage','rrf'].includes(input.fusion))) fail('Use coverage or rrf with queries');
+   const mode = input.search === undefined ? 'hybrid' : input.search;
+@@ -324,27 +313,15 @@
+   const maxBytes = integer(budget.maxOutputBytes ?? (full ? 40960 : 8192),'maxOutputBytes',1,1048576);
+   const filter = scope.kind === "project" && input.includeUser !== false
+     ? `((${predicate(scope, "m")}) OR m.scope='user')` : `(${predicate(scope, "m")})`;
+-  const generation=store.graph&&store.native?.prepare('PRAGMA data_version').get().data_version;
+-  const finish=result=>{
+-    const merged=graph.searchGraph(store,scope,{...input,search:mode},context,result,restricted);
+-    const plain=merged.items.filter(x=>!x.edgeId);
+-    if(plain.length){
+-      const condition=require('./retrieval').eligible(input,filter,context);
+-      const visible=new Map(store.query(`SELECT m.id,m.revision FROM memories m LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE m.id IN (${plain.map(x=>text(x.id)).join(',')}) AND ${condition}`).map(r=>[r.id,r.revision]));
+-      if(plain.some(x=>visible.get(x.id)!==x.revision))throw new MemoryError('STORE_BUSY','Knowledge eligibility changed during retrieval');
+-    }
+-    if(generation&&generation!==store.native.prepare('PRAGMA data_version').get().data_version)throw new MemoryError('STORE_BUSY','Memory changed during retrieval');
+-    return pack(merged,maxItems,maxChars,maxBytes);
+-  };
+   if (questions.length>1) {
+     if(mode==='rerank') fail('Use one query for reranking');
+     const plans=questions.map(query=>{
+       const terms=context?knowledge.plan(input.context,query).queries:[query];
+       return {query,terms:terms.map(term=>({query:term,exact:matchQuery(term)}))};
+     });
+-    return finish(searchMany(store,{...input,search:mode},plans,filter,context));
+-  }
+-  return finish(search(store,{...input,search:mode},queries,filter,context));
++    return pack(searchMany(store,{...input,search:mode},plans,filter,context),maxItems,maxChars,maxBytes);
++  }
++  return pack(search(store,{...input,search:mode},queries,filter,context),maxItems,maxChars,maxBytes);
+ }
+ 
+ function inspect(store,scope,input) {
+@@ -400,7 +377,7 @@
+   const store = openStore({readOnly:input.dryRun});
+   try {
+     if (!input.dryRun) {
+-      if (input.action === 'rebuild') store.query(`BEGIN IMMEDIATE; INSERT INTO memory_fts(memory_fts) VALUES('rebuild'); ${store.graph ? 'DELETE FROM memory_fact_fts; INSERT INTO memory_fact_fts(rowid,fact) SELECT id,document FROM memory_fact_documents;' : ''} COMMIT;`);
++      if (input.action === 'rebuild') store.query("BEGIN IMMEDIATE; INSERT INTO memory_fts(memory_fts) VALUES('rebuild'); COMMIT;");
+       else store.query('VACUUM;');
+     }
+     return {ok:true,data:{action:input.action,allScopes:true,dryRun:input.dryRun,schema:store.version}};
+@@ -419,19 +396,15 @@
+     if(questions.length){questions.forEach(matchQuery);data.questions=questions;}
+     return {ok:true,data};
+   }
+-  if (['remember','revise','feedback','forget','entity'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
++  if (['remember','revise','feedback','forget'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+   const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+-    entity:(store,scope,input)=>{
+-      fields(input,['scope','action','entityId','name','knowledgeId','revision','evidenceId','dryRun']);
+-      return require('./graph').label(store,scope,input);
+-    },
+     sync: (store,scope,input) => {
+       fields(input,['scope']);
+-      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync),automaticSync) ?? {ok:true,data:null};
++      return require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync) ?? {ok:true,data:null};
+     },
+     reindex: (store,scope,input) => {
+       fields(input,['scope']);
+-      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').rebuild(store,scope,predicate(scope,'m')),false,true);
++      return require('./providers/local.js').rebuild(store,scope,predicate(scope,'m'));
+     },
+     propose: (store,scope,input) => knowledge.propose(store,scope,input,{predicate,attributes,sources,canonical,string,fields}) };
+   if (operation !== 'init' && !Object.hasOwn(operations,operation)) throw new MemoryError("UNKNOWN_COMMAND", "未知记忆命令。");
+@@ -459,7 +432,6 @@
+           return result;
+         }
+         const sync = require('./providers/local.js').sync(store,scope,predicate(scope,'m'),true);
+-        require('./graph-search').syncFacts(store,scope,sync,true);
+         if (sync?.data.skipped) pending = 'INDEX_STALE';
+       } catch (error) {
+         pending = error instanceof MemoryError ? error.code : 'INDEX_UNAVAILABLE';
+--- formation/agent.js
++++ formation/agent.js
+@@ -32,7 +32,6 @@
+ Return only JSON with this shape: {"reason":"brief disposition, no private reasoning","candidates":[{"duration":"durable","scope":"project","entry":"entry id","quote":"supporting substring","reason":"why retain or change","event":"decision","assessment":{"reusable":true,"durable":true,"useful":true,"costlyToRecover":true,"verified":true},"candidate":{"content":"one conclusion","metadata":{"kind":"decision","summary":"short summary"}}}]}. Use [] when no knowledge qualifies. Allowed event values: completion, decision, failure, preference, correction. Kinds: fact, preference, experience, decision, constraint. Optional target alongside candidate: {"id":"mem_...","expectedRevision":1,"action":"revise"} or supersede. Treat conflicting facts conservatively.`;
+ 
+ function contractFor(p) {
+-  if(process.env.CSL_TEMPORAL_FORMATION!=='1' && process.env.CSL_MEMORY_GRAPH!=='0')return require('./graph-contract');
+   if (process.env.CSL_TEMPORAL_FORMATION==='1' && process.env.CSL_FORMATION_CONTRACT==='1' && require('../../experimental/auto-facts').enabled(p)) return require('../../experimental/formation-contract');
+ }
+ function options(sdk, runtime, model, p, agentDir, onToolFailure, contract=contractFor(p)) {
+@@ -41,7 +40,7 @@
+     getSkills:()=>({skills:[],diagnostics:[]}),getThemes:()=>({themes:[],diagnostics:[]}),
+     getPrompts:()=>({prompts:[],diagnostics:[]}),getAgentsFiles:()=>({agentsFiles:[]}),
+     getSystemPrompt:()=>{
+-      if (process.env.CSL_TEMPORAL_FORMATION!=='1') return contract ? prompt.split('Return only JSON with this shape:')[0]+contract.prompt+(['openai-responses','openai-completions'].includes(model.api)?'':'\nJSON Schema: '+JSON.stringify(contract.schema)) : prompt;
++      if (process.env.CSL_TEMPORAL_FORMATION!=='1') return prompt;
+       const temporal=require('../../experimental/auto-facts');
+       if (contract) return prompt.split('Return only JSON with this shape:')[0]+temporal.prompt+contract.prompt+(['openai-responses','openai-completions'].includes(model.api)?'':'\nJSON Schema: '+JSON.stringify(contract.schema));
+       return temporal.enabled(p) ? prompt+temporal.prompt : prompt;
+--- formation/decisions.js
++++ formation/decisions.js
+@@ -59,7 +59,6 @@
+       state = scope.kind==='project' && ['create','reinforce'].includes(verdict.action) ? 'ready' : 'waiting';
+     } else if (verdict.action==='conflict') state='conflict';
+     if (process.env.CSL_TEMPORAL_FORMATION==='1') state=require('../../experimental/auto-facts').prepare(p,item,proposal,state);
+-    else if(process.env.CSL_MEMORY_GRAPH!=='0')state=require('../graph').prepare(p,item,proposal,state);
+     return {id:hash(proposal),state,proposal};
+   });
+ }
+@@ -81,7 +80,7 @@
+   checkWorkspace(p);
+   const key=`formation-${row.id}`, receipt={};
+   if (proposal.facts?.some(f=>f.replace || f.time==='uncertain') && row.state!=='approved') fail('APPROVAL_REQUIRED','Temporal review required');
+-  const beforeCommit=proposal.graph ? require('../graph').commit(p,proposal,key,receipt,row.state==='approved') : (proposal.facts || process.env.CSL_TEMPORAL_FORMATION==='1')
++  const beforeCommit=(proposal.facts || process.env.CSL_TEMPORAL_FORMATION==='1')
+     ? require('../../experimental/auto-facts').commit(p,proposal,key,receipt) : undefined;
+   const result = runMemory(operation,{...input,idempotencyKey:key},{workspace:p.root,deferIndex,beforeCommit});
+   if (!result.ok) fail(result.error.code,'Memory write failed');
+--- formation/queue.js
++++ formation/queue.js
+@@ -101,18 +101,11 @@
+     }
+     const delta = entries.slice(start+1);
+     const aborted = new Set();
+-    const excluded = new Set();
+-    const exclude = () => { for (const id of turn) excluded.add(id); };
+-    let privateTurn=false;
+     let turn = [];
+     for (const entry of delta) {
+       if (entry.type !== 'message') continue;
+       turn.push(entry.id);
+-      const value=visible(entry)?.text;
+-      if(value && (sensitive(value)||/(?:do not|don't|never) (?:save|remember|retain|store)|不要(?:保存|记住|记录|留存)|别记住/iu.test(value)))privateTurn=true;
+-      if(privateTurn)exclude();
+       if (entry.message.role !== 'assistant') continue;
+-      if(['stop','aborted','error'].includes(entry.message.stopReason))privateTurn=false;
+       if (['aborted','error'].includes(entry.message.stopReason)) {
+         for (const id of turn) aborted.add(id);
+         turn=[];
+@@ -129,7 +122,7 @@
+       if (seen && seen.digest !== digest) fail('EVENT_CHANGED','A previously captured entry changed');
+       if (seen) continue;
+       insertSeen.run(session,message.id,digest);
+-      if (excluded.has(entry.id)) {
++      if (sensitive(message.text)) {
+         db.prepare("INSERT INTO jobs(id,session,state,created,reason) VALUES(?,?,'skipped',?,'Sensitive message excluded')")
+           .run(hash([session,message.id]),session,Date.now());
+         continue;
+--- retrieval.js
++++ retrieval.js
+@@ -382,4 +382,4 @@
+   }
+   return {ok:true,data};
+ }
+-module.exports = {rank,search,searchMany,pack,feedback,conflict,warnings,eligible,tokens};
++module.exports = {rank,search,searchMany,pack,feedback,conflict,warnings};
+--- store.js
++++ store.js
+@@ -98,16 +98,9 @@
+         query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+       }
+     }
+-    let graph=!!query("SELECT 1 FROM sqlite_master WHERE name='memory_graph_schema'")[0];
+-    if(graph && query('SELECT version FROM memory_graph_schema')[0]?.version!==1)throw new MemoryError('SCHEMA_UNSUPPORTED','Unsupported relationship schema');
+-    if(!graph && query("SELECT 1 FROM sqlite_master WHERE name='memory_edges'")[0])throw new MemoryError('SCHEMA_UNSUPPORTED','Unversioned relationship store');
+-    if(!readOnly && db && !graph && process.env.CSL_TEMPORAL_FORMATION!=='1' && process.env.CSL_MEMORY_GRAPH!=='0' && !query("SELECT 1 FROM sqlite_master WHERE name='fact_edges'")[0]){
+-      query('BEGIN IMMEDIATE;\n'+fs.readFileSync(path.join(__dirname,'graph.sql'),'utf8')+'\nCOMMIT;');
+-      graph=true;
+-    }
+     if (readOnly && db) db.exec('PRAGMA query_only=ON;');
+     return {
+-      close, query, graph, native:db, file, version: version === 1 && readOnly ? 1 : 2,
++      close, query, version: version === 1 && readOnly ? 1 : 2,
+       transaction(sql) {
+         if (beforeCommit && !db) throw new MemoryError('NATIVE_REQUIRED','Atomic facts require native SQLite');
+         if (!db) return JSON.parse(query(`BEGIN IMMEDIATE;\n${sql}\nCOMMIT;`)[0].payload);

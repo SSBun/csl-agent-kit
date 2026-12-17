@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-025",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "纠正全局技能清理范围",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认用户要的是清空后的空目录，而不是按推荐清单重装。"
+    },
+    {
+      "id": "s2",
+      "description": "删除 `~/.agents/skills` 的全部剩余条目，并清空对应技能锁记录。"
+    },
+    {
+      "id": "s3",
+      "description": "从 Matt Pocock 上游列出全部可选技能；不执行任何整合或重装。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-025.md",
+    "sha256": "21103c0c8cf7750d349caeab041764cf4bf626f90e9229f53182dbe58380d0ab",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认用户要的是清空后的空目录，而不是按推荐清单重装。\n- [x] 删除 `~/.agents/skills` 的全部剩余条目，并清空对应技能锁记录。\n- [x] 从 Matt Pocock 上游列出全部可选技能；不执行任何整合或重装。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

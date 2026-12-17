@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-temporal-corrections",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "优化记忆时间范围与纠正语义并验证泛化",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "优化临时例外、最终决定、纠正对象与逐条证据，分别报告回归和新留出集的真实模型对照、代价与退化，保持授权及隔离。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-temporal-corrections.md",
+    "sha256": "aa91e0d7b2a65ab3571b94579a4b470246817ace8a2122ff454e85c6b0c7a8a0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "先冻结回归和新场景的评估设计与旧版本，再调整 Agent 的时间与纠正判断、逐条来源校验。运行冻结版本的真实模型配对实验，分别披露结果与限制。",
+    "result": "- T1: 84 次配对会话，回归 24/24，留出 18/18，语义修正后新增三例。尾延迟局限和双 SDK、双 SQLite 验证见日志 002 与第 6 轮报告。\n- Review gate: Skipped — [no-subagent] Pi 无独立子代理调度，MCP 搜索无结果。仅自动 R2，无显式审查义务。",
+    "verification": "- Passed: 两组锁与离线复算通过，双 SDK、双 SQLite、检索标签及 92 链接通过。自评维持，未运行全仓测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

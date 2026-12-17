@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "fix-codex-hooks-ci-contract",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Codex Hook 配置与 CI 契约冲突",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Codex 插件 Hook 声明与目标宿主加载规则一致，保留所需生命周期接入，并使相关测试契约与配置一致。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-codex-hooks-ci-contract.md",
+    "sha256": "a5ff6d9e36e31c8e95771996b33a424adc5674265c41c314eb7b0c3fabd42148",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 18:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 依据 Codex 官方插件加载规则核对配置，修正不再成立的测试契约。\n2. 验证语法、配置引用与当前断言的一致性，保留不运行测试的边界。",
+    "result": "- T1: 官方插件文档确认兼容清单支持 hooks 路径数组；保留当前双配置声明，将旧 absence 断言替换为双路径及非空事件表检查。静态读取两份 JSON 与分发脚本正常，node --check 和 diff --check 通过。未运行测试、真实宿主或远程 CI。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 四文件快照固定；再次 node --check 与 git diff --check 通过，运行时配置保持原样。未提交或推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

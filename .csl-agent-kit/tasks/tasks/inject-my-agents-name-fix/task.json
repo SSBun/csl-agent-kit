@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "inject-my-agents-name-fix",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Inject My Agents Name Fix",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update the misspelled user-facing skill name to `Inject My Agents`."
+    },
+    {
+      "id": "s2",
+      "description": "Update matching description text that names the template phrase."
+    },
+    {
+      "id": "s3",
+      "description": "Leave the existing `inject-may-agents` skill ID and paths unchanged for compatibility."
+    },
+    {
+      "id": "s4",
+      "description": "Validate metadata, JSON manifests, and search results."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the skill change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inject-my-agents-name-fix.md",
+    "sha256": "d1acfb806fe7bf2b94d34acd656ae4175c1f1f5bb9ce3210a944aca6b82d3b80",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update the misspelled user-facing skill name to `Inject My Agents`.\n- [x] Update matching description text that names the template phrase.\n- [x] Leave the existing `inject-may-agents` skill ID and paths unchanged for compatibility.\n- [x] Validate metadata, JSON manifests, and search results.\n- [x] Audit the skill change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

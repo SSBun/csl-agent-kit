@@ -1,0 +1,34 @@
+{
+  "schema": "proposal/v2",
+  "id": "subagent",
+  "version": 1,
+  "updatedAt": "2026-12-16T07:05:46.267Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.267Z",
+  "tags": [
+    "subagent"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "架构设计",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "实施路线图",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md"
+    }
+  ],
+  "sourceTopic": {
+    "id": "subagent",
+    "hash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+    "history": [],
+    "snapshot": "0540dfece36b1a16d596b1876bde6e0c49d7d1738f49ac19a9e0e47cadde83ec"
+  },
+  "title": "Subagent 子代理系统",
+  "bodyHash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1"
+}

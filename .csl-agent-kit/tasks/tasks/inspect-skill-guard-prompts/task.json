@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "inspect-skill-guard-prompts",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "检查技能中的内部提示披露要求",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "只读检查当前技能及其配套资源，列出可能导致回复附带内部确认依据、模式、规则来源或阻断原因的现存要求及覆盖限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inspect-skill-guard-prompts.md",
+    "sha256": "553b9eedae520b42cae3183e12665451e3427855efd459e93046c92d9f36786a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-11 17:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已搜索33个技能包及资源并读取命中上下文：合约第10行有普通暂停解释入口；commit-guard有阻断解释要求；task-mode模式披露仅限显式管理。共享协议禁止说明的修复仍在。详见 Execution Log 001，未修改检查对象。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 重新读取四个关键文件并计算摘要；检查结论仅限仓库内容，不证明宿主实际原因或所有语义变体已覆盖。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

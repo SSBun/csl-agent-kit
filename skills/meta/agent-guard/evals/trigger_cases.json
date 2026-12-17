@@ -1,0 +1,32 @@
+{
+  "recommended_threshold": 0.5,
+  "should_trigger": [
+    "给当前任务部署一个 Guard，每五分钟检查进展，有遗漏就提醒主 Agent 继续。",
+    "帮我盯着当前任务，定时检查有没有卡住，直到约定条件全部满足。",
+    "部署一个监督 Agent，定期检查当前会话的交付进度。",
+    "Deploy a Guard for this task and check progress every five minutes.",
+    "Use agent-guard to supervise the current Pi session.",
+    "把刚才那个 Guard 的检查间隔改为十分钟。",
+    "暂停交付监督 Guard，暂时不要催主 Agent。",
+    "恢复刚才暂停的 Guard。",
+    "停掉当前任务的 Guard，保留记录。",
+    "重启这个 Guard，保留原职责和历史会话。",
+    "Restart the current Guard session.",
+    "看看交付监督现在什么状态，下次什么时候检查。",
+    "打开交付监督 Guard 的查看窗口。",
+    "修改这个 Guard 的职责，只检查约定的交付证据。"
+  ],
+  "should_not_trigger": [
+    "直接帮我修复这个错误。",
+    "执行这个任务，完成前不要停。",
+    "创建一个持久 Agent Hook，在提交前检查文件。",
+    "给服务器添加系统 cron，每天备份目录。",
+    "为 Node.js 服务配置 launchd 开机启动。",
+    "检查 commit-guard 为什么阻止我的 Git 提交。"
+  ],
+  "near_neighbor": [
+    "解释 Pi Session Guard 的架构。",
+    "审查 bin/guards 的实现，不要启动任何 Guard。",
+    "把这个 Guard 功能的设计方案写成文档。"
+  ]
+}

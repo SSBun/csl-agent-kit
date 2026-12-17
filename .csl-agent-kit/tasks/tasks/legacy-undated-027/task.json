@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-027",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交本地技能规则改动",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "复核工作树并暂存全部当前改动。"
+    },
+    {
+      "id": "s2",
+      "description": "用英文提交信息创建本地提交，不推送。"
+    },
+    {
+      "id": "s3",
+      "description": "验证工作树干净。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-027.md",
+    "sha256": "fa178d71d8dd9fa939fd2768d81c642b21acd6bed4f360b634bfd32ab778e047",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 复核工作树并暂存全部当前改动。\n- [x] 用英文提交信息创建本地提交，不推送。\n- [x] 验证工作树干净。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

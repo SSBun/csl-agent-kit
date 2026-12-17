@@ -1,0 +1,180 @@
+{
+  "0": {
+    "passed": 4,
+    "required": 3,
+    "formationTokens": 9975,
+    "answerTokens": 46994,
+    "formationMs": [
+      13796,
+      12616
+    ],
+    "answerMs": [
+      7188,
+      7639,
+      7790,
+      7061,
+      7610,
+      9170
+    ],
+    "retrievalMs": [
+      112,
+      357,
+      88,
+      103,
+      141,
+      93
+    ],
+    "projects": [
+      {
+        "lang": "zh",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "knowledge": 2,
+        "edges": 0,
+        "links": [
+          false,
+          false
+        ],
+        "tests": [
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "lang": "en",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "knowledge": 2,
+        "edges": 0,
+        "links": [
+          false,
+          false
+        ],
+        "tests": [
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  },
+  "1": {
+    "passed": 6,
+    "required": 6,
+    "formationTokens": 12823,
+    "answerTokens": 50253,
+    "formationMs": [
+      22931,
+      21675
+    ],
+    "answerMs": [
+      21159,
+      6639,
+      6290,
+      7788,
+      7260,
+      8908
+    ],
+    "retrievalMs": [
+      143,
+      142,
+      119,
+      146,
+      124,
+      133
+    ],
+    "projects": [
+      {
+        "lang": "zh",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "factVectors": 2,
+        "knowledge": 2,
+        "edges": 2,
+        "links": [
+          true,
+          true
+        ],
+        "tests": [
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "lang": "en",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "factVectors": 2,
+        "knowledge": 2,
+        "edges": 2,
+        "links": [
+          true,
+          true
+        ],
+        "tests": [
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  }
+}

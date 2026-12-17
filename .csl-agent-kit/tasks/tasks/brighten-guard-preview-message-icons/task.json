@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "brighten-guard-preview-message-icons",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调整 Guard 预览的用户与助手前缀图标颜色",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "`/guard-preview` 中用户消息的前缀图标为亮绿色，助手回复及最终总结的前缀图标为亮蓝色。"
+    },
+    {
+      "id": "t2",
+      "description": "`/guard-preview` 的用户消息标题使用绿色底色。"
+    },
+    {
+      "id": "t3",
+      "description": "`/guard-preview` 的 Agent 最终回复及最终总结标题使用蓝色底色。展开后的中间回复和工具详情沿用现有样式。"
+    },
+    {
+      "id": "t4",
+      "description": "绿色和蓝色背景仅用于对应消息的标题行，正文、时间和详情保持现有样式。"
+    },
+    {
+      "id": "t5",
+      "description": "背景从标题的前缀图标开始，覆盖角色、名称和已有状态，结束于标题最后一个可见字符。"
+    },
+    {
+      "id": "t6",
+      "description": "标题右侧空白使用默认背景。窄终端上标题折行时，标题文字的底色仍可见，行尾空白及下方正文保持默认背景。"
+    }
+  ],
+  "scope": "调整预览消息的图标、用户标题行及最终回复标题行。共享渲染器接受由预览入口提供的可选配色。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/brighten-guard-preview-message-icons.md",
+    "sha256": "bc296861368a6ab3410894f7b6852397749ad6b2b9f0f831799758dcbe5e74a3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 18:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done",
+      "t6": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 双主题图标前景颜色通过，用户绿，助手与总结蓝。\n- T2: 用户标题可见字符均使用绿底。\n- T3: 最终回复及总结的标题字符为蓝底，展开的过程消息保留现有底色。\n- T4: 双主题标题以下的时间、正文和详情行没有标题底色。\n- T5: 标题底色从前缀图标开始，经过角色、名称及状态。\n- T6: 38 列和 120 列的 ANSI 实际渲染确认每个标题行最后的可见字符之后立即关闭背景，右侧填充空白使用默认底色。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 与隔离运行副本逐字节一致。双主题、宽窄终端、原有预览交互和严格 TypeScript 通过。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

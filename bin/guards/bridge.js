@@ -5,7 +5,6 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 const r = require("./runtime.js");
-const schedules = require("./schedule.js");
 const { GuardDeployment } = require("./deployment.js");
 const { GuardCore } = require("./core.js");
 const { loadDefaults } = require("./model-settings.js");
@@ -14,6 +13,7 @@ const { combinedRequest } = require("./combined-request.js");
 const RECEIPT_MS = 15000;
 const DELIVERY_MARKER = /^\[CSL Guard [^\n]+ \| guard=([a-f0-9]{20}) \| wake=([^\]\n]+)\]/;
 const TERMINAL_DELIVERIES = ["settled", "discarded", "acknowledged"];
+const { transitionDelivery } = require("./lifecycle.js");
 const PENDING_DELIVERIES = ["proposed", "claimed", "observed"];
 
 class TargetBridge {
@@ -69,7 +69,7 @@ class TargetBridge {
     try {
       await this.starting;
       if (this.closed) {
-        clearInterval(this.timer); this.timer = null;
+        clearTimeout(this.timer); this.timer = null;
         if (this.closeServer) { await this.closeServer(); this.closeServer = null; }
         r.fail("OWNER_GONE", "The main session closed during Guard initialization");
       }
@@ -90,8 +90,8 @@ class TargetBridge {
     this.stopped = reconnect ? !!saved?.stopped : false;
     this.ledger = r.read(path.join(this.dir, "inbox.json"))?.entries || [];
     for (const entry of this.ledger) {
-      if (["claimed", "observed"].includes(entry.state)) { entry.state = "unknown"; entry.reason = "Bridge reconnected without a confirmed turn receipt"; }
-      if (entry.state === "proposed") { entry.state = "discarded"; entry.reason = "Bridge replaced"; }
+      if (["claimed", "observed"].includes(entry.state)) { transitionDelivery(entry, "unknown"); entry.reason = "Bridge reconnected without a confirmed turn receipt"; }
+      if (entry.state === "proposed") { transitionDelivery(entry, "discarded"); entry.reason = "Bridge replaced"; }
     }
     this.saveLedger();
     if (fs.existsSync(this.owner.endpoint)) {
@@ -102,16 +102,21 @@ class TargetBridge {
     r.write(path.join(this.dir, "owner.json"), this.owner);
     this.closeServer = await r.listen({ endpoint: this.owner.endpoint, token: this.owner.token, identity: { targetId: this.targetId, ownerId: this.owner.instanceId } }, (method, params, connection, envelope) => this.handle(method, params, envelope, connection));
     this.tick();
-    this.timer = setInterval(() => {
-      try {
-        this.tick();
-        for (const config of this.configs()) this.core.pump(config);
-      } catch (error) { this.adapter.error?.(error); }
-    }, 1000);
+    this.scheduleTick();
+  }
+  scheduleTick() {
+    if (this.closed) return;
+    // Keep a health check for worker changes and receipts, but wake earlier for a deadline.
+    const delay = this.nextDeadline - Date.now();
+    this.timer = setTimeout(() => {
+      try { this.tick(true); }
+      catch (error) { this.adapter.error?.(error); }
+      finally { this.scheduleTick(); }
+    }, delay > 0 ? Math.min(delay, 2000) : 2000);
     this.timer.unref?.();
   }
-  tick() {
-    for (const entry of this.ledger) if (entry.state === "claimed" && Date.now() - entry.claimedAt > RECEIPT_MS) { entry.state = "unknown"; entry.reason = "No observable receipt within 15 seconds"; this.saveLedger(); }
+  tick(pump = false) {
+    for (const entry of this.ledger) if (entry.state === "claimed" && Date.now() - entry.claimedAt > RECEIPT_MS) { transitionDelivery(entry, "unknown"); entry.reason = "No observable receipt within 15 seconds"; this.saveLedger(); }
     if (this.closed) return;
     const status = this.status();
     if (status.phase === "idle" && this.recoveryRevision !== this.revision) {
@@ -119,8 +124,13 @@ class TargetBridge {
       this.reconcileDeliveries();
     }
     r.write(path.join(this.dir, "target.json"), { ...this.status(), stopped: this.stopped, heartbeat: Date.now() });
-    this.adapter.changed?.(this.summaries());
+    const configs = this.configs();
+    const snapshots = configs.map(config => this.core.snapshot(config));
+    const now = Date.now();
+    this.nextDeadline = snapshots.reduce((next, snapshot) => snapshot?.nextWakeAt > now ? Math.min(next, snapshot.nextWakeAt) : next, Infinity);
+    this.adapter.changed?.(snapshots.filter(Boolean));
     this.combined.advance();
+    if (pump) configs.forEach((config, index) => this.core.pump(config, snapshots[index]));
   }
   summaries() {
     return this.configs().map(config => this.core.snapshot(config)).filter(Boolean);
@@ -146,13 +156,11 @@ class TargetBridge {
     const completionCriteria = setupRequired ? [] : Array.isArray(input.completionCriteria) ? input.completionCriteria.map(value => r.text(value, "completion criterion", 2000))
       : input.completionCriteria === undefined ? [goal] : [r.text(input.completionCriteria, "completionCriteria")];
     if (!setupRequired && (!completionCriteria.length || completionCriteria.length > 20 || responsibilities.length > 20)) r.fail("INVALID_INPUT", "Provide 1-20 completion conditions and at most 20 responsibilities");
-    const goalMode = r.goalMode(input.goalMode ?? "single");
-    const schedule = schedules.normalize(input.schedule || { intervalSeconds: 300 });
-    schedules.next(schedule);
     const hooks = input.hooks || ["timer", "target_settled", "target_error"];
     if (!Array.isArray(hooks) || hooks.length > 3 || hooks.some(hook => !["timer", "target_settled", "target_error"].includes(hook))) r.fail("INVALID_HOOK", "Supported hooks: timer, target_settled, target_error");
+    const { goalMode, schedule, dispatchHooks } = require("./model-settings.js").creationPolicy(input);
     const config = { schema: "csl-guard/v1", version: r.VERSION, guardId, targetId: this.targetId, targetSessionId: this.adapter.sessionId, targetSessionFile: this.targetFile, cwd: this.adapter.cwd, name: r.text(input.name, "name", 100), role: r.text(input.role || "Session Guard", "role", 1000), goal, responsibilities, completionCriteria, ...(setupRequired && { setupRequired: true }), hooks: [...new Set(hooks)], goalMode, schedule, model: { provider: r.text(model.provider, "model provider", 100), id: r.text(model.id, "model ID", 200) }, thinkingLevel: input.thinkingLevel || defaults?.thinkingLevel || this.adapter.thinkingLevel || "medium", owner: this.owner, generation: r.id(), endpoint: r.socketPath(guardId), token: crypto.randomBytes(32).toString("hex"), sdkEntry: this.adapter.sdkEntry, sdkVersion: this.adapter.sdkVersion, agentDir: this.adapter.agentDir, targetBlock: this.adapter.targetBlock || null };
-    if (input.dispatchHooks !== undefined) config.dispatchHooks = r.normalizeDispatchHooks(input.dispatchHooks, config.hooks);
+    if (dispatchHooks !== undefined) config.dispatchHooks = r.normalizeDispatchHooks(dispatchHooks, config.hooks);
     else if (input.hooks === undefined) config.dispatchHooks = ["timer", "target_settled", "target_error"];
     if (!["off", "minimal", "low", "medium", "high", "xhigh", "max"].includes(config.thinkingLevel)) r.fail("INVALID_THINKING", "Unsupported thinking level");
     if (!fs.existsSync(config.sdkEntry)) r.fail("SDK_UNAVAILABLE", "The running Pi installation does not provide an importable SDK");
@@ -255,12 +263,19 @@ class TargetBridge {
     while (entry.state === "claimed" && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
     return { requestId: entry.wakeId, state: entry.state };
   }
+  latestSupervision(config, startedAt, batchStartedAt, { requireReport = false, generation } = {}) {
+    const agreement = this.supervisionAgreement(config, startedAt);
+    return this.ledger.findLast(item => item.guardId === config.guardId && (!generation || item.generation === generation)
+      && item.supervision?.agreement === agreement
+      && item.created >= (batchStartedAt ?? 0) && (!requireReport || item.supervision.report));
+  }
   goalEvidence(config, startedAt, batchStartedAt) {
     const status = this.status();
     const evidence = this.adapter.history(Math.max(startedAt ?? 0, batchStartedAt ?? 0))
-      .filter(message => ["assistant", "toolResult"].includes(message.role) && message.text).slice(-12);
-    const previous = this.ledger.findLast(item => item.guardId === config.guardId && item.supervision?.agreement === this.supervisionAgreement(config, startedAt));
-    return { goalEvidence: evidence, lastGoalInstruction: previous?.prompt, progressReport: previous?.supervision.report, targetPhase: status.phase };
+      .filter(message => !message.progressReceipt && ["assistant", "toolResult"].includes(message.role) && message.text).slice(-12);
+    const previous = this.latestSupervision(config, startedAt, batchStartedAt);
+    const report = this.latestSupervision(config, startedAt, batchStartedAt, { requireReport: true });
+    return { goalEvidence: evidence, lastGoalInstruction: previous?.prompt, progressReport: report?.supervision.report, targetPhase: status.phase };
   }
   supervisionAgreement(config, startedAt) {
     return r.hash(JSON.stringify([startedAt ?? null, config.goal, config.responsibilities, config.completionCriteria]));
@@ -301,7 +316,7 @@ class TargetBridge {
     const prompt = r.text(params.instruction, "next instruction");
     const agreement = this.supervisionAgreement(config, state.supervisionStartedAt);
     const previous = this.ledger.findLast(entry => entry.guardId === config.guardId && entry.state === "settled" && entry.supervision?.agreement === agreement);
-    const previousUnits = previous?.supervision.report?.completedUnits ?? previous?.supervision.outcome?.completedUnits ?? 0;
+    const previousUnits = params.newScheduledBatch ? 0 : previous?.supervision.report?.completedUnits ?? previous?.supervision.outcome?.completedUnits ?? previous?.supervision.previousUnits ?? 0;
     const supervision = { agreement, previousUnits };
     const normalized = r.normalizedInstruction(prompt);
     const verifiedAt = Math.max(snapshot.goalProgress?.at ?? 0, snapshot.execution.batchStartedAt ?? 0);
@@ -321,15 +336,15 @@ class TargetBridge {
     if (this.delivering || status.phase !== "idle") return;
     const manual = entry.source === "manual";
     const state = manual ? null : this.core.snapshot(config);
-    if (entry.observedRevision !== this.revision || !manual && (state?.status !== "monitoring" || state.generation !== config.generation) || config.generation !== entry.generation) { entry.state = "discarded"; entry.reason = "Observation or Guard state changed"; this.saveLedger(); return; }
+    if (entry.observedRevision !== this.revision || !manual && (state?.status !== "monitoring" || state.generation !== config.generation) || config.generation !== entry.generation) { transitionDelivery(entry, "discarded"); entry.reason = "Observation or Guard state changed"; this.saveLedger(); return; }
     this.delivering = true;
     try {
-      entry.state = "claimed"; entry.claimedAt = Date.now(); entry.format = "guard-instruction";
+      transitionDelivery(entry, "claimed"); entry.claimedAt = Date.now(); entry.format = "guard-instruction";
       try { this.saveLedger(); }
-      catch (error) { entry.state = "discarded"; throw error; }
+      catch (error) { transitionDelivery(entry, "discarded"); throw error; }
       try {
         this.adapter.sendPrompt(entry.prompt, { guardId: entry.guardId, wakeId: entry.wakeId });
-      } catch (error) { entry.state = "unknown"; entry.reason = r.clean(error.message); this.saveLedger(); }
+      } catch (error) { transitionDelivery(entry, "unknown"); entry.reason = r.clean(error.message); this.saveLedger(); }
     } finally { this.delivering = false; }
   }
   claimedDelivery({ guardId, wakeId }, content) {
@@ -349,7 +364,7 @@ class TargetBridge {
   received(delivery, content) {
     const entry = this.claimedDelivery(delivery, content);
     if (!entry) return;
-    entry.state = "observed"; entry.observedAt = Date.now(); this.saveLedger();
+    transitionDelivery(entry, "observed"); entry.observedAt = Date.now(); this.saveLedger();
   }
   mayOverlap(entry, task) { return !entry.task || !task || entry.task === task; }
   describeState(status, guardId) {
@@ -384,7 +399,7 @@ class TargetBridge {
     for (const entry of candidates) {
       const { receipt, result } = this.deliveryDetails(entry, history);
       if (result) {
-        const settled = { ...entry, state: "settled", settledAt: result.at, evidence: result.text, recovery: { at, mode: "history", receiptId: receipt.id, resultId: result.id } };
+        const settled = { ...transitionDelivery({ ...entry }, "settled"), settledAt: result.at, evidence: result.text, recovery: { at, mode: "history", receiptId: receipt.id, resultId: result.id } };
         updates.set(entry, settled);
       }
     }
@@ -410,7 +425,7 @@ class TargetBridge {
     this.updateDeliveries(entry => {
       if (!selected.has(entry)) return entry;
       if (choice === "continue") return { ...entry, reviewRequestedAt: at };
-      return { ...entry, state: "acknowledged", evidence: "The user chose to stop tracking this delivery. Its outcome remains unknown. Do not replay it.", recovery: { at, mode: "ignore" } };
+      return { ...transitionDelivery({ ...entry }, "acknowledged"), evidence: "The user chose to stop tracking this delivery. Its outcome remains unknown. Do not replay it.", recovery: { at, mode: "ignore" } };
     });
     return { count: entries.length };
   }
@@ -426,7 +441,7 @@ class TargetBridge {
     if (!state?.enabled || state.generation !== config.generation) r.fail("PAUSED", "当前 Guard 未开启监督。");
     const message = this.checkpoint(entry, params);
     const evidence = r.text(params.excerpt, "checkpoint excerpt", 4000);
-    this.updateDeliveries(item => item === entry ? { ...entry, state: "acknowledged", evidence, recovery: { at: Date.now(), mode: "continue", checkpointId: message.id } } : item);
+    this.updateDeliveries(item => item === entry ? { ...transitionDelivery({ ...entry }, "acknowledged"), evidence, recovery: { at: Date.now(), mode: "continue", checkpointId: message.id } } : item);
     return { wakeId: id, state: "acknowledged", revision: this.revision, recorded: true };
   }
   deliveryDetails(entry, history) {
@@ -478,8 +493,7 @@ class TargetBridge {
     this.requireDeliveryRecoveryIdle(guardId, stopped);
     const at = Date.now();
     const updated = {
-      ...entry,
-      state: details.result ? "settled" : "acknowledged",
+      ...transitionDelivery({ ...entry }, details.result ? "settled" : "acknowledged"),
       evidence: details.result ? details.result.text : "The user closed this uncertain delivery. Check its actual effects and do not replay it.",
       recovery: { at, mode: details.result ? "history" : "confirmed", receiptId: details.receipt?.id, resultId: details.result?.id },
       ...(details.result && { settledAt: details.result.at }),
@@ -493,8 +507,7 @@ class TargetBridge {
     const selected = new Set(entries);
     const at = Date.now();
     this.updateDeliveries(entry => selected.has(entry) ? {
-      ...entry,
-      state: "acknowledged",
+      ...transitionDelivery({ ...entry }, "acknowledged"),
       evidence: "The user stopped tracking this delivery with /clean. Its outcome is unknown. Do not replay it.",
       recovery: { at, mode: "clean" },
     } : entry);
@@ -527,13 +540,13 @@ class TargetBridge {
       const evidence = this.status().lastResult;
       for (const entry of this.ledger) {
         if (entry.state !== "observed") continue;
-        entry.state = "settled";
+        transitionDelivery(entry, "settled");
         entry.settledAt = Date.now();
         entry.evidence = evidence;
       }
       this.saveLedger();
     }
-    for (const entry of this.ledger) if (entry.state === "proposed" && entry.observedRevision !== this.revision) { entry.state = "discarded"; entry.reason = "Target revision changed"; }
+    for (const entry of this.ledger) if (entry.state === "proposed" && entry.observedRevision !== this.revision) { transitionDelivery(entry, "discarded"); entry.reason = "Target revision changed"; }
     this.saveLedger(); this.tick();
     const configs = this.configs().filter(config => config.owner.instanceId === this.owner?.instanceId);
     await Promise.all(configs.map(async config => {
@@ -631,7 +644,7 @@ class TargetBridge {
       if (pending.length) {
         const target = this.adapter.status();
         if (target.idle && !target.pending) {
-          for (const entry of pending) { entry.state = "unknown"; entry.reason = "Guard executor exited before delivery was settled"; }
+          for (const entry of pending) { transitionDelivery(entry, "unknown"); entry.reason = "Guard executor exited before delivery was settled"; }
           this.saveLedger();
         }
       }
@@ -708,7 +721,7 @@ class TargetBridge {
       fs.unlinkSync(path.join(r.location(this.targetId, guardId), "config.json"));
     }
     if (["pause", "stop", "delete"].includes(method)) {
-      for (const entry of this.ledger) if (entry.guardId === guardId && entry.state === "proposed") entry.state = "discarded";
+      for (const entry of this.ledger) if (entry.guardId === guardId && entry.state === "proposed") transitionDelivery(entry, "discarded");
       this.saveLedger();
     }
     if (method === "resume" && !options.restarting) this.core.cancel(this.guard(guardId), true);
@@ -717,7 +730,7 @@ class TargetBridge {
     return { ...result, guardId, generation: config.generation, status: snapshot?.status, snapshot };
   }
   async shutdown(reason) {
-    clearInterval(this.timer); this.timer = null;
+    clearTimeout(this.timer); this.timer = null;
     for (const guardId of this.combined.pending.keys()) this.combined.cancel(guardId, "context_changed");
     if (!this.owner) return;
     if (reason === "reload") {
@@ -727,7 +740,7 @@ class TargetBridge {
     }
     else {
       this.closed = true; this.revision++; this.tick();
-      for (const entry of this.ledger) if (["claimed", "observed"].includes(entry.state)) entry.state = "unknown";
+      for (const entry of this.ledger) if (["claimed", "observed"].includes(entry.state)) transitionDelivery(entry, "unknown");
       this.saveLedger();
       await Promise.all(this.configs().filter(config => config.owner.instanceId === this.owner.instanceId).map(async config => {
         try { await r.request(r.credentials(config), "stop", { reason: `Main session ${reason}` }, 3000); }

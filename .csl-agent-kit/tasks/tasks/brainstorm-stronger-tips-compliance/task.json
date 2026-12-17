@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "brainstorm-stronger-tips-compliance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Brainstorm Stronger Tips Compliance",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Clarify whether “more positive” refers to saving tips or complying with already injected tips."
+    },
+    {
+      "id": "s2",
+      "description": "Compare compliance-strength designs while preserving explicit confirmation before every write."
+    },
+    {
+      "id": "s3",
+      "description": "Agree on the desired execution semantics and document the validated design only if requested."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/brainstorm-stronger-tips-compliance.md",
+    "sha256": "5d90958b3f4071553a5e576b5037ddac5ab09633ffae707a4c0a0d5e61e57250",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Clarify whether “more positive” refers to saving tips or complying with already injected tips.\n- [x] Compare compliance-strength designs while preserving explicit confirmation before every write.\n- [x] Agree on the desired execution semantics and document the validated design only if requested.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

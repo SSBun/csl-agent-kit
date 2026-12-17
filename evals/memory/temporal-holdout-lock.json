@@ -1,0 +1,28 @@
+{
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "sdk": "1.10.0",
+  "node": "v22.22.3",
+  "cases": "8916034f157cf480c205941bc6e452dadb815f873e1cb89d9a23afc85fd0f687",
+  "runner": "f52f9e8de84097635a7ca3989f0fb5acacc97d018093aee4ab6b62a75d9187b1",
+  "old": "ae5ed01ffd8e4fe03702e944e6c4e6058a2d58804a158e6979237f86ac513b4a",
+  "current": "52192216324903be85a004f65d0123d51e2fecbdefec95b3d91871bcfbaa84c8",
+  "files": {
+    "cli.js": "b04e34a9aee7dc0f3971531164d4be44328a0b5963a7a1a4fcdd85081f5a9648",
+    "core.js": "03acf5e5c923ef7afad0ff9b3e31bf8183e9317f0fbb72e08f6b3887f923f643",
+    "knowledge.js": "62ee2299d62df2cffd519728220d8b52551a516bd53e98da6114615c2f45daf6",
+    "projects.js": "411f99478dd700a88f45cbe953b43ae06c60c5e62a24322efa76592907300319",
+    "retrieval.js": "85b90d726b043e44e01346ed8ef5a52cd27e738b739f6dea662e9ad142ced32f",
+    "schema.sql": "037f176ea3f0efa6dbc3061a069cdbea71ebff840f5f34aa15ffe312cc708451",
+    "store.js": "446e20a7a8a6d49cbc5498145efe756eaca084c21fc23a6603b70bd08680face",
+    "formation/agent.js": "52192216324903be85a004f65d0123d51e2fecbdefec95b3d91871bcfbaa84c8",
+    "formation/bridge.js": "adf0b968d12b3339b96edf74452d1897f50771f4999814247c0a9adea03b9f29",
+    "formation/control.js": "bdc817a2c16d74cb4a330d593e40200cbcaaf3a09ee648d0e1e4ad885b211611",
+    "formation/decisions.js": "3650a9866990b46bb0de2d0f89e9da972ec3157924caa5abbe668982ca2afb9b",
+    "formation/queue.js": "72bc4abda1629cbf35b84021952111b90c4cdc295b3c24a26abea27ed446a9c0",
+    "formation/worker.js": "25f669c94298f0b13d9b049896b6802f91776b6777dd38da90cd47e818a0bb63"
+  }
+}

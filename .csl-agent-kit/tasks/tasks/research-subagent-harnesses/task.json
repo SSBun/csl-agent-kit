@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "research-subagent-harnesses",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调研主流 Agent Harness 的子代理架构",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依据公开采用度与一手资料比较主流子代理实现，给出适用于 CSL Agent Kit 的设计建议和限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/research-subagent-harnesses.md",
+    "sha256": "a8e1425f87df7b1b1302ad2f98bae6b9f5874918247532f8784739309808f1f7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 17:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "按社区关注度筛选编码宿主，核对派发、隔离、回传和恢复机制，给出分阶段建议。",
+    "result": "- T1: GitHub 关注度与 Claude Code 官方子代理文档，OpenCode e454d479、Codex 4a0dc511、Pi a72730a7、Gemini CLI 1ae374fd、Cline df56020e 对照得出隔离与生命周期建议，未实测。\n- Review gate: Skipped — 纯调研，无审查要求",
+    "verification": "- Passed: 复核六个样本的来源、版本、隔离边界和适用范围。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

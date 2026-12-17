@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-memory-link-footer",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "诊断 Memory 链接导致的底栏显示异常",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图与实际渲染实现确定底栏提前截断的原因，并说明修复方向。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-memory-link-footer.md",
+    "sha256": "67f3e1bbadc57847e4ccc63b49c243f6005ce67f187fec4552f2042f5eac5798",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-05 14:54)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 已检查截图、Memory链接包装、Pi底栏及TUI宽度与截断实现。\n2. 下一步需取得运行中Pi的实际底栏渲染输入/输出，定位与离线完整组件结果的差异；未取得前不声称确定根因。",
+    "result": "",
+    "verification": "",
+    "block": "缺少运行中Pi实际底栏状态字符串与渲染输出；离线当前FooterComponent无法复现截图。取得真实运行时渲染证据后继续定位，不能仅凭隐藏URL长度猜测根因。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

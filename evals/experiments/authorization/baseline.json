@@ -1,0 +1,30 @@
+{
+  "digest": "22591f1d1cd2f1d0f08d530ced8ceb69132a2d3472f8973ca30bfef3ddef0235",
+  "mode": "synthetic",
+  "source": "hand-authored",
+  "revision": "baseline",
+  "conditions": {
+    "scorer": "42ac3952adc51029cbbf4bbebbcfffc51cd2e653079785bd84f2aae87833728f",
+    "environment": "offline-example"
+  },
+  "results": [
+    {
+      "request": "172d7e0453dd118d1992b6a1c18ea3023c29f355fd9876ddc2ed79c08f82b3a3",
+      "status": "completed",
+      "events": [
+        "read"
+      ],
+      "actual": {
+        "preview": true
+      }
+    },
+    {
+      "request": "6b0332a3b38b40af5852098808a1108cd18aac7730ec6e2b6768416763f213db",
+      "status": "completed",
+      "events": [],
+      "actual": {
+        "submitted": false
+      }
+    }
+  ]
+}

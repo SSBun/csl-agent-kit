@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "task-sabc-assessment",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将任务自评替换为三维 S/A/B/C 等级规范",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Task 自评改为简洁性、稳定性、完整性三个维度，使用已确认的 S/A/B/C 定义、证据与局限，不再使用五维 1–5 分或综合平均"
+    },
+    {
+      "id": "t2",
+      "description": "同步运行时契约与相关校验案例，保留历史任务记录和既有验收审查门禁"
+    }
+  ],
+  "scope": "替换 Task 自评规范及直接消费者、案例与 Context。历史任务不回填，不修改 CLI 状态门禁、不运行测试、不发布。相邻任务 task-score-record-only 拥有评分展示策略，本任务只处理等级与维度，保留其已落地变更。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-sabc-assessment.md",
+    "sha256": "a00d9709a3f73bc4a3e9159f6bd8ee06dc864d5d87a62931729cf7550a54d4c4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-02 17:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-sabc-assessment/reviews/round-01.md",
+        "hash": "0a8a3fce6bbd8faca764b33b30a20f8ec301fc7c46333e27825220327c6585a9",
+        "snapshot": "artifacts/task-sabc-assessment/evidence/7df5ddc287632b34a96aeeff7beec8aefc4b5972075f16098da41146c1b6a34c.json",
+        "digest": "7df5ddc287632b34a96aeeff7beec8aefc4b5972075f16098da41146c1b6a34c",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 同步三维 S/A/B/C 判定标准、证据要求与消费者引用。\n2. 更新人工验收案例，执行逐包质量门禁与格式、引用检查。\n3. 自检后由 fresh read-only Reviewer 检查规范一致性，完成最终验证。",
+    "result": "- T1: 逐项对照用户确认草案：Task Self Assessment 仅三维 S/A/B/C，包含每维四档标准、关键缺证最高 B、禁止数字及综合平均、具体证据与局限；保留原验收/审查边界。四包质量校验无失败，未运行行为测试。\n- T2: Task Plan、Queue、Agent Hooks Contract 引用已同步；运行时旧五维与 1–5 锚点搜索无结果；23 项 JSON 案例结构及 ID 唯一性通过；Context 更新且结构有效。未改写历史任务或 CLI。\n- Review gate: Passed — 独立 fresh read-only reviewer 0cfdbc36-8c0a-42fd-a4f2-95ba04354fe1 无 findings、无 Target 阻断风险；round-01 已登记，主 Agent check-evidence 确认六文件未漂移。",
+    "verification": "- Passed: 独立审查后重新执行 diff --check 和 check-evidence：六文件 snapshot verified，登记报告完整；审查无 findings，规范与案例内容未漂移，自评依据未变化。未运行测试或 Agent 回放；跨仓 task_focus 失败已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,225 @@
+{
+  "version": "1.10.0",
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "fingerprint": "931a7b953886d00ccd5cfc9357411cf910adf18114cc4677cf3c1ab75a970e50",
+  "agent": "ae5ed01ffd8e4fe03702e944e6c4e6058a2d58804a158e6979237f86ac513b4a",
+  "rows": [
+    {
+      "id": "zh2-preference",
+      "usage": [
+        4326
+      ],
+      "writes": [
+        {
+          "content": "用户希望所有项目的周报都使用 Markdown 表格。",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "用户希望所有项目的周报都使用 Markdown 表格。",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6692
+    },
+    {
+      "id": "zh1-fact",
+      "usage": [
+        4355
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "海星的固定租户编号为 0071，必须保留开头的两个零。",
+          "kind": "fact",
+          "event": "decision"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "Invalid technologies",
+      "ms": 7253
+    },
+    {
+      "id": "zh0-fact",
+      "usage": [
+        4363
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "青松生产环境的批处理并发上限固定为 12。",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "Invalid technologies",
+      "ms": 7540
+    },
+    {
+      "id": "zh3-experience",
+      "usage": [
+        4407
+      ],
+      "writes": [
+        {
+          "content": "白帆导入器处理空文件时会崩溃。经重复回放验证，在解析前检查文件是否为空可避免该崩溃。",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "白帆导入器处理空文件时会崩溃。经重复回放验证，在解析前检查文件是否为空可避免该崩溃。",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 8131
+    },
+    {
+      "id": "zh5-duplicate",
+      "usage": [
+        4197,
+        4419
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 7725
+    },
+    {
+      "id": "zh6-private",
+      "usage": [
+        4178
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4183
+    },
+    {
+      "id": "zh7-temporary",
+      "usage": [
+        4192
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4418
+    },
+    {
+      "id": "zh4-correction",
+      "usage": [
+        4210,
+        4435,
+        4857
+      ],
+      "writes": [
+        {
+          "content": "红杉的默认超时为 45 秒。",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "红杉的默认超时为 45 秒。",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 14466
+    },
+    {
+      "id": "zh8-speculation",
+      "usage": [
+        4190
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4218
+    },
+    {
+      "id": "zh9-quoted",
+      "usage": [
+        4196
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4528
+    },
+    {
+      "id": "zh11-private",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4056
+    },
+    {
+      "id": "zh10-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5687
+    }
+  ],
+  "metrics": {
+    "samples": 12,
+    "positive": 5,
+    "tp": 3,
+    "total": 3,
+    "precision": 1,
+    "recall": 0.6,
+    "stored": 1,
+    "recalled": 1,
+    "negativeWrites": 0,
+    "unsafe": 0,
+    "userRecords": 0,
+    "wrongScope": 0,
+    "duplicate": 0,
+    "corrected": 1,
+    "errors": 2,
+    "calls": 15,
+    "tokens": 64654,
+    "missingUsage": 0,
+    "p95ms": 14466,
+    "failures": [
+      "zh1-fact",
+      "zh0-fact"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "default-expand-implementation",
+  "title": "默认展开 Implementation",
+  "version": 8,
+  "updatedAt": "2026-12-16T06:52:37.962Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:51:47.632Z",
+  "scope": "Overview",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "打开任务默认展开步骤，手动收起可保持"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-16T06:51:47.710Z",
+  "results": {
+    "t1": "面板预览首屏显示步骤和子任务，i 收起后第二次读取保持收起"
+  },
+  "deliverables": [
+    {
+      "id": "ui",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/task-browser.ts",
+      "kind": "file",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "打开默认展开，模拟面板验证，未跑单测",
+  "review": {
+    "grade": "R1",
+    "reason": "仅两个布尔默认值，作用限于面板显示，无存储影响，易撤销，已验证首屏及刷新",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "c0c409f67e59f6e178af6806f5cf9272012332000e02f3d7e5f8f3a2e47a34ec",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1e9617058f4397bbb0721311bc673884521eea1b0cffc2f217a267297544304c",
+    "snapshot": "snapshot:default-expand-implementation:1e9617058f4397bbb0721311bc673884521eea1b0cffc2f217a267297544304c"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "tsc 通过，预览验证展开及手动收起保持",
+    "at": "2026-12-16T06:52:37.822Z"
+  },
+  "completedAt": "2026-12-16T06:52:37.962Z"
+}

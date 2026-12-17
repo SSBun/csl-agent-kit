@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "test-task-target-prompt-p0",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "验证目标确认提示词的两条 P0 规则",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "单元测试覆盖会话实际注入的目标确认格式，包含固定标题、必填字段、按需范围和颜色回退。"
+    },
+    {
+      "id": "t2",
+      "description": "单元测试覆盖普通确认仅含目标与一句问题，以及省略确认原因和内部工作流说明的指引。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/test-task-target-prompt-p0.md",
+    "sha256": "998f71b1b2a8fcf7b4d6545544b17cf46840bc6a8f3e372a0dbd6077c1e1c975",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 10:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在现有启动 Hook 测试中加入两个独立的 P0 用例，并将重构前的注入断言对齐当前入口。\n2. 运行相关单元测试，并在临时副本中分别移除两条规则以确认用例会失败。",
+    "result": "- T1: 格式用例通过三宿主真实分发检查，并核对字段、颜色及 Markdown 回退。替换入口或完成条件标签分别触发该用例失败。\n- T2: 措辞用例验证注入文本和共享规范均要求结构化目标加一句问题，省略规则来源和确认原因。加入解释或增加问题分别触发该用例失败。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终测试文件与两份协议绑定快照，差异及语法检查通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

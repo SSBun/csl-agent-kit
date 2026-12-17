@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { getAgentDir, getMarkdownTheme, getPackageDir, UserMessageComponent, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
-import { parseColor, truncateToWidth, visibleWidth, type TUI } from "@earendil-works/pi-tui";
+import { DynamicBorder, keyHint, getAgentDir, getMarkdownTheme, getPackageDir, UserMessageComponent, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
+import { Input, Text, parseColor, truncateToWidth, visibleWidth, type TUI } from "@earendil-works/pi-tui";
 import { bindGuardStatus } from "../lib/guard-status.ts";
 import { guardDelivery, guardInstructionType, type GuardDelivery } from "../lib/guard-delivery.ts";
 import { guardStatuses, guardStatusText, type GuardDisplay } from "../lib/guard-state.ts";
@@ -10,7 +10,7 @@ import { selectGuardModel } from "../lib/guard-model.ts";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
 
 const require = createRequire(import.meta.url);
-for (const name of ["bridge", "core", "deployment", "navigation", "schedule", "runtime", "client", "model-settings", "combined-request", "combined-dispatches", "intent"]) {
+for (const name of ["bridge", "core", "lifecycle", "deployment", "navigation", "schedule", "runtime", "client", "model-settings", "combined-request", "combined-dispatches", "intent"]) {
 	const file = require.resolve(`../../bin/guards/${name}.js`);
 	delete require.cache[file];
 }
@@ -20,6 +20,36 @@ const navigation = require("../../bin/guards/navigation.js");
 const modelSettings = require("../../bin/guards/model-settings.js");
 
 type GuardSummary = GuardDisplay & { guardId: string; name: string; role: string; nextWakeAt: number | null; error?: string };
+const guardNameTitle = "Guard name · Next, describe your Goal in chat";
+const firstGuardName = "supervisor";
+
+// Pi's standard input dialog accepts a placeholder but does not render it.
+function promptFirstGuardName(ctx: ExtensionContext, signal: AbortSignal) {
+	return ctx.ui.custom<string | undefined>((_tui, theme, keys, done) => {
+		const input = new Input({ placeholder: firstGuardName, placeholderStyle: text => theme.fg("dim", text) });
+		const border = new DynamicBorder();
+		const title = new Text(theme.fg("accent", guardNameTitle), 1, 0);
+		const hints = new Text(`${keyHint("tui.select.confirm", "submit")}  ${keyHint("tui.select.cancel", "cancel")}`, 1, 0);
+		const cancel = () => done(undefined);
+		signal.addEventListener("abort", cancel, { once: true });
+		return {
+			get focused() { return input.focused; },
+			set focused(value: boolean) { input.focused = value; },
+			handleInput(data: string) {
+				if (keys.matches(data, "tui.select.cancel")) cancel();
+				else if (keys.matches(data, "tui.select.confirm") || data === "\n") done(input.getValue().trim() || firstGuardName);
+				else input.handleInput(data);
+			},
+			render(width: number) {
+				const edge = border.render(width);
+				return [...edge, "", ...title.render(width), "", ...input.render(width), "", ...hints.render(width), "", ...edge];
+			},
+			invalidate() { input.invalidate(); title.invalidate(); hints.invalidate(); },
+			dispose() { signal.removeEventListener("abort", cancel); },
+		};
+	});
+}
+
 const GUARD_STATUS_KEY = "!csl-guard";
 const GUARD_PANEL_TITLE = { dark: parseColor("#7dd3fc"), light: parseColor("#075985") };
 
@@ -60,7 +90,7 @@ function history(ctx: ExtensionContext, supervisionStartedAt?: number) {
 				const output = messageText(message);
 				const error = message.role === "assistant" && message.stopReason === "error" ? message.errorMessage : undefined;
 				const text = [output, error].filter(Boolean).join("\n");
-				return { id: entry.sourceEntry.id, at: Date.parse(entry.sourceEntry.timestamp), role: message.role === "custom" && guardDelivery(message) ? "user" : message.role, text: runtime.clean(text, 1500), truncated: text.length > 1500 };
+				return { id: entry.sourceEntry.id, at: Date.parse(entry.sourceEntry.timestamp), ...(message.role === "toolResult" && message.toolName === "guard_record_progress" && { progressReceipt: true }), role: message.role === "custom" && guardDelivery(message) ? "user" : message.role, text: runtime.clean(text, 1500), truncated: text.length > 1500 };
 			}));
 }
 function taskReference(ctx: ExtensionContext): string | null {
@@ -178,7 +208,9 @@ export default function cslGuard(pi: ExtensionAPI): void {
 			const current = getBridge(ctx);
 			const rows: GuardSummary[] = current.summaries();
 			if (create === "always" || (create === "if-empty" && !rows.length)) {
-				const name = await ctx.ui.input("Guard name · Next, describe your Goal in chat", undefined, { signal: abort.signal });
+				const name = rows.length === 0
+					? await promptFirstGuardName(ctx, abort.signal)
+					: await ctx.ui.input(guardNameTitle, undefined, { signal: abort.signal });
 				if (!name?.trim() || abort.signal.aborted) return;
 				const guard = await current.create({ name }, { setupRequired: true });
 				guardId = guard.guardId;

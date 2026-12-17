@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-example-minimal-frontmatter",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Example Minimal Frontmatter",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove unneeded SOP example frontmatter fields: `id`, `created_by`, `reviewer`, and `approver`."
+    },
+    {
+      "id": "s2",
+      "description": "Keep the useful existing metadata and body revision history."
+    },
+    {
+      "id": "s3",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate frontmatter, skill metadata, and diff formatting."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP documentation change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-example-minimal-frontmatter.md",
+    "sha256": "bad21b003cd160882242fdbbc29450527c381caa9d04f9f618fcdb5bfcfd0419",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove unneeded SOP example frontmatter fields: `id`, `created_by`, `reviewer`, and `approver`.\n- [x] Keep the useful existing metadata and body revision history.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate frontmatter, skill metadata, and diff formatting.\n- [x] Audit the SOP documentation change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

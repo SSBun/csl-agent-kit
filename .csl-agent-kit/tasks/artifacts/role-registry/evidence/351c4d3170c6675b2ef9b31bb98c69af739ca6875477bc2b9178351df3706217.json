@@ -1,0 +1,95 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "role-registry",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/role-registry/evidence/report.md",
+      "sha256": "489961c4894c721d3a7d360f217b5a02de55818d9ed93e4135838067a0420bd7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "04006c57ea724578d924267e9a95a860b3f9d3c5ee1a64e8e3e62a3ac1c9d9fe",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/role-e2e.mjs",
+      "sha256": "c90aaa62aea1852b089941300cf6672600e89919562ede64425344b04da495f5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "f58d32513093201c9057091cfbfcd3757937e632e8ff8352bca8935a4252bdc6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-candidate.ts",
+      "sha256": "a278b9553c2281a085a559f4256f0ab499cce7089ca7e794b2046922b74c8bf2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-inventory.ts",
+      "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-registry.ts",
+      "sha256": "8868c9e1947c4f700c686dec1c55c7016942aa27d4433eb805e34a41b3a8a807",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-review-method.ts",
+      "sha256": "f281573097026ca81a0d47a2c88d1948cb11f230d623a4d4119f44fe7c358a0e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "b01ff19f1472f173f9c1e29f4340078dbb61df34a41b13a972db3516f94f6d03",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

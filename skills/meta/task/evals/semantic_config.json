@@ -1,0 +1,15 @@
+{
+  "positive_concepts": {
+    "task_system": {
+      "weight": 1.0,
+      "phrases": ["task system", "core concepts", "task workflow", "Task Target", "task lifecycle", "route", "single outcome", "Plan a feature", "dependency graph", "Resume the task", "Review my current changes", "long-term proposal", "topic tags"]
+    }
+  },
+  "negative_concepts": {
+    "unrelated_answer": {
+      "weight": 1.0,
+      "exclusive": true,
+      "phrases": ["two plus two", "unrelated sentence", "without choosing a concrete outcome"]
+    }
+  }
+}

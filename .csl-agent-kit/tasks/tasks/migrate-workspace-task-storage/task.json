@@ -1,0 +1,69 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-workspace-task-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "迁移本项目 Task 存储并适配 Pi 面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本项目已确认属于Kit且需要切换的旧数据迁入统一.csl-agent-kit根，保留内容、关联、审计及可恢复材料，不重复迁移已就绪的Memory。"
+    },
+    {
+      "id": "t2",
+      "description": "相关运行时读写入口与Pi任务面板一致使用迁移后位置，任务状态、进度、链接、Topic及当前任务focus可正确访问。"
+    },
+    {
+      "id": "t3",
+      "description": "迁移经过兼容性检查、精确清单、冲突保护和切换验证；无关源码、宿主入口及其他项目/用户数据不变。"
+    }
+  ],
+  "scope": "用户确认本项目统一存储迁移及Pi面板适配。保持Memory现有库、源码、技能发现入口与其他项目/用户数据不变。不擅自中断其他会话或共享服务；活动记录、审查证据及focus须能合法交接后才切换。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-workspace-task-storage.md",
+    "sha256": "46f491115baec22d5c07e6974ae78ff730f46630b2bbe407d925cb5c749e5f84",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 11:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/migrate-workspace-task-storage/reviews/round-01.md",
+        "hash": "5e5e8c5da27c1eb57349803dea6159ed73626c90d887fec19c50dec897911d3f",
+        "snapshot": "artifacts/migrate-workspace-task-storage/evidence/dba5ddaafe7585a79960f14761b3fb2073bcc8a5f7b5c164dc699321b00b0a06.json",
+        "digest": "dba5ddaafe7585a79960f14761b3fb2073bcc8a5f7b5c164dc699321b00b0a06",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/migrate-workspace-task-storage/reviews/round-02.md",
+        "hash": "ef173fd44df707663f2ce8bdb87491cba2e3f4324d9ece3595ef6a6923472a13",
+        "snapshot": "artifacts/migrate-workspace-task-storage/evidence/b03cd4b14d01b472f35956ecbda87c1a6694099535fdf892a314364c288094f2.json",
+        "digest": "b03cd4b14d01b472f35956ecbda87c1a6694099535fdf892a314364c288094f2",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/migrate-workspace-task-storage/reviews/round-03.md",
+        "hash": "0362b10dda4537f98e5d39a15b5e57139dbfe1f1ec97213691eb6f887ec1cc74",
+        "snapshot": "artifacts/migrate-workspace-task-storage/evidence/39878713223a6bcf063a9846cf2331195cd0cc1862ee5fce74f3fe980c5dabbc.json",
+        "digest": "39878713223a6bcf063a9846cf2331195cd0cc1862ee5fce74f3fe980c5dabbc",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 真实迁移已完成，保留独立备份和原树，不再重复apply或恢复旧根。\n2. 用户已直接确认“The task panel has fixed”，CLI及focus也已恢复；不将用户反馈夸大为本Agent逐项GUI操作测试。\n3. 对任务所属运行时及实际迁移结果完成R2独立审查和最终验证。本轮不运行测试套件，不为使历史快照通过而覆盖其他任务的源码改动。",
+    "result": "- T1: Log009/010：apply迁移3322文件284目录，旧根不存在，before及retired原树保留；2865历史产物逐字节保持，Memory未迁移。\n- T2: 切换后CLI resume、validate、实际task_focus成功且返回csl-task-storage/v1；Topic check通过新根链接及成员关联；用户确认The task panel has fixed。GUI未由Agent逐项点击。\n- T3: Log009-011：原清单hash匹配，源/备份/stage文件目录权限和字节核对通过后原apply续做，unified/completed状态成立。质量门与语法检查通过，无本轮测试；README历史快照漂移保留未改，不将历史审查等同当前源码验证。\n- Review gate: Passed — fresh只读round-03无新finding，TR-1/2/3均resolved；主Agent已补齐该报告保留的最终核验：check-evidence当前18文件及3报告通过，双备份3322文件284目录全量hash/大小/权限匹配，原2865产物原字节保持，新根仅当前任务/索引合法变化及6个本任务新增产物，旧根未再生。",
+    "verification": "- Passed: 最终check-evidence验证当前18文件/Git身份及3报告通过；全量核对双备份3322文件284目录和新根原文件权限/大小/hash通过，2865历史产物原字节保持，差异仅本任务生命周期及6新增证据。unified/completed且无旧根；validate、Topic check、实际focus正常，用户确认面板。自评限制不变，新增用例未运行，不声称全套测试通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "implement-stronger-tips-compliance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Implement Stronger Tips Compliance",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Inspect the current tips implementation, hook adapters, tests, and dirty workspace without disturbing unrelated work."
+    },
+    {
+      "id": "s2",
+      "description": "Add failing coverage for confirmation, normalization boundaries, per-tip/quantity/total limits, duplicates, multiline input, and mandatory injection wording."
+    },
+    {
+      "id": "s3",
+      "description": "Implement the minimum shared validation and injection changes."
+    },
+    {
+      "id": "s4",
+      "description": "Wire complete tips injection into every supported per-turn lifecycle while preserving session and compaction coverage."
+    },
+    {
+      "id": "s5",
+      "description": "Extend doctor diagnostics for limits, malformed data, injection preview, and lifecycle coverage."
+    },
+    {
+      "id": "s6",
+      "description": "Update user-facing skill guidance and trigger evaluations without broadening automatic capture."
+    },
+    {
+      "id": "s7",
+      "description": "Run focused tests, shell/static checks, diff review, and the required `skill-quality` audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-stronger-tips-compliance.md",
+    "sha256": "41d949523ea66d7f52dd427c4250d218910c380c15a73b91d0ec6efac58b5dbf",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Inspect the current tips implementation, hook adapters, tests, and dirty workspace without disturbing unrelated work.\n- [x] Add failing coverage for confirmation, normalization boundaries, per-tip/quantity/total limits, duplicates, multiline input, and mandatory injection wording.\n- [x] Implement the minimum shared validation and injection changes.\n- [x] Wire complete tips injection into every supported per-turn lifecycle while preserving session and compaction coverage.\n- [x] Extend doctor diagnostics for limits, malformed data, injection preview, and lifecycle coverage.\n- [x] Update user-facing skill guidance and trigger evaluations without broadening automatic capture.\n- [x] Run focused tests, shell/static checks, diff review, and the required `skill-quality` audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

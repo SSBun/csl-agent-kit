@@ -106,7 +106,7 @@ function toolCategory(toolName: string | null): string | null {
 
 /**
  * Build an Agent Hooks event payload for a Pi hook event.
- * Mirrors native-hook.js normalizePayload, adapted for Pi's event shapes.
+ * Normalize Pi events for Agent Hooks.
  */
 function buildPayload(
 	event: string,
@@ -314,7 +314,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 
 	/**
 	 * Run Agent Hooks run-script rules for `event`. Best-effort: scripts execute
-	 * via spawnSync with the same env contract as native-hook.js, but their
+	 * via spawnSync with the Agent Hooks environment, but their
 	 * stdout is not surfaced to the model on Pi (no inject channel for these
 	 * events). Use this for side-effect scripts (notifications, indexing).
 	 */

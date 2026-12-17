@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "commit-current-worktree",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交当前全部本地改动（2026-07-20）",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认并发写入已停止，将未完成 Trial 013 作为真实 checkpoint 固定全部本地改动快照。"
+    },
+    {
+      "id": "s2",
+      "description": "运行仓库、skill、任务索引及差异检查。"
+    },
+    {
+      "id": "s3",
+      "description": "通过独立 adversarial review 后创建 commit。"
+    },
+    {
+      "id": "s4",
+      "description": "验证 commit 与工作区状态，不执行 push 或 publish。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-current-worktree.md",
+    "sha256": "f090e419ed2cacd262f88e2cfaf71ecb9b4c839a11cb12405a6af81ce5ecc9b7",
+    "status": "completed",
+    "original": "已完成（2026-07-20）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认并发写入已停止，将未完成 Trial 013 作为真实 checkpoint 固定全部本地改动快照。\n- [x] 运行仓库、skill、任务索引及差异检查。\n- [x] 通过独立 adversarial review 后创建 commit。\n- [x] 验证 commit 与工作区状态，不执行 push 或 publish。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

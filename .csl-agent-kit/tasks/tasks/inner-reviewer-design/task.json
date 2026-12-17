@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "inner-reviewer-design",
+  "title": "完成内置 Reviewer 设计",
+  "version": 12,
+  "updatedAt": "2026-12-16T04:43:43.482Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T04:41:49.090Z",
+  "scope": "仅设计文档",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "design",
+      "description": "审查契约、现状差距和验收场景"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对审查链路"
+    },
+    {
+      "id": "spec",
+      "description": "完成并核验设计"
+    }
+  ],
+  "startedAt": "2026-12-16T04:41:54.652Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:42:02.622Z",
+      "result": "核对 registry、roles、candidate 和 lifecycle 的两条路径",
+      "finishedAt": "2026-12-16T04:42:26.122Z"
+    },
+    "spec": {
+      "status": "completed",
+      "startedAt": "2026-12-16T04:42:26.340Z",
+      "result": "五节设计和六个验收场景，七个链接均有效",
+      "finishedAt": "2026-12-16T04:43:34.177Z"
+    }
+  },
+  "results": {
+    "design": "对照当前角色注册、候选读取、任务反馈和生命周期代码，文档分别定义两种入口、复审、恢复和六项验收，新增项单列。仅静态核对。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc",
+      "kind": "file",
+      "targetIds": [
+        "design"
+      ],
+      "path": "docs/reviewer.md",
+      "change": "created"
+    }
+  ],
+  "summary": "完成 docs/reviewer.md，未改变运行逻辑，未执行测试或模型评测。",
+  "review": {
+    "grade": "R1",
+    "reason": "独立说明文档，范围明确，只影响阅读者，无运行时或权限变化，可直接撤回。已核对两条源码路径与文档引用。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/reviewer.md",
+        "sha256": "ce60b096e9f30401885b46105e72eaaf65bfd88017a5369bc63dd427f810004c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "caf1b7134676b9c1b3651558554e663b076bacc3b2385d47e1afc1944aff6e72",
+    "snapshot": "snapshot:inner-reviewer-design:caf1b7134676b9c1b3651558554e663b076bacc3b2385d47e1afc1944aff6e72"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对文档五节、两种审查模式、六项验收与七个有效引用。仅设计，未运行测试。",
+    "at": "2026-12-16T04:43:42.737Z"
+  },
+  "completedAt": "2026-12-16T04:43:43.482Z"
+}

@@ -1,0 +1,727 @@
+[
+  {
+    "suite": "regression",
+    "name": "transport",
+    "query": "network deadline",
+    "expected": [
+      "a"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "transport",
+    "query": "请求超时",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "transport",
+    "query": "连接池大小",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "transport",
+    "query": "database timeout",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "transport",
+    "query": "request retries",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "packages",
+    "query": "package manager",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "packages",
+    "query": "安装依赖",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "packages",
+    "query": "deployment",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "packages",
+    "query": "package signature",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "experience",
+    "query": "slow queries",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "experience",
+    "query": "数据库慢查询",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "experience",
+    "query": "storage module",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "versions",
+    "query": "worker limit",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "versions",
+    "query": "worker limit 1",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "duplicates",
+    "query": "formatter",
+    "expected": [
+      "a",
+      "b"
+    ],
+    "before": [
+      "b",
+      "a"
+    ],
+    "after": [
+      "b",
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "duplicates",
+    "query": "prettier",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "regression",
+    "name": "budget",
+    "query": "compression policy",
+    "expected": [
+      "a",
+      "b"
+    ],
+    "before": [
+      "b",
+      "a…"
+    ],
+    "after": [
+      "b",
+      "a…"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "recovery",
+    "query": "restore backup",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "recovery",
+    "query": "encryption",
+    "expected": [
+      "b"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "recovery",
+    "query": "backup encryption",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "delivery",
+    "query": "发布审批",
+    "expected": [
+      "a"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "delivery",
+    "query": "回滚快照",
+    "expected": [
+      "b"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "delivery",
+    "query": "release rollback",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "isolation",
+    "query": "并发写入",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "isolation",
+    "query": "并发写入",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "isolation",
+    "query": "query plans",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "identity",
+    "query": "令牌过期",
+    "expected": [
+      "a"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "identity",
+    "query": "会话刷新",
+    "expected": [
+      "b"
+    ],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "identity",
+    "query": "cookie expiration",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "distinct",
+    "query": "default serializer",
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ],
+    "before": [
+      "a",
+      "c",
+      "b"
+    ],
+    "after": [
+      "a",
+      "c",
+      "b"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "distinct",
+    "query": "serializer logs",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "limits",
+    "query": "archive quota",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "limits",
+    "query": "quota 32",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "holdout",
+    "name": "compact",
+    "query": "tracing",
+    "expected": [
+      "a",
+      "b"
+    ],
+    "before": [
+      "b",
+      "a…"
+    ],
+    "after": [
+      "b",
+      "a…"
+    ],
+    "mode": "fts5",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "scheduling",
+    "query": "夜间清理过期构建产物",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "scheduling",
+    "query": "Who gets notified if CI fails?",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "scheduling",
+    "query": "artifact size",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "scheduling",
+    "query": "hardware procurement",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "payments",
+    "query": "prevent duplicate payment webhooks",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "payments",
+    "query": "refund approval",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "payments",
+    "query": "开发环境银行接口",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "payments",
+    "query": "火车时刻表",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "editor",
+    "query": "如何找回意外关掉的未保存文本",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "editor",
+    "query": "why are remote pictures hidden in preview",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "editor",
+    "query": "profile.json",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "editor",
+    "query": "DNS cache TTL",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "reports",
+    "query": "销售报表结算周期",
+    "expected": [
+      "a"
+    ],
+    "before": [
+      "a"
+    ],
+    "after": [
+      "a"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "reports",
+    "query": "营收导出应排除哪些订单",
+    "expected": [
+      "b"
+    ],
+    "before": [
+      "b"
+    ],
+    "after": [
+      "b"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "reports",
+    "query": "spreadsheet encoding",
+    "expected": [
+      "c"
+    ],
+    "before": [
+      "c"
+    ],
+    "after": [
+      "c"
+    ],
+    "mode": "hybrid",
+    "equal": true
+  },
+  {
+    "suite": "unseen",
+    "name": "reports",
+    "query": "database restore procedure",
+    "expected": [],
+    "before": [],
+    "after": [],
+    "mode": "hybrid",
+    "equal": true
+  }
+]

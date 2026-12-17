@@ -1,0 +1,144 @@
+{
+  "taskId": "reviewer-suite",
+  "snapshot": "snapshot:reviewer-suite:6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0",
+  "files": [
+    "docs/guide.md",
+    "evals/README.md",
+    "evals/reviewer/README.md",
+    "evals/reviewer/cases.mjs",
+    "evals/reviewer/offline.mjs",
+    "evals/reviewer/suite.mjs",
+    "evals/role-e2e.mjs",
+    "pi/extensions/csl-settings.ts",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+    "skills/meta/task-execute/references/review-loop.md",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-settings.test.mjs",
+    "tests/pi-subagent-worker.test.mjs"
+  ],
+  "runId": "14f35dc1-f422-46e9-af53-5b359576a9f6",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bf2d48a8d04f38ad06a6ac5790f28fb87892bf4a7eaa31fd920aea77956f5dbf"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "a278b9553c2281a085a559f4256f0ab499cce7089ca7e794b2046922b74c8bf2"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "f281573097026ca81a0d47a2c88d1948cb11f230d623a4d4119f44fe7c358a0e"
+    },
+    {
+      "file": "pi/agents/reviewer.md",
+      "sha256": "dffb1bd7c30202230d5d7f36e1a301046a8829e1e41e11a46cad35b1cb455d52"
+    },
+    {
+      "file": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/verification.log",
+      "sha256": "d9af2d8e472e2901d4910c265e2bdefb42f48697fbd217871b29f3e557fd9428"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/migration.diff",
+      "sha256": "23b2118af95819eb7e0f594efe9cc9e29dc13fd342d082f495bda1f69007ad25"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/initial.json",
+      "sha256": "a312b8ec2940f652cdee1f396236e3d8d310f9c3315b0ecf60703ac47f06fc38"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+    },
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "f2a06b605c58024445ef41525df1ac5a425a71fd20aa82dc42df4410f016c1cd"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "af722e1a351175a71020579601b62463c31132171a758cca453f4a06f809be02"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "edd9f84e25cfbc8945dfea7d2b28d2bcc101a84e2e7139ffb99d09307cec3a65"
+    },
+    {
+      "file": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "62b83a1a290530d13021ed3359344bdaa87f83c200b831546ef5423dd7a7dc87"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "3c5056015d689a9608439fd794f54e9140eff3c731696d3a9f277ef3ff3c8974"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "5df64dc29af1c4614a5aa0702c493f8767401781f02b0473e34383784951e483"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/second.json",
+      "sha256": "3aafd8091b0fc9a2d649c28fdbb7441d95c3dc5b26f3e5687321496cef0dfd86"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 — Resolved. verification.log:1-99 provides Node and SDK versions, scoped hashes, both strict TypeScript commands, role-e2e results, 16-variant preview results, 64-page offline results and skill-check observations. These remain inherited execution evidence.",
+    "TR-2 — Resolved within the delegated migration scope. Final registrations, schemas and supplied callers use role/input; legacy top-level fields are rejected. migration.diff was examined as chronological edit evidence, and verification.log:100-112 supplies the active-reference inventory.",
+    "TR-3 — Resolved. Read all newly granted dependencies. subagent-lock.ts:6-30 acquires a SQLite write transaction before archive loading and retains it until close; a competing opener cannot become a writer. subagent-store.ts:51-101 enforces ownership and checks the prior archive digest before replacement. bin/tasks/files.js:239-254 holds exclusive ownership across task reads, version checks and commits; its journal and recovery paths at lines 130-215 validate prior state and event prefixes before completing an interrupted commit. model.js and record.js provide the referenced record validators. No remaining dependency-access gap blocks verification of preserved dispatch isolation and evidence."
+  ],
+  "checks": "Performed one read-only static review of all 43 supplied files, reading each from line 1 through every continuation, for snapshot:reviewer-suite:6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0. Traced unified spawn, automatic configuration, queued revalidation, synchronous admission before asynchronous preparation, fresh Reviewer sessions, capability restrictions, private drafts, candidate identity and paging, required snapshot coverage, feedback registration and retrieval-time drift rejection. Examined competing archive/task callers, lock boundaries, initialization, repeated opens and interrupted-commit recovery. Checked all four synthetic projects, 16 variants, public-entry probes, blind input/oracle separation and scoring paths. Findings: none demonstrated. No tests, shell, Git operations or mutations were performed.",
+  "authorEvidence": "Read verification.log, migration.diff, initial.json and second.json completely. The log reports strict TypeScript checks against SDKs 1.4.0 and 1.10.0, role-e2e observations, 16 variants with two behavior probes each, 16 offline reviews over 64 pages, syntax checks and skill checks with one task-execute context-budget warning. Compared these claims with the supplied check implementations. The prior reports establish the history of TR-1 through TR-3; their conclusions were not treated as substitutes for source inspection.",
+  "limits": "Review covers the supplied API migration and complex offline reviewer suite, including the granted runtime dependencies. Repository-wide reference-search results and execution results are inherited from the author's log. Snapshot hashing and final drift verification belong to the host and were not independently reproduced. migration.diff is chronological edit evidence, not a Git baseline. Historical archives and unrelated framework/storage redesign were excluded. No live benchmark, general unit suite or interactive TUI was run; synthetic results do not establish real-model reviewer capability."
+}

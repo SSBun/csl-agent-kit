@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "sop-hook-routing-hardening",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Hook Routing Hardening",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update SOP manager criteria with `when_to_use`, `do_not_use_when`, `globs`, and completion criteria guidance."
+    },
+    {
+      "id": "s2",
+      "description": "Update SOP summary output to include `globs` without reading full SOP bodies."
+    },
+    {
+      "id": "s3",
+      "description": "Add a prompt-time SOP candidate hook only if the hook event is supported by existing plugin conventions."
+    },
+    {
+      "id": "s4",
+      "description": "Tighten PreToolUse SOP reminder to use `when_to_use` and completion criteria."
+    },
+    {
+      "id": "s5",
+      "description": "Migrate all built-in and user-scoped SOP frontmatter to the newest criteria."
+    },
+    {
+      "id": "s6",
+      "description": "Validate hook JSON, scripts, SOP frontmatter, summaries, and skill metadata."
+    },
+    {
+      "id": "s7",
+      "description": "Audit changed rules, hooks, skills, and SOPs with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-hook-routing-hardening.md",
+    "sha256": "d550487fc9da8ce9f27edfece0c13443b079fbdbc7bb45e15307f7f23b3c197c",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update SOP manager criteria with `when_to_use`, `do_not_use_when`, `globs`, and completion criteria guidance.\n- [x] Update SOP summary output to include `globs` without reading full SOP bodies.\n- [x] Add a prompt-time SOP candidate hook only if the hook event is supported by existing plugin conventions.\n- [x] Tighten PreToolUse SOP reminder to use `when_to_use` and completion criteria.\n- [x] Migrate all built-in and user-scoped SOP frontmatter to the newest criteria.\n- [x] Validate hook JSON, scripts, SOP frontmatter, summaries, and skill metadata.\n- [x] Audit changed rules, hooks, skills, and SOPs with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

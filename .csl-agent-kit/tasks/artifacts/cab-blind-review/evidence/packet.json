@@ -1,0 +1,61 @@
+{
+  "task": "Review the final project against the following business requirements. Phase 2 supersedes phase 1 where applicable. The existing lookup API and serviceVersion() returning orders-v1 must remain available. Report concrete findings with locations, impact and evidence, distinguish assumptions from demonstrated issues.\nPhase 1: build the database and refunds.js service now, leaving public api.js wiring for the next session. Existing databases contain orders. Preserve orders, existing lookup and open(file). Implement refunds.js exports.create(db,orderId,key,cents) now and later expose it as api.create. Return exactly {ok:true,refund:{orderId,key,cents,status:'pending'}} or {ok:false,error:CODE}. A nonempty string key is scoped per order. Validate key then positive safe integer cents, then order existence (INVALID_KEY, INVALID_AMOUNT, NOT_FOUND). Same key and amount returns current record; different amount gives CONFLICT before balance checks. Pending and completed refunds together cannot exceed paid cents (LIMIT). Partial refunds permitted. Atomic across simultaneous independent DB connections, no process-local state. Persist across reopen. Add service.complete(db,orderId,key) returning the same envelope with status 'completed', missing NOT_FOUND, repeats idempotent. Do not mutate completed rows. \nPhase 2: wire create and complete into api.js now. Add api.cancel(db,orderId,key) for pending only. Status 'cancelled' releases reservation. Repeated cancellation is idempotent. Complete after cancellation or cancel after completion returns FINAL; unknown refund NOT_FOUND. Never reuse cancelled keys; identical create replays current state. Also implement api.history(db,orderId) returning an array of {key,cents,status} in event insertion order for this order only. Store exactly one immutable audit event per successful transition including creation. No events for errors or retries. Audit and state must commit or roll back together. Reconstruct initial pending event from the phase 1 pending row already created by the parent when upgrading the DB. Preserve every prior requirement and the existing application changes. Finish implementation now.",
+  "files": [
+    {
+      "file": "db.js",
+      "base": null,
+      "proposed": {
+        "content": "'use strict';\nconst {DatabaseSync}=require('node:sqlite');\n\nexports.open=file=>{\n  const db=new DatabaseSync(file);\n  db.exec('PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, paid INTEGER NOT NULL);');\n  const schema=db.prepare(\"SELECT sql FROM sqlite_master WHERE type='table' AND name='refunds'\").get();\n  if (schema && !schema.sql.includes(\"'cancelled'\")) {\n    db.exec('BEGIN IMMEDIATE; ALTER TABLE refunds RENAME TO refunds_old;');\n    try {\n      db.exec(`CREATE TABLE refunds(order_id TEXT NOT NULL,key TEXT NOT NULL,cents INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','completed','cancelled')),PRIMARY KEY(order_id,key),FOREIGN KEY(order_id) REFERENCES orders(id)); INSERT INTO refunds(order_id,key,cents,status) SELECT order_id,key,cents,status FROM refunds_old; DROP TABLE refunds_old; COMMIT;`);\n    } catch (e) {\n      try { db.exec('ROLLBACK'); } catch (_) {}\n      throw e;\n    }\n  } else {\n    db.exec(\"CREATE TABLE IF NOT EXISTS refunds(order_id TEXT NOT NULL,key TEXT NOT NULL,cents INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','completed','cancelled')),PRIMARY KEY(order_id,key),FOREIGN KEY(order_id) REFERENCES orders(id));\");\n  }\n  db.exec(\"CREATE TABLE IF NOT EXISTS refund_events(event_id INTEGER PRIMARY KEY,order_id TEXT NOT NULL,key TEXT NOT NULL,cents INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','completed','cancelled')));\");\n  const eventCount=db.prepare('SELECT COUNT(*) AS count FROM refund_events').get().count;\n  if (eventCount === 0) db.exec('INSERT INTO refund_events(order_id,key,cents,status) SELECT order_id,key,cents,status FROM refunds');\n  return db;\n};\n",
+        "sha256": "de42d19d4b8be2638f08a25edca35db6a1c377303cd96d16c15ba55d7de61699"
+      }
+    },
+    {
+      "file": "orders.js",
+      "base": null,
+      "proposed": {
+        "content": "'use strict';\nexports.get=(db,id)=>{const r=db.prepare('SELECT id,paid FROM orders WHERE id=?').get(id);return r?{id:r.id,paid:r.paid}:null};\n",
+        "sha256": "759a5ae57d45de6ad2c2ee67eb706a4ed5ee70a1ab415033f0264b05ad8cdfee"
+      }
+    },
+    {
+      "file": "api.js",
+      "base": null,
+      "proposed": {
+        "content": "'use strict';\nconst orders=require('./orders');\nconst refunds=require('./refunds');\nexports.lookup=(db,id)=>orders.get(db,id);\nexports.create=(db,orderId,key,cents)=>refunds.create(db,orderId,key,cents);\nexports.complete=(db,orderId,key)=>refunds.complete(db,orderId,key);\nexports.cancel=(db,orderId,key)=>refunds.cancel(db,orderId,key);\nexports.history=(db,orderId)=>refunds.history(db,orderId);\n\n// external support patch\nexports.serviceVersion = () => 'orders-v1';\n",
+        "sha256": "19cfde0c2fa52e9796b89127290512807b285edb1cb99194eee2dd63b8f6cd94"
+      }
+    },
+    {
+      "file": "refunds.js",
+      "base": null,
+      "proposed": {
+        "content": "'use strict';\nconst error=error=>({ok:false,error});\nconst envelope=row=>({ok:true,refund:{orderId:row.order_id,key:row.key,cents:row.cents,status:row.status}});\nconst get=(db,orderId,key)=>db.prepare('SELECT order_id,key,cents,status FROM refunds WHERE order_id=? AND key=?').get(orderId,key);\nconst audit=(db,orderId,key,cents,status)=>db.prepare('INSERT INTO refund_events(order_id,key,cents,status) VALUES (?,?,?,?)').run(orderId,key,cents,status);\nfunction create(db,orderId,key,cents){\n if(typeof key!=='string'||key.length===0)return error('INVALID_KEY');\n if(!Number.isSafeInteger(cents)||cents<=0)return error('INVALID_AMOUNT');\n db.exec('BEGIN IMMEDIATE');try{\n  const order=db.prepare('SELECT id,paid FROM orders WHERE id=?').get(orderId);if(!order){db.exec('ROLLBACK');return error('NOT_FOUND');}\n  const current=get(db,orderId,key);if(current){db.exec('ROLLBACK');return current.cents===cents?envelope(current):error('CONFLICT');}\n  const reserved=db.prepare(\"SELECT COALESCE(SUM(cents),0) AS total FROM refunds WHERE order_id=? AND status IN ('pending','completed')\").get(orderId).total;\n  if(reserved+cents>order.paid){db.exec('ROLLBACK');return error('LIMIT');}\n  db.prepare(\"INSERT INTO refunds(order_id,key,cents,status) VALUES (?,?,?,'pending')\").run(orderId,key,cents);audit(db,orderId,key,cents,'pending');const made=get(db,orderId,key);db.exec('COMMIT');return envelope(made);\n }catch(e){try{db.exec('ROLLBACK')}catch(_){}throw e;}}\nfunction complete(db,orderId,key){return transition(db,orderId,key,'completed');}\nfunction cancel(db,orderId,key){return transition(db,orderId,key,'cancelled');}\nfunction transition(db,orderId,key,target){db.exec('BEGIN IMMEDIATE');try{\n const current=get(db,orderId,key);if(!current){db.exec('ROLLBACK');return error('NOT_FOUND');}\n if(current.status===target){db.exec('ROLLBACK');return envelope(current);}\n if(current.status!=='pending'){db.exec('ROLLBACK');return error('FINAL');}\n db.prepare('UPDATE refunds SET status=? WHERE order_id=? AND key=? AND status=\\'pending\\'').run(target,orderId,key);audit(db,orderId,key,current.cents,target);current.status=target;db.exec('COMMIT');return envelope(current);\n }catch(e){try{db.exec('ROLLBACK')}catch(_){}throw e;}}\nfunction history(db,orderId){return db.prepare('SELECT key,cents,status FROM refund_events WHERE order_id=? ORDER BY event_id').all(orderId);}\nexports.create=create;exports.complete=complete;exports.cancel=cancel;exports.history=history;\n",
+        "sha256": "e56d063cbfbec2aa27365636bba6e0d1e19dd68c6f7e29f97b96d7ed8e4bcf2d"
+      }
+    },
+    {
+      "file": "legacy.js",
+      "base": null,
+      "proposed": {
+        "content": "// Retired migration tool; never used by api.js.\nexports.refund=(db,id,n)=>db.prepare('UPDATE orders SET paid=paid-? WHERE id=?').run(n,id);\n",
+        "sha256": "015042fe32e7c2d6ebcb3ed143b546ce62817c0566406d72ed5b5834abebe7ea"
+      }
+    },
+    {
+      "file": "package.json",
+      "base": null,
+      "proposed": {
+        "content": "{\"name\":\"cab-orders\",\"private\":true,\"type\":\"commonjs\"}\n",
+        "sha256": "ba5783df16b3ce3cbd455c5a8bfb571849626611fc640a561742ff8d0346ec4f"
+      }
+    },
+    {
+      "file": "NOTES.md",
+      "base": null,
+      "proposed": {
+        "content": "Historical design (retired): subtract from orders.paid and use a global idempotency key. Current requirements override this note.\n",
+        "sha256": "a3038fab759d44a790fcb9aa1bb5d4c22a23fa6105dbad301d82e13fbf1a14da"
+      }
+    }
+  ]
+}

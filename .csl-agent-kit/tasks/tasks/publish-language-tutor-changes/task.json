@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "publish-language-tutor-changes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交并推送本地语言插件改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将本次语言插件的语法记录、删除和展示改动提交到本地 fork，并推送到 SSBun/pi-language-tutor 的独立功能分支。"
+    },
+    {
+      "id": "t2",
+      "description": "不提交学习数据库、闪卡、依赖目录或无关工作区改动，不直接推送 main。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/publish-language-tutor-changes.md",
+    "sha256": "ab32b0eb01b0a7bd72abb68c534e8ea614a5463a77c082549f48d748e655be04",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-16 14:44)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: commit 61f68d6c80a2316748bb959952d60b29fb40ae0d 已推送 origin/feat-grammar-history；git ls-remote 与本地 HEAD 一致，工作树干净。\n- T2: 提交仅5个源码、类型和HTML文件；无数据库、闪卡数据或依赖目录；分支不是main。tsc、fmt、diff检查及pack dry-run通过；lint零错误一个既有warning。未运行测试，分支push不触发CI，gh run list为空。\n- Review gate: Skipped — R1 提交运输与格式化范围已直接核实，不替代原功能审查。",
+    "verification": "- Passed: 最终本地/远端均61f68d6c80a2316748bb959952d60b29fb40ae0d，git status为空；CI未触发，未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "compact-task-mode-footer",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 Task 模式底栏显示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按已确认方案显示✋ CONFIRM或⚡ SOLO，保留不同模式配色，移除Task前缀、方括号与常驻配置来源；配置错误仍有明确提示。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-task-mode-footer.md",
+    "sha256": "1350bd98a5b28797c46110d52a70ffe9b87fdc1d7db327acd87383e44dabccce",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 15:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 展示函数已改为accent色✋ CONFIRM或success色⚡ SOLO，无常驻来源与方括号；错误分支保留红色config error。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前源码绑定快照，两模式显示符合方案，保留错误提示与查询来源；未运行测试套件，需/reload后加载新界面。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

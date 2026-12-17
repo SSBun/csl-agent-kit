@@ -1,0 +1,162 @@
+--- core.js
++++ core.js
+@@ -454,7 +454,7 @@
+       // that receipt or turn a successful mutation into a failed write.
+       let pending;
+       try {
+-        if (deferIndex && !process.env.CSL_MEMORY_SOCKET) {
++        if (deferIndex && process.env.CSL_MEMORY_EMBEDDING_DIR && !process.env.CSL_MEMORY_SOCKET) {
+           deferIndex(scope);
+           return result;
+         }
+--- formation/bridge.js
++++ formation/bridge.js
+@@ -50,21 +50,11 @@
+       const pending=db.prepare("SELECT count(*) AS n FROM jobs WHERE state IN ('pending','running')").get().n;
+       const failed=db.prepare("SELECT count(*) AS n FROM jobs WHERE state='failed'").get().n;
+       const waiting=db.prepare("SELECT count(*) AS n FROM changes WHERE state IN ('waiting','approved','conflict')").get().n;
+-      status(ctx,current.error || (s.error ? `Mem ⚠ ${s.error}` : require('../panel-status').memoryLabel(pending,waiting,failed)));
++      status(ctx,current.error || s.error || `Memory: ${pending} queued · ${waiting} review · ${failed} failed`);
+     } catch(e) { status(ctx,`Memory: ${e.code || 'QUEUE_ERROR'}`); }
+   }
+   function begin(ctx,tree=false) {
+     close();
+-    if (process.env.CSL_MEMORY_ENABLED==='0') return;
+-    if (!tree && host.defaults) {
+-      try {
+-        const setup=require('./defaults').prepare(ctx.cwd);
+-        if (setup?.activated) {
+-          const notice='Memory is on. Future visible exchanges and relevant project memories may go to your configured model provider. Disable in /csl-settings → Memory or set CSL_MEMORY_ENABLED=0.';
+-          if (ctx.hasUI) ctx.ui.notify(notice,'warning'); else console.error(notice);
+-        }
+-      } catch(e) { warn(ctx,e); }
+-    }
+     if (!fs.existsSync(home())) return;
+     let db;
+     try {
+--- formation/control.js
++++ formation/control.js
+@@ -20,7 +20,7 @@
+     const info=runMemory('inspect',{limit:1},{workspace:p.root}).data;
+     if (info.schema!==2 || !info.locations.includes(p.root)) fail('INIT_REQUIRED','Use an initialized schema 2 workspace');
+   }
+-  const db=open(p,action==='enable' || action==='disable');
++  const db=open(p,action==='enable');
+   if (!db) {
+     if (['status','disable'].includes(action)) return {enabled:false,projectId:p.projectId};
+     fail('INACTIVE','No queue for this project');
+--- formation/queue.js
++++ formation/queue.js
+@@ -56,16 +56,15 @@
+   const s = state(db);
+   if (!s.enabled || s.epoch !== epoch) fail('INACTIVE','Memory formation is disabled or was reconfigured');
+ }
+-function toggle(db, enabled, initial=false) {
++function toggle(db, enabled) {
+   return atomic(db,()=>{
+     const prior = state(db);
+-    if (initial && prior.epoch) return {enabled:Boolean(prior.enabled)};
+     if (enabled && !prior.enabled) db.exec('DELETE FROM cursors');
+-    if (!prior.epoch || Boolean(prior.enabled) !== enabled) {
++    if (Boolean(prior.enabled) !== enabled) {
+       db.prepare('UPDATE service SET enabled=?,epoch=?,owner=NULL,heartbeat=NULL,error=NULL').run(+enabled,randomUUID());
+       db.exec("UPDATE jobs SET state='paused',error='STOPPED' WHERE state IN ('running','pending')");
+     }
+-    return {enabled,...(initial?{activated:true}:{})};
++    return {enabled};
+   });
+ }
+ function visible(entry) {
+--- providers/lifecycle.js
++++ providers/lifecycle.js
+@@ -8,17 +8,15 @@
+ const fail=code=>{throw new MemoryError(code,`Local embedding service: ${code}`);};
+ function config(){
+   const env=process.env;
+-  const weights=require('./llama-install');
+-  if(weights.disabled())return {mode:'disabled'};
+   if(env.CSL_MEMORY_SOCKET)return {mode:'external',socket:env.CSL_MEMORY_SOCKET};
+-  const native=!env.CSL_MEMORY_EMBEDDING_DIR;
+-  const python=native?process.execPath:env.CSL_MEMORY_PYTHON,embedding=native?weights.file():env.CSL_MEMORY_EMBEDDING_DIR;
++  if(!env.CSL_MEMORY_EMBEDDING_DIR)return {mode:'disabled'};
++  const python=env.CSL_MEMORY_PYTHON,embedding=env.CSL_MEMORY_EMBEDDING_DIR;
+   const idle=Number(env.CSL_MEMORY_IDLE_SECONDS??300);
+   if(!python||!path.isAbsolute(python)||!path.isAbsolute(embedding)||!Number.isInteger(idle)||idle<2||idle>86400)fail('INVALID_MODEL_CONFIG');
+   const home=path.resolve(env.CSL_AGENT_KIT_HOME||path.join(os.homedir(),'.csl-agent-kit'));
+-  const key=createHash('sha256').update(JSON.stringify([home,python,embedding,idle,__dirname,native?require('./llama-service').model:1])).digest('hex').slice(0,24);
++  const key=createHash('sha256').update(JSON.stringify([home,python,embedding,idle,__dirname,1])).digest('hex').slice(0,24);
+   const dir=`/tmp/csl-embedding-${process.getuid?.()}-${key}`;
+-  return {mode:'managed',socket:path.join(dir,'service.sock'),python,embedding,idle,native};
++  return {mode:'managed',socket:path.join(dir,'service.sock'),python,embedding,idle};
+ }
+ function privateDirectory(socket,create){
+   const dir=path.dirname(socket);
+@@ -37,10 +35,9 @@
+   const c=config();
+   if(c.mode==='disabled')fail('MODEL_DISABLED');
+   if(c.mode==='managed'){
+-    if(c.native && require('./llama-install').state()!=='installed')fail('MODEL_NOT_READY');
+     privateDirectory(c.socket,true);
+     if(recover||!available(c.socket)){
+-      const start=spawnSync(c.python,c.native?[path.join(__dirname,'llama-service.js'),'ensure',c.socket,String(c.idle)]:['-I',path.join(__dirname,'launch.py'),c.socket,'--embedding',c.embedding,'--idle-seconds',String(c.idle)],
++      const start=spawnSync(c.python,['-I',path.join(__dirname,'launch.py'),c.socket,'--embedding',c.embedding,'--idle-seconds',String(c.idle)],
+         {timeout:48000,stdio:'ignore'});
+       if(start.status!==0)fail('MODEL_START_FAILED');
+     }
+@@ -51,12 +48,7 @@
+ function status(){
+   const c=config(),info={mode:c.mode,idleSeconds:c.idle};
+   if(c.mode==='disabled')return {...info,state:'disabled'};
+-  if(c.native){
+-    info.engine='llama.cpp';
+-    const state=require('./llama-install').state();
+-    if(state!=='installed')return {...info,state};
+-  }
+-  if((c.mode==='managed'&&!privateDirectory(c.socket,false))||!available(c.socket))return {...info,state:c.native?'idle':'unavailable'};
++  if((c.mode==='managed'&&!privateDirectory(c.socket,false))||!available(c.socket))return {...info,state:'unavailable'};
+   const r=spawnSync('curl',['-q','--silent','--fail','--noproxy','*','--unix-socket',c.socket,'http://localhost/status'],{encoding:'utf8',timeout:2000,maxBuffer:16384});
+   if(r.status!==0)return {...info,state:r.status===7?'unavailable':'unresponsive'};
+   let service;
+--- providers/local.js
++++ providers/local.js
+@@ -178,4 +178,4 @@
+   }
+   return hits.map(list=>list.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,20));
+ }
+-module.exports={fileFor,rebuild,sync,nearest,nearestMany,infer};
++module.exports={rebuild,sync,nearest,nearestMany,infer};
+--- retrieval.js
++++ retrieval.js
+@@ -296,21 +296,12 @@
+ function authorizedRows(store,input,filter,context){
+   return store.query(`SELECT m.id,m.scope,m.project_id,m.revision FROM memories m
+     LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE ${eligible(input,filter,context)}`);
+-}
+-function unavailableModel(){
+-  const native=require('./providers/llama-install');
+-  if(native.disabled())return 'MODEL_DISABLED';
+-  if(native.selected()){
+-    try { if(!native.installed())return 'MODEL_NOT_READY'; }
+-    catch { return 'MODEL_UNAVAILABLE'; }
+-  }
+ }
+ function searchMany(store,input,plans,filter,context){
+   const lexical=({query,terms})=>rank(store,{...input,query},terms,filter,context);
+   const fallback=code=>({...combine(plans.map(lexical),input.fusion),fallback:code});
+   if(input.search==='fts5')return fallback();
+-  const reason=unavailableModel();
+-  if(reason)return fallback(reason);
++  if(!process.env.CSL_MEMORY_SOCKET&&!process.env.CSL_MEMORY_EMBEDDING_DIR)return fallback('MODEL_DISABLED');
+   const authorized=()=>authorizedRows(store,input,filter,context);
+   try{
+     const hits=require('./providers/local').nearestMany(authorized(),plans.map(p=>p.query));
+@@ -328,8 +319,7 @@
+ function search(store,input,queries,filter,context){
+   const lexical=()=>rank(store,input,queries,filter,context);
+   if(!input.search||input.search==='fts5')return lexical();
+-  const reason=unavailableModel();
+-  if(reason)return {...lexical(),fallback:reason};
++  if (!process.env.CSL_MEMORY_SOCKET && !process.env.CSL_MEMORY_EMBEDDING_DIR) return {...lexical(),fallback:'MODEL_DISABLED'};
+   const local=require('./providers/local');
+   const query=input.query||queries.map(x=>x.query).join(' ');
+   const authorized=()=>authorizedRows(store,input,filter,context);

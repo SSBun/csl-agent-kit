@@ -1,0 +1,67 @@
+{
+  "schema": "task/v2",
+  "id": "memory-file-count-budget",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "限制记忆文件数量并推动压缩整合",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "每个项目独立拥有最多 20 个有效记忆 chips 的容量。"
+    },
+    {
+      "id": "t2",
+      "description": "每个项目记忆 chip 的正文不超过 1000 词。"
+    },
+    {
+      "id": "t3",
+      "description": "记忆系统通过清理、抽象和合并满足容量与长度限制，使记忆紧凑且便于检索。"
+    },
+    {
+      "id": "t4",
+      "description": "每个项目仅生成一个 index.md 记忆索引，直接链接全部有效 chips，不再生成卡片或主题索引文件。"
+    }
+  ],
+  "scope": "本次调整项目级记忆；用户级记忆配额不在本次范围内。有效 chips 为统计对象，生成索引、历史版本及恢复备份不计入容量。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-file-count-budget.md",
+    "sha256": "fdf022593ced955325ed5c02eb0307710a5a7267bca897e7a20bfa9aaab59b4b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 19:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-file-count-budget/reviews/round-01.md",
+        "hash": "a74f38b3377e6f1775da1d27cfc588e2b0866fa44641fc49d59929cd267d1a47",
+        "snapshot": "artifacts/memory-file-count-budget/evidence/278cc1fd2046ab8dc592512adaa16768627e7d892eff9e59d857a641b9d90e5a.json",
+        "digest": "278cc1fd2046ab8dc592512adaa16768627e7d892eff9e59d857a641b9d90e5a",
+        "integrity": "missing"
+      },
+      {
+        "report": "artifacts/memory-file-count-budget/reviews/round-02.md",
+        "hash": "e78999de9df1fab55728bcc1a049de3ca9da2e44f338d8d3af9c224951619017",
+        "snapshot": "artifacts/memory-file-count-budget/evidence/144bf9b796dc7e82c3e9d1db95871724b1bcea0194a27520d1d954758b8e3e36.json",
+        "digest": "144bf9b796dc7e82c3e9d1db95871724b1bcea0194a27520d1d954758b8e3e36",
+        "integrity": "missing"
+      }
+    ],
+    "plan": "1. 按相容主题整理现有41条记忆，保留独有知识、来源和关系，通过正式writer写入并回读。\n2. 核对≤20条、正文≤1000词、完整单索引、引用有效、用户记忆未变及原文可恢复。\n3. 刷新整个任务的证据和独立审查，最终验证后完成。",
+    "result": "- T1: 真实库已由41归并为19条，budget.overCapacity=false；写入上限20的既有CLI证据保留。 见evidence/reorganization-verification.json。\n- T2: 当前19条正文最大975词，oversized为空；既有1000/1001词边界证据保留。 见evidence/reorganization-verification.json。\n- T3: 11次合并、22次逻辑删除；全部41条原始内容有明确去向，sources全部保留，37条正文保真包含，4条语言边界显式修正；8条未合并内容hash不变，先保存回读后删除，无缺失引用。 见evidence/reorganization-verification.json。\n- T4: 项目layout=single、count=19、published、无pending、无.indexes；用户3条记忆和原generation不变。 见evidence/reorganization-verification.json。\n- Review gate: Passed — fresh只读Reviewer a578b3d2-c60f-4a66-a895-4a78d2e69459检查当前62文件快照，round-02无确认缺陷或Target阻断风险；退出及报告登记后check-evidence均verified。",
+    "verification": "- Passed: 独立审查后现场重读：19条、最长975词、单索引、无pending或缺失引用、无.indexes；用户3条及原generation保持。62文件快照和2份报告校验通过，当前Self Assessment仍适用。未运行测试套件；不声称旧Pi前台已加载新版或穷尽审计历史外部来源。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

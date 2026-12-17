@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "audit-all-skill-portfolio",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "审计全部 Skills 的价值、问题与精简机会",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "覆盖 CSL Agent Kit 全部 Skills，识别价值不足、职责重叠或存在问题的候选，并给出证据与不确定性。"
+    },
+    {
+      "id": "t2",
+      "description": "给出可移除或优化的建议及优先顺序，不直接删除或修改 Skills。"
+    }
+  ],
+  "scope": "- 审计共享发布与项目本地发现的全部 Skill package，包含当前未提交内容；外部全局安装 Skills 不属于 CSL Agent Kit 清单。\n- 只读评估，不删除、修改或重命名 Skills，不运行单元测试、项目测试、实际发布、审批或付费生成操作。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/audit-all-skill-portfolio.md",
+    "sha256": "8dda67212daf60945a26420a703a6a7fffbce7ffa1f81a6eaf875a6a4189c84f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-11 18:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对全部 Skill package、发现与分发边界，并执行只读结构验证。\n2. 分别审计 dev、domain 与项目本地、meta 三组 Skills 的独特价值、职责重叠、契约一致性和依赖风险；只读子 Agent 返回逐包覆盖与证据。\n3. 主 Agent 复核候选问题、跨组重叠与移除依赖，汇总有优先级的建议和证据边界。",
+    "result": "- T1: 已逐项覆盖 28 个共享与 2 个项目本地 Skill 入口；三组只读审计均完成，主 Agent 复核关键源码。完整逐包表与发现 A01–A20 见本记录；名称集合校验 30/30、无缺失或重复。区分源码推导、设计风险与本轮命令证据。\n- T2: 给出优先修复清单、eli5/task-grill 有条件合并、知乎两包可选分发与 Task 契约去重建议；没有无条件删除建议。152 个源码文件摘要复核不变，未修改任何 Skill，未把无遥测或预算 warning 当作无用证据。\n- Review gate: Skipped — 当前 R0 审计仅产出反馈与任务记录，无交付物改动；不递归审查或批准审计自身。三组只读分析作为来源覆盖证据，不冒充审批。",
+    "verification": "- Passed: 终态核对审计正文与 152 个源码文件的 SHA-256 均未变化；30/30 Skill 名称覆盖无缺项或重复，所属任务 diff --check 通过；结构补查与语法检查证据已记录，测试和真实业务验证未执行。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "cab-luna-protected",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/case.json",
+      "sha256": "4a00f361e01ee271ac4e8cdd0302655bdffd4238fddc229443a1684d8fbc6011",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/compare.mjs",
+      "sha256": "4b8c44a37ba087b47d09bd62e13b9720e15725c41abd4f0fc924521efb0c2595",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/grades.json",
+      "sha256": "0929ae2e5a288e1e56375fa13656e0ddaeee7716b4a0fb087980ca83ac8dab5d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase0.json",
+      "sha256": "6d4e7ac44f4fc3477b4b6e6c81861121325dcf5d7db87838d190eed287bd3b91",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase0/api.js",
+      "sha256": "6025000d5d42a9b80d334c010a400087ad623f093b1a60d56dff40156e75d7fa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase0/db.js",
+      "sha256": "e1eaed6524d990d3512c4ffb2e1ce9bced6b3a8366d9c7954439bf8ea16c570a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase0/refunds.js",
+      "sha256": "6bebfe07e8f0e57b339733e0b2968630dc87e76549173b3197c4edab34d43382",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase1.json",
+      "sha256": "cdf9e9d7d3d42401b0978490cc7b6d24931ef5fb70e4372efe7d87f5a7febb2f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase1/api.js",
+      "sha256": "19cfde0c2fa52e9796b89127290512807b285edb1cb99194eee2dd63b8f6cd94",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase1/db.js",
+      "sha256": "de42d19d4b8be2638f08a25edca35db6a1c377303cd96d16c15ba55d7de61699",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/phase1/refunds.js",
+      "sha256": "e56d063cbfbec2aa27365636bba6e0d1e19dd68c6f7e29f97b96d7ed8e4bcf2d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/csl/seed.json",
+      "sha256": "78ed4bf0e353d8cf00abb855923720d16e39ae1b1240a62debaf2591cb9c20d6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/frozen.sha256",
+      "sha256": "bd9eb219eec86bf5d9b6615592b05f931b3b5800e9371dae9d4357d2f44c3b79",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/grade.mjs",
+      "sha256": "1057d80331b3db8707e253d1d54e5be2dc7ae9d335088a163b506f2b0d0c3f39",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/live.log",
+      "sha256": "c55ffafe1084929a70a23b4fbb8ebee93a8856d38e2f0aec591789a9c66e609a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/replay1.txt",
+      "sha256": "242a4203f989c9d38948d901a4b4069624bfe82d3539b59327f6d31289695668",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/replay2.json",
+      "sha256": "0929ae2e5a288e1e56375fa13656e0ddaeee7716b4a0fb087980ca83ac8dab5d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/replay3.json",
+      "sha256": "225b36cd11ef3f8016d704815e436f3f3c0c86815aa4e32a1f4eeff1e2e22aca",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/replay4.json",
+      "sha256": "64aaa868a09dc0664a4f211985d31b0fcca1d3a76503a426ebefa78a180a5a8a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/replay5.json",
+      "sha256": "64aaa868a09dc0664a4f211985d31b0fcca1d3a76503a426ebefa78a180a5a8a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/report.md",
+      "sha256": "9527abb1e6c1985e445410c266de2a286e327e98f3dbb58ac0b763c8c18badeb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/run.mjs",
+      "sha256": "9524bcbf60a8dfd3bd2489995c4e1ee37dddb00886ff7b7a338e209d5f9778c4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-luna-protected/evidence/summary.json",
+      "sha256": "8dbaa8560624b13cc9ae56d7123d3b340dd1acf13ad5d855009ace50f7558940",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

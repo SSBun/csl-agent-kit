@@ -1,0 +1,61 @@
+{
+  "schema": "topic/v2",
+  "id": "subagent",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Subagent 子代理系统",
+  "status": "active",
+  "specHash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "topics/subagent.md",
+    "sha256": "6ad266ab6b0b96b4aa4541b6da0632ae618e5de83f937ba71ea3405704a86415",
+    "revisions": [
+      "0870670a982f3e6815fa949af11455011b104ae684baba713a4270410f38f731",
+      "093ce00913ca0caf8b8ff0245c6aa23284f06c34ded068130e4095419be1d9fc",
+      "0a1fabfdeee02a24a988be6ea6a10ab55138c017df7cd4704a68ac6fd72dbc8b",
+      "1c2d0605bb432115ef84de38de78d28710f1312d50077676059b7359e1b58856",
+      "2fe32e817c3a7703e378b6846bbbae957b927602de0965e955d8aa02024be6df",
+      "363391b2914652ff9654245feb821a23f5ec7914e48e393266b7bd97972ad43f",
+      "3b0e1da31b2afcd4a809033dc66c53f75e06ad3156a3604c9b1cbc0b6816d24a",
+      "3e3afcfef985ba99cdbe813e3e57a178361633ed0dd59541eac70d059eba46a0",
+      "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+      "4d0937401e4257ceb46d1d5b100e719af30d4aa7316d6ffa6cf05444693243b4",
+      "67660c8c1481a03f602c7a79cd8347e0f8727eef619b47764a4d6d94cdc083a3",
+      "6ea49c7417b08cfe0035785f15e7d3f4b3758a86262d8a2b45defa3a26949c6d",
+      "7016480d078dd1d50801f5a550bb9d65ca2249ba53798d39698a6e7ed6c9a8ac",
+      "7902a242d56a8232c28366c322496f2edc581d54d437cd317d737ced5819c605",
+      "7c4ac053dce0a50dd5a61c93bdc3326bb76e267b5e7c34fecb90ca388c89de54",
+      "7f63f8bde302d88ba7e6807b580094ec49e638409ddee6a0ed0a50e096218e4e",
+      "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704",
+      "96d1be4f60af7a116a387c2a10cc0ebe209efccec49b1a75002dc1c51320cfd2",
+      "b192106b3e8ec22059f9e34f9c5497b4faacbba0345a65fa9b0dd89fe129cc33",
+      "bc0a4aca8fad803f22adf5d10fbe28143f548da5dee1184af01e960c0ce61b54",
+      "bd1c9db603de4a3400dfb8a08024ec9c2ae223e7e843fc14b97e4653f5911173",
+      "c15721100bb22f87ea941b4497501e232e4901817cee93b4f213d3b04ff410d8",
+      "c4c600e77670bba7c3ff4d26862a0c5186806fa9365a727fe7f89e84c2aedc27",
+      "d079145f5ef322236d2749f0a8f2f28c30b4cb9299b603aaaef104f63973ff09",
+      "e144a44a3b2ac0e3bd387b7c99eaf6d2ceb7e740ce9733cd8930324d080a4912",
+      "fbeb8449b4526a2b29d8f99bf72a2361b6f8f2e644b7e2b00ea6a052ca0614d1"
+    ],
+    "history": [],
+    "resources": [
+      {
+        "label": "架构设计",
+        "target": "tasks/topics/subagent/resources/architecture.md",
+        "purpose": "运行契约与权限",
+        "kind": "normative",
+        "sha256": "fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968"
+      },
+      {
+        "label": "实施路线图",
+        "target": "tasks/topics/subagent/resources/roadmap.md",
+        "purpose": "阶段与验收",
+        "kind": "normative",
+        "sha256": "d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a"
+      }
+    ],
+    "revision": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1"
+  }
+}

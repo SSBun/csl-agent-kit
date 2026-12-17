@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-017",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "审查本地工作区改动",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "固定审查基线并读取目标文件、相关约定与必要上下文。"
+    },
+    {
+      "id": "s2",
+      "description": "运行独立 Standards 审查；无规格时明确跳过 Spec 审查。"
+    },
+    {
+      "id": "s3",
+      "description": "验证发现并记录审查结果。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-017.md",
+    "sha256": "165a867ff0a7de994eee945ad3061b9939e5250406dfb338ecd0b16de7f3409e",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 固定审查基线并读取目标文件、相关约定与必要上下文。\n- [x] 运行独立 Standards 审查；无规格时明确跳过 Spec 审查。\n- [x] 验证发现并记录审查结果。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

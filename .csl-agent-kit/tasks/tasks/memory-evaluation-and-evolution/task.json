@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "memory-evaluation-and-evolution",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立记忆评估体系、落实优化并提供向量与图谱接口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "先建立可重复评估并实测基线，再按结果落实前述各项优化并复测，最后提供向量数据库和知识图谱 API，不实现后端。"
+    }
+  ],
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-evaluation-and-evolution.md",
+    "sha256": "8e5200b474bbb619dc4b8c991399c8f2792bdfdf16759e1b624be97351c593f3",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. memory-eval-baseline 建立隔离评估并记录原始结果。\n2. memory-measured-improvements 依据基线完成检索、预算、生命周期、反馈、存储与项目治理、Agent 协议优化并复测。\n3. memory-backend-apis 在优化后提供向量和图谱接口与示例，不提供后端。",
+    "result": "- T1: 全部子任务完成且快照一致，旧版重放与新版集成无非耗时漂移，两类 API 无后端依赖。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 四份快照均为 verified，next 为空，接口检查通过，限制已记录。",
+    "block": ""
+  },
+  "graphHash": "4c6a8f935abc8ea960f8dbe012695231447a2eda5879450c57e308e5304d0eed",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

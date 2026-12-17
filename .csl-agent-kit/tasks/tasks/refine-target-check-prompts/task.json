@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "refine-target-check-prompts",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简目标确认的防护提示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "目标确认相关提示明确禁止附带内部规则引用和例行确认依据说明，同时保留必要的目标确认与真实阻断说明"
+    }
+  ],
+  "scope": "仅调整共享目标对齐协议的用户可见文案；不改变确认时机、授权边界或 Dashboard 功能。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/refine-target-check-prompts.md",
+    "sha256": "7a6a618daa6418a46edb765cb87e6de1c5c3ce726e80a1a44947d6bab28be4d0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 14:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已对照三处文案差异：禁止确认依据及规则引用，增加发送前删除检查；保留真实阻断、更高优先级披露和原有确认等待机制。三个消费者质量检查无失败，协议 git diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已复查最终 diff，范围仅三处展示文案，快照绑定最终协议内容；没有修改 Dashboard 或无关文件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

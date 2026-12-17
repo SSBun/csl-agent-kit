@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "fix-contract-delegation-assertions",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "同步委派契约的两处测试断言",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "两处委派断言与当前已对齐 Plan 的有界委派契约一致，保留原有检查覆盖且不改动无关内容。"
+    }
+  ],
+  "scope": "仅修复上一轮审查确认的两处过时委派断言；不修改契约或其他既有本地改动，不清理历史 Context 警告。不运行测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-contract-delegation-assertions.md",
+    "sha256": "ad1162b225a3f083bc9dde951a850635ebe310ee2a29f33b84444e4df4b1e4c1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-27 14:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对当前契约及两处直接消费者，机械同步文案。\n2. 比较变更前预计算的替换结果摘要、检查旧引用和语法；记录未执行测试的边界。",
+    "result": "- T1: 两处断言现均使用当前契约的完整委派文案；全 tests 搜索未发现旧引用。两文件 SHA256 与修改前预计算的单次替换结果完全一致，保留其余字节和所有既有覆盖。node --check 两文件及 git diff --check 均通过；未运行测试。Context 无需维护，校验通过并保留三项历史未索引警告。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 收尾前重新搜索契约及全 tests，只有当前文案；两文件仅预期替换、语法及 diff 检查均通过，托管快照固定这两个文件和契约，未执行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

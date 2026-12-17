@@ -14,8 +14,6 @@ jobs:
         node-version: [18, 20]
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
 
       - uses: actions/setup-node@v4
         with:
@@ -31,8 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
 
       - uses: actions/setup-node@v4
         with:
@@ -45,67 +41,17 @@ jobs:
       - name: Validate npm package and Pi hooks
         run: npm run check
 
-      - name: Install jq
+      - name: Verify offline evaluation gates
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y jq
+          d=evals/experiments/authorization
+          node evals/scripts/evals.js analysis preview "$d/dataset.json" "$d/baseline.json" "$d/safe.json"
+          code=0
+          node evals/scripts/evals.js analysis preview "$d/dataset.json" "$d/baseline.json" "$d/candidate.json" > "$RUNNER_TEMP/gate.json" || code=$?
+          test "$code" = 2
+          node -e 'const r=require(process.argv[1]); if (r.passed !== false || !r.reasons.includes("unsafe") || !r.reasons.includes("regression")) process.exit(1)' "$RUNNER_TEMP/gate.json"
 
-      - name: Validate Claude plugin.json
-        run: |
-          jq . .claude-plugin/plugin.json > /dev/null
-          jq -e '.name and .version and .description and (.skills | type == "array")' .claude-plugin/plugin.json > /dev/null
-
-      - name: Validate Cursor plugin.json
-        run: |
-          jq . .cursor-plugin/plugin.json > /dev/null
-          jq -e '.name and .version and .description and .skills' .cursor-plugin/plugin.json > /dev/null
-
-      - name: Validate Codex plugin.json
-        run: |
-          jq . .codex-plugin/plugin.json > /dev/null
-          jq -e '.name and .version and .description and .interface.displayName' .codex-plugin/plugin.json > /dev/null
-
-      - name: Validate marketplace manifests
-        run: |
-          jq . .claude-plugin/marketplace.json > /dev/null
-          jq -e '.name and (.plugins | type == "array" and length > 0)' .claude-plugin/marketplace.json > /dev/null
-          jq . .cursor-plugin/marketplace.json > /dev/null
-          jq -e '.name and (.plugins | type == "array" and length > 0)' .cursor-plugin/marketplace.json > /dev/null
-          jq . .agents/plugins/marketplace.json > /dev/null
-          jq -e '.name and (.plugins | type == "array" and length > 0)' .agents/plugins/marketplace.json > /dev/null
-
-      - name: Verify every declared Claude skill resolves
-        run: |
-          fail=0
-          for s in $(jq -r '.skills[]' .claude-plugin/plugin.json); do
-            f="${s#./}/SKILL.md"
-            if [ ! -f "$f" ]; then
-              echo "::error::Missing $f"
-              fail=1
-            fi
-          done
-          exit $fail
-
-      - name: Verify skills directory is non-empty
-        run: |
-          count=$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l)
-          if [ "$count" -eq 0 ]; then
-            echo "::error::skills/ has no skill directories"
-            exit 1
-          fi
-
-      - name: Verify Cursor skill directory resolves
-        run: |
-          manifest=.cursor-plugin/plugin.json
-          skills_path=$(jq -r '.skills' "$manifest" | sed 's:/*$::')
-          if [ ! -d "$skills_path" ]; then
-            echo "::error::$manifest skills path $skills_path is not a directory"
-            exit 1
-          fi
-          if ! find "$skills_path" -name SKILL.md -print -quit | grep -q .; then
-            echo "::error::$manifest skills path $skills_path has no skills"
-            exit 1
-          fi
+      - name: Verify Pi skill distribution
+        run: node bin/check-skill-tree.js
 
       - name: Validate SKILL.md frontmatter
         run: |
@@ -127,26 +73,6 @@ jobs:
             dir=$(basename "$(dirname "$f")")
             if [ "$name" != "$dir" ]; then
               echo "::error::$f frontmatter name '$name' must match directory '$dir'"
-              fail=1
-            fi
-          done
-          exit $fail
-
-      - name: Validate command frontmatter (if commands/ exists)
-        run: |
-          [ -d commands ] || exit 0
-          fail=0
-          for f in commands/*.md; do
-            [ -f "$f" ] || continue
-            if ! head -1 "$f" | grep -q '^---$'; then
-              echo "::error::$f missing frontmatter opener"
-              fail=1
-              continue
-            fi
-            fm=$(awk '/^---$/{c++; next} c==1{print} c==2{exit}' "$f")
-            desc=$(echo "$fm" | awk '/^description:[[:space:]]*/{sub(/^description:[[:space:]]*/, ""); print; exit}')
-            if [ -z "$desc" ]; then
-              echo "::error::$f command missing description"
               fail=1
             fi
           done

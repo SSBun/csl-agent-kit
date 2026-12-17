@@ -1,0 +1,82 @@
+{
+  "taskId": "reviewer-multipass",
+  "snapshot": "snapshot:reviewer-multipass:e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-labels.txt",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/claims.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/labels.txt",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/reconcile.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/rubric.md",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/score.py",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/scores.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/verify.mjs"
+  ],
+  "runId": "415c7151-a13f-4aed-baa5-ef29fd6c9b83",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/publish10-2H.json",
+      "sha256": "d5cad5588dd4853f0358e60d4d50c3717b4cc31ecc46b46576d53540797dc905"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/verify-publish10-2H.json",
+      "sha256": "db8cfbf34c274ef4a1cb6e392ba398c97625c7c0eabec31aed79634bbe508c82"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-publish11-2G.json",
+      "sha256": "519151d89dab403475a86f2870b7cabdd00074190ff7956558e0464c61c5da64"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/preview.log",
+      "sha256": "73e5001a7e6dd8c9d8ad1fc5d954ccd022db000592d137637557b5226ddfea63"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/messages00-1G.json",
+      "sha256": "3abb8fceba27bc60a765fe7752a991552540f314da77064af9c6a7175d1bd968"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/quota01-1H.json",
+      "sha256": "d684aa148fa9427a1fc976256188f94ac796ce2792c008a78d8600d3af2ed02e"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The reviewer-multipass benchmark's complete raw-record totals and all manual annotations were not independently recomputed: execution was prohibited and raw records were sampled. Static inspection supports the scoring rules and sampled classifications, but does not independently establish every reported token, cost, validity and coverage total.",
+    "Snapshot identity is delegated to the host, as requested. This review concerns the supplied snapshot:reviewer-multipass:e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561; fingerprint verification was not performed in this pass."
+  ],
+  "previous": [],
+  "checks": "Performed one independent read-only review with no execution or mutations. Read every review.files artifact from its beginning through all continuations, plus all five supplied implementation files. Traced benchmark setup through builtins.resolve, candidate preparation, scoped source reads, candidate coverage validation and structured report finalization. Checked D prompt identity, G static-import preloading, H guidance replacement, fresh V/R contexts, call and time budgets, disabled retries, recorded errors, exclusive record writes and existing-record skipping. Traced fixtures from public run entry points through adapters and active settings into old and proposed logic, including numeric scaling, String-object truthiness, numeric comparison, timer versus microtask completion, and spelling preservation. Inspected scoring for behavior-level deduplication, mixed true/false claims, whole-item V decisions, pending results, independent unions and GG denominators. Read the complete scores.csv, claims.csv, both annotation files and preview.log. Sampled messages00-1G, quota01-1H, publish10-2H, verify-publish10-2H and audit-publish11-2G against their source and annotations. Git diff inspection returned no changes for each of the five supplied implementation files. Findings: none.",
+  "authorEvidence": "Examined report.md, rubric.md, fixture witnesses in cases.mjs, collection and follow-up implementations, score.py, generated scores and claims, manual labels, preview hashes and sampled raw responses. The sampled safe messages report correctly applies String-object truthiness and numeric keys. The quota H record supports the reported evidence/findings omission. The publish V record explicitly corrects notification timing while retaining the bundled finding, consistent with counting its remaining false allegation; the R record supports the reported loss of the four-microtask notification defect. Author-reported runtime checks, aggregate usage and successful termination remain inherited observations, not checks executed during this review.",
+  "limits": "Coverage is the supplied benchmark, fixtures, metrics, variant implementation and stated limits. Supporting raw records were sampled rather than exhaustively reread. No tests, scripts, model calls or benchmark recomputation were run. No production multipass integration is claimed by these artifacts: unions are manually deduplicated, V is simulated, and R is explicitly exploratory. The report appropriately limits conclusions to four synthetic projects, two samples per configuration and one model, and does not claim repeatable superiority, production repair rates or broader generalization. No previous ledger entries were supplied, and no completion authorization is issued."
+}

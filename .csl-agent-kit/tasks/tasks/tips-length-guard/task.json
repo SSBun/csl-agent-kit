@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "tips-length-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Tips Length Guard",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a length guard before `tips-add.sh` writes a tip."
+    },
+    {
+      "id": "s2",
+      "description": "Document the maximum tip length in `skills/tips/SKILL.md`."
+    },
+    {
+      "id": "s3",
+      "description": "Verify accepted and rejected tips do the right thing."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/tips-length-guard.md",
+    "sha256": "048768512825ea0717bbccae480b31d7908dac83407b4de493a5794262c5eab8",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a length guard before `tips-add.sh` writes a tip.\n- [x] Document the maximum tip length in `skills/tips/SKILL.md`.\n- [x] Verify accepted and rejected tips do the right thing.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-6",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.6  审查集成",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "独立 Reviewer 可只读核查基准和集成候选。修订和证据漂移使旧审查失效。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-6.md",
+    "sha256": "13d21d48e3a710b2492d870dbdf68c8e930497285611397746a6178db73c30a7",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 12:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-6/reviews/round-01.md",
+        "hash": "82b9261f94fe6f9fd0df9b6fe2c70058a781969f752acb4c4ee26a5a39324997",
+        "snapshot": "artifacts/subagent-p5-6/evidence/4ec3867ef707c2a2aa00759d38be5f111f75b08e7e90f34086c6a1a9e1a2c579.json",
+        "digest": "4ec3867ef707c2a2aa00759d38be5f111f75b08e7e90f34086c6a1a9e1a2c579",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-p5-6/reviews/round-02.md",
+        "hash": "b91493bb21c283f79f0d0fe43578df098c8935779aab08a4cc713ce9739aeadd",
+        "snapshot": "artifacts/subagent-p5-6/evidence/4ec3867ef707c2a2aa00759d38be5f111f75b08e7e90f34086c6a1a9e1a2c579.json",
+        "digest": "4ec3867ef707c2a2aa00759d38be5f111f75b08e7e90f34086c6a1a9e1a2c579",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "新增独立候选只读入口，绑定版本和证据，保留最终任务审查。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 59d266e6-ad3a-40b7-8458-dd626692a67e 已核对，TR-1 当前摘要逐项一致",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

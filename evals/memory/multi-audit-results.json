@@ -1,0 +1,53 @@
+{
+  "mixed": [
+    {
+      "id": 25,
+      "needed": 1,
+      "original": 1,
+      "fallbackReplay": 1,
+      "rawReplay": 1
+    },
+    {
+      "id": 26,
+      "needed": 2,
+      "original": 2,
+      "fallbackReplay": 2,
+      "rawReplay": 2
+    },
+    {
+      "id": 24,
+      "needed": 1,
+      "original": 1,
+      "fallbackReplay": 1,
+      "rawReplay": 1
+    },
+    {
+      "id": 30,
+      "needed": 4,
+      "original": 3,
+      "fallbackReplay": 3,
+      "rawReplay": 4
+    },
+    {
+      "id": 29,
+      "needed": 4,
+      "original": 4,
+      "fallbackReplay": 4,
+      "rawReplay": 4
+    }
+  ],
+  "profiles": {
+    "A": {
+      "allNine": 48,
+      "mean": 9
+    },
+    "B": {
+      "allNine": 1,
+      "mean": 4.9375
+    },
+    "C": {
+      "allNine": 5,
+      "mean": 5.520833333333333
+    }
+  }
+}

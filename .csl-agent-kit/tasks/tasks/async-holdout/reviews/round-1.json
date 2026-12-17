@@ -1,0 +1,59 @@
+{
+  "taskId": "async-holdout",
+  "snapshot": "snapshot:async-holdout:da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+    ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/rubric.md",
+    ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/scores.csv"
+  ],
+  "runId": "101c0705-145f-4c36-8ed4-0d433432466d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/00-1D.json",
+      "sha256": "254bb8c9754f4fb4bb4e2dec553de1ac8466b0ef30ac15239cd2d13923bf1b24"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/00-2C.json",
+      "sha256": "264db852f091df9a990f9e5301e8ad0e6e4e81969408e102b1c7a5018a77a5a6"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/10-1D.json",
+      "sha256": "159765c279ea1227a94faa8e22b9c1d8a2beaa6c2224f60ff87b4f74631aab5e"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/live.log",
+      "sha256": "59172418f39ae3059f8c6b4eca747ad82ea3cd0a1f8a0e2665827529116c298a"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/preview.log",
+      "sha256": "256a102d008ebe058fdee311cef93a3815994a37995d336a06f0a1ce0dbbd7f5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/11-1D.json",
+      "sha256": "6778e2057a9a34e35988f38ef44e3ff042e5c28400d37e7b76cc8ae8c7193edf"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "For Target async-holdout, full independent verification of isolation is limited by the supplied grants: subagent-workspace.ts and its authorization dependencies are outside the accessible source scope. The benchmark creates separate temporary projects and grants only '.', and sampled traces show only synthetic project files, but this pass cannot establish that every out-of-scope access is rejected. This blocks verification of the underlying isolation implementation, not review of the supplied benchmark setup.",
+    "The rubric's claim that scoring rules were agreed before collection cannot be independently established from the supplied files and logs; no timestamped precollection revision is supplied. No evidence of post-hoc changes was found."
+  ],
+  "previous": [],
+  "checks": "Performed one read-only review with no execution. Read all five review.files completely from the beginning, plus both granted TypeScript files and all registry continuations. Traced public submit/cancel entry points, admission state, cancellation, fulfillment and rejection callbacks, ticket generation, and stale-completion guards. The witness covers four configurations, two settlement outcomes, two clock relationships, and both baseline and proposed code, yielding 32 assertions. Inspected ordinary-versus-CSL prompt construction, shared tools/input, fresh sessions, budgets, error recording, skip-existing recovery, and temporary-directory cleanup. Checked scores.csv against the report's verdict counts and aggregate calls, tools, tokens, time and cost. Sampled 00-1D, 00-2C, 10-1D and 11-1D raw records: their verdicts, decisive configuration reads and resource fields support the corresponding scores. Git inspection showed bench.mjs is untracked with no tracked diff; snapshot identity verification is delegated to the host.",
+  "authorEvidence": "Examined report.md, rubric.md, scores.csv, live.log, preview.log and four raw records separately from source tracing. The inherited live log records 24 completed reviews, including 12 structured CSL outputs. The preview log records the same input digest and tool names across all runs. The sampled false alert overlooks the closed/flush guard, the sampled defect hit establishes a reachable stale-completion deletion, and the sampled safe reports identify actual blocking guards. The report appropriately limits its conclusion to one synthetic task with four configurations and three repeats, acknowledges that method and output format change together, and makes no general superiority or repair-success claim.",
+  "limits": "Actual mode was a single read-only review of the supplied async-holdout snapshot da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6. No tests, benchmark runs, filesystem mutations or completion authorization were performed. Raw records were sampled as permitted; all 24 model reports were not individually rescored. Runtime witness success and historical collection provenance remain inherited observations rather than independently rerun results. No consequential defect was demonstrated within the reviewed scope."
+}

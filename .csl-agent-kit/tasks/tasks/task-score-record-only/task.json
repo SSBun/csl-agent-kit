@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "task-score-record-only",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "自评评分仅保留在任务文件中",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户回复默认不展示自评等级，仅在用户明确要求时展示；任务文件继续记录完整自评、依据与局限"
+    },
+    {
+      "id": "t2",
+      "description": "重要验证结果、风险和未完成事项继续说明，自评及质量门禁不变"
+    }
+  ],
+  "scope": "只调整评分展示规则，同步 Task、Queue 与注入契约，不改变三维 S/A/B/C 自评机制或质量门禁，不修改历史任务。旧记录的“五维”描述更新为当前自评机制，不恢复旧评分结构。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-score-record-only.md",
+    "sha256": "24c895d6838246f59a0931de5afc0363a3aa33f741d5e0a562e22a9f73fbb3b0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 11:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 同步三个展示规则来源并补充明确请求评分的行为案例。\n2. 检查规则一致性及每个修改包的 Skill Quality，不运行单元测试。",
+    "result": "- T1: Task、Queue和注入契约均规定默认隐藏自评等级，仅明确请求时展示；完整自评仍保留任务记录。普通完成、明确请求、进展阻塞、Queue的案例已同步。\n- T2: 三处条款均继续要求说明重要验证结果、风险、局限及未完成事项；未修改自评算法、生命周期或质量门禁。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终再次核对三个入口及明确请求/进展案例，git diff --check通过，当前快照及自评依据不变；保留上下文预算警告和模型行为未回放限制。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

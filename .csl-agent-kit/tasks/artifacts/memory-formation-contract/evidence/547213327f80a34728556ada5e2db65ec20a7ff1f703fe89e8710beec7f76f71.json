@@ -1,0 +1,134 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-formation-contract",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "fe1e5e9418d965f2d3f825bd6c8d5f5071d0dc7662fd3ea1c04bbbb21a22c20a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/formation-contract.js",
+      "sha256": "089c81145d0e7f4bdc5dfd7a5342ed872755522ff6f4b79def4edae1956e4183",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "4333b03d3e24acdb601f8abcef9f66df80d66d429736868f32b962a49b3b10a4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "426830ad897e43a49734e40e836e3534c8cd7aefe5222038a410cacdc6896db0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-boundaries.js",
+      "sha256": "b4a366add82355dfb3216980057f49eb51b66ac95b099f1983682756bd2df97e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-boundaries.json",
+      "sha256": "82350e660a0b2c2e65a264618eb4c21d8837f768dc717bd0fa7802aea9b0a706",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-cases.js",
+      "sha256": "0a387718f5edb0808a57a4a0845c2abf9034cf8f8b31bb948b2a4abae30fa7c0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-design.json",
+      "sha256": "d637b82fb37896bb4200e454f6fc27840572dabc457a6bb52d88e81dd146b9ba",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-dev.jsonl",
+      "sha256": "887c3395d3b62bc712be183664025584632699ad0594591555c597d1c3bfb68d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-probe.jsonl",
+      "sha256": "2897b727ea2ab902ef5b4598884e8a8dc9660d85e4c87e085cea1a92a26f029a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-release.json",
+      "sha256": "8691d9df4a66ac0053cb7256e71653b3b5a1f6f28be85bc107146f1edad31927",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract-results.jsonl",
+      "sha256": "adb8f9d1ab1befd6a594b41e15e9fb7c201049cf0b311a9007221f4228312feb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/contract.js",
+      "sha256": "95a286bf1ed6ad41035caf73fc647a8b38a5339748f5e8c172cc0163db67d7b2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round16-source.patch",
+      "sha256": "19c04ff348340187a952c22ddcc4e332f34c1482aa03d55514c68f6dae5830f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/score-pre-formation.js",
+      "sha256": "cec976dcdb8a81c756cf39e1392801384068a952fd98802fe3d7c64bc195a70a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-frozen.js",
+      "sha256": "61a7f94df1486e0809a782911496bea5b8f6d28851b66d819c0510581ef71deb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "explain-guard-target-loop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "解释 Pi Guard 与目标会话的监督循环",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于当前实现解释自动监督轮次和人工轮次如何触发、读取、决策、投递、确认和停止，并区分用户当前实例的运行条件。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/explain-guard-target-loop.md",
+    "sha256": "fe8f7e9c99ecd930c148ac585a3b320ff6844de0fc006224137cd9d57566d1a6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 19:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已追踪人工 chat 和自动 wake 分流、触发排队、状态与历史、报告审批条件、带标记的目标输入和回执闭环，以及现场 Guard 停用、目标 idle 的独立状态。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 主要结论逐项对应源码，现场记录确认当前实例无计时且无投递。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

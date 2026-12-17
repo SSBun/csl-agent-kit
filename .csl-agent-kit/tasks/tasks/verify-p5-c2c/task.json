@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "verify-p5-c2c",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5 真实模型端到端协作验证",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用临时项目实测并行 Worker、独立候选审查、合并、宿主写入和行为验证，记录结果与限制。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/verify-p5-c2c.md",
+    "sha256": "bcfe8f9f306098eb794dc1186f9a560d26f8bc5b5292d40178a7659a22793fe5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 12:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "在隔离的 Pi SDK 会话中让真实父模型调度两个 Worker 修改同一文件，核对独立审查、冲突、合并与最终行为。保留脱敏日志。",
+    "result": "- T1: 两个真实 Worker 并行、两轮独立审查、一次冲突和合并、两次应用，22项断言通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 逐项校验源码摘要、37次响应及两次真实宿主写入，22项断言通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

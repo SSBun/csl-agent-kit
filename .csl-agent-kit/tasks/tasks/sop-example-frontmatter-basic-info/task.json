@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-example-frontmatter-basic-info",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Example Frontmatter Basic Info",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Move basic SOP metadata from Markdown body into YAML frontmatter."
+    },
+    {
+      "id": "s2",
+      "description": "Renumber the remaining body sections so the document starts with purpose."
+    },
+    {
+      "id": "s3",
+      "description": "Keep revision history visible in the body."
+    },
+    {
+      "id": "s4",
+      "description": "Validate frontmatter and required SOP sections."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP documentation change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-example-frontmatter-basic-info.md",
+    "sha256": "b8ff0c27001777b3092c0ac60026f208982f9169dce00471d5e9e0baa185ef3e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Move basic SOP metadata from Markdown body into YAML frontmatter.\n- [x] Renumber the remaining body sections so the document starts with purpose.\n- [x] Keep revision history visible in the body.\n- [x] Validate frontmatter and required SOP sections.\n- [x] Audit the SOP documentation change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

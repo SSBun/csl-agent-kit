@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-app-icon-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将应用图标 Skill 迁移为内置 SOP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "create-app-icon 已迁移为内置 SOP，移除原 Skill 和风格选择逻辑，保留图标制作流程并更新相关引用。"
+    }
+  ],
+  "scope": "仅修改应用图标流程、原 Skill 包和 10 份 README 的活动入口；历史 CHANGELOG、分析报告与 output 生成存档保留。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-app-icon-sop.md",
+    "sha256": "38913c30433992587df296a014137a29584a776fce99dbf33fb2f67c817d9444",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 迁移为内置 SOP，保留需求、生成、外观确认、母版验证及平台素材流程。\n2. 移除原 Skill 包及风格资源，更新活动引用。\n3. 检查 SOP 发现、结构、引用、质量及差异，记录结果。",
+    "result": "- T1: 内置 SOP 摘要可发现；旧 Skill 5 文件移除；风格预设和绿幕专用脚本已删除；10 份 README 链接有效；结构和活动引用检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终差异空白检查通过；文件身份已保存；未运行单元测试或图像生成，质量警告已记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

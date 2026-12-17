@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "guard-model-thinking-selector",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Guard 会话添加模型与思考等级配置",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新建 Guard 直接使用默认模型和 thinking 等级，不弹出选择；/guard model 先选择模型再选择对应 thinking 等级，保存全局默认值供新建 Guard 使用。"
+    },
+    {
+      "id": "t2",
+      "description": "Guard 浮窗支持 /model，先选择模型再选择对应 thinking 等级，仅更新当前 Guard 后续运行。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-model-thinking-selector.md",
+    "sha256": "e8660872b8cc550084da253627fd68a7d1c4e999b63b07c736eb5f2fca735bf3",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-09 20:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. 已实现 Guard 默认值读写、创建时优先级和两个交互入口。\n2. 已完成定向类型检查、语法检查与不发起模型生成的真实 SDK 冒烟检查。\n3. 待真实 Pi 终端验证模型选择、thinking 选择、取消、焦点恢复及新建默认值消费。\n4. 待宿主提供 fresh、read-only 子代理工具后完成 R2 独立 task-review；不可用时保留 Required 并阻塞完成。",
+    "result": "T1：静态追踪主命令至选择器、默认值保存及 TargetBridge.create 的读取优先级。SDK 观察确认隔离默认值读写一致。尚未从真实 Pi 交互创建新 Guard 验证全链路，因此保留目标未完成。\nT2：静态追踪浮窗 /model 截获、两步选择、Viewer.setModel、model IPC、daemon.changeModel 和 SDK 消费路径。SDK 观察确认运行时切换、持久化和重载；真实浮窗的键盘选择、取消及焦点恢复尚未观察，因此保留目标未完成。\n- Review gate: Required — R2 需要 fresh、read-only 独立 task-review；当前宿主工具不可用，不以自审替代。",
+    "verification": "",
+    "block": "Reason: 当前宿主未提供 fresh、read-only Reviewer 子代理工具，无法完成 R2 强制审查；真实 Pi 终端的两步选择、取消焦点恢复及新建默认值消费尚未验证。\nUnblock when: 提供支持只读隔离和报告持久化的 fresh 子代理工具，并取得真实 Pi 交互验证证据；重新检查当前源码后完成独立 task-review 和最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

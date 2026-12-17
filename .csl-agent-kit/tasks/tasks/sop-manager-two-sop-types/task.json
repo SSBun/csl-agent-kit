@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-manager-two-sop-types",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Manager Two SOP Types",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Define process SOP and rule SOP guidance in `skills/sop-manager/SKILL.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Keep `good-sop-example.md` as the process SOP example."
+    },
+    {
+      "id": "s3",
+      "description": "Add a concise rule SOP example under `skills/sop-manager/references/`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate examples, skill metadata, and references."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP documentation change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-manager-two-sop-types.md",
+    "sha256": "a3cbf2aaf51c63e0d1b006e9740886dc2259479f738a36dff995abecdb593bdb",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Define process SOP and rule SOP guidance in `skills/sop-manager/SKILL.md`.\n- [x] Keep `good-sop-example.md` as the process SOP example.\n- [x] Add a concise rule SOP example under `skills/sop-manager/references/`.\n- [x] Validate examples, skill metadata, and references.\n- [x] Audit the SOP documentation change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

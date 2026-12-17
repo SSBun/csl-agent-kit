@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "user-sop-migration",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "User SOP Migration",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Check current and legacy user SOP directories for conflicts."
+    },
+    {
+      "id": "s2",
+      "description": "Move legacy `~/.sops/*.md` files into `~/.ssbun-skills/sops/`."
+    },
+    {
+      "id": "s3",
+      "description": "Verify SOP summary output includes the migrated user SOPs."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/user-sop-migration.md",
+    "sha256": "ff2c33f5dcfdc3d60c1d25385f788de5176c0da47847fa3e0c8fc16013111dde",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Check current and legacy user SOP directories for conflicts.\n- [x] Move legacy `~/.sops/*.md` files into `~/.ssbun-skills/sops/`.\n- [x] Verify SOP summary output includes the migrated user SOPs.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

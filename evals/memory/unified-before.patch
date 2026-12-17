@@ -1,0 +1,22 @@
+--- unified.js
++++ unified.js
+@@ -212,18 +212,7 @@
+  v.model,v.embedding FROM fact_edges f JOIN entities s ON s.id=f.source JOIN entities t ON t.id=f.target LEFT JOIN fact_vectors v ON v.edge=f.id
+  JOIN memories m ON m.id=f.knowledge AND m.revision=f.revision AND m.project_id=f.project LEFT JOIN memory_attributes a ON a.memory_id=m.id
+  WHERE f.project=? AND m.status='active' AND f.recorded_at<=? AND (f.superseded_at IS NULL OR ?<f.superseded_at)
+- AND coalesce(f.valid_from,(
+-   -- Unchanged leading fragments retain the original observation floor. A new
+-   -- recording time is still required for each correction in system time.
+-   WITH RECURSIVE lineage(id,predecessor,observed) AS (
+-     SELECT f.id,f.predecessor,f.recorded_at
+-     UNION ALL
+-     SELECT p.id,p.predecessor,p.recorded_at FROM fact_edges p JOIN lineage l ON p.id=l.predecessor
+-     WHERE p.id<l.id AND p.project=f.project AND p.knowledge=f.knowledge AND p.revision=f.revision
+-       AND p.source=f.source AND p.target=f.target AND p.relation=f.relation AND p.purpose=f.purpose
+-       AND p.fact=f.fact AND p.valid_from IS NULL
+-   ) SELECT min(observed) FROM lineage
+- ))<=? AND (f.valid_until IS NULL OR ?<f.valid_until)
++ AND coalesce(f.valid_from,f.recorded_at)<=? AND (f.valid_until IS NULL OR ?<f.valid_until)
+  AND coalesce(a.metadata->>'validFrom','')<=? AND coalesce(a.metadata->>'validUntil','Z')>?
+  AND NOT EXISTS (SELECT 1 FROM memory_feedback b WHERE b.memory_id=m.id AND b.revision=m.revision AND b.kind IN ('outdated','incorrect'))
+  AND (json_type(a.metadata,'$.appliesTo.harnesses') IS NULL OR EXISTS(SELECT 1 FROM json_each(a.metadata,'$.appliesTo.harnesses') WHERE value=?)) ORDER BY f.id`).all(

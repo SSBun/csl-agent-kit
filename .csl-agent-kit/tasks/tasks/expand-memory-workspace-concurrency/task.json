@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "expand-memory-workspace-concurrency",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调整 Memory 工作区并发上限为10",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "每工作区独立计数，最多创建并保留10个Memory Agent独立会话，允许并行处理不同批次"
+    },
+    {
+      "id": "t2",
+      "description": "上限外批次排队，同一批次不重复运行；保留文件锁和hash校验，冲突不能静默覆盖或漏报"
+    },
+    {
+      "id": "t3",
+      "description": "各Agent的状态及实时过程独立，调度、状态展示和说明与新上限一致"
+    }
+  ],
+  "scope": "用户澄清“every workspace can create at most 10 memory agents”，并确认完整目标。仅调整Memory后台及直接状态消费者；不重试历史失败，不强停活动批次，不运行单元或项目测试，不创建worktree。保留此前已实现的5000词压缩阈值及temp时间规则。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/expand-memory-workspace-concurrency.md",
+    "sha256": "e9918e4826e67056bbccdcbf2e951134fd52701921dc59ec5e2556ea3c015fed",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 17:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/expand-memory-workspace-concurrency/reviews/round-01.md",
+        "hash": "41f712f504321a031530d7f24744e08ebf45bf4404903b9390716d2a8f8af909",
+        "snapshot": "artifacts/expand-memory-workspace-concurrency/evidence/2dae74d90c12531b96ae1d369ad27a782fff281e4967f13dc086cb75a309d98b.json",
+        "digest": "2dae74d90c12531b96ae1d369ad27a782fff281e4967f13dc086cb75a309d98b",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/expand-memory-workspace-concurrency/reviews/round-02.md",
+        "hash": "f2918b0d12e13fb3293a42b9cbde4c5660219be7465fdf8900c3f2e06f8fdfa3",
+        "snapshot": "artifacts/expand-memory-workspace-concurrency/evidence/0a684163f461d85b30619f2ec15035d7aa43c1a23b2f7686a837d48f197f5828.json",
+        "digest": "0a684163f461d85b30619f2ec15035d7aa43c1a23b2f7686a837d48f197f5828",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 将每工作区单会话改为最多10个独立槽位，批次与槽位分别计数。\n2. 以批次身份调度、取消和记录实时过程；并发hash冲突要求重读重做。\n3. 同步状态展示和说明，执行允许的非测试检查与独立审查。\n4. 后台空闲时安全重启；被活动任务阻止时保留加载状态限制。",
+    "result": "- T1: 重启后真实服务PID5175返回maxAgentsPerWorkspace=10，当前工作区观察到5个不同sessionId的Agent同时running；隔离探针已核对10槽位上限。见service-restart-observation.json。\n- T2: 隔离探针覆盖第11批排队、取消隔离、重复去重及冲突重读。用户请求正常停止并重启后服务恢复队列，初次观察耗尽数仍120；未逐份重验队列正文。\n- T3: 新实例返回activeBatches和Agent槽位；真实agent-live按两个不同event查询分别匹配Agent1与Agent3。DOM隔离计数与选择已验证，未真实浏览器验收。\n- Review gate: Passed — round-02 fresh独立只读复查无确认finding，部署缺口由新PID及上限10/5个独立会话/真实按event查询观察解除；回收check-evidence验证22项快照一致。真实模型满载及语义、浏览器覆盖限制保留。",
+    "verification": "- Passed: 终态前直接读取真实服务：running=true、PID5175、maxAgentsPerWorkspace=10、activeBatches接口有效（当前1批）、schedulerError=null。22项快照与2份审查报告机械核对通过、git diff --check通过；Self Assessment仍匹配证据。已观察5真实会话并行；未跑单元/项目测试、真实10槽位满载、模型语义压缩或真实浏览器验收。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

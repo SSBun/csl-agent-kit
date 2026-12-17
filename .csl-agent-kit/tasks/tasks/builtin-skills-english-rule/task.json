@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "builtin-skills-english-rule",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "保存内置 Skill 使用英文的项目规则",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "项目持久规则明确要求所有内置 Skill 使用英文编写，保留其他规则并验证注入。"
+    }
+  ],
+  "scope": "仅保存当前项目的内置 Skill 英文规则，不批量改写现有 Skill，不改变其他任务或用户级规则。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/builtin-skills-english-rule.md",
+    "sha256": "4a30d3c0db426576a2e703b6d6aa4e5bc3f2ebd45f76f585e5b7b12de4a69942",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 17:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已原子保存一个英文项目规则条目；内容回读正确，实际注入脚本包含该规则，临时组合验证内置/用户/项目顺序，Pi Hook 为 active。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 文件内容与快照一致；规则格式和注入顺序已核对。未运行单元测试或项目套件，未宣称新会话模型遵循已验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

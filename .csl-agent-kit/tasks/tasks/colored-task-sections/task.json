@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "colored-task-sections",
+  "title": "彩色任务分区与子任务步骤",
+  "version": 11,
+  "updatedAt": "2026-12-15T16:36:08.235Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:34:21.201Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "layout",
+      "description": "三色标题与嵌套步骤，保留状态与导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "render",
+      "description": "实现分区和子任务层级"
+    },
+    {
+      "id": "check",
+      "description": "核对颜色、布局和交互"
+    }
+  ],
+  "startedAt": "2026-12-15T16:34:30.170Z",
+  "states": {
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:34:49.715Z",
+      "result": "三色标题和递归步骤接入 Current 与复制。",
+      "finishedAt": "2026-12-15T16:35:44.639Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:35:44.717Z",
+      "result": "40/110 列核对三色、层级、依赖线和内存复制。",
+      "finishedAt": "2026-12-15T16:36:07.697Z"
+    }
+  },
+  "results": {
+    "layout": "隔离父子图在原生组件模拟中显示三种主题色、子步骤缩进、顺序和数据依赖；内存复制保留子步骤。严格类型通过。"
+  },
+  "childVersions": {},
+  "summary": "面板三色标题、短横线目标和嵌套任务步骤。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部只读展示，复用已有任务读取、导航和分支渲染，仅改变展示及复制文本，可关闭恢复。隔离父子图、两档宽度和颜色、类型均核对。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "f0c72370615611de726ea850e0519c257048f6f3856e5fc55bb11092cb03c074",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "e1a4542b1d72c503368ba89f00499cf975e666dd68f43c08e6bb394b8603a8fd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "169bb2f484e126f1627327321b42ebfb2c5a0bd9d68374dbdd96a26d59afa958",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "489f785bab2fb6194c7f0b8be261808f373a1ffc5d08cee18895659ade4773c7",
+    "snapshot": "snapshot:colored-task-sections:489f785bab2fb6194c7f0b8be261808f373a1ffc5d08cee18895659ade4773c7"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对当前显示和复制的子步骤归属及分区顺序。未运行单元测试。",
+    "at": "2026-12-15T16:36:08.093Z"
+  },
+  "completedAt": "2026-12-15T16:36:08.235Z"
+}

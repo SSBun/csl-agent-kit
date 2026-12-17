@@ -1,0 +1,49 @@
+{
+  "schema": "proposal/v2",
+  "id": "layered-memory-system",
+  "version": 1,
+  "updatedAt": "2026-12-16T07:05:46.225Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.225Z",
+  "tags": [
+    "layered-memory-system",
+    "memory"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "分层 Memory 系统详细设计",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/detailed-design.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "Memory v2 优化目标与评估提案",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-goals.md"
+    },
+    {
+      "id": "resource-3",
+      "label": "Memory v2 优化实施报告",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md"
+    },
+    {
+      "id": "resource-4",
+      "label": "记忆系统的三个核心问题（回复原文）",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/conversations/2026-12-14-2209-记忆系统的三个核心问题.md"
+    }
+  ],
+  "sourceTopic": {
+    "id": "layered-memory-system",
+    "hash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f",
+    "history": [
+      "plan-layered-memory-system"
+    ],
+    "snapshot": "cf4431294da9d0fb4618c6b6b5651933dad4c6d129c1581cec8baf6c93b982a4"
+  },
+  "title": "用户级与项目级分层记忆系统",
+  "bodyHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+}

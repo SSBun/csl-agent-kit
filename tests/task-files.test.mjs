@@ -199,21 +199,12 @@ test("cross-linked task and report slugs fail validation", () => {
 test("task artifact producers use stable task-owned paths", () => {
   const task = readFileSync(path.join(cslTasksDir, "task-execute", "references", "artifacts.md"), "utf8");
   const taskPlan = readFileSync(path.join(root, "skills", "meta", "task-plan", "SKILL.md"), "utf8");
-  const brainstorming = readFileSync(path.join(root, "skills", "dev", "brainstorming", "SKILL.md"), "utf8");
-  const deliberate = readFileSync(path.join(root, "deprecated", "deliberate", "SKILL.md"), "utf8");
-  const review = readFileSync(path.join(root, "deprecated", "adversarial-review", "references", "final-review-report.md"), "utf8");
 
   assert.match(task, /tasks\/artifacts\/<task-id>\/<category>\/<name>/);
   for (const category of ["discussions", "specs", "reports", "evidence"]) {
     assert.ok(task.includes("| " + category + " |"));
   }
   assert.match(taskPlan, /do not mirror the canonical record/);
-  assert.match(brainstorming, /tasks\/artifacts\/<task-id>\/specs\/YYYY-MM-DD-<topic>-design\.md/);
-  assert.equal(brainstorming.includes("tasks/plans/"), false);
-  assert.match(deliberate, /tasks\/artifacts\/<task-id>\/discussions\//);
-  assert.equal(deliberate.includes("tasks/thinking/"), false);
-  assert.match(review, /tasks\/artifacts\/<task-id>\/reports\/adversarial-review\.md/);
-  assert.equal(review.includes("`reports/adversarial-review/"), false);
 });
 
 test("task workflow skills own canonical records and routes", () => {
@@ -227,10 +218,10 @@ test("task workflow skills own canonical records and routes", () => {
   assert.doesNotMatch(entry, /no-progress=|task-review-ledger\/v1|## Task and Memory/);
   assert.equal(existsSync(path.join(cslTasksDir, "topic")), false);
   assert.equal(existsSync(path.join(cslTasksDir, "task-maintenance")), false);
-  const manifest = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "plugin.json"), "utf8"));
+  const manifest = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   for (const name of ["task-execute", "task-plan", "task-queue", "task-review", "task-topic", "task-mode"]) {
     assert.ok(entry.includes(`../${name}/SKILL.md`), `missing entry route: ${name}`);
-    assert.ok(manifest.skills.includes(`./skills/meta/${name}`), `missing distribution: ${name}`);
+    assert.ok(manifest.pi.skills.includes(`./skills/meta/${name}`), `missing distribution: ${name}`);
     assert.ok(existsSync(path.join(cslTasksDir, name, "SKILL.md")), `missing ${name}`);
   }
   assert.match(contract, /Use `task-execute` for one execution outcome/);
@@ -412,7 +403,7 @@ test("CSL task contract keeps acceptance, evidence, and review gates explicit", 
   const record = readFileSync(path.join(skillDir, "references", "record-contract.md"), "utf8");
   const loop = readFileSync(path.join(skillDir, "references", "review-loop.md"), "utf8");
   const finalize = readFileSync(path.join(skillDir, "references", "finalize.md"), "utf8");
-  const scorecard = readFileSync(path.join(skillDir, "references", "self-assessment.md"), "utf8");
+  const operations = readFileSync(path.join(skillDir, "..", "task", "references", "operations.md"), "utf8");
   for (const name of ["Target", "Plan", "Execution Log", "Task Summary", "Result", "Review Assessment", "Verification", "Block"]) {
     assert.ok(record.includes(`| ${name} |`), `missing record field: ${name}`);
   }
@@ -423,7 +414,7 @@ test("CSL task contract keeps acceptance, evidence, and review gates explicit", 
   assert.match(skill, /Immediately emit the real host `task_focus/);
   assert.match(skill, /resume that exact record/);
   assert.match(skill, /do not create another record or prompt the user/);
-  assert.match(skill, /R2 and explicit ordinary review use the Owner Review Loop/);
+  assert.match(skill, /R2 without the no-subagent exception and all explicit ordinary reviews use the Owner Review Loop/);
   assert.match(skill, /Every assessment or review write clears Verification/);
   assert.match(loop, /actual fresh subagent with read-only tools/);
   assert.match(loop, /Fix known Target failures or required-check failures before dispatch/);
@@ -437,10 +428,9 @@ test("CSL task contract keeps acceptance, evidence, and review gates explicit", 
   assert.match(loop, /Infrastructure failure does not increment finding streaks/);
   assert.match(finalize, /--final-verification <actual-final-observation>/);
   assert.match(finalize, /does not execute checks, select risk, infer a conversational review request/);
-  for (const dimension of ["Simplicity", "Stability", "Completeness"]) assert.ok(scorecard.includes(dimension));
-  assert.match(scorecard, /Any B\/C requires remediation/);
-  assert.match(scorecard, /CLI does not mechanically validate scorecard presence/);
-  assert.deepEqual(readdirSync(skillDir).sort(), ["SKILL.md", "agents", "evals", "references"]);
+  for (const source of [operations, record, loop, finalize]) assert.doesNotMatch(source, /self[- ]assessment|scorecard/i);
+  for (const command of ["result", "assess", "verify", "complete"]) assert.ok(operations.includes(`${command} task <id>`));
+  assert.deepEqual(readdirSync(skillDir).sort(), ["SKILL.md", "evals", "references"]);
   assert.deepEqual(readdirSync(cslTasksSharedDir).sort(), ["lib", "protocols", "scripts"]);
 });
 
@@ -491,7 +481,7 @@ test("workspace review-gate cases distinguish R0, R1, R2 and explicit review", (
   for (const item of fixture.cases) {
     const exempt = item.simple && ["clarity", "impact", "risk", "verification"].every((key) => item.r1_grounds?.[key] === true);
     const level = !item.deliverable_files_changed ? "R0" : exempt ? "R1" : "R2";
-    const taskReview = level === "R2" || Boolean(item.user_requested_ordinary_review);
+    const taskReview = (level === "R2" && item.subagent_available !== false) || Boolean(item.user_requested_ordinary_review);
     const entry = taskReview || item.user_requested_adversarial_review ? "Required" : "Skipped";
     const terminal = item.user_requested_adversarial_review ? "Approved" : taskReview ? "Passed" : "Skipped";
     assert.equal(level, item.expected_level, `${item.id}: level`);
@@ -595,29 +585,8 @@ test("workspace task-review stall cases block after two per-finding no-progress 
   assert.equal(ledgerById["progress-resets-only-one-finding"].expected_action, "Blocked");
 });
 
-test("adversarial review report presents compact human-readable dialogue", () => {
-  const contract = readFileSync(path.join(root, "deprecated", "adversarial-review", "references", "final-review-report.md"), "utf8");
+test("historical review reports preserve compact human-readable dialogue", () => {
   const report = readFileSync(path.join(artifactDir, "optimize-workspace-capture-lessons", "reports", "adversarial-review.md"), "utf8");
-  const cases = JSON.parse(readFileSync(path.join(root, "deprecated", "adversarial-review", "evals", "report_contract_cases.json"), "utf8"));
-
-  for (const field of ["created", "task", "review_cycles"]) {
-    assert.match(contract, new RegExp(`^${field}:`, "m"), `missing report metadata: ${field}`);
-  }
-  assert.match(contract, /preserve `created`/);
-  assert.match(contract, /update `review_cycles` cumulatively/);
-  assert.match(contract, /single viewpoint on the same line/);
-  assert.match(contract, /multiple independent viewpoints, place list items below the label/);
-  assert.match(contract, /Use one quote block and one `Conclusion` per topic/);
-
-  const caseById = Object.fromEntries(cases.cases.map((item) => [item.id, item.expect]));
-  assert.deepEqual(caseById["terminal-report-shape"].frontmatter, ["created", "task", "review_cycles"]);
-  assert.equal(caseById["terminal-report-shape"].decision_in_frontmatter, false);
-  assert.equal(caseById["material-discussion-only"].dialogue_uses_one_quote_block, true);
-  assert.equal(caseById["material-discussion-only"].multiple_viewpoints_use_list, true);
-  assert.equal(caseById["clean-approval"].invented_discussion, false);
-  assert.equal(caseById["approval-invalidated"].created_preserved, true);
-  assert.equal(caseById["approval-invalidated"].review_cycles_updated_cumulatively, true);
-  assert.equal(caseById["missing-owning-task"].report_created_or_updated, false);
 
   validateReviewReport(report, {
     task: "optimize-workspace-capture-lessons",

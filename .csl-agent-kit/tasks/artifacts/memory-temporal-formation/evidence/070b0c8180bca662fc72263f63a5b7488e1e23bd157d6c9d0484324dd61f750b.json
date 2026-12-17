@@ -1,0 +1,208 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-temporal-formation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "377e69b2cab87eb0c7c3b212b9c2d471540f7776eb536e3f7706226c7638cc3f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/auto-facts.js",
+      "sha256": "43c71c6cc243310907b81977fc800254368e504265e8072781babfe4c74d2257",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/bitemporal.js",
+      "sha256": "51533e9994ec881f0fd58230bd73b6a79ee2e177f6168fd2896bb1f6befec7a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/temporal-form.js",
+      "sha256": "564a3ce701ac2ff37848b179b1312d3ddd6995bf2ecb82f2511d5b0ad4d04cd2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "a3e6193fedf0b3e181f59f380b86026f463f2acc71e45d10e286187d3339227e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "84c237954d103cbc108378ff682f33944805a2f61ff8ce06bc983c351ad9e038",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "d0e6bafda9f51845681b51b6c7632d36c05c94692424a1aad35b696046646e50",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/store.js",
+      "sha256": "3fb320ca66e80f2ab036c44c804c9c81cd42f6ae5d600ab9a972e3f98798721d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8ea0095b26943a37f4d14cb970510758b5ea6330"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8ea0095b26943a37f4d14cb970510758b5ea6330",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "c651315586b200f170065be311aa63c366654aea4bf5a0a15a1cd82303fd8b76",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-boundaries.js",
+      "sha256": "58318a5777f82cfeff9a9458d7731cb62f8907e30c7f5b841987d02ca5adf8c1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-boundaries.json",
+      "sha256": "24cff6d5e8c0c56517ea4a654b3797fe777f3b45c5cb8af98ce03b00704fb064",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-cases.js",
+      "sha256": "142620ea59d984aa80529ccb6173a7ba64f676271bac7ad0b58be3b50f2c9845",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-design.json",
+      "sha256": "b6affc92f6719dac69187d7930778554bd48d1b5c4834ea4988e837748583ec6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-dev-inactive.jsonl",
+      "sha256": "627732ce43cad110d554d2c8bdd0a77eaa24180635a7107645342eaaa6ad4e83",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-dev.jsonl",
+      "sha256": "ed992723682418651c7c1beceafb699c5f36357c11bd866d71f2ca0c55bae6bc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-inactive-lock.json",
+      "sha256": "2cd86f56a05d97ad5d30921b9811e21eeb154b6c5c863cb9c759c5b55a5f5f2f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-release.json",
+      "sha256": "8b2317e2091ea37a562ebce64e6562e60dc619e8dcbbe8a69b62e08ed2980953",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact-results.jsonl",
+      "sha256": "b2f6f8e5efb232d3c814928c99ef1ccac9b6f1ef5dc3cc2b260b1f0cf1b3774a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/auto-fact.js",
+      "sha256": "ea6f0a0efc757c1a09fd9ecc867fbad04002db4a9ae9fcfde42d2eb562a594ab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round15-source.patch",
+      "sha256": "fe4c0639c34599261a4517e15f849526583f8dc86b2ca9aad91d2a1ad3a9eb86",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round15-temporal.patch",
+      "sha256": "9a9349790e08cc08997edce4ad4918ee2a1efffb11203d34e674f79a86bea360",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/score-pre-formation.js",
+      "sha256": "8df3377da0578771471bdbac4e8a4387566f13121b386eba425987b4a116fad0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-frozen.js",
+      "sha256": "75480e2751ce8b7c55306b8e08a2ffbf3de76e3bc9dc9b1bbf1091223b8d42a0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

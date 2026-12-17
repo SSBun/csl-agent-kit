@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-native-short-reader-tasks",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "迁移 native-short-reader 全部任务存储",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "native-short-reader 全部现有 Task 文件及关联产物迁入新任务架构，保留内容与任务身份；用户随后授权的24份旧格式任务记录删除除外。"
+    },
+    {
+      "id": "t2",
+      "description": "当前 Task CLI 可从新位置读取任务，迁移清单和恢复材料可核验，旧活动位置清理结果明确。"
+    },
+    {
+      "id": "t3",
+      "description": "仅删除已列明的24份旧格式任务记录和对应索引项，保留附件、历史证据和迁移恢复材料。"
+    }
+  ],
+  "scope": "仅迁移 /Users/caishilin/Documents/SharkSpace/native-short-reader 的 Task 整树，并按用户后续授权删除已列明的24份旧格式记录和24条索引项。附件、原迁移清单及两份恢复副本保留；不修改 Memory、业务代码或其他项目任务，不提交推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-native-short-reader-tasks.md",
+    "sha256": "d80e491ccf8f2347a04fa42bc9a226726e7dcd59b946e7af20a590586e1e58bd",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 16:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/migrate-native-short-reader-tasks/reviews/round-01.md",
+        "hash": "2a41a0aee3f01339a9c175f11b1941162cab1c4f33e36e6e33c5bd51880f6d56",
+        "snapshot": "artifacts/migrate-native-short-reader-tasks/evidence/fdca24516a7336336c263e1e3e16447d11b140f311613fc2336bd0ae6ada8af4.json",
+        "digest": "fdca24516a7336336c263e1e3e16447d11b140f311613fc2336bd0ae6ada8af4",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 迁移切换、已授权删除、CLI及直接面板模块检查已完成。\n2. 对当前内容执行独立只读审查，复核无漂移后完成。",
+    "result": "- T1: 官方 apply 完成，目标、原文备份、保留原树各1067文件294目录的摘要、大小、权限和集合匹配清单；57文档仅链接转换，Topic规范段未变。\n- T2: CLI list返回397任务，show原迁移任务成功，Topic check通过；新树1043文件294目录与原清单比较仅有24份授权删除和索引精确删行，两份恢复树各1067文件294目录仍匹配；旧根不存在。面板真实模块配模拟UI读取本项目，标题进度链接focus使用新根；真实窗口未操作。\n- T3: 按用户明确授权仅删除报告中24份非法旧格式任务及24条索引项，删除前检查其hash及原文备份；附件历史证据及两份恢复树未变。当前剩397份任务均可列出。\n- Review gate: Passed — 独立fresh只读Reviewer run 908bb77e-0455-472f-8da3-7d8c695171e2，Round01无finding或Target阻断风险；报告已保存并核对摘要。主Agent终端复算三树及元数据与审查快照一致；Reviewer不曾独立重算hash。",
+    "verification": "- Passed: 最终check-evidence验证当前受管快照及Round01；主Agent再次逐项复算新树1043文件294目录、两份恢复树各1067文件294目录以及marker/manifest/state，全部与冻结快照一致、旧根未再生。此前CLI list成功397任务，Topic身份检查及面板真实模块配模拟UI检查通过。自评依据及限制保持一致。真实Pi窗口未直接验证，未运行测试、未提交推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

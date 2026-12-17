@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-remove-question-list",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Remove Question List",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove the default question-list section from all repo-map examples."
+    },
+    {
+      "id": "s2",
+      "description": "Update task records that described that section as part of the format."
+    },
+    {
+      "id": "s3",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the references."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-remove-question-list.md",
+    "sha256": "5cd126bc7406df27a8064d9e839a8d8231bb74fd0352a2cc5d79d4c9cb821c99",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove the default question-list section from all repo-map examples.\n- [x] Update task records that described that section as part of the format.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the references.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

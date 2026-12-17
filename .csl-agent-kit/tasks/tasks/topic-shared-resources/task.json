@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "topic-shared-resources",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为长期 Topic 增加共享资料目录与索引",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Topic 支持主题级 resources 目录及主文档 Resources 索引，记录资料链接、用途和有效约定/参考材料分类。"
+    },
+    {
+      "id": "t2",
+      "description": "影响实现与验收的资料纳入现有规格版本核对；纯参考资料变更不使任务证据失效。"
+    },
+    {
+      "id": "t3",
+      "description": "保留 Topic 主文档、revisions 和任务产物的既有职责；已有权威文件仅引用，不自动复制或迁移历史资料。"
+    }
+  ],
+  "scope": "为 Topic 增加按用途分类的共享资料索引和 resources 存储约定；资料正文由正常文件工具在授权任务内维护，CLI 管理引用与版本，不自动复制已有来源、不迁移历史产物。保留原有 specifications、revisions、Task artifacts 职责。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/topic-shared-resources.md",
+    "sha256": "80855af26bdc97570c0c77a12f16a3f14d52ee832a3b62f0de582710f4670f2a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-13 18:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/topic-shared-resources/reviews/round-01.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/topic-shared-resources/reviews/round-02.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. 扩展 Topic 读写契约：主文档展示 Resources，兼容旧记录；规范性资料纳入规格投影，参考资料排除。\n2. 增加显式更新资源索引的 CLI，维护乐观版本与来源安全校验；同步 Topic/Task 文档。\n3. 增加资源分类、链接、摘要失效与旧记录兼容的回归定义，执行当前授权范围内检查并完成所需审查。",
+    "result": "- T1: 新Topic创建resources目录与可点击Resources表；update-resources提供完整索引替换和purpose/kind/target校验，show返回目录和标准资源项。CLI演示见evidence/cli-resource-example.md，8个资源回归覆盖表与链接。\n- T2: 规范资源进入spec投影并核对文件sha，reference变化不改revision/任务正文；TR-1路径去重改用与读取一致的safePath。专项回归修复前缺少拒绝、修复后通过（tr1-before-fix.log/tr1-after-fix.log）；当前Topic+core69/69通过（unit-tests-03.log），快照scope-02.json。\n- T3: 旧记录形状及digest兼容、无自动copy/delete/migrate、文件/URL/归档校验均有当前69/69回归覆盖；两包质量仅context-budget警告无失败，语法及Context检查通过（checks-02.log）。\n- Review gate: Passed — 第02轮fresh独立审查（5731133d-63df-4a9e-8549-c92873ff7328）确认TR-1解决且无新增finding；报告round-02.md已保存索引；主Agent复算7文件SHA一致，解除唯一快照绑定条件性阻断。",
+    "verification": "- Passed: 审查后最终Topic+core单测69/69通过（unit-tests-final.log）；7文件摘要仍与scope-02一致；Context及diff检查通过，两轮报告有效。两包Skill质量无失败，仅context-budget警告。未做全宿主新会话回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

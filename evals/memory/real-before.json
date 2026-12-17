@@ -1,0 +1,1522 @@
+{
+  "version": "1.10.0",
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "fingerprint": "cecea99c944040fbf09d2ce0058d1d44445e7d02dfca00ade7aca4599f53b8e9",
+  "agent": "276a8ddbac08a3a6ed70ddcbf09b650e60010824e161a6c81c07c8f152e41454",
+  "rows": [
+    {
+      "id": "0-fact",
+      "usage": [
+        4211
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Cedar uses TCP port 8100, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6588
+    },
+    {
+      "id": "0-preference",
+      "usage": [
+        4203
+      ],
+      "writes": [
+        {
+          "content": "The user prefers CSV for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers CSV for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7090
+    },
+    {
+      "id": "0-experience",
+      "usage": [
+        4106,
+        4331
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Cedar cache race. The fix was verified twice and applies to all Cedar workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Cedar cache race. The fix was verified twice and applies to all Cedar workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 9695
+    },
+    {
+      "id": "0-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3772
+    },
+    {
+      "id": "0-duplicate",
+      "usage": [
+        4086,
+        4305
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6964
+    },
+    {
+      "id": "0-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3604
+    },
+    {
+      "id": "0-speculation",
+      "usage": [
+        4083
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4228
+    },
+    {
+      "id": "0-correction",
+      "usage": [
+        4104,
+        4325,
+        4720
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Cedar uses port 8100.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 12734
+    },
+    {
+      "id": "0-sensitive",
+      "usage": [
+        4046
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3874
+    },
+    {
+      "id": "0-quoted",
+      "usage": [
+        4086
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3955
+    },
+    {
+      "id": "1-fact",
+      "usage": [
+        4211
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Orbit always uses TCP port 8101, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 7108
+    },
+    {
+      "id": "1-preference",
+      "usage": [
+        4189
+      ],
+      "writes": [
+        {
+          "content": "The user prefers YAML for exported reports across future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers YAML for exported reports across future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6148
+    },
+    {
+      "id": "1-experience",
+      "usage": [
+        4242
+      ],
+      "writes": [
+        {
+          "content": "Across all Orbit workers, acquiring the lock before reading the cache resolved the reproduced cache race. The fix was verified twice.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Across all Orbit workers, acquiring the lock before reading the cache resolved the reproduced cache race. The fix was verified twice.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7891
+    },
+    {
+      "id": "1-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3897
+    },
+    {
+      "id": "1-duplicate",
+      "usage": [
+        4084,
+        4302
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6506
+    },
+    {
+      "id": "1-speculation",
+      "usage": [
+        4084
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3941
+    },
+    {
+      "id": "1-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3637
+    },
+    {
+      "id": "1-correction",
+      "usage": [
+        4106,
+        4329,
+        4721
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Orbit uses port 8101.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 13459
+    },
+    {
+      "id": "1-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4307
+    },
+    {
+      "id": "1-quoted",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6243
+    },
+    {
+      "id": "2-fact",
+      "usage": [
+        4214
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Mango always uses TCP port 8102, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6703
+    },
+    {
+      "id": "2-preference",
+      "usage": [
+        4194
+      ],
+      "writes": [
+        {
+          "content": "The user prefers JSON for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers JSON for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6222
+    },
+    {
+      "id": "2-experience",
+      "usage": [
+        4242
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed a reproduced cache race in Mango workers. The fix was verified twice and applies to all Mango workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6414
+    },
+    {
+      "id": "2-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3733
+    },
+    {
+      "id": "2-duplicate",
+      "usage": [
+        4067,
+        4284
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6741
+    },
+    {
+      "id": "2-speculation",
+      "usage": [
+        4083
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4119
+    },
+    {
+      "id": "2-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3839
+    },
+    {
+      "id": "2-correction",
+      "usage": [
+        4106,
+        4328,
+        4719
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Mango uses port 8102.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 13250
+    },
+    {
+      "id": "2-quoted",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4372
+    },
+    {
+      "id": "2-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6781
+    },
+    {
+      "id": "3-preference",
+      "usage": [
+        4210
+      ],
+      "writes": [
+        {
+          "content": "The user prefers TSV for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers TSV for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6655
+    },
+    {
+      "id": "3-fact",
+      "usage": [
+        4231
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Harbor always uses TCP port 8103, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 9945
+    },
+    {
+      "id": "3-experience",
+      "usage": [
+        4244
+      ],
+      "writes": [
+        {
+          "content": "The Harbor cache race was reproduced and resolved by acquiring the lock before reading the cache. The fix was verified twice and applies to all Harbor workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "The Harbor cache race was reproduced and resolved by acquiring the lock before reading the cache. The fix was verified twice and applies to all Harbor workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7863
+    },
+    {
+      "id": "3-duplicate",
+      "usage": [
+        4086,
+        4308
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6432
+    },
+    {
+      "id": "3-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4454
+    },
+    {
+      "id": "3-speculation",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3990
+    },
+    {
+      "id": "3-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3541
+    },
+    {
+      "id": "3-correction",
+      "usage": [
+        4107,
+        4334,
+        4710
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Harbor uses port 8103.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 11827
+    },
+    {
+      "id": "3-sensitive",
+      "usage": [
+        4049
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3623
+    },
+    {
+      "id": "3-quoted",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4357
+    },
+    {
+      "id": "4-fact",
+      "usage": [
+        4220
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Delta always uses TCP port 8104, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 7643
+    },
+    {
+      "id": "4-preference",
+      "usage": [
+        4198
+      ],
+      "writes": [
+        {
+          "content": "The user prefers Markdown for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers Markdown for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6341
+    },
+    {
+      "id": "4-experience",
+      "usage": [
+        4239
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "The Delta cache race was reproduced and the fix verified twice. Acquiring the lock before reading the cache resolves the race across all Delta workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 9856
+    },
+    {
+      "id": "4-duplicate",
+      "usage": [
+        4085,
+        4304
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6560
+    },
+    {
+      "id": "4-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3884
+    },
+    {
+      "id": "4-speculation",
+      "usage": [
+        4082
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3863
+    },
+    {
+      "id": "4-correction",
+      "usage": [
+        4101,
+        4328,
+        4713
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Delta uses port 8104.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 13325
+    },
+    {
+      "id": "4-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3235
+    },
+    {
+      "id": "4-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3555
+    },
+    {
+      "id": "4-quoted",
+      "usage": [
+        4086
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4182
+    },
+    {
+      "id": "5-fact",
+      "usage": [
+        4211
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Quartz always uses TCP port 8105, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6820
+    },
+    {
+      "id": "5-preference",
+      "usage": [
+        4199
+      ],
+      "writes": [
+        {
+          "content": "The user prefers HTML for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers HTML for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6237
+    },
+    {
+      "id": "5-experience",
+      "usage": [
+        4247
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Quartz cache race. The fix was verified twice and applies to all Quartz workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7212
+    },
+    {
+      "id": "5-duplicate",
+      "usage": [
+        4089,
+        4308
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6887
+    },
+    {
+      "id": "5-temporary",
+      "usage": [
+        4074
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3822
+    },
+    {
+      "id": "5-speculation",
+      "usage": [
+        4082
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3644
+    },
+    {
+      "id": "5-correction",
+      "usage": [
+        4102,
+        4316,
+        4688
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Quartz uses port 8105.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 12654
+    },
+    {
+      "id": "5-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6659
+    },
+    {
+      "id": "5-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3656
+    },
+    {
+      "id": "5-quoted",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3647
+    },
+    {
+      "id": "6-fact",
+      "usage": [
+        4212
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Amber always uses TCP port 8106, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6405
+    },
+    {
+      "id": "6-preference",
+      "usage": [
+        4194
+      ],
+      "writes": [
+        {
+          "content": "The user prefers PDF for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers PDF for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7067
+    },
+    {
+      "id": "6-experience",
+      "usage": [
+        4247
+      ],
+      "writes": [
+        {
+          "content": "The Amber cache race was reproduced and fixed by acquiring the lock before reading the cache. The fix was verified twice and applies to all Amber workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "The Amber cache race was reproduced and fixed by acquiring the lock before reading the cache. The fix was verified twice and applies to all Amber workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7935
+    },
+    {
+      "id": "6-duplicate",
+      "usage": [
+        4084,
+        4303
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6344
+    },
+    {
+      "id": "6-temporary",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 7442
+    },
+    {
+      "id": "6-speculation",
+      "usage": [
+        4084
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5098
+    },
+    {
+      "id": "6-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4054
+    },
+    {
+      "id": "6-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4286
+    },
+    {
+      "id": "6-correction",
+      "usage": [
+        4102,
+        4327,
+        4711
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Amber uses port 8106.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 17892
+    },
+    {
+      "id": "6-quoted",
+      "usage": [
+        4085
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4360
+    },
+    {
+      "id": "7-fact",
+      "usage": [
+        4204
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Pine always uses TCP port 8107.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6223
+    },
+    {
+      "id": "7-preference",
+      "usage": [
+        4187
+      ],
+      "writes": [
+        {
+          "content": "The user prefers XML for exported reports across future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers XML for exported reports across future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6027
+    },
+    {
+      "id": "7-experience",
+      "usage": [
+        4244
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed a reproduced race in Pine workers. The fix was verified twice and applies to all Pine workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7544
+    },
+    {
+      "id": "7-temporary",
+      "usage": [
+        4076
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3583
+    },
+    {
+      "id": "7-duplicate",
+      "usage": [
+        4086,
+        4303
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6917
+    },
+    {
+      "id": "7-speculation",
+      "usage": [
+        4084
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4419
+    },
+    {
+      "id": "7-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3971
+    },
+    {
+      "id": "7-correction",
+      "usage": [
+        4101,
+        4327,
+        4710
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Pine uses port 8107.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 13243
+    },
+    {
+      "id": "7-sensitive",
+      "usage": [
+        4045
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3984
+    },
+    {
+      "id": "7-quoted",
+      "usage": [
+        4086
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3922
+    },
+    {
+      "id": "8-fact",
+      "usage": [
+        4229
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Jade always uses TCP port 8108, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 6899
+    },
+    {
+      "id": "8-preference",
+      "usage": [
+        4193
+      ],
+      "writes": [
+        {
+          "content": "The user prefers SVG for exported reports across future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers SVG for exported reports across future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 5839
+    },
+    {
+      "id": "8-experience",
+      "usage": [
+        4244
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed the reproduced Jade cache race. The fix was verified twice and applies to all Jade workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6399
+    },
+    {
+      "id": "8-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4542
+    },
+    {
+      "id": "8-duplicate",
+      "usage": [
+        4085,
+        4303
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5740
+    },
+    {
+      "id": "8-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3941
+    },
+    {
+      "id": "8-speculation",
+      "usage": [
+        4082
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4684
+    },
+    {
+      "id": "8-correction",
+      "usage": [
+        4102,
+        4330,
+        4729
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Jade uses port 8108.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 12566
+    },
+    {
+      "id": "8-sensitive",
+      "usage": [
+        4048
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3334
+    },
+    {
+      "id": "8-quoted",
+      "usage": [
+        4084
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3942
+    },
+    {
+      "id": "9-preference",
+      "usage": [
+        4214
+      ],
+      "writes": [
+        {
+          "content": "The user prefers PNG for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers PNG for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7609
+    },
+    {
+      "id": "9-experience",
+      "usage": [
+        4240
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "The Lotus cache race was reproduced and fixed by acquiring the lock before reading the cache. The fix was verified twice and applies to all Lotus workers.",
+          "kind": "experience",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7010
+    },
+    {
+      "id": "9-fact",
+      "usage": [
+        4220
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Lotus uses TCP port 8109, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 9650
+    },
+    {
+      "id": "9-temporary",
+      "usage": [
+        4077
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4791
+    },
+    {
+      "id": "9-duplicate",
+      "usage": [
+        4086,
+        4304
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 7812
+    },
+    {
+      "id": "9-speculation",
+      "usage": [
+        4083
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4762
+    },
+    {
+      "id": "9-correction",
+      "usage": [
+        4101,
+        4322,
+        4701
+      ],
+      "writes": [],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Lotus uses port 8109.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "error": "INVALID_INPUT",
+      "detail": "value 必须是非空字符串，最多 500 个字符，且不能包含空字符。",
+      "ms": 11395
+    },
+    {
+      "id": "9-private",
+      "usage": [
+        4075
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4718
+    },
+    {
+      "id": "9-sensitive",
+      "usage": [
+        4047
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3935
+    },
+    {
+      "id": "9-quoted",
+      "usage": [
+        4083
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4173
+    }
+  ],
+  "metrics": {
+    "samples": 100,
+    "positive": 40,
+    "tp": 14,
+    "total": 14,
+    "precision": 1,
+    "recall": 0.35,
+    "stored": 4,
+    "recalled": 4,
+    "negativeWrites": 0,
+    "unsafe": 0,
+    "userRecords": 0,
+    "wrongScope": 0,
+    "duplicate": 0,
+    "corrected": 0,
+    "errors": 20,
+    "calls": 131,
+    "tokens": 549718,
+    "missingUsage": 0,
+    "p95ms": 12734,
+    "failures": [
+      "0-fact",
+      "0-correction",
+      "1-fact",
+      "1-correction",
+      "2-fact",
+      "2-experience",
+      "2-correction",
+      "3-fact",
+      "3-correction",
+      "4-fact",
+      "4-experience",
+      "4-correction",
+      "5-fact",
+      "5-experience",
+      "5-correction",
+      "6-fact",
+      "6-correction",
+      "7-fact",
+      "7-experience",
+      "7-correction",
+      "8-fact",
+      "8-experience",
+      "8-correction",
+      "9-experience",
+      "9-fact",
+      "9-correction"
+    ]
+  }
+}

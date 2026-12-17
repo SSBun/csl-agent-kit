@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "install-script-output-and-local-data-boundary",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Install Script Output And Local Data Boundary",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Stop creating `~/.ssbun-skills/skills` mirrors; keep `~/.ssbun-skills` for user data only."
+    },
+    {
+      "id": "s2",
+      "description": "Link Codex skills directly from `~/.agents/skills/{name}` to this repository's `skills/{name}`."
+    },
+    {
+      "id": "s3",
+      "description": "Remove hook lookups for `~/.ssbun-skills/skills/...`."
+    },
+    {
+      "id": "s4",
+      "description": "Make install output show unchanged links in default color, new links in green, updated links in yellow."
+    },
+    {
+      "id": "s5",
+      "description": "Verify install behavior with a temporary HOME and fake Codex path."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/install-script-output-and-local-data-boundary.md",
+    "sha256": "59e6bc7c28b991730c14824631ea19009404c214dff0ac76661a567316d84779",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Stop creating `~/.ssbun-skills/skills` mirrors; keep `~/.ssbun-skills` for user data only.\n- [x] Link Codex skills directly from `~/.agents/skills/{name}` to this repository's `skills/{name}`.\n- [x] Remove hook lookups for `~/.ssbun-skills/skills/...`.\n- [x] Make install output show unchanged links in default color, new links in green, updated links in yellow.\n- [x] Verify install behavior with a temporary HOME and fake Codex path.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

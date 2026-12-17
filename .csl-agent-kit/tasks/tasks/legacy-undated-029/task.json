@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-029",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调研 Swift 小型代码风格坏味道",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "搜索 Swift、Apple 和公开团队的一手规范，收集小型代码风格坏味道。"
+    },
+    {
+      "id": "s2",
+      "description": "区分可作为跨项目默认规则的建议与团队偏好。"
+    },
+    {
+      "id": "s3",
+      "description": "输出有来源的建议，不修改现有规则文件。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-029.md",
+    "sha256": "95aea9eb6ec91cac0cf023e9a9acae550755d1ff59e003bc9d5a38789d55d369",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 搜索 Swift、Apple 和公开团队的一手规范，收集小型代码风格坏味道。\n- [x] 区分可作为跨项目默认规则的建议与团队偏好。\n- [x] 输出有来源的建议，不修改现有规则文件。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

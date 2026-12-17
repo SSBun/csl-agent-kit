@@ -1,0 +1,87 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-foundation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-foundation/evidence/comparison.json",
+      "sha256": "c49df909a74027147a2645baeef65b71059b191ccb5f0e08f4af205a7d442b13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-foundation/evidence/partial.json",
+      "sha256": "f2fd60bb6ea54dce8a560e211def018154480b4bf4ee76efca40355251052668",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/evals-system.md",
+      "sha256": "8d90917fdb7ab2fcfcd97f6251bd012d5efd45a220bc49e93f3ac130ce56d569",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/README.md",
+      "sha256": "6943cc5e7041bcb609f32e4b2dfdb10f1628ee4b94c7fcc31698a72d1f754ba4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/baseline.json",
+      "sha256": "acb1b6da3c908b7ab7aae55e797f48141624e8c23a672533f692e0dd033e6b3d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/candidate.json",
+      "sha256": "36c6da8b73e428e8992a1b21a5744b96f6785803d5ccbb9ff0e225ad1a2677dd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/dataset.json",
+      "sha256": "000822af6ad7ad135903d1bbc0435d6e1d9d993fbaa18a0f98602f56e6c206a6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/evals.js",
+      "sha256": "ce5da77c0e9a7796fd847f84a90fca5c0bf9c248a0fc36d9033aafcf7e0a8d5b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/experiment.js",
+      "sha256": "f8057596e68e46bae1c7090f4919274634ab78192c7313af3090bca49944ff0b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

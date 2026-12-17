@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-code-review-graph",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 code-review-graph 的 Tree-sitter 实现",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-code-review-graph.md",
+    "sha256": "bb500289725a8fd7140c83143aa188f0efa343ada82ae57a3151477195c3c257",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 获取并固定上游仓库 revision，读取规则、README、manifest、入口、核心实现和测试。\n2. 按功能职责建立模块地图，追踪 Tree-sitter 驱动的核心工作流与失败出口。\n3. 验证 Mermaid，写入唯一项目分析报告。\n4. 执行 adversarial review，处理全部有效发现并记录验证结果。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

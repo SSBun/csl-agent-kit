@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "
 import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
+import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { createRequire } from "node:module";
 
 export type TaskMode = "confirm" | "solo" | "inherit";
@@ -89,6 +90,80 @@ export function saveReviewSettings(settings: ReviewSettings, path = settingsPath
 	Object.assign(next, review);
 	if (Object.keys(next).length) document.review = next;
 	else delete document.review;
+	writeDocument(path, document);
+}
+
+export type Profile = "analysis" | "explorer" | "reviewer";
+export type Limits = { maxTurns: number; timeoutMs: number; maxTokens: number };
+export const guardDefaults = require("../../bin/guards/model-settings.js") as {
+	loadDefaults(): import("./guard-model.ts").GuardModelSettings | null;
+	saveDefaults(settings: import("./guard-model.ts").GuardModelSettings): void;
+	clearDefaults(): void;
+	policy(input?: unknown): { goalMode: string; schedule: { intervalSeconds?: number; cron?: string; timeZone?: string }; dispatchHooks?: string[] };
+};
+
+function section(document: Record<string, unknown>, key: string) {
+	const value = document[key];
+	if (value === undefined) return {};
+	if (!isRecord(value)) throw new Error(`Invalid ${key} settings`);
+	return value;
+}
+
+export function overrides(profile: Profile | "guard", document = readDocument(settingsPath())) {
+	return profile === "guard" ? section(document, "guard") : section(section(document, "subagent"), profile);
+}
+
+export function limits(profile: Profile, values = overrides(profile)): Limits {
+	const reviewer = profile === "reviewer";
+	function get(key: keyof Limits, fallback: number, max: number) {
+		const n = values[key] === undefined ? fallback : values[key];
+		if (typeof n !== "number" || !Number.isSafeInteger(n) || n < 1 || n > max) throw new Error(`${profile}.${key} must be 1–${max}`);
+		return n;
+	}
+	return { maxTurns: get("maxTurns", reviewer ? 30 : 10, profile === "analysis" ? 30 : 300),
+		timeoutMs: get("timeoutMs", reviewer ? 600000 : 300000, 600000), maxTokens: get("maxTokens", Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) };
+}
+
+export const PANEL_STATUS_EVENT = "csl:panel:status-text";
+export function panelLanguage() {
+	try { return section(readDocument(settingsPath()), "panel").language === "zh-CN" ? "zh-CN" : "en"; }
+	catch { return "en"; }
+}
+
+export function savePanelLanguage(language: "en" | "zh-CN") {
+	const path = settingsPath();
+	const document = readDocument(path);
+	document.panel = { ...section(document, "panel"), language };
+	writeDocument(path, document);
+}
+
+export function showPanelStatus() {
+	return section(readDocument(settingsPath()), "panel").showStatusText === true;
+}
+export function savePanelStatus(enabled: boolean) {
+	const path = settingsPath();
+	const document = readDocument(path);
+	document.panel = { ...section(document, "panel"), showStatusText: enabled };
+	writeDocument(path, document);
+}
+
+export function setOverride(profile: Profile | "guard", key: string, value?: unknown) {
+	const path = settingsPath();
+	const document = readDocument(path);
+	const next = { ...overrides(profile, document) };
+	if (value === undefined) delete next[key];
+	else next[key] = value;
+	if (profile === "guard") {
+		if (value !== undefined) guardDefaults.policy(next);
+		document.guard = next;
+	} else {
+		if (value !== undefined) limits(profile, next);
+		document.subagent = { ...section(document, "subagent"), [profile]: next };
+	}
+	writeDocument(path, document);
+}
+
+function writeDocument(path: string, document: SettingsDocument) {
 	mkdirSync(dirname(path), { recursive: true });
 	const temporary = `${path}.${randomUUID()}.tmp`;
 	try {
@@ -99,6 +174,19 @@ export function saveReviewSettings(settings: ReviewSettings, path = settingsPath
 			if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 		}
 	}
+}
+
+export function validateResolvedReview(settings: ReviewSettings, ctx: ExtensionContext, thinking: ThinkingLevel) {
+	const resolved = resolveReviewSettings(settings, { model: ctx.model, thinking });
+	const model = ctx.modelRegistry.getAvailable().find((item) => `${item.provider}/${item.id}` === resolved.model);
+	if (!model) throw new Error(`Review model unavailable: ${resolved.model}. Check your login or /csl-settings.`);
+	const level = resolved.thinking;
+	const mapped = model.thinkingLevelMap?.[level];
+	if ((!model.reasoning && level !== "off") || mapped === null
+		|| ((level === "xhigh" || level === "max") && typeof mapped !== "string")) {
+		throw new Error(`Review model ${resolved.model} does not support ${level}. Adjust /csl-settings; no automatic fallback is applied.`);
+	}
+	return resolved;
 }
 
 export function resolveReviewSettings(
@@ -112,7 +200,5 @@ export function resolveReviewSettings(
 		model,
 		thinking,
 		sources: { model: settings.model ? "configured" : "parent", thinking: settings.thinking ? "configured" : "parent" },
-		// A model suffix is the public subagent launch override; top-level thinking is watchdog-only.
-		launch: { model: `${model}:${thinking}` },
 	};
 }

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "test-commit-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "设计并运行提交保护单元测试",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "为 commit-guard 设计并实现覆盖核心行为与失败边界的可重复单元测试"
+    },
+    {
+      "id": "t2",
+      "description": "运行相关测试，报告实际结果及覆盖限制，处理测试发现的本范围问题"
+    }
+  ],
+  "scope": "仅覆盖现有 commit-guard 契约；不新增推送或密钥扫描，不操作用户仓库提交和真实 hook 设置。用户已明确授权本次运行相关单元测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/test-commit-guard.md",
+    "sha256": "537ed742c00b10c6a1eee115c6ba3b0fa053d2624782adb2b6e6d80cfcc0e426",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 14:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 沿用 node:test，建立命令解析、临时 Git 暂存内容和运行时接入三层测试。\n2. 用测试侧模块隔离模拟 Git 错误、信号及超时，避免生产接口改动及真实等待。\n3. 接入 npm 测试入口，运行新套件与相关既有 Hooks 测试；核对失败来源并修复本范围问题。\n4. 核对隔离、覆盖和最终证据，按实际改动完成审查分级。",
+    "result": "- T1: 新增 tests/commit-guard.test.js，83项 node:test 用例覆盖 literal argv、拒绝/放行边界、真实临时 Git index、注释前缀与残缺标记、二进制、子目录、冲突、错误/超时模拟、stdin/cwd、三个宿主及失效模块阻断；只使用隔离临时仓库和配置。npm 新增 test:commit-guard，并纳入 test:agent-hooks。生产代码未改。\n- T2: 专用套件83/83通过；check-commit.js行97.24%、分支91.21%、函数91.67%。相关组合套件115项中109通过6失败；独立原有agent-hooks套件32项中26通过同样6失败，results.json确认失败名称一致。初次7个失败是新测试文案断言过窄，修正后通过。既有失败未扩范围修复；日志位于artifacts/test-commit-guard/evidence。语法与diff检查通过。\n- Review gate: Skipped — R1测试专属改动，四项豁免依据及运行证据已记录，无独立审查义务。",
+    "verification": "- Passed: 最终12文件快照与运行日志一致，T1/T2及Self Assessment仍对应当前内容；新增套件83/83通过，既有6项失败明确保留。无生产代码改动，无真实提交或推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "bootstrap-subagent-runtime",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立 Subagent 规格空间并交付 Pi 首阶段运行能力",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Subagent Topic 收录独立的架构设计和实施路线图，Pi 首阶段只读子代理实现与规格一致。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "1c2d0605bb432115ef84de38de78d28710f1312d50077676059b7359e1b58856"
+  },
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/bootstrap-subagent-runtime.md",
+    "sha256": "060e56f2a8809ea11d404f337a73e91ee94294ae361f5a28efb1f3f2f112f823",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:44)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. subagent-spec 建立长期规格与实施顺序。\n2. pi-readonly-subagents 依据首阶段规格实现运行能力，再核对集成。",
+    "result": "- T1: 子项完成，Topic 1c2d0605 关联双文档，七文件快照有效，四个工具和两版 SDK 离线行为与 P1 一致。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Topic 与实现快照复核通过，子项全部完成，真实模型验证待后续执行。",
+    "block": ""
+  },
+  "graphHash": "bdacd5b9eeaa106871b58129de13f6057c032d2c1bf1754bd9c36f03e86ad502",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

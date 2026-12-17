@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "commit-context-bootstrap-changes"
+    },
+    {
+      "id": "n2",
+      "taskId": "prepare-csl-agent-kit-4-0-0"
+    },
+    {
+      "id": "n3",
+      "taskId": "publish-csl-agent-kit-4-0-0"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    }
+  ]
+}

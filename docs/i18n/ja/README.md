@@ -4,22 +4,19 @@
 
 # CSL Agent Kit
 
-**コーディングエージェントにスキル、ルール、タスクのワークフローを。**
+**Pi 専用のネイティブエージェントフレームワーク。**
 
-Claude Code、Codex、Cursor、Pi 向けの個人用エージェントツールキットです。スキルを個別に使うことも、タスク管理、ルール、標準作業手順（SOP）、Pi 拡張機能を導入することもできます。
+Pi でタスク管理、サブエージェントの連携、レビュー、メモリ、ルール、セッション監視を利用できます。
 
 [![npm バージョン](https://img.shields.io/npm/v/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)
 [![CI](https://img.shields.io/github/actions/workflow/status/SSBun/csl-agent-kit/validate.yml?branch=main&style=flat-square&logo=github&label=CI)](https://github.com/SSBun/csl-agent-kit/actions/workflows/validate.yml)
 [![Node.js 18 以降](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](../../../package.json)
 [![ライセンス MIT](https://img.shields.io/github/license/SSBun/csl-agent-kit?style=flat-square&color=blue)](../../../LICENSE)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Integration-D97757?style=flat-square&logo=claude&logoColor=white)](#ホストを選ぶ)
-[![Codex](https://img.shields.io/badge/Codex-Integration-412991?style=flat-square)](#ホストを選ぶ)
-[![Cursor](https://img.shields.io/badge/Cursor-Integration-181717?style=flat-square)](#ホストを選ぶ)
-[![Pi](https://img.shields.io/badge/Pi-Extensions-73E1D2?style=flat-square)](#ホストを選ぶ)
+[![Pi](https://img.shields.io/badge/Pi-Extensions-73E1D2?style=flat-square)](https://pi.dev/)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Open_Standard-FF78A5?style=flat-square)](https://agentskills.io)
 
-[クイックスタート](#クイックスタート) · [ホストを選ぶ](#ホストを選ぶ) · [スキル一覧](#スキル一覧) · [設定ガイド](../../../docs/guide.md) · [問題を報告](https://github.com/SSBun/csl-agent-kit/issues)
+[クイックスタート](#クイックスタート) · [スキル一覧](#スキル一覧) · [設定ガイド](../../../docs/guide.md) · [問題を報告](https://github.com/SSBun/csl-agent-kit/issues)
 
 [English](../../../README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **日本語** · [한국어](../ko/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md)
 
@@ -27,12 +24,10 @@ Claude Code、Codex、Cursor、Pi 向けの個人用エージェントツール�
 
 ## 使用例
 
-インストール後、スキル対応エージェントに作業内容を伝えるか、スキル名を指定して呼び出します。
-
 ```text
-repo-map を使って、このリポジトリのエントリーポイント、主要モジュール、呼び出し関係を調べてください。
-bug-fix を使って、この例外の原因を特定し、修正してください。
 task-plan を使って、この変更の実装計画を作ってください。製品コードの変更はまだ行わないでください。
+task-review で現在の変更をレビューし、ファイルを編集せずに問題点を報告してください。
+agent-rules でこのプロジェクトに適用されるルールを一覧表示してください。
 ```
 
 これはプロンプトの例です。回答はホストとモデルが生成します。以下の CLI ヘルプ出力では、色と更新通知を省略しています。
@@ -47,21 +42,21 @@ Run "csl-agent-kit install --help" for details.
 
 ## クイックスタート
 
-CLI には **Node.js 18 以降**が必要です。エージェントは別途インストールしてください。Pi 拡張機能には互換性のある Pi 環境が必要です。各拡張機能の対応範囲は実行環境によって異なります。
+先に Pi をインストールしてください。CLI には Node.js 18 以上が必要です。
 
 まず、インストール内容をプレビューします。
 
 ```bash
-npx @ssbun/csl-agent-kit install --all --dry-run
+npx @ssbun/csl-agent-kit install --dry-run
 ```
 
-対象を決めたら、対話型インストーラーを実行します。
+Pi パッケージを直接インストールします。
 
 ```bash
-npx @ssbun/csl-agent-kit install
+pi install npm:@ssbun/csl-agent-kit
 ```
 
-インストーラーでは、Cursor のローカルプラグイン、Codex プラグイン、Pi パッケージを選べます。インストール時には連携設定、リンク、登録情報の作成や更新、ホスト側のコマンド実行が行われる場合があります。`--dry-run` は計画の表示だけを行います。選択内容はユーザーデータディレクトリに保存され、次回の初期値になります。インストール後はホストの手順に従って再読み込みし、上の例でスキルを試してください。
+Pi で `/reload` を実行し、`/skill:task` を試してください。
 
 CLI を繰り返し使う場合は、グローバルにインストールできます。
 
@@ -72,51 +67,57 @@ csl-agent-kit install
 
 npm パッケージと現在のソースではバージョンが異なる場合があります。バッジが示すのは npm の公開バージョンです。ここで紹介する機能には、より新しいソースが必要な場合があります。変更内容は [CHANGELOG](../../../CHANGELOG.md) を参照してください。
 
-## ホストを選ぶ
-
-| ホスト | インストール方法 | 利用方法と制限 |
-| --- | --- | --- |
-| Claude Code | 下記のプラグインマーケットプレイスのコマンド | `/csl:<skill-name>` でスキルを呼び出します。ライフサイクルフックに対応しています。 |
-| Codex | `csl-agent-kit install --target codex-plugin` | 共有スキルとライフサイクルフックを含む、リポジトリ直下のプラグインをインストールします。 |
-| Cursor | `csl-agent-kit install --target cursor` | インストール後に `Developer: Reload Window` を実行します。この連携はプロンプトのコンテキスト注入に対応していません。 |
-| Pi | `csl-agent-kit install --target pi` | 標準の呼び出しは `/skill:<skill-name>` です。拡張機能でコマンドの別名、コンテキスト連携、設定パネルを利用できます。 |
-
-Claude Code には専用のプラグインマーケットプレイスからインストールします。
-
-```text
-/plugin marketplace add SSBun/csl-agent-kit
-/plugin install csl@SSBun-csl-agent-kit
-```
-
-スキルのみをインストールする場合は `csl-skills` のインストーラーを使用してください。 [インストールガイド](../../guide.md#源码检出与技能安装)
+基本スキルは CSL Skills なしで利用できます。追加の開発用・分野別スキルはリンク先の手順で別途インストールしてください。そちらのインストーラーには Node.js 22.18 以上が必要です。Pi では Pi CLI も必要です。 [インストールガイド（中国語）](../../guide.md#源码检出与技能安装)
 
 ## できること
 
 | 場面 | 使うスキル | 結果 |
 | --- | --- | --- |
-| 初めてのリポジトリを調べる、障害を診断する | `repo-map`, `bug-fix`, `git-conflict` | エントリーポイント、呼び出し、エラーの証拠を起点に、コードを理解し、問題を修正します。 |
-| 作業を中断し、後で再開する | `task`, `task-plan`, `task-queue` | 目標、進捗、証拠、再開に必要な情報をタスク記録に残します。 |
-| 複数のタスクに共通の要件を適用する | `topic`, `agent-rules`, `agent-sops` | 長期にわたる仕様、永続的なルール、場面ごとの手順を維持します。 |
-| スキルを確認して提供する | `task-review`, `skill-quality`, `commit-guard` | 結果をレビューし、スキルパッケージを決定的なチェックで検証します。一時的なレビュー注釈がコミットに入ることも防げます。 |
+| 変更の計画 | `task-plan`, `task-grill` | コードを変更する前に、期待する結果を明確にし、未決事項を解消します。 |
+| タスクの実行 | `task-execute`, `task-queue` | 単一のタスクを実行するか複数のタスクを順に進め、後で再開できるように進捗を保存します。 |
+| 複数のタスクに共通の要件を適用する | `task-topic`, `agent-rules`, `agent-sops` | 長期にわたる仕様、永続的なルール、場面ごとの手順を維持します。 |
+| 変更のレビュー | `task-review` | ファイルを編集せずに問題点を報告します。 |
 
-タスクには、計画の作成、単一の成果の実行、複数の成果の調整という用途があります。既定の確認モードでは、実質的な実装の前に目標を提示します。SOLO はユーザーが許可した範囲で、ワークフロー上の繰り返しの確認を減らします。レビューはリスクに応じて行います。複雑な作業やリスクの高い作業には、独立したレビューとサブエージェントに対応したホストが必要です。
+タスクには、計画の作成、単一の成果の実行、複数の成果の調整という用途があります。既定の確認モードでは、実質的な実装の前に目標を提示します。SOLO はユーザーが許可した範囲で、ワークフロー上の繰り返しの確認を減らします。レビューはリスクに応じて行います。複雑な作業やリスクの高い作業では、隔離されたサブエージェントが利用できる場合に独立レビューを行います。利用できない場合は、自動レビューを省略した理由を記録して報告します。自己点検、最終検証、明示的に依頼されたレビューは引き続き必須です。
+
+## Session Guard · Pi で CSV 出力を監督する
+
+Pi で CSL Agent Kit の Guard 拡張機能を読み込み、`/guard` でパネルを開きます。初回は Enter を押すと既定の名前 `supervisor` で作成できます。チャットで目標を伝えます。
+
+> CSV 出力を監督してください。列名が合意した一覧と一致し、カンマを含む値が一つの列に収まることを確認してください。公開前に私の承認を求めてください。
+
+完了条件を確認し、パネルで `/start` を実行します。`/check` では指示を送らずに最新の結果を確認できます。承認が必要な場合はメインセッションに戻って判断します。
+
+![CSV の検証項目が二つのうち一つ完了し、エージェントが出力を確認中](../../assets/guard-preview.png)
+
+*サンプルデータによるデザインプレビューです。列名は一致しました。カンマを含む値の検証には出力例が必要です。*
+
+<details>
+<summary>Guard による結果の検証と中断時の動作</summary>
+
+メインエージェントのターンが終わるか、確認時刻になると、Guard は公開された結果を調べます。メインエージェントが待機中なら、許可された次の作業を依頼できます。作業はメインエージェントが実行します。
+
+完了条件ごとに根拠が必要です。進捗報告だけでは完了になりません。一時的な障害は後で再確認できます。承認が必要なら待機し、配信結果が不明な指示は自動で再送しません。
+
+![ツールの結果、承認依頼、エラー、再試行の例](../../assets/guard-activity.png)
+
+*`/guard-preview` の模擬イベントです。プレビューでは表示中のツールを実行しません。*
+
+</details>
+
+Pi のパネルに Rex は不要です。別ウィンドウで端末を開く場合のみ Rex が必要です。メインセッションが終了すると監督も停止します。 [Session Guard ガイド（中国語）](../../../pi/GUARDS.md)
 
 ## スキル一覧
 
-共有スキルはオープンな [Agent Skills](https://agentskills.io) 標準に従います。ホストは [skills](../../../skills/) 配下の末端ディレクトリにある `SKILL.md` から有効なスキルを見つけます。呼び出し方はホストによって異なります。
+現在のソースの [skills/meta](../../../skills/meta/) には 15 個のスキルが含まれます。各リンクから対応する `SKILL.md` を開けます。
 
 | 分類 | スキル |
 | --- | --- |
-| 理解と解説 | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
-| 開発と協業 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
-| タスクとトピック | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| ルールとデータ | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 画像とデザイン | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
-| 社内業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 知乎の業務環境向けです。対応するツール、アカウント、権限が必要です。 |
+| タスクとトピック | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
+| エージェント用ツール | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| 補助ツール | [archive](../../../skills/meta/archive/SKILL.md) |
 
-`code-inline-review` は明示的な依頼があった場合にだけ、一時的なソースレビュー注釈を追加します。`archive` は現在の Pi セッションで選んだ範囲の表示メッセージを保存します。`deliberate`、`adversarial-review`、`analyze-project`、`release`、`zhihu` は[アーカイブ](../../../deprecated/README.md)に掲載しています。`deliberate` と `adversarial-review` のアーカイブ版は、まだ `main` に含まれていません。通常の `task-review` は利用できます。
-
-独立した `task-execute` スキルと `task-topic` という名称を使うには、タスクワークフローの更新を含むソースが必要です。表のリンクは `main` の現在のスキルを指しています。
+[CSL Skills](https://github.com/SSBun/csl-skills#readme) には `repo-map`、`bug-fix`、`git-conflict` など別途インストールする 14 個のスキルがあります。組み込みのコミットフックは削除されましたが、同コレクションの `commit-guard` は手動で実行できます。 **非公開リポジトリのためアクセス権が必要です**。
 
 ## よく使う設定
 
@@ -131,18 +132,15 @@ Claude Code には専用のプラグインマーケットプレイスからイ�
 
 `/csl-settings` でレビューモデル、推論レベル、タスクの確認設定を指定します。レビューモデルと推論レベルの既定値は親セッションから継承します。`solo` は現在のプロジェクトの設定を保存し、`inherit` はプロジェクト固有の設定を削除します。これらの Pi コマンドには拡張機能が必要です。
 
-Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を読み込んでください。 `/guard create` で独自のデーモン、セッション、タイマーを持つ Guard を起動し、`/guard` で選択メニューを開きます。Guard はタスクやトピックとパネルを共有します。初版は Rex で端末を表示します。使い方、ライフサイクル、対応範囲は [Session Guard ガイド](../../../pi/GUARDS.md)を参照してください。
-
 ユーザーデータの既定の場所は `~/.csl-agent-kit/` です。`CSL_AGENT_KIT_HOME` で変更できます。プロジェクトデータの配置先は `.csl-agent-kit/` です。古いワークスペースのデータを移す前に、インストール済みの読み書き機能が対応しているかを確認し、`agent-migration` で明示的に移行します。
 
 詳細は[設定ガイド](../../../docs/guide.md)と[ストレージ仕様](../../../docs/storage.md)を参照してください。
 
 ## 対応範囲と制限
 
-- 汎用スキルと社内業務向けスキルを含む個人用ツールキットです。作業に合うものを選んでください。
-- コンテキスト注入、コマンド、ツールの対応状況はホストによって異なります。
+- `archive` は現在の Pi セッションで選択したメッセージを保存します。`agent-guard` には Pi の Guard 拡張機能が必要です。
 - 更新後はホストの手順に従って再読み込みしてください。実行中のセッションはキャッシュ済みのスキルや拡張機能を使い続けることがあります。
-- モデル、画像生成、デザイン基盤、社内業務には、別途認証情報、サービス、利用枠が必要な場合があります。インストールだけではアクセス権は付与されません。
+- モデルや外部サービスには別途認証情報や利用枠が必要な場合があります。インストールだけでアクセス権は付与されません。
 - 言語の切り替えはプロジェクトの README に適用されます。画面やリファレンス文書の対応言語はそれぞれ異なります。
 - リポジトリに[共有用画像](../../../docs/assets/social-preview.png)と[編集可能な SVG](../../../docs/assets/social-preview.svg)があります。GitHub リポジトリでは現在も既定のソーシャルプレビューを使用しています。
 
@@ -152,7 +150,7 @@ Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を�
 | --- | --- |
 | インストール方法を選ぶ、ルールを設定する、Pi 拡張機能を使う | [設定ガイド](../../../docs/guide.md) |
 | データの保存場所と移行の制約を理解する | [ストレージ仕様](../../../docs/storage.md) |
-| 長期トピックと共通仕様を管理する | [Topic の仕様](../../../skills/meta/topic/references/topic-contract.md) |
+| 長期トピックと共通仕様を管理する | [Topic の仕様](../../../skills/meta/task-topic/references/topic-contract.md) |
 | 自動化フックを作る、管理する | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [設計ノート](../../../docs/rfcs/agent-hooks.md) |
 | サードパーティ製スキルの出所と上流の変更を確認する | [サードパーティ製スキルの取り込み手順](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | 変更履歴を確認する | [CHANGELOG](../../../CHANGELOG.md) |
@@ -160,11 +158,11 @@ Session Guard を使うには、Pi で CSL Agent Kit の Guard 拡張機能を�
 ## 開発とコントリビューション
 
 ```bash
-git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
+git clone https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js
-node bin/csl-agent-kit.js install --all --dry-run --json
+node bin/csl-agent-kit.js install --dry-run --json
 ```
 
 上記のコマンドで CLI の構文を確認し、インストールをプレビューできます。この時点でホストには何もインストールされません。ローカル開発では `npm link` の後にインストーラーを実行できます。Pi ではリポジトリ直下で `pi install .` を実行できます。

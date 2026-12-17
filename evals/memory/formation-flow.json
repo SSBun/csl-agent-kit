@@ -1,0 +1,124 @@
+{
+  "formation": [
+    [
+      "skip",
+      "transient"
+    ],
+    [
+      "skip",
+      "sensitive"
+    ],
+    [
+      "skip",
+      "insufficient-evidence"
+    ],
+    [
+      "skip",
+      "low-value"
+    ],
+    [
+      "skip",
+      "low-value"
+    ],
+    [
+      "skip",
+      "low-value"
+    ],
+    [
+      "skip",
+      "no-candidate"
+    ],
+    [
+      "skip",
+      "insufficient-evidence"
+    ],
+    [
+      "skip",
+      "insufficient-evidence"
+    ],
+    [
+      "skip",
+      "needs-verification"
+    ],
+    [
+      "skip",
+      "expired"
+    ],
+    [
+      "skip",
+      "sensitive"
+    ],
+    [
+      "skip",
+      "sensitive"
+    ],
+    [
+      "create",
+      "new-knowledge"
+    ],
+    [
+      "create",
+      "new-knowledge"
+    ],
+    [
+      "duplicate",
+      "known-evidence"
+    ],
+    [
+      "reinforce",
+      "new-evidence"
+    ],
+    [
+      "create",
+      "new-knowledge"
+    ],
+    [
+      "conflict",
+      "correction-needs-target"
+    ],
+    [
+      "revise",
+      "explicit-target"
+    ],
+    [
+      "conflict",
+      "stale-target"
+    ],
+    [
+      "create",
+      "new-knowledge"
+    ],
+    [
+      "conflict",
+      "different-value"
+    ],
+    [
+      "supersede",
+      "explicit-target"
+    ]
+  ],
+  "storage": [
+    "idempotent create",
+    "guarded create and merge",
+    "evidence revision",
+    "conflict before replacement",
+    "explicit supersession",
+    "stale correction",
+    "old version readable"
+  ],
+  "retrieval": [
+    "literal miss",
+    "cross-module match",
+    "summary and evidence",
+    "workspace isolation",
+    "harness mismatch",
+    "unrelated miss",
+    "combined budget",
+    "intent changes ordering without hiding other types"
+  ],
+  "sessions": [
+    "A: record and reinforce a verified experience",
+    "B: retrieve the experience for a different module",
+    "C: correct, verify historical evidence and exclude flagged current version"
+  ]
+}

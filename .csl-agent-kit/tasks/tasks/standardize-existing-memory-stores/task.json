@@ -1,0 +1,69 @@
+{
+  "schema": "task/v2",
+  "id": "standardize-existing-memory-stores",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按新标准统一现有Memory文件",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将本机Memory系统已登记工作区及用户级现有记忆统一到最新文件与内容标准，逐库记录验证结果和无法处理项。"
+    },
+    {
+      "id": "t2",
+      "description": "保留有效知识及可靠日期，按适用范围规范context、lessons、temp和主题内容；仅temp应用最近7个UTC自然日规则，索引与Dashboard识别一致。"
+    },
+    {
+      "id": "t3",
+      "description": "旧格式库按作用域升级并移除已废止的元数据及库内历史恢复资料，不创建备份或转存；不改无关任务、业务文件、宿主会话及Git历史，不伪造知识或日期。"
+    }
+  ],
+  "scope": "用户已确认包含用户级及所有已登记项目，并在新版Memory启用后要求立即执行。只处理Memory当前知识及升级器管理的旧内部资料，不改业务代码、任务历史或宿主会话，不运行测试、提交或推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/standardize-existing-memory-stores.md",
+    "sha256": "5dbd516ff7856a08399853cb4ab60c1de1ca7ee10abd09ca91af8b62ccfda1de",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-10 14:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending"
+    },
+    "reports": [
+      {
+        "report": "artifacts/standardize-existing-memory-stores/reviews/round-01.md",
+        "hash": "554b1fc8349f05b7fca8d92461fc2e0400c7b64217788915179b9bfaafcea35b",
+        "snapshot": "artifacts/standardize-existing-memory-stores/evidence/3ed130f70f7f3db7e3399e644b9758422f5204ad8f95421d3d9e5f2955901823.json",
+        "digest": "3ed130f70f7f3db7e3399e644b9758422f5204ad8f95421d3d9e5f2955901823",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/standardize-existing-memory-stores/reviews/round-02.md",
+        "hash": "7de307ce5ba2420ad46c44028c2f988153afaccf2b09a6b1012b31e65344856a",
+        "snapshot": "artifacts/standardize-existing-memory-stores/evidence/f7ff17e52bac055edb6aaf4cfd8f8ac3f4da62edab6524d9bc1030457c18b3f1.json",
+        "digest": "f7ff17e52bac055edb6aaf4cfd8f8ac3f4da62edab6524d9bc1030457c18b3f1",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/standardize-existing-memory-stores/reviews/round-03.md",
+        "hash": "944bc064fa94153b7e39c501f2596aea8edba18d5af70f2c83a4a3ce82c107ab",
+        "snapshot": "artifacts/standardize-existing-memory-stores/evidence/45bbd261432bd92e3eb00e9f13a04b442ab9c0acd095c3c5fbeceb2658f24114.json",
+        "digest": "45bbd261432bd92e3eb00e9f13a04b442ab9c0acd095c3c5fbeceb2658f24114",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 已核对14个作用域及现行标准，按用户接受的updated日期基准转换旧正文。\n2. 已完成全部库升级与主题归并；当前95份文件，原空库只保留空temp，不编造基础知识。\n3. 已完成首轮独立审查；先解决旧运行实例重建v3围栏，再保留后台有效更新、刷新身份清单并重新审查。",
+    "result": "**当前状态**：以下表格是首轮送审时的检查结果，已被Log006记载的旧路径复生与Filio身份漂移部分失效。须解决TR-1/TR-2并更新证据，不能用于终态验收。\n| Target | 当前观察与证据 | 边界 |\n| --- | --- | --- |\n| T1 | current-identities.json覆盖14库95文件；verify-current.cjs实际读取全部文件与索引，格式/日期/容量/hash/旧资料清理均通过。 | 两个原空项目没有context/lessons；无原知识可迁移，只有空temp。 |\n| T2 | 转换逐字段回读，分组覆盖所有原有效文件，先写回读再删除；现有case日期保留，未定日期按用户接受的updated UTC基准，Space规则纠正采用实质改动日。 | 不把迁移基准声称为发生日期；只认可当前知识与条件，不承诺应用实现未变化。Dashboard未重复做浏览器验收，识别依据固定id/title/summary及当前分类器。 |\n| T3 | migration.preview对14库均无待清理旧内部路径；所有有效条目非legacy。转换替代正文仅在内存中；证据工具与清单没有知识副本。 | 未执行测试、提交或推送；Skill门禁无失败，agent-memory初始加载1579 token提示已接受；不声称完整ISO认证。 |\n- Review gate: Required — 首轮发现TR-1/TR-2，待旧运行实例隔离、清理与证据刷新后重新独立审查。",
+    "verification": "",
+    "block": "- Reason: TR-3终态前再次漂移，后台自动重启且当前项目维护活跃；现有停止服务方式无法保持验收窗口。当前知识转换结果保留，最终审查/验证未通过。\n- Unblock when: 建立覆盖当前项目与用户级Memory的可核实无写入窗口，包含会自动重启daemon或入队的宿主事件；或明确授权实现并验证一个临时维护暂停机制。不得只重复停止daemon后宣称已隔离。随后保留所有有效新增知识，刷新自检/Target结果/清单，重新独立审查并完成终态核验。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

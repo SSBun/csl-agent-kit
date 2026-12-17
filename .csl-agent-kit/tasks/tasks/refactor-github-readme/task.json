@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "refactor-github-readme",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按照 GitHub README SOP 重构项目 README",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "README 按 GitHub README SOP 重构，项目定位、上手入口、功能、限制和文档导航准确清晰。"
+    },
+    {
+      "id": "t2",
+      "description": "在仓库中文文档规则允许的范围内完善品牌展示、使用示例和导航，明确披露多语言及 Social preview 等未完成项。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/refactor-github-readme.md",
+    "sha256": "54ca7c79ac10c954a05e23c325ba85e3a161f50b1f53105ec4836c16c4a4ab30",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 15:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对安装器、包元数据和权威文档，整理 README 与专题指南的分工。\n2. 重写中文 README，提供原生 SVG 品牌素材与本地分享封面，保留重要配置入口。\n3. 检查本地链接、Markdown 解析、资源尺寸和无副作用安装预览，记录验证范围。",
+    "result": "- T1: 对照 package.json、CLI help、安装器、Memory 文档与 CI 配置重写首页和指南；两篇 Markdown 解析及 62 个本地链接检查通过，安装预览返回 ok。未执行真实安装或测试。\n- T2: 已交付 SVG Logo、分享封面 SVG 和 1280×640 PNG；本地深浅背景首屏截图及图片加载检查通过；明确披露九种翻译和远程 Social preview 未完成，未声称 GitHub 实际渲染已验证。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终五文件快照固定，diff --check 再次通过；已核对本地资源和已声明限制，未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

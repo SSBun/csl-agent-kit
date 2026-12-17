@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-memory-processing-blocked",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "诊断并恢复 Memory 队列阻塞",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据真实后台和失败批次证据确定待处理队列阻塞原因。"
+    },
+    {
+      "id": "t2",
+      "description": "修复阻塞原因并验证符合处理条件的队列恢复推进，不丢弃会话增量或已有记忆变更。"
+    }
+  ],
+  "scope": "修复Memory批次对可选pending标记缺失的误判，保留其他工具失败、模型失败、权限错误及写入保护。不清队列，不伪造完成，不自动批量retry所有历史失败。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-memory-processing-blocked.md",
+    "sha256": "94409cf248961778274b523cd6c97a4d514f5b0ec8ccfb47f6c0c8c42c1c873b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 14:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 查询真实队列及阻塞头，核对已有effects审计。\n2. 复现具体读取错误，仅修正已知记忆根目录下可选.pending.json的ENOENT。\n3. 定向重试两个阻塞会话头，观察完成及后续批次推进，记录其余独立失败。",
+    "result": "- T1: 真实队列两个failed会话头阻塞57个queued；保留原失败语义补诊断后，同一skills批次复现两级memory/.pending.json读取ENOENT，被误当致命工具错误。\n- T2: 精确修正并空闲保护重启后，两个会话及三个核对过effects的周期失败全部completed；原审计保留，后续队列自动推进。验证时130 completed、1 running、51 queued，无failed/interrupted及调度错误，恢复后完成11批。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前agent.js语法及git diff检查通过；运行服务已加载本次修正，真实原失败全部完成、active非零及后续完成数增加，无调度错误；源码与快照一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

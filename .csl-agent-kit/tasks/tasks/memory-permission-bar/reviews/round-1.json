@@ -1,0 +1,92 @@
+{
+  "taskId": "memory-permission-bar",
+  "snapshot": "snapshot:memory-permission-bar:60156a1f47e1b562c17d90b677f42ead03e6d3b19a97238be439bd769d1bde53",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "60156a1f47e1b562c17d90b677f42ead03e6d3b19a97238be439bd769d1bde53",
+  "files": [
+    "bin/memory/formation/bridge.js",
+    "pi/extensions/csl-panel.ts",
+    "pi/lib/memory-permission.ts"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Failed approval writes must remain discoverable and recoverable through memory review.",
+        "location": "pi/lib/memory-permission.ts:26; bin/memory/formation/bridge.js:58; bin/memory/formation/decisions.js:125",
+        "trigger": "Approve a waiting proposal and confirm it, then encounter a write failure such as a revision conflict. decide() commits the approved state before attempting the write and retains that state with an error when application fails.",
+        "impact": "Severity: medium. Both the permission bar and review list filter exclusively for waiting proposals, so the failed proposal disappears from the bar and /memory-review. Retrying review reports no pending memories when this was the only proposal. The worker processes only ready changes, so it does not recover this approved write either. The backend supports retrying approval, but the new review flow cannot reach it.",
+        "fix": "Include approved changes with unresolved writes in discovery and review, show their error and recovery state, and offer an explicit retry that uses the existing idempotent approval path. Preserve the backend guard that prevents rejecting an already approved write."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Pending memory approvals appear below Project Proposals and can be opened.",
+        "location": "pi/extensions/csl-panel.ts:170",
+        "observed": "Proposal rows precede permissionLines(), whose rendered rows receive mouse hit regions opening permissions(). /memory-review invokes the same flow. The tasks fallback renders the permission bar even without a task section. Bridge polling publishes waiting counts every three seconds."
+      },
+      {
+        "requirement": "Review exposes the proposal and requires an explicit decision.",
+        "location": "pi/lib/memory-permission.ts:29",
+        "observed": "Inspection requires a waiting row whose proposal hash matches its ID. The scrollable preview includes content, applicability, prior content, evidence, reason, exact JSON and ID. A/R chooses a decision, followed by a separate confirmation before control() is called."
+      },
+      {
+        "requirement": "Deferral leaves the proposal pending.",
+        "location": "pi/lib/memory-permission.ts:49",
+        "observed": "Escape and Ctrl+C return later. Cancellation of selection or confirmation also returns before the decision operation. The finally block refreshes the pending count without approving or rejecting."
+      },
+      {
+        "requirement": "Authorization remains tied to the reviewed proposal and scope.",
+        "location": "pi/lib/memory-permission.ts:90; bin/memory/formation/decisions.js:100; bin/memory/formation/queue.js:55",
+        "observed": "After confirmation, review checks the active context, pending ID/job and proposal hash again. Backend decisions check enabled state and epoch inside transactions. Application checks the proposal hash, approval state, write scope, project ID and workspace identity. A disabled service fails the active guard; changed or removed waiting proposals fail reinspection."
+      },
+      {
+        "requirement": "Refresh and error recovery preserve access to unfinished decisions.",
+        "location": "pi/lib/memory-permission.ts:98; bin/memory/formation/decisions.js:119; bin/memory/formation/worker.js:85",
+        "observed": "Review errors produce a warning and attempt a count refresh; bridge polling provides subsequent refreshes. Counterevidence: failed application leaves an approved row, while discovery and review count only waiting rows. The worker applies only ready rows. Backend decide() accepts approved rows for retry, but the UI excludes them, establishing TR-1."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied. No author test results or self-check claims were used as evidence.",
+    "limits": "Read-only source review of all supplied files from their beginnings through all continuations, plus relevant control, decision, queue and worker paths and available scoped diffs. No tests, executable checks or memory mutations were performed, as requested. Runtime TUI behavior was not exercised. Snapshot identity validation is assigned to the host."
+  },
+  "runId": "d4e69da5-5fef-427b-ad4d-5105c0898a5c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/extensions/csl-memory.ts",
+      "sha256": "b2eb3c57d4baa61a37733e2c0fc322efa3ef274c78136a7b00d87d6a637a4907"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "adbd9795a9b5d1e4a43cb3852ac6161672c82938ae20ad137892665b475944d2"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Failed approval writes must remain discoverable and recoverable through memory review. at pi/lib/memory-permission.ts:26; bin/memory/formation/bridge.js:58; bin/memory/formation/decisions.js:125. Approve a waiting proposal and confirm it, then encounter a write failure such as a revision conflict. decide() commits the approved state before attempting the write and retains that state with an error when application fails. → Severity: medium. Both the permission bar and review list filter exclusively for waiting proposals, so the failed proposal disappears from the bar and /memory-review. Retrying review reports no pending memories when this was the only proposal. The worker processes only ready changes, so it does not recover this approved write either. The backend supports retrying approval, but the new review flow cannot reach it.. Include approved changes with unresolved writes in discovery and review, show their error and recovery state, and offer an explicit retry that uses the existing idempotent approval path. Preserve the backend guard that prevents rejecting an already approved write."
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Pending memory approvals appear below Project Proposals and can be opened. (pi/extensions/csl-panel.ts:170): Proposal rows precede permissionLines(), whose rendered rows receive mouse hit regions opening permissions(). /memory-review invokes the same flow. The tasks fallback renders the permission bar even without a task section. Bridge polling publishes waiting counts every three seconds.\nReview exposes the proposal and requires an explicit decision. (pi/lib/memory-permission.ts:29): Inspection requires a waiting row whose proposal hash matches its ID. The scrollable preview includes content, applicability, prior content, evidence, reason, exact JSON and ID. A/R chooses a decision, followed by a separate confirmation before control() is called.\nDeferral leaves the proposal pending. (pi/lib/memory-permission.ts:49): Escape and Ctrl+C return later. Cancellation of selection or confirmation also returns before the decision operation. The finally block refreshes the pending count without approving or rejecting.\nAuthorization remains tied to the reviewed proposal and scope. (pi/lib/memory-permission.ts:90; bin/memory/formation/decisions.js:100; bin/memory/formation/queue.js:55): After confirmation, review checks the active context, pending ID/job and proposal hash again. Backend decisions check enabled state and epoch inside transactions. Application checks the proposal hash, approval state, write scope, project ID and workspace identity. A disabled service fails the active guard; changed or removed waiting proposals fail reinspection.\nRefresh and error recovery preserve access to unfinished decisions. (pi/lib/memory-permission.ts:98; bin/memory/formation/decisions.js:119; bin/memory/formation/worker.js:85): Review errors produce a warning and attempt a count refresh; bridge polling provides subsequent refreshes. Counterevidence: failed application leaves an approved row, while discovery and review count only waiting rows. The worker applies only ready rows. Backend decide() accepts approved rows for retry, but the UI excludes them, establishing TR-1.",
+  "authorEvidence": "None supplied. No author test results or self-check claims were used as evidence.",
+  "limits": "Read-only source review of all supplied files from their beginnings through all continuations, plus relevant control, decision, queue and worker paths and available scoped diffs. No tests, executable checks or memory mutations were performed, as requested. Runtime TUI behavior was not exercised. Snapshot identity validation is assigned to the host."
+}

@@ -7,7 +7,7 @@ metadata:
 
 # 集成第三方技能
 
-将需要维护的上游技能作为 CSL Agent Kit 的源码导入，而不是安装到全局目录。此流程仅位于当前仓库的 `.agents/skills/integrate-third-skills/`，不会随共享 `skills/` 分发、全局 Codex symlink 安装或 Pi 命令发现。每个导入技能保留可复现的上游基线，因此后续可以安全比较更新并保留本地修改。
+将需要维护的上游技能作为 CSL Agent Kit 的源码导入，而不是安装到全局目录。此流程仅位于当前仓库的 `.agents/skills/integrate-third-skills/`，不会随共享 `skills/` 分发或 Pi 命令发现。每个导入技能保留可复现的上游基线，因此后续可以安全比较更新并保留本地修改。
 
 触发边界由 `evals/trigger_cases.json` 和 `evals/semantic_config.json` 覆盖。
 
@@ -31,7 +31,7 @@ metadata:
 4. 先检查本仓库递归发现的所有技能名。若名称冲突，展示来源与差异，并要求用户明确选择替换、重命名或跳过；不得静默覆盖。已有导入技能更新时，先比较上游与本地修改，确认后才覆盖或合并。
 5. 仅在现有发现机制无法识别新布局时修改 CLI/Pi 发现逻辑。同步更新 README 技能表、技能数量和第三方来源说明。
 6. 添加或更新回归测试，至少验证每个第三方叶子都有可解析的 `.repository.json`，且 CLI 与 Pi 能发现新技能。
-7. Validation: as permitted by the current user and project rules, run `npm run check`, `npx skills add . --list --full-depth`, `npm pack --dry-run --json`, and `git diff --check`; then run the repository's built-in `$skill-quality` gate for every changed Skill package. Unless the user explicitly requests it, do not run the real installer, modify `~/.agents/skills`, publish, or push.
+7. Validation: as permitted by the current user and project rules, run `npm run check`, `npx skills add . --list --full-depth`, `npm pack --dry-run --json`, and `git diff --check`; then run the repository's project-local `$csl-evals` gate for every changed Skill package. Unless the user explicitly requests it, do not run the real installer, modify `~/.agents/skills`, publish, or push.
 
 ## 检查已有来源
 

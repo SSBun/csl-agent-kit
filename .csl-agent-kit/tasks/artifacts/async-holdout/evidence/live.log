@@ -1,0 +1,28 @@
+(node:62719) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C 01-3 ok 3 28564
+C 10-3 ok 4 30603
+C 00-1 ok 3 31112
+D 00-3 structured 4 31980
+D 10-2 structured 4 43351
+D 10-1 structured 5 43586
+C 11-3 ok 4 24159
+C 00-3 ok 4 30510
+C 11-2 ok 6 33160
+D 01-3 structured 4 32040
+D 01-2 structured 4 31398
+D 11-2 structured 4 32537
+C 01-1 ok 4 26717
+C 11-1 ok 4 26232
+C 10-1 ok 3 33291
+D 00-2 structured 3 34070
+C 10-2 ok 4 29726
+D 10-3 structured 4 40675
+D 11-3 structured 3 28041
+D 11-1 structured 3 36039
+C 00-2 ok 5 35283
+D 01-1 structured 4 36551
+C 01-2 ok 4 29791
+D 00-1 structured 3 34115

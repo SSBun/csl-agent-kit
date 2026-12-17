@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-component-summary",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Component Summary",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a concise component summary requirement to `repo-map`."
+    },
+    {
+      "id": "s2",
+      "description": "Update all repo-map format examples to include the summary."
+    },
+    {
+      "id": "s3",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the updated skill and references."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-component-summary.md",
+    "sha256": "b5383e5d25644b6685c8b76d31e62b6e3348ca2be2a730dc2c38917f5df0b10b",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a concise component summary requirement to `repo-map`.\n- [x] Update all repo-map format examples to include the summary.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the updated skill and references.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

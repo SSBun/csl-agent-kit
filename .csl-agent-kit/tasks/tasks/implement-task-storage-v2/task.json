@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "implement-task-storage-v2",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Task System 2.0 文件存储首版",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保存最终存储决策并关联主题，提供独立可运行的新版 JSON 任务与主题、任务图、历史事件和恢复入口，保护现有工作区数据。"
+    }
+  ],
+  "topic": {
+    "id": "task-system-v2",
+    "specHash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-task-storage-v2.md",
+    "sha256": "5616709be82e6ac6543ab6bdf1eb69b8a1380790c0fd43e2d55d79a0af2b446e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 14:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/implement-task-storage-v2/reviews/round-01.md",
+        "hash": "c31abc4253863ee4cf360dd0fe31bbe8580015bfc39c42b70d16a8075dbf4131",
+        "snapshot": "artifacts/implement-task-storage-v2/evidence/d6be70830ee21f9c4e4de1a3edbb166b535c5bbf86c8d11018c0fb7dfbc666f5.json",
+        "digest": "d6be70830ee21f9c4e4de1a3edbb166b535c5bbf86c8d11018c0fb7dfbc666f5",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-task-storage-v2/reviews/round-02.md",
+        "hash": "880806b5c599c63aa39576699a875035985913ace12a14436486d6c8eacc4b0b",
+        "snapshot": "artifacts/implement-task-storage-v2/evidence/a87938fec6d90eccd34a0249b551d646e20c7cfd4819d32125d3de26ea2936a7.json",
+        "digest": "a87938fec6d90eccd34a0249b551d646e20c7cfd4819d32125d3de26ea2936a7",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 将最终格式结论登记为主题资源，保留旧草案并标注已取代。\n2. 新增独立 CLI 与存储层，显式初始化空工作区。使用受校验的 JSON、按需图、JSONL 历史和可重做事务。现有 CLI、Pi 面板与后台服务暂不切换。\n3. 增加回归用例，执行允许的非测试校验和隔离示例操作，复核旧库拒写、恢复及权限边界。",
+    "result": "- T1: 主题关联与资源登记通过，Node 语法及隔离 CLI 创建、图切换、引用、过期提示和冲突拒绝已查。TR-1 修复后中断 3 万步修订并恢复版本 2，历史两条，重复恢复无待办。未运行单测。\n- Review gate: Passed — 复审确认 TR-1 已修复，八个文件一致，无阻断问题。",
+    "verification": "- Passed: 复核后语法、主题关联、快照和两份报告一致，CLI 隔离操作及一次中断恢复已核实，未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

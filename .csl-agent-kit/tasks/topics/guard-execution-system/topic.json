@@ -1,0 +1,39 @@
+{
+  "schema": "topic/v2",
+  "id": "guard-execution-system",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 执行系统",
+  "status": "active",
+  "specHash": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "topics/guard-execution-system.md",
+    "sha256": "a3cef1c1a55bc3c5449d9b13220bb7be4ae90e28f5a0f0f507b92bce9e2c7bfc",
+    "revisions": [
+      "6987ec6b9873ec5c8ab03842cd3ccfc03b0fd679cfeb68762c622a074125cf4e",
+      "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+    ],
+    "history": [
+      {
+        "reference": "self:preview-guard-goal-execution",
+        "repository": "local",
+        "purpose": "Pi 浮窗及事件回放的交互预览和验证。",
+        "relation": "history",
+        "title": "在 Pi 浮窗预览新 Guard 执行流程",
+        "link": "../tasks/preview-guard-goal-execution.md"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Guard 执行架构与面板 HTML",
+        "target": "tasks/artifacts/unify-guard-session-state/specs/guard-execution-flow.html",
+        "purpose": "架构、状态机、单次与周期目标执行流、Guard 面板原型及切换验收。",
+        "kind": "normative",
+        "sha256": "d8dce193c507679a0ccb42cb2df0372265c35a424f54d2bfc709b6ffe42b0403"
+      }
+    ],
+    "revision": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+  }
+}

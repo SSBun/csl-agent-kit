@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "redesign-shared-requirement-pipeline",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "研究跨平台需求共享上下文与任务流程重设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于现有工作流和权威实现，说明需求、任务、Queue 与项目 Context 的职责及多平台多任务共享上下文的现有能力与缺口。"
+    },
+    {
+      "id": "t2",
+      "description": "调研相关设计模式并提出适合本项目的流程重设计建议，覆盖共享信息归属、平台任务关联、变更同步和恢复上下文，区分事实、建议与待决策项。"
+    },
+    {
+      "id": "t3",
+      "description": "给出可执行的分阶段改造与验证计划；本次不修改工作流实现或迁移历史任务。"
+    }
+  ],
+  "scope": "分析当前工作区的 Task、Queue、Context、共享 core 与跨仓库定位边界；参考官方资料提出跨平台需求共享上下文方案。仅形成规划，不修改规则、实现、项目索引或历史任务，不运行测试，不启动独立审查或委派执行。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/redesign-shared-requirement-pipeline.md",
+    "sha256": "97eb98f81595a9ec7e4aefeb737e88a4c7d04caa0d5ec3c39bb34d1b4c3c73ab",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-10-12 11:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending"
+    },
+    "reports": [],
+    "plan": "1. 固化最小契约：明确规格所有者、任务引用格式、成员登记、采用版本、不可访问和已完成记录语义。用同仓与跨仓多平台示例核对，保持独立任务零额外负担。\n2. 实现引用解析与只读核对：扩展共享 core/CLI 以解析 locator、核对版本并显示缺失或过期；复用 project-index，不新增全局 registry。先覆盖重复 task ID、仓库搬迁、错误映射、未提交规格及规范性外链。\n3. 接入 workflow：同步 task-plan、task、task-queue、对齐协议、task-review 事实包和稳定路由契约；补足指定规格在 Target 形成前的窄读取边界。需求引用变化纳入既有证据失效；不将内容 hash 当授权证据。\n4. 完善集成核对：由主任务按需求编号、必要平台、采用版本和实际证据逐项核对；保持成员状态现场读取。跨仓引用不复用现有仅同 workspace 的 Parent/Children API。\n5. 获得实施及测试授权后，运行聚焦解析与生命周期测试、跨会话回放、跨仓恢复场景、受影响 Skill 质量检查；复杂 core/协议变更按 R2 完成独立 task-review。没有测试授权不能把用例清单写成通过。\n6. 选一个真实多平台需求试用后再评估是否需要独立 Requirement kind、专用 Skill 或依赖调度。保留历史任务；只对新建或显式重新处理任务应用新契约。\n### 未来验证场景\n- 同仓与跨仓 iOS/Android/Web 任务引用同一规格，平台实现不同但公共要求一致；同一平台允许多个阶段任务。\n- 共享规格变化但 task 文件没变，审查/完成关卡仍能识别版本差异；格式变化和语义变化分别处理。\n- 一个平台已完成、另一个未开始时公共契约变化，不把历史完成误当成新版本满足，也不擅自重开其他仓库任务。\n- 两个 session 同时更新规格不会静默覆盖；错误仓库映射、重名 task ID、失联来源与缺失本地 checkout 能明确失败。\n- 任务全部标记完成但某必要平台/条款没有成员覆盖时，需求集成验收不能通过。\n- 已有本地 Queue 继续串行运行；独立 Task、历史记录、Task Summary 和既有权限/审查门禁不退化。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

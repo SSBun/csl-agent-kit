@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "task-completion-self-assessment",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Task 完成流程增加自动质量自评",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "每个任务完成时 Agent 自动进行质量自评，并在任务记录和最终交付中呈现。"
+    },
+    {
+      "id": "t2",
+      "description": "自评覆盖修改最小性、稳定性、目标符合度、验证充分性及完成置信度，五项均使用 1～5 整数评分，并附证据和未验证项，不替代现有验证与 Review。"
+    },
+    {
+      "id": "t3",
+      "description": "普通任务、无文件交付任务、Queue 子任务与父级集成收尾均有适用规则；仅规划并保持 Pending 的任务不被误报为实施完成。"
+    },
+    {
+      "id": "t4",
+      "description": "自评与当前结果保持一致；修复、重开或证据变化后重新核对，既有审查、验证及历史记录兼容边界不被削弱。"
+    }
+  ],
+  "scope": "用户在计划阶段之后明确要求执行，并接受完整实施 Target。当前执行范围为 Task／Queue／Plan 工作流、常驻契约的自评触发、相关验收样例与必要 Context 更新；不改核心 CLI 和其他任务记录。\n实施范围是 Agent 自动收尾行为及其记录与展示契约，不建设独立评分服务、后台任务、排行榜、加权总分或新的审批流程，不批量回填历史任务。现有工作区有多项未提交改动，后续实施必须以当时内容为基线，不能覆盖或归属其他任务的改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-completion-self-assessment.md",
+    "sha256": "4409f077b5e2c02d8a99091191cd595123e5af9fbe733c7f0c2617a8d71a8b48",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-02 15:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-completion-self-assessment/reviews/round-01.md",
+        "hash": "41e70f93255a317d189e3c9c590bdaf3a99ff7dd5add0575b917a930f950bc1f",
+        "snapshot": "artifacts/task-completion-self-assessment/evidence/0a5699e7786b67ff7ec6dd1a4f87902c9c8ade2a1d8d6d16298713e982b54bfa.json",
+        "digest": "0a5699e7786b67ff7ec6dd1a4f87902c9c8ade2a1d8d6d16298713e982b54bfa",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对实际执行基线与消费者。检查 Task、Queue、Plan、注入契约、核心 fingerprint／complete／finalize 及记录解析方，确定自评接入顺序；保持现有未提交改动及其他任务不变。\n2. 完成统一的自评行为契约。以 Task 为详细规则权威，定义触发、五维整数标尺、无文件任务评分依据、证据要求、阻断性缺口和最终展示；常驻契约只增加稳定的必做动作及引用，避免重复评分细节。\n3. 对齐收尾路径。覆盖普通 complete、低风险 finalize、R2 审查修复、Queue 子任务与父级集成、无文件任务、重开和 Pending plan；保持自评写入在 assessment 前，最终结果变更时遵守已有证据失效机制。\n4. 准备针对性验证材料。同步受影响契约断言或路由样例，覆盖五项均为 1～5 整数、无文件任务评分理由、低分不掩盖失败、未运行检查明确披露、Review 后更新、历史无自评记录仍可读、Pending plan 不误完成；不得以样例存在声称实际 Agent 行为已验证。\n5. 自检和交付。运行获准的结构／语法检查、变更包 skill-quality、Task／Context 校验及 diff whitespace 检查；依据实际修改分级，需要 R2 时执行独立 task-review。最终报告规则层保证、实际执行过的检查及未验证部分，并用本任务自身的自评示范最终输出。",
+    "result": "- T1: 核对 task Self Assessment、自检/Completion/finalize 入口及常驻契约：均要求自动记录并在完成交付展示；implementation.diff 标识本次实际范围，规则层不等同于 CLI 强制检查。\n- T2: 逐行核对五维表与置信度 1–5 锚点：全部整数、依据与局限必填、禁止平均分替代置信度，失败 Target 和既有 Review 门槛保持；四包 skill-quality 无失败。\n- T3: 核对 Task 的 R0/no-file、complete/finalize、Queue 子任务与父级引用、Plan Pending 例外及 13 个验收场景，覆盖范围一致；样例未回放，不声称实际行为测试通过。\n- T4: 对照未修改的 reviewTaskFingerprint 与完成路径，新增章节沿用普通内容失效规则；规则明确冻结、修复/重开重新评价、禁止 Completed 后补写且不迁移历史；Task/Context 校验与 diff --check 通过。\n- Review gate: Passed — 独立 fresh/read-only reviewer 98477e5f-6827-4d8b-a51a-60cb2581c6ac 的 round-01 无发现或 Target 阻断项；主 Agent 已核对覆盖范围与当前快照，check-evidence verified。未执行 Agent 回放的非阻断局限保留。",
+    "verification": "- Passed: 独立审查后再次运行四包 skill-quality 无失败（预算/长文件警告保留）、Context validate 通过（3 个既有警告）、范围 diff --check 与 Task check 通过；check-evidence 核对7文件快照和1份审查报告一致。最终观察不改变 Self Assessment：5/4/5/3/3；未运行测试套件或 Agent 回放，不宣称 CLI 强制执行。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

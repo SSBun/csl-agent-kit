@@ -366,6 +366,41 @@ when_to_use: Use when diagnosing Xcode macOS app launching and startup failures.
   }
 });
 
+test("finds SOPs by name tokens, description phrases, and aliases in explicit searches", async () => {
+  const root = createFixture();
+  const workspace = join(root, "workspace");
+  const projectSops = join(workspace, ".csl-agent-kit", "sops");
+  mkdirSync(projectSops, { recursive: true });
+  writeFileSync(join(projectSops, "x-mvp-user-discovery.md"), `---
+name: x-mvp-user-discovery
+description: Find and record high-follower X accounts.
+when_to_use: Use when maintaining the target account list.
+aliases:
+  - popular accounts
+  - 高影响力账号
+---
+`);
+
+  const previous = process.env.CSL_AGENT_KIT_HOME;
+  process.env.CSL_AGENT_KIT_HOME = root;
+  const { api, tools } = fakePi();
+  const context = fakeContext(workspace);
+  try {
+    cslContextHooks(api);
+    const search = tools.get("sop_search");
+    for (const query of ["mvp", "Mvp", "MVP", "x-mvp-user-discovery", "high-follower", "Popular Accounts", "查找高影响力账号"]) {
+      const result = await search.execute("search", { query }, undefined, undefined, context);
+      assert.match(result.content[0].text, /^- x-mvp-user-discovery:/, query);
+    }
+    const partial = await search.execute("search", { query: "vp" }, undefined, undefined, context);
+    assert.equal(partial.details.matches, 0);
+  } finally {
+    if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
+    else process.env.CSL_AGENT_KIT_HOME = previous;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("maps Pi file tool results to Agent Hooks changed_files", async () => {
   const root = createFixture();
   const workspace = join(root, "workspace");

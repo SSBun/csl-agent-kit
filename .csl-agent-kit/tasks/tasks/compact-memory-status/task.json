@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "compact-memory-status",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 Memory 状态为图标与三项计数",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory 底栏显示为图标及[运行中:待处理:失败]三个计数，并保留Dashboard链接。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-memory-status.md",
+    "sha256": "57500ade17ad0d41becd1f7812ebf7310d9726856c4bee7d26ba7a5fe30c8b21",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 15:00)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 按用户指定布局替换状态文案，保持全局统计及颜色含义。\n2. 核对实际服务数据与格式化结果、所有状态出口和图标链接。",
+    "result": "- T1: 源码实际formatMemoryStatus使用实时服务数据渲染为🧠 [0:24:2]，可见宽11列；顺序running/queued/failed+interrupted，图标保留Dashboard链接，旧长文案已移除。不可用显示问号，需/reload。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最后语法检查通过，源码快照固定，检查所有Memory状态出口符合紧凑格式；未实测/reload后的鼠标或截图，不声称此前截断根因已修复。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -48,7 +48,7 @@ After changing this package or its activation boundary:
 node <workspace>/evals/scripts/check-project-evals.js
 node <workspace>/evals/scripts/evaluate-task-target-alignment.js validate
 node <workspace>/evals/scripts/evaluate-task-target-alignment.js --self-test
-node <workspace>/skills/meta/skill-quality/scripts/check.js <workspace>/.agents/skills/task-target-alignment-eval
+node <workspace>/evals/scripts/evals.js check <workspace>/.agents/skills/task-target-alignment-eval
 node <workspace>/skills/meta/task-context/scripts/context.js --workspace <workspace> validate
 git -C <workspace> diff --check
 ```

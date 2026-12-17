@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "require-task-review-loop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "强制 Task Review 修复循环",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "每个产生文件改动的 Task 在完成前必须进入现有 In Review 状态并执行一次 task-review，不能以 skipped review 直接完成。"
+    },
+    {
+      "id": "t2",
+      "description": "task-review 发现确认问题或阻塞性未验证风险时，Task 返回 In Progress 修复并重新进入 In Review，循环直至复核无剩余阻塞问题。"
+    },
+    {
+      "id": "t3",
+      "description": "无文件改动的 Task、task-plan 与独立 adversarial-review 保持各自现有边界，不新增 REVIESING 状态。"
+    },
+    {
+      "id": "t4",
+      "description": "共享任务协议、核心状态门禁、Skill 指引和聚焦回归覆盖对该循环保持一致。"
+    }
+  ],
+  "scope": "- 包含：复用现有 `In Review` 状态，为产生交付物文件改动的 Task 建立强制 `task-review`、修复、复审循环，并同步核心门禁、工作流契约与聚焦覆盖。\n- 不包含：新增任务状态、强制无交付物改动的 Task 或 `task-plan` 进入审查，或把独立 `adversarial-review` 变成默认流程。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/require-task-review-loop.md",
+    "sha256": "ccf3e11311966782b3c541f6261735fbada79f473e81c1db886988c7e9179d26",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-03 11:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 枚举 Review gate、状态迁移、完成门禁及宿主契约的全部生产者、消费者和兼容边界。\n2. 扩展核心 Review gate 语义，并让修改后的审查或 Result 变化失效旧审查证据。\n3. 同步 `task`、`task-review`、Queue 集成与宿主契约，定义强制单次审查及有问题时的修复循环。\n4. 增加聚焦核心与契约覆盖，运行确定性门禁，并让本任务自身通过新的 `In Review` 循环。",
+    "result": "- T1: Task workflow 与注入契约现要求交付物文件改动进入 Required → In Review → task-review，并由 owner 记录 Passed；Skipped 仅用于无交付物改动。\n- T3: task-plan 规划记录不触发循环；无文件改动且显式要求 adversarial 时走 Required → In Review → Approved 且不运行 mandatory task-review；文件改动则 ordinary Passed 后升级 Approved。\n- T2: Core 在 Result、Queue graph、reopen、离开 In Review 及 completed child reopen 后原子失效适用终态 review 与 Verification；active In Review parent 同时退回 In Progress，Completed parent 必须先 reopen。\n- T4: Core/CLI、Task 系列与 adversarial Skills、宿主契约、Context、fixtures 和聚焦覆盖已同步；三轮 findings 全部修复，fresh mandatory task-review pass 4 无确认问题或阻塞证据缺口。\n- Review gate: Passed — Independent mandatory task-review pass 4 found no Critical Finding, Concern, or Target-blocking evidence gap.",
+    "verification": "- Passed: Post-review core probe passed 9 policy cases plus file Passed, no-file Skipped, no-file adversarial invalidation and Queue child-reopen propagation; JS syntax, JSON parse, Context validation, git diff check and six Skill Quality gates passed with context-budget warnings only. Unit/project tests were not run.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

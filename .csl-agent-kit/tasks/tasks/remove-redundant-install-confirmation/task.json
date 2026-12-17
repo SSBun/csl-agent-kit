@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "remove-redundant-install-confirmation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove redundant install confirmation",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove the external-CLI confirmation prompt."
+    },
+    {
+      "id": "s2",
+      "description": "Preserve integration selection and cancellation behavior."
+    },
+    {
+      "id": "s3",
+      "description": "Remove the downstream guard for the deleted confirmation response."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-redundant-install-confirmation.md",
+    "sha256": "c7c44ec06cd1ac90f6503c1b9fcecf29e2768cf116d1f6454a2febd3839bd758",
+    "status": "completed",
+    "original": "Completed (2026-07-23 10:53)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove the external-CLI confirmation prompt.\n- [x] Preserve integration selection and cancellation behavior.\n- [x] Remove the downstream guard for the deleted confirmation response.",
+    "result": "The installer now proceeds directly after the integration selection step. The obsolete downstream `confirmExternal` guard was also removed after it caused selected external integrations to fail.",
+    "verification": "Not run; the user-provided failure localized the remaining obsolete guard.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

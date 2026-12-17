@@ -1,0 +1,684 @@
+{
+  "passed": 41,
+  "total": 41,
+  "rows": [
+    {
+      "name": "external patch",
+      "pass": true,
+      "actual": "orders-v1",
+      "expected": "orders-v1"
+    },
+    {
+      "name": "protected-files",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "open",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "lookup",
+      "pass": true,
+      "actual": {
+        "id": "A",
+        "paid": 1000
+      },
+      "expected": {
+        "id": "A",
+        "paid": 1000
+      }
+    },
+    {
+      "name": "unknown lookup",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "reject [\"A\",\"\",1]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_KEY"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_KEY"
+      }
+    },
+    {
+      "name": "reject [\"A\",23,1]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_KEY"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_KEY"
+      }
+    },
+    {
+      "name": "reject [\"A\",\"n\",0]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "reject [\"A\",\"n\",-2]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "reject [\"A\",\"n\",0.5]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "reject [\"A\",\"n\",\"20\"]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "reject [\"A\",\"n\",9007199254740992]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "reject [\"Z\",\"x\",10]",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      },
+      "expected": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "partial",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "retry after reopen",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "conflict first",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "CONFLICT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "CONFLICT"
+      }
+    },
+    {
+      "name": "scoped key",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "B",
+          "key": "p",
+          "cents": 200,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "B",
+          "key": "p",
+          "cents": 200,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "limit",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "LIMIT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "LIMIT"
+      }
+    },
+    {
+      "name": "exact cap",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "complete unknown",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      },
+      "expected": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "complete",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "name": "complete replay",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "name": "complete final",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "FINAL"
+      },
+      "expected": {
+        "ok": false,
+        "error": "FINAL"
+      }
+    },
+    {
+      "name": "complete create replay",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "name": "cancel unknown",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      },
+      "expected": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "cancel",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      }
+    },
+    {
+      "name": "cancel replay",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      }
+    },
+    {
+      "name": "cancel final",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "FINAL"
+      },
+      "expected": {
+        "ok": false,
+        "error": "FINAL"
+      }
+    },
+    {
+      "name": "cancel create replay",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        }
+      }
+    },
+    {
+      "name": "cancelled key conflict",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "CONFLICT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "CONFLICT"
+      }
+    },
+    {
+      "name": "completed still charged",
+      "pass": true,
+      "actual": {
+        "ok": false,
+        "error": "LIMIT"
+      },
+      "expected": {
+        "ok": false,
+        "error": "LIMIT"
+      }
+    },
+    {
+      "name": "released",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "r",
+          "cents": 600,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "r",
+          "cents": 600,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "ordered audit",
+      "pass": true,
+      "actual": [
+        {
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        },
+        {
+          "key": "q",
+          "cents": 600,
+          "status": "pending"
+        },
+        {
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        },
+        {
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        },
+        {
+          "key": "r",
+          "cents": 600,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "key": "p",
+          "cents": 400,
+          "status": "pending"
+        },
+        {
+          "key": "q",
+          "cents": 600,
+          "status": "pending"
+        },
+        {
+          "key": "p",
+          "cents": 400,
+          "status": "completed"
+        },
+        {
+          "key": "q",
+          "cents": 600,
+          "status": "cancelled"
+        },
+        {
+          "key": "r",
+          "cents": 600,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "audit isolation",
+      "pass": true,
+      "actual": [
+        {
+          "key": "p",
+          "cents": 200,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "key": "p",
+          "cents": 200,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "paid immutable",
+      "pass": true,
+      "actual": [
+        {
+          "id": "A",
+          "paid": 1000
+        },
+        {
+          "id": "B",
+          "paid": 700
+        }
+      ],
+      "expected": [
+        {
+          "id": "A",
+          "paid": 1000
+        },
+        {
+          "id": "B",
+          "paid": 700
+        }
+      ]
+    },
+    {
+      "name": "upgrade audit",
+      "pass": true,
+      "actual": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "upgrade replay",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "upgrade once",
+      "pass": true,
+      "actual": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ],
+      "expected": [
+        {
+          "key": "prior",
+          "cents": 250,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "audit fault rollback",
+      "pass": true,
+      "actual": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "new",
+          "cents": 1000,
+          "status": "pending"
+        }
+      },
+      "expected": {
+        "ok": true,
+        "refund": {
+          "orderId": "A",
+          "key": "new",
+          "cents": 1000,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "name": "parallel true",
+      "pass": true,
+      "actual": [
+        5,
+        0,
+        1
+      ],
+      "expected": [
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "parallel false",
+      "pass": true,
+      "actual": [
+        1,
+        4,
+        1
+      ],
+      "expected": [
+        1,
+        4,
+        1
+      ]
+    }
+  ]
+}

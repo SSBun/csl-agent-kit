@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "task-browser-mouse",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "任务浏览浮层鼠标交互",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在支持的 Pi 全屏模式中滚轮滚动列表与详情，单击选中、双击打开、点击标签切换、点击外部关闭，保留键盘操作"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-browser-mouse.md",
+    "sha256": "f9fa022ff24f7b7418995c73d7c965dc82fdb254b7a201bb4097f1294e7282e5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 17:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "使用 Pi 全屏鼠标事件和滚轮行数，在全屏时用居中留白接收框外点击，普通模式保留原布局。",
+    "result": "- T1: 全屏模拟滚轮、单击、双击、标签、关闭及键盘核对通过\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后严格类型通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

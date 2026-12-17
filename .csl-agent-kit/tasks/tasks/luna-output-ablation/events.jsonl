@@ -1,0 +1,16 @@
+{"id":"luna-output-ablation","version":1,"type":"task.created","at":"2026-12-16T08:22:29.076Z","change":{"status":"pending","planRevision":1}}
+{"id":"luna-output-ablation","version":2,"type":"task.start","at":"2026-12-16T08:22:29.144Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-output-ablation","version":3,"type":"task.node","at":"2026-12-16T08:22:29.331Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"in_progress"}}
+{"id":"luna-output-ablation","version":4,"type":"task.node","at":"2026-12-16T08:24:20.381Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prepare","nodeStatus":"completed"}}
+{"id":"luna-output-ablation","version":5,"type":"task.node","at":"2026-12-16T08:24:21.263Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"in_progress"}}
+{"id":"luna-output-ablation","version":6,"type":"task.node","at":"2026-12-16T08:33:21.684Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"completed"}}
+{"id":"luna-output-ablation","version":7,"type":"task.node","at":"2026-12-16T08:33:32.248Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"in_progress"}}
+{"id":"luna-output-ablation","version":8,"type":"task.node","at":"2026-12-16T08:35:02.268Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"completed"}}
+{"id":"luna-output-ablation","version":9,"type":"task.describe","at":"2026-12-16T08:35:02.812Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-output-ablation","version":10,"type":"task.result","at":"2026-12-16T08:35:03.823Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"luna-output-ablation","version":11,"type":"task.note","at":"2026-12-16T08:35:04.356Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-output-ablation","version":12,"type":"task.assess","at":"2026-12-16T08:35:04.845Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-output-ablation","version":13,"type":"task.feedback","at":"2026-12-16T08:36:26.358Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-output-ablation","version":14,"type":"task.report","at":"2026-12-16T08:36:40.908Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-output-ablation","version":15,"type":"task.verify","at":"2026-12-16T08:36:41.599Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-output-ablation","version":16,"type":"task.complete","at":"2026-12-16T08:36:42.289Z","change":{"status":"completed","planRevision":1}}

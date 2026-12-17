@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-mytwitter-task-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "迁移MyTwitter任务存储并恢复读取",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "MyTwitter旧Task树完整迁入统一根，保留新目录已有产物及历史证据，CLI与Task读取恢复。"
+    }
+  ],
+  "scope": "用户确认迁移MyTwitter整棵Task树、恢复读取与继续执行，保留新目标已有产物和历史证据；用户后续明确授权仅对scripts/x-target-runtime.mjs作路径适配；不修改其他业务文件或Memory、不测试提交推送。 owning Task在skills工作区，避免目标工作区Task解析故障阻止恢复记账。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-mytwitter-task-storage.md",
+    "sha256": "e8f11fa3e05dc45a411ee8b93d46b3a34eee225a03a514ca4c1a67badfb41c34",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-10 14:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [
+      {
+        "report": "artifacts/migrate-mytwitter-task-storage/reviews/round-01.md",
+        "hash": "1f1f056cd2a427a035c1866fcbf6fa9f4746715f1046cf71511dbb9126f448c6",
+        "snapshot": "artifacts/migrate-mytwitter-task-storage/evidence/658a8afda6dc33ab9417208d2bf2416e833db7a8c4d43465c0993ad85bf9f9c3.json",
+        "digest": "658a8afda6dc33ab9417208d2bf2416e833db7a8c4d43465c0993ad85bf9f9c3",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对Task/Topic/证据/宿主和项目实际读写方的目标路径兼容性。\n2. 解决新目标孤立产物归属与兼容阻塞后，正式prepare/apply并核对完整清单及CLI。\n3. 当前受阻于项目执行脚本硬编码旧路径，先取得边界变更决定，未搬移任何目标工作区文件。",
+    "result": "T1：存储迁移完成，2545文件与清单匹配、unified标记有效、当前任务及执行状态读取通过；历史列表原有格式错误未修复。详细可复验脚本见../artifacts/migrate-mytwitter-task-storage/evidence/verify.cjs。R2等待独立审查，任务尚不完成。\n- Review gate: Required — R2独立审查义务。",
+    "verification": "",
+    "block": "- Reason: 存储迁移、当前任务读取及全量列表现已正常；MyTwitter宿主面板没有可操作的语义入口完成GUI核对，原审查快照也需纳入用户授权删除记录后刷新。\n- Unblock when: MyTwitter面板可见且可只读核对标题、进度、链接和focus后，刷新自检及迁移后身份，重新独立审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

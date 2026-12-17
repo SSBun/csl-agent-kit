@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "unify-guard-overlay",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "正式 Guard 与预览共享新版监督面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "正式 Guard 与预览共享新版布局、进度、证据、状态、消息和补全交互。正式面板使用真实数据与操作，预览保持隔离，验证关键场景。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unify-guard-overlay.md",
+    "sha256": "3f75a6c8349d9be00e48a395be41b2ab4cf98c945ed936be515bed4abceb55e8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 20:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 从监督快照读取真实条件和复查期限，补充同一范围内的自报数量。\n2. 合并正式与预览的展示、状态和补全，保留独立命令和权限判断。\n3. 以隔离的会话和预览场景进行离屏渲染与交互核验。",
+    "result": "- T1: 正式与预览共用四页，已通过日志 002 的离屏和隔离数据检查。\n- Review gate: Skipped — [no-subagent] 当前 Pi 会话无 subagent 或 workflowScript 派发工具，仅提供审查配置查询。未派发独立评审。",
+    "verification": "- Passed: 正式聊天和预览依赖的严格 TypeScript 检查、扩展和后端语法检查、差异检查、800 组离屏渲染通过。未运行项目测试或真实派发。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

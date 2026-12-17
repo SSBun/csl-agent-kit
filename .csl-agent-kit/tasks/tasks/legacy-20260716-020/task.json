@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260716-020",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "收敛安装器默认选项并移除项目本地链接",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "删除安装器中的 `repo-link` 目标及其专用逻辑，并调整默认目标。"
+    },
+    {
+      "id": "s2",
+      "description": "更新 CLI 回归测试、README、忽略规则和工作区上下文。"
+    },
+    {
+      "id": "s3",
+      "description": "运行全量检查、默认安装预览与差异检查，并完成复核。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260716-020.md",
+    "sha256": "81e97b915cc7aaa688feb2f02f77c34c7e225d7ee6d240e90c56ea6fd81c3108",
+    "status": "completed",
+    "original": "已完成（2026-07-16）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 删除安装器中的 `repo-link` 目标及其专用逻辑，并调整默认目标。\n- [x] 更新 CLI 回归测试、README、忽略规则和工作区上下文。\n- [x] 运行全量检查、默认安装预览与差异检查，并完成复核。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

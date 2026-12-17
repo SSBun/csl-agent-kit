@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "pi-recover",
+  "title": "Rex 批量恢复 Pi 会话",
+  "version": 12,
+  "updatedAt": "2026-12-17T04:02:15.215Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T04:00:11.494Z",
+  "scope": "本地命令，按目录和时间恢复",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "支持小时、天、预览和独立标签页"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现并安装命令"
+    },
+    {
+      "id": "check",
+      "description": "核对会话筛选与启动参数"
+    }
+  ],
+  "startedAt": "2026-12-17T04:00:20.140Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:00:30.447Z",
+      "result": "已安装 pi-recover 符号链接并通过语法检查",
+      "finishedAt": "2026-12-17T04:01:15.390Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:01:15.502Z",
+      "result": "临时 Rex 实开两页，排除子目录及过期记录，重跑新增零页",
+      "finishedAt": "2026-12-17T04:01:51.323Z"
+    }
+  },
+  "results": {
+    "t1": "3h 和 2 days 预览为 5 和 8。临时 Rex 四条记录只开两页，排除过期及子目录，重跑零页。未恢复真实工作内容。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "cli",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "scripts/pi-recover.mjs",
+      "change": "created"
+    }
+  ],
+  "summary": "已安装 pi-recover，按当前目录及最后写入时间恢复 Pi 标签，支持 --dry-run。重复检测依赖标签名。",
+  "review": {
+    "grade": "R1",
+    "reason": "按当前目录与写入时间选取，独立脚本及链接不改配置，只启动可关闭标签，直接传参，隔离实机四条记录开两页，重跑零页。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "scripts/pi-recover.mjs",
+        "sha256": "516acdedd44f9a0f5eff25e977ed98102bcb509f1a2476fc498c6daee5082d74",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e31929299ffa397a58487f70c25edbf26aa3ccbe9e76793d04702db412f34c4b",
+    "snapshot": "snapshot:pi-recover:e31929299ffa397a58487f70c25edbf26aa3ccbe9e76793d04702db412f34c4b"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "语法复核通过，已安装命令 1d 预览 7 条，隔离 Rex 开页与去重已验证。",
+    "at": "2026-12-17T04:02:15.073Z"
+  },
+  "completedAt": "2026-12-17T04:02:15.215Z"
+}

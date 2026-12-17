@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "sop-create-good-example",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Create Good Example",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a concise good SOP example under `skills/sop-manager/references/`."
+    },
+    {
+      "id": "s2",
+      "description": "Update `sop-manager create` to read and follow the example before writing a SOP."
+    },
+    {
+      "id": "s3",
+      "description": "Verify the skill, reference path, and diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-create-good-example.md",
+    "sha256": "3b09bf7091abe0159eb349150edf671ff62e20c4b031ba5a75eed6bf2a93337f",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a concise good SOP example under `skills/sop-manager/references/`.\n- [x] Update `sop-manager create` to read and follow the example before writing a SOP.\n- [x] Verify the skill, reference path, and diff.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

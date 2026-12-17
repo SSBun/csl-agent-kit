@@ -1,0 +1,293 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-multipass",
+  "title": "新项目多轮审查优化对照",
+  "version": 16,
+  "updatedAt": "2026-12-16T09:26:14.956Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T09:12:25.719Z",
+  "scope": "隔离合成项目与 Luna 复核和独立发现",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "配对结果、质量成本和局限"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "冻结设计与验证场景"
+    },
+    {
+      "id": "run",
+      "description": "真实模型对照"
+    },
+    {
+      "id": "score",
+      "description": "复核结果并汇总"
+    }
+  ],
+  "startedAt": "2026-12-16T09:12:25.805Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:12:25.982Z",
+      "result": "四项目16配置，32次行为见证，96份工具预览，采集前规则已保存。",
+      "finishedAt": "2026-12-16T09:14:17.286Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:14:17.742Z",
+      "result": "96次发现，49次按ID复核，事后追加64次全文复核。",
+      "finishedAt": "2026-12-16T09:23:06.821Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:23:07.222Z",
+      "result": "按行为拆分混合告警，G+V 31/32，全文复核能找漏但也丢失真实问题。",
+      "finishedAt": "2026-12-16T09:24:40.986Z"
+    }
+  },
+  "results": {
+    "bench": "96 发现、49 按条复核、64 全文复核，209 份记录；G 比 D 用量低38.1%，并集增加误报。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/rubric.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/score.py",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/claims.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/labels.txt",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-labels.txt",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/verify.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/reconcile.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "四个新双缺陷项目，预读和按条复核有效，样本有限。",
+  "review": {
+    "grade": "R2",
+    "reason": "独立核对多轮和误报拆分",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-labels.txt",
+        "sha256": "3cefa1d7b80fcb1ca2d768a2afa65fb12ceacbab57bc6b0816cf76fbbb2716b8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/bench.mjs",
+        "sha256": "aa7eba28acbec1ba65b3c72fe40b3f3fcc2e5076c73087cfee62fba24e2b1e99",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/cases.mjs",
+        "sha256": "4b4046ae7cb6a8d7146e6b85bbd76529ba5c8ecb35f1952e114ddab73cd51dda",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/claims.csv",
+        "sha256": "43f9e093c44da2a1189c324eab2261d0b7404c4ade88c5bfd75b7b6b72bdfe0a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/labels.txt",
+        "sha256": "7eedc3b645c088f91c095074863888c25b8c4475692c42e3f9ccf31d7b18379a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/reconcile.mjs",
+        "sha256": "01703449dab4a2bfe928f0c3ee4d3bf4ce666d685c940f38e48f8f8199f27684",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+        "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/rubric.md",
+        "sha256": "e664591972a652669cfd2857c77d8fb931e2511fca085d9ad9ab0aecbd0512e5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/score.py",
+        "sha256": "20c4a1bf3066b0c8755c8197dfd535753c437b2716de12e2397265a6e3529799",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/scores.csv",
+        "sha256": "0234edbb7ee0050eb5bbdb62e77bc6769d0f866f1bd99d64aef8bc747cc00753",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/verify.mjs",
+        "sha256": "06da17f80f0bdea5e53755f7be1981fae1f8553cee6690fafd843b60426f31f3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561",
+    "snapshot": "snapshot:reviewer-multipass:e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/publish10-2H.json",
+        "sha256": "d5cad5588dd4853f0358e60d4d50c3717b4cc31ecc46b46576d53540797dc905"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/verify-publish10-2H.json",
+        "sha256": "db8cfbf34c274ef4a1cb6e392ba398c97625c7c0eabec31aed79634bbe508c82"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-publish11-2G.json",
+        "sha256": "519151d89dab403475a86f2870b7cabdd00074190ff7956558e0464c61c5da64"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/preview.log",
+        "sha256": "73e5001a7e6dd8c9d8ad1fc5d954ccd022db000592d137637557b5226ddfea63"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/messages00-1G.json",
+        "sha256": "3abb8fceba27bc60a765fe7752a991552540f314da77064af9c6a7175d1bd968"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/quota01-1H.json",
+        "sha256": "d684aa148fa9427a1fc976256188f94ac796ce2792c008a78d8600d3af2ed02e"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T09:26:13.212Z",
+      "kind": "review",
+      "text": "独立核对无阻塞项，抽查混合告警及漏报。人工标注与小样本限制已记录。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "415c7151-a13f-4aed-baa5-ef29fd6c9b83",
+      "snapshot": "snapshot:reviewer-multipass:e394f65ad7fcf8701a9d2f8b91e6e1313c59cfcb3f67860008f2cfe4f9b8c561",
+      "outcome": "no blocking findings",
+      "archiveHash": "299c191b2e6b04d5c1ec26ba22367baab49cca606fc19021d6de85b596f2f16e"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "再次执行32次行为见证，核对209份有效记录和373次调用、1928683 Token。未运行项目测试。",
+    "at": "2026-12-16T09:26:14.070Z"
+  },
+  "completedAt": "2026-12-16T09:26:14.956Z"
+}

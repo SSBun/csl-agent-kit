@@ -1,0 +1,213 @@
+{
+  "schema": "task/v2",
+  "id": "compact-memory-ui",
+  "title": "紧凑可点击的记忆底栏和统一面板",
+  "version": 14,
+  "updatedAt": "2026-12-17T06:11:46.532Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T05:57:50.473Z",
+  "scope": "Pi 底栏和手动记忆窗口",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "缩短状态、点击打开统一样式面板、保持静默"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入点击与面板样式"
+    },
+    {
+      "id": "verify",
+      "description": "验证显示与交互"
+    }
+  ],
+  "startedAt": "2026-12-17T05:57:50.585Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T05:57:50.717Z",
+      "result": "紧凑标签、共享底栏点击和概览/提案视图已接入。",
+      "finishedAt": "2026-12-17T06:03:19.279Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:03:19.400Z",
+      "result": "Pi 1.10.0 加载和类型检查通过，底栏点击预览和真实队列空提案概览可用。",
+      "finishedAt": "2026-12-17T06:04:36.564Z"
+    }
+  },
+  "results": {
+    "t1": "安装版 Pi 加载 3 个扩展及类型检查通过。用 Pi Container 模拟点击 Mem、Guard、空白，独立触发并能恢复原处理器。真实队列预览 23 完成 4 失败，Tab 显示空提案。未运行项目测试或活动终端。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-memory.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-status.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/agent-activity.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/bridge.js",
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/panel-status.js",
+      "change": "modified"
+    }
+  ],
+  "summary": "紧凑 Mem 底栏支持全屏点击，/memory-review 共用概览和提案页，保留静默流程。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨扩展共享底栏事件及手动授权界面",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "cd1d3e646a5f210c782f2659ed44fa6954af0db2a71a3273a6e7095628814cc2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/panel-status.js",
+        "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "483dd9f26304851f6e66f31e67f55958d562eb263cebcd86e25a440e50e0c44f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "e02226fa9a0d9106a1e47da16f5f5ee1146d8c2ab9770d2cf7986e0332fd8e0b",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "eea6fb16a012e695a3401ba94d430cca986599e1f9de9af760f457f4f4466c3e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-status.ts",
+        "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa",
+        "git": "b9a13404ce166219729d05899402d4a33be285a020fc369f7571e0e800ac34a9"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "2ec0af0599f2d768a2aaff6ca059a4c60b67174b1b65fb8112cd9ed3d6cfc9c6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363",
+    "snapshot": "snapshot:compact-memory-ui:2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363",
+    "extra": [
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "8fc9be8fcd893ccaf9bc738b30e7884ebec3aad3fb51983718f9e7f1a81ca89a"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "b7ae604b7f1a50fe6244dd7c01a3ad9921f5bce772f1dcec79cadb5e0aac4902"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "44e772e354ae10b80cf7a098f006e8254d9ed02ccea7b894fd00ad5db9c8970b"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T06:11:45.942Z",
+      "kind": "review",
+      "text": "复核底栏点击路径和授权，独立审查无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b34cb741-8244-4227-abc2-757549e697df",
+      "snapshot": "snapshot:compact-memory-ui:2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363",
+      "outcome": "no blocking findings",
+      "archiveHash": "5e78c80e8e0a224c071451d5227f94595242864766f62648567a6bff1e0e573d"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复查 JS 语法和面板、记忆扩展类型，安装版本三扩展类型通过。Pi 模拟点击和渲染正常，未运行测试套件或实操 Rex。",
+    "at": "2026-12-17T06:11:46.251Z"
+  },
+  "completedAt": "2026-12-17T06:11:46.532Z"
+}

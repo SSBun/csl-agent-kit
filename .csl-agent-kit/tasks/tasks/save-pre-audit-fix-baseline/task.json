@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "save-pre-audit-fix-baseline",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交审计修复前的全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修复前全部已跟踪及未忽略的新文件改动已保存到本地 Git 提交，提交内容与核对的基线一致。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/save-pre-audit-fix-baseline.md",
+    "sha256": "0f82e6c92faa1919ea3e4a5eb8d9326023aceb6a80c70c725147b8a84d8530ea",
+    "kind": "task",
+    "parent": "commit-baseline-and-fix-skill-audit",
+    "status": "completed",
+    "original": "Completed (2026-09-11 18:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 基线提交 20583fbcf0f0cae3f9e53496d94e2175eb4a1a13，48 文件、11331 insertions、90 deletions；提交 tree 与预先 git write-tree 的 5fb31ce18270847ef2e153513ee01f93c0389f44 完全一致，提交后 porcelain 为空。未修改 Skills、未推送、未运行测试；三个历史补丁的空白提示经格式解析确认后原样保留。\n- Review gate: Skipped — R0 只保存修复前字节内容；无需将未经修复的基线误称为审查通过的产品结果。验证提交覆盖和树身份。",
+    "verification": "- Passed: 实际提交 20583fbcf0f0cae3f9e53496d94e2175eb4a1a13 的 tree 等于预提交 tree；提交完成时工作区无剩余变更，之后仅写所属任务生命周期记录。修复尚未开始。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

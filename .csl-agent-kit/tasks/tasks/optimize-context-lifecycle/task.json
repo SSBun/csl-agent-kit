@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "optimize-context-lifecycle",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "优化 Context 新项目建档、检索与更新设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新项目的 Context 生成能够覆盖建立项目理解所需的关键事实，并能核对事实来源与遗漏。"
+    },
+    {
+      "id": "t2",
+      "description": "具体任务能够检索到准确、充分的相关 Context，明确处理缺失与过期信息。"
+    },
+    {
+      "id": "t3",
+      "description": "Context 后续更新具有清晰的触发条件、影响范围和增删修订规则。"
+    }
+  ],
+  "scope": "实施已确认的 task-context 新项目建档、任务检索与日常更新方案，同步相关 CLI、用例、工作流入口和正式 Context Pack。仅修改本任务所需范围及所属记录，保留其他任务的并行改动；不批量迁移历史知识、不发布。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/optimize-context-lifecycle.md",
+    "sha256": "30aa9bf9184a32b22dcaba564c4305fd2359cad2c510a405ec405b34159381a9",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-10-22 20:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 在 `skills/meta/task-context/SKILL.md` 定义两阶段建档、覆盖检查与事实来源要求，并同步 package description、`agents/openai.yaml` 和触发案例。保留对齐前的最小 Core 恢复；完整调查与种子 Packs 建立放在具体任务对齐后。先用新项目、Core-only 项目及证据不足项目逐项核对预期行为，防止把全面建档放进目标对齐前的执行阶段。\n2. 在同一 Skill 内补齐检索充分性、Change Gate、事实变化驱动的维护与局部修复流程；在 `scripts/context.js` 的 index 增量返回已有 Authority/Recheck，并为未进入索引的顶层内容提供可见 warning。复用现有只读解析器，不增加检索服务或持久缓存；同步 `tests/task-files.test.mjs` 中的索引字段、旧重写语义及混合历史内容断言。\n3. 将维护检查接到 `skills/meta/task/SKILL.md` 的自检前，并在 `skills/meta/agent-hooks/references/csl-agent-kit-contract.md` 保留一句稳定触发要求。Queue 子任务继承 task，不复制详细流程；核对 task-plan 的只读范围仍然成立。相应更新 task-context 的调用契约案例、README 简述和本仓库已受影响的正式 Context Pack；不借此批量清理历史 Context 或任务。\n4. 扩展 `skills/meta/task-context/evals/query_cases.json`、`context_value_cases.json` 与必要的 package-local 场景数据：除事件/动作外，提供任务输入、源事实、候选 Packs、必须覆盖的决策、不能采信的结论和预期维护集合。确定性检查覆盖结构及 CLI；Agent 的覆盖率、召回和语义准确性用另行授权的真实场景执行验证，不能由动作标签断言替代。\n5. 对所有实际修改的 Skill package 逐包运行 Skill Quality，运行语法检查、实际 Context 校验、所属任务 check 与 diff whitespace 检查；只有取得当前请求的测试授权后才运行聚焦测试或 self-test。实施时根据实际 diff 执行 Task 的自检、分级和必要审查；本规划不预先宣称验证或实现完成。",
+    "result": "- T1: 已按已确认方案加入两阶段建档、七类覆盖调查、停止条件、来源对应和高价值seed Packs；逐项对照12个生命周期语料并完成实现交叉自检，修复别名场景矛盾及并发创建窗口。task-context质量门无失败；尚无真实陌生项目Agent回放证据。\n- T2: 实际工作区执行core/index/show/validate均退出0；index的14个Packs全部返回authority/recheck；core/index/show各显示3条已知历史段落warning，validate为0 errors且精确列出同3条warning，查询前后Context SHA256相同。已补再检索、缺失与冲突Authority处理及对应测试定义，测试未运行。\n- T3: 已实现事实变化驱动的候选维护范围、Add/Update/Delete/No-op、最小删除与ID引用保护、Core局部修复及并发写入边界；Task与Contract接入自检前维护并更新正式Pack。两文件node --check、限定git diff --check及三个修改包Skill Quality通过；接受加载预算warnings 5875/8715/1621 tokens与3条历史未索引warning，未以清理历史消除告警。\n- Review gate: Required — R2需task-review；当前宿主缺少可配置的只读工具隔离，未将普通协作自检当作最终审查，恢复条件见Block。",
+    "verification": "",
+    "block": "- Reason: 实现与当前允许的自检已完成，但本次多环节工作流行为变更属于 R2。task-review 要求宿主实际提供 fresh context 与 read-only tools；当前 collaboration.spawn_agent 只有上下文和模型选项，未提供工具权限限制，工具发现亦未找到可配置只读权限的 Agent 入口。普通协作自检不能替代这一强制独立审查，因此未派发不符合隔离要求的最终 Reviewer，也未记录 Passed 或完成。\n- Unblock when: 提供可实际限制为只读工具的 fresh Reviewer 入口后，重新核对本任务快照、自检及必要的已授权检查，执行 task-review 并处理其反馈，再完成最终验证。测试授权问题仍未收到回复，当前没有运行测试/self-test；它不被伪记为通过。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

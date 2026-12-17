@@ -1,0 +1,172 @@
+const { MemoryError, text } = require('./store.js');
+
+const split = value => value.normalize('NFKC').replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
+function tokens(value) {
+  return split(value).replace(/\p{Script=Han}+/gu, run => ` ${run} `).match(/[\p{L}\p{N}]+/gu) || [];
+}
+function candidates(query, exact) {
+  const terms = tokens(query);
+  const expressions = new Set([exact]);
+  if (terms.length > 1 && terms.length <= 8 && terms.every(t => /^[a-z0-9]+$/.test(t))) {
+    expressions.add(`"${terms.join('')}"`);
+    expressions.add(terms.map(t=>`"${t}"`).join(' AND '));
+  }
+  // Expand Chinese short phrases, then check pair coverage after retrieval.
+  const loose = terms.map(t => {
+    const chars = Array.from(t);
+    if (!/^\p{Script=Han}+$/u.test(t) || chars.length < 4 || chars.length > 32) return `"${t}"`;
+    return '(' + chars.slice(0,-1).map((c,i)=>`"${c}${chars[i+1]}"`).join(' OR ') + ')';
+  });
+  if (loose.length && loose.length <= 64) expressions.add(loose.join(' AND '));
+  return [...expressions];
+}
+function covers(query, value) {
+  const hay = split(value);
+  const words = new Set(tokens(value));
+  const parts = tokens(query);
+  if (words.has(parts.join(''))) return true;
+  return parts.every(t => {
+    if (!/^\p{Script=Han}+$/u.test(t)) return words.has(t);
+    if (hay.includes(t)) return true;
+    const chars = Array.from(t);
+    if (chars.length < 4) return false;
+    const covered = new Set();
+    for (let i=1;i<chars.length;i++) if (hay.includes(chars[i-1]+chars[i])) {
+      covered.add(i-1); covered.add(i);
+    }
+    return covered.size >= Math.max(4, Math.ceil(chars.length * .8));
+  });
+}
+function feedback(alias = 'm') {
+  return `json_object(${['useful','outdated','incorrect'].map(k => `'${k}',(SELECT count(*) FROM memory_feedback f WHERE f.memory_id=${alias}.id AND f.revision=${alias}.revision AND f.kind='${k}')`).join(',')})`;
+}
+function conflict(alias = 'm') {
+  return `CASE WHEN json_extract(a.metadata,'$.key') IS NULL THEN 0 ELSE EXISTS(
+    SELECT 1 FROM memory_attributes b CROSS JOIN memories other ON other.id=b.memory_id
+    WHERE other.scope=${alias}.scope AND other.project_id IS ${alias}.project_id AND other.status='active'
+    AND other.id<>${alias}.id AND json_extract(b.metadata,'$.subject')=json_extract(a.metadata,'$.subject')
+    AND json_extract(b.metadata,'$.key')=json_extract(a.metadata,'$.key')
+    AND coalesce(json_extract(b.metadata,'$.validFrom'),'')<=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+    AND coalesce(json_extract(b.metadata,'$.validUntil'),'Z')>strftime('%Y-%m-%dT%H:%M:%fZ','now')
+    AND json_extract(b.metadata,'$.value')<>json_extract(a.metadata,'$.value')) END`;
+}
+function warnings(row, metadata, votes) {
+  const result = [];
+  if (row.conflicted) result.push('conflict');
+  if (votes.incorrect) result.push('incorrect');
+  if (votes.outdated) result.push('outdated');
+  if (metadata.needsVerification) result.push('needs-verification');
+  return result;
+}
+const { matches } = require('./knowledge.js');
+
+function passes(queries, context) {
+  const result = queries.flatMap(({query,exact},index) => candidates(query,exact).map((expression,stage) =>
+    ({query,index,stage,expression})));
+  if (context) {
+    const conditions = Object.entries(context.tags).filter(([key])=>key !== 'harnesses').map(([key,values]) =>
+      `EXISTS(SELECT 1 FROM json_each(a.metadata,'$.appliesTo.${key}') WHERE value IN (${values.map(text).join(',')}))`);
+    if (conditions.length) result.push({index:queries.length,stage:0,tags:conditions.join(' OR ')});
+  }
+  return result;
+}
+function rank(store, input, queries, filter, context) {
+  const found = new Map();
+  let truncated = false;
+  const now = text(new Date().toISOString());
+  for (const {query,index,stage,expression,tags} of passes(queries,context)) {
+    // The metadata pass also finds knowledge whose tags are absent from its prose.
+    const source = tags ? `SELECT m.rowid AS mid,0 AS score FROM memory_attributes a JOIN memories m ON m.id=a.memory_id WHERE (${tags})`
+      : `SELECT m.rowid AS mid,bm25(memory_fts) AS score
+         FROM memory_fts CROSS JOIN memories m ON m.rowid=memory_fts.rowid LEFT JOIN memory_attributes a ON a.memory_id=m.id
+         WHERE memory_fts MATCH ${text(expression)}`;
+    const harnesses = context?.tags.harnesses;
+    const rows = store.query(`WITH matches AS MATERIALIZED (
+      ${source} AND m.status='active' AND ${filter}
+        ${harnesses ? `AND (json_type(a.metadata,'$.appliesTo.harnesses') IS NULL OR EXISTS(SELECT 1 FROM json_each(a.metadata,'$.appliesTo.harnesses') WHERE value IN (${harnesses.map(text).join(',')})))` : ''}
+        ${input.includeFlagged ? '' : `AND NOT EXISTS(SELECT 1 FROM memory_feedback bad WHERE bad.memory_id=m.id AND bad.revision=m.revision AND bad.kind IN ('outdated','incorrect'))`}
+        AND coalesce(json_extract(a.metadata,'$.validFrom'),'')<=${now}
+        AND coalesce(json_extract(a.metadata,'$.validUntil'),'Z')>${now}
+      ORDER BY score,m.id LIMIT 201)
+      SELECT m.id,m.scope,m.project_id,m.content,m.revision,m.applicability,m.basis,m.status,
+        ${input.includeSources ? 'm.sources' : 'json_array_length(m.sources) AS sourceCount'},
+        a.metadata,${feedback()} AS votes,${conflict()} AS conflicted,matches.score
+      FROM matches CROSS JOIN memories m ON m.rowid=matches.mid LEFT JOIN memory_attributes a ON a.memory_id=m.id
+      ORDER BY matches.score,m.id;`);
+    if (rows.length > 200) truncated = true;
+    for (const [position,row] of rows.slice(0,200).entries()) {
+      const previous = found.get(row.id);
+      if (previous?.queries.has(index) || (stage && !covers(query, row.content+' '+(row.applicability || '')))) continue;
+      const metadata = JSON.parse(row.metadata || '{}');
+      const dimensions = context ? matches(metadata,context) : [];
+      if (!dimensions) continue;
+      const votes = JSON.parse(row.votes);
+      const flags = warnings(row,metadata,votes);
+      const penalty = flags.filter(f=>f!=='conflict').length;
+      const weight = (stage ? .65 : 1) * (1 + .03*Math.min(3,votes.useful) + (metadata.verifiedAt ? .05 : 0));
+      const kind = metadata.kind || 'fact';
+      const priority = context?.preferredKinds.indexOf(kind) ?? -1;
+      // Raw BM25 values are not comparable across different query expressions.
+      const relevance = 1 + .2*dimensions.length + (priority < 0 ? 0 : .15*(3-priority));
+      const contribution = context ? -weight*relevance*(tags ? .8 : 1)/(20+position) : weight*row.score;
+      if (previous) {
+        previous.rank += contribution;
+        previous.queries.add(index);
+        continue;
+      }
+      const identity = metadata.key ? [metadata.subject,metadata.key,metadata.value] : [split(row.content).trim().replace(/\s+/g,' ')];
+      const key = JSON.stringify([row.scope,row.project_id,row.applicability,metadata.appliesTo,metadata.kind||'fact',row.basis,...identity]);
+      const sources = input.includeSources ? JSON.parse(row.sources) : null;
+      const item = {id:row.id, revision:row.revision, scope:row.scope==='user'?{kind:'user'}:{kind:'project',projectId:row.project_id},
+        content:row.content, applicability:row.applicability, basis:row.basis, status:row.status, kind:metadata.kind || 'fact',
+        sourceCount:sources?.length ?? row.sourceCount, warnings:flags, feedback:votes, reason:stage?'lexical-fallback':'fts5', score:row.score};
+      if (input.includeSources) item.sources = sources.map(({excerpt,...source})=>input.includeExcerpts?{...source,excerpt}:source);
+      if (context) {
+        item.matchedDimensions = dimensions;
+        item.intentMatch = priority >= 0;
+        if (tags) item.reason = 'applicability';
+        if (metadata.summary || row.content.length > 320) {
+          item.content = metadata.summary || row.content.slice(0,320).replace(/[\uD800-\uDBFF]$/,'');
+          item.summaryOnly = true;
+        }
+      }
+      found.set(row.id,{key,item,penalty,rank:contribution,queries:new Set([index])});
+    }
+  }
+  const seen = new Set();
+  const items = [];
+  for (const {key,item} of [...found.values()].sort((a,b)=>a.penalty-b.penalty || a.rank-b.rank || a.item.id.localeCompare(b.item.id))) {
+    if (!seen.has(key)) items.push(item);
+    seen.add(key);
+  }
+  return {items,truncated};
+}
+function pack(result, maxItems, chars, bytes) {
+  const data = {items:[],truncated:result.truncated,search:'fts5',budgetUnit:'content-utf16-chars'};
+  const fits = () => Buffer.byteLength(JSON.stringify({apiVersion:1,ok:true,data})+'\n') <= bytes;
+  if (!fits()) throw new MemoryError('BUDGET_TOO_SMALL','Response envelope exceeds budget');
+  for (const item of result.items) {
+    if (data.items.length >= maxItems || !chars) { data.truncated=true; break; }
+    const full = item.content;
+    function cut(n) {
+      item.content=full.slice(0,n).replace(/[\uD800-\uDBFF]$/,'');
+      item.contentTruncated=item.content.length<full.length;
+    }
+    data.items.push(item);
+    cut(chars);
+    if (!fits()) {
+      let lo=0,hi=item.content.length;
+      while(lo<hi) {
+        const mid=Math.ceil((lo+hi)/2);
+        cut(mid);
+        if(fits()) lo=mid; else hi=mid-1;
+      }
+      cut(lo);
+    }
+    if (!item.content || !fits()) { data.items.pop(); data.truncated=true; break; }
+    chars-=item.content.length;
+    if(item.contentTruncated) data.truncated=true;
+  }
+  return {ok:true,data};
+}
+module.exports = {rank,pack,feedback,conflict,warnings};

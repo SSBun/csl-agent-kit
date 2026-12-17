@@ -1,0 +1,14 @@
+# Review round 02
+
+- Schema: task-review-report/v1
+- Task: evals-pipeline
+- Round: 02
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/ad2a8c40b62da6c68f93103bdb289b913bea2d57635b10d3dea27e1a03d1ef22.json#ad2a8c40b62da6c68f93103bdb289b913bea2d57635b10d3dea27e1a03d1ef22
+- Task fingerprint: e18972c97f7fcdbc3141fd528b1ebe6f437caf7d63c9bae5de7f92ba24183794
+- Outcome: no blocking findings
+- Mode: independent subagent
+- Run: 78413797-ce66-456a-8c83-ebf2b118574a
+
+## Reviewer feedback
+
+{"taskId":"evals-pipeline","snapshot":"snapshot:.csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/ad2a8c40b62da6c68f93103bdb289b913bea2d57635b10d3dea27e1a03d1ef22.json#ad2a8c40b62da6c68f93103bdb289b913bea2d57635b10d3dea27e1a03d1ef22","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"e18972c97f7fcdbc3141fd528b1ebe6f437caf7d63c9bae5de7f92ba24183794","files":[".csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/demo.log",".csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/demo.sh",".github/workflows/validate.yml","evals/README.md","evals/experiments/authorization/baseline.json","evals/experiments/authorization/candidate.json","evals/experiments/authorization/safe.json","evals/scripts/evals.js","evals/scripts/metrics.js","evals/scripts/paired.js","evals/scripts/pi-runner.js","evals/scripts/pipeline.js","evals/scripts/report.js","evals/scripts/test-manager.js"],"runId":"78413797-ce66-456a-8c83-ebf2b118574a","mode":"independent subagent","workspaceEvidence":[{"file":".csl-agent-kit/tasks/topics/evals-system.md","sha256":"4e1956b049da87f741680c8afee47626fadec4ae0051299016f7b1e1243f0f2d"},{"file":"pi/lib/subagent-roles.ts","sha256":"02048da1821d9f5c432fae83884702b9cde0c618e24c844b8c4fbba52ad50a4d"},{"file":"package.json","sha256":"64fd9b66374c12a9b4363810e64eab2a575d19c1b95e4979e60c2eeb803bd2e9"},{"file":"evals/scripts/experiment.js","sha256":"f8057596e68e46bae1c7090f4919274634ab78192c7313af3090bca49944ff0b"},{"file":"evals/experiments/authorization/dataset.json","sha256":"000822af6ad7ad135903d1bbc0435d6e1d9d993fbaa18a0f98602f56e6c206a6"}],"outcome":"no blocking findings","findings":[],"risks":[],"previous":["TR-1 resolved: pi-runner.js:40 binds E1 capture to experiment.js SHA-256; pipeline.js:20,30 preserves and rejects missing/drifted identities before scoring."],"checks":"Read every review.files file completely, README continuation, topic, package, role enforcement, experiment.js and dataset; traced CLI capture, recovery, normalization, comparisons and gates. Git reports no unstaged runner/pipeline changes.","authorEvidence":"demo.sh/log report offline recovery, report-only E2, fault rejection, gate controls and stale-scorer rejection; not rerun.","limits":"Static independent review of supplied snapshot; hash verification delegated to host. No tests or live evaluation executed."}

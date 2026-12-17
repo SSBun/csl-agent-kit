@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "internet-research-popular-agents-and-skills",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Internet Research: Popular Agents and Skills",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Research popular coding agents, agent frameworks, and skill/plugin ecosystems from current public internet sources."
+    },
+    {
+      "id": "s2",
+      "description": "Compare repeated capability patterns across those agents."
+    },
+    {
+      "id": "s3",
+      "description": "Write a Chinese report under `docs/analysis/` with source links and recommendations."
+    },
+    {
+      "id": "s4",
+      "description": "Verify the report file, links/source coverage, and workspace diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/internet-research-popular-agents-and-skills.md",
+    "sha256": "a07dd30bf04f9bfe6b03e36ef03bb29a3c6a4990fdf53bcba7e8bcb9d9714ed7",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Research popular coding agents, agent frameworks, and skill/plugin ecosystems from current public internet sources.\n- [x] Compare repeated capability patterns across those agents.\n- [x] Write a Chinese report under `docs/analysis/` with source links and recommendations.\n- [x] Verify the report file, links/source coverage, and workspace diff.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "unify-agent-rules-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 Agent Rules 存储目录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "项目级 Agent Rules 的写入与加载统一使用 .csl-agent-kit，停止向 .agents 写入规则。"
+    },
+    {
+      "id": "t2",
+      "description": "相关指引与实际行为一致，保留已有规则内容；其他组件的存储迁移不在本次范围。"
+    },
+    {
+      "id": "t3",
+      "description": "盘点所有可发现的本机项目，将旧规则迁入各自 .csl-agent-kit/agent-rules.md；新旧并存时保留不同内容，验证后清理旧文件，报告覆盖限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unify-agent-rules-storage.md",
+    "sha256": "73033a4be82f654527dbef5f7aee14d537e7f13915d572baf1819562a5e8f3fc",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-18 11:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对注入器、宿主安装入口及项目规则清单。\n2. 修正路径并核对加载顺序，保留迁移恢复材料后迁移全部发现的项目规则。\n3. 验证内容、权限、旧路径清理与技能质量，记录结果和限制。",
+    "result": "- T1: 注入器及两份已发现的安装缓存统一读取 .csl-agent-kit/agent-rules.md；规则指引仅写新路径，无旧路径回退。\n- T2: 27份实际Hook结果内容及三层顺序匹配，三项目正文、权限及恢复副本摘要一致，未迁移其他组件。\n- T3: 主目录有边界盘点发现的3份旧规则全部迁移并清理，清理后读取通过且扫描无旧规则；扫描排除项与照片图库权限限制见final-verification.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终扫描范围内旧文件为零，3份新文件和恢复副本摘要权限一致，3份缓存修正摘要匹配；受管理8文件快照锁定。覆盖限制和旧会话未实测已记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

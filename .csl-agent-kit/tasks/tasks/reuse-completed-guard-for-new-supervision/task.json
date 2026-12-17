@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "reuse-completed-guard-for-new-supervision",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在已完成的 Guard 会话里配置并启动新监督",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可以在已完成 Guard 的原聊天中说明新的监督目标、职责与完成条件，Guard 保存并回报实际配置。"
+    },
+    {
+      "id": "t2",
+      "description": "用户在同一聊天明确要求重新开始监督时，Guard 用新配置开始一次独立监督，旧轮次的进展和完成结论不计入新任务。"
+    },
+    {
+      "id": "t3",
+      "description": "继续使用原 Guard、目标会话和聊天记录；普通聊天或修改配置不自动开启监督，目标等待、停止和未确认投递保护仍有效。"
+    }
+  ],
+  "scope": "修改现有 Pi 与 Rex Guard 聊天入口共用的运行时。使用隔离会话验证。当前工作会话、业务 Guard 和远端分支不属于本任务的操作对象。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/reuse-completed-guard-for-new-supervision.md",
+    "sha256": "55c977d3810bf4545750dfd642b1dd61822ce5e988d9514cf17d756984a7ae7f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 16:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/reuse-completed-guard-for-new-supervision/reviews/round-01.md",
+        "hash": "e353648fd97c7368a7b0f37c9fe7592e2456c6680cbc9aee24c24cbc37cc72b6",
+        "snapshot": "artifacts/reuse-completed-guard-for-new-supervision/evidence/28aa450b8a538d29c6a584a07e010eec134a6e0c545485eefa80de204e0f4a25.json",
+        "digest": "28aa450b8a538d29c6a584a07e010eec134a6e0c545485eefa80de204e0f4a25",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 接通已完成会话的配置与显式启动。使用目标桥检查保留的等待、停止和投递限制。\n2. 用隔离 Pi 观察同一会话中的配置、启动、证据取用、兼容性和状态恢复。\n3. 保存验证证据，完成独立审查与最终核验。",
+    "result": "- T1: 隔离 Pi 1.8.0 经完整 JSON 创建 Guard，完成首轮后在原浮窗用普通话交代新目标、职责与完成条件，观察模型调用配置工具、实际磁盘配置及回复。只修改配置时监督和定时器保持关闭。证据见 pi-observations.json。\n- T2: 隔离 Pi 的 /start 补全只填草稿，显式提交并收起浮窗后启动，进展计数归零。旧结果、历史与回执不进入自动工具结果，提前报告完成被拒。目标随后产生新结果，Guard 报告完成。\n- T3: 核对原 Guard、目标、SDK 会话与会话文件，进程重启保留完成状态。只读、Pi 的实际等待、用户中止、未结和未知投递均拒绝开启新一轮。普通问句不启动。首次启动和手动派发回归通过。\n- Review gate: Passed — 独立第 01 轮未发现需整改的问题，已核对审查快照、实际差异与报告字节。复跑首次配置、补全和派发探针，结果与锁定证据一致。真实业务模型和项目测试套件未运行。",
+    "verification": "- Passed: 隔离 Pi 1.8.0 验证 T1–T3：当前聊天配置保存、同一 Guard 显式启动、旧结果隔离与新结果后完成，以及等待、中止、未结和未知投递拦截。最后复核审查快照和报告、Node 语法、严格 TS 类型、skill-quality、Git 差异空白以及首次配置和派发回归。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

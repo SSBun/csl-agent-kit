@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "memory-shorthand-distillation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Memory 提炼改为核心信息速记",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory 提炼与维护按速记标准仅保留有未来决策价值的核心信息，去除过程标识、流水和修饰"
+    },
+    {
+      "id": "t2",
+      "description": "精简保留必要条件、例外与技术精确信息，来源继续独立可追溯，不丢失有效知识"
+    }
+  ],
+  "scope": "优化提炼提示、技能规范和说明文字；覆盖新会话提炼及既有周期复查。保留原存储格式、来源、条件写入与删除保护。不会强制批量改写历史记忆或清理原始事件。用户已确认此前完整速记标准并明确要求实施，本任务按同一结果继续。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-shorthand-distillation.md",
+    "sha256": "255f456574d8c71c298d634172765a3d8a028ff4fd45b96e854c18c41a71d938",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 15:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 统一系统提示、写入工具描述、技能和文档中的准入、速记与溯源边界。\n2. 核对改动、语法、CLI帮助和技能质量；利用现有空闲保护重启激活后台提示。\n3. 记录实际生效状态及已有队列阻塞，完成当前内容核验。",
+    "result": "- T1: 已核对系统提示、memory_apply工具描述、Skill和CLI/文档均要求先准入再速记，去掉过程标识与流水；会话和周期复查复用同一Skill。空闲重启后PID57135运行本工作区daemon。\n- T2: 差异仅为提示和说明文字，保留范围、条件、例外、技术名称/数值及来源元数据；CAS、关系、删除和恢复实现无变化。人工核对示例保留失败但已写入例外；未改真实记忆。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终两个JS语法再次通过，快照覆盖4个修改文件及专属差异；服务running且路径正确，已知队列阻塞未冒充修复；技能仅context-budget警告，未声称实测模型提炼效果",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

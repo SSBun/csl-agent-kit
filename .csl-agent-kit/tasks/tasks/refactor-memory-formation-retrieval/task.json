@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "refactor-memory-formation-retrieval",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "围绕记忆形成、保存与按需检索重构 Agent Memory",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按三个核心问题重构记忆形成、存储维护和任务检索流程，验证跨会话使用并更新设计专题实施报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/refactor-memory-formation-retrieval.md",
+    "sha256": "a079ee040a1cabdb929dfd263f28c4a49f1769d32e5cd7d7914ad13336906cbc",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 23:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 固定现有 CLI 评估，核对专题范围和实际 Task 入口。\n2. 实现只读形成建议、类型化元数据、按任务检索和渐进读取，保留确定性写入和授权边界。\n3. 用隔离 CLI 进程验证形成、存储、跨任务检索与纠错，对照旧样本并更新参考报告。当前 Pi 无独立子代理。",
+    "result": "- T1: formation-flow.json 双适配器一致，formation-before/after.json 标签无变化，技能检查通过，专题实施报告第2轮已回读，42处文件链接有效。\n- Review gate: Skipped — [no-subagent] 当前 Pi 无子代理调度工具，MCP 无 subagent 或 delegate 工具。",
+    "verification": "- Passed: 快照、语法、Skill 质量、隔离跨进程重跑与报告字节比较均通过，专题 fresh。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

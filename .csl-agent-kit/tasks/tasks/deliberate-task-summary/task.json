@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "deliberate-task-summary",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "讨论任务接手摘要的最小信息集合",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "明确任务摘要应保留的信息、粒度与省略原则，以便日后快速恢复上下文，避免重复目标、计划和勾选项。"
+    },
+    {
+      "id": "t2",
+      "description": "通过 Synthesizer–Challenger 讨论形成精简建议与任务文本示例；仅保存讨论结论，不修改工作流规则或实现。"
+    }
+  ],
+  "scope": "仅讨论任务摘要的信息设计并保存结论，不修改 Task 规则、模板、代码或历史任务。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/deliberate-task-summary.md",
+    "sha256": "d5240555d05f96e4d81c0abf576afe57d3d0ed5ac9997baeb55e5bd37886b1d6",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-10-10 14:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. 核对现有记录职责，明确摘要与 Target、Plan、Result、Verification 的区别。\n2. 由独立 Synthesizer 与 Challenger 完整讨论、修订并复核最小信息集合和示例。\n3. 保存最终讨论结论，核对精简性、可接手性与现有记录边界。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

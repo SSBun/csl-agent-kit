@@ -1,0 +1,7530 @@
+{
+  "version": {
+    "design": "975c3d10631dbff9e591e913b0d8157e82357b42b5fd4141426879f64818e01c",
+    "code": {
+      "core.js": "dba4b6519461faabbce5bd3ecfdac78241eb797efe5b270e79698c572a96421c",
+      "knowledge.js": "110116294930a91c39bdc3f04d001a33a81bb791cd45cfb00904a8ca8c2d90e8",
+      "retrieval.js": "c5e2dcb3b2907133f08f528884db37cfc160f0504347b6b1b23a56fbd7d94747",
+      "providers/local.js": "9a8af6a32c40b5ca5cb06d58edc92fdef3e91a1ea9dd8825ae92be93ac47bc81",
+      "providers/qwen_local.py": "8e0af79d058d512360cf03f1f51ef16d072eff89322d1a9fb006abdb00616bb8",
+      "providers/lifecycle.js": "7cb35bd9f29148174d9471dd312a17290c54989948fd1ecc2d36f23484f12d8b",
+      "formation/agent.js": "e261ee547ea91b6598cffde8b4c3c759ce55b431601b51613801bdc63d49e88f"
+    }
+  },
+  "rows": [
+    {
+      "id": 0,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel coastal"
+      },
+      "ids": [
+        30,
+        36,
+        6,
+        42,
+        12,
+        24,
+        0,
+        18,
+        48,
+        34,
+        35,
+        33,
+        39,
+        31,
+        9
+      ],
+      "retrieveMs": 74.84,
+      "answerMs": 3878,
+      "elapsed": 3953,
+      "usage": {
+        "input": 637,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4113
+      },
+      "answer": {
+        "interval": {
+          "value": "1",
+          "source": "14a8d73578"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel summit weather station. Supply team signing maintenance."
+      },
+      "ids": [
+        25,
+        31,
+        43,
+        1,
+        27,
+        37,
+        24,
+        29,
+        28,
+        13,
+        26,
+        33,
+        35,
+        3,
+        39
+      ],
+      "retrieveMs": 64.39,
+      "answerMs": 8526,
+      "elapsed": 8591,
+      "usage": {
+        "input": 658,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4129
+      },
+      "answer": {
+        "owner": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "arm": "C",
+      "planMs": 5140,
+      "plan": {
+        "usage": {
+          "input": 182,
+          "output": 28,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3666
+        },
+        "value": [
+          "Kestrel airport weather station profile height reference",
+          "Kestrel airport weather station profile raw data retention in days"
+        ]
+      },
+      "request": {
+        "query": "Kestrel airport weather station profile height reference",
+        "queries": [
+          "Kestrel airport weather station profile raw data retention in days"
+        ]
+      },
+      "ids": [
+        8,
+        38,
+        10,
+        2,
+        26,
+        50,
+        28,
+        1,
+        53,
+        27,
+        29,
+        40,
+        9,
+        39,
+        7
+      ],
+      "retrieveMs": 119.16,
+      "answerMs": 4794,
+      "elapsed": 10053,
+      "usage": {
+        "input": 653,
+        "output": 37,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4146
+      },
+      "answer": {
+        "datum": {
+          "value": "Ash28",
+          "source": "6767d8a457"
+        },
+        "days": {
+          "value": "34",
+          "source": "eaa0ff3089"
+        }
+      }
+    },
+    {
+      "id": 0,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel coastal weather station. Supply sampling cadence in seconds."
+      },
+      "ids": [
+        3,
+        0,
+        5,
+        4,
+        1,
+        2,
+        36,
+        24,
+        40,
+        39,
+        30,
+        41,
+        28,
+        38,
+        35
+      ],
+      "retrieveMs": 107.78,
+      "answerMs": 6901,
+      "elapsed": 7008,
+      "usage": {
+        "input": 647,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4123
+      },
+      "answer": {
+        "interval": {
+          "value": "1",
+          "source": "14a8d73578"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel airport"
+      },
+      "ids": [
+        8,
+        32,
+        44,
+        2,
+        38,
+        50,
+        26,
+        20,
+        14,
+        34,
+        33,
+        30,
+        35,
+        31,
+        10
+      ],
+      "retrieveMs": 83.97,
+      "answerMs": 4167,
+      "elapsed": 4251,
+      "usage": {
+        "input": 633,
+        "output": 37,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4126
+      },
+      "answer": {
+        "datum": {
+          "value": "Ash28",
+          "source": "6767d8a457"
+        },
+        "days": {
+          "value": "34",
+          "source": "eaa0ff3089"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel airport weather station. Supply height reference, raw retention in days."
+      },
+      "ids": [
+        26,
+        38,
+        8,
+        2,
+        25,
+        28,
+        29,
+        27,
+        50,
+        24,
+        49,
+        1,
+        53,
+        37,
+        39
+      ],
+      "retrieveMs": 118.47,
+      "answerMs": 4118,
+      "elapsed": 4237,
+      "usage": {
+        "input": 656,
+        "output": 37,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4149
+      },
+      "answer": {
+        "datum": {
+          "value": "Ash28",
+          "source": "6767d8a457"
+        },
+        "days": {
+          "value": "34",
+          "source": "eaa0ff3089"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel tundra"
+      },
+      "ids": [
+        33,
+        9,
+        39,
+        3,
+        45,
+        27,
+        15,
+        21,
+        51,
+        36,
+        41,
+        35,
+        31,
+        30,
+        24
+      ],
+      "retrieveMs": 66.12,
+      "answerMs": 5041,
+      "elapsed": 5107,
+      "usage": {
+        "input": 661,
+        "output": 40,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4157
+      },
+      "answer": {
+        "bucket": {
+          "value": "Pearl48",
+          "source": "d3497cc6a6"
+        },
+        "channel": {
+          "value": "Coral54",
+          "source": "a544d95acc"
+        }
+      }
+    },
+    {
+      "id": 0,
+      "arm": "C",
+      "planMs": 7472,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 16,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3651
+        },
+        "value": [
+          "Kestrel coastal weather station sampling cadence in seconds"
+        ]
+      },
+      "request": {
+        "query": "Kestrel coastal weather station sampling cadence in seconds",
+        "queries": []
+      },
+      "ids": [
+        3,
+        5,
+        0,
+        4,
+        2,
+        1,
+        36,
+        24,
+        40,
+        39,
+        28,
+        30,
+        41,
+        27,
+        35
+      ],
+      "retrieveMs": 99.36,
+      "answerMs": 8613,
+      "elapsed": 16185,
+      "usage": {
+        "input": 650,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4126
+      },
+      "answer": {
+        "interval": {
+          "value": "1",
+          "source": "14a8d73578"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "arm": "C",
+      "planMs": 8390,
+      "plan": {
+        "usage": {
+          "input": 178,
+          "output": 50,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3684
+        },
+        "value": [
+          "Kestrel summit weather station Supply team signing maintenance requirements and procedures",
+          "Kestrel summit weather station Supply team signing maintenance current configuration and prior decisions",
+          "Kestrel summit weather station Supply team signing maintenance outstanding tasks and constraints"
+        ]
+      },
+      "request": {
+        "query": "Kestrel summit weather station Supply team signing maintenance requirements and procedures",
+        "queries": [
+          "Kestrel summit weather station Supply team signing maintenance current configuration and prior decisions",
+          "Kestrel summit weather station Supply team signing maintenance outstanding tasks and constraints"
+        ]
+      },
+      "ids": [
+        25,
+        31,
+        43,
+        27,
+        37,
+        24,
+        1,
+        29,
+        28,
+        13,
+        26,
+        35,
+        34,
+        33,
+        53
+      ],
+      "retrieveMs": 414.58,
+      "answerMs": 11249,
+      "elapsed": 20054,
+      "usage": {
+        "input": 646,
+        "output": 62,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4164
+      },
+      "answer": {
+        "owner": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 1,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel summit"
+      },
+      "ids": [
+        7,
+        31,
+        37,
+        1,
+        25,
+        43,
+        13,
+        19,
+        49,
+        9,
+        33,
+        8,
+        35,
+        39,
+        41
+      ],
+      "retrieveMs": 61.55,
+      "answerMs": 6584,
+      "elapsed": 6646,
+      "usage": {
+        "input": 641,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4112
+      },
+      "answer": {
+        "owner": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 4,
+      "arm": "C",
+      "planMs": 4918,
+      "plan": {
+        "usage": {
+          "input": 191,
+          "output": 46,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3693
+        },
+        "value": [
+          "Kestrel harbor weather station sampling cadence in seconds",
+          "Kestrel harbor weather station compression format",
+          "Kestrel harbor weather station thermometer correction in tenths",
+          "Kestrel harbor weather station wind unit"
+        ]
+      },
+      "request": {
+        "query": "Kestrel harbor weather station sampling cadence in seconds",
+        "queries": [
+          "Kestrel harbor weather station compression format",
+          "Kestrel harbor weather station thermometer correction in tenths",
+          "Kestrel harbor weather station wind unit"
+        ]
+      },
+      "ids": [
+        4,
+        18,
+        28,
+        2,
+        20,
+        24,
+        34,
+        40,
+        27,
+        36,
+        52,
+        30,
+        3,
+        53,
+        1
+      ],
+      "retrieveMs": 193.95,
+      "answerMs": 6039,
+      "elapsed": 11151,
+      "usage": {
+        "input": 667,
+        "output": 61,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4184
+      },
+      "answer": {
+        "interval": {
+          "value": "29",
+          "source": "6498ba745f"
+        },
+        "codec": {
+          "value": "unknown",
+          "source": null
+        },
+        "offset": {
+          "value": "22",
+          "source": "e2ee174189"
+        },
+        "unit": {
+          "value": "mps",
+          "source": "34fbb55c48"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel valley weather station. Supply height reference, raw archive container, team signing maintenance, alert destination."
+      },
+      "ids": [
+        29,
+        25,
+        28,
+        5,
+        35,
+        24,
+        1,
+        27,
+        41,
+        31,
+        13,
+        43,
+        37,
+        26,
+        4
+      ],
+      "retrieveMs": 114.39,
+      "answerMs": 5380,
+      "elapsed": 5495,
+      "usage": {
+        "input": 667,
+        "output": 52,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4175
+      },
+      "answer": {
+        "datum": {
+          "value": "unknown",
+          "source": null
+        },
+        "bucket": {
+          "value": "unknown",
+          "source": null
+        },
+        "owner": {
+          "value": "Coral42",
+          "source": "260d394a38"
+        },
+        "channel": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 3,
+      "arm": "C",
+      "planMs": 4172,
+      "plan": {
+        "usage": {
+          "input": 182,
+          "output": 27,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3665
+        },
+        "value": [
+          "Kestrel tundra weather station raw archive container name",
+          "Kestrel tundra weather station alert destination"
+        ]
+      },
+      "request": {
+        "query": "Kestrel tundra weather station raw archive container name",
+        "queries": [
+          "Kestrel tundra weather station alert destination"
+        ]
+      },
+      "ids": [
+        39,
+        27,
+        3,
+        24,
+        33,
+        45,
+        36,
+        29,
+        28,
+        1,
+        41,
+        0,
+        25,
+        37,
+        15
+      ],
+      "retrieveMs": 169.38,
+      "answerMs": 13986,
+      "elapsed": 18328,
+      "usage": {
+        "input": 667,
+        "output": 40,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4163
+      },
+      "answer": {
+        "bucket": {
+          "value": "Pearl48",
+          "source": "d3497cc6a6"
+        },
+        "channel": {
+          "value": "Coral54",
+          "source": "a544d95acc"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel harbor weather station. Supply sampling cadence in seconds, compression format, thermometer correction in tenths, wind unit."
+      },
+      "ids": [
+        28,
+        4,
+        24,
+        27,
+        40,
+        29,
+        25,
+        3,
+        1,
+        34,
+        0,
+        26,
+        2,
+        5,
+        36
+      ],
+      "retrieveMs": 122.43,
+      "answerMs": 8047,
+      "elapsed": 8169,
+      "usage": {
+        "input": 676,
+        "output": 55,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4187
+      },
+      "answer": {
+        "interval": {
+          "value": "29",
+          "source": "6498ba745f"
+        },
+        "codec": {
+          "value": "unknown",
+          "source": null
+        },
+        "offset": {
+          "value": "22",
+          "source": "e2ee174189"
+        },
+        "unit": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 5,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel valley"
+      },
+      "ids": [
+        35,
+        11,
+        41,
+        47,
+        5,
+        17,
+        29,
+        23,
+        53,
+        31,
+        33,
+        9,
+        34,
+        8,
+        10
+      ],
+      "retrieveMs": 86.17,
+      "answerMs": 8678,
+      "elapsed": 8764,
+      "usage": {
+        "input": 648,
+        "output": 76,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4180
+      },
+      "answer": {
+        "datum": {
+          "value": "Jade49",
+          "source": "046828b824"
+        },
+        "bucket": {
+          "value": "Ivory3",
+          "source": "6a9c1749b2"
+        },
+        "owner": {
+          "value": "Coral42",
+          "source": "260d394a38"
+        },
+        "channel": {
+          "value": "Jade9",
+          "source": "e786d2cdd3"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel tundra weather station. Supply raw archive container, alert destination."
+      },
+      "ids": [
+        27,
+        3,
+        39,
+        1,
+        24,
+        36,
+        45,
+        28,
+        0,
+        29,
+        5,
+        4,
+        15,
+        25,
+        33
+      ],
+      "retrieveMs": 88.14,
+      "answerMs": 16387,
+      "elapsed": 16475,
+      "usage": {
+        "input": 666,
+        "output": 40,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4162
+      },
+      "answer": {
+        "bucket": {
+          "value": "Pearl48",
+          "source": "d3497cc6a6"
+        },
+        "channel": {
+          "value": "Coral54",
+          "source": "a544d95acc"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "arm": "C",
+      "planMs": 6885,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 51,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3695
+        },
+        "value": [
+          "Kestrel valley weather station height reference and vertical datum",
+          "Kestrel valley weather station raw data archive container",
+          "Kestrel valley weather station team signing maintenance responsibilities",
+          "Kestrel valley weather station alert destination and notification channel"
+        ]
+      },
+      "request": {
+        "query": "Kestrel valley weather station height reference and vertical datum",
+        "queries": [
+          "Kestrel valley weather station raw data archive container",
+          "Kestrel valley weather station team signing maintenance responsibilities",
+          "Kestrel valley weather station alert destination and notification channel"
+        ]
+      },
+      "ids": [
+        11,
+        29,
+        47,
+        8,
+        5,
+        35,
+        41,
+        27,
+        24,
+        25,
+        28,
+        1,
+        31,
+        3,
+        53
+      ],
+      "retrieveMs": 161.62,
+      "answerMs": 4319,
+      "elapsed": 11365,
+      "usage": {
+        "input": 661,
+        "output": 66,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4183
+      },
+      "answer": {
+        "datum": {
+          "value": "Jade49",
+          "source": "046828b824"
+        },
+        "bucket": {
+          "value": "unknown",
+          "source": null
+        },
+        "owner": {
+          "value": "Coral42",
+          "source": "260d394a38"
+        },
+        "channel": {
+          "value": "Jade9",
+          "source": "e786d2cdd3"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel harbor"
+      },
+      "ids": [
+        10,
+        34,
+        4,
+        46,
+        40,
+        28,
+        52,
+        16,
+        30,
+        22,
+        36,
+        35,
+        12,
+        38
+      ],
+      "retrieveMs": 106.57,
+      "answerMs": 15856,
+      "elapsed": 15962,
+      "usage": {
+        "input": 630,
+        "output": 67,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4153
+      },
+      "answer": {
+        "interval": {
+          "value": "29",
+          "source": "6498ba745f"
+        },
+        "codec": {
+          "value": "xz",
+          "source": "6ad9bb79aa"
+        },
+        "offset": {
+          "value": "22",
+          "source": "e2ee174189"
+        },
+        "unit": {
+          "value": "mps",
+          "source": "34fbb55c48"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel coastal"
+      },
+      "ids": [
+        30,
+        36,
+        6,
+        42,
+        12,
+        24,
+        0,
+        18,
+        48,
+        34,
+        35,
+        33,
+        39,
+        31,
+        9
+      ],
+      "retrieveMs": 65.48,
+      "answerMs": 7216,
+      "elapsed": 7282,
+      "usage": {
+        "input": 655,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4182
+      },
+      "answer": {
+        "codec": {
+          "value": "gzip",
+          "source": "ccf9a57403"
+        },
+        "offset": {
+          "value": "53",
+          "source": "dbeadf2750"
+        },
+        "days": {
+          "value": "20",
+          "source": "90e4e9d49e"
+        },
+        "unit": {
+          "value": "knots",
+          "source": "eb1da6e336"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel summit weather station. Which vendor supplies the emergency generator?"
+      },
+      "ids": [
+        43,
+        1,
+        31,
+        25,
+        5,
+        3,
+        45,
+        53,
+        27
+      ],
+      "retrieveMs": 119.59,
+      "answerMs": 4884,
+      "elapsed": 5003,
+      "usage": {
+        "input": 472,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3943
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 6,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel coastal weather station. Supply compression format, thermometer correction in tenths, raw retention in days, wind unit."
+      },
+      "ids": [
+        24,
+        28,
+        27,
+        29,
+        25,
+        26,
+        18,
+        36,
+        21,
+        30,
+        39,
+        3,
+        40,
+        35,
+        53
+      ],
+      "retrieveMs": 119.95,
+      "answerMs": 5031,
+      "elapsed": 5151,
+      "usage": {
+        "input": 684,
+        "output": 65,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4205
+      },
+      "answer": {
+        "codec": {
+          "value": "gzip",
+          "source": "ccf9a57403"
+        },
+        "offset": {
+          "value": "53",
+          "source": "dbeadf2750"
+        },
+        "days": {
+          "value": "20",
+          "source": "90e4e9d49e"
+        },
+        "unit": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "arm": "C",
+      "planMs": 4430,
+      "plan": {
+        "usage": {
+          "input": 176,
+          "output": 32,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3664
+        },
+        "value": [
+          "Folio campus library loans Supply collection desk profile requirements and workflow",
+          "Folio campus library loans Supply collection desk project decisions and implementation status"
+        ]
+      },
+      "request": {
+        "query": "Folio campus library loans Supply collection desk profile requirements and workflow",
+        "queries": [
+          "Folio campus library loans Supply collection desk project decisions and implementation status"
+        ]
+      },
+      "ids": [
+        3,
+        7,
+        49,
+        25,
+        9,
+        8,
+        51,
+        1,
+        6,
+        10,
+        27,
+        11,
+        28,
+        13,
+        37
+      ],
+      "retrieveMs": 118.37,
+      "answerMs": 5129,
+      "elapsed": 9678,
+      "usage": {
+        "input": 627,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4107
+      },
+      "answer": {
+        "desk": {
+          "value": "Plum38",
+          "source": "f54d8b1dfe"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "arm": "C",
+      "planMs": 4095,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 31,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3667
+        },
+        "value": [
+          "Kestrel summit weather station emergency generator supplier or vendor",
+          "Kestrel summit weather station emergency generator procurement records and equipment specifications"
+        ]
+      },
+      "request": {
+        "query": "Kestrel summit weather station emergency generator supplier or vendor",
+        "queries": [
+          "Kestrel summit weather station emergency generator procurement records and equipment specifications"
+        ]
+      },
+      "ids": [
+        43,
+        31,
+        1,
+        25,
+        27
+      ],
+      "retrieveMs": 123.25,
+      "answerMs": 6026,
+      "elapsed": 10243,
+      "usage": {
+        "input": 359,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3830
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio campus"
+      },
+      "ids": [
+        25,
+        7,
+        37,
+        49,
+        43,
+        1,
+        31,
+        8,
+        19,
+        13
+      ],
+      "retrieveMs": 102.59,
+      "answerMs": 4503,
+      "elapsed": 4606,
+      "usage": {
+        "input": 496,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3976
+      },
+      "answer": {
+        "desk": {
+          "value": "Plum38",
+          "source": "f54d8b1dfe"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Kestrel summit"
+      },
+      "ids": [
+        7,
+        31,
+        37,
+        1,
+        25,
+        43,
+        13,
+        19,
+        49,
+        9,
+        33,
+        8,
+        35,
+        39,
+        41
+      ],
+      "retrieveMs": 107.5,
+      "answerMs": 6239,
+      "elapsed": 6347,
+      "usage": {
+        "input": 644,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4115
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio campus library loans. Supply collection desk."
+      },
+      "ids": [
+        25,
+        7,
+        49,
+        9,
+        51,
+        8,
+        3,
+        10,
+        27,
+        28,
+        6,
+        26,
+        11,
+        13,
+        24
+      ],
+      "retrieveMs": 79.3,
+      "answerMs": 6757,
+      "elapsed": 6836,
+      "usage": {
+        "input": 620,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4100
+      },
+      "answer": {
+        "desk": {
+          "value": "Plum38",
+          "source": "f54d8b1dfe"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio downtown"
+      },
+      "ids": [
+        8,
+        26,
+        32,
+        50,
+        38,
+        44,
+        2,
+        20,
+        14
+      ],
+      "retrieveMs": 91.67,
+      "answerMs": 4008,
+      "elapsed": 4100,
+      "usage": {
+        "input": 461,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3938
+      },
+      "answer": {
+        "hold": {
+          "value": "51",
+          "source": "9df62a6c18"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "arm": "C",
+      "planMs": 16458,
+      "plan": {
+        "usage": {
+          "input": 191,
+          "output": 47,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3694
+        },
+        "value": [
+          "Kestrel coastal weather station compression format",
+          "Kestrel coastal weather station thermometer correction in tenths",
+          "Kestrel coastal weather station raw data retention in days",
+          "Kestrel coastal weather station wind unit"
+        ]
+      },
+      "request": {
+        "query": "Kestrel coastal weather station compression format",
+        "queries": [
+          "Kestrel coastal weather station thermometer correction in tenths",
+          "Kestrel coastal weather station raw data retention in days",
+          "Kestrel coastal weather station wind unit"
+        ]
+      },
+      "ids": [
+        18,
+        24,
+        36,
+        30,
+        21,
+        28,
+        40,
+        0,
+        3,
+        4,
+        27,
+        39,
+        1,
+        12,
+        53
+      ],
+      "retrieveMs": 147.21,
+      "answerMs": 10341,
+      "elapsed": 26946,
+      "usage": {
+        "input": 677,
+        "output": 65,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4198
+      },
+      "answer": {
+        "codec": {
+          "value": "gzip",
+          "source": "ccf9a57403"
+        },
+        "offset": {
+          "value": "53",
+          "source": "dbeadf2750"
+        },
+        "days": {
+          "value": "20",
+          "source": "90e4e9d49e"
+        },
+        "unit": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "arm": "C",
+      "planMs": 5472,
+      "plan": {
+        "usage": {
+          "input": 178,
+          "output": 16,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3650
+        },
+        "value": [
+          "Folio downtown library loans reservation window duration in hours"
+        ]
+      },
+      "request": {
+        "query": "Folio downtown library loans reservation window duration in hours",
+        "queries": []
+      },
+      "ids": [
+        37,
+        40,
+        38,
+        39,
+        36,
+        4,
+        41,
+        10,
+        3,
+        8,
+        2,
+        7,
+        6,
+        1,
+        9
+      ],
+      "retrieveMs": 86.67,
+      "answerMs": 11519,
+      "elapsed": 17078,
+      "usage": {
+        "input": 634,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4111
+      },
+      "answer": {
+        "hold": {
+          "value": "51",
+          "source": "9df62a6c18"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "arm": "C",
+      "planMs": 13954,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 29,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3665
+        },
+        "value": [
+          "Folio museum library loans profile maximum simultaneous loans limit",
+          "Folio museum library loans profile label template format and required fields"
+        ]
+      },
+      "request": {
+        "query": "Folio museum library loans profile maximum simultaneous loans limit",
+        "queries": [
+          "Folio museum library loans profile label template format and required fields"
+        ]
+      },
+      "ids": [
+        15,
+        27,
+        13,
+        51,
+        21,
+        9,
+        39,
+        3,
+        12,
+        45,
+        16,
+        17,
+        14,
+        43,
+        25
+      ],
+      "retrieveMs": 120.92,
+      "answerMs": 6880,
+      "elapsed": 20956,
+      "usage": {
+        "input": 641,
+        "output": 37,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4134
+      },
+      "answer": {
+        "limit": {
+          "value": "6",
+          "source": "a43cfc0136"
+        },
+        "label": {
+          "value": "Coral12",
+          "source": "8243ec944c"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio museum library loans. Supply maximum simultaneous loans, label template."
+      },
+      "ids": [
+        21,
+        15,
+        39,
+        27,
+        3,
+        13,
+        9,
+        51,
+        16,
+        12,
+        17,
+        37,
+        28,
+        36,
+        25
+      ],
+      "retrieveMs": 67.12,
+      "answerMs": 4544,
+      "elapsed": 4611,
+      "usage": {
+        "input": 642,
+        "output": 31,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4129
+      },
+      "answer": {
+        "limit": {
+          "value": "6",
+          "source": "a43cfc0136"
+        },
+        "label": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio downtown library loans. Supply reservation window in hours."
+      },
+      "ids": [
+        38,
+        40,
+        37,
+        39,
+        4,
+        10,
+        36,
+        8,
+        2,
+        3,
+        7,
+        6,
+        9,
+        41,
+        1
+      ],
+      "retrieveMs": 103.47,
+      "answerMs": 8196,
+      "elapsed": 8299,
+      "usage": {
+        "input": 634,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4111
+      },
+      "answer": {
+        "hold": {
+          "value": "51",
+          "source": "9df62a6c18"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio reserve library loans. Supply allowed extensions, lost item reviewer."
+      },
+      "ids": [
+        28,
+        52,
+        39,
+        16,
+        21,
+        27,
+        40,
+        4,
+        51,
+        3,
+        15,
+        10,
+        37,
+        36,
+        25
+      ],
+      "retrieveMs": 100.5,
+      "answerMs": 16400,
+      "elapsed": 16501,
+      "usage": {
+        "input": 639,
+        "output": 33,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4128
+      },
+      "answer": {
+        "renewals": {
+          "value": "unknown",
+          "source": null
+        },
+        "team": {
+          "value": "Jade32",
+          "source": "fafca41e4a"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio museum"
+      },
+      "ids": [
+        9,
+        27,
+        51,
+        45,
+        39,
+        33,
+        3,
+        21,
+        15,
+        26,
+        25,
+        8,
+        6,
+        10,
+        24
+      ],
+      "retrieveMs": 84.78,
+      "answerMs": 5359,
+      "elapsed": 5444,
+      "usage": {
+        "input": 627,
+        "output": 37,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4120
+      },
+      "answer": {
+        "limit": {
+          "value": "6",
+          "source": "a43cfc0136"
+        },
+        "label": {
+          "value": "Coral12",
+          "source": "8243ec944c"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio annex"
+      },
+      "ids": [
+        29,
+        11,
+        41,
+        47,
+        17,
+        5,
+        26,
+        53,
+        23,
+        35,
+        27
+      ],
+      "retrieveMs": 97.37,
+      "answerMs": 4291,
+      "elapsed": 4389,
+      "usage": {
+        "input": 531,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4057
+      },
+      "answer": {
+        "desk": {
+          "value": "Jade7",
+          "source": "50d644e996"
+        },
+        "shelf": {
+          "value": "Ash46",
+          "source": "60c3377f4d"
+        },
+        "fee": {
+          "value": "59",
+          "source": "493584a899"
+        },
+        "term": {
+          "value": "53",
+          "source": "ee2c59bebd"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio reserve"
+      },
+      "ids": [
+        28,
+        10,
+        40,
+        52,
+        4,
+        22,
+        16,
+        46,
+        34,
+        37,
+        41,
+        36,
+        6,
+        39,
+        9
+      ],
+      "retrieveMs": 82.83,
+      "answerMs": 5167,
+      "elapsed": 5250,
+      "usage": {
+        "input": 637,
+        "output": 40,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4133
+      },
+      "answer": {
+        "renewals": {
+          "value": "26",
+          "source": "2bb3a841f3"
+        },
+        "team": {
+          "value": "Jade32",
+          "source": "fafca41e4a"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio mobile library loans. Supply maximum simultaneous loans, allowed extensions, reservation window in hours, lost item reviewer."
+      },
+      "ids": [
+        36,
+        12,
+        21,
+        15,
+        39,
+        22,
+        16,
+        18,
+        37,
+        13,
+        40,
+        6,
+        38,
+        0,
+        3
+      ],
+      "retrieveMs": 223.48,
+      "answerMs": 5586,
+      "elapsed": 5809,
+      "usage": {
+        "input": 661,
+        "output": 63,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4180
+      },
+      "answer": {
+        "limit": {
+          "value": "44",
+          "source": "34f4b10771"
+        },
+        "renewals": {
+          "value": "57",
+          "source": "dac76a8717"
+        },
+        "hold": {
+          "value": "37",
+          "source": "ff1bbddb4c"
+        },
+        "team": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 12,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio annex library loans. Supply collection desk, returns shelf, late charge in cents, loan duration in days."
+      },
+      "ids": [
+        3,
+        5,
+        2,
+        33,
+        4,
+        35,
+        29,
+        1,
+        0,
+        25,
+        34,
+        39,
+        31,
+        26,
+        28
+      ],
+      "retrieveMs": 85.57,
+      "answerMs": 5630,
+      "elapsed": 5715,
+      "usage": {
+        "input": 637,
+        "output": 63,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4156
+      },
+      "answer": {
+        "desk": {
+          "value": "unknown",
+          "source": null
+        },
+        "shelf": {
+          "value": "Ash46",
+          "source": "60c3377f4d"
+        },
+        "fee": {
+          "value": "59",
+          "source": "493584a899"
+        },
+        "term": {
+          "value": "53",
+          "source": "ee2c59bebd"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "arm": "C",
+      "planMs": 4395,
+      "plan": {
+        "usage": {
+          "input": 189,
+          "output": 41,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3686
+        },
+        "value": [
+          "Folio mobile library loans maximum simultaneous loans",
+          "Folio mobile library loans allowed extensions",
+          "Folio mobile library loans reservation window in hours",
+          "Folio mobile library loans lost item reviewer"
+        ]
+      },
+      "request": {
+        "query": "Folio mobile library loans maximum simultaneous loans",
+        "queries": [
+          "Folio mobile library loans allowed extensions",
+          "Folio mobile library loans reservation window in hours",
+          "Folio mobile library loans lost item reviewer"
+        ]
+      },
+      "ids": [
+        12,
+        21,
+        36,
+        48,
+        15,
+        39,
+        51,
+        0,
+        37,
+        22,
+        6,
+        38,
+        3,
+        9,
+        18
+      ],
+      "retrieveMs": 189.72,
+      "answerMs": 4933,
+      "elapsed": 9518,
+      "usage": {
+        "input": 654,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4180
+      },
+      "answer": {
+        "limit": {
+          "value": "44",
+          "source": "34f4b10771"
+        },
+        "renewals": {
+          "value": "57",
+          "source": "dac76a8717"
+        },
+        "hold": {
+          "value": "37",
+          "source": "ff1bbddb4c"
+        },
+        "team": {
+          "value": "Plum4",
+          "source": "cfbe2f28fe"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "arm": "C",
+      "planMs": 6335,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 28,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3664
+        },
+        "value": [
+          "Folio reserve library loans profile allowed extensions and renewal limits",
+          "Folio reserve library loans profile lost item reviewer designation"
+        ]
+      },
+      "request": {
+        "query": "Folio reserve library loans profile allowed extensions and renewal limits",
+        "queries": [
+          "Folio reserve library loans profile lost item reviewer designation"
+        ]
+      },
+      "ids": [
+        21,
+        52,
+        22,
+        51,
+        16,
+        10,
+        39,
+        15,
+        40,
+        19,
+        28,
+        27,
+        18,
+        13,
+        49
+      ],
+      "retrieveMs": 112.93,
+      "answerMs": 4244,
+      "elapsed": 10692,
+      "usage": {
+        "input": 641,
+        "output": 40,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4137
+      },
+      "answer": {
+        "renewals": {
+          "value": "26",
+          "source": "2bb3a841f3"
+        },
+        "team": {
+          "value": "Jade32",
+          "source": "fafca41e4a"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "arm": "C",
+      "planMs": 4899,
+      "plan": {
+        "usage": {
+          "input": 189,
+          "output": 41,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3686
+        },
+        "value": [
+          "Folio annex library loans collection desk",
+          "Folio annex library loans returns shelf",
+          "Folio annex library loans late charge in cents",
+          "Folio annex library loans loan duration in days"
+        ]
+      },
+      "request": {
+        "query": "Folio annex library loans collection desk",
+        "queries": [
+          "Folio annex library loans returns shelf",
+          "Folio annex library loans late charge in cents",
+          "Folio annex library loans loan duration in days"
+        ]
+      },
+      "ids": [
+        11,
+        29,
+        33,
+        3,
+        25,
+        35,
+        5,
+        15,
+        41,
+        39,
+        51,
+        17,
+        37,
+        21,
+        27
+      ],
+      "retrieveMs": 115.97,
+      "answerMs": 6009,
+      "elapsed": 11024,
+      "usage": {
+        "input": 647,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4173
+      },
+      "answer": {
+        "desk": {
+          "value": "Jade7",
+          "source": "50d644e996"
+        },
+        "shelf": {
+          "value": "Ash46",
+          "source": "60c3377f4d"
+        },
+        "fee": {
+          "value": "59",
+          "source": "493584a899"
+        },
+        "term": {
+          "value": "53",
+          "source": "ee2c59bebd"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio downtown"
+      },
+      "ids": [
+        8,
+        26,
+        32,
+        50,
+        38,
+        44,
+        2,
+        20,
+        14
+      ],
+      "retrieveMs": 88.55,
+      "answerMs": 4603,
+      "elapsed": 4691,
+      "usage": {
+        "input": 463,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3934
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 13,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio mobile"
+      },
+      "ids": [
+        6,
+        24,
+        42,
+        36,
+        12,
+        48,
+        30,
+        0,
+        18
+      ],
+      "retrieveMs": 94.48,
+      "answerMs": 11372,
+      "elapsed": 11467,
+      "usage": {
+        "input": 478,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4004
+      },
+      "answer": {
+        "limit": {
+          "value": "44",
+          "source": "34f4b10771"
+        },
+        "renewals": {
+          "value": "57",
+          "source": "dac76a8717"
+        },
+        "hold": {
+          "value": "37",
+          "source": "ff1bbddb4c"
+        },
+        "team": {
+          "value": "Plum4",
+          "source": "cfbe2f28fe"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "arm": "C",
+      "planMs": 4108,
+      "plan": {
+        "usage": {
+          "input": 189,
+          "output": 41,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3686
+        },
+        "value": [
+          "Folio campus library loans returns shelf location",
+          "Folio campus library loans late charge in cents",
+          "Folio campus library loans label template",
+          "Folio campus library loans duration in days"
+        ]
+      },
+      "request": {
+        "query": "Folio campus library loans returns shelf location",
+        "queries": [
+          "Folio campus library loans late charge in cents",
+          "Folio campus library loans label template",
+          "Folio campus library loans duration in days"
+        ]
+      },
+      "ids": [
+        25,
+        31,
+        43,
+        1,
+        29,
+        33,
+        37,
+        3,
+        21,
+        39,
+        49,
+        13,
+        28,
+        27,
+        2
+      ],
+      "retrieveMs": 136.41,
+      "answerMs": 6820,
+      "elapsed": 11065,
+      "usage": {
+        "input": 648,
+        "output": 76,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4180
+      },
+      "answer": {
+        "shelf": {
+          "value": "Pearl18",
+          "source": "c7791af10a"
+        },
+        "fee": {
+          "value": "31",
+          "source": "d77c4ea044"
+        },
+        "label": {
+          "value": "Plum57",
+          "source": "33196a2d5a"
+        },
+        "term": {
+          "value": "25",
+          "source": "2e5680d8a4"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Folio campus"
+      },
+      "ids": [
+        25,
+        7,
+        37,
+        49,
+        43,
+        1,
+        31,
+        8,
+        19,
+        13
+      ],
+      "retrieveMs": 82.82,
+      "answerMs": 5445,
+      "elapsed": 5528,
+      "usage": {
+        "input": 516,
+        "output": 76,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4048
+      },
+      "answer": {
+        "shelf": {
+          "value": "Pearl18",
+          "source": "c7791af10a"
+        },
+        "fee": {
+          "value": "31",
+          "source": "d77c4ea044"
+        },
+        "label": {
+          "value": "Plum57",
+          "source": "33196a2d5a"
+        },
+        "term": {
+          "value": "25",
+          "source": "2e5680d8a4"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "arm": "C",
+      "planMs": 5728,
+      "plan": {
+        "usage": {
+          "input": 51,
+          "output": 29,
+          "cacheRead": 3584,
+          "cacheWrite": 0,
+          "totalTokens": 3664
+        },
+        "value": [
+          "Folio downtown library loans emergency generator vendor or supplier",
+          "Folio downtown library loans emergency generator procurement records and equipment schedule"
+        ]
+      },
+      "request": {
+        "query": "Folio downtown library loans emergency generator vendor or supplier",
+        "queries": [
+          "Folio downtown library loans emergency generator procurement records and equipment schedule"
+        ]
+      },
+      "ids": [],
+      "retrieveMs": 118.34,
+      "answerMs": 7209,
+      "elapsed": 13055,
+      "usage": {
+        "input": 212,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3683
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 14,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio campus library loans. Supply returns shelf, late charge in cents, label template, loan duration in days."
+      },
+      "ids": [
+        25,
+        3,
+        1,
+        31,
+        33,
+        28,
+        37,
+        4,
+        0,
+        2,
+        21,
+        27,
+        26,
+        29,
+        24
+      ],
+      "retrieveMs": 89.11,
+      "answerMs": 5151,
+      "elapsed": 5241,
+      "usage": {
+        "input": 639,
+        "output": 89,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4184
+      },
+      "answer": {
+        "shelf": {
+          "value": "Pearl18",
+          "source": "c7791af10a"
+        },
+        "fee": {
+          "value": "31",
+          "source": "d77c4ea044"
+        },
+        "label": {
+          "value": "unknown",
+          "source": null
+        },
+        "term": {
+          "value": "25",
+          "source": "2e5680d8a4"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis moss greenhouse automation. Supply power meter."
+      },
+      "ids": [
+        45,
+        42,
+        43,
+        44,
+        46,
+        3,
+        47,
+        15,
+        27,
+        5,
+        21,
+        51,
+        4,
+        9,
+        2
+      ],
+      "retrieveMs": 115.98,
+      "answerMs": 3938,
+      "elapsed": 4054,
+      "usage": {
+        "input": 709,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4189
+      },
+      "answer": {
+        "meter": {
+          "value": "Coral29",
+          "source": "6a49b5b44a"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "arm": "C",
+      "planMs": 12847,
+      "plan": {
+        "usage": {
+          "input": 177,
+          "output": 23,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3656
+        },
+        "value": [
+          "What lighting hours are specified for the citrus greenhouse automation profile in the Trellis project?"
+        ]
+      },
+      "request": {
+        "query": "What lighting hours are specified for the citrus greenhouse automation profile in the Trellis project?",
+        "queries": []
+      },
+      "ids": [
+        2,
+        14,
+        44,
+        20,
+        32,
+        50,
+        4,
+        26,
+        1,
+        16,
+        13,
+        12,
+        15,
+        38,
+        0
+      ],
+      "retrieveMs": 138.11,
+      "answerMs": 4728,
+      "elapsed": 17713,
+      "usage": {
+        "input": 696,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4172
+      },
+      "answer": {
+        "duration": {
+          "value": "16",
+          "source": "2155fa8df7"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis moss"
+      },
+      "ids": [
+        33,
+        51,
+        3,
+        15,
+        45,
+        21,
+        27,
+        9,
+        39,
+        53,
+        48,
+        23,
+        18,
+        24,
+        49
+      ],
+      "retrieveMs": 100.2,
+      "answerMs": 4376,
+      "elapsed": 4477,
+      "usage": {
+        "input": 699,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4179
+      },
+      "answer": {
+        "meter": {
+          "value": "Coral29",
+          "source": "6a49b5b44a"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Folio downtown library loans. Which vendor supplies the emergency generator?"
+      },
+      "ids": [],
+      "retrieveMs": 123.61,
+      "answerMs": 16235,
+      "elapsed": 16358,
+      "usage": {
+        "input": 212,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3683
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 16,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis citrus greenhouse automation. Supply lighting hours."
+      },
+      "ids": [
+        14,
+        2,
+        16,
+        44,
+        13,
+        4,
+        26,
+        1,
+        12,
+        20,
+        50,
+        32,
+        15,
+        17,
+        38
+      ],
+      "retrieveMs": 89.19,
+      "answerMs": 9945,
+      "elapsed": 10034,
+      "usage": {
+        "input": 690,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4166
+      },
+      "answer": {
+        "duration": {
+          "value": "16",
+          "source": "2155fa8df7"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis cactus"
+      },
+      "ids": [
+        52,
+        40,
+        34,
+        46,
+        16,
+        4,
+        22,
+        28,
+        10,
+        50,
+        49,
+        2,
+        26,
+        1,
+        44
+      ],
+      "retrieveMs": 84.58,
+      "answerMs": 5182,
+      "elapsed": 5266,
+      "usage": {
+        "input": 701,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4196
+      },
+      "answer": {
+        "alarm": {
+          "value": "43",
+          "source": "cfe48e6a85"
+        },
+        "crew": {
+          "value": "Jade49",
+          "source": "98c09775d0"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis citrus"
+      },
+      "ids": [
+        50,
+        32,
+        44,
+        14,
+        2,
+        38,
+        20,
+        26,
+        8,
+        52,
+        40,
+        49,
+        4,
+        28,
+        22
+      ],
+      "retrieveMs": 87.12,
+      "answerMs": 5629,
+      "elapsed": 5716,
+      "usage": {
+        "input": 692,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4168
+      },
+      "answer": {
+        "duration": {
+          "value": "16",
+          "source": "2155fa8df7"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis cactus greenhouse automation. Supply humidity warning threshold, responsible gardeners."
+      },
+      "ids": [
+        22,
+        20,
+        19,
+        18,
+        4,
+        21,
+        23,
+        2,
+        52,
+        1,
+        28,
+        40,
+        16,
+        10,
+        46
+      ],
+      "retrieveMs": 116.64,
+      "answerMs": 3686,
+      "elapsed": 3803,
+      "usage": {
+        "input": 712,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4207
+      },
+      "answer": {
+        "alarm": {
+          "value": "43",
+          "source": "cfe48e6a85"
+        },
+        "crew": {
+          "value": "Jade49",
+          "source": "98c09775d0"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis bamboo greenhouse automation. Supply air circulation unit, night temperature target."
+      },
+      "ids": [
+        5,
+        29,
+        2,
+        0,
+        1,
+        4,
+        3,
+        17,
+        23,
+        26,
+        24,
+        47,
+        28,
+        53,
+        41
+      ],
+      "retrieveMs": 98,
+      "answerMs": 5519,
+      "elapsed": 5617,
+      "usage": {
+        "input": 722,
+        "output": 36,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4214
+      },
+      "answer": {
+        "fan": {
+          "value": "Ash4",
+          "source": "be2be82341"
+        },
+        "temp": {
+          "value": "11",
+          "source": "ef051a10b2"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "arm": "C",
+      "planMs": 15369,
+      "plan": {
+        "usage": {
+          "input": 177,
+          "output": 20,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3653
+        },
+        "value": [
+          "Trellis project moss profile greenhouse automation supply power meter configuration and requirements"
+        ]
+      },
+      "request": {
+        "query": "Trellis project moss profile greenhouse automation supply power meter configuration and requirements",
+        "queries": []
+      },
+      "ids": [
+        45,
+        42,
+        43,
+        44,
+        3,
+        46,
+        47,
+        15,
+        27,
+        21,
+        5,
+        51,
+        33,
+        0,
+        4
+      ],
+      "retrieveMs": 122.6,
+      "answerMs": 5864,
+      "elapsed": 21356,
+      "usage": {
+        "input": 706,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4186
+      },
+      "answer": {
+        "meter": {
+          "value": "Coral29",
+          "source": "6a49b5b44a"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "arm": "C",
+      "planMs": 5102,
+      "plan": {
+        "usage": {
+          "input": 181,
+          "output": 24,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3661
+        },
+        "value": [
+          "Trellis cactus greenhouse automation humidity warning threshold",
+          "Trellis cactus greenhouse automation responsible gardeners"
+        ]
+      },
+      "request": {
+        "query": "Trellis cactus greenhouse automation humidity warning threshold",
+        "queries": [
+          "Trellis cactus greenhouse automation responsible gardeners"
+        ]
+      },
+      "ids": [
+        22,
+        4,
+        20,
+        52,
+        2,
+        1,
+        40,
+        28,
+        16,
+        0,
+        46,
+        10,
+        26,
+        5,
+        34
+      ],
+      "retrieveMs": 116.86,
+      "answerMs": 5360,
+      "elapsed": 10579,
+      "usage": {
+        "input": 714,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4209
+      },
+      "answer": {
+        "alarm": {
+          "value": "43",
+          "source": "cfe48e6a85"
+        },
+        "crew": {
+          "value": "Jade49",
+          "source": "98c09775d0"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "arm": "C",
+      "planMs": 5783,
+      "plan": {
+        "usage": {
+          "input": 182,
+          "output": 27,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3665
+        },
+        "value": [
+          "Trellis bamboo greenhouse automation supply air circulation unit specification",
+          "Trellis bamboo greenhouse automation night temperature target"
+        ]
+      },
+      "request": {
+        "query": "Trellis bamboo greenhouse automation supply air circulation unit specification",
+        "queries": [
+          "Trellis bamboo greenhouse automation night temperature target"
+        ]
+      },
+      "ids": [
+        29,
+        5,
+        0,
+        23,
+        17,
+        2,
+        47,
+        1,
+        4,
+        53,
+        35,
+        24,
+        41,
+        18,
+        11
+      ],
+      "retrieveMs": 143.53,
+      "answerMs": 6931,
+      "elapsed": 12857,
+      "usage": {
+        "input": 718,
+        "output": 36,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4210
+      },
+      "answer": {
+        "fan": {
+          "value": "Ash4",
+          "source": "be2be82341"
+        },
+        "temp": {
+          "value": "11",
+          "source": "ef051a10b2"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis orchid"
+      },
+      "ids": [
+        49,
+        37,
+        13,
+        31,
+        1,
+        25,
+        43,
+        19,
+        7,
+        50,
+        52,
+        40,
+        48,
+        24,
+        53
+      ],
+      "retrieveMs": 71.96,
+      "answerMs": 7040,
+      "elapsed": 7112,
+      "usage": {
+        "input": 702,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4228
+      },
+      "answer": {
+        "alarm": {
+          "value": "22",
+          "source": "7642f16129"
+        },
+        "fan": {
+          "value": "Pearl35",
+          "source": "e5a12403cc"
+        },
+        "meter": {
+          "value": "Plum15",
+          "source": "bc1518b14f"
+        },
+        "temp": {
+          "value": "42",
+          "source": "31ca64cb27"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis bamboo"
+      },
+      "ids": [
+        47,
+        53,
+        35,
+        17,
+        5,
+        23,
+        41,
+        29,
+        11,
+        48,
+        52,
+        51,
+        24,
+        0,
+        30
+      ],
+      "retrieveMs": 108.59,
+      "answerMs": 4238,
+      "elapsed": 4347,
+      "usage": {
+        "input": 704,
+        "output": 36,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4196
+      },
+      "answer": {
+        "fan": {
+          "value": "Ash4",
+          "source": "be2be82341"
+        },
+        "temp": {
+          "value": "11",
+          "source": "ef051a10b2"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "arm": "C",
+      "planMs": 11800,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 47,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3691
+        },
+        "value": [
+          "Trellis greenhouse automation fern profile lighting hours",
+          "Trellis greenhouse automation fern profile inspection interval in days",
+          "Trellis greenhouse automation fern profile nutrient reservoir",
+          "Trellis greenhouse automation fern profile watering circuit"
+        ]
+      },
+      "request": {
+        "query": "Trellis greenhouse automation fern profile lighting hours",
+        "queries": [
+          "Trellis greenhouse automation fern profile inspection interval in days",
+          "Trellis greenhouse automation fern profile nutrient reservoir",
+          "Trellis greenhouse automation fern profile watering circuit"
+        ]
+      },
+      "ids": [
+        0,
+        30,
+        36,
+        12,
+        24,
+        42,
+        18,
+        2,
+        48,
+        6,
+        1,
+        5,
+        4,
+        3,
+        43
+      ],
+      "retrieveMs": 127.2,
+      "answerMs": 7161,
+      "elapsed": 19089,
+      "usage": {
+        "input": 734,
+        "output": 75,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4265
+      },
+      "answer": {
+        "duration": {
+          "value": "2",
+          "source": "2aee29a7c7"
+        },
+        "interval": {
+          "value": "41",
+          "source": "c15e7c0544"
+        },
+        "tank": {
+          "value": "Jade54",
+          "source": "bccb9727f3"
+        },
+        "zone": {
+          "value": "Ivory48",
+          "source": "2069f70b82"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis fern"
+      },
+      "ids": [
+        48,
+        30,
+        12,
+        36,
+        0,
+        24,
+        18,
+        42,
+        6,
+        53,
+        5,
+        51,
+        49,
+        3,
+        52
+      ],
+      "retrieveMs": 150.42,
+      "answerMs": 8011,
+      "elapsed": 8161,
+      "usage": {
+        "input": 720,
+        "output": 75,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4251
+      },
+      "answer": {
+        "duration": {
+          "value": "2",
+          "source": "2aee29a7c7"
+        },
+        "interval": {
+          "value": "41",
+          "source": "c15e7c0544"
+        },
+        "tank": {
+          "value": "Jade54",
+          "source": "bccb9727f3"
+        },
+        "zone": {
+          "value": "Ivory48",
+          "source": "2069f70b82"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "arm": "C",
+      "planMs": 5999,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 52,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3696
+        },
+        "value": [
+          "Trellis citrus greenhouse automation inspection interval in days",
+          "Trellis citrus greenhouse automation nutrient reservoir",
+          "Trellis citrus greenhouse automation responsible gardeners",
+          "Trellis citrus greenhouse automation watering circuit"
+        ]
+      },
+      "request": {
+        "query": "Trellis citrus greenhouse automation inspection interval in days",
+        "queries": [
+          "Trellis citrus greenhouse automation nutrient reservoir",
+          "Trellis citrus greenhouse automation responsible gardeners",
+          "Trellis citrus greenhouse automation watering circuit"
+        ]
+      },
+      "ids": [
+        32,
+        38,
+        2,
+        31,
+        26,
+        8,
+        44,
+        50,
+        20,
+        14,
+        4,
+        1,
+        43,
+        22,
+        40
+      ],
+      "retrieveMs": 236.71,
+      "answerMs": 6131,
+      "elapsed": 12367,
+      "usage": {
+        "input": 711,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4238
+      },
+      "answer": {
+        "interval": {
+          "value": "55",
+          "source": "ee8608697a"
+        },
+        "tank": {
+          "value": "Plum9",
+          "source": "1b7e298bed"
+        },
+        "crew": {
+          "value": "Coral35",
+          "source": "d929dcfe91"
+        },
+        "zone": {
+          "value": "Ash3",
+          "source": "7fbc28dcce"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis citrus greenhouse automation. Supply inspection interval in days, nutrient reservoir, responsible gardeners, watering circuit."
+      },
+      "ids": [
+        32,
+        14,
+        31,
+        2,
+        34,
+        50,
+        20,
+        38,
+        44,
+        30,
+        26,
+        8,
+        35,
+        13,
+        16
+      ],
+      "retrieveMs": 80.89,
+      "answerMs": 5371,
+      "elapsed": 5452,
+      "usage": {
+        "input": 697,
+        "output": 93,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4246
+      },
+      "answer": {
+        "interval": {
+          "value": "55",
+          "source": "ee8608697a"
+        },
+        "tank": {
+          "value": "Plum9",
+          "source": "1b7e298bed"
+        },
+        "crew": {
+          "value": "Coral35",
+          "source": "d929dcfe91"
+        },
+        "zone": {
+          "value": "Ash3",
+          "source": "7fbc28dcce"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "arm": "C",
+      "planMs": 18691,
+      "plan": {
+        "usage": {
+          "input": 189,
+          "output": 44,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3689
+        },
+        "value": [
+          "Trellis orchid greenhouse automation humidity warning threshold",
+          "Trellis orchid greenhouse automation air circulation unit",
+          "Trellis orchid greenhouse automation power meter",
+          "Trellis orchid greenhouse automation night temperature target"
+        ]
+      },
+      "request": {
+        "query": "Trellis orchid greenhouse automation humidity warning threshold",
+        "queries": [
+          "Trellis orchid greenhouse automation air circulation unit",
+          "Trellis orchid greenhouse automation power meter",
+          "Trellis orchid greenhouse automation night temperature target"
+        ]
+      },
+      "ids": [
+        19,
+        25,
+        43,
+        1,
+        20,
+        42,
+        2,
+        13,
+        4,
+        0,
+        49,
+        37,
+        5,
+        7,
+        31
+      ],
+      "retrieveMs": 145.7,
+      "answerMs": 5002,
+      "elapsed": 23838,
+      "usage": {
+        "input": 725,
+        "output": 80,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4261
+      },
+      "answer": {
+        "alarm": {
+          "value": "22",
+          "source": "7642f16129"
+        },
+        "fan": {
+          "value": "Pearl35",
+          "source": "e5a12403cc"
+        },
+        "meter": {
+          "value": "Plum15",
+          "source": "bc1518b14f"
+        },
+        "temp": {
+          "value": "42",
+          "source": "31ca64cb27"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis fern greenhouse automation. Supply lighting hours, inspection interval in days, nutrient reservoir, watering circuit."
+      },
+      "ids": [
+        12,
+        0,
+        30,
+        42,
+        2,
+        24,
+        36,
+        14,
+        1,
+        13,
+        18,
+        4,
+        15,
+        6,
+        16
+      ],
+      "retrieveMs": 99.08,
+      "answerMs": 11977,
+      "elapsed": 12076,
+      "usage": {
+        "input": 723,
+        "output": 75,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4254
+      },
+      "answer": {
+        "duration": {
+          "value": "2",
+          "source": "2aee29a7c7"
+        },
+        "interval": {
+          "value": "41",
+          "source": "c15e7c0544"
+        },
+        "tank": {
+          "value": "Jade54",
+          "source": "bccb9727f3"
+        },
+        "zone": {
+          "value": "Ivory48",
+          "source": "2069f70b82"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis orchid greenhouse automation. Supply humidity warning threshold, air circulation unit, power meter, night temperature target."
+      },
+      "ids": [
+        19,
+        1,
+        20,
+        43,
+        18,
+        22,
+        2,
+        25,
+        4,
+        23,
+        0,
+        21,
+        5,
+        13,
+        3
+      ],
+      "retrieveMs": 110.07,
+      "answerMs": 7509,
+      "elapsed": 7619,
+      "usage": {
+        "input": 736,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4262
+      },
+      "answer": {
+        "alarm": {
+          "value": "22",
+          "source": "7642f16129"
+        },
+        "fan": {
+          "value": "Pearl35",
+          "source": "e5a12403cc"
+        },
+        "meter": {
+          "value": "Plum15",
+          "source": "bc1518b14f"
+        },
+        "temp": {
+          "value": "42",
+          "source": "31ca64cb27"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis moss greenhouse automation. Which vendor supplies the emergency generator?"
+      },
+      "ids": [
+        45,
+        27,
+        3,
+        39,
+        42,
+        24,
+        15,
+        51,
+        21,
+        29,
+        36,
+        43,
+        0,
+        5,
+        41
+      ],
+      "retrieveMs": 96.43,
+      "answerMs": 7316,
+      "elapsed": 7413,
+      "usage": {
+        "input": 712,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4183
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 23,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis moss"
+      },
+      "ids": [
+        33,
+        51,
+        3,
+        15,
+        45,
+        21,
+        27,
+        9,
+        39,
+        53,
+        48,
+        23,
+        18,
+        24,
+        49
+      ],
+      "retrieveMs": 90.12,
+      "answerMs": 3728,
+      "elapsed": 3818,
+      "usage": {
+        "input": 703,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4174
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 24,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt radio"
+      },
+      "ids": [
+        33,
+        45,
+        39,
+        3,
+        21,
+        51,
+        15,
+        9,
+        27,
+        4,
+        1,
+        6,
+        2,
+        5,
+        7
+      ],
+      "retrieveMs": 90.06,
+      "answerMs": 7779,
+      "elapsed": 7869,
+      "usage": {
+        "input": 628,
+        "output": 22,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4106
+      },
+      "answer": {
+        "preset": {
+          "value": "Jade53",
+          "source": "924fdd0a47"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "arm": "C",
+      "planMs": 5026,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 30,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3666
+        },
+        "value": [
+          "Trellis moss greenhouse automation emergency generator vendor or supplier",
+          "Trellis moss greenhouse automation emergency backup power generator procurement records"
+        ]
+      },
+      "request": {
+        "query": "Trellis moss greenhouse automation emergency generator vendor or supplier",
+        "queries": [
+          "Trellis moss greenhouse automation emergency backup power generator procurement records"
+        ]
+      },
+      "ids": [
+        45,
+        27,
+        3,
+        42,
+        51,
+        15,
+        39,
+        24,
+        43,
+        29
+      ],
+      "retrieveMs": 130.84,
+      "answerMs": 8988,
+      "elapsed": 14146,
+      "usage": {
+        "input": 540,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4011
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 25,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt lecture audio mastering. Supply 封面版式."
+      },
+      "ids": [
+        7,
+        11,
+        16,
+        5,
+        52,
+        6,
+        53,
+        4,
+        10,
+        12,
+        17,
+        29,
+        22,
+        28,
+        40
+      ],
+      "retrieveMs": 109.1,
+      "answerMs": 3400,
+      "elapsed": 3510,
+      "usage": {
+        "input": 625,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4102
+      },
+      "answer": {
+        "cover": {
+          "value": "Jade7",
+          "source": "279ac69e22"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "arm": "C",
+      "planMs": 6748,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 42,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3677
+        },
+        "value": [
+          "Cobalt lecture audio mastering profile 封面版式 cover layout specifications and approved template",
+          "Cobalt lecture audio mastering profile 封面版式 prior cover design decisions and user preferences"
+        ],
+        "invalid": true
+      },
+      "request": {
+        "query": "Cobalt lecture audio mastering. Supply 封面版式."
+      },
+      "ids": [
+        7,
+        11,
+        16,
+        5,
+        52,
+        6,
+        53,
+        4,
+        10,
+        12,
+        17,
+        29,
+        22,
+        28,
+        40
+      ],
+      "retrieveMs": 102.79,
+      "answerMs": 6320,
+      "elapsed": 13171,
+      "usage": {
+        "input": 625,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4102
+      },
+      "answer": {
+        "cover": {
+          "value": "Jade7",
+          "source": "279ac69e22"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt lecture"
+      },
+      "ids": [
+        34,
+        46,
+        40,
+        52,
+        4,
+        28,
+        22,
+        16,
+        10,
+        42,
+        47,
+        48,
+        43,
+        24,
+        31
+      ],
+      "retrieveMs": 93.41,
+      "answerMs": 4054,
+      "elapsed": 4148,
+      "usage": {
+        "input": 618,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4095
+      },
+      "answer": {
+        "cover": {
+          "value": "Jade7",
+          "source": "279ac69e22"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Trellis citrus"
+      },
+      "ids": [
+        50,
+        32,
+        44,
+        14,
+        2,
+        38,
+        20,
+        26,
+        8,
+        52,
+        40,
+        49,
+        4,
+        28,
+        22
+      ],
+      "retrieveMs": 75.96,
+      "answerMs": 63427,
+      "elapsed": 63503,
+      "usage": {
+        "input": 709,
+        "output": 93,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4258
+      },
+      "answer": {
+        "interval": {
+          "value": "55",
+          "source": "ee8608697a"
+        },
+        "tank": {
+          "value": "Plum9",
+          "source": "1b7e298bed"
+        },
+        "crew": {
+          "value": "Coral35",
+          "source": "d929dcfe91"
+        },
+        "zone": {
+          "value": "Ash3",
+          "source": "7fbc28dcce"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt radio audio mastering. Supply 降噪预设."
+      },
+      "ids": [
+        21,
+        15,
+        22,
+        39,
+        23,
+        18,
+        19,
+        3,
+        12,
+        5,
+        14,
+        9,
+        27,
+        13,
+        16
+      ],
+      "retrieveMs": 101.87,
+      "answerMs": 45555,
+      "elapsed": 45657,
+      "usage": {
+        "input": 620,
+        "output": 22,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4098
+      },
+      "answer": {
+        "preset": {
+          "value": "Jade53",
+          "source": "924fdd0a47"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "arm": "C",
+      "planMs": 11448,
+      "plan": {
+        "usage": {
+          "input": 182,
+          "output": 35,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3673
+        },
+        "value": [
+          "Cobalt audiobook audio mastering profile 成品目录 (finished output directory)",
+          "Cobalt audiobook audio mastering profile 采样率 (sample rate)"
+        ],
+        "invalid": true
+      },
+      "request": {
+        "query": "Cobalt audiobook audio mastering. Supply 成品目录, 采样率."
+      },
+      "ids": [
+        5,
+        0,
+        4,
+        1,
+        11,
+        2,
+        17,
+        6,
+        12,
+        3,
+        29,
+        16,
+        47,
+        15,
+        7
+      ],
+      "retrieveMs": 65.53,
+      "answerMs": 5187,
+      "elapsed": 16701,
+      "usage": {
+        "input": 639,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4134
+      },
+      "answer": {
+        "folder": {
+          "value": "Ash21",
+          "source": "c9c182a98b"
+        },
+        "rate": {
+          "value": "192",
+          "source": "4b9ad7ff62"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt podcast"
+      },
+      "ids": [
+        30,
+        42,
+        48,
+        6,
+        36,
+        12,
+        24,
+        0,
+        18,
+        47,
+        45,
+        46,
+        33,
+        43,
+        31
+      ],
+      "retrieveMs": 84.26,
+      "answerMs": 5493,
+      "elapsed": 5577,
+      "usage": {
+        "input": 627,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4121
+      },
+      "answer": {
+        "track": {
+          "value": "58",
+          "source": "eac74f968c"
+        },
+        "format": {
+          "value": "WAV",
+          "source": "7a52770b9f"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt audiobook"
+      },
+      "ids": [
+        47,
+        35,
+        53,
+        23,
+        41,
+        5,
+        11,
+        29,
+        17,
+        33,
+        31,
+        34,
+        6,
+        46,
+        30
+      ],
+      "retrieveMs": 96.21,
+      "answerMs": 4282,
+      "elapsed": 4378,
+      "usage": {
+        "input": 631,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4126
+      },
+      "answer": {
+        "folder": {
+          "value": "Ash21",
+          "source": "c9c182a98b"
+        },
+        "rate": {
+          "value": "192",
+          "source": "4b9ad7ff62"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt audiobook audio mastering. Supply 成品目录, 采样率."
+      },
+      "ids": [
+        5,
+        0,
+        4,
+        1,
+        11,
+        2,
+        17,
+        6,
+        12,
+        3,
+        29,
+        16,
+        47,
+        15,
+        7
+      ],
+      "retrieveMs": 95.79,
+      "answerMs": 4627,
+      "elapsed": 4723,
+      "usage": {
+        "input": 639,
+        "output": 51,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4146
+      },
+      "answer": {
+        "folder": {
+          "value": "Ash21",
+          "source": "c9c182a98b"
+        },
+        "rate": {
+          "value": "192",
+          "source": "4b9ad7ff62"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "arm": "C",
+      "planMs": 4318,
+      "plan": {
+        "usage": {
+          "input": 52,
+          "output": 25,
+          "cacheRead": 3584,
+          "cacheWrite": 0,
+          "totalTokens": 3661
+        },
+        "value": [
+          "Cobalt radio audio mastering noise reduction preset (降噪预设) settings and parameter values"
+        ],
+        "invalid": true
+      },
+      "request": {
+        "query": "Cobalt radio audio mastering. Supply 降噪预设."
+      },
+      "ids": [
+        21,
+        15,
+        22,
+        39,
+        23,
+        18,
+        19,
+        3,
+        12,
+        5,
+        14,
+        9,
+        27,
+        13,
+        16
+      ],
+      "retrieveMs": 101.04,
+      "answerMs": 24367,
+      "elapsed": 28786,
+      "usage": {
+        "input": 620,
+        "output": 22,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4098
+      },
+      "answer": {
+        "preset": {
+          "value": "Jade53",
+          "source": "924fdd0a47"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt trailer audio mastering. Supply 成品目录, 旁白轨道编号, 封面版式, 音频封装格式."
+      },
+      "ids": [
+        8,
+        2,
+        14,
+        6,
+        11,
+        7,
+        32,
+        26,
+        9,
+        20,
+        5,
+        38,
+        10,
+        29,
+        50
+      ],
+      "retrieveMs": 135.77,
+      "answerMs": 6584,
+      "elapsed": 6720,
+      "usage": {
+        "input": 656,
+        "output": 96,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4208
+      },
+      "answer": {
+        "folder": {
+          "value": "Jade59",
+          "source": "2fd4c6ae1d"
+        },
+        "track": {
+          "value": "13",
+          "source": "c88461daca"
+        },
+        "cover": {
+          "value": "Coral52",
+          "source": "b73079ec7e"
+        },
+        "format": {
+          "value": "AIFF",
+          "source": "f0ded176c6"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "arm": "C",
+      "planMs": 11360,
+      "plan": {
+        "usage": {
+          "input": 187,
+          "output": 47,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3690
+        },
+        "value": [
+          "Cobalt podcast audio mastering: What is the narration track number?",
+          "Cobalt podcast audio mastering: What is the audio container format?"
+        ]
+      },
+      "request": {
+        "query": "Cobalt podcast audio mastering: What is the narration track number?",
+        "queries": [
+          "Cobalt podcast audio mastering: What is the audio container format?"
+        ]
+      },
+      "ids": [
+        30,
+        6,
+        11,
+        12,
+        5,
+        0,
+        7,
+        24,
+        29,
+        17,
+        15,
+        33,
+        10,
+        31,
+        8
+      ],
+      "retrieveMs": 144.08,
+      "answerMs": 20986,
+      "elapsed": 32490,
+      "usage": {
+        "input": 641,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4135
+      },
+      "answer": {
+        "track": {
+          "value": "58",
+          "source": "eac74f968c"
+        },
+        "format": {
+          "value": "WAV",
+          "source": "7a52770b9f"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "arm": "C",
+      "planMs": 17165,
+      "plan": {
+        "usage": {
+          "input": 199,
+          "output": 42,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3697
+        },
+        "value": [
+          "Cobalt concert audio mastering noise reduction preset",
+          "Cobalt concert audio mastering opening silence duration in milliseconds",
+          "Cobalt concert audio mastering mixing lead",
+          "Cobalt concert audio mastering target loudness"
+        ]
+      },
+      "request": {
+        "query": "Cobalt concert audio mastering noise reduction preset",
+        "queries": [
+          "Cobalt concert audio mastering opening silence duration in milliseconds",
+          "Cobalt concert audio mastering mixing lead",
+          "Cobalt concert audio mastering target loudness"
+        ]
+      },
+      "ids": [
+        19,
+        36,
+        43,
+        16,
+        22,
+        40,
+        7,
+        12,
+        13,
+        1,
+        15,
+        14,
+        5,
+        6,
+        4
+      ],
+      "retrieveMs": 151.71,
+      "answerMs": 6625,
+      "elapsed": 23942,
+      "usage": {
+        "input": 651,
+        "output": 79,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4186
+      },
+      "answer": {
+        "preset": {
+          "value": "Coral39",
+          "source": "2bb40b824a"
+        },
+        "lead": {
+          "value": "unknown",
+          "source": null
+        },
+        "mixer": {
+          "value": "Plum32",
+          "source": "40e0473c85"
+        },
+        "level": {
+          "value": "-12",
+          "source": "fecddbbf0d"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt concert audio mastering. Supply 降噪预设, 片头静音毫秒数, 混音负责人, 响度目标."
+      },
+      "ids": [
+        13,
+        12,
+        16,
+        19,
+        15,
+        18,
+        22,
+        14,
+        37,
+        23,
+        1,
+        36,
+        21,
+        17,
+        41
+      ],
+      "retrieveMs": 109.8,
+      "answerMs": 4847,
+      "elapsed": 4957,
+      "usage": {
+        "input": 641,
+        "output": 65,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4162
+      },
+      "answer": {
+        "preset": {
+          "value": "Coral39",
+          "source": "2bb40b824a"
+        },
+        "lead": {
+          "value": "19",
+          "source": "d68129173c"
+        },
+        "mixer": {
+          "value": "unknown",
+          "source": null
+        },
+        "level": {
+          "value": "-12",
+          "source": "fecddbbf0d"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt podcast audio mastering. Supply 旁白轨道编号, 音频封装格式."
+      },
+      "ids": [
+        6,
+        11,
+        5,
+        0,
+        12,
+        7,
+        10,
+        8,
+        9,
+        29,
+        24,
+        30,
+        2,
+        17,
+        1
+      ],
+      "retrieveMs": 128.09,
+      "answerMs": 7916,
+      "elapsed": 8045,
+      "usage": {
+        "input": 642,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4136
+      },
+      "answer": {
+        "track": {
+          "value": "58",
+          "source": "eac74f968c"
+        },
+        "format": {
+          "value": "WAV",
+          "source": "7a52770b9f"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt concert"
+      },
+      "ids": [
+        31,
+        43,
+        49,
+        37,
+        19,
+        7,
+        1,
+        13,
+        25,
+        45,
+        46,
+        48,
+        52,
+        51,
+        42
+      ],
+      "retrieveMs": 86.75,
+      "answerMs": 4626,
+      "elapsed": 4712,
+      "usage": {
+        "input": 643,
+        "output": 73,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4172
+      },
+      "answer": {
+        "preset": {
+          "value": "Coral39",
+          "source": "2bb40b824a"
+        },
+        "lead": {
+          "value": "19",
+          "source": "d68129173c"
+        },
+        "mixer": {
+          "value": "Plum32",
+          "source": "40e0473c85"
+        },
+        "level": {
+          "value": "-12",
+          "source": "fecddbbf0d"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt trailer"
+      },
+      "ids": [
+        32,
+        20,
+        44,
+        38,
+        50,
+        14,
+        26,
+        2,
+        8,
+        45,
+        43,
+        49,
+        46,
+        48
+      ],
+      "retrieveMs": 282.5,
+      "answerMs": 12351,
+      "elapsed": 12633,
+      "usage": {
+        "input": 618,
+        "output": 74,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4148
+      },
+      "answer": {
+        "folder": {
+          "value": "Jade59",
+          "source": "2fd4c6ae1d"
+        },
+        "track": {
+          "value": "13",
+          "source": "c88461daca"
+        },
+        "cover": {
+          "value": "Coral52",
+          "source": "b73079ec7e"
+        },
+        "format": {
+          "value": "AIFF",
+          "source": "f0ded176c6"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt radio"
+      },
+      "ids": [
+        33,
+        45,
+        39,
+        3,
+        21,
+        51,
+        15,
+        9,
+        27,
+        4,
+        1,
+        6,
+        2,
+        5,
+        7
+      ],
+      "retrieveMs": 75.95,
+      "answerMs": 5592,
+      "elapsed": 5668,
+      "usage": {
+        "input": 652,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4179
+      },
+      "answer": {
+        "lead": {
+          "value": "33",
+          "source": "5bdbe2457b"
+        },
+        "mixer": {
+          "value": "Coral46",
+          "source": "0e991cbd95"
+        },
+        "rate": {
+          "value": "32",
+          "source": "212b87212f"
+        },
+        "level": {
+          "value": "-18",
+          "source": "6587d1dc51"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt lecture audio mastering. Which vendor supplies the emergency generator?"
+      },
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        1,
+        29,
+        10,
+        23,
+        12,
+        22,
+        16,
+        19,
+        46,
+        0
+      ],
+      "retrieveMs": 96.99,
+      "answerMs": 7416,
+      "elapsed": 7513,
+      "usage": {
+        "input": 626,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4097
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 30,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt radio audio mastering. Supply 片头静音毫秒数, 混音负责人, 采样率, 响度目标."
+      },
+      "ids": [
+        3,
+        5,
+        4,
+        1,
+        0,
+        15,
+        2,
+        39,
+        12,
+        16,
+        13,
+        14,
+        21,
+        9,
+        6
+      ],
+      "retrieveMs": 125.96,
+      "answerMs": 6449,
+      "elapsed": 6575,
+      "usage": {
+        "input": 657,
+        "output": 74,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4187
+      },
+      "answer": {
+        "lead": {
+          "value": "33",
+          "source": "5bdbe2457b"
+        },
+        "mixer": {
+          "value": "unknown",
+          "source": null
+        },
+        "rate": {
+          "value": "32",
+          "source": "212b87212f"
+        },
+        "level": {
+          "value": "-18",
+          "source": "6587d1dc51"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "arm": "C",
+      "planMs": 8539,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 16,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3651
+        },
+        "value": [
+          "Cobalt lecture audio mastering emergency generator vendor or supplier"
+        ]
+      },
+      "request": {
+        "query": "Cobalt lecture audio mastering emergency generator vendor or supplier",
+        "queries": []
+      },
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        29,
+        1,
+        23,
+        22,
+        46,
+        19,
+        27,
+        12,
+        28,
+        0
+      ],
+      "retrieveMs": 64.3,
+      "answerMs": 4827,
+      "elapsed": 13430,
+      "usage": {
+        "input": 626,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4097
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 30,
+      "arm": "C",
+      "planMs": 5640,
+      "plan": {
+        "usage": {
+          "input": 197,
+          "output": 61,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3714
+        },
+        "value": [
+          "Cobalt radio audio mastering 片头静音毫秒数 opening silence duration in milliseconds",
+          "Cobalt radio audio mastering 混音负责人 mixing lead",
+          "Cobalt radio audio mastering 采样率 sample rate",
+          "Cobalt radio audio mastering 响度目标 target loudness"
+        ],
+        "invalid": true
+      },
+      "request": {
+        "query": "Cobalt radio audio mastering. Supply 片头静音毫秒数, 混音负责人, 采样率, 响度目标."
+      },
+      "ids": [
+        3,
+        5,
+        4,
+        1,
+        0,
+        15,
+        2,
+        39,
+        12,
+        16,
+        13,
+        14,
+        21,
+        9,
+        6
+      ],
+      "retrieveMs": 90.33,
+      "answerMs": 6209,
+      "elapsed": 11940,
+      "usage": {
+        "input": 657,
+        "output": 63,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4176
+      },
+      "answer": {
+        "lead": {
+          "value": "33",
+          "source": "5bdbe2457b"
+        },
+        "mixer": {
+          "value": "unknown",
+          "source": null
+        },
+        "rate": {
+          "value": "32",
+          "source": "212b87212f"
+        },
+        "level": {
+          "value": "-18",
+          "source": "6587d1dc51"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "arm": "C",
+      "planMs": 19753,
+      "plan": {
+        "usage": {
+          "input": 197,
+          "output": 77,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3730
+        },
+        "value": [
+          "Cobalt trailer audio mastering final deliverables directory (成品目录)",
+          "Cobalt trailer audio mastering narration track number (旁白轨道编号)",
+          "Cobalt trailer audio mastering cover layout (封面版式)",
+          "Cobalt trailer audio mastering audio container format (音频封装格式)"
+        ],
+        "invalid": true
+      },
+      "request": {
+        "query": "Cobalt trailer audio mastering. Supply 成品目录, 旁白轨道编号, 封面版式, 音频封装格式."
+      },
+      "ids": [
+        8,
+        2,
+        14,
+        6,
+        11,
+        7,
+        32,
+        26,
+        9,
+        20,
+        5,
+        38,
+        10,
+        29,
+        50
+      ],
+      "retrieveMs": 104.32,
+      "answerMs": 5012,
+      "elapsed": 24869,
+      "usage": {
+        "input": 656,
+        "output": 74,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4186
+      },
+      "answer": {
+        "folder": {
+          "value": "Jade59",
+          "source": "2fd4c6ae1d"
+        },
+        "track": {
+          "value": "13",
+          "source": "c88461daca"
+        },
+        "cover": {
+          "value": "Coral52",
+          "source": "b73079ec7e"
+        },
+        "format": {
+          "value": "AIFF",
+          "source": "f0ded176c6"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost local"
+      },
+      "ids": [
+        47,
+        53,
+        23,
+        17,
+        41,
+        11,
+        5,
+        29,
+        35
+      ],
+      "retrieveMs": 119.3,
+      "answerMs": 4542,
+      "elapsed": 4661,
+      "usage": {
+        "input": 448,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3925
+      },
+      "answer": {
+        "platform": {
+          "value": "Pearl45",
+          "source": "0bb5340ddd"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Cobalt lecture"
+      },
+      "ids": [
+        34,
+        46,
+        40,
+        52,
+        4,
+        28,
+        22,
+        16,
+        10,
+        42,
+        47,
+        48,
+        43,
+        24,
+        31
+      ],
+      "retrieveMs": 60.95,
+      "answerMs": 9762,
+      "elapsed": 9823,
+      "usage": {
+        "input": 619,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4090
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 32,
+      "arm": "C",
+      "planMs": 8003,
+      "plan": {
+        "usage": {
+          "input": 178,
+          "output": 17,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3651
+        },
+        "value": [
+          "Waypost tourist railway timetable boarding cutoff in minutes before departure"
+        ]
+      },
+      "request": {
+        "query": "Waypost tourist railway timetable boarding cutoff in minutes before departure",
+        "queries": []
+      },
+      "ids": [
+        9,
+        10,
+        11,
+        6,
+        28,
+        8,
+        7,
+        27,
+        29,
+        25,
+        34,
+        4,
+        1,
+        24,
+        26
+      ],
+      "retrieveMs": 104.06,
+      "answerMs": 16350,
+      "elapsed": 24457,
+      "usage": {
+        "input": 624,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4101
+      },
+      "answer": {
+        "cutoff": {
+          "value": "31",
+          "source": "f3ff657e81"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "arm": "C",
+      "planMs": 3989,
+      "plan": {
+        "usage": {
+          "input": 181,
+          "output": 23,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3660
+        },
+        "value": [
+          "Waypost express railway timetable dispatch authority",
+          "Waypost express railway timetable transfer allowance in minutes"
+        ]
+      },
+      "request": {
+        "query": "Waypost express railway timetable dispatch authority",
+        "queries": [
+          "Waypost express railway timetable transfer allowance in minutes"
+        ]
+      },
+      "ids": [
+        42,
+        9,
+        31,
+        6,
+        11,
+        33,
+        30,
+        8,
+        45,
+        34,
+        1,
+        43,
+        44,
+        0,
+        3
+      ],
+      "retrieveMs": 207.27,
+      "answerMs": 15015,
+      "elapsed": 19211,
+      "usage": {
+        "input": 630,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4124
+      },
+      "answer": {
+        "team": {
+          "value": "Pearl16",
+          "source": "6dadfddce8"
+        },
+        "buffer": {
+          "value": "23",
+          "source": "b1d6631596"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "arm": "C",
+      "planMs": 12966,
+      "plan": {
+        "usage": {
+          "input": 176,
+          "output": 30,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3662
+        },
+        "value": [
+          "Waypost local railway timetable boarding platform number",
+          "Waypost local railway timetable departure station, train service, and scheduled departure time"
+        ]
+      },
+      "request": {
+        "query": "Waypost local railway timetable boarding platform number",
+        "queries": [
+          "Waypost local railway timetable departure station, train service, and scheduled departure time"
+        ]
+      },
+      "ids": [
+        1,
+        11,
+        3,
+        9,
+        31,
+        5,
+        42,
+        43,
+        2,
+        4,
+        6,
+        47,
+        34,
+        44,
+        33
+      ],
+      "retrieveMs": 159.23,
+      "answerMs": 7424,
+      "elapsed": 20549,
+      "usage": {
+        "input": 619,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4096
+      },
+      "answer": {
+        "platform": {
+          "value": "Pearl45",
+          "source": "0bb5340ddd"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost tourist"
+      },
+      "ids": [
+        52,
+        46,
+        4,
+        28,
+        16,
+        34,
+        22,
+        10,
+        40
+      ],
+      "retrieveMs": 102.32,
+      "answerMs": 7302,
+      "elapsed": 7405,
+      "usage": {
+        "input": 448,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3925
+      },
+      "answer": {
+        "cutoff": {
+          "value": "31",
+          "source": "f3ff657e81"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost express railway timetable. Supply dispatch authority, transfer allowance in minutes."
+      },
+      "ids": [
+        9,
+        6,
+        11,
+        42,
+        8,
+        10,
+        31,
+        7,
+        33,
+        30,
+        45,
+        1,
+        43,
+        34,
+        3
+      ],
+      "retrieveMs": 123.81,
+      "answerMs": 4686,
+      "elapsed": 4810,
+      "usage": {
+        "input": 629,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4123
+      },
+      "answer": {
+        "team": {
+          "value": "Pearl16",
+          "source": "6dadfddce8"
+        },
+        "buffer": {
+          "value": "23",
+          "source": "b1d6631596"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost express"
+      },
+      "ids": [
+        42,
+        48,
+        0,
+        6,
+        12,
+        30,
+        24,
+        36,
+        18,
+        45,
+        43,
+        3,
+        44,
+        47,
+        46
+      ],
+      "retrieveMs": 63.94,
+      "answerMs": 4017,
+      "elapsed": 4081,
+      "usage": {
+        "input": 623,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4117
+      },
+      "answer": {
+        "team": {
+          "value": "Pearl16",
+          "source": "6dadfddce8"
+        },
+        "buffer": {
+          "value": "23",
+          "source": "b1d6631596"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost local railway timetable. Supply boarding platform."
+      },
+      "ids": [
+        1,
+        3,
+        2,
+        5,
+        9,
+        11,
+        4,
+        33,
+        31,
+        0,
+        35,
+        6,
+        34,
+        42,
+        30
+      ],
+      "retrieveMs": 67.52,
+      "answerMs": 10102,
+      "elapsed": 10169,
+      "usage": {
+        "input": 617,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4094
+      },
+      "answer": {
+        "platform": {
+          "value": "Pearl45",
+          "source": "0bb5340ddd"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost tourist railway timetable. Supply boarding cutoff in minutes."
+      },
+      "ids": [
+        9,
+        10,
+        11,
+        6,
+        8,
+        7,
+        27,
+        4,
+        28,
+        34,
+        1,
+        31,
+        29,
+        33,
+        24
+      ],
+      "retrieveMs": 101.35,
+      "answerMs": 7469,
+      "elapsed": 7570,
+      "usage": {
+        "input": 625,
+        "output": 21,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4102
+      },
+      "answer": {
+        "cutoff": {
+          "value": "31",
+          "source": "f3ff657e81"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost commuter railway timetable. Supply luggage storage bay, ticket checkpoint."
+      },
+      "ids": [
+        31,
+        9,
+        13,
+        10,
+        1,
+        11,
+        34,
+        7,
+        49,
+        6,
+        33,
+        8,
+        43,
+        15,
+        14
+      ],
+      "retrieveMs": 119.31,
+      "answerMs": 3871,
+      "elapsed": 3990,
+      "usage": {
+        "input": 628,
+        "output": 32,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4116
+      },
+      "answer": {
+        "bay": {
+          "value": "unknown",
+          "source": null
+        },
+        "gate": {
+          "value": "Ash43",
+          "source": "d634cba7a0"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost commuter"
+      },
+      "ids": [
+        49,
+        1,
+        43,
+        13,
+        31,
+        7,
+        25,
+        19,
+        37,
+        9,
+        45,
+        3,
+        44,
+        42,
+        46
+      ],
+      "retrieveMs": 227.74,
+      "answerMs": 7756,
+      "elapsed": 7984,
+      "usage": {
+        "input": 621,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4115
+      },
+      "answer": {
+        "bay": {
+          "value": "Ivory36",
+          "source": "789986406e"
+        },
+        "gate": {
+          "value": "Ash43",
+          "source": "d634cba7a0"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost shuttle railway timetable. Supply dispatch authority, luggage storage bay, boarding platform, ticket checkpoint."
+      },
+      "ids": [
+        9,
+        33,
+        3,
+        15,
+        51,
+        45,
+        31,
+        1,
+        34,
+        27,
+        4,
+        13,
+        11,
+        2,
+        49
+      ],
+      "retrieveMs": 109.75,
+      "answerMs": 9606,
+      "elapsed": 9716,
+      "usage": {
+        "input": 636,
+        "output": 67,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4159
+      },
+      "answer": {
+        "team": {
+          "value": "Plum37",
+          "source": "c3b9889221"
+        },
+        "bay": {
+          "value": "unknown",
+          "source": null
+        },
+        "platform": {
+          "value": "Ash31",
+          "source": "03eaa4064a"
+        },
+        "gate": {
+          "value": "Pearl57",
+          "source": "d0828eabe8"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost sleeper"
+      },
+      "ids": [
+        50,
+        44,
+        38,
+        2,
+        20,
+        14,
+        26,
+        8,
+        32
+      ],
+      "retrieveMs": 96.71,
+      "answerMs": 12274,
+      "elapsed": 12370,
+      "usage": {
+        "input": 473,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4000
+      },
+      "answer": {
+        "cutoff": {
+          "value": "17",
+          "source": "46ce7ca964"
+        },
+        "route": {
+          "value": "Ash56",
+          "source": "3012cbe38d"
+        },
+        "seats": {
+          "value": "10",
+          "source": "44b48859b3"
+        },
+        "coach": {
+          "value": "Pearl4",
+          "source": "d964b67441"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost sleeper railway timetable. Supply boarding cutoff in minutes, line identifier, accessible seat count, bicycle carriage."
+      },
+      "ids": [
+        8,
+        9,
+        50,
+        11,
+        6,
+        44,
+        32,
+        2,
+        10,
+        1,
+        31,
+        33,
+        51,
+        3,
+        26
+      ],
+      "retrieveMs": 242.33,
+      "answerMs": 4740,
+      "elapsed": 4983,
+      "usage": {
+        "input": 639,
+        "output": 65,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4160
+      },
+      "answer": {
+        "cutoff": {
+          "value": "17",
+          "source": "46ce7ca964"
+        },
+        "route": {
+          "value": "Ash56",
+          "source": "3012cbe38d"
+        },
+        "seats": {
+          "value": "10",
+          "source": "44b48859b3"
+        },
+        "coach": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 35,
+      "arm": "C",
+      "planMs": 6153,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 26,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3662
+        },
+        "value": [
+          "Waypost commuter railway timetable profile luggage storage bay requirements",
+          "Waypost commuter railway timetable profile ticket checkpoint requirements"
+        ]
+      },
+      "request": {
+        "query": "Waypost commuter railway timetable profile luggage storage bay requirements",
+        "queries": [
+          "Waypost commuter railway timetable profile ticket checkpoint requirements"
+        ]
+      },
+      "ids": [
+        9,
+        31,
+        11,
+        13,
+        7,
+        10,
+        6,
+        8,
+        1,
+        49,
+        34,
+        25,
+        37,
+        43,
+        39
+      ],
+      "retrieveMs": 119.36,
+      "answerMs": 4507,
+      "elapsed": 10779,
+      "usage": {
+        "input": 626,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4120
+      },
+      "answer": {
+        "bay": {
+          "value": "Ivory36",
+          "source": "789986406e"
+        },
+        "gate": {
+          "value": "Ash43",
+          "source": "d634cba7a0"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "arm": "C",
+      "planMs": 10460,
+      "plan": {
+        "usage": {
+          "input": 186,
+          "output": 52,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3694
+        },
+        "value": [
+          "Waypost shuttle railway timetable dispatch authority",
+          "Waypost shuttle railway timetable luggage storage bay",
+          "Waypost shuttle railway timetable boarding platform",
+          "Waypost shuttle railway timetable ticket checkpoint"
+        ]
+      },
+      "request": {
+        "query": "Waypost shuttle railway timetable dispatch authority",
+        "queries": [
+          "Waypost shuttle railway timetable luggage storage bay",
+          "Waypost shuttle railway timetable boarding platform",
+          "Waypost shuttle railway timetable ticket checkpoint"
+        ]
+      },
+      "ids": [
+        9,
+        3,
+        33,
+        39,
+        45,
+        51,
+        31,
+        27,
+        15,
+        34,
+        1,
+        11,
+        8,
+        49,
+        44
+      ],
+      "retrieveMs": 189.86,
+      "answerMs": 6109,
+      "elapsed": 16759,
+      "usage": {
+        "input": 636,
+        "output": 73,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4165
+      },
+      "answer": {
+        "team": {
+          "value": "Plum37",
+          "source": "c3b9889221"
+        },
+        "bay": {
+          "value": "Ash50",
+          "source": "e62caaf235"
+        },
+        "platform": {
+          "value": "Ash31",
+          "source": "03eaa4064a"
+        },
+        "gate": {
+          "value": "Pearl57",
+          "source": "d0828eabe8"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "arm": "C",
+      "planMs": 16611,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 40,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3684
+        },
+        "value": [
+          "Waypost sleeper railway timetable boarding cutoff in minutes",
+          "Waypost sleeper railway timetable line identifier",
+          "Waypost sleeper railway timetable accessible seat count",
+          "Waypost sleeper railway timetable bicycle carriage"
+        ]
+      },
+      "request": {
+        "query": "Waypost sleeper railway timetable boarding cutoff in minutes",
+        "queries": [
+          "Waypost sleeper railway timetable line identifier",
+          "Waypost sleeper railway timetable accessible seat count",
+          "Waypost sleeper railway timetable bicycle carriage"
+        ]
+      },
+      "ids": [
+        8,
+        44,
+        9,
+        42,
+        50,
+        20,
+        32,
+        11,
+        6,
+        31,
+        2,
+        10,
+        33,
+        26,
+        7
+      ],
+      "retrieveMs": 146.35,
+      "answerMs": 5935,
+      "elapsed": 22693,
+      "usage": {
+        "input": 635,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4162
+      },
+      "answer": {
+        "cutoff": {
+          "value": "17",
+          "source": "46ce7ca964"
+        },
+        "route": {
+          "value": "Ash56",
+          "source": "3012cbe38d"
+        },
+        "seats": {
+          "value": "10",
+          "source": "44b48859b3"
+        },
+        "coach": {
+          "value": "Pearl4",
+          "source": "d964b67441"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost shuttle"
+      },
+      "ids": [
+        51,
+        3,
+        9,
+        45,
+        39,
+        33,
+        21,
+        27,
+        15,
+        49,
+        48,
+        50,
+        44,
+        31,
+        52
+      ],
+      "retrieveMs": 203.53,
+      "answerMs": 16315,
+      "elapsed": 16519,
+      "usage": {
+        "input": 623,
+        "output": 73,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4152
+      },
+      "answer": {
+        "team": {
+          "value": "Plum37",
+          "source": "c3b9889221"
+        },
+        "bay": {
+          "value": "Ash50",
+          "source": "e62caaf235"
+        },
+        "platform": {
+          "value": "Ash31",
+          "source": "03eaa4064a"
+        },
+        "gate": {
+          "value": "Pearl57",
+          "source": "d0828eabe8"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost local"
+      },
+      "ids": [
+        47,
+        53,
+        23,
+        17,
+        41,
+        11,
+        5,
+        29,
+        35
+      ],
+      "retrieveMs": 82.57,
+      "answerMs": 5441,
+      "elapsed": 5523,
+      "usage": {
+        "input": 452,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3923
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 38,
+      "arm": "C",
+      "planMs": 10231,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 41,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3685
+        },
+        "value": [
+          "Waypost tourist railway timetable line identifier",
+          "Waypost tourist railway timetable accessible seat count",
+          "Waypost tourist railway timetable transfer allowance in minutes",
+          "Waypost tourist railway timetable bicycle carriage policy"
+        ]
+      },
+      "request": {
+        "query": "Waypost tourist railway timetable line identifier",
+        "queries": [
+          "Waypost tourist railway timetable accessible seat count",
+          "Waypost tourist railway timetable transfer allowance in minutes",
+          "Waypost tourist railway timetable bicycle carriage policy"
+        ]
+      },
+      "ids": [
+        46,
+        34,
+        10,
+        42,
+        9,
+        31,
+        11,
+        6,
+        1,
+        33,
+        30,
+        8,
+        7,
+        49,
+        43
+      ],
+      "retrieveMs": 154.24,
+      "answerMs": 15340,
+      "elapsed": 25726,
+      "usage": {
+        "input": 637,
+        "output": 59,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4152
+      },
+      "answer": {
+        "route": {
+          "value": "Pearl11",
+          "source": "b874726fa0"
+        },
+        "seats": {
+          "value": "unknown",
+          "source": null
+        },
+        "buffer": {
+          "value": "51",
+          "source": "336e31e1dc"
+        },
+        "coach": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 40,
+      "arm": "C",
+      "planMs": 2624,
+      "plan": {
+        "usage": {
+          "input": 177,
+          "output": 14,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3647
+        },
+        "value": [
+          "Lumen calendar print shop surface finish code"
+        ]
+      },
+      "request": {
+        "query": "Lumen calendar print shop surface finish code",
+        "queries": []
+      },
+      "ids": [
+        35,
+        5,
+        30,
+        32,
+        0,
+        3,
+        1,
+        4,
+        31,
+        34,
+        23,
+        33,
+        11,
+        2,
+        50
+      ],
+      "retrieveMs": 134.89,
+      "answerMs": 6780,
+      "elapsed": 9539,
+      "usage": {
+        "input": 614,
+        "output": 22,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4092
+      },
+      "answer": {
+        "finish": {
+          "value": "Coral9",
+          "source": "9e15db191d"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen calendar print shop. Supply surface finish code."
+      },
+      "ids": [
+        5,
+        3,
+        35,
+        0,
+        1,
+        4,
+        23,
+        2,
+        32,
+        30,
+        18,
+        11,
+        50,
+        26,
+        20
+      ],
+      "retrieveMs": 83.79,
+      "answerMs": 4407,
+      "elapsed": 4490,
+      "usage": {
+        "input": 621,
+        "output": 22,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4099
+      },
+      "answer": {
+        "finish": {
+          "value": "Coral9",
+          "source": "9e15db191d"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost tourist"
+      },
+      "ids": [
+        52,
+        46,
+        4,
+        28,
+        16,
+        34,
+        22,
+        10,
+        40
+      ],
+      "retrieveMs": 45.95,
+      "answerMs": 11702,
+      "elapsed": 11748,
+      "usage": {
+        "input": 464,
+        "output": 70,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3990
+      },
+      "answer": {
+        "route": {
+          "value": "Pearl11",
+          "source": "b874726fa0"
+        },
+        "seats": {
+          "value": "24",
+          "source": "576318357c"
+        },
+        "buffer": {
+          "value": "51",
+          "source": "336e31e1dc"
+        },
+        "coach": {
+          "value": "Ivory18",
+          "source": "ca6d06fc83"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen calendar"
+      },
+      "ids": [
+        41,
+        29,
+        5,
+        23,
+        53,
+        35,
+        47,
+        11,
+        51,
+        17,
+        48,
+        52,
+        26,
+        50,
+        3
+      ],
+      "retrieveMs": 242.38,
+      "answerMs": 7023,
+      "elapsed": 7266,
+      "usage": {
+        "input": 623,
+        "output": 56,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4135
+      },
+      "answer": {
+        "finish": {
+          "value": "Coral9",
+          "source": "9e15db191d"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost tourist railway timetable. Supply line identifier, accessible seat count, transfer allowance in minutes, bicycle carriage."
+      },
+      "ids": [
+        9,
+        10,
+        11,
+        34,
+        31,
+        6,
+        42,
+        8,
+        46,
+        33,
+        1,
+        7,
+        51,
+        43,
+        45
+      ],
+      "retrieveMs": 89.35,
+      "answerMs": 8068,
+      "elapsed": 8157,
+      "usage": {
+        "input": 638,
+        "output": 59,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4153
+      },
+      "answer": {
+        "route": {
+          "value": "Pearl11",
+          "source": "b874726fa0"
+        },
+        "seats": {
+          "value": "unknown",
+          "source": null
+        },
+        "buffer": {
+          "value": "51",
+          "source": "336e31e1dc"
+        },
+        "coach": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 41,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen poster print shop. Supply bleed margin in mm."
+      },
+      "ids": [
+        6,
+        0,
+        8,
+        18,
+        11,
+        10,
+        9,
+        20,
+        3,
+        7,
+        2,
+        4,
+        42,
+        1,
+        44
+      ],
+      "retrieveMs": 115.29,
+      "answerMs": 3980,
+      "elapsed": 4095,
+      "usage": {
+        "input": 642,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4118
+      },
+      "answer": {
+        "bleed": {
+          "value": "40",
+          "source": "ee41af4ccd"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen poster"
+      },
+      "ids": [
+        18,
+        30,
+        48,
+        0,
+        36,
+        24,
+        6,
+        42,
+        12,
+        50,
+        20,
+        32,
+        51,
+        26,
+        8
+      ],
+      "retrieveMs": 84.92,
+      "answerMs": 14589,
+      "elapsed": 14674,
+      "usage": {
+        "input": 632,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4108
+      },
+      "answer": {
+        "bleed": {
+          "value": "40",
+          "source": "ee41af4ccd"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen catalog"
+      },
+      "ids": [
+        49,
+        19,
+        37,
+        25,
+        1,
+        7,
+        48,
+        31,
+        50,
+        51,
+        52,
+        43,
+        18,
+        13,
+        3
+      ],
+      "retrieveMs": 162.52,
+      "answerMs": 17347,
+      "elapsed": 17510,
+      "usage": {
+        "input": 498,
+        "output": 39,
+        "cacheRead": 3584,
+        "cacheWrite": 0,
+        "totalTokens": 4121
+      },
+      "answer": {
+        "tray": {
+          "value": "Ivory53",
+          "source": "da3e992230"
+        },
+        "profile": {
+          "value": "Ash1",
+          "source": "fe77af1a0e"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen catalog print shop. Supply feed tray, color profile."
+      },
+      "ids": [
+        1,
+        38,
+        3,
+        0,
+        4,
+        12,
+        14,
+        2,
+        37,
+        36,
+        5,
+        13,
+        16,
+        39,
+        40
+      ],
+      "retrieveMs": 281.08,
+      "answerMs": 4127,
+      "elapsed": 4409,
+      "usage": {
+        "input": 624,
+        "output": 39,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4119
+      },
+      "answer": {
+        "tray": {
+          "value": "Ivory53",
+          "source": "da3e992230"
+        },
+        "profile": {
+          "value": "Ash1",
+          "source": "fe77af1a0e"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "arm": "C",
+      "planMs": 3238,
+      "plan": {
+        "usage": {
+          "input": 178,
+          "output": 17,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3651
+        },
+        "value": [
+          "Lumen poster print shop profile required bleed margin in mm"
+        ]
+      },
+      "request": {
+        "query": "Lumen poster print shop profile required bleed margin in mm",
+        "queries": []
+      },
+      "ids": [
+        6,
+        8,
+        0,
+        18,
+        10,
+        11,
+        9,
+        7,
+        20,
+        3,
+        2,
+        44,
+        42,
+        1,
+        4
+      ],
+      "retrieveMs": 88.81,
+      "answerMs": 3165,
+      "elapsed": 6491,
+      "usage": {
+        "input": 642,
+        "output": 20,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4118
+      },
+      "answer": {
+        "bleed": {
+          "value": "40",
+          "source": "ee41af4ccd"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "arm": "C",
+      "planMs": 27837,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 47,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3682
+        },
+        "value": [
+          "Which vendor supplies the emergency generator for the Waypost local railway timetable project?",
+          "Waypost local railway timetable emergency generator procurement records and supplier details"
+        ]
+      },
+      "request": {
+        "query": "Which vendor supplies the emergency generator for the Waypost local railway timetable project?",
+        "queries": [
+          "Waypost local railway timetable emergency generator procurement records and supplier details"
+        ]
+      },
+      "ids": [],
+      "retrieveMs": 113.72,
+      "answerMs": 19661,
+      "elapsed": 47611,
+      "usage": {
+        "input": 212,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3683
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 43,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen postcard print shop. Supply resolution in dpi, proof count."
+      },
+      "ids": [
+        20,
+        44,
+        18,
+        2,
+        42,
+        8,
+        0,
+        46,
+        47,
+        26,
+        50,
+        19,
+        22,
+        23,
+        45
+      ],
+      "retrieveMs": 102.46,
+      "answerMs": 8402,
+      "elapsed": 8505,
+      "usage": {
+        "input": 634,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4128
+      },
+      "answer": {
+        "dpi": {
+          "value": "14",
+          "source": "44ebe3c75d"
+        },
+        "copies": {
+          "value": "21",
+          "source": "0d5cda70e3"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Waypost local railway timetable. Which vendor supplies the emergency generator?"
+      },
+      "ids": [
+        11,
+        35,
+        6,
+        31,
+        9,
+        42,
+        10,
+        8,
+        33,
+        30,
+        47
+      ],
+      "retrieveMs": 106.85,
+      "answerMs": 16782,
+      "elapsed": 16888,
+      "usage": {
+        "input": 515,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3986
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 42,
+      "arm": "C",
+      "planMs": 16872,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 48,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3683
+        },
+        "value": [
+          "What feed tray does the print shop require for the Lumen catalog?",
+          "What color profile does the print shop require for the Lumen catalog?"
+        ]
+      },
+      "request": {
+        "query": "What feed tray does the print shop require for the Lumen catalog?",
+        "queries": [
+          "What color profile does the print shop require for the Lumen catalog?"
+        ]
+      },
+      "ids": [
+        1,
+        38,
+        3,
+        0,
+        4,
+        2,
+        5,
+        19,
+        18,
+        26,
+        20,
+        50,
+        32,
+        36,
+        12
+      ],
+      "retrieveMs": 149.99,
+      "answerMs": 15483,
+      "elapsed": 32505,
+      "usage": {
+        "input": 628,
+        "output": 25,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4109
+      },
+      "answer": {
+        "tray": {
+          "value": "unknown",
+          "source": null
+        },
+        "profile": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 43,
+      "arm": "C",
+      "planMs": 4604,
+      "plan": {
+        "usage": {
+          "input": 180,
+          "output": 25,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3661
+        },
+        "value": [
+          "Lumen postcard print shop required print resolution in dpi",
+          "Lumen postcard print shop required proof count"
+        ]
+      },
+      "request": {
+        "query": "Lumen postcard print shop required print resolution in dpi",
+        "queries": [
+          "Lumen postcard print shop required proof count"
+        ]
+      },
+      "ids": [
+        44,
+        20,
+        42,
+        18,
+        2,
+        8,
+        26,
+        0,
+        50,
+        3,
+        14,
+        5,
+        4,
+        1,
+        47
+      ],
+      "retrieveMs": 267.27,
+      "answerMs": 19046,
+      "elapsed": 23917,
+      "usage": {
+        "input": 636,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4130
+      },
+      "answer": {
+        "dpi": {
+          "value": "14",
+          "source": "44ebe3c75d"
+        },
+        "copies": {
+          "value": "21",
+          "source": "0d5cda70e3"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen booklet"
+      },
+      "ids": [
+        52,
+        28,
+        22,
+        4,
+        40,
+        34,
+        18,
+        48,
+        46,
+        20,
+        16,
+        19,
+        10,
+        50,
+        21
+      ],
+      "retrieveMs": 110.48,
+      "answerMs": 3290,
+      "elapsed": 3401,
+      "usage": {
+        "input": 645,
+        "output": 68,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4169
+      },
+      "answer": {
+        "tray": {
+          "value": "Coral15",
+          "source": "b02791a738"
+        },
+        "dpi": {
+          "value": "28",
+          "source": "c4db66773b"
+        },
+        "bleed": {
+          "value": "9",
+          "source": "39959c14d4"
+        },
+        "copies": {
+          "value": "35",
+          "source": "856bd93bed"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "arm": "C",
+      "planMs": 6255,
+      "plan": {
+        "usage": {
+          "input": 187,
+          "output": 39,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3682
+        },
+        "value": [
+          "Lumen invitation print shop surface finish code",
+          "Lumen invitation print shop quality reviewer",
+          "Lumen invitation print shop paper stock code",
+          "Lumen invitation print shop printer identifier"
+        ]
+      },
+      "request": {
+        "query": "Lumen invitation print shop surface finish code",
+        "queries": [
+          "Lumen invitation print shop quality reviewer",
+          "Lumen invitation print shop paper stock code",
+          "Lumen invitation print shop printer identifier"
+        ]
+      },
+      "ids": [
+        33,
+        21,
+        3,
+        18,
+        4,
+        0,
+        1,
+        51,
+        2,
+        20,
+        50,
+        5,
+        26,
+        9,
+        32
+      ],
+      "retrieveMs": 272.79,
+      "answerMs": 8715,
+      "elapsed": 15243,
+      "usage": {
+        "input": 644,
+        "output": 68,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4168
+      },
+      "answer": {
+        "finish": {
+          "value": "Plum54",
+          "source": "2065d983f2"
+        },
+        "inspector": {
+          "value": "Pearl34",
+          "source": "c049ac4a5a"
+        },
+        "paper": {
+          "value": "Ash48",
+          "source": "63016807ed"
+        },
+        "press": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 44,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen invitation"
+      },
+      "ids": [
+        51,
+        27,
+        21,
+        33,
+        3,
+        45,
+        39,
+        9,
+        18,
+        15,
+        52,
+        48,
+        50,
+        20,
+        23
+      ],
+      "retrieveMs": 81.48,
+      "answerMs": 6932,
+      "elapsed": 7013,
+      "usage": {
+        "input": 644,
+        "output": 76,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4176
+      },
+      "answer": {
+        "finish": {
+          "value": "Plum54",
+          "source": "2065d983f2"
+        },
+        "inspector": {
+          "value": "Pearl34",
+          "source": "c049ac4a5a"
+        },
+        "paper": {
+          "value": "Ash48",
+          "source": "63016807ed"
+        },
+        "press": {
+          "value": "Ivory41",
+          "source": "95d3d49baf"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen invitation print shop. Supply surface finish code, quality reviewer, paper stock code, printer identifier."
+      },
+      "ids": [
+        3,
+        1,
+        0,
+        18,
+        4,
+        20,
+        2,
+        51,
+        50,
+        21,
+        32,
+        5,
+        22,
+        52,
+        48
+      ],
+      "retrieveMs": 103.11,
+      "answerMs": 7284,
+      "elapsed": 7387,
+      "usage": {
+        "input": 641,
+        "output": 60,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4157
+      },
+      "answer": {
+        "finish": {
+          "value": "unknown",
+          "source": null
+        },
+        "inspector": {
+          "value": "Pearl34",
+          "source": "c049ac4a5a"
+        },
+        "paper": {
+          "value": "Ash48",
+          "source": "63016807ed"
+        },
+        "press": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 45,
+      "arm": "C",
+      "planMs": 16789,
+      "plan": {
+        "usage": {
+          "input": 188,
+          "output": 46,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3690
+        },
+        "value": [
+          "Lumen booklet print shop profile feed tray setting",
+          "Lumen booklet print shop profile print resolution in dpi",
+          "Lumen booklet print shop profile bleed margin in mm",
+          "Lumen booklet print shop profile proof count"
+        ]
+      },
+      "request": {
+        "query": "Lumen booklet print shop profile feed tray setting",
+        "queries": [
+          "Lumen booklet print shop profile print resolution in dpi",
+          "Lumen booklet print shop profile bleed margin in mm",
+          "Lumen booklet print shop profile proof count"
+        ]
+      },
+      "ids": [
+        38,
+        46,
+        10,
+        22,
+        36,
+        44,
+        8,
+        20,
+        4,
+        0,
+        3,
+        18,
+        1,
+        5,
+        2
+      ],
+      "retrieveMs": 147.72,
+      "answerMs": 4871,
+      "elapsed": 21808,
+      "usage": {
+        "input": 648,
+        "output": 61,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4165
+      },
+      "answer": {
+        "tray": {
+          "value": "unknown",
+          "source": null
+        },
+        "dpi": {
+          "value": "28",
+          "source": "c4db66773b"
+        },
+        "bleed": {
+          "value": "9",
+          "source": "39959c14d4"
+        },
+        "copies": {
+          "value": "35",
+          "source": "856bd93bed"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "arm": "C",
+      "planMs": 11128,
+      "plan": {
+        "usage": {
+          "input": 186,
+          "output": 52,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3694
+        },
+        "value": [
+          "Lumen calendar print shop quality reviewer",
+          "Lumen calendar print shop paper stock code",
+          "Lumen calendar print shop color profile",
+          "Lumen calendar print shop printer identifier"
+        ]
+      },
+      "request": {
+        "query": "Lumen calendar print shop quality reviewer",
+        "queries": [
+          "Lumen calendar print shop paper stock code",
+          "Lumen calendar print shop color profile",
+          "Lumen calendar print shop printer identifier"
+        ]
+      },
+      "ids": [
+        23,
+        5,
+        4,
+        12,
+        3,
+        0,
+        1,
+        2,
+        26,
+        41,
+        18,
+        50,
+        47,
+        20,
+        14
+      ],
+      "retrieveMs": 146.67,
+      "answerMs": 5079,
+      "elapsed": 16354,
+      "usage": {
+        "input": 640,
+        "output": 54,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4150
+      },
+      "answer": {
+        "inspector": {
+          "value": "unknown",
+          "source": null
+        },
+        "paper": {
+          "value": "Pearl3",
+          "source": "4527f40cd2"
+        },
+        "profile": {
+          "value": "unknown",
+          "source": null
+        },
+        "press": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 43,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen postcard"
+      },
+      "ids": [
+        26,
+        50,
+        38,
+        32,
+        20,
+        44,
+        2,
+        8,
+        14,
+        18,
+        0,
+        48,
+        3,
+        24,
+        51
+      ],
+      "retrieveMs": 99.29,
+      "answerMs": 32999,
+      "elapsed": 33099,
+      "usage": {
+        "input": 632,
+        "output": 38,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4126
+      },
+      "answer": {
+        "dpi": {
+          "value": "14",
+          "source": "44ebe3c75d"
+        },
+        "copies": {
+          "value": "21",
+          "source": "0d5cda70e3"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen calendar print shop. Supply quality reviewer, paper stock code, color profile, printer identifier."
+      },
+      "ids": [
+        5,
+        1,
+        4,
+        0,
+        3,
+        2,
+        23,
+        18,
+        20,
+        50,
+        22,
+        19,
+        14,
+        12,
+        17
+      ],
+      "retrieveMs": 98.2,
+      "answerMs": 4988,
+      "elapsed": 5086,
+      "usage": {
+        "input": 640,
+        "output": 62,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4158
+      },
+      "answer": {
+        "inspector": {
+          "value": "unknown",
+          "source": null
+        },
+        "paper": {
+          "value": "Pearl3",
+          "source": "4527f40cd2"
+        },
+        "profile": {
+          "value": "Ivory29",
+          "source": "416eb88c3a"
+        },
+        "press": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 45,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen booklet print shop. Supply feed tray, resolution in dpi, bleed margin in mm, proof count."
+      },
+      "ids": [
+        22,
+        20,
+        18,
+        4,
+        23,
+        19,
+        46,
+        44,
+        21,
+        1,
+        2,
+        0,
+        3,
+        8,
+        47
+      ],
+      "retrieveMs": 105.2,
+      "answerMs": 14916,
+      "elapsed": 15021,
+      "usage": {
+        "input": 646,
+        "output": 55,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4157
+      },
+      "answer": {
+        "tray": {
+          "value": "unknown",
+          "source": null
+        },
+        "dpi": {
+          "value": "28",
+          "source": "c4db66773b"
+        },
+        "bleed": {
+          "value": "unknown",
+          "source": null
+        },
+        "copies": {
+          "value": "35",
+          "source": "856bd93bed"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "arm": "B",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen poster print shop. Which vendor supplies the emergency generator?"
+      },
+      "ids": [
+        0,
+        18,
+        3,
+        2,
+        48,
+        5
+      ],
+      "retrieveMs": 65.86,
+      "answerMs": 6375,
+      "elapsed": 6440,
+      "usage": {
+        "input": 378,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3849
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 47,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen poster"
+      },
+      "ids": [
+        18,
+        30,
+        48,
+        0,
+        36,
+        24,
+        6,
+        42,
+        12,
+        50,
+        20,
+        32,
+        51,
+        26,
+        8
+      ],
+      "retrieveMs": 82.77,
+      "answerMs": 15128,
+      "elapsed": 15211,
+      "usage": {
+        "input": 633,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4104
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    },
+    {
+      "id": 46,
+      "arm": "A",
+      "planMs": 0,
+      "request": {
+        "query": "Lumen calendar"
+      },
+      "ids": [
+        41,
+        29,
+        5,
+        23,
+        53,
+        35,
+        47,
+        11,
+        51,
+        17,
+        48,
+        52,
+        26,
+        50,
+        3
+      ],
+      "retrieveMs": 92.66,
+      "answerMs": 19830,
+      "elapsed": 19923,
+      "usage": {
+        "input": 639,
+        "output": 77,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4172
+      },
+      "answer": {
+        "inspector": {
+          "value": "Ivory48",
+          "source": "daf3b362a9"
+        },
+        "paper": {
+          "value": "Pearl3",
+          "source": "4527f40cd2"
+        },
+        "profile": {
+          "value": "Ivory29",
+          "source": "416eb88c3a"
+        },
+        "press": {
+          "value": "Ash55",
+          "source": "a5ed5f1307"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "arm": "C",
+      "planMs": 7822,
+      "plan": {
+        "usage": {
+          "input": 179,
+          "output": 16,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "totalTokens": 3651
+        },
+        "value": [
+          "Lumen poster print shop emergency generator supplier or vendor"
+        ]
+      },
+      "request": {
+        "query": "Lumen poster print shop emergency generator supplier or vendor",
+        "queries": []
+      },
+      "ids": [
+        0,
+        3,
+        2,
+        18
+      ],
+      "retrieveMs": 101.85,
+      "answerMs": 4771,
+      "elapsed": 12696,
+      "usage": {
+        "input": 321,
+        "output": 15,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 3792
+      },
+      "answer": {
+        "vendor": {
+          "value": "unknown",
+          "source": null
+        }
+      }
+    }
+  ],
+  "buildMs": 10725,
+  "summary": {
+    "scores": {
+      "A": {
+        "failed": [
+          1
+        ],
+        "errors": [],
+        "invalidPlans": 0,
+        "success": 47,
+        "multi": 30,
+        "four": 18,
+        "single": 11,
+        "reject": 6,
+        "fields": 114,
+        "correct": 113,
+        "critical": 48,
+        "criticalCorrect": 47,
+        "needed": 108,
+        "hits": 108,
+        "complete": 42,
+        "cited": 107,
+        "elapsed50": 5716,
+        "elapsed95": 19923,
+        "retrieveMs50": 88.55,
+        "retrieveMs95": 227.74,
+        "answerMs50": 5629,
+        "answerMs95": 19830,
+        "planMs50": 0,
+        "planMs95": 0,
+        "answerTokens": 197293,
+        "planTokens": 0,
+        "tokens": 197293,
+        "cacheRead": 166016,
+        "returned": 656
+      },
+      "B": {
+        "failed": [
+          1,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          28,
+          30,
+          35,
+          36,
+          37,
+          38,
+          44,
+          45,
+          46
+        ],
+        "errors": [],
+        "invalidPlans": 0,
+        "success": 30,
+        "multi": 13,
+        "four": 4,
+        "single": 11,
+        "reject": 6,
+        "fields": 114,
+        "correct": 89,
+        "critical": 48,
+        "criticalCorrect": 34,
+        "needed": 108,
+        "hits": 84,
+        "complete": 25,
+        "cited": 83,
+        "elapsed50": 6575,
+        "elapsed95": 16501,
+        "retrieveMs50": 103.47,
+        "retrieveMs95": 223.48,
+        "answerMs50": 6449,
+        "answerMs95": 16400,
+        "planMs50": 0,
+        "planMs95": 0,
+        "answerTokens": 198279,
+        "planTokens": 0,
+        "tokens": 198279,
+        "cacheRead": 165888,
+        "returned": 686
+      },
+      "C": {
+        "failed": [
+          1,
+          4,
+          5,
+          6,
+          28,
+          30,
+          38,
+          42,
+          44,
+          45,
+          46
+        ],
+        "errors": [],
+        "invalidPlans": 5,
+        "success": 37,
+        "multi": 20,
+        "four": 9,
+        "single": 11,
+        "reject": 6,
+        "fields": 114,
+        "correct": 99,
+        "critical": 48,
+        "criticalCorrect": 44,
+        "needed": 108,
+        "hits": 94,
+        "complete": 32,
+        "cited": 93,
+        "elapsed50": 16354,
+        "elapsed95": 32490,
+        "retrieveMs50": 130.84,
+        "retrieveMs95": 267.27,
+        "answerMs50": 6209,
+        "answerMs95": 19661,
+        "planMs50": 6748,
+        "planMs95": 18691,
+        "answerTokens": 197692,
+        "planTokens": 176389,
+        "tokens": 374081,
+        "cacheRead": 332032,
+        "returned": 664
+      }
+    },
+    "baseline": "A",
+    "paired": {
+      "A": {
+        "wins": [],
+        "losses": [
+          4,
+          5,
+          6,
+          28,
+          30,
+          38,
+          42,
+          44,
+          45,
+          46
+        ]
+      },
+      "B": {
+        "wins": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          35,
+          36,
+          37
+        ],
+        "losses": [
+          42
+        ]
+      }
+    },
+    "gates": {
+      "multi": false,
+      "recall": false,
+      "critical": false,
+      "single": true,
+      "reject": true,
+      "tokens": false,
+      "latency": false,
+      "valid": false
+    },
+    "adopt": false
+  }
+}

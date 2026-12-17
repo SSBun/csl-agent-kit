@@ -1,0 +1,86 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-final-e2e",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "d23e0a15870e4f08ae75fd2bea5eb6ab9722b34a968fd9ee5718df205158c58e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "782969dd29dcc249c7e998392ffb8141ac299d7bca00f027fefe56056d979f3b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-audit.js",
+      "sha256": "037adf2f47b42974347637c39a6670635db9eebfbe9ed550408a747e52520cf5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-audit.json",
+      "sha256": "6c35baea0fb63c29ed486065d31a5f545eb1cde731b9ace809f0e0d78e947667",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-design.json",
+      "sha256": "eaa5c5487a95ac13b5eac75ffe86e4e18dfa3daac6b0749e33a2dd3f3ae58b21",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-dev.jsonl",
+      "sha256": "465fe1e5db669e3b13f10d0cf59b071caec1c15eb2fee63b91d62299ac67e68b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-lock.json",
+      "sha256": "4dcc9f4485392443f75e697cd9908dc2ac6783a5b7ba062dac74d1cb63376757",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-results.jsonl",
+      "sha256": "421c22afce1824356e5ed6b5ab12670e9492e2f8327bc077cf0d7a18d886af9e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e-score.json",
+      "sha256": "6fe9f0eec5151903005c27dc5b634d4243820b832e3192573b93b0ef9afa4655",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/final-e2e.js",
+      "sha256": "7773fd360cb1800f7ac62d2f7ee1d8cca84cc6d88e69f418bc6d3afc5adad3b2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

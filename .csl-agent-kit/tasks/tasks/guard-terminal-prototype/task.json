@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-terminal-prototype",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 原生终端浮层原型",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 Pi 内提供可打开的全英文 Guard 终端原型，包含固定顶部状态及配置、彩色分组、独立消息滚动和输入区，使用示例数据供真实终端评审，不接入实际 Guard。"
+    }
+  ],
+  "scope": "交付独立 Pi 终端设计原型，沿用已确认 HTML 的信息结构，并适配字符网格；全英文，示例状态和配置，不接入实际 Guard，不修改其连接与控制逻辑。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-terminal-prototype.md",
+    "sha256": "e28837191ecd429bb203d01d26bf6b2d4da61340cb23cdc9d253d3f4fca4d1d2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 13:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 通过独立预览命令加载原生浮层。\n2. 用当前 Pi SDK 核对固定顶部、交互、模式与尺寸边界。\n3. 保存可复核证据和打开方式，完成原型交付。",
+    "result": "- T1: 当前 Pi 1.9.0 实际 InteractiveMode 成功加载 /guard-preview；固定顶部状态及配置、彩色分组、独立分页、消息输入、配置更新、视图切换、全屏鼠标及普通模式键盘均有观察证据；关闭后主会话草稿与上下文保留。全英文、无模型或真实 Guard 调用。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对当前内容哈希与交付范围；SDK 观察结果通过，宿主类型检查通过；未运行单元或项目测试；尚未在用户可见终端加载，需 /reload 后 /guard-preview。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-v2-implementation-report",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "向分层记忆设计专题归档 Memory v2 优化实施报告",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "从记忆设计专题可阅读本轮优化内容、实现原理、源码导读、实测对照和复现方法。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-v2-implementation-report.md",
+    "sha256": "3257d53c8472f910179ce8d20d34ed326d0009539d4f10b9edcad499b2c4f47d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 20:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "对照实现与基线，新增报告并登记为专题参考资源，复核引用与版本。",
+    "result": "- T1: 从专题资源回读完整实施报告，核对31处文内引用、实现摘要、统计分母与适用边界。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 专题与任务结构有效，原资源及规范摘要未变，材料链接有效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

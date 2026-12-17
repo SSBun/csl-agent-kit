@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "recover-failed-memory-batches",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "恢复失败Memory批次并清理非法旧记录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "逐一核对当前所有失败Memory后台批次，将有效批次恢复处理，清理经核实不合法的旧批次，明确未能恢复的阻塞原因"
+    },
+    {
+      "id": "t2",
+      "description": "保留有效记忆与已写入内容，不重复执行已完成批次，不删除正常Task记录或干扰活动批次"
+    }
+  ],
+  "scope": "用户要求恢复全部失败Memory后台批次，或清理不合法旧Memory批次，并确认完整目标。本次处理开始时的全局失败队列，涵盖全部工作区；不删除有效记忆、普通Task、活动批次或未核实无效的输入，不自动升级旧库。不是修改全局重试策略，也不无限重复失败批次。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/recover-failed-memory-batches.md",
+    "sha256": "aaebc52f1cbc1a7a9943c65c59d24ce2113361408e842e345e0e1b2348e2d9bb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 18:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/recover-failed-memory-batches/reviews/round-01.md",
+        "hash": "73bd75468ee40c586f70e42f9d6c1a7bfe2a6bb3c59eb5629bca53c440b13155",
+        "snapshot": "artifacts/recover-failed-memory-batches/evidence/41738bd51e9cbe85dddca55a5736f38afba3067069c5fa66b2cf045cd4d7fb82.json",
+        "digest": "41738bd51e9cbe85dddca55a5736f38afba3067069c5fa66b2cf045cd4d7fb82",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 固定最终完成凭据、接续映射及恢复操作证据，核对120个原逻辑批次。\n2. 独立只读审查恢复与清理边界，处理确认问题。\n3. 复核实际队列与凭据，记录最终验收。",
+    "result": "- T1: final-audit.json核对初始120个逻辑批次全部完成（含8个规范别名映射及12对上下文恢复凭据），无受阻记录；旧event/job各8份和1个过时登记已清理，runtime-final-check确认events/jobs均0。\n- T2: 固定输入及job hash、job/event锁、effects摘要检查与完整payload成功凭据保护已执行；未复制原会话正文备份、未改普通Task或产品源码；全局正常2次尝试/5分钟/10Agent策略保留。未逐条语义审计模型记忆合并。\n- Review gate: Passed — fresh只读Reviewer无确认finding，并直接抽样核对普通/规范/上下文完成凭据；回收40项快照机械核对通过。新出现的运行批次晚于固定120条，不属恢复遗漏；模型语义与持续状态限制保留。",
+    "verification": "- Passed: 10:54:07Z直接只读重核原120条规范映射后的完成凭据及12对上下文成功凭据，均匹配冻结清单；8对旧别名运行文件及旧登记仍不存在。40项快照和审查报告机械核对、git diff --check通过。当前服务PID5175，另有1个晚于本集合的新批次运行，无failed/exhausted、schedulerError=null、maintenanceErrors=[]。Self Assessment仍适用；未运行测试或逐条语义审计记忆。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

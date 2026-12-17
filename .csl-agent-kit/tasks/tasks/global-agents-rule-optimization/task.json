@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "global-agents-rule-optimization",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Global AGENTS Rule Optimization",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Preserve mandatory `tasks/todo.md` and `tasks/lessons.md` compliance."
+    },
+    {
+      "id": "s2",
+      "description": "Keep `### 8. Verification Before Done` unchanged."
+    },
+    {
+      "id": "s3",
+      "description": "Merge duplicate thinking, planning, task-management, and simplicity rules."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction about todo/lessons in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the updated rules with `skill-quality` and verify the final diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/global-agents-rule-optimization.md",
+    "sha256": "973870ac0f864c7ac56b37ce33755f56834a90de98e4c0f93831d6e97832857f",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Preserve mandatory `tasks/todo.md` and `tasks/lessons.md` compliance.\n- [x] Keep `### 8. Verification Before Done` unchanged.\n- [x] Merge duplicate thinking, planning, task-management, and simplicity rules.\n- [x] Record the correction about todo/lessons in `tasks/lessons.md`.\n- [x] Audit the updated rules with `skill-quality` and verify the final diff.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "task/v2",
+  "id": "proposal-task-keys",
+  "title": "Proposal 任务键盘导航与箭头",
+  "version": 11,
+  "updatedAt": "2026-12-16T08:00:21.168Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T07:57:39.348Z",
+  "scope": "Pi 任务浏览器",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "无箭头、键盘切换和任务选择"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "修正浏览器导航"
+    },
+    {
+      "id": "check",
+      "description": "核实按键与单击"
+    }
+  ],
+  "startedAt": "2026-12-16T07:57:39.392Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:57:39.463Z",
+      "result": "移除箭头，统一标签切换和任务选择滚动。",
+      "finishedAt": "2026-12-16T07:59:29.005Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:59:29.086Z",
+      "result": "Pi 默认键位模拟终端验证 Tab、左右、Ctrl+Tab、上下选择至 19/19、Enter、Esc、单击。",
+      "finishedAt": "2026-12-16T08:00:20.776Z"
+    }
+  },
+  "results": {
+    "t1": "95 列 Guard UI Tasks 无箭头，Tab 和左右键切换，向下自动显示末项，Enter 打开目标、Esc 恢复、单击跳转。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "修复上下键只滚动不选中任务，增加切换键。模拟终端原生 Tab 正常，未复现用户具体终端故障。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标为列表键盘切换与去箭头；只涉及单个浏览组件，复用现有打开返回路径；无写入且可逆；模拟终端和类型检查覆盖。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "7e58e33a65395e1e4ec2e1faa5f39627e05aefc626fe5cf0050ca01811c9ff36",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "24b9acfb11e3857665a8ea7048627bb4b7b819db7df626116d1502ae5e9fc34a",
+    "snapshot": "snapshot:proposal-task-keys:24b9acfb11e3857665a8ea7048627bb4b7b819db7df626116d1502ae5e9fc34a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对渲染标签、末项 ID 和返回位置，单击可打开。未运行测试套件或真实终端。",
+    "at": "2026-12-16T08:00:21.068Z"
+  },
+  "completedAt": "2026-12-16T08:00:21.168Z"
+}

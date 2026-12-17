@@ -1,0 +1,68 @@
+(node:93924) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A e4c15e4097ac ok 2 8372
+A c33ae30ba1fd ok 2 9896
+B 8ba90c757903 structured 2 15156
+B 85bbf9d02573 structured 2 17910
+D e4c15e4097ac structured 3 18266
+A 4665995cf0c8 ok 2 9957
+C 4e75dc46fcaf ok 5 25835
+A 8ba90c757903 ok 2 9581
+A 4661f613dd4f ok 3 23964
+C 4661f613dd4f ok 4 18031
+B 632362c5a022 Incomplete candidate review 2 14185
+D c33ae30ba1fd structured 3 16265
+A c923b36b9158 ok 3 10318
+B c923b36b9158 Incomplete candidate review 2 12955
+A 435bd289f255 ok 2 11257
+B 4e75dc46fcaf Incomplete candidate review 2 17127
+B 5acee8654a7d structured 2 17237
+B 4661f613dd4f structured 2 20567
+A 3733afc23dfb ok 3 19749
+B 4665995cf0c8 Incomplete candidate review 2 13529
+C 3733afc23dfb ok 4 16466
+A 4e75dc46fcaf ok 3 13399
+D 632362c5a022 structured 5 17345
+C d43b6052a81e ok 5 20393
+B c33ae30ba1fd structured 2 16061
+C 8ca27adc0fc6 ok 3 16184
+D 44716da7fdd8 structured 5 22608
+B 8ca27adc0fc6 Incomplete candidate review 2 15948
+A 8ca27adc0fc6 ok 3 13635
+D c923b36b9158 structured 3 19062
+C 1afa149ce3e5 ok 4 16858
+C 435bd289f255 ok 4 19122
+B 435bd289f255 structured 2 15249
+C 8ba90c757903 ok 5 18214
+D 4e75dc46fcaf structured 3 27594
+B e4c15e4097ac Incomplete candidate review 2 13131
+D 85bbf9d02573 structured 4 21797
+D 4665995cf0c8 structured 3 21628
+D 5acee8654a7d structured 4 30870
+D 435bd289f255 structured 3 17459
+D 4661f613dd4f structured 3 19584
+B 3733afc23dfb structured 2 16994
+D 8ba90c757903 structured 4 29604
+D 1afa149ce3e5 structured 4 21014
+C 4665995cf0c8 ok 4 22383
+C 5acee8654a7d ok 4 24064
+B d43b6052a81e Incomplete, malformed or stale candidate review 2 17635
+D d43b6052a81e structured 5 25914
+B 44716da7fdd8 Incomplete candidate review 2 15044
+B 1afa149ce3e5 Incomplete candidate review 2 13576
+C c33ae30ba1fd ok 3 11600
+A 5acee8654a7d ok 3 15357
+A 632362c5a022 ok 3 14494
+A 85bbf9d02573 ok 2 12217
+D 8ca27adc0fc6 structured 3 17375
+A d43b6052a81e ok 3 13105
+C 632362c5a022 ok 4 16809
+C 44716da7fdd8 ok 3 11421
+C 85bbf9d02573 ok 3 14148
+C c923b36b9158 ok 3 13565
+D 3733afc23dfb structured 3 16608
+A 1afa149ce3e5 ok 3 13058
+A 44716da7fdd8 ok 3 12675
+C e4c15e4097ac ok 3 14122

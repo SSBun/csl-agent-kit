@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "animate-plan-branches",
+  "title": "目标优先的任务面板与动态分支图",
+  "version": 7,
+  "updatedAt": "2026-12-15T15:58:06.418Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T15:53:37.907Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "view",
+      "description": "任务名、目标、执行计划顺序及分支图状态色和运行动画，保留导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-15T15:53:45.257Z",
+  "summary": "任务名下优先显示目标。Current 和 Plan 用彩色分支线与状态符号绘制计划，可见运行节点刷新动画，活动视图轮询记录。",
+  "results": {
+    "view": "严格类型检查及原生主题模拟，验证目标顺序、分支合流、状态文字与颜色、两视图动画及更新停止，双击子任务及 38 至 160 列重排。"
+  },
+  "childVersions": {},
+  "review": {
+    "grade": "R1",
+    "reason": "仅限现有只读视图的排序、主题和刷新。图路由和调度未改动，影响局限于面板生命周期，可退出恢复；模拟实际组件核对状态变化、宽度、导航和关闭清理。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "20bb21326f16ec1d96f1360a4cd4a577650fb391ab3d705d1970017ba97502c3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "d6a0608e4c259b3568a7e20f20b9cd3c42145979e268f1187fd63559467cdcac",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "32364ebf4855fc4b3375ed81b19bfa7a0f5020d9067041578983d089591c0539",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "7814171f33a93aee10bca577cc365f6b19d556726bcf90341e877c33877591ee",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e27dfef2332ab34965e0547863141eaae16f9bb864636044da0c894feaf1d5ff",
+    "snapshot": "snapshot:animate-plan-branches:e27dfef2332ab34965e0547863141eaae16f9bb864636044da0c894feaf1d5ff"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "再跑原生主题模拟，状态切换后动画停止，关闭后等待超过一次轮询无渲染请求。未运行单测或物理终端交互。",
+    "at": "2026-12-15T15:58:06.245Z"
+  },
+  "completedAt": "2026-12-15T15:58:06.418Z"
+}

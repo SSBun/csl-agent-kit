@@ -1,0 +1,231 @@
+{
+  "schema": "task/v2",
+  "id": "luna-output-ablation",
+  "title": "Luna 五组审查方法与输出消融",
+  "version": 16,
+  "updatedAt": "2026-12-16T08:36:42.289Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:22:29.076Z",
+  "scope": "隔离合成场景，真实 A–E 对照，实验性 Finding 工具",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "核对检出、误报、报告有效性、调用成本与解释限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "构造与验证五组及真值"
+    },
+    {
+      "id": "collect",
+      "description": "采集配对数据"
+    },
+    {
+      "id": "audit",
+      "description": "核对记录与分析"
+    }
+  ],
+  "startedAt": "2026-12-16T08:22:29.144Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:22:29.331Z",
+      "result": "64 个行为见证、80 次预览，已固定判分口径并验证 D 提示与生产一致。",
+      "finishedAt": "2026-12-16T08:24:20.381Z"
+    },
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:24:21.263Z",
+      "result": "80 份真实采集，77 份正常结束，3 份超时均保留。",
+      "finishedAt": "2026-12-16T08:33:21.684Z"
+    },
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:33:32.248Z",
+      "result": "核对80份输入和提示摘要及决定性文件读取，人工判分，D 三条自我否定告警，E 三次超时。",
+      "finishedAt": "2026-12-16T08:35:02.268Z"
+    }
+  },
+  "results": {
+    "bench": "64 个行为见证，五组各16份。A-D 10/10，E 8/10。配对差异、冲突及成本见 report.md。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/score.py",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/rubric.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "JSON 未观察到召回下降，D 组误报增加。只测两项目，不推断普遍优劣。",
+  "review": {
+    "grade": "R2",
+    "reason": "多组方法与交付判分需独立核对",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/bench.mjs",
+        "sha256": "5dba4190ebf79e428e49f7bc1627e92b494b7d80c0394728a13d476fcad8722b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/cases.mjs",
+        "sha256": "a70989b366da13863ae8c70fa0d3065aea9e2c909cd26cb0390a90a741207dab",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/report.md",
+        "sha256": "b23b5e20b615e45ee993b57eaf49ae5641ee1c67620f74b8f44a8352aa641fed",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/rubric.md",
+        "sha256": "584464b00d61ad8771d7fcd9047aefcd02828f2931e64b3e9a9f1f251bc31ee1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/score.py",
+        "sha256": "b3c3a0ee3d4f4928af210b0a78444c03d3c3bc4e19adeafcafd0479a4258ee22",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/scores.csv",
+        "sha256": "a7fa964afd6404190ba3510d6c88bb059dfe3b3ba724d9971d5f6e416911d4d6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00",
+    "snapshot": "snapshot:luna-output-ablation:2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+        "sha256": "b72ee9e2dccbb5c24b8f84f25f2f4f5d3635578bd62ca52bcf59b19ef918b6d7"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p10-2E.json",
+        "sha256": "90e783583f66a859e73fdba914722270efbbb6f8a9ad4fe04371b28ca038146d"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p00-1D.json",
+        "sha256": "c3ed52aed0d971f8426fcf601486dbb14516e21c8ce4e1e849cb64d174accf90"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/q00-1E.json",
+        "sha256": "0cdc319635e353fcb200b1a45308e36d684899a2af7b02b578ac05935f97af92"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p01-2E.json",
+        "sha256": "c7fbeac1acc47fa6b9a686ed11fdf634fe48c80196abb8a912135cd1d8a0f62d"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/p10-2C.json",
+        "sha256": "e7c3980255ebaf8fb63473209fe2c1471f78c85ab29bcb53b6440ed8e60b7a67"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/live.log",
+        "sha256": "357c391cddabd55886dff55b14e5f00addf48a47fa49615f0eb3d4f636229e4f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/preview.log",
+        "sha256": "4c99da797402f3e33c687fd5da5bfb9be9597594a1d8bfebc60d3721e28fb76c"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T08:36:40.908Z",
+      "kind": "review",
+      "text": "独立复核无阻塞项。已核对矛盾报告、未完成与交付差异，以及五组配对统计。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "d223b094-21ee-4f0b-a0ee-0a286e55d4dd",
+      "snapshot": "snapshot:luna-output-ablation:2c2dc53717c1c9c17fd5f06aeda6186c9c8dda5be53311e7260b88a66a23ec00",
+      "outcome": "no blocking findings",
+      "archiveHash": "cd1c536f5a69215f56aba3b6f3db4abba9d58c9dec76a32d594d54aaf175ee4b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复跑64次行为见证，通过32份正式报告解析，核对80条统计和1887832 Token。未跑项目测试。",
+    "at": "2026-12-16T08:36:41.599Z"
+  },
+  "completedAt": "2026-12-16T08:36:42.289Z"
+}

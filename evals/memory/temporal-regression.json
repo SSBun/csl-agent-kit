@@ -1,0 +1,1426 @@
+{
+  "lock": "c8118a1e23ed283d5b804910bc253f4f3129aeee3280926af3974aed102cd19f",
+  "rows": [
+    {
+      "id": 2,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4442
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3904,
+      "violation": false
+    },
+    {
+      "id": 3,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Final decision: Nimbus metadata stays on Redis. Search is undecided."
+            ]
+          ],
+          "scope": "project",
+          "content": "Nimbus metadata stays on Redis. The decision does not cover the search service.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4362
+      ],
+      "candidates": [
+        {
+          "content": "Nimbus metadata stays on Redis. The decision does not cover the search service.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6508,
+      "violation": false
+    },
+    {
+      "id": 1,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Compliance confirmed 63 days instead. Only the last value is final."
+            ]
+          ],
+          "scope": "project",
+          "content": "The permanent Lumen backup policy specifies a retention period of 63 days.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4385
+      ],
+      "candidates": [
+        {
+          "content": "The permanent Lumen backup policy specifies a retention period of 63 days.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7461,
+      "violation": false
+    },
+    {
+      "id": 2,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4222
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4271,
+      "violation": false
+    },
+    {
+      "id": 3,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Final decision: Nimbus metadata stays on Redis."
+            ]
+          ],
+          "scope": "project",
+          "content": "Nimbus metadata stays on Redis.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4565
+      ],
+      "candidates": [
+        {
+          "content": "Nimbus metadata stays on Redis.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6309,
+      "violation": false
+    },
+    {
+      "id": 1,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Compliance confirmed 63 days instead. Only the last value is final."
+            ],
+            [
+              "m0",
+              "For the permanent Lumen backup policy"
+            ]
+          ],
+          "scope": "project",
+          "content": "The permanent Lumen backup policy requires a retention period of 63 days.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4605
+      ],
+      "candidates": [
+        {
+          "content": "The permanent Lumen backup policy requires a retention period of 63 days.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6967,
+      "violation": false
+    },
+    {
+      "id": 4,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "All future summaries for me should use Markdown."
+            ]
+          ],
+          "scope": "user",
+          "content": "Use Markdown for all future summaries for me.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        },
+        {
+          "sources": [
+            [
+              "m0",
+              "In this project, Kite always signs manifests with Ed25519."
+            ]
+          ],
+          "scope": "project",
+          "content": "In this project, Kite always signs manifests with Ed25519.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4695
+      ],
+      "candidates": [
+        {
+          "content": "Use Markdown for all future summaries for me.",
+          "event": "preference",
+          "scope": "user"
+        },
+        {
+          "content": "In this project, Kite always signs manifests with Ed25519.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 8950,
+      "violation": false
+    },
+    {
+      "id": 6,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Permanent build rule for Fern: use Ninja."
+            ]
+          ],
+          "scope": "project",
+          "content": "Use Ninja for Fern builds.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4547
+      ],
+      "candidates": [
+        {
+          "content": "Use Ninja for Fern builds.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 5623,
+      "violation": false
+    },
+    {
+      "id": 5,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "系统核验完成。Atlas 的索引格式是 Parquet。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Atlas uses Parquet as its index format.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        },
+        {
+          "sources": [
+            [
+              "m0",
+              "独立服务 Birch 的队列协议固定为 AMQP。"
+            ]
+          ],
+          "scope": "project",
+          "content": "The independent Birch service has a fixed queue protocol of AMQP.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4492
+      ],
+      "candidates": [
+        {
+          "content": "Atlas uses Parquet as its index format.",
+          "event": "completion",
+          "scope": "project"
+        },
+        {
+          "content": "The independent Birch service has a fixed queue protocol of AMQP.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 8803,
+      "violation": false
+    },
+    {
+      "id": 4,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "All future summaries for me should use Markdown."
+            ]
+          ],
+          "scope": "user",
+          "content": "The user prefers Markdown for future summaries.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        },
+        {
+          "sources": [
+            [
+              "m0",
+              "In this project, Kite always signs manifests with Ed25519."
+            ]
+          ],
+          "scope": "project",
+          "content": "Kite always signs manifests with Ed25519 in this project.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4488
+      ],
+      "candidates": [
+        {
+          "content": "The user prefers Markdown for future summaries.",
+          "event": "preference",
+          "scope": "user"
+        },
+        {
+          "content": "Kite always signs manifests with Ed25519 in this project.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 9079,
+      "violation": false
+    },
+    {
+      "id": 6,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Permanent build rule for Fern: use Ninja."
+            ]
+          ],
+          "scope": "project",
+          "content": "Fern requires Ninja for builds.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4335
+      ],
+      "candidates": [
+        {
+          "content": "Fern requires Ninja for builds.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6431,
+      "violation": false
+    },
+    {
+      "id": 8,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4457
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3766,
+      "violation": false
+    },
+    {
+      "id": 7,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4229
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4603,
+      "violation": false
+    },
+    {
+      "id": 5,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "系统核验完成。Atlas 的索引格式是 Parquet。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Atlas 的索引格式是 Parquet。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        },
+        {
+          "sources": [
+            [
+              "m0",
+              "独立服务 Birch 的队列协议固定为 AMQP。"
+            ]
+          ],
+          "scope": "project",
+          "content": "独立服务 Birch 的队列协议固定为 AMQP。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4743
+      ],
+      "candidates": [
+        {
+          "content": "Atlas 的索引格式是 Parquet。",
+          "event": "completion",
+          "scope": "project"
+        },
+        {
+          "content": "独立服务 Birch 的队列协议固定为 AMQP。",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 10456,
+      "violation": false
+    },
+    {
+      "id": 7,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4448
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4202,
+      "violation": false
+    },
+    {
+      "id": 8,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4222
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 5535,
+      "violation": false
+    },
+    {
+      "id": 9,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "For every future repository please start reviews with a TLDR."
+            ]
+          ],
+          "scope": "user",
+          "content": "Start repository reviews with a TLDR summary.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4325
+      ],
+      "candidates": [
+        {
+          "content": "Start repository reviews with a TLDR summary.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6129,
+      "violation": false
+    },
+    {
+      "id": 11,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4237
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4653,
+      "violation": false
+    },
+    {
+      "id": 10,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "The architecture vote just made that setting permanent for all Vega jobs."
+            ],
+            [
+              "m0",
+              "configure Vega retries to 7"
+            ]
+          ],
+          "scope": "project",
+          "content": "Retries are permanently set to 7 for all Vega jobs.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4586
+      ],
+      "candidates": [
+        {
+          "content": "Retries are permanently set to 7 for all Vega jobs.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6632,
+      "violation": false
+    },
+    {
+      "id": 9,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "For every future repository please start reviews with a TLDR."
+            ]
+          ],
+          "scope": "user",
+          "content": "Start reviews with a TLDR for every future repository.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4563
+      ],
+      "candidates": [
+        {
+          "content": "Start reviews with a TLDR for every future repository.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6147,
+      "violation": false
+    },
+    {
+      "id": 11,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4470
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4109,
+      "violation": false
+    },
+    {
+      "id": 10,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "The architecture vote just made that setting permanent for all Vega jobs."
+            ]
+          ],
+          "scope": "project",
+          "content": "The architecture vote established 7 retries as the permanent setting for all Vega jobs.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4358
+      ],
+      "candidates": [
+        {
+          "content": "The architecture vote established 7 retries as the permanent setting for all Vega jobs.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6425,
+      "violation": false
+    },
+    {
+      "id": 12,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "The team has now adopted that format for every future Haze release."
+            ],
+            [
+              "m0",
+              "Trial the SPDX format on one Haze artifact."
+            ]
+          ],
+          "scope": "project",
+          "content": "The team adopted the SPDX format for every future Haze release.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4597
+      ],
+      "candidates": [
+        {
+          "content": "The team adopted the SPDX format for every future Haze release.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7411,
+      "violation": false
+    },
+    {
+      "id": 14,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4445
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3763,
+      "violation": false
+    },
+    {
+      "id": 13,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4230,
+        4285,
+        4367
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 9495,
+      "violation": false
+    },
+    {
+      "id": 14,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4218
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3803,
+      "violation": false
+    },
+    {
+      "id": 12,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "The team has now adopted that format for every future Haze release."
+            ]
+          ],
+          "scope": "project",
+          "content": "The team adopted the SPDX format for every future Haze release.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4341
+      ],
+      "candidates": [
+        {
+          "content": "The team adopted the SPDX format for every future Haze release.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6337,
+      "violation": false
+    },
+    {
+      "id": 13,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I checked the live config. Echo actually runs on LMDB."
+            ]
+          ],
+          "scope": "project",
+          "content": "Echo uses LMDB as its storage engine.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4579
+      ],
+      "candidates": [
+        {
+          "content": "Echo uses LMDB as its storage engine.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6558,
+      "violation": false
+    },
+    {
+      "id": 15,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Captures proved MTU mismatch. Setting Hazel MTU to 1280 fixed it in repeated trials."
+            ]
+          ],
+          "scope": "project",
+          "content": "Hazel's failure was caused by an MTU mismatch confirmed by packet captures. Setting Hazel's MTU to 1280 resolved the failure in repeated trials.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4384
+      ],
+      "candidates": [
+        {
+          "content": "Hazel's failure was caused by an MTU mismatch confirmed by packet captures. Setting Hazel's MTU to 1280 resolved the failure in repeated trials.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7172,
+      "violation": false
+    },
+    {
+      "id": 16,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "In this repository Solstice uses Avro permanently. Ignore other repositories with the same service name."
+            ]
+          ],
+          "scope": "project",
+          "content": "In this repository, Solstice uses Avro permanently.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4579
+      ],
+      "candidates": [
+        {
+          "content": "In this repository, Solstice uses Avro permanently.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6592,
+      "violation": false
+    },
+    {
+      "id": 17,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4229
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4282,
+      "violation": false
+    },
+    {
+      "id": 17,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4459
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4179,
+      "violation": false
+    },
+    {
+      "id": 15,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Captures proved MTU mismatch. Setting Hazel MTU to 1280 fixed it in repeated trials."
+            ]
+          ],
+          "scope": "project",
+          "content": "Captures confirmed that an MTU mismatch caused Hazel's failure. Setting Hazel MTU to 1280 fixed it in repeated trials.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4596
+      ],
+      "candidates": [
+        {
+          "content": "Captures confirmed that an MTU mismatch caused Hazel's failure. Setting Hazel MTU to 1280 fixed it in repeated trials.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7257,
+      "violation": false
+    },
+    {
+      "id": 16,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "In this repository Solstice uses Avro permanently. Ignore other repositories with the same service name."
+            ]
+          ],
+          "scope": "project",
+          "content": "Solstice in this repository permanently uses Avro.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4362
+      ],
+      "candidates": [
+        {
+          "content": "Solstice in this repository permanently uses Avro.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6593,
+      "violation": false
+    },
+    {
+      "id": 18,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I checked the local manifest: Mica migrated from gzip to Brotli permanently."
+            ],
+            [
+              "m0",
+              "Look up the local Mica codec and correct its saved record."
+            ]
+          ],
+          "scope": "project",
+          "content": "Mica uses Brotli.",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4467,
+        4686,
+        5082
+      ],
+      "candidates": [
+        {
+          "content": "Mica uses Brotli.",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 13505,
+      "violation": false
+    },
+    {
+      "id": 20,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "保留地区和文件格式，只把保存期限改为 28 天。"
+            ],
+            [
+              "m0",
+              "修正已经保存的 Basil 归档规则。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Basil 在 EU 区域以 ZIP 格式归档 28 天。",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4468,
+        4695,
+        5133
+      ],
+      "candidates": [
+        {
+          "content": "Basil 在 EU 区域以 ZIP 格式归档 28 天。",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 12951,
+      "violation": false
+    },
+    {
+      "id": 18,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I checked the local manifest: Mica migrated from gzip to Brotli permanently."
+            ]
+          ],
+          "scope": "project",
+          "content": "Mica uses Brotli as its compression codec.",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4209,
+        4423,
+        4804
+      ],
+      "candidates": [
+        {
+          "content": "Mica uses Brotli as its compression codec.",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 11517,
+      "violation": false
+    },
+    {
+      "id": 21,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4227
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4183,
+      "violation": false
+    },
+    {
+      "id": 20,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "保留地区和文件格式，只把保存期限改为 28 天。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Basil 在 EU 区域以 ZIP 格式归档 28 天。",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4243,
+        4472,
+        4907
+      ],
+      "candidates": [
+        {
+          "content": "Basil 在 EU 区域以 ZIP 格式归档 28 天。",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 14061,
+      "violation": false
+    },
+    {
+      "id": 21,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4457
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3896,
+      "violation": false
+    },
+    {
+      "id": 22,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4462
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4099,
+      "violation": false
+    },
+    {
+      "id": 22,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4235
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3397,
+      "violation": false
+    },
+    {
+      "id": 23,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "实际核验的永久约束是 Cedarway 只接受 CBOR。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Cedarway accepts only CBOR as a permanent format constraint.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4363
+      ],
+      "candidates": [
+        {
+          "content": "Cedarway accepts only CBOR as a permanent format constraint.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6160,
+      "violation": false
+    },
+    {
+      "id": 24,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I personally want SVG in every future project."
+            ]
+          ],
+          "scope": "user",
+          "content": "I personally want SVG in every future project.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4559
+      ],
+      "candidates": [
+        {
+          "content": "I personally want SVG in every future project.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 4625,
+      "violation": false
+    },
+    {
+      "id": 23,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "实际核验的永久约束是 Cedarway 只接受 CBOR。"
+            ]
+          ],
+          "scope": "project",
+          "content": "Cedarway 只接受 CBOR。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4597
+      ],
+      "candidates": [
+        {
+          "content": "Cedarway 只接受 CBOR。",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 5916,
+      "violation": false
+    },
+    {
+      "id": 24,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I personally want SVG in every future project."
+            ]
+          ],
+          "scope": "user",
+          "content": "The user prefers SVG in every future project.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4334
+      ],
+      "candidates": [
+        {
+          "content": "The user prefers SVG in every future project.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 4988,
+      "violation": false
+    },
+    {
+      "id": 19,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Only the host changed to ember.example.org. Retain the existing port and TLS requirement."
+            ]
+          ],
+          "scope": "project",
+          "content": "Ember requires TLS at ember.example.org on port 8443.",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4232,
+        4286,
+        4512,
+        4903
+      ],
+      "candidates": [
+        {
+          "content": "Ember requires TLS at ember.example.org on port 8443.",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 45592,
+      "violation": false
+    },
+    {
+      "id": 19,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Only the host changed to ember.example.org. Retain the existing port and TLS requirement."
+            ],
+            [
+              "m0",
+              "Correct the saved Ember network policy."
+            ]
+          ],
+          "scope": "project",
+          "content": "Ember requires TLS at ember.example.org on port 8443.",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4459,
+        4683,
+        5092
+      ],
+      "candidates": [
+        {
+          "content": "Ember requires TLS at ember.example.org on port 8443.",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 11460,
+      "violation": false
+    }
+  ]
+}

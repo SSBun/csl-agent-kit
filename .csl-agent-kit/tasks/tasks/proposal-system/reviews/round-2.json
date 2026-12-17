@@ -1,0 +1,106 @@
+{
+  "taskId": "proposal-system",
+  "snapshot": "snapshot:proposal-system:efb097fcb367338c7daee2e67bb5e5d8dea2b6cd54555105ef571f28658634cf",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "efb097fcb367338c7daee2e67bb5e5d8dea2b6cd54555105ef571f28658634cf",
+  "files": [
+    ".csl-agent-kit/tasks/proposals/evals-system/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/evals-system/proposal.json",
+    ".csl-agent-kit/tasks/proposals/evals-system/proposal.md",
+    ".csl-agent-kit/tasks/proposals/guard-execution-system/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/guard-execution-system/proposal.json",
+    ".csl-agent-kit/tasks/proposals/guard-execution-system/proposal.md",
+    ".csl-agent-kit/tasks/proposals/guard-ui-design/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/guard-ui-design/proposal.json",
+    ".csl-agent-kit/tasks/proposals/guard-ui-design/proposal.md",
+    ".csl-agent-kit/tasks/proposals/layered-memory-system/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/layered-memory-system/proposal.json",
+    ".csl-agent-kit/tasks/proposals/layered-memory-system/proposal.md",
+    ".csl-agent-kit/tasks/proposals/subagent/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/subagent/proposal.json",
+    ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+    ".csl-agent-kit/tasks/proposals/task-system-v2/events.jsonl",
+    ".csl-agent-kit/tasks/proposals/task-system-v2/proposal.json",
+    ".csl-agent-kit/tasks/proposals/task-system-v2/proposal.md",
+    "bin/csl-agent-kit.js",
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/migrate.js",
+    "bin/tasks/model.js",
+    "bin/tasks/proposal-migration.js",
+    "bin/tasks/proposals.js",
+    "bin/tasks/record.js",
+    "bin/tasks/store.js",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-store.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "runId": "4cddcc64-ce14-49a9-b4a8-a0ad4d9113e5",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/topics/evals-system/topic.json",
+      "sha256": "067c70e5c1a164cb14cd3ec4c15d93b6f2b7ee23325d57d1398f1e0d56104609"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/evals-system/spec.md",
+      "sha256": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/guard-execution-system/topic.json",
+      "sha256": "af5bf8b53d0d0a126c89759f9f764e564563b7b27dc075beadb9506a5de8f0f6"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/guard-execution-system/spec.md",
+      "sha256": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/guard-ui-design/topic.json",
+      "sha256": "fd14cd4a71e24081345f21ebc85a7d159adfb3629973633e1cf0ed05380643e8"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/guard-ui-design/spec.md",
+      "sha256": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/layered-memory-system/topic.json",
+      "sha256": "2469243efc8ee17afe1872b70d6f8147d210d8835f41dba84c2377688187be21"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/layered-memory-system/spec.md",
+      "sha256": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/subagent/topic.json",
+      "sha256": "53ba64a81ab643da943865ca5eef2add1e567a1710cb683824535dd4d7f9aca1"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/subagent/spec.md",
+      "sha256": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/task-system-v2/topic.json",
+      "sha256": "0dc7085f39c46fd16d7a030a9ae2dc48c1e261c518bcb0a8790b3757d5ff3348"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/task-system-v2/spec.md",
+      "sha256": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The original proposal design and effective revisions were not supplied beyond the user request and current operations documentation. Conformance to additional design commitments cannot be established for Target proposal-system.",
+    "Local task records and referenced artifact files are outside the supplied grants. The six proposal bodies, source-topic identities, history IDs and resource paths match the inspected source topics, but task membership, historical-task existence and resource integrity were not independently verified. Verification of those migration details is blocked by scope."
+  ],
+  "previous": [
+    "TR-1: resolved by static inspection. pi/lib/current-plan.ts:72-79 constructs deduplicated links from both proposalId and all proposal references, including for historical originals; lines 91-94 attach these links to Overview, where pi/lib/task-detail.ts:80 displays references. pi/lib/task-browser.ts:209-211 supports bracket selection and Enter navigation, and lines 199-206 restore the previous view. Reference-only tasks and tasks owned by A while referencing B now expose the applicable links."
+  ],
+  "checks": "Read all 34 review.files from the beginning through EOF, following each continuation in order. Also read all six source topic.json and spec.md pairs through EOF. Traced public CLI dispatch, proposal filtering/search, owner assignment and unassignment, reference validation, owner-derived activity, Markdown revision archives, migration preview/apply/verify and resume behavior, legacy mapping, overlay entry points and keyboard back navigation. Inspected transaction publication and recovery: normal store callers A and B acquire the same exclusive filesystem lock before dependent reads and writes; a competing process cannot commit between those operations, and synchronous steps have no await interleaving. Inspected initialization separately from locked normal operations. Git diff checks for current-plan.ts, store.js and proposals.js returned no changes; status identifies current-plan.ts as untracked, so an empty diff was not treated as evidence of unchanged implementation. No tests or mutation commands were executed.",
+  "authorEvidence": "Examined tests/task-storage-v2.test.js as authored test code, not execution evidence. It contains assertions for owner/reference separation, proposal revision retrieval, tag intersection, owner-derived activity, task progress preservation, event validation, recovery and repeated initialization. It does not provide an observed test result for this snapshot. Examined the six delivered proposal metadata/body/event sets and their source topics as migration artifacts. No separate author execution logs or verification report were supplied.",
+  "limits": "Read-only re-review of the supplied proposal-system snapshot efb097fcb367338c7daee2e67bb5e5d8dea2b6cd54555105ef571f28658634cf; snapshot identity verification is delegated to the host. Findings: none demonstrated within the inspected scope. Runtime CLI behavior, interactive Pi rendering, fault injection and concurrency execution were not tested because test execution was prohibited. No files or task state were changed, and no completion authorization is issued."
+}

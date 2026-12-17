@@ -1,0 +1,288 @@
+1.4.0
+create
+restore 0 undefined 0
+input 1 normal 5519 [ 'original-marker' ] [ 'system', 'user' ]
+first {
+  runId: 'e55e9609-e3fb-4a7e-889e-4fee1644b503',
+  compactionFailed: false,
+  compactionTokens: 0,
+  agentId: '2f881ffa-7261-4de5-9844-878bf0fe7450',
+  delivery: 'collected',
+  role: 'analysis',
+  model: 'faux/faux-1',
+  status: 'completed',
+  turns: 1,
+  createdAt: 1797268352933,
+  startedAt: 1797268352933,
+  finishedAt: 1797268352960,
+  tool: undefined,
+  toolCalls: 0,
+  usage: { input: 1350, output: 2, total: 2702, estimatedUSD: null },
+  error: undefined,
+  truncation: undefined,
+  output: 'answer'
+}
+input 2 summary 6599 [ 'original-marker' ] [ 'system', 'user' ]
+input 3 normal 2514 [ 'prior-note', 'next-marker' ] [ 'system', 'user', 'user' ]
+end completed answer 1612 false 2774 {
+  count: 1,
+  updatedAt: 1797268352990,
+  before: 1809,
+  after: 576,
+  tokens: 1612
+}
+raw preserved true raw includes injected note false
+resume
+restore 1 {
+  count: 1,
+  updatedAt: 1797268352990,
+  before: 1809,
+  after: 576,
+  tokens: 1612
+} 0
+input 1 summary 3836 [ 'prior-note', 'next-marker' ] [ 'system', 'user' ]
+input 2 normal 1017 [ 'recent-marker', 'second-note' ] [ 'system', 'user', 'user' ]
+end completed answer 919 false 1333 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+}
+raw preserved true raw includes injected note false
+disabled
+restore 1 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+input 1 normal 9416 [ 'original-marker', 'next-marker', 'recent-marker' ] [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user'
+]
+end completed answer 0 false 3998 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+}
+raw preserved true raw includes injected note false
+tools
+restore 1 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+nested false {"runId":"113edc71-80db-4555-8a34-f9cab26039a8","compactionFailed":false,"compactionTokens":0,"agentId":"1fd37ad8-7548-4 undefined
+tool request normal [ 'system', 'user' ] false
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+tool request summary [ 'system', 'user' ] false
+tool request normal [ 'system', 'user', 'assistant', 'toolResult' ] true
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+tool request summary [ 'system', 'user' ] true
+tool request normal [ 'system', 'user', 'assistant', 'toolResult' ] true
+tool result completed 2 1722
+raw preserved true raw includes injected note false
+budget
+restore 2 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special budget false true
+base completed
+special budget true true
+observed budget limit_reached true 4609 2
+raw preserved true raw includes injected note false
+failure
+restore 3 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special failure false true
+base completed
+special failure true true
+special failure false true
+observed failure completed true 1611 3
+raw preserved true raw includes injected note false
+cancel
+restore 4 {
+  count: 2,
+  updatedAt: 1797268353388,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special cancel false true
+base completed
+special cancel true true
+observed cancel cancelled false 11609 2
+raw preserved true raw includes injected note false
+wait completed undefined 20
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached
+1.10.0
+create
+restore 0 undefined 0
+input 1 normal 5519 [ 'original-marker' ] [ 'system', 'user' ]
+first {
+  runId: 'f8624148-0ca5-4cbb-8ee0-b644db4e62ad',
+  compactionFailed: false,
+  compactionTokens: 0,
+  agentId: 'fc4d7d2b-815d-4c74-90b2-80d741495de2',
+  delivery: 'collected',
+  role: 'analysis',
+  model: 'faux/faux-1',
+  status: 'completed',
+  turns: 1,
+  createdAt: 1797268360599,
+  startedAt: 1797268360599,
+  finishedAt: 1797268360627,
+  tool: undefined,
+  toolCalls: 0,
+  usage: { input: 0, output: 2, total: 1352, estimatedUSD: null },
+  error: undefined,
+  truncation: undefined,
+  output: 'answer'
+}
+input 2 summary 6599 [ 'original-marker' ] [ 'system', 'user' ]
+input 3 normal 2514 [ 'prior-note', 'next-marker' ] [ 'system', 'user', 'user' ]
+end completed answer 1612 false 2194 {
+  count: 1,
+  updatedAt: 1797268360655,
+  before: 1809,
+  after: 576,
+  tokens: 1612
+}
+raw preserved true raw includes injected note false
+resume
+restore 1 {
+  count: 1,
+  updatedAt: 1797268360655,
+  before: 1809,
+  after: 576,
+  tokens: 1612
+} 0
+input 1 summary 3836 [ 'prior-note', 'next-marker' ] [ 'system', 'user' ]
+input 2 normal 1017 [ 'recent-marker', 'second-note' ] [ 'system', 'user', 'user' ]
+end completed answer 919 false 1127 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+}
+raw preserved true raw includes injected note false
+disabled
+restore 1 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+input 1 normal 9410 [ 'original-marker', 'next-marker', 'recent-marker' ] [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user'
+]
+end completed answer 0 false 2000 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+}
+raw preserved true raw includes injected note false
+tools
+restore 1 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+nested false {"runId":"87b6a80e-0a4b-496e-8f07-91452cb35cc7","compactionFailed":false,"compactionTokens":0,"agentId":"21d5d142-52b0-4 undefined
+tool request normal [ 'system', 'user' ] false
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+tool request summary [ 'system', 'user' ] false
+tool request normal [ 'system', 'user', 'assistant', 'toolResult' ] true
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+tool request summary [ 'system', 'user' ] true
+tool request normal [ 'system', 'user', 'assistant', 'toolResult' ] true
+tool result completed 2 1722
+raw preserved true raw includes injected note false
+budget
+restore 2 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special budget false true
+base completed
+special budget true true
+observed budget limit_reached true 4609 2
+raw preserved true raw includes injected note false
+failure
+restore 3 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special failure false true
+base completed
+special failure true true
+special failure false true
+observed failure completed true 1611 3
+raw preserved true raw includes injected note false
+cancel
+restore 4 {
+  count: 2,
+  updatedAt: 1797268361041,
+  before: 663,
+  after: 201,
+  tokens: 2531
+} 0
+special cancel false true
+base completed
+special cancel true true
+observed cancel cancelled false 11609 2
+raw preserved true raw includes injected note false
+wait completed undefined 20
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached

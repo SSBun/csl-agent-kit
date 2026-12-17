@@ -4,22 +4,19 @@
 
 # CSL Agent Kit
 
-**讓技能、規範與任務工作流程進入你的程式開發 Agent。**
+**以 Pi 為基礎的原生 Agent 框架。**
 
-適用於 Claude Code、Codex、Cursor 和 Pi 的個人 Agent 工具組。按需使用單個技能，或整合任務管理、規則、標準作業程序（SOP）與 Pi 擴充功能。
+僅支援 Pi，提供任務管理、子代理協作、審查、記憶、規則與工作階段監督。
 
 [![npm 版本](https://img.shields.io/npm/v/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)
 [![CI](https://img.shields.io/github/actions/workflow/status/SSBun/csl-agent-kit/validate.yml?branch=main&style=flat-square&logo=github&label=CI)](https://github.com/SSBun/csl-agent-kit/actions/workflows/validate.yml)
 [![Node.js 18 或更高版本](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](../../../package.json)
 [![授權 MIT](https://img.shields.io/github/license/SSBun/csl-agent-kit?style=flat-square&color=blue)](../../../LICENSE)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Integration-D97757?style=flat-square&logo=claude&logoColor=white)](#選擇宿主)
-[![Codex](https://img.shields.io/badge/Codex-Integration-412991?style=flat-square)](#選擇宿主)
-[![Cursor](https://img.shields.io/badge/Cursor-Integration-181717?style=flat-square)](#選擇宿主)
-[![Pi](https://img.shields.io/badge/Pi-Extensions-73E1D2?style=flat-square)](#選擇宿主)
+[![Pi](https://img.shields.io/badge/Pi-Extensions-73E1D2?style=flat-square)](https://pi.dev/)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Open_Standard-FF78A5?style=flat-square)](https://agentskills.io)
 
-[快速開始](#快速開始) · [選擇宿主](#選擇宿主) · [技能目錄](#技能目錄) · [設定指南](../../../docs/guide.md) · [回報問題](https://github.com/SSBun/csl-agent-kit/issues)
+[快速開始](#快速開始) · [技能目錄](#技能目錄) · [設定指南](../../../docs/guide.md) · [回報問題](https://github.com/SSBun/csl-agent-kit/issues)
 
 [English](../../../README.md) · [简体中文](../zh-CN/README.md) · **繁體中文** · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md)
 
@@ -27,12 +24,10 @@
 
 ## 先看使用方式
 
-安裝後，在支援技能呼叫的 Agent 中直接描述要完成的工作，或明確呼叫技能。
-
 ```text
-請使用 repo-map，幫我找到這個儲存庫的入口、核心模組和呼叫關係。
-請使用 bug-fix，找出這個例外狀況的原因並修正。
 請使用 task-plan，為這項需求擬定實作計畫，先別修改產品程式碼。
+請用 task-review 審查目前的變更，只回報問題，不修改檔案。
+請用 agent-rules 列出適用於這個專案的規則。
 ```
 
 這些是提示詞範例，回覆由宿主與模型產生。以下是 CLI 的說明輸出，省略了版本更新提示和顏色。
@@ -47,21 +42,21 @@ Run "csl-agent-kit install --help" for details.
 
 ## 快速開始
 
-CLI 需要 **Node.js 18 或更高版本**。目標 Agent 需單獨安裝。Pi 擴充功能還依賴相容的 Pi 環境，各擴充功能的支援範圍以實際環境為準。
+請先安裝 Pi。CLI 需要 Node.js 18+。
 
 先預覽安裝動作。
 
 ```bash
-npx @ssbun/csl-agent-kit install --all --dry-run
+npx @ssbun/csl-agent-kit install --dry-run
 ```
 
-確認目標後，執行互動式安裝程式。
+直接安裝 Pi 套件。
 
 ```bash
-npx @ssbun/csl-agent-kit install
+pi install npm:@ssbun/csl-agent-kit
 ```
 
-安裝程式提供 Cursor 本機外掛、Codex 外掛和 Pi 套件選項。安裝會建立或調整宿主整合、連結及註冊，並可能執行對應宿主命令。`--dry-run` 只展示計畫。你的選擇會儲存在使用者資料目錄，下次自動預選。安裝完成後按宿主要求重新載入，再嘗試上面的技能呼叫。
+在 Pi 中執行 `/reload`，再試用 `/skill:task`。
 
 經常使用 CLI 時，可以全域安裝。
 
@@ -72,51 +67,57 @@ csl-agent-kit install
 
 npm 套件與目前的原始碼版本可能不同。徽章顯示 npm 發布版本，本頁所述功能可能需要更新的原始碼。變更見 [CHANGELOG](../../../CHANGELOG.md)。
 
-## 選擇宿主
-
-| 宿主 | 安裝入口 | 呼叫與邊界 |
-| --- | --- | --- |
-| Claude Code | 下方外掛市場命令 | 以 `/csl:<skill-name>` 呼叫技能，支援生命週期 Hook。 |
-| Codex | `csl-agent-kit install --target codex-plugin` | 安裝儲存庫根目錄的外掛，包含共用技能與生命週期 Hook。 |
-| Cursor | `csl-agent-kit install --target cursor` | 安裝後執行 `Developer: Reload Window`。當前整合不支援 Prompt 上下文注入。 |
-| Pi | `csl-agent-kit install --target pi` | 原生技能入口為 `/skill:<skill-name>`。套件中的擴充功能提供部分短命令、上下文橋接與設定面板。 |
-
-Claude Code 透過自己的外掛市場安裝。
-
-```text
-/plugin marketplace add SSBun/csl-agent-kit
-/plugin install csl@SSBun-csl-agent-kit
-```
-
-只安裝技能時，使用 `csl-skills` 安裝腳本。 [安裝指南](../../guide.md#源码检出与技能安装)
+核心技能無需安裝 CSL Skills。如需其他開發與領域技能，請依該儲存庫的說明另行安裝。其安裝程式需要 Node.js 22.18 以上版本，Pi 使用者還需安裝 Pi CLI。 [安裝指南（簡體中文）](../../guide.md#源码检出与技能安装)
 
 ## 能解決什麼問題
 
 | 場景 | 能力 | 使用結果 |
 | --- | --- | --- |
-| 接手陌生儲存庫或定位故障 | `repo-map`, `bug-fix`, `git-conflict` | 從入口、呼叫關係和錯誤證據著手，理解專案或修復問題。 |
-| 讓工作可以中斷與接續 | `task`, `task-plan`, `task-queue` | 將目標、進展、證據和接續工作所需資訊儲存在任務紀錄中。 |
-| 讓多個任務遵循同一約定 | `topic`, `agent-rules`, `agent-sops` | 維護長期規格、持久規則和依情境載入的流程規範。 |
-| 檢查與交付技能 | `task-review`, `skill-quality`, `commit-guard` | 審查結果、對技能包執行確定性檢查，並防止臨時審查說明進入提交。 |
+| 規劃變更 | `task-plan`, `task-grill` | 修改程式碼前先確認預期成果，釐清待決事項。 |
+| 執行任務 | `task-execute`, `task-queue` | 執行單一任務或依序協調多項任務，儲存進度以便日後繼續。 |
+| 讓多個任務遵循同一約定 | `task-topic`, `agent-rules`, `agent-sops` | 維護長期規格、持久規則和依情境載入的流程規範。 |
+| 審查變更 | `task-review` | 只回報問題，不修改檔案。 |
 
-任務流程區分先規劃、執行一個結果和管理多個結果。預設確認模式會在開始實質變更前顯示目標。SOLO 在使用者授權範圍內減少框架內的重複確認。審查按實際風險分級。複雜或高風險結果需要獨立審查，也需要宿主具備啟動子 Agent 的能力。
+任務流程區分先規劃、執行一個結果和管理多個結果。預設確認模式會在開始實質變更前顯示目標。SOLO 在使用者授權範圍內減少框架內的重複確認。審查按實際風險分級。複雜或高風險任務在宿主支援隔離子代理時執行獨立審查。缺少這項能力時，主代理記錄並說明略過自動審查的原因，仍須自我檢查、最終驗證並遵守明確的審查要求。
+
+## Session Guard · 在 Pi 中監督 CSV 匯出
+
+在 Pi 載入 CSL Agent Kit 的 Guard 擴充功能，輸入 `/guard` 開啟浮動視窗。首次建立時按 Enter 即可使用預設名稱 `supervisor`，再於對話中說明目標。
+
+> 請監督 CSV 匯出。核對欄名是否符合約定的清單，再確認含逗號的欄位值仍在同一欄。發布前請先取得我的同意。
+
+確認驗收條件後，在浮動視窗輸入 `/start`。用 `/check` 查看最新結果，不會派送指令。需要授權時，請回到主工作階段決定是否核准。
+
+![CSV 匯出的兩項檢查已通過一項，主 Agent 正在核對輸出](../../assets/guard-preview.png)
+
+*設計預覽，使用模擬資料。欄名已相符，含逗號的欄位值是否仍在同一欄，還需要範例佐證。*
+
+<details>
+<summary>Guard 如何驗收結果與處理阻礙</summary>
+
+主 Agent 結束一輪工作或到了檢查時間，Guard 會查看公開結果。主 Agent 閒置且授權允許時，Guard 可以要求它執行下一步。實際操作由主 Agent 完成。
+
+每項驗收條件都需要證據，僅憑進度報告無法判定目標完成。暫時性故障可稍後再查。需要授權時 Guard 會等候，傳送結果不明時不會自動重送指令。
+
+![模擬的工具結果、授權要求、錯誤與重試](../../assets/guard-activity.png)
+
+*`/guard-preview` 的模擬事件。預覽使用範例資料，不會呼叫圖中的工具。*
+
+</details>
+
+Pi 浮動視窗無需 Rex，只有獨立終端機視窗需要 Rex。結束主工作階段後，Guard 會停止監督。 [Session Guard 指南（簡體中文）](../../../pi/GUARDS.md)
 
 ## 技能目錄
 
-共用技能採用開放的 [Agent Skills](https://agentskills.io) 標準。宿主透過 [skills](../../../skills/) 最末層目錄中的 `SKILL.md` 找到啟用的技能。呼叫形式依宿主而定。
+目前原始碼的 [skills/meta](../../../skills/meta/) 目錄包含 15 個內建技能。按一下名稱即可查看對應的 `SKILL.md`。
 
 | 分類 | 技能 |
 | --- | --- |
-| 理解與講解 | [repo-map](../../../skills/dev/repo-map/SKILL.md), [project-index](../../../skills/dev/project-index/SKILL.md), [tldr](../../../skills/dev/tldr/SKILL.md), [align](../../../skills/dev/align/SKILL.md), [eli5](../../../skills/dev/eli5/SKILL.md) |
-| 開發與協作 | [brainstorming](../../../skills/dev/brainstorming/SKILL.md), [bug-fix](../../../skills/dev/bug-fix/SKILL.md), [git-conflict](../../../skills/dev/git-conflict/SKILL.md), [code-inline-review](../../../skills/dev/code-inline-review/SKILL.md), [commit-guard](../../../skills/dev/commit-guard/SKILL.md) |
-| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [topic](../../../skills/meta/topic/SKILL.md) |
-| 規範與資料 | [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [archive](../../../skills/meta/archive/SKILL.md), [skill-quality](../../../skills/meta/skill-quality/SKILL.md) |
-| 圖形與設計 | [beautiful-mermaid](../../../skills/dev/beautiful-mermaid/SKILL.md), [figma-describe](../../../skills/domain/figma-describe/SKILL.md) |
-| 內部業務 | [venom-cli](../../../skills/domain/venom-cli/SKILL.md), [yunxiao](../../../skills/domain/yunxiao/SKILL.md) — 面向知乎業務環境，需要相應工具、帳號與權限。 |
+| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
+| Agent 工具 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| 輔助工具 | [archive](../../../skills/meta/archive/SKILL.md) |
 
-`code-inline-review` 僅在明確要求時在原始碼加入暫時的審查註解。`archive` 保留目前 Pi 工作階段中指定範圍的可見訊息。`deliberate`、`adversarial-review`、`analyze-project`、`release` 和 `zhihu` 列在[封存目錄](../../../deprecated/README.md)。`deliberate` 和 `adversarial-review` 的封存版本尚未進入 `main`。普通 `task-review` 保持可用。
-
-獨立的 `task-execute` 技能和 `task-topic` 名稱需要包含任務工作流程更新的原始碼。上表連結至 `main` 目前的技能入口。
+[CSL Skills](https://github.com/SSBun/csl-skills#readme) 另提供 14 個技能，包括 `repo-map`、`bug-fix` 和 `git-conflict`，需另行安裝。內建的提交攔截 Hook 已移除，仍可手動執行該集合中的 `commit-guard`。 **私人儲存庫，需存取權限**。
 
 ## 常用設定
 
@@ -131,18 +132,15 @@ Claude Code 透過自己的外掛市場安裝。
 
 `/csl-settings` 管理審查模型、思考強度和任務確認偏好。預設審查模型與思考強度繼承上層工作階段。`solo` 儲存目前專案的偏好設定，`inherit` 移除專案覆寫。這些 Pi 命令依賴對應擴充功能。
 
-Session Guard 需要 Pi 載入 CSL Agent Kit 提供的 Guard 擴充功能。`/guard create` 建立具有獨立 daemon、工作階段和計時器的 Guard，`/guard` 開啟選單。Guard 與任務及 Topic 共用面板，首版透過 Rex 檢視終端機。用法、生命週期與支援邊界見 [Session Guard 指南](../../../pi/GUARDS.md)。
-
 使用者資料目錄預設為 `~/.csl-agent-kit/`，可透過 `CSL_AGENT_KIT_HOME` 指定。專案資料的目標目錄為 `.csl-agent-kit/`。遷移舊工作區前，先確認已安裝的讀寫元件支援哪些目錄，再透過 `agent-migration` 明確遷移。
 
 詳見[設定指南](../../../docs/guide.md)與[統一儲存規範](../../../docs/storage.md)。
 
 ## 支援範圍與限制
 
-- 這是個人工具組，包含通用技能與內部業務技能。請選擇適合自己的技能。
-- 不同宿主的上下文注入、命令和工具能力有差異。
+- `archive` 可儲存目前 Pi 工作階段中選取的訊息。`agent-guard` 需要 Pi 的 Guard 擴充功能。
 - 更新後按宿主的指示重新載入。已開啟的工作階段可能仍使用快取的技能或擴充功能。
-- 模型、影像生成、設計平台和內部業務等能力可能需要額外認證、服務或額度。安裝此套件不會提供這些權限。
+- 模型和外部服務可能需要額外憑證或配額。安裝本套件不會授予存取權限。
 - 語言切換適用於專案 README。軟體介面和專題文件的可用語言各有不同。
 - 儲存庫包含[分享封面](../../../docs/assets/social-preview.png)和[可編輯 SVG](../../../docs/assets/social-preview.svg)。GitHub 儲存庫目前仍使用預設的分享預覽。
 
@@ -152,7 +150,7 @@ Session Guard 需要 Pi 載入 CSL Agent Kit 提供的 Guard 擴充功能。`/gu
 | --- | --- |
 | 選擇安裝方式、設定規則或使用 Pi 擴充功能 | [設定指南](../../../docs/guide.md) |
 | 理解資料位置與遷移邊界 | [統一儲存規範](../../../docs/storage.md) |
-| 管理長期主題及共用規格 | [Topic 契約](../../../skills/meta/topic/references/topic-contract.md) |
+| 管理長期主題及共用規格 | [Topic 契約](../../../skills/meta/task-topic/references/topic-contract.md) |
 | 建立或管理自動化 Hook | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [設計說明](../../../docs/rfcs/agent-hooks.md) |
 | 檢查第三方技能來源與上游專案的更新 | [本儲存庫的第三方技能整合流程](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | 了解版本變化 | [CHANGELOG](../../../CHANGELOG.md) |
@@ -160,11 +158,11 @@ Session Guard 需要 Pi 載入 CSL Agent Kit 提供的 Guard 擴充功能。`/gu
 ## 開發與貢獻
 
 ```bash
-git clone --recurse-submodules https://github.com/SSBun/csl-agent-kit.git
+git clone https://github.com/SSBun/csl-agent-kit.git
 cd csl-agent-kit
 npm install
 node --check bin/csl-agent-kit.js
-node bin/csl-agent-kit.js install --all --dry-run --json
+node bin/csl-agent-kit.js install --dry-run --json
 ```
 
 以上命令檢查 CLI 語法並預覽安裝，不安裝宿主整合。在本機開發時，可執行 `npm link` 後執行安裝程式。Pi 也可在儲存庫根目錄執行 `pi install .`。

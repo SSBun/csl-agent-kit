@@ -1,0 +1,126 @@
+{
+  "schema": "task/v2",
+  "id": "live-workflow-panel",
+  "title": "正式任务面板采用 Workflow 预览设计",
+  "version": 22,
+  "updatedAt": "2026-12-16T09:03:13.187Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:53:47.291Z",
+  "scope": "Pi 正式任务浮层，真实数据与交互",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "固定摘要与真实可交互执行树，保留其他分区"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入正式数据与面板"
+    },
+    {
+      "id": "check",
+      "description": "验证活动、完成和历史浏览"
+    }
+  ],
+  "startedAt": "2026-12-16T08:53:47.344Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:01:46.522Z",
+      "result": "正式 Overview 已接入任务记录，O 与 o 均可跳提案。",
+      "finishedAt": "2026-12-16T09:01:46.595Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T09:01:46.665Z",
+      "result": "复核大小写跳转、返回及 tsc。",
+      "finishedAt": "2026-12-16T09:01:46.737Z"
+    }
+  },
+  "results": {
+    "t1": "真实活动与完成任务在 Overview 显示步骤、时间、审查结果。模拟 32/48/80/120 列、折叠、空格定位、Tab 切换、提案链接返回、刷新和历史 Original。追加大小写 O 往返模拟及 tsc 通过。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T09:01:31.810Z",
+      "kind": "reset",
+      "text": "首轮审查未完成。补充 O 大写跳转后重新核验并送审。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:03:12.899Z",
+      "kind": "review",
+      "text": "已核对正式入口、真实数据、滚动区域、刷新与 O/o 键往返；独立审查无阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "summary": "Pi 正式任务详情默认显示 Workflow。Enter 展开，O 跳提案。未运行单元测试或真实 Pi 客户端。",
+  "review": {
+    "grade": "R2",
+    "reason": "实时刷新、导航和交互状态。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "45d7c16575d9d7691c310d209316d2a95cc3b6674abca29dade325c9f427687d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "2e08f0586ae2f30175b093170b9d279503b19fa49d98dee36ae357120198d0a7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "dd3d1e1817d10bf6118f6fe4d847b83057aa9233aede3840c6327356bc19d6e8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435",
+    "snapshot": "snapshot:live-workflow-panel:2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435",
+    "extra": [
+      {
+        "file": "pi/lib/workflow-preview.ts",
+        "sha256": "49689351bb517d12b1d01bf4133a05ae411a7161bfaeca401201258e84f6e5fa"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1c7d533bc8f1089e67065026eea9171aebb6f43f2f7cc8c8048b83e11e6957f6"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "7856d5c6b0da036a5c5fcb9dfc7e66bf750b4b634305891d1ec757298235add0"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "48194a9d-3b8e-4c39-bddf-d8b0b6833835",
+      "snapshot": "snapshot:live-workflow-panel:2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435",
+      "outcome": "no blocking findings",
+      "archiveHash": "9c2958bbba0247309d1b022be3e17f4da609c49c05334f596450b765db32b269"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "正式和预览扩展最终 tsc 通过，审查文件与交互模拟一致。",
+    "at": "2026-12-16T09:03:13.050Z"
+  },
+  "completedAt": "2026-12-16T09:03:13.187Z"
+}

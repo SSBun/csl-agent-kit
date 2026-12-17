@@ -1,0 +1,14 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-task-browser-size",
+  "files": [
+    {
+      "path": "pi/lib/task-browser.ts",
+      "sha256": "dcfb4f338297a6dcaecd6ade290fcecd6c2b15c6f0496ffc400cb7164c56923f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

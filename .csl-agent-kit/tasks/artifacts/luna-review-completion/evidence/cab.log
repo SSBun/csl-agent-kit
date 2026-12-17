@@ -1,0 +1,13 @@
+(node:99770) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cab pi fix ok 1 20107
+cab sol-plain review ok 8 35884
+cab sol-csl review ok 3 36752
+cab luna-csl review ok 2 40109
+cab luna-plain review ok 8 43475
+cab sol-csl fix ok 1 14937
+cab sol-plain fix ok 1 18416
+cab luna-csl fix ok 1 17887
+cab luna-plain fix ok 1 32552

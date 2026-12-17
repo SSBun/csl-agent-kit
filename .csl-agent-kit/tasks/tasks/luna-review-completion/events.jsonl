@@ -1,0 +1,12 @@
+{"id":"luna-review-completion","version":1,"type":"task.created","at":"2026-12-16T06:11:54.316Z","change":{"status":"pending","planRevision":1}}
+{"id":"luna-review-completion","version":2,"type":"task.start","at":"2026-12-16T06:12:05.624Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-review-completion","version":3,"type":"task.node","at":"2026-12-16T06:12:05.799Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"luna-review-completion","version":4,"type":"task.node","at":"2026-12-16T06:19:58.049Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"luna-review-completion","version":5,"type":"task.node","at":"2026-12-16T06:19:58.220Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"in_progress"}}
+{"id":"luna-review-completion","version":6,"type":"task.node","at":"2026-12-16T06:20:53.595Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"completed"}}
+{"id":"luna-review-completion","version":7,"type":"task.describe","at":"2026-12-16T06:20:54.121Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-review-completion","version":8,"type":"task.result","at":"2026-12-16T06:20:54.683Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"luna-review-completion","version":9,"type":"task.note","at":"2026-12-16T06:20:55.210Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"luna-review-completion","version":10,"type":"task.assess","at":"2026-12-16T06:20:55.752Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-review-completion","version":11,"type":"task.verify","at":"2026-12-16T06:21:01.724Z","change":{"status":"in_review","planRevision":1}}
+{"id":"luna-review-completion","version":12,"type":"task.complete","at":"2026-12-16T06:21:01.894Z","change":{"status":"completed","planRevision":1}}

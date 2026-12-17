@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-overlay-html-redesign",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 浮层单文件 HTML 设计评审",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付可独立打开评审的单文件 HTML，重新设计 Guard 浮层，固定顶部面板展示当前 Guard 状态及配置，采用丰富且有层次的配色，所有应用界面文案使用英文。"
+    }
+  ],
+  "scope": "交付独立 HTML 设计原型。全部界面使用英文，状态和配置为示例数据；不接入 Guard，不修改运行界面。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-overlay-html-redesign.md",
+    "sha256": "8372a0b6c17e37e364ef759900edf988547c25cae5e0b33b71dcd05ad5e51c8c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 13:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 完成布局和示例交互。\n2. 在浏览器核对桌面及窄屏、英文文案、顶部固定和示例交互。\n3. 记录证据并交付单文件。",
+    "result": "- T1: 浏览器直接打开独立 HTML，已观察全英文彩色界面、固定顶部状态及配置；390×844 无横向溢出，消息滚动 651 像素时顶部位置保持 13；Resume、配置保存及消息模拟反馈成功。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: HTML SHA256 与核对版本一致；界面英文、固定面板和单文件交付条件成立。未运行测试套件，未验证实际 Guard 集成。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

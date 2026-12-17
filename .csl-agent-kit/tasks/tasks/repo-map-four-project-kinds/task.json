@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-four-project-kinds",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Four Project Kinds",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Restrict repo-map format kinds to web, backend, apple, and android."
+    },
+    {
+      "id": "s2",
+      "description": "Rename the generic example into a web example."
+    },
+    {
+      "id": "s3",
+      "description": "Rename the iOS/native example into an apple example."
+    },
+    {
+      "id": "s4",
+      "description": "Add backend and Android examples."
+    },
+    {
+      "id": "s5",
+      "description": "Update lessons to reflect the four supported kinds."
+    },
+    {
+      "id": "s6",
+      "description": "Validate all repo-map references."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-four-project-kinds.md",
+    "sha256": "11fbed45371e8d8252829aa288563ff3bbb084a21dc43eabf8f2a982763a5694",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Restrict repo-map format kinds to web, backend, apple, and android.\n- [x] Rename the generic example into a web example.\n- [x] Rename the iOS/native example into an apple example.\n- [x] Add backend and Android examples.\n- [x] Update lessons to reflect the four supported kinds.\n- [x] Validate all repo-map references.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

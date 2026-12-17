@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-015",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 adversarial review 设计有界退出协议",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "读取完整 skill、决策分支与相关历史，建立当前状态机。"
+    },
+    {
+      "id": "s2",
+      "description": "比较轮次、时间、预算三类限制，选择可复现的默认约束。"
+    },
+    {
+      "id": "s3",
+      "description": "复核边界情况并记录建议；本轮不修改 skill。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-015.md",
+    "sha256": "77d5f0ac368cdb6f7df7e895fdc03b26095fe57a7a58b0d6f3f6169be609cddf",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 读取完整 skill、决策分支与相关历史，建立当前状态机。\n- [x] 比较轮次、时间、预算三类限制，选择可复现的默认约束。\n- [x] 复核边界情况并记录建议；本轮不修改 skill。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

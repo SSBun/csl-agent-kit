@@ -1,0 +1,297 @@
+{
+  "schema": "task/v2",
+  "id": "import-project-history",
+  "title": "实现并执行本项目历史任务与主题导入",
+  "version": 22,
+  "updatedAt": "2026-12-15T14:50:12.025Z",
+  "status": "completed",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实现安全可恢复的转换及 Pi 读取，保留旧来源并核验本项目导入"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "tool",
+      "description": "实现迁移与展示"
+    },
+    {
+      "id": "import",
+      "description": "演练、导入与复核"
+    }
+  ],
+  "states": {
+    "tool": {
+      "status": "completed",
+      "startedAt": "2026-12-15T14:43:00.018Z",
+      "result": "CLI 导入、校验、恢复、回滚与历史只读展示已实现。隔离副本 782 条导入及回滚，模拟中断后恢复通过，原生 Pi 模拟读到队列与子任务原文。 重新检查：新加载模块能读取 779 条任务、6 主题；快照 783 条仍通过。",
+      "finishedAt": "2026-12-15T14:43:00.140Z"
+    },
+    "import": {
+      "status": "completed",
+      "startedAt": "2026-12-15T14:43:00.255Z",
+      "result": "首轮检测并发附件变化已撤回，history-20261215-b 导入 777 任务 6 主题，verify 783 sourceUnchanged true，全部备份匹配，71 采纳与 50 父子核对，Pi 原生模拟 779/6。 重新检查：新加载模块能读取 779 条任务、6 主题；快照 783 条仍通过。",
+      "finishedAt": "2026-12-15T14:43:00.362Z"
+    }
+  },
+  "results": {
+    "t1": "第 2 批 history-20261215-b 快照 777+6，4786 个备份一致，导入时 sourceUnchanged true。后续旧写入导致源变化。原生 Pi 模拟已验证，实际旧宿主需重载。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-15T14:40:29.011Z",
+      "kind": "summary",
+      "text": "旧文件保留，独立目录备份与可中断发布，旧状态只读；未恢复缺失的 3 轮证据。Skill 预算有告警，未跑单测。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:42:59.827Z",
+      "kind": "reset",
+      "text": "已加载旧 Pi 运行时在复核准备阶段报 Unknown field: origin，更新重载模块并重新固定范围。迁移已执行，无须重跑。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:43:00.470Z",
+      "kind": "summary",
+      "text": "切换后旧会话更新 cab-blind-review 与 tasks.md，增加 5 份附件。按快照保留，未覆盖。复核须使用重载后的 Pi；不要重复迁移。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:50:07.997Z",
+      "kind": "review",
+      "text": "已核对存储反馈、15 项快照及 11 项附加证据；独立复核无阻断。历史缺口和旧来源后续变化保留。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "review": {
+    "grade": "R2",
+    "reason": "正式历史转换及缓存重载",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/migrations/history-20261215-b/state.json",
+        "sha256": "4d5b691a9d6022e075e76be32c06c3fcce74aa58403351bda008fb2bdd6f8f4c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "b4e328a823cf68bb294332feef9853b29b3bd4da59bf6dad78e49523d8063155",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "09bf9e2894729c715210f7b07de345cd44a14fe0c01ce03b6ff46c5c2225b0c5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "fc8f6e70de10c52cf1eae8a4956d44067f478db665df98a7dd9bad315f54f0ce",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "2e351624019e5076d69dada81579f69e979c164ba19857db8e48637f2dacf522",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "3005fb521b43663e724fb8f6deab0d404a210d34a2d72eb188fa9e686e2d9ce2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "1661e01e9b628a86ee37990f54020e8b0476360230609980b7c1a6367be68229",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "57304b0155d32cdcd113460306a1d058eea8212f58193737f6a19328bc38ce57",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/sop-discovery.ts",
+        "sha256": "45ae33a596ad762068ee5e465eba5102729ad02d80caea0cb8a7cc58a253cd4e",
+        "git": "721d706ac816c2b5e86e881104695efbc44f1d71988533bdf1df27481e61c393"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "0656d179b1f8383b97c40ce042b24fadbfe7971074b8ded05fa4162a55b8d671",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "ea31a39c996f52efdfba4d1e6a68e889012f5c8e08c28aa06c0968452bda098b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-migration/SKILL.md",
+        "sha256": "65c835f01200af1b5909c1da383b1a4ee1177a88b71eae5c67fb16379aa969aa",
+        "git": "539302677c079fba6f8b8126916823399795dba5ded17239a3c4cd1681624930"
+      },
+      {
+        "file": "skills/meta/agent-migration/references/historical-import.md",
+        "sha256": "cef1df9e6a31bb6473ef57d5212ab98e5dd6c728c47ee63deb4c06942d11a262",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "67745cb0c9ec31089da2572900b526debd5a963e3045cfeecafd757165746abd",
+    "snapshot": "snapshot:import-project-history:67745cb0c9ec31089da2572900b526debd5a963e3045cfeecafd757165746abd",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/check.cjs",
+        "sha256": "769d967e273a8e0787e44c7b7a745a63050b3a57c4b6f9342224290da887dcad"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/observations.json",
+        "sha256": "8a5de25f3ddcc012293e9dbb00eb7343c3c2d52206e804bf9539fdb1f3042bfb"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/panel.txt",
+        "sha256": "de6ea6e3cb7c108af03ce3abab1de419c34111b9f5e5967774457a9dbb0c4751"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/history-20261215-b/manifest.json",
+        "sha256": "ad9892a6d605f47458554d550d8c152b4ffdd63afce762918f4bb638b96918d3"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "f82e643016a48357b1702db16ed5162e7e51aedd226483ea16c4e0a8c0c98823"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+        "sha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/evals-delivery/task.json",
+        "sha256": "f679ece328e984e6eb0a6e56f78ed83af591306eacf58f036e61abacb273fbfa"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/evals-delivery/graph.json",
+        "sha256": "8a547a3bff5ea2ce36cebda416a043b026e0f91a648d7c4f183bf6ffeb31d5c6"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/evals-pipeline/task.json",
+        "sha256": "f3a23f2781f6d4acab803433c1bfed4bd9bb9e352b550cd9eab1fecee65874ca"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/topics/evals-system/topic.json",
+        "sha256": "067c70e5c1a164cb14cd3ec4c15d93b6f2b7ee23325d57d1398f1e0d56104609"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/history-20261215-b/backup/tasks/evals-delivery.md",
+        "sha256": "1b550030cab5a97e6c747b3a46d65d97425fc1cde18ce057411b3bbd1f04b4ee"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "taskId": "import-project-history",
+      "snapshot": "snapshot:import-project-history:67745cb0c9ec31089da2572900b526debd5a963e3045cfeecafd757165746abd",
+      "model": "magpie/codex/gpt-6.1-sol:low",
+      "fingerprint": "67745cb0c9ec31089da2572900b526debd5a963e3045cfeecafd757165746abd",
+      "files": [
+        ".csl-agent-kit/migrations/history-20261215-b/state.json",
+        "bin/tasks/cli.js",
+        "bin/tasks/files.js",
+        "bin/tasks/legacy.js",
+        "bin/tasks/migrate.js",
+        "bin/tasks/model.js",
+        "bin/tasks/store.js",
+        "pi/extensions/csl-task-overlay.ts",
+        "pi/lib/current-plan.ts",
+        "pi/lib/sop-discovery.ts",
+        "pi/lib/subagent-roles.ts",
+        "pi/lib/task-browser.ts",
+        "pi/lib/task-store.ts",
+        "skills/meta/agent-migration/SKILL.md",
+        "skills/meta/agent-migration/references/historical-import.md"
+      ],
+      "runId": "7cd6b77e-3155-4fea-bdb3-e6e9a2179378",
+      "mode": "independent subagent",
+      "workspaceEvidence": [
+        {
+          "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/check.cjs",
+          "sha256": "769d967e273a8e0787e44c7b7a745a63050b3a57c4b6f9342224290da887dcad"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/observations.json",
+          "sha256": "8a5de25f3ddcc012293e9dbb00eb7343c3c2d52206e804bf9539fdb1f3042bfb"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/tasks/import-project-history/artifacts/panel.txt",
+          "sha256": "de6ea6e3cb7c108af03ce3abab1de419c34111b9f5e5967774457a9dbb0c4751"
+        },
+        {
+          "file": ".csl-agent-kit/migrations/history-20261215-b/manifest.json",
+          "sha256": "ad9892a6d605f47458554d550d8c152b4ffdd63afce762918f4bb638b96918d3"
+        },
+        {
+          "file": "bin/csl-agent-kit.js",
+          "sha256": "f82e643016a48357b1702db16ed5162e7e51aedd226483ea16c4e0a8c0c98823"
+        },
+        {
+          "file": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+          "sha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/tasks/evals-delivery/task.json",
+          "sha256": "f679ece328e984e6eb0a6e56f78ed83af591306eacf58f036e61abacb273fbfa"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/tasks/evals-delivery/graph.json",
+          "sha256": "8a547a3bff5ea2ce36cebda416a043b026e0f91a648d7c4f183bf6ffeb31d5c6"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/tasks/evals-pipeline/task.json",
+          "sha256": "f3a23f2781f6d4acab803433c1bfed4bd9bb9e352b550cd9eab1fecee65874ca"
+        },
+        {
+          "file": ".csl-agent-kit/tasks/topics/evals-system/topic.json",
+          "sha256": "067c70e5c1a164cb14cd3ec4c15d93b6f2b7ee23325d57d1398f1e0d56104609"
+        },
+        {
+          "file": ".csl-agent-kit/migrations/history-20261215-b/backup/tasks/evals-delivery.md",
+          "sha256": "1b550030cab5a97e6c747b3a46d65d97425fc1cde18ce057411b3bbd1f04b4ee"
+        }
+      ],
+      "outcome": "no blocking findings",
+      "findings": [],
+      "risks": [
+        "非阻断：生产源在导入后已有变化；observations.json:126–132 明确列出变化且 removed 为空，verify.sourceUnchanged 为 false。此次结果针对固定导入快照，不证明后续 Markdown 与结构化记录持续同步。",
+        "非阻断：原历史证据存在 3 项 missing、15 项 unverified；迁移保留并展示这些标签，未将其冒充为已验证证据。"
+      ],
+      "previous": [],
+      "checks": "独立只读复核：完整顺序读取全部 15 个 review.files 及所有续页；追踪 bin/csl-agent-kit.js → cli.js → migrate/store 的入口、发布与恢复、回滚冲突、历史任务写保护、父子关系投影、Pi 浏览及 CJS 缓存刷新。读取额外三个证据文件，抽查 manifest 头部、backup/tasks/evals-delivery.md、导入后的 evals-delivery/evals-pipeline 与 evals-system，关系及版本引用一致。检查 migrate.js Git diff（无差异）及 task-store.ts 状态（未跟踪文件，已纳入本次审阅清单）。Findings: none。",
+      "authorEvidence": "继承证据：check.cjs 与 observations.json 记录 manifest 摘要、4786 个备份和 2372 个输出哈希检查、777 份原文、50 条父子关系、71 个规范版本引用；同源哈希副本在第 112 次链接时模拟异常，部分读取被阻止，resume 完成，重复及 verify 均返回 783，rollback 后剩余 0 且源哈希保留。panel.txt 提供历史详情、主题成员和模块刷新模拟记录。实际 Pi task_focus 重载成功及 tsc 通过来自宿主陈述；未独立运行。",
+      "limits": "实际模式为独立子代理只读审阅；范围为 T1 所供 snapshot:import-project-history:67745cb0c9ec31089da2572900b526debd5a963e3045cfeecafd757165746abd。未运行测试、迁移脚本或任何写操作；未逐读数千附件或完整大型 manifest，符合授权的抽查范围。当前文件与快照的逐文件哈希及最终漂移检测由宿主复核机制承担，本工具接口未独立重算；未观察到快照漂移证据。技能文件作为交付物审阅，未作为执行迁移技能调用。"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核后严格类型检查通过，正式批次 783 条再次通过；旧来源有后续独立变化，不承诺同步。副本恢复及回滚验证已留档。未运行单元测试。",
+    "at": "2026-12-15T14:50:11.526Z"
+  },
+  "completedAt": "2026-12-15T14:50:12.025Z"
+}

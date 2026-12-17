@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "sop-manager-lessons",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Manager Lessons",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add `sop-manager learn` behavior for reusable mistake/lesson capture."
+    },
+    {
+      "id": "s2",
+      "description": "Extend SOP templates with a lessons section."
+    },
+    {
+      "id": "s3",
+      "description": "Record the user correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Verify the updated skill text."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-manager-lessons.md",
+    "sha256": "9e8e9e17417b1cc71fbef98664f31f887168f34d192c2be3e56f1b4cbecd2d5e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add `sop-manager learn` behavior for reusable mistake/lesson capture.\n- [x] Extend SOP templates with a lessons section.\n- [x] Record the user correction in `tasks/lessons.md`.\n- [x] Verify the updated skill text.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

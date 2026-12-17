@@ -1,0 +1,1 @@
+{"id":"16206922f0f5fac065d08729b0ae9ad7d635ba8e0533f63627dddf1dfc6ab9bf","arm":"sol-plain","kind":"fix","model":"codex/gpt-5.6-luna","calls":1,"tokens":4307,"usd":0.00027924,"prompt":"fe4b0d3c8fc6d2286712d87b32459ab39f6039970c35572bd655dc0a0648dfd7","value":{"codec.mjs":"export function decode(saved){\n const {seq,stock}=JSON.parse(saved);\n return {seq,stock};\n}"},"ms":4365}

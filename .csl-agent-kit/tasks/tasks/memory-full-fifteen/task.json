@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-full-fifteen",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "记录方案 C 的依据并默认向主 Agent 提供混合检索前十五条正文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "先记录 C 的选择与实验理由，再实现主 Agent 默认混合检索前 15 条正文，不默认重排，保留范围、预算、回退及显式模式。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-full-fifteen.md",
+    "sha256": "41b1e4c7df4e5553ac287eca7cf88667f7045bbf7c007d3803b28912268cd81b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 14:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "先在专题报告追加决策和四组对比理由，再更新检索默认值、前后台边界和文档，隔离观测 CLI 行为并复核历史评分。",
+    "result": "- T1: 日志 001，专题第 9 轮决策及实测，双适配器返回 15 条正文并验证降级。\n- Review gate: Skipped — [no-subagent] 当前 Pi 无独立子代理调度工具，MCP 查询无匹配。仅自动 R2，无显式审查义务。",
+    "verification": "- Passed: 快照、技能质量、历史复算和观测记录通过，自评不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

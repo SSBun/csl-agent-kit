@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-memory-agent-failures",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调查 Memory Agent 大量失败记录的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据当前任务与日志说明 Memory Agent 失败的主要原因、数量分布及影响"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-memory-agent-failures.md",
+    "sha256": "ab5659e50311d8673dfbc7240e1b6d31747bb401a8698cbee1b97252e815acfe",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-11-12 15:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

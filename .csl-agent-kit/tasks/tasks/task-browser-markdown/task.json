@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "task-browser-markdown",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "任务浏览支持 Emacs 导航与 Markdown 高亮",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Ctrl+N/P 上下选择和滚动，任务与主题详情渲染 Markdown 并保留固定布局"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-browser-markdown.md",
+    "sha256": "f9e08710033b074fcb95efe3456a23b32619dde46226fa40b6a6c47d2259c26f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 17:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "将快捷键接入现有导航逻辑，以 Pi Markdown 组件替换原文换行，核对切换与滚动。",
+    "result": "- T1: Ctrl+N/P 选择和滚动已核对，真实任务表格与示例代码高亮可见，固定高度不变\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后严格类型通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

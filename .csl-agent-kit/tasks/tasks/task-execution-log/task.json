@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "task-execution-log",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "用执行日志替代 Task 即时恢复字段",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Task 系统不再要求维护 Current artifacts、Next action、Required input 三个恢复字段，改用 Execution Log 保存关键执行事件与决策依据"
+    },
+    {
+      "id": "t2",
+      "description": "执行日志在重要事件后及时追加，明确实际结果、方向修正与未完成或未知事项，不保存逐步操作流水账或私有推理"
+    },
+    {
+      "id": "t3",
+      "description": "新 Agent 可结合执行日志、当前 Plan 与实际产物恢复任务；Result、Verification、授权和审查要求保持原有职责"
+    }
+  ],
+  "scope": "用同一任务记录中的 Execution Log 替代三个即时恢复字段的维护要求；覆盖 Task、Plan、Queue 的记录与恢复指引、用户文档及回归用例。保留历史记录、既有只读兼容接口和授权／审查／验证门禁，不新增恢复状态机、自动日志采集器或退出 Hook，不批量迁移旧任务。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-execution-log.md",
+    "sha256": "0c07daf6c4fdf71a160cf4b770b1c1729255e931a6f2d2c31e18580fdf3f87a7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-29 20:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-execution-log/reviews/round-01.md",
+        "hash": "c2de2b716a4f9717db95f82d78a7d664aaee39ce94021b49877f452de8dec8ef",
+        "snapshot": "artifacts/task-execution-log/evidence/a6d830cc013e13fb7863e5e3d34c211c0aace6f056bbe17a03df10d88c7fdb23.json",
+        "digest": "a6d830cc013e13fb7863e5e3d34c211c0aace6f056bbe17a03df10d88c7fdb23",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/task-execution-log/reviews/round-02.md",
+        "hash": "69548c22790d28ba43a19eccc85bed05cefb972f1213175c8a4018d225b5726d",
+        "snapshot": "artifacts/task-execution-log/evidence/e27ef6e6e44325df7dcb931636afd8836a256875d8668dd0c0dacb1de1ec7c74.json",
+        "digest": "e27ef6e6e44325df7dcb931636afd8836a256875d8668dd0c0dacb1de1ec7c74",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对现有记录、读写消费者与失效机制，确定复用边界。\n2. 同步三个任务工作流及用户文档，使日志及时记录关键事件并支持恢复。\n3. 补充记录保留、证据失效和契约回归用例，执行获准的非测试检查，维护受影响 Context。\n4. 完成自检、审查分级、必要独立审查与最终验证。",
+    "result": "- T1: 对比三个工作流与 README 的当前差异：已删除旧三字段的维护要求，Task 定义单一 Execution Log，Plan／Queue 均引用同一契约；旧读取器保持兼容，历史任务未迁移。三个 Skill Quality 均零失败，仅 context-budget 告警（Task 10948、Plan 2183、Queue 2705 tokens）；为保留完整契约接受告警。\n- T3: 核对恢复与终态条款及未改动的 core／CLI：日志须与当前 Plan／Decisions、Result／Block 和真实产物核对，不能授予权限、选择 Queue 子任务或替代验收；指纹默认覆盖日志，sync 沿用原失效机制。实际 show --json 未生成 recovery，非 JSON show 保留日志；Context validate、任务 check／validate 和 git diff --check 通过。Context 保留三个既有未索引章节告警；未执行测试。\n- T2: 逐项检查日志规则覆盖及时追加、事实依据、动作完成程度、编号与取代、未知结果和隐私；实际任务 001—004 经 sync 保留。TR-1 已按 requireCompletable／linkChild／finalizeTask 源码修正：Queue fixture 先建立并完成合法子任务再完成父任务，生产门禁不变；待新 Reviewer 核对。修订后两个用例文件 node --check、任务 check／validate、git diff --check 通过。未运行测试或真实中断演练，语法检查不等于用例通过。\n- Review gate: Passed — 第二轮 fresh 只读 reviewer 734805e6-a663-4433-9866-4555f97531cb 的 round-02 报告无发现，并确认 TR-1 resolved；主 Agent 已核对修正和报告原文，check-evidence 验证9文件快照及两轮报告均匹配。未执行测试的覆盖局限保留，不作为测试通过。",
+    "verification": "- Passed: 在 Passed 审查决定后重新核验：9文件当前内容匹配第二轮快照，两份报告校验通过，TR-1 已由 fresh Reviewer 确认解决；node --check 两用例文件、三个 Skill Quality（零失败，仅已接受预算告警）、Context validate（3个既有未索引告警）、Task check 和 git diff --check 均通过。T1—T3 契约与实际改动一致；未运行单元测试、项目测试或真实中断演练。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

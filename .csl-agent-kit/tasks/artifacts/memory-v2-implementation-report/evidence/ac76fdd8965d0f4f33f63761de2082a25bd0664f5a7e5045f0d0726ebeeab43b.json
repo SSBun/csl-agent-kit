@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-v2-implementation-report",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system.md",
+      "sha256": "09503bc300a39077af5d4287703e3066f0161f88804d9330fff4f8b5d3a22513",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9dbdd4d0288af048dd1675637148c88382b2962e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9dbdd4d0288af048dd1675637148c88382b2962e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "92a8a3b53ae68ae659792918c96e9f413a9df6b5b4f33858cd790cbd226c4cd5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

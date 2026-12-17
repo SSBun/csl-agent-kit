@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "dispatch-guard-instructions-with-source-indicator",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Guard 直接下达任务指令并在主会话标出来源",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户授予 Guard 一项监督任务后，Guard 可按约定自动向绑定的主 Agent 下达具体执行指令。主 Agent 收到的正文与用户直接输入相同，只含指令，无需为已授权步骤重复确认。"
+    },
+    {
+      "id": "t2",
+      "description": "Pi 主会话为来自 Guard 的消息显示 🛡 前缀。来源和投递编号由系统记录，普通消息键入同一字符不改变消息来源。"
+    },
+    {
+      "id": "t3",
+      "description": "保留任务范围、用户设置的派发时机、真正的目标确认与停止、投递去重。只用于观察的事件不派发新指令。"
+    }
+  ],
+  "scope": "实现经用户确认的指令正文和来源展示，处理定时与目标事件的派发边界。使用隔离 Pi 验证。截图中的生产 Guard 未重载、配置或恢复。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dispatch-guard-instructions-with-source-indicator.md",
+    "sha256": "f29cb8c03472d0e7fdb3f044b4d565d0f3d3ee7d2e64983f2211a0d9e3903a1c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 22:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 隔离 Pi 1.9.0 真实定时器触发，模型以 user 角色接收纯指令正文并调用写入和进展工具。手动 /send 正文逐字送达。见 evidence/observations.json。\n- T2: 隔离 Pi 验证主会话的 🛡 前缀在重建聊天后仍显示，来源和投递编号存于详情，模型正文不含两者。用户输入同一个图标没有 Guard 身份。见 evidence/observations.json。\n- T3: 实际确认和显式停止阻止新派发，重复请求返回原回执。默认定时模式和显式仅观察不由相应事件派发，事件模式在目标完成后仅派发一次。另复验自然语言确认和排队派发。见 evidence/observations.json 和 intent-observations.json。\n- Review gate: Required — 需要独立核对消息入口和运行时保护。",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话没有可调用的独立只读 Reviewer。实现、隔离执行及固定证据已核对。\n- Unblock when: 独立只读 Reviewer 可检查当前快照，并在审查通过后执行最终核验。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

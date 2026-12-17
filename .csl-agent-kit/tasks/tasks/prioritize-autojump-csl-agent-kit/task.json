@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "prioritize-autojump-csl-agent-kit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提高当前项目的 Autojump 优先级",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "j csl-agent-kit 首选当前项目目录"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/prioritize-autojump-csl-agent-kit.md",
+    "sha256": "ea4b5b87e4ca403433c055f2232fdb0dad9629747bf9250feeb4c3e94b0b6812",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-23 15:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新开的交互式 zsh 实际运行 j csl-agent-kit，跳到当前项目根目录。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 再次从新开的交互式 zsh 核对 Autojump 查询返回项目根目录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,50 +1,199 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { Container, Text, type Component } from "@earendil-works/pi-tui";
+import { Container, Text, matchesKey, truncateToWidth, visibleWidth, type Component } from "@earendil-works/pi-tui";
+import { AGENT_PANEL_EVENT, columns, type AgentPanel } from "../lib/workspace-preview.ts";
+import { ActivityView, type TaskRegion } from "../lib/agent-activity.ts";
+import { systemToolbar } from "../lib/system-toolbar.ts";
+import { panelText } from "../lib/panel-text.ts";
+import { PANEL_STATUS_EVENT, showPanelStatus } from "../lib/csl-settings.ts";
+import { taskStatus } from "../lib/task-status.ts";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT, type PanelSection } from "../lib/panel.ts";
 
-/** Owns layout only. Each section owns its data, rendering and lifecycle. */
+/** Owns layout only. Each section owns its data and lifecycle. */
 export default function cslPanel(pi: ExtensionAPI): void {
 	const sections = new Map<PanelSection["id"], PanelSection["content"]>();
 	const components = new Map<PanelSection["id"], { content: PanelSection["content"]; component: Component }>();
+	let t = panelText();
+	let showText = false;
+	const proposalIcons: Record<string, string> = { draft: "○", accepted: "◆", implemented: "✓", deferred: "Ⅱ", dropped: "×" };
+	let panel: AgentPanel | undefined;
+	const activeAgents = () => panel?.session === context?.sessionManager.getSessionId()
+		? panel?.agents.filter(agent => agent.finished == null) ?? [] : [];
+	const emptyTasks = () => ({ render: () => [] as string[], invalidate() {} });
+	let toolbar: ReturnType<typeof systemToolbar> | undefined;
+	let agentClock: ReturnType<typeof setInterval> | undefined;
+	let requestRender: (() => void) | undefined;
 	let context: ExtensionContext | undefined;
-	let container: Container | undefined;
-	let repaint: (() => void) | undefined;
-	let makeComponent: ((id: PanelSection["id"], content: NonNullable<PanelSection["content"]>) => void) | undefined;
-
+	let redraw: (() => void) | undefined;
+	let rebuild: (() => void) | undefined;
+	async function details(ctx: ExtensionContext) {
+		if (redraw || ctx.mode !== "tui") return;
+		const view = new ActivityView();
+		let clock: ReturnType<typeof setInterval> | undefined;
+		try {
+			await ctx.ui.custom<void>((tui, theme, keys, done) => {
+				redraw = () => tui.requestRender();
+				clock = setInterval(redraw, 1000);
+				clock.unref?.();
+				return {
+					invalidate() {},
+					dispose() { clearInterval(clock); },
+					handleMouse: view.mouse.bind(view),
+					handleInput(data) {
+						if (keys.matches(data, "tui.select.cancel") || matchesKey(data, "ctrl+c")) return done();
+						if (keys.matches(data, "tui.select.down") || matchesKey(data, "ctrl+n")) view.scroll(1);
+						if (keys.matches(data, "tui.select.up") || matchesKey(data, "ctrl+p")) view.scroll(-1);
+						tui.requestRender();
+					},
+					render(width) {
+						const task = components.get("tasks")?.component as TaskRegion | undefined;
+						const rows = view.render(task ?? { render: () => [] }, panel, width, theme, !task);
+						return [...(rows.length ? rows : ["No current activity"]), theme.fg("muted", "↑↓ Scroll · Esc Close")].map(line => truncateToWidth(line, width));
+					},
+				};
+			}, { overlay: true, overlayOptions: { anchor: "center", width: "96%", maxHeight: "90%", margin: 1 } });
+		} finally { clearInterval(clock); redraw = undefined; }
+	}
+	pi.registerCommand("workspace-activity", { description: "Inspect the current task and subagents", handler: (_args, ctx) => details(ctx) });
 	const paint = () => {
 		if (!context?.hasUI) return;
-		const ids = (["tasks", "guards"] as const).filter(id => sections.get(id) !== undefined);
-		const ordered = ids.map(id => sections.get(id)!);
 		if (context.mode !== "tui") {
+			const ordered = [sections.get("tasks"), sections.get("guards")];
 			context.ui.setWidget("csl-panel", ordered.flatMap(content => Array.isArray(content) ? content : []), { placement: "aboveEditor" });
 			return;
 		}
-		if (!ordered.length) {
-			container = undefined;
+		redraw?.();
+		if (!toolbar && !sections.size && !activeAgents().length) {
+			rebuild = undefined;
 			context.ui.setWidget("csl-panel", undefined, { placement: "aboveEditor" });
 			return;
 		}
-		if (container && makeComponent) {
-			container.clear();
-			for (const id of ids) makeComponent(id, sections.get(id)!);
-			repaint?.();
-			return;
-		}
+		if (rebuild) return rebuild();
 		context.ui.setWidget("csl-panel", (tui, theme) => {
-			container = new Container();
-			repaint = () => tui.requestRender();
-			makeComponent = (id, content) => {
+			requestRender = () => tui.requestRender();
+			const container = new Container();
+			function add(id: PanelSection["id"], content: NonNullable<PanelSection["content"]>) {
 				try {
 					let cached = components.get(id);
 					if (cached?.content !== content) {
 						cached = { content, component: Array.isArray(content) ? new Text(content.join("\n"), 0, 0) : content(tui, theme) };
 						components.set(id, cached);
 					}
-					container!.addChild(cached!.component);
+					const component = cached.component;
+					if (id !== "tasks") return container.addChild(component);
+					const task = component as TaskRegion;
+					let status: ReturnType<typeof taskStatus> | undefined;
+					const proposalHits = new Map<number, { id: string; width: number }>();
+					let agentX = 0;
+					const agentHits = new Map<number, { id: string; width: number }>();
+					let pressed: string | undefined;
+					const section = {
+						invalidate: () => component.invalidate(),
+						handleMouse(event: { type: string; button: string; x: number; y: number }) {
+							if (event.button !== "left") return;
+							if (event.type === "press") pressed = undefined;
+							if (event.x < 0) return;
+							const proposal = proposalHits.get(event.y);
+							if (proposal && (!agentX || event.x < agentX)) {
+								if (event.x >= proposal.width) return;
+								const key = `proposal:${proposal.id}`;
+								if (event.type === "press") pressed = key;
+								if (event.type === "click" && pressed === key) {
+									pressed = undefined;
+									task.openTopic?.(proposal.id);
+								}
+								return { handled: true };
+							}
+							const agent = agentHits.get(event.y);
+							if (agent && event.x >= agentX) {
+								if (event.x >= agentX + agent.width) return;
+								const key = `agent:${agent.id}`;
+								if (event.type === "press") pressed = key;
+								if (event.type === "click" && pressed === key && panel?.session === context?.sessionManager.getSessionId()) {
+									pressed = undefined;
+									panel?.open?.(agent.id || undefined);
+								}
+								return { handled: true };
+							}
+							const id = status ? status.ids[event.y] : task.taskAt?.(event.x, event.y);
+							if (!id || (status && event.x >= visibleWidth(status.lines[event.y]))) return;
+							const progress = status && event.y === 0 && event.x >= status.progressX;
+							const key = progress ? `activity:${id}` : id;
+							if (event.type === "press") pressed = key;
+							if (event.type === "click" && pressed === key) {
+								pressed = undefined;
+								if (progress && context) void details(context).catch(() => context?.ui.notify("Unable to open activity.", "warning"));
+								else task.openTask?.(id);
+							}
+							return { handled: true };
+						},
+						render(width: number) {
+							const agents = activeAgents();
+							const split = agents.length > 0 && width >= 96 && sections.has("tasks");
+							const leftWidth = split ? Math.floor((width - 4) * .46) : width;
+							status = task.summary ? taskStatus(task.summary, leftWidth, theme, showText, t) : undefined;
+							const lines = [...(status?.lines ?? task.render(leftWidth, showText, t))];
+							proposalHits.clear();
+							function proposalLine(id: string, text: string) {
+								const line = truncateToWidth(text, leftWidth);
+								proposalHits.set(lines.length, { id, width: visibleWidth(line) });
+								lines.push(line);
+							}
+							if (task.proposals?.length) {
+								if (lines.length) lines.push("");
+								proposalLine("", theme.bold(theme.fg("accent", `${t("Project Proposals")} (${task.proposals.length})`)));
+								for (const p of task.proposals.slice(0, 6)) {
+									const tail = showText ? theme.fg("muted", `  ${t(p.status)}`) : "";
+									const title = p.title.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
+									proposalLine(p.id, truncateToWidth(`${proposalIcons[p.status] ?? "?"} ${title}`, Math.max(1, leftWidth - visibleWidth(tail))) + tail);
+								}
+							}
+							agentHits.clear();
+							agentX = split && lines.length ? leftWidth + 4 : 0;
+							const agentWidth = width - agentX;
+							if (agents.length && !agentX && lines.length) lines.push("");
+							let y = agentX ? 0 : lines.length;
+							function agentLine(id: string, text: string) {
+								const line = truncateToWidth(text, agentWidth);
+								agentHits.set(y, { id, width: visibleWidth(line) });
+								const left = lines[y] ?? "";
+								lines[y++] = left + " ".repeat(Math.max(0, agentX - visibleWidth(left))) + line;
+							}
+							if (agents.length) agentLine("", theme.bold(theme.fg("accent", `${t("Subagents")} (${agents.length})`)));
+							for (const a of agents) {
+								const state = a.status || (a.queued ? "queued" : "running");
+								const waiting = state === "needs reply";
+								const color = waiting ? "warning" : a.queued ? "muted" : "accent";
+								const icon = waiting ? "?" : a.queued ? "○" : "▶";
+								const clean = (value: string) => value.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
+								const label = clean(`${a.role} · ${a.title || a.id.slice(0, 8)}`);
+								const turns = a.limit ? `${a.turns}/${a.limit}` : String(a.turns);
+								const seconds = Math.max(0, Math.floor((Date.now() - (a.started ?? a.created)) / 1000));
+								const elapsed = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+								const stateText = showText ? theme.fg(color, t(clean(state))) + " · " : "";
+								agentLine(a.id, columns(`${theme.fg(color, icon)} ${label}`, stateText + theme.fg("muted", elapsed), agentWidth));
+								const usage = `${turns} turns · ${a.tokens.toLocaleString("en-US")} tokens`;
+								const tool = a.tool ? ` · ${clean(a.tool)}` : "";
+								agentLine(a.id, theme.fg("muted", `  ${usage}${tool}`));
+							}
+							return lines;
+						},
+					};
+					container.addChild(section);
+				} catch (error) {
+					container.addChild(new Text(`⚠ ${String(error).replace(/[\x00-\x1f\x7f-\x9f]/g, " ").slice(0, 200)}`, 0, 0));
 				}
-				catch (error) { container!.addChild(new Text(`⚠ ${String(error).replace(/[\x00-\x1f\x7f-\x9f]/g, " ").slice(0, 200)}`, 0, 0)); }
+			}
+			rebuild = () => {
+				container.clear();
+				const bar = toolbar;
+				if (bar) container.addChild({ invalidate() {}, render: width => bar.render(width, theme) });
+				const tasks = sections.get("tasks"), guards = sections.get("guards");
+				if (tasks || activeAgents().length) add("tasks", tasks ?? emptyTasks);
+				else components.delete("tasks");
+				if (guards) add("guards", guards);
+				tui.requestRender();
 			};
-			for (const id of ids) makeComponent(id, sections.get(id)!);
+			rebuild();
 			return container;
 		}, { placement: "aboveEditor" });
 	};
@@ -54,15 +203,48 @@ export default function cslPanel(pi: ExtensionAPI): void {
 		if (section.content === undefined) { sections.delete(section.id); components.delete(section.id); } else sections.set(section.id, section.content);
 		paint();
 	});
+	const unsubscribeAgents = pi.events.on(AGENT_PANEL_EVENT, data => {
+		const update = data as AgentPanel;
+		if (!context?.hasUI || context.mode !== "tui" || context.sessionManager.getSessionId() !== update.session) return;
+		panel = update;
+		if (!activeAgents().length) {
+			clearInterval(agentClock);
+			agentClock = undefined;
+		} else if (!agentClock) {
+			agentClock = setInterval(() => requestRender?.(), 1000);
+			agentClock.unref?.();
+		}
+		paint();
+		update.handled = true;
+	});
+	const unsubscribeStatus = pi.events.on(PANEL_STATUS_EVENT, value => {
+		t = panelText();
+		showText = value === true;
+		requestRender?.();
+	});
 	pi.on("session_start", (_event, ctx) => {
+		t = panelText();
+		try { showText = showPanelStatus(); }
+		catch { showText = false; }
+		toolbar?.dispose();
+		requestRender = undefined;
+		toolbar = ctx.hasUI && ctx.mode === "tui" ? systemToolbar(() => requestRender?.()) : undefined;
 		context = ctx;
-		container = undefined;
+		rebuild = undefined;
 		pi.events.emit(PANEL_READY_EVENT, {});
 		paint();
 	});
 	pi.on("session_shutdown", () => {
+		redraw = undefined;
+		toolbar?.dispose();
+		toolbar = undefined;
+		requestRender = undefined;
+		clearInterval(agentClock);
+		agentClock = undefined;
+		unsubscribeStatus();
+		unsubscribeAgents();
 		unsubscribe();
 		if (context?.hasUI) context.ui.setWidget("csl-panel", undefined, { placement: "aboveEditor" });
-		context = undefined; container = undefined; sections.clear(); components.clear();
+		context = undefined; rebuild = undefined; panel = undefined; sections.clear(); components.clear();
 	});
 }

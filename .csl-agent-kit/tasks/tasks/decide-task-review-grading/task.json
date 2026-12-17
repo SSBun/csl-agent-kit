@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "decide-task-review-grading",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "讨论 Task Review 分级与强制审查边界",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "就 Task Review 是否分级，以及是否仅对复杂任务强制自动审查，形成用户确认的结论。"
+    }
+  ],
+  "scope": "- 讨论 Task Review 分级与强制自动审查的适用边界；本轮不修改现有 Review 机制。\n- 仅记录用户确认的结论，不写入逐轮问答或未确认建议。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/decide-task-review-grading.md",
+    "sha256": "dd429849e20a24e9ddae1feb31950c8e63fa2cf0af2269de9d6a95259c3e1326",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-11 17:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 逐项澄清分级依据及强制审查的取舍，每次只讨论一个决策。\n2. 用边界案例检验候选规则，明确免审条件及例外。\n3. 汇总并请用户确认共同结论，记录结果及仍存在的局限。",
+    "result": "- T1: 已对照会话候选设计及用户明确执行确认，记录三级规则、R1 逻辑修改边界、证据与升级要求；此任务仅形成决策，尚未实施。\n- Review gate: Skipped — 仅讨论并更新 canonical task 生命周期记录，没有请求交付物文件变更。",
+    "verification": "- Passed: 逐项核对最终确认与 Decisions 一致；没有把程序校验等同语义风险证明；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

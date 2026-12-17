@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-2",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.2  Worker 与授权",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新角色仅获运行期文件操作授权。验证申请、拒绝、撤销、累计额度及不能自行扩权，原角色不增加写工具。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-2.md",
+    "sha256": "01f6f5aa8fda84f76ee1356c969693e4bdf36ae80c48cf7e6d4291d5ba8be1d2",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-2/reviews/round-01.md",
+        "hash": "ad2be2d134ed4aefc2b3013d7e349cdfba4c66f2cabfcc3cefe4322e2f1a90eb",
+        "snapshot": "artifacts/subagent-p5-2/evidence/dba4ac9194251959b9a5913c82937be0b1b13bac5b7e555d367658c0fee9a9c5.json",
+        "digest": "dba4ac9194251959b9a5913c82937be0b1b13bac5b7e555d367658c0fee9a9c5",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "按运行派发独立 Worker，复用草稿和通信并核验角色边界。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 06c12a8c-f731-4091-9177-5656ea37ddc7 已核对，无阻断项。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

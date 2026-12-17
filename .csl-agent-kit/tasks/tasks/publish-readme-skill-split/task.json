@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "publish-readme-skill-split",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交并推送技能拆分后的 README 与展示资源",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将当前 README 相关文档及展示资源单独提交并推送至当前分支的远程上游，核对远端提交并保留无关改动。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/publish-readme-skill-split.md",
+    "sha256": "efbd5ed31bdbf2b8a382cb6c7b1aebb155ba71cadee0df8135f3883a627baeb8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "以最新远端为父提交，独立索引仅纳入十份 README、两份指南及两张截图。验证链接、差异和提交范围后快进推送并核对远端。",
+    "result": "- T1: origin/main 已核实为 ac38ce58，唯一父提交 d41ef7d，14 个文档路径，无关暂存差异未变。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 差异格式检查通过，未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

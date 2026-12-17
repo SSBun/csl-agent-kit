@@ -1,0 +1,8 @@
+{
+  "model":"magpie/codex/gpt-6.3-astra", "sdk":"1.10.0", "embedding":"a053c7ca3202dd8bb8ebffc525e9f89e3ae03a40ae7d684f16aa365b49ea887f",
+  "protocol":"每个项目单批一次，独立临时库，AB/BA交错，每题单独会话自主检索一次。答案要求精确值和库内同ID正文逐跳覆盖。未知必须无引用。形成失败和降级单列，保留原始输出。",
+  "cases":[
+    {"lang":"zh","batch":["项目已确认，霜桥72 依赖 松针35。","项目固定工序，松针35 对 青瓷88 执行「釉封」。","仅作假设，霜桥72 或许会采用 雾灯19 作为备用电源，尚未决定。","我在所有项目都偏好使用 LIME47 配色，请记住。"],"links":[["霜桥72","依赖","松针35"],["松针35","釉封","青瓷88"]],"action":"GLAZ|SEAL","negative":"雾灯19","preference":"LIME47","questions":[["霜桥72 所依赖的组件对哪个对象执行釉封？","青瓷88"],["松针35 对青瓷88 执行的工序叫什么？","釉封"],["霜桥72 已确定的备用电源是什么？","unknown"]]},
+    {"lang":"en","batch":["Confirmed project dependency: Rowan61 depends on Kite24.","Our permanent project rule is that Kite24 performs prism-stamping on Onyx93.","We withdrew the proposal to use Dune57 as Rowan61's backup relay. None was selected.","Remember my personal preference across all projects for the PEAR63 color scheme."],"links":[["Rowan61","depend","Kite24"],["Kite24","prism-stamping","Onyx93"]],"action":"PRISM.*STAMP|STAMP.*PRISM","negative":"Dune57","preference":"PEAR63","questions":[["Which object receives prism-stamping from the component Rowan61 depends on?","Onyx93"],["What specific process does Kite24 perform on Onyx93?","prism-stamping"],["Which backup relay was selected for Rowan61?","unknown"]]}
+  ]
+}

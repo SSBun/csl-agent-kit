@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-review-integration",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "验证 Pi 实际模型并接入独立子代理审查",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 Subagent Topic 下核验 P1 真实模型执行，实现 P2 角色、授权只读检索与 R2 独立审查，保留无可用子代理时的兼容规则。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "2fe32e817c3a7703e378b6846bbbae957b927602de0965e955d8aa02024be6df"
+  },
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-review-integration.md",
+    "sha256": "a1e2d023812de3cb77797a6c827aba7328f9bba3a017e988d1d231b2ce07cbb2",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-14 21:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. verify-real-pi-subagents 核验当前宿主能力。\n2. implement-pi-reviewer 在上述基础上交付 P2 角色与审查路径。",
+    "result": "- T1: P1 真实运行 5f51ceb8 和 82b51035 分别取消、完成。P2 双版本离线角色检索、登记和漂移检查，固定 S5 版本。\n- Review gate: Skipped — [no-subagent] 本会话已加载 P1，未暴露 csl_review_spawn 或其他合格独立派发能力。",
+    "verification": "- Passed: 两项完成、实现快照与 Topic 版本核对通过，当前未重载 P2。",
+    "block": ""
+  },
+  "graphHash": "a216eecf73ea382b2dd266b14521b760f997fb4dcf01e0e487b3302db8e67871",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

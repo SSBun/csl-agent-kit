@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-033",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "扩展 Swift 代码风格模板结构",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "为 enum case 增加文档注释示例。"
+    },
+    {
+      "id": "s2",
+      "description": "按职责和协议分别拆分 extension，并示范多参数方法换行。"
+    },
+    {
+      "id": "s3",
+      "description": "验证 Swift 语法、差异格式与技能规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-033.md",
+    "sha256": "0dd0d073074acbb7201e10f597ad8ca11c2da6897951072dab1107edb774d306",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 为 enum case 增加文档注释示例。\n- [x] 按职责和协议分别拆分 extension，并示范多参数方法换行。\n- [x] 验证 Swift 语法、差异格式与技能规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

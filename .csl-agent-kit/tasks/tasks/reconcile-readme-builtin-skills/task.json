@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "reconcile-readme-builtin-skills",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按当前仓库核对并更新 README 内置技能说明",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据当前技能源码和实际安装入口，校正十种语言 README 的内置技能清单、数量、用例、安装说明和外部技能链接，保留 Guard 展示及无关改动。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/reconcile-readme-builtin-skills.md",
+    "sha256": "9a0f287d5a03d7b92a93ef1d700ea132e06df92c0e32140602118040aca3eae2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "对照技能目录、宿主清单和安装预览，校正示例、能力表与分类，检查链接、译文及 Guard 保留情况。",
+    "result": "- T1: 十版目录均与 16 个内置技能一致，默认示例仅引用核心技能。已核实私有外部仓库 14 项、手动检查与已移除 Hook 的区别，Guard 内容未变。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 摘要一致，差异格式检查通过，未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "protect-pi-writes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "主 Agent 文件写入保护",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi write/edit 拦截未读、过期与恢复后未重读的已有文件，保留新建和重读后正常修改。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/protect-pi-writes.md",
+    "sha256": "1302075eca49a2868c991f302a8a2938e1b8f4fc3bfcbdf535c396e93453fa1a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 22:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/protect-pi-writes/reviews/round-01.md",
+        "hash": "1ccd21a113f4980234da7d8e0a31efda70b4c280c1eab8cc9b9ebc4b765ba21d",
+        "snapshot": "artifacts/protect-pi-writes/evidence/2beede6e890accae4489cfe3e5ca60e0c9ae6ef6ea84ebc490bbd92572976ce3.json",
+        "digest": "2beede6e890accae4489cfe3e5ca60e0c9ae6ef6ea84ebc490bbd92572976ce3",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/protect-pi-writes/reviews/round-02.md",
+        "hash": "3c29392d1434834700c2e4044629f7bb325cc6825838041d933812ba1a222585",
+        "snapshot": "artifacts/protect-pi-writes/evidence/2beede6e890accae4489cfe3e5ca60e0c9ae6ef6ea84ebc490bbd92572976ce3.json",
+        "digest": "2beede6e890accae4489cfe3e5ca60e0c9ae6ef6ea84ebc490bbd92572976ce3",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: Pi 扩展拦截旧版本与未读修改；双 SDK 独立会话演示覆盖局部读取、新建、重新打开与外部变更。\n- Review gate: Passed — 第二次独立审查无阻塞项。TR-1 双 SDK host 日志确认真实回合及嵌套隔离与恢复；TR-2 运行摘要和当前快照均核对一致。",
+    "verification": "- Passed: 双版本严格类型检查、手工 SDK 演示和离线 Pi 会话均通过，保留外部内容且候选应用成功。未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

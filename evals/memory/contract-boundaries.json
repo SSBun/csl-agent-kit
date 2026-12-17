@@ -1,0 +1,30 @@
+{
+  "rejected": {
+    "version": "INVALID_RESPONSE",
+    "unknown": "INVALID_RESPONSE",
+    "extraDate": "INVALID_RESPONSE",
+    "receipt": "INVALID_RESPONSE",
+    "revision": "INVALID_RESPONSE",
+    "missing": "INVALID_RESPONSE",
+    "stringBool": "INVALID_RESPONSE",
+    "numeric": "INVALID_RESPONSE",
+    "partial": "INVALID_RESPONSE",
+    "overflow": "INVALID_RESPONSE",
+    "verb": "INVALID_RESPONSE",
+    "scope": "INVALID_RESPONSE",
+    "exact": "INVALID_RESPONSE",
+    "guess": "INVALID_RESPONSE",
+    "badDate": "INVALID_RESPONSE",
+    "endpoint": "INVALID_RESPONSE",
+    "stale": "INVALID_RESPONSE",
+    "supporting": "EVIDENCE_MISMATCH",
+    "citation": "EVIDENCE_MISMATCH",
+    "inserted": "EVIDENCE_MISMATCH"
+  },
+  "transportShapes": [
+    "openai-responses",
+    "openai-completions",
+    "local"
+  ],
+  "reversedRelationPassesLocalValidation": true
+}

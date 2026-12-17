@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "merge-proposal-tabs",
+  "title": "合并 Proposal 概览与设计标签页",
+  "version": 12,
+  "updatedAt": "2026-12-17T02:48:46.588Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T02:47:08.363Z",
+  "scope": "截图中的 Proposal TUI 详情页",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "合并简略概览及设计信息，保留其余标签导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "合并展示"
+    },
+    {
+      "id": "check",
+      "description": "核验导航和内容"
+    }
+  ],
+  "startedAt": "2026-12-17T02:47:22.938Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:47:23.308Z",
+      "result": "Design 首屏合并元数据、标签、摘要和正文",
+      "finishedAt": "2026-12-17T02:48:13.475Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:48:13.854Z",
+      "result": "六个实际 Proposal 均生成四页，示例首屏含 Scope，保留22条任务链接与4项资源，ES2023检查通过",
+      "finishedAt": "2026-12-17T02:48:29.442Z"
+    }
+  },
+  "results": {
+    "t1": "六个真实提案均生成四页，示例首屏含 Scope 和概览信息，保留22条任务链接与4项资源。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "tabs",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/current-plan.ts"
+    }
+  ],
+  "summary": "Proposal 默认 Design 合并概览和正文。仅验证页面数据和类型。",
+  "review": {
+    "grade": "R1",
+    "reason": "截图明确为概览和设计；仅合并一个只读展示数组，其他标签按内容导航；无写入或权限变更；六个实际提案与 ES2023 类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "7dd1990f2b3c043c25198b672d333fd69fafd4ef75ff5f37fd6ede46e8d6937a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4a26a5923451ecadcf358632e1a42cd833e2972a5120a6b331ce59ceb1ddf3c9",
+    "snapshot": "snapshot:merge-proposal-tabs:4a26a5923451ecadcf358632e1a42cd833e2972a5120a6b331ce59ceb1ddf3c9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "实际页面结构与内容核验通过，ES2023 编译通过，ES2022 不支持已有 findLastIndex。",
+    "at": "2026-12-17T02:48:46.435Z"
+  },
+  "completedAt": "2026-12-17T02:48:46.588Z"
+}

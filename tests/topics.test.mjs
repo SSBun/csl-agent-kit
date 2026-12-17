@@ -624,7 +624,7 @@ test("new CLI entry, spec package and manifest expose Topic without adding a tas
   const help = execFileSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
   assert.match(help, /topic <command>/);
   assert.match(help, /--kind task\|plan\|queue/);
-  const manifest = JSON.parse(fs.readFileSync(path.resolve(".claude-plugin/plugin.json"), "utf8"));
-  assert.ok(manifest.skills.includes("./skills/meta/task-topic"));
+  const manifest = JSON.parse(fs.readFileSync(path.resolve("package.json"), "utf8"));
+  assert.ok(manifest.pi.skills.includes("./skills/meta/task-topic"));
   assert.match(fs.readFileSync(path.resolve("skills/meta/task-topic/SKILL.md"), "utf8"), /Completing all members never closes a Topic/);
 });

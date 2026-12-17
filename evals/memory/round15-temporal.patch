@@ -1,0 +1,32 @@
+--- bitemporal.js
++++ bitemporal.js
+@@ -55,20 +55,12 @@
+   string(project);
+   const db = new DatabaseSync(file);
+   db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000');
+-  return bind(db, project, clock, false);
+-}
+-function bind(db,project,clock=Date.now,borrowed=true){
+-  string(project);
+   const cache = new Map();
+   function sql(s) {
+     if (!cache.has(s)) cache.set(s, db.prepare(s));
+     return cache.get(s);
+   }
+   function transaction(write, fn) {
+-    if (borrowed) {
+-      check(db.isTransaction,'Expected enclosing knowledge transaction');
+-      return fn();
+-    }
+     db.exec(write ? 'BEGIN IMMEDIATE' : 'BEGIN');
+     try {
+       const r = fn();
+@@ -425,6 +417,6 @@
+       };
+     });
+   }
+-  return borrowed ? {put} : { put, read, close: () => db.close() };
++  return { put, read, close: () => db.close() };
+ }
+-module.exports = { create, open, bind };
++module.exports = { create, open };

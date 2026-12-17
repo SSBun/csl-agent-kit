@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-glossary-correction",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Glossary Correction",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update `repo-map` so it produces a project glossary, not only a structural map."
+    },
+    {
+      "id": "s2",
+      "description": "Make glossary evidence-backed and focused on preventing user-agent terminology gaps."
+    },
+    {
+      "id": "s3",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the updated skill."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-glossary-correction.md",
+    "sha256": "05858f8b30c0b94cad215b0982a593115943ee2cbfe4112c8f991786a44a99dd",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update `repo-map` so it produces a project glossary, not only a structural map.\n- [x] Make glossary evidence-backed and focused on preventing user-agent terminology gaps.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the updated skill.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

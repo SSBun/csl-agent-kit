@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "memory-backend-apis",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提供向量与知识图谱扩展接口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供两类 API、错误约定及接入示例，不实现或部署后端。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-backend-apis.md",
+    "sha256": "4f9d5ccf4859361c1e6892f3b37d7a72b4b07527dd5970386b12dcf1f31e4a7b",
+    "kind": "task",
+    "parent": "memory-evaluation-and-evolution",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "通过包内可导入目录公开类型、接口检查与示例，无后端实现。当前 Pi 无独立子代理。",
+    "result": "- T1: bin/memory/providers 下类型契约、运行时、文档和示例。独立严格编译通过，23 个无效形状被拒绝，8 个错误码符合预期。\n- Review gate: Skipped — [no-subagent] 当前 Pi 未提供独立只读子代理调度能力",
+    "verification": "- Passed: 校验脚本再次通过，快照一致，无后端依赖。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "compact-task-panel",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简任务面板为标题状态与进度",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务面板所有区域均不再显示当前产物、下一动作、所需输入和阻塞恢复详情。"
+    },
+    {
+      "id": "t2",
+      "description": "任务标题、状态、进度及任务记录中的完整交接信息保持不变。"
+    }
+  ],
+  "scope": "仅精简 Pi 任务展示，不修改共享 core、任务记录格式或已有任务的交接内容；分区、Topic 面板、任务链接和刷新机制保持不变。保留无关未提交改动，不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-task-panel.md",
+    "sha256": "b4a73276f22026633197185b6ce9ee30f230c874bcf23843a23557982239ee14",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-23 15:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 移除任务面板的恢复详情渲染及不再需要的依赖。\n2. 同步回归断言、使用说明和受影响 Context。\n3. 检查语法、直接观察渲染结果并对照本任务修改前副本，记录完成证据。",
+    "result": "- T1: 渲染预览覆盖六种任务状态聚焦、无聚焦、清除及失效聚焦、RPC 和 /tasks，全部无当前产物、下一动作、所需输入及 Block 恢复详情；源码已删除恢复渲染与专用依赖。\n- T2: 所有预览保留任务标题、对应状态图标及 1/2 进度；样例索引与六份完整任务记录前后字节相同。相对修改前副本的增量核对确认进度、链接、排序、分组、Topic 与刷新逻辑未改，共享 core 和其他任务内容未改。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最后重跑 TS/JS 语法检查和 git diff --check 均通过，task_focus 确认当前任务；最终四文件身份已由 managed snapshot 冻结并在终态写入时重验。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

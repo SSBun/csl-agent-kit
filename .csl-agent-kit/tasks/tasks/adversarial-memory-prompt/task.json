@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "adversarial-memory-prompt",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "对抗审查并精简 ISO Memory 提示词",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "产出英文Memory记录提示词，与当前agent-memory契约一致，覆盖五项ISO原则并消除重复及工具边界歧义"
+    },
+    {
+      "id": "t2",
+      "description": "提示词经过独立Reviewer与Editor对抗审查，问题解决并保存最终审查报告；不部署或修改现行Memory系统"
+    }
+  ],
+  "scope": "交付英文提示词和最终对抗审查报告，不安装提示词、不修改当前技能、后台、配置或记忆内容。提示词与现行agent-memory共同使用；操作契约以技能为准，ISO原则仅指导知识选择和内容质量。保持temp短期例外、工具权限、并发写入及数据保留边界。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/adversarial-memory-prompt.md",
+    "sha256": "19c735d474969f0e55b8154e3eea8db2dad4f5870e9bba5b893c54782dd4b99d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 11:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 已完成六节英文提示词及主Agent自检。\n2. 独立Reviewer完整检查后返回APPROVED，无发现；提示词原文保持不变。\n3. 已保存唯一最终审查报告；核对批准内容身份后交付，不部署。",
+    "result": "- T1: 六节英文最终版本覆盖五项ISO、BCP14、temp例外和工具/存储边界；独立Reviewer检查全文及当前技能等八文件后无发现。提示词SHA256保持05fbf6e392677609bfc652be14fd530365148aece647ef015b2b32e4d44e1681，未部署。\n- T2: 独立Reviewer运行99ec2195-404a-4ef2-8e65-1f12f37853f3返回INITIAL (1) APPROVED，无未解决项；主Agent复核当前批准内容未变并保存reports/adversarial-review.md。未运行测试或真实维护批次。\n- Review gate: Approved — 显式adversarial-review：独立运行99ec2195-404a-4ef2-8e65-1f12f37853f3，INITIAL (1) APPROVED、无发现；实际提示词SHA256与当前快照一致。唯一最终报告：../artifacts/adversarial-memory-prompt/reports/adversarial-review.md。报告由主Agent编写，不扩大Reviewer批准范围。",
+    "verification": "- Passed: 最终八文件快照检查通过；提示词与独立批准SHA256一致，唯一最终报告结构和hash复核通过，自评仍适用。未部署，未运行单元测试、项目测试或真实维护批次。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

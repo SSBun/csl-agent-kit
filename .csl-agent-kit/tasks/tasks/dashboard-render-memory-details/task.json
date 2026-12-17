@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-render-memory-details",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "详情正文优先展示并使用第三方 Markdown/JSON 渲染",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "详情默认突出并展开主要正文，来源与元数据默认折叠且可手动展开。"
+    },
+    {
+      "id": "t2",
+      "description": "选择适合当前项目的第三方库渲染Markdown正文及JSON内容，不再仅以原始文本展示。"
+    },
+    {
+      "id": "t3",
+      "description": "保留现有详情查看与交互，渲染不执行内容中的脚本或不安全HTML。"
+    }
+  ],
+  "scope": "只优化详情呈现，正文默认展开、来源/元数据默认折叠；记忆文件及维护逻辑不变。第三方资源从本机npm依赖加载，不用运行时CDN，不增加前端框架。保持loopback、Bearer及同源/CSP保护，不允许内容执行脚本或自动请求外部图片。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-render-memory-details.md",
+    "sha256": "da686caf42ce40f182ada7187babd3cbf79485a4df6051d8628fd78a43d454da",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 18:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/dashboard-render-memory-details/reviews/round-01.md",
+        "hash": "4ebe937aadeb6bff9d42eb20232049f013b48216904a3dcd797b5b902994e167",
+        "snapshot": "artifacts/dashboard-render-memory-details/evidence/2e79229679f9ea2b12bafc902d084cbe59c12df4f239b53cfb2bef19bbb34d9f.json",
+        "digest": "2e79229679f9ea2b12bafc902d084cbe59c12df4f239b53cfb2bef19bbb34d9f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/dashboard-render-memory-details/reviews/round-02.md",
+        "hash": "272d75d7517070cda997ae0df2a789b7783b2610b1feb5375c6b4ef0ccb44a67",
+        "snapshot": "artifacts/dashboard-render-memory-details/evidence/3f1e78b53fb6d855e58997e40fc3f7734874b1ee2d449fe46165f9edaaa4bc25.json",
+        "digest": "3f1e78b53fb6d855e58997e40fc3f7734874b1ee2d449fe46165f9edaaa4bc25",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 固定兼容当前项目的Markdown与JSON浏览器库，设置静态资源白名单。\n2. 统一详情渲染与默认折叠，保留纯文本回退和原有操作。\n3. 在隔离实际服务/浏览器检查格式、JSON交互、错误回退、安全及窄屏。\n4. 独立审查后在空闲时加载真实服务并核验真实记忆详情。",
+    "result": "- T1: 隔离实际Chrome显示正文默认可见、来源元数据默认折叠；展开后JSON可读，换记录重置折叠，历史YAML头亦默认折叠。\n- T2: markdown-it14.2.0及json-formatter-js2.5.23固定安装并本机加载；标题/列表/表格/代码块/JSON树与有效JSON围栏实际渲染，205项数组可展开完整分组，包装包含资源。\n- T3: TR-1鼠标/键盘原失败已实际复现并修正；完整结构预检后深层constructor数据完整回退，无懒展开异常，正文字符串与JSON围栏原文一致。最终隔离浏览器全套观察再次通过：无脚本执行/危险节点/外部请求，CSP数组空、长数组/键盘/窄屏/缺库回退及401正常；真实部署待复审后。\n- Review gate: Passed — 新上下文只读复审6b33487a确认TR-1 resolved，无新增阻塞项；round02持久化并复核当前源码/vendor/证据快照。实际服务部署仍待最终核验。",
+    "verification": "- Passed: 独立复审后在后台空闲窗口加载实际服务，端口55815与token保持，renderer资源HTTP200。真实Chrome从卡片打开记忆：标题匹配、正文Markdown产生6个格式节点、metadata默认关闭且JSON树存在、无回退/页面错误/CSP违规；手动展开13个JSON键、键盘可用，切换记录重置关闭。真实历史after为Markdown且YAML头/metadata默认折叠、变更摘要保留；390px无页面/浮窗横向溢出，全部资源同源。最终四份JS语法、git diff及源码/vendor/两份review报告check-evidence通过。Self Assessment边界仍适用：特殊constructor结构回退完整原文，未运行单元或项目测试套件；task_focus失败已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

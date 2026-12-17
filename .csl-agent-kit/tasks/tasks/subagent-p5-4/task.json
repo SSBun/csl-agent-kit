@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-4",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.4  安全应用",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "主代理绑定版本和摘要，宿主复核，工作区互斥。验证并发修改、幂等、取消、部分应用及崩溃恢复不会盲目覆盖。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-4.md",
+    "sha256": "f3435421d1c61da142c8939f34d8ff118222bb9b45fe866fe80e811b8543f191",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-4/reviews/round-01.md",
+        "hash": "37236ac54f8b2c236802e81e3345502f32703ed31f2d1db9c7d17904c018274b",
+        "snapshot": "artifacts/subagent-p5-4/evidence/e7bc21e1ef115c57644f4008a70fc6210c0988955cecfd328d9df50c737e333f.json",
+        "digest": "e7bc21e1ef115c57644f4008a70fc6210c0988955cecfd328d9df50c737e333f",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "以同用户根的应用锁串行化写入，在宿主执行前后检查基准，以存档保留原文和中断进度。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 bf6406e4-d57c-4557-a6ba-d4bf99c243d6 已核对，无阻断项。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

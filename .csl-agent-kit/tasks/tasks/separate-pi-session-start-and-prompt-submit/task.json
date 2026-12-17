@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "separate-pi-session-start-and-prompt-submit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "拆分 Pi 的会话启动与消息提交 Hook",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新会话只触发一次 session-start，普通后续消息不重新运行启动规则。"
+    },
+    {
+      "id": "t2",
+      "description": "静态契约在后续轮次持续生效，内容相同时复用已有提示词区段。"
+    },
+    {
+      "id": "t3",
+      "description": "每条提交给 Agent 的新用户消息各触发一次 prompt-submit，消息处理与会话启动分开。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/separate-pi-session-start-and-prompt-submit.md",
+    "sha256": "80cdd84ea2ff8e98bbcee3ff561da63bb719b3166c0995c4f7e72c0f806a60aa",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 12:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 将会话启动规则接到 Pi 原生事件，并复用 Pi 的结构化提示词区段。\n2. 核对普通与排队消息的分发、会话重载和确认模式更新。",
+    "result": "- T1: Pi 1.10.0 和 1.4.0 离线会话都在 startup 和 reload 分别分发一次；中间三条消息不触发 session-start。见执行日志 003。\n- T2: Pi 1.10.0 的四个请求均只有一份静态契约，模式按 confirm、confirm、solo、solo 更新。未测供应商缓存与计费。\n- T3: 四条离线消息包含一条运行中排队消息，每条只出现一条 prompt-submit 记录，排队指引到达相应请求。\n- Review gate: Required — 生命周期与工作契约路由改动需新鲜只读独立审查。",
+    "verification": "",
+    "block": "- Reason: 当前会话没有可派发新鲜只读 Reviewer 的工具，生命周期改动的必需独立审查尚未执行。\n- Unblock when: 提供实际新鲜上下文和只读工具限制的 Reviewer 派发入口，能读取本任务和已固定的八份源码及相关资料。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

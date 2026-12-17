@@ -1,0 +1,69 @@
+{
+  "schema": "task/v2",
+  "id": "standardize-built-in-skill-english",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将所有内置技能统一为简洁清晰的英文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前仓库所有活动内置技能的主文件、Agent 元数据、运行参考、内置 SOP 与模型提示词均使用简洁、清楚的英文。"
+    },
+    {
+      "id": "t2",
+      "description": "保留原有职责、触发条件、授权与安全边界、审查和完成要求、数值、命令及接口含义，不因翻译或精简改变行为。"
+    },
+    {
+      "id": "t3",
+      "description": "完成逐包语言与含义核对、必要静态检查和受影响技能质量检查，列明因语言测试或原文引用需要保留的非英文内容；不改历史任务、用户数据及无关工作。"
+    }
+  ],
+  "scope": "统一当前仓库 skills/dev、skills/domain、skills/meta 下所有活动内置技能及其自有运行规范。覆盖 SKILL.md、Agent 元数据、运行参考、内置 SOP/范本与模型提示词；包括 Task 共用的规范依赖，不能只处理主文件或 Task/Agent 前缀。以当前发现入口为准，目前发现31个内置技能；不将数量写为用户验收阈值。\n这是新的实施结果，保持上轮只读审计与此前 Task 重构、目录改名任务的完成记录不变。归档/删除技能、第三方原文、仓库外安装副本和用户数据不属于拟修改范围。语言测试输入、精确原文引用及必要业务值需保持原值并逐项说明；周围运行说明仍统一英文。不以语言统一为由改 API、数据格式、服务配置、工作流或用户回复语言。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/standardize-built-in-skill-english.md",
+    "sha256": "dd1f01cb3d6ef9416d1a99ec59f6b5272de22ccb98de28dd78ec8913813dd3d4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 21:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/standardize-built-in-skill-english/reviews/round-01.md",
+        "hash": "952ad726801011f508336de3706226fa3fcb07b3b4bcadc164aa0c8452124e7c",
+        "snapshot": "artifacts/standardize-built-in-skill-english/evidence/1dbab719316e8f03c985c1c4cd74b0b43c2598e6e8c9c3c89f2a7a5c4722351b.json",
+        "digest": "1dbab719316e8f03c985c1c4cd74b0b43c2598e6e8c9c3c89f2a7a5c4722351b",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/standardize-built-in-skill-english/reviews/round-02.md",
+        "hash": "3cabf333ac7c24fddfb5c33058b23f18b46924e42e7e05f3c44eb075a430d467",
+        "snapshot": "artifacts/standardize-built-in-skill-english/evidence/e4dc31f60122780dcc092c0f6d8eec5ade17207f1e70cff4d32e9955f053ce61.json",
+        "digest": "e4dc31f60122780dcc092c0f6d8eec5ade17207f1e70cff4d32e9955f053ce61",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/standardize-built-in-skill-english/reviews/round-03.md",
+        "hash": "4fe946c60ef866f9b88caef50d98a9b0021e9d2df9ba172c4fe5cf92076a90d6",
+        "snapshot": "artifacts/standardize-built-in-skill-english/evidence/d7a25c85f98ac5df355462fa48288ba1af0a81e2c8e6b5f5b3abccaafa27672e.json",
+        "digest": "d7a25c85f98ac5df355462fa48288ba1af0a81e2c8e6b5f5b3abccaafa27672e",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 冻结当前完整产物、并行范围与检查证据，按 R2 执行 fresh 只读 task-review。\n2. 对照实际文件处理已确认问题，必要时刷新证据并继续独立复核；保留当前授权和范围。\n3. 复核最终内容身份、剩余中文例外及验证限制，完成当前任务并交付。",
+    "result": "- T1: 当前31个内置技能的94份自有操作文本已按清单扫描和上下文核对，普通中文操作段已英文化；真实 Memory Hook 模型模板也已翻译。保留五份必要字面量/原文例外及本来已英文的提示词和规范。见 language-audit.json、memory-hook-prompt-check.json 及 task-owned.patch；不宣称所有外部源资料或用户数据都为英文。\n- T3: 已找到适用的内置ASD-STE100写作SOP并应用短句/主动语态/条件保真指导，项目没有独立SOP目录。全量Skill Quality32包零失败、13包体积警告（两包本轮新增并已披露），本地91份Markdown的103个引用零失败，五份SOP/范本结构与Hook关键配置核对通过，六个JSON样例含嵌套config可解析，样例/提示脚本语法检查通过，scoped diff --check通过。未运行单元/项目测试、Agent回放或安装刷新，不声称CI恢复；历史、第三方、用户数据及并行实现未归入本任务改动。\n- T2: 第二轮独立确认TR-1 resolved，owner复查保持。已核实并修正TR-2：程序调用可以额外选择完全在内存中构造输入，不排除--input JSON文件；与原中文及实际CLI upgrade分支一致。translation-correction-02.json证明相对第二轮只改这一句；31文件范围内其余内容hash不变，执行代码、接口、服务和知识数据未改。语言/范围/差异与迁移包质量已刷新，历史两轮报告保留；不把静态通过等同全部语义已保证，待第三轮fresh独立反馈。\n- Review gate: Passed — 第三轮fresh只读独立Reviewer（run 0d44b9ca-1d1e-429b-9cea-53da7875c9c8）报告无新问题、无Target阻断缺口，明确TR-1/TR-2 resolved；原始反馈已注册reviews/round-03.md，SHA256 4fe946c60ef866f9b88caef50d98a9b0021e9d2df9ba172c4fe5cf92076a90d6。owner直接核对两处原文/现文、文件输入CLI，31当前/前版本hash、94操作文本hash及32不变脚本/一个模板文字脚本均符合当前证据；三轮保存反馈与源输出尾部逐字节相同。check-evidence已验证当前168文件快照及三报告。复核为fresh而非fork，实际只读工具与完整读取范围见反馈；共享历史摘要和未独立执行作者命令限制保留，不当作盲审或运行行为证明。",
+    "verification": "- Passed: 最终核验在Passed审查门禁写入后执行：check-evidence验证当前168文件托管快照，三份登记报告路径/头/摘要及身份对应，check有效；owner另核31当前文件与31原始副本SHA、94操作文本SHA及32脚本不变/1提示模板脚本状态，三轮反馈均与原返回内容逐字节一致，scoped git diff --check通过。最终质量19 pass/13 warning/0 failure（32发现包含一个非目标本地包），13体积警告及两个新增来源保留。第三轮fresh实际只读反馈无新问题/Target阻断缺口，TR-1/TR-2独立resolved且owner复查修正文案及CLI入口保持，ledger原子关闭。最终观察仍支持原三维自评，无需改等级；所需独立语义检查已完成。未运行单元/项目测试、真实Agent回放、Hook/业务/迁移/服务操作、安装缓存刷新或完整STE认证；不宣称运行行为保证或CI恢复。本任务仅文字/提示模板，运行逻辑、配置、知识数据及并行实现未改。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "draw-task-dag",
+  "title": "在 Pi 任务面板绘制有向依赖图",
+  "version": 7,
+  "updatedAt": "2026-12-15T15:46:09.064Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T15:40:55.159Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "dag",
+      "description": "Current 和 Plan 展示顺序、分支、合流及跨层依赖，保留导航和窄屏可读性"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-15T15:41:02.020Z",
+  "summary": "Current 与 Plan 共享轨道式 DAG，步骤、目标分组，保留子任务导航及窄屏文字依赖。",
+  "results": {
+    "dag": "原生 Pi 组件模拟截图原任务和隔离五节点六条边图，在 38、56、92、120 列未溢出，检查分叉、混合汇合和跨层边，双击子任务成功；70 节点宽图保留 69 条文字边。严格类型检查通过。"
+  },
+  "childVersions": {},
+  "review": {
+    "grade": "R1",
+    "reason": "明确的只读终端视图布局，四个文件只涉及 UI 投影、线条和选择，没有数据写入或依赖调度变化。错误影响可通过退出视图恢复。已逐项核对顺序、合流、焦点导航、实际组件重排和类型，未要求独立复核。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "967356c22ebbf92713c8c82497c882ca96d3d4afb2de9fb0f30f00a540050671",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "441987ec6838bb9fdfad8ca11f41058295837d771e3ce6f1c430000f09de6e65",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "e1bfdf37b7fe5c7885538d2647cdc912f9dab495f6f5f30f68ef07ac8ef5fc52",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "188f13372dbb6ab0ba99568d3a7fadb014e7cf6fd7498129668bd849d6344a70",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8f42543778bdfb421c552f02453a12b730d7e44e146df760ceae48f4cb6a8c1f",
+    "snapshot": "snapshot:draw-task-dag:8f42543778bdfb421c552f02453a12b730d7e44e146df760ceae48f4cb6a8c1f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复查原生组件输出与先前记录逐字节相同。未运行单测，当前旧 Pi 宿主无法聚焦 createdAt 记录，需要重载。",
+    "at": "2026-12-15T15:46:08.894Z"
+  },
+  "completedAt": "2026-12-15T15:46:09.064Z"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-ste100-dictionary-json",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 STE100 词典 JSON 为纯词条内容",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "词典 JSON 仅保留全部词条的内容字段，移除坐标和其他非词条元数据"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-ste100-dictionary-json.md",
+    "sha256": "c382c2a2380e9374e8a42276e99f94113f601aaf81195dc75f328341b9b15636",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 17:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: JSON仅含2198条词条数组和指定7个内容字段；全部字段值与原记录一致，JSON回读通过，说明标注现行格式。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终JSON为数组，2198条、787532字节；内容哈希66c29b08dae98434a458ff195307f6a6e640692de437d7d7f2db9317dd85dd59；说明已注明格式变更。未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

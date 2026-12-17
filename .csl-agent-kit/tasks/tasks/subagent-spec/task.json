@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-spec",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立 Subagent Topic 与架构和路线图",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Topic 纳入两份可追踪规格，明确阶段、边界和验收。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "1c2d0605bb432115ef84de38de78d28710f1312d50077676059b7359e1b58856"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-spec.md",
+    "sha256": "740ba1612fa9c2ccbc1ee890a042381065773e2e8f4ed31e80401af7263cb743",
+    "kind": "task",
+    "parent": "bootstrap-subagent-runtime",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "建立 Topic，固定资源并核对关联。",
+    "result": "- T1: Topic check 有效，1c2d0605 资源表含两份 normative 文件和三个任务。\n- Review gate: Skipped — [no-subagent] 当前会话无独立派发工具",
+    "verification": "- Passed: 核对资源链接、权限、阶段、任务关联和生效版本",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

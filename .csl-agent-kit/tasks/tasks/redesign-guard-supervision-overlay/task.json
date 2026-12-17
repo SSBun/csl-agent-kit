@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "redesign-guard-supervision-overlay",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "改进 Guard 监督面板并用 guard-preview 验证设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 guard-preview 验证面板的目标、进度、证据、下一步和人工介入提示，保留聊天和现有操作。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/redesign-guard-supervision-overlay.md",
+    "sha256": "d9f527d515399806e7a82e361c9a749982a48cf2df7693af33b0ea2f0c2356c2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 17:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "为预览提供专用进度视图和场景，实际渲染不同尺寸并检查正式入口保持原布局。",
+    "result": "- T1: 通过 GuardPreview 渲染 360 组合并核对 4 个模拟操作，已呈现目标、验收与证据、自报进度、等待原因和下一步。正式入口保持默认三页。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 两文件摘要一致，未运行项目测试和真实监督。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

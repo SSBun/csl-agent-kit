@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "apply-guard-status-icons-and-colors",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "把 Guard 状态图标和配色应用到 Pi 面板与状态栏",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 的 Guards 面板和底部状态栏按已选预览展示 12 个 Guard 状态的图标、英文标签和深浅主题配色。"
+    },
+    {
+      "id": "t2",
+      "description": "底部状态栏正确呈现无 Guard、单个和多个 Guard 的状态，点击仍可进入原有聊天浮窗流程。"
+    },
+    {
+      "id": "t3",
+      "description": "无 Guard 时静态显示 ○ Idle，深色 #94a3b8、浅色 #475569，保留点击创建行为，预览补充对应选项。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/apply-guard-status-icons-and-colors.md",
+    "sha256": "67bcb9eca2803e1db13ab241f8b1d9ddfd857db144b1e105408a49af5920c313",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 13:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 十二种实例状态表保留原图标与配色，本次只增加独立 idle 样式。\n- T2: 单多个实例聚合和点击路径未变；无实例回退改用共用格式化。\n- T3: 执行实际格式化函数确认 ○ Idle、dark #94a3b8、light #475569；预览和文档同步。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核三文件快照及现有实例状态表与点击路径。本轮未运行测试、完整类型检查、会话重载或 GUI 观察；不声称当前会话已加载。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

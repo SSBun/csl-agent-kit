@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "slim-session-workflow-contract",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简会话工作流契约的 HTML 实施方案",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "精简会话常驻注入，逐字保留原契约的全部概念与约束，并从实际工作流入口按阶段读取迁移的内容"
+    },
+    {
+      "id": "t2",
+      "description": "用一个可独立打开的 HTML 说明方案并展示每个拟改文件的完整差异"
+    }
+  ],
+  "scope": "按已确认的单文件 HTML 方案实施八份差异，保持 HTML 中的差异可对照实际源码。原契约的所有原文区块逐字保留，现有授权、存储和审查规则维持原语义。长期记忆接入属于独立任务。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/slim-session-workflow-contract.md",
+    "sha256": "8a66a904c30185b45520ee7e84962d3d3ac3268ca8c07a5cd189234f5c59a373",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 14:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 对照工作区当前版本重核八份补丁，逐节比较原文并确认实际入口加载对应指导。核实安装产物可访问新增引用。\n2. 应用确认过的差异。核对正常模式、异常回退及实际注入文本，验证变更的 Skill 包。\n3. 在实际宿主验证路由、纯探索、目标确认、SOLO、暂停、独立反馈及 R2 阻塞场景。跨宿主工作流契约改动按 R2 处理，实施会话需能派发新鲜只读 Reviewer。依据实际适用范围运行授权检查。",
+    "result": "- T1: 相对 5a55c32 核对，原文 16 区逐字保留一次，三个 Skill 按阶段引用新文件，发布清单包含相关资源。隔离执行 Hook 确认 162→54 行，默认模式 19,781→5,993 字节，四种模式及回退的附加段一致。四个 Skill 质量检查无失败。真实宿主模型遵循及独立审查仍待核验。\n- T2: 自包含 HTML 已提交于 5a55c32 前置基线。从页面提取的八份完整差异在已修改工作区通过 git apply --reverse --check，逐节对照覆盖 16 个原文区块。\n- Review gate: Required — R2。当前会话尚无新鲜只读 Reviewer 派发入口。",
+    "verification": "",
+    "block": "- Reason: 跨宿主契约重构属于 R2。当前 Pi 会话没有可派发新鲜只读 Reviewer 的工具，未能启动强制独立审查。实现和自检已保存。\n- Unblock when: 会话具有实际新鲜上下文和只读工具限制的 Reviewer 派发入口，且 Reviewer 能读取当前任务及固定源码快照。恢复后核验快照、完成独立审查与最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

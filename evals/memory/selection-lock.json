@@ -1,0 +1,17 @@
+{
+  "model": {
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "version": "1.10.0",
+  "node": "v22.22.3",
+  "samples": "33262fc3c973f907893b35d44eee55ddfdb0c717197f3fdc8ce4e567d78fc12e",
+  "scorer": "f2d79cfb845118ca7610f7a30005071f6fdef93105da39ceecd6d4babc40cc39",
+  "source": {
+    "core.js": "6e3975ebd01df78a855b13fd9732a34fb615e6f981be7ac6dc3f715587670afe",
+    "retrieval.js": "c5ab04461d78d5512b6f61d4906d48de4aadf4c57f9a84deb089846e7e40aabb",
+    "formation/agent.js": "52192216324903be85a004f65d0123d51e2fecbdefec95b3d91871bcfbaa84c8",
+    "providers/local.js": "512f9fac899eb6c9d8cd3f1457998be266f6ebbbd0f3500be8d125d55c534cc6",
+    "providers/qwen_local.py": "516e28dd0f6fbcf4e12edf6087e18c846c2df0b544872300d3e8075659f8adce"
+  }
+}

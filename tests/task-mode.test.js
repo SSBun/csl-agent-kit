@@ -14,11 +14,7 @@ test("task-mode is a distributed Skill sharing the existing CLI", () => {
   assert.match(skill, /\.\.\/task-core-lib\/shared\/scripts\/task-mode\.js/);
   assert.match(skill, /project\/global only/);
   assert.match(skill, /Do not.*invent an ID/);
-  const claude = JSON.parse(fs.readFileSync(path.resolve(".claude-plugin/plugin.json"), "utf8"));
-  assert.ok(claude.skills.includes("./skills/meta/task-mode"));
-  const codex = JSON.parse(fs.readFileSync(path.resolve(".codex-plugin/plugin.json"), "utf8"));
-  assert.equal(codex.skills, "./skills/");
-  assert.ok(fs.existsSync(path.join(codex.skills, "meta/task-mode/SKILL.md")));
+  assert.ok(require("../package.json").pi.skills.includes("./skills/meta/task-mode"));
 });
 
 function fixture() {
@@ -124,6 +120,9 @@ test("CLI persists between processes and contract hook resolves native session i
   try {
     const script = path.resolve("skills/meta/task-core-lib/shared/scripts/task-mode.js");
     const args = ["--workspace", f.root, "--host", "pi", "--session", f.options.sessionId];
+    const other = spawnSync(process.execPath, [script, "show", "--workspace", f.root, "--host", "other", "--session", "s"], { encoding: "utf8" });
+    assert.equal(other.status, 1);
+    assert.match(other.stderr, /Only Pi sessions/);
     const saved = spawnSync(process.execPath, [script, "set", "session", "solo", ...args], { encoding: "utf8" });
     assert.equal(saved.status, 0, saved.stderr);
     const shown = spawnSync(process.execPath, [script, "show", ...args], { encoding: "utf8" });

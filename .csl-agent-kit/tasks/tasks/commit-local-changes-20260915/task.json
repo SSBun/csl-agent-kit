@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "commit-local-changes-20260915",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按关注点分组提交当前全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部本地 Git 改动按独立功能或关注点分组提交，不将无关改动混入同一提交"
+    },
+    {
+      "id": "t2",
+      "description": "每组使用清晰的 Conventional Commit 风格消息，并核对提交内容与最终工作区状态"
+    }
+  ],
+  "scope": "包括本次开始时全部 tracked 与 untracked 改动，以及本任务生命周期记录；只组织提交，不修改既有功能，不丢弃改动，不推送远端，不运行测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-local-changes-20260915.md",
+    "sha256": "edb75b840416353c8a574ae7a5c038e5ed00baf5f804e03beeeddaffab383a1c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-17 13:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对完整 status、tracked diff 和 untracked 内容，按关注点建立分组。\n2. 分别提交 ANSI 扩展（含依赖与文档）、字符电路 SOP、前次冲突修复任务记录；共享索引仅暂存对应条目。\n3. 完成本任务记录并单独提交，核对每个提交内容和最终工作区状态。",
+    "result": "- T1: 起始交付物已拆为 ea1c546（ANSI 扩展、依赖与文档）、55385d9（字符电路 SOP）、e5754ad（前次冲突修复记录）；diff-tree 精确文件集合与逐字节内容对比通过。剩余仅本任务记录与对应索引，独立收尾提交。\n- T2: 前三组消息分别为 feat(pi): add ANSI text rendering tool、docs(sops): add monospace circuit diagram guidance、chore(tasks): record ANSI extension conflict resolution；逐组检查 staged diff、diff --check 通过。最终收尾消息为 chore(tasks): record grouped local change commits，提交后复核 status；未推送，未运行测试。\n- Review gate: Skipped — R1 提交组织操作，文件集合及内容保持均已验证，未请求独立审查。",
+    "verification": "- Passed: 提交范围及内容精确比对通过，剩余仅本任务生命周期记录；任务 validate 与 diff --check 通过。完成记录后独立提交并最终核对 status；未运行测试或推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

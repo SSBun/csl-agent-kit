@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "illustrate-concept-metro-article",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 MyWiki Concept Metro 文章补充图解",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在已保存的 Concept Metro 文章中加入解释核心思想、概念关系与流程的图解，保留原文含义和完整性。"
+    },
+    {
+      "id": "t2",
+      "description": "将三张文本图替换为文章内可显示的图片，移除文本图并保留正文和图注。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/illustrate-concept-metro-article.md",
+    "sha256": "1444a234a5cce01c2efa83c7a44a17f05fd90beefb82440cce2aa8dd49c5f332",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 15:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 原三图主题保留，改为 PNG 图片，正文与图注保持；逐张读取视觉核对中文与关系通过。\n- T2: 三张 PNG 以相对路径插入文章，三块文本图已全部移除；sharp 元数据检查格式 PNG、宽2800像素，三条链接均指向有效文件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 三张 PNG 可解码且链接存在，图片正文已核对，未在实际 MyWiki 阅读器验证，未运行测试，未确认远端同步。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

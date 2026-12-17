@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "builtin-local-link-target",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "更新内置规则的本地链接目标格式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "内置规则要求本地链接使用完整绝对 file URL 且目标不加尖括号，标签不限"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/builtin-local-link-target.md",
+    "sha256": "ba2c79a965eb8a8e4406162a216cb2ea85213b670a38e6c48bdb5f0b281802da",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 16:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 内置规则已明确完整绝对file URL、目标无尖括号且标签不限；真实注入器确认加载该内容\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照绑定当前内置规则，实际注入包含新规则且合并顺序正确；其他作用域冲突已披露",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

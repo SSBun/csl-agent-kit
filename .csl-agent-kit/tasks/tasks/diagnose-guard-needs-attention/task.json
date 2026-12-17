@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-needs-attention",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查明 Guard 收到指令后停止监督的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对截图对应实例的运行状态和公开记录，查明这次 Guard 停止的直接原因及能够继续监督的条件。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-needs-attention.md",
+    "sha256": "909b1b1c916046d8dd69b4d108740e64710463c2a2f4dc9b6b3c449b418641c7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 17:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 现场会话最后为 direct_chat，目标 waiting_user。投递失败后 guard_report blocked，enabled=false 且无计时、无投递。目标现已 idle，恢复环境成立。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 现场运行态及保存的工具回执一致，状态转移与代码匹配。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

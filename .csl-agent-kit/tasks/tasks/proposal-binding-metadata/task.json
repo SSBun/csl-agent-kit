@@ -1,0 +1,176 @@
+{
+  "schema": "task/v2",
+  "id": "proposal-binding-metadata",
+  "title": "已完成任务的提案归属与内容版本解耦",
+  "version": 20,
+  "updatedAt": "2026-12-17T05:04:45.505Z",
+  "status": "completed",
+  "proposalId": "task-system-v2",
+  "createdAt": "2026-12-17T04:55:23.884Z",
+  "scope": "Task 归属元数据、内容版本、事务与兼容",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "binding",
+      "description": "完成后可变更 Proposal 归属，内容版本、证据、父子依赖保持有效"
+    },
+    {
+      "id": "history",
+      "description": "归属有独立并发控制和审计，兼容原历史、检查点及中断恢复"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "store",
+      "description": "实现归属和审计分离，更新 CLI 指引"
+    },
+    {
+      "id": "validate",
+      "description": "验证完成补绑、历史恢复和内容版本"
+    }
+  ],
+  "startedAt": "2026-12-17T04:55:23.933Z",
+  "states": {
+    "store": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:55:24.020Z",
+      "result": "归属元数据、历史、CLI 及 Pi 记录已接入。",
+      "finishedAt": "2026-12-17T04:58:50.945Z"
+    },
+    "validate": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:58:51.041Z",
+      "result": "在临时工作区验证完成子任务补绑、换绑、父任务验收、旧日志、检查点和中断恢复。",
+      "finishedAt": "2026-12-17T04:59:27.127Z"
+    }
+  },
+  "results": {
+    "binding": "实际 assign CLI 与临时工作区验证完成后补绑、解绑、换绑，状态、版号、结果、审查、最终验收和完成时间保留；父任务依赖有效。TR-1 核对：补绑、解绑均不解除旧 Topic 导致的 stale 状态，真实 start 路径仍拒绝，单独 adopt 才恢复。",
+    "history": "混合旧历史、补绑事件和检查点，通过并发防护、分页重试、中断恢复和 Pi History 检查，类型与技能检查通过。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T05:01:15.604Z",
+      "kind": "review",
+      "text": "TR-1 的触发路径属实，归属操作位于执行门之前。按用户定义，归属只改元数据，执行门独立。旧实现也先处理归属。合成记录验证变更前后 topicCurrent=false，start 均拒绝；只有单独 adopt 才能解除。将此语义写入代码、CLI 指引并复审。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:04:44.931Z",
+      "kind": "review",
+      "text": "复审无阻塞发现。TR-1 已通过合成旧 Topic 场景核对，归属变更不会让 stale 任务执行。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "2eb1ebc2-d876-4af4-bb64-e65443143ed9",
+      "snapshot": "snapshot:proposal-binding-metadata:39b33c6d90f6ca3d7f411191dd579f55aaa8ce41c654aacd1432f57949427acc",
+      "outcome": "findings",
+      "archiveHash": "8bcdf70104caf432faf16394db7ab3304cc30b81f37e05a4a6943b6569a1bb65"
+    },
+    {
+      "runId": "cbfc173f-48b8-48eb-a109-16aaff453b60",
+      "snapshot": "snapshot:proposal-binding-metadata:518840ecae0c6e1fd4c12828ac1a39b1b28c713b81fbaabf10864bbf87466806",
+      "outcome": "no blocking findings",
+      "archiveHash": "cf320e49b1a972ca2b68a814b80ebdb70b95fdf7291dfe08a80d6d179c3f000c"
+    }
+  ],
+  "summary": "Proposal 归属可以在任务完成后调整。内容版本和验收保留。旧 Topic 执行约束仍有效。未运行单元测试。",
+  "review": {
+    "grade": "R2",
+    "reason": "核对任务事务、兼容历史、执行约束与归属分离。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "951e829239e61518484632a93fcfb472d42f7b671cb9800c166f9857c15b94ed",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts",
+        "sha256": "d2e64efce6ab7939febd439a021ae05ca92bc56d6d4129b3e441b66084932df6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "3243c3eddbd0c492366cc9b40def09984323543c1eaea9175614dddafb8dd096",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "06a3409fa9deb40e2cd91b2a9e325b052373d2f1abe0580ac2149a33a18cd3ec",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "518840ecae0c6e1fd4c12828ac1a39b1b28c713b81fbaabf10864bbf87466806",
+    "snapshot": "snapshot:proposal-binding-metadata:518840ecae0c6e1fd4c12828ac1a39b1b28c713b81fbaabf10864bbf87466806",
+    "extra": [
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": "bin/tasks/checkpoint.js",
+        "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "c354ed27acfb3b1a4967f92f8fd0c1f1141e8835cd7922eed6629f2aec58f17f"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "5c62aea0cce3a91ebbd4e127f333fc4220c16eaebf04ba64c3d4e8284da854c1"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终快照、CLI 样例、完成父子依赖、旧 Topic、检查点分页与中断恢复均已核对。语法、类型、技能检查均通过。未运行单元测试或真实 Pi 客户端。",
+    "at": "2026-12-17T05:04:45.227Z"
+  },
+  "completedAt": "2026-12-17T05:04:45.505Z"
+}

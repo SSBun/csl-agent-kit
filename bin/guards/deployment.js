@@ -13,7 +13,7 @@ class GuardDeployment {
     if (this.data?.ownerId === this.bridge.owner.instanceId) return this.data;
     const previous = r.read(this.file);
     const sameOwner = previous?.ownerId === this.bridge.owner.instanceId;
-    const candidate = { schema: "csl-guard-deployment/v1", targetId: this.bridge.targetId, ownerId: this.bridge.owner.instanceId, token: sameOwner ? previous.token : r.id(), draft: previous?.draft || { name: "Session Guard", role: "Session Guard", responsibilities: [], completionCriteria: [], schedule: { intervalSeconds: 300 } }, guardId: sameOwner ? previous.guardId : null, viewerBlock: sameOwner ? previous.viewerBlock : null };
+    const candidate = { schema: "csl-guard-deployment/v1", targetId: this.bridge.targetId, ownerId: this.bridge.owner.instanceId, token: sameOwner ? previous.token : r.id(), draft: previous?.draft || { name: "Session Guard", role: "Session Guard", responsibilities: [], completionCriteria: [], schedule: require("./model-settings.js").creationPolicy({}).schedule }, guardId: sameOwner ? previous.guardId : null, viewerBlock: sameOwner ? previous.viewerBlock : null };
     this.save(candidate);
     return this.data;
   }

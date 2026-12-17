@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "sync-live-guard-with-preview",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将当前 Guard 预览的界面与交互同步到真实浮窗",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "真实 Pi Guard 浮窗采用当前预览的布局、会话标签页、消息标题配色和默认详情折叠；用户可用相同入口展开详情、切换页面。"
+    },
+    {
+      "id": "t2",
+      "description": "真实浮窗的聊天、活动和配置展示对应的实际 Guard 数据。现有自然语言确认、命令、后台监督与派发照常运行。"
+    },
+    {
+      "id": "t3",
+      "description": "/guard-preview 保留样例数据与独立试验能力，仍可在该入口测试新功能。"
+    }
+  ],
+  "scope": "同步当前 `/guard-preview` 已确认的浮窗布局、消息样式与页面交互。真实入口继续用 Guard 的公开会话数据和既有客户端权限。预览保留单独注册的入口、样例、模拟控制与 `/samples`。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sync-live-guard-with-preview.md",
+    "sha256": "f1bb02fc5f2aa943bc98fd016604c779e2069e4c60f30cfadbd46f1a1b409473",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 15:53)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 通过实际 `/guard chat` 和 `/guard-preview` 验证共用布局、绿蓝 RGB 标题、默认折叠、键鼠切换和 25 组终端尺寸，并验证 Tab 在斜杠补全打开时优先补全。[界面观察](../artifacts/sync-live-guard-with-preview/evidence/observations.json)\n- T2: 验证配置中空会话、实际角色和计划变更、真实活动、工具事件、最终回复与重开历史。验证提案和确认、一次性组合派发、目标确认拦截以及模型失败时的命令回退。[界面观察](../artifacts/sync-live-guard-with-preview/evidence/observations.json)、[控制路径观察](../artifacts/sync-live-guard-with-preview/evidence/intent-observations.json)\n- T3: 确认 `/guard-preview` 可显示与展开样例、通过 `/samples` 复位，且预览操作未创建真实 Guard。[界面观察](../artifacts/sync-live-guard-with-preview/evidence/observations.json)\n- Review gate: Required — R2 独立只读审查",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话没有可调用的 Reviewer 调度工具来建立独立新上下文和实际只读权限。源码快照与自查证据已核验，尚无独立审查结果。\n- Unblock when: 可调度独立新上下文的只读 Reviewer，核对固定源码和隔离证据。有发现时修复和复查，通过后完成最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

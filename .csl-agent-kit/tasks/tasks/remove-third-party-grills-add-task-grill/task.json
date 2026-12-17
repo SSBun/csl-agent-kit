@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "remove-third-party-grills-add-task-grill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Task: Remove third-party grill wrappers, add personal task-grill skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-third-party-grills-add-task-grill.md",
+    "sha256": "8503b1a782db2b4ca5654de4f45ffba91d8f0e61ee4658f038d6bd0795f68bf8",
+    "status": "completed",
+    "original": "Completed (2026-08-10)",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "",
+    "result": "- Removed `skills/mattpocock/grill-me` and `skills/mattpocock/grill-with-docs`; `grilling` retained (dependency of `improve-codebase-architecture`).\n- New personal skill `skills/task-grill/`: grilling interview rules + task-recording rules (no grill dialogue into an existing task's file; standalone topics get a new canonical task).\n- References updated: README (table row, conflict note, `npx skills add/remove` examples), `.cursor-plugin` / `.claude-plugin` / `.codex-plugin` plugin.json.\n- Validation: local quality gate validate all ok; resource boundary ok (375 tokens initial load).\n- Not committed (not requested).",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

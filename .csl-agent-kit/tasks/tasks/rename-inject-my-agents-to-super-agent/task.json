@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "rename-inject-my-agents-to-super-agent",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Rename Inject My Agents To Super Agent",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Rename `skills/inject-may-agents` to `skills/super-agent` and rename bundled `references/AGENTS.template.md` to `references/AGENTS.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Rewrite the skill behavior so `super-agent` asks which agent config file to replace, backs up the old file, then symlinks the bundled default instructions."
+    },
+    {
+      "id": "s3",
+      "description": "Update skill metadata, README, plugin manifests, marketplace keywords, and Pi slash-command aliases from `inject-may-agents` to `super-agent`."
+    },
+    {
+      "id": "s4",
+      "description": "Run validation, stale-reference grep, package checks, and `skill-quality` audit."
+    },
+    {
+      "id": "s5",
+      "description": "Record review evidence and unresolved risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rename-inject-my-agents-to-super-agent.md",
+    "sha256": "a88c22d75cca07e8a191b98fbc85dee54b385386d046d672ddb1feaf0486c1ff",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Rename `skills/inject-may-agents` to `skills/super-agent` and rename bundled `references/AGENTS.template.md` to `references/AGENTS.md`.\n- [x] Rewrite the skill behavior so `super-agent` asks which agent config file to replace, backs up the old file, then symlinks the bundled default instructions.\n- [x] Update skill metadata, README, plugin manifests, marketplace keywords, and Pi slash-command aliases from `inject-may-agents` to `super-agent`.\n- [x] Run validation, stale-reference grep, package checks, and `skill-quality` audit.\n- [x] Record review evidence and unresolved risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,20 @@
+{
+  "matches": {
+    "cacheStore": true,
+    "refresh_token": true,
+    "refresh token": true,
+    "cache store": false,
+    "安装依赖": false,
+    "依赖安装": true,
+    "依赖 安装": true,
+    "unrelated": false
+  },
+  "changedOnRead": false,
+  "concurrentReaders": [
+    5,
+    10
+  ],
+  "mixedReaders": 5,
+  "revisionConflicts": 1,
+  "retries": 5
+}

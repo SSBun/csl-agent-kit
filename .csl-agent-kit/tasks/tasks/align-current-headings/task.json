@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "align-current-headings",
+  "title": "Current 分区左对齐与粗体标题",
+  "version": 11,
+  "updatedAt": "2026-12-15T16:31:41.646Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:30:09.064Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "layout",
+      "description": "去掉额外缩进，分区标题加粗，保留分区留白与依赖线"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "layout",
+      "description": "调整标题样式与行缩进"
+    },
+    {
+      "id": "check",
+      "description": "检查宽窄屏渲染与粗体"
+    }
+  ],
+  "startedAt": "2026-12-15T16:30:17.452Z",
+  "states": {
+    "layout": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:30:42.133Z",
+      "result": "移除分区和目标前缀装饰，Current 图左边距为零。",
+      "finishedAt": "2026-12-15T16:31:19.936Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:31:20.018Z",
+      "result": "44、160 列布局对齐并有粗体，严格类型检查通过。",
+      "finishedAt": "2026-12-15T16:31:41.059Z"
+    }
+  },
+  "results": {
+    "layout": "截图任务 44/160 列模拟对齐，检查标题粗体标记和首步骤位置。"
+  },
+  "childVersions": {},
+  "summary": "Current 标题加粗，去除多余缩进和目标树装饰，保留 DAG 与留白。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部显示样式，目标明确且可逆，保留详情默认边距和全部交互逻辑，宽窄屏组件与类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "3ab50de82aaef7e2e2fca07d37bb3d252c74cce5e9d57101180ccf7986a6bb24",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "0933c27f7718b761167925e3e87c285da1cc9317619cf9a8cd50e49710e05bce",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "5a43108681a681efe0a7744d25461416480c33b29529dc2d10c58cac8d9fd58b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8338bf012981ef848f6c96dbac1d803ffa9b366dd9c4ef545b3996fee7c28894",
+    "snapshot": "snapshot:align-current-headings:8338bf012981ef848f6c96dbac1d803ffa9b366dd9c4ef545b3996fee7c28894"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对 Current 唯一显式零边距调用与分区留白。未运行单测。",
+    "at": "2026-12-15T16:31:41.490Z"
+  },
+  "completedAt": "2026-12-15T16:31:41.646Z"
+}

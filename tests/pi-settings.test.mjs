@@ -4,8 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { getKeybindings, visibleWidth } from "@earendil-works/pi-tui";
+import { ModelRuntime } from "@earendil-works/pi-coding-agent";
+import { limits, setOverride } from "../pi/lib/csl-settings.ts";
+import { retention } from "../pi/lib/subagent-inventory.ts";
+import guard from "../bin/guards/model-settings.js";
 import cslSettings from "../pi/extensions/csl-settings.ts";
-import { loadReviewSettings, resolveReviewSettings, saveReviewSettings, resolveTaskMode } from "../pi/lib/csl-settings.ts";
+import { loadReviewSettings, validateResolvedReview, resolveReviewSettings, saveReviewSettings, resolveTaskMode } from "../pi/lib/csl-settings.ts";
 
 const PARENT = { provider: "example", id: "parent", reasoning: true, thinkingLevelMap: { max: "max" } };
 const OTHER = { provider: "other", id: "review", reasoning: true, thinkingLevelMap: { high: null } };
@@ -24,6 +29,7 @@ function fixture(initial) {
   const choices = [];
   let thinking = "medium";
   cslSettings({
+    events: { emit() {} },
     on: (event, handler) => handlers.set(event, handler),
     registerCommand: (name, command) => commands.set(name, command),
     registerTool: (tool) => tools.set(tool.name, tool),
@@ -36,6 +42,7 @@ function fixture(initial) {
     model: PARENT,
     modelRegistry: { getAvailable: () => [PARENT, OTHER] },
     ui: {
+      theme: { fg: (_, s) => s, bold: s => s },
       setStatus: (key, text) => text === undefined ? statuses.delete(key) : statuses.set(key, text),
       notify: (...args) => notifications.push(args),
       select: async (title, items) => {
@@ -48,9 +55,9 @@ function fixture(initial) {
     path, ctx, choices, notifications, handlers, statuses,
     modeCommand: commands.get("task-mode"),
     command: commands.get("csl-settings"),
-    tool: tools.get("csl_review_config"),
+    tools,
     setThinking: (value) => { thinking = value; },
-    read: () => tools.get("csl_review_config").execute("config", {}, undefined, undefined, ctx),
+    read: async () => ({details: validateResolvedReview(loadReviewSettings(path), ctx, thinking)}),
     cleanup() {
       if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
       else process.env.CSL_AGENT_KIT_HOME = previous;
@@ -59,34 +66,34 @@ function fixture(initial) {
   };
 }
 
+const selection = ({model, thinking}) => `${model}:${thinking}`;
 const row = (index) => (_title, items) => items[index];
 
 test("absent settings are read-only and inherit the live parent, not a carrier default", async () => {
   const f = fixture();
   try {
     assert.deepEqual(loadReviewSettings(f.path), {});
-    assert.equal((await f.read()).details.launch.model, "example/parent:medium");
+    assert.equal(selection((await f.read()).details), "example/parent:medium");
     f.ctx.model = OTHER;
     f.setThinking("low");
-    assert.equal((await f.read()).details.launch.model, "other/review:low");
+    assert.equal(selection((await f.read()).details), "other/review:low");
     assert.equal(existsSync(f.path), false);
-    assert.match(f.tool.promptGuidelines.join("\n"), /each Reviewer runs.run\/runs.all child/);
-    assert.match(f.tool.promptGuidelines.join("\n"), /resumed existing child retains its original contract/);
+    assert.equal(f.tools.size, 0);
   } finally { f.cleanup(); }
 });
 
 test("model and thinking resolve independently; off is not inherit", async () => {
   const f = fixture({ review: { model: "other/review" } });
   try {
-    assert.equal((await f.read()).details.launch.model, "other/review:medium");
+    assert.equal(selection((await f.read()).details), "other/review:medium");
     saveReviewSettings({ thinking: "off" }, f.path);
     const result = (await f.read()).details;
-    assert.equal(result.launch.model, "example/parent:off");
+    assert.equal(selection(result), "example/parent:off");
     assert.deepEqual(result.sources, { model: "parent", thinking: "configured" });
     saveReviewSettings({ model: "other/review", thinking: "low" }, f.path);
-    assert.equal((await f.read()).details.launch.model, "other/review:low");
+    assert.equal(selection((await f.read()).details), "other/review:low");
     saveReviewSettings({}, f.path);
-    assert.equal((await f.read()).details.launch.model, "example/parent:medium");
+    assert.equal(selection((await f.read()).details), "example/parent:medium");
   } finally { f.cleanup(); }
 });
 
@@ -132,7 +139,7 @@ test("English panel applies each selection before returning, without save or can
     f.choices.push(row(0), "Inherit from parent", row(1), "Inherit from parent");
     await f.command.handler("", f.ctx);
     assert.deepEqual(loadReviewSettings(f.path), {});
-    assert.equal((await f.read()).details.launch.model, "example/parent:medium");
+    assert.equal(selection((await f.read()).details), "example/parent:medium");
     assert.deepEqual(f.notifications, []);
   } finally { f.cleanup(); }
 });
@@ -186,7 +193,7 @@ test("missing models and unsupported effort do not silently fall back or clamp",
     saveReviewSettings({}, f.path);
     f.ctx.model = undefined;
     await assert.rejects(f.read(), /No parent model/);
-    assert.equal(resolveReviewSettings({ model: "other/review" }, { thinking: "low" }).launch.model, "other/review:low");
+    assert.equal(selection(resolveReviewSettings({ model: "other/review" }, { thinking: "low" })), "other/review:low");
   } finally { f.cleanup(); }
 });
 
@@ -202,7 +209,7 @@ test("failed validation retains applied values; clearing works with unavailable 
     assert.equal(f.notifications.length, 1);
     assert.equal(f.notifications[0][1], "error");
     assert.match(f.notifications[0][0], /does not support high/);
-    assert.equal((await f.read()).details.launch.model, "other/review:low");
+    assert.equal(selection((await f.read()).details), "other/review:low");
     f.ctx.modelRegistry.getAvailable = () => [];
     f.choices.push(row(0), "Inherit from parent", row(1), "Inherit from parent");
     await f.command.handler("", f.ctx);
@@ -211,22 +218,166 @@ test("failed validation retains applied values; clearing works with unavailable 
   } finally { f.cleanup(); }
 });
 
-test("native status shows effective source, refreshes lifecycle and preserves other keys", async () => {
+function panel(f) {
+  let view;
+  const terminal = { rows: 32 };
+  f.ctx.ui.custom = (factory, options) => new Promise(done => {
+    assert.equal(options.overlay, true);
+    assert.equal(options.overlayOptions.width, "92%");
+    view = factory({ terminal, requestRender() {} }, f.ctx.ui.theme, getKeybindings(), done);
+  });
+  const closed = f.command.handler("", f.ctx);
+  const show = (width = 84) => {
+    const lines = view.render(width);
+    assert.ok(lines.every(s => visibleWidth(s) <= width));
+    assert.ok(lines.length <= terminal.rows);
+    return lines.join("\n");
+  };
+  const press = (...keys) => {
+    for (const key of keys) { view.handleInput(key); show(); }
+    return show();
+  };
+  return { terminal, closed, press, show };
+}
+const down = "\x1b[B", enter = "\r", esc = "\x1b", tab = "\t", clear = "\x15";
+
+test("overlay uses real TUI keys, persists scoped settings, resizes and reopens", async () => {
+  const f = fixture({ unrelated: 42 });
+  try {
+    const p = panel(f);
+    assert.match(p.show(), /\[General\]/);
+    assert.match(p.press(tab), /Effective mode/);
+    assert.match(p.press(down, enter, down, down, enter), /solo/);
+    assert.match(p.press(tab), /New Guards/);
+    assert.match(p.press(down, down, enter, down, enter), /scheduled/);
+    p.press(down, enter, enter, clear, "4", "5", enter, down, enter, down, enter);
+    assert.deepEqual(guard.creationPolicy({}), { goalMode: "scheduled", schedule: { intervalSeconds: 45 }, dispatchHooks: [] });
+    assert.deepEqual(guard.creationPolicy({ goalMode: "single", schedule: { intervalSeconds: 60 }, dispatchHooks: ["timer"] }), { goalMode: "single", schedule: { intervalSeconds: 60 }, dispatchHooks: ["timer"] });
+    assert.match(p.press(tab, enter, down, down, enter, clear, "3", "1", enter), /1–30/);
+    assert.equal(limits("analysis").maxTurns, 10);
+    p.press(clear, "8", enter, down, enter, clear, "4", "2", enter, down, enter, "9", "9", enter);
+    assert.deepEqual(limits("analysis"), { maxTurns: 8, timeoutMs: 42000, maxTokens: 99 });
+    p.press("r", esc, down, down, down, enter, clear, "6", "0", enter);
+    assert.equal(limits("analysis").maxTokens, Number.MAX_SAFE_INTEGER);
+    assert.equal(retention(), 60);
+    p.press(tab, enter, ..."other", enter);
+    assert.equal(loadReviewSettings().model, "other/review");
+    p.terminal.rows = 15;
+    for (let i = 0; i < 4; i++) { p.press(tab); p.show(29); }
+    p.press(esc);
+    await p.closed;
+    const again = panel(f);
+    assert.match(again.press(tab, tab), /Observe only/);
+    assert.match(again.press(tab), /8 turns · 42 s/);
+    again.press(esc);
+    await again.closed;
+    assert.equal(JSON.parse(readFileSync(f.path)).unrelated, 42);
+    assert.deepEqual(f.notifications, []);
+  } finally { f.cleanup(); }
+});
+
+test("panel language persists across views and resets without changing status visibility", async () => {
+  const f = fixture({ panel: { showStatusText: true } });
+  try {
+    const p = panel(f);
+    assert.match(p.press(enter, down, enter), /\[通用\]/);
+    assert.match(p.press(tab), /当前模式/);
+    p.press(esc);
+    await p.closed;
+    const again = panel(f);
+    assert.match(again.show(32), /简体中文/);
+    assert.match(again.press("r"), /\[General\]/);
+    assert.deepEqual(JSON.parse(readFileSync(f.path)).panel, { showStatusText: true, language: "en" });
+    again.press(esc);
+    await again.closed;
+  } finally { f.cleanup(); }
+});
+
+test("Guard catalogue, pair cancellation, commit and reset", async t => {
+  const f = fixture();
+  try {
+    let models = [];
+    t.mock.method(ModelRuntime, "create", async () => ({ getError: () => null, getAvailableSnapshot: () => models }));
+    const p = panel(f);
+    const tick = () => new Promise(resolve => setImmediate(resolve));
+    p.press(tab, tab, enter);
+    await tick();
+    assert.match(p.show(), /No authenticated/);
+    models = [OTHER];
+    p.press(enter);
+    await tick();
+    assert.match(p.press(enter), /Guard thinking/);
+    p.press(esc);
+    assert.equal(guard.loadDefaults(), null);
+    p.press(enter);
+    await tick();
+    p.press(enter, enter);
+    assert.equal(guard.loadDefaults().model.id, "review");
+    p.press("r", esc);
+    await p.closed;
+    assert.equal(guard.loadDefaults(), null);
+  } finally { f.cleanup(); }
+});
+
+test("Guard creation snapshots the configured defaults before worker launch", async t => {
+  const f = fixture();
+  const short = mkdtempSync("/tmp/csl-panel-");
+  try {
+    process.env.CSL_AGENT_KIT_HOME = short;
+    const require = createRequire(import.meta.url);
+    const r = require("../bin/guards/runtime.js");
+    const { TargetBridge } = require("../bin/guards/bridge.js");
+    const bridge = Object.assign(Object.create(TargetBridge.prototype), {
+      start: async () => {}, targetId: r.id(), owner: {}, adapter: { sdkEntry: process.execPath, model: PARENT },
+    });
+    const configs = [];
+    t.mock.method(r, "write", (file, data) => {
+      if (file.endsWith("config.json")) { configs.push(data); throw new Error("stop before launch"); }
+    });
+    setOverride("guard", "goalMode", "scheduled");
+    setOverride("guard", "dispatchHooks", []);
+    setOverride("guard", "schedule", { intervalSeconds: 75 });
+    await assert.rejects(bridge.create({ name: "first" }, { setupRequired: true }), /stop before launch/);
+    setOverride("guard", "goalMode", "single");
+    await assert.rejects(bridge.create({ name: "second", dispatchHooks: ["timer"], schedule: { intervalSeconds: 90 } }, { setupRequired: true }), /stop before launch/);
+    assert.deepEqual(configs.map(c => [c.goalMode, c.schedule.intervalSeconds, c.dispatchHooks]), [["scheduled", 75, []], ["single", 90, ["timer"]]]);
+  } finally { f.cleanup(); rmSync(short, { recursive: true, force: true }); }
+});
+
+test("Guard cron and event validation preserve the previous policy", () => {
+  const f = fixture();
+  try {
+    const schedule = { cron: "*/10 9-18 * * 1-5", timeZone: "Asia/Shanghai" };
+    setOverride("guard", "schedule", schedule);
+    setOverride("guard", "dispatchHooks", ["target_error"]);
+    assert.throws(() => setOverride("guard", "schedule", { intervalSeconds: 1 }));
+    assert.throws(() => setOverride("guard", "dispatchHooks", ["unknown"]));
+    assert.deepEqual(guard.creationPolicy({ hooks: ["timer"] }).dispatchHooks, []);
+    assert.deepEqual(guard.creationPolicy({}).schedule, schedule);
+  } finally { f.cleanup(); }
+});
+
+function checkMode(f, text, source) {
+  assert.equal(f.statuses.get("csl-task-mode"), text);
+  assert.equal(resolveTaskMode({ workspace: f.ctx.cwd, host: "pi", sessionId: f.ctx.sessionManager.getSessionId() }).source, source);
+}
+
+test("native status follows effective source, refreshes lifecycle and preserves other keys", async () => {
   const f = fixture();
   try {
     await f.handlers.get("session_start")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: CONFIRM · default]");
+    checkMode(f, "✋ CONFIRM", "default");
     assert.equal(existsSync(f.path), false, "rendering must not create settings");
     await f.modeCommand.handler("project solo", f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: SOLO · project]");
+    checkMode(f, "⚡ SOLO", "project");
     await f.modeCommand.handler("session confirm", f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: CONFIRM · session]");
+    checkMode(f, "✋ CONFIRM", "session");
     f.statuses.set("csl-task-mode", "overwritten");
     await f.handlers.get("session_tree")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: CONFIRM · session]");
+    checkMode(f, "✋ CONFIRM", "session");
     f.ctx.sessionManager.getSessionId = () => "new-session";
     await f.handlers.get("session_start")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: SOLO · project]");
+    checkMode(f, "⚡ SOLO", "project");
     assert.equal(f.statuses.get("unrelated-status"), "keep me");
     await f.handlers.get("session_shutdown")({}, f.ctx);
     assert.equal(f.statuses.has("csl-task-mode"), false);
@@ -238,17 +389,17 @@ test("status fails closed on invalid config and recovers at agent boundaries", a
   const f = fixture({ task: { mode: "solo" } });
   try {
     await f.handlers.get("before_agent_start")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: SOLO · global]");
+    checkMode(f, "⚡ SOLO", "global");
     writeFileSync(f.path, "{");
     await f.handlers.get("agent_end")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: CONFIRM · config error]");
+    assert.equal(f.statuses.get("csl-task-mode"), "✋ CONFIRM · config error");
     assert.equal(readFileSync(f.path, "utf8"), "{");
     writeFileSync(f.path, "{}");
     await f.handlers.get("before_agent_start")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: CONFIRM · default]");
+    checkMode(f, "✋ CONFIRM", "default");
     f.choices.push(row(2), "project", "solo", undefined);
     await f.command.handler("", f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "[Task: SOLO · project]");
+    checkMode(f, "⚡ SOLO", "project");
   } finally { f.cleanup(); }
 });
 

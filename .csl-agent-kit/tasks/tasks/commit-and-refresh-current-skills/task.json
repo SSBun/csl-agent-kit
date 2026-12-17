@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "commit-and-refresh-current-skills",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交并刷新当前 skills",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对全部改动、所属任务与验证证据，排除秘密或意外文件。"
+    },
+    {
+      "id": "s2",
+      "description": "运行仓库检查并暂存完整 snapshot。"
+    },
+    {
+      "id": "s3",
+      "description": "对 staged snapshot 运行独立 adversarial review，修复全部阻塞项。"
+    },
+    {
+      "id": "s4",
+      "description": "创建一个本地 commit，并核对 commit 内容与工作区状态。"
+    },
+    {
+      "id": "s5",
+      "description": "运行安装器刷新 Codex plugin，验证安装结果与关键文件 hash。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-and-refresh-current-skills.md",
+    "sha256": "8995171318bdb5ee44ff33febf9a6ae1119fed48bbdd2f02595b21ec54dd6826",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 核对全部改动、所属任务与验证证据，排除秘密或意外文件。\n- [x] 运行仓库检查并暂存完整 snapshot。\n- [x] 对 staged snapshot 运行独立 adversarial review，修复全部阻塞项。\n- [x] 创建一个本地 commit，并核对 commit 内容与工作区状态。\n- [x] 运行安装器刷新 Codex plugin，验证安装结果与关键文件 hash。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,12 @@
+{"id":"workflow-overview","version":1,"type":"task.created","at":"2026-12-16T06:24:36.963Z","change":{"status":"pending","planRevision":1}}
+{"id":"workflow-overview","version":2,"type":"task.start","at":"2026-12-16T06:24:37.033Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"workflow-overview","version":3,"type":"task.node","at":"2026-12-16T06:24:37.132Z","change":{"status":"in_progress","planRevision":1,"nodeId":"view","nodeStatus":"in_progress"}}
+{"id":"workflow-overview","version":4,"type":"task.node","at":"2026-12-16T06:26:46.646Z","change":{"status":"in_progress","planRevision":1,"nodeId":"view","nodeStatus":"completed"}}
+{"id":"workflow-overview","version":5,"type":"task.node","at":"2026-12-16T06:26:46.746Z","change":{"status":"in_progress","planRevision":1,"nodeId":"preview","nodeStatus":"in_progress"}}
+{"id":"workflow-overview","version":6,"type":"task.node","at":"2026-12-16T06:27:37.581Z","change":{"status":"in_progress","planRevision":1,"nodeId":"preview","nodeStatus":"completed"}}
+{"id":"workflow-overview","version":7,"type":"task.describe","at":"2026-12-16T06:27:37.683Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"workflow-overview","version":8,"type":"task.result","at":"2026-12-16T06:27:37.789Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"workflow-overview","version":9,"type":"task.note","at":"2026-12-16T06:27:37.895Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"workflow-overview","version":10,"type":"task.assess","at":"2026-12-16T06:27:37.998Z","change":{"status":"in_review","planRevision":1}}
+{"id":"workflow-overview","version":11,"type":"task.verify","at":"2026-12-16T06:27:39.061Z","change":{"status":"in_review","planRevision":1}}
+{"id":"workflow-overview","version":12,"type":"task.complete","at":"2026-12-16T06:27:39.204Z","change":{"status":"completed","planRevision":1}}

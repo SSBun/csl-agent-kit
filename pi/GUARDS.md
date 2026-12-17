@@ -36,7 +36,7 @@ Agent 从当前任务和对话中提取目标、职责与完成条件。创建�
 /guard chat <完整ID>
 ```
 
-这些命令在原工作画面上打开独立浮窗。只有一个 Guard 时直接连接，多个时先选择，也可提供完整 ID。尚无 Guard 时，`/guard` 会显示名称输入框。仅在填写并提交名称后，Pi 才会创建待配置的 Guard。`/guard chat` 可以打开空状态，提示通过 `/guard create` 创建。
+这些命令在原工作画面上打开独立浮窗。只有一个 Guard 时直接连接，多个时先选择，也可提供完整 ID。尚无 Guard 时，`/guard` 会显示名称输入框。直接按 Enter 使用默认名称 `supervisor`，也可以输入自定义名称。按 Esc 或 Ctrl+C 取消。创建后，在浮窗中说明目标和验收条件，确认配置后输入 `/start` 开始监督。`/guard chat` 可以打开空状态，提示通过 `/guard create` 创建。
 
 `/guard` 和 `/guard-preview working` 共用同一套浮窗。正式浮窗使用当前 Guard 的数据和权限。标有 `DESIGN PREVIEW` 的预览使用模拟数据，Sample 和 Replay 只在预览中提供。输入 `/samples` 可查看消息示例。预览不会启动真实监督。
 
@@ -56,7 +56,7 @@ Guard 浮窗打开期间，目标 Agent 继续执行，Guard 继续按计划或�
 
 ## 底部 Guard 状态
 
-尚无 Guard 时，底部显示 `🛡 Guard · ○ idle`。在 fullscreen 模式中点击底部状态，可打开或选择 Guard 聊天。创建前会在名称输入框列出必填项。
+尚无 Guard 时，底部显示 `🛡 Guard · ○ idle`。在 fullscreen 模式中点击底部状态，可打开或选择 Guard 聊天。首次创建时可按 Enter 接受默认名称。
 
 regular 模式可用 `/guard` 或 `/guard chat` 打开聊天，也可用 `/guard create` 创建。`/guard manage` 提供 `chat` 动作，可打开选中 Guard 的聊天浮窗。
 

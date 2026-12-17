@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-parent-communication",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.1.2 子代理主动通信与受控访问申请",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "普通子代理主动报告进度、提问和申请访问，主代理可发现、等待和回复，控制权限、频率、取消与超时，保持 Reviewer 隔离。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "0a1fabfdeee02a24a988be6ea6a10ab55138c017df7cd4704a68ac6fd72dbc8b"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-parent-communication.md",
+    "sha256": "5d5761f9dec52d06c17b9d9b48cb0b96f3100272d0cec2dc181ba1bb83e32133",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-parent-communication/reviews/round-01.md",
+        "hash": "829c23834733c58d1e1f5d780d6c53b1ad7e8632955cef275036d0dc32b4af4e",
+        "snapshot": "artifacts/subagent-parent-communication/evidence/9007ff1c96771af3334ee724628e7d4e5b726a1d0d34dbddca536b49029e9287.json",
+        "digest": "9007ff1c96771af3334ee724628e7d4e5b726a1d0d34dbddca536b49029e9287",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "仅为 Explorer 新增运行期通信工具。协调自动投递、主动等待与取消；按请求编号单次回复，在宿主授权下返回一页文件摘录，后续不扩大工具权限。",
+    "result": "- T1: 日志 001 双 SDK 通信、取消、超时、授权及历史复核。\n- Review gate: Passed — 独立审查完整覆盖十个快照文件，无阻断。已核实权限、等待路径与模拟演示局限。",
+    "verification": "- Passed: 两版 SDK 严格类型检查、通信演示、限额检查、用例语法与报告校验通过，未运行测试套件或真实模型。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

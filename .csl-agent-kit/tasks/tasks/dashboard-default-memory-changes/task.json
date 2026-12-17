@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-default-memory-changes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 默认仅展示实际记忆变更记录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Dashboard 默认仅展示实际产生记忆变更的记录，过滤未改变记忆的记录。"
+    },
+    {
+      "id": "t2",
+      "description": "实际运行的 Dashboard 默认筛选生效，用户截图中的无变更记录不再出现在默认列表，并可使用可见筛选器切换全部记录。"
+    }
+  ],
+  "scope": "调整截图所示维护队列的默认展示，不删除历史数据，不修改维护执行、授权和存储行为。CLI/API 未指定筛选时保持原行为。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-default-memory-changes.md",
+    "sha256": "c7c5ffc460903e1e0fce53b6344c958d5895e36a0d6077a3e83509321aec8b92",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 18:03)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在分页前按已记录 transaction 筛选队列，前端默认启用并允许选择全部记录。\n2. 通过当前数据只读检查及浏览器交互核验筛选、分页与详情浮窗。",
+    "result": "- T1: 实际运行API默认筛选参数返回37条，全部带transaction；全部记录120条。截图无变更记录已排除。\n- T2: 空闲保护重启后，Chrome连接真实Dashboard观察默认1—20/37、可见筛选切换全部立即1—20/120、切回1—20/37；详情浮窗正常。已打开当前有效Dashboard。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前JS语法及diff检查通过；真实服务筛选和Chrome观察覆盖当前内容，截图记录默认排除且顶部筛选可见。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

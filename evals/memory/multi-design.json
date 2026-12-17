@@ -1,0 +1,23 @@
+{
+  "model": {
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra",
+    "sdk": "1.10.0"
+  },
+  "budget": {
+    "maxItems": 15,
+    "maxChars": 10000,
+    "maxOutputBytes": 40960
+  },
+  "node": "v22.22.3",
+  "cases": "f0c6a332a7e7102370215a21bdf634e1024f5a30893b4e19092f5bd865419224",
+  "runner": "e005664f00366c99bff1a1cc015a1e7b2247e4243bc0ba084621ec92c6749f36",
+  "store": "f735ec65e8c1d466741d809a83c941a7467570bc87b6e7f6bad9fc5f1d854592",
+  "development": "f450a85a1a6073275ecfbbc90fd182d2424ed0d5947e1817c4e5e9e81ee67e57",
+  "gates": {
+    "multiGain": 3,
+    "recallGain": 0.05,
+    "maxTokens": 1.15,
+    "maxP95": 1.2
+  }
+}

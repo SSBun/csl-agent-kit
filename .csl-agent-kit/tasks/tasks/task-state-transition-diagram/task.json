@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "task-state-transition-diagram",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "绘制当前任务系统状态转换图",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "图示准确覆盖当前运行时任务状态及允许转换，并区分主流程、暂停恢复及关键门禁。"
+    },
+    {
+      "id": "t2",
+      "description": "提供可查看的状态图和源文件，明确当前行为与尚未实现建议的区别。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-state-transition-diagram.md",
+    "sha256": "f7a52578edee1626ec985010dc43b59e1e2c39b192c658c3d53ac09fd24e1347",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-13 11:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 对照当前任务运行时确认七个状态与全部异状态转换。\n2. 将主流程、主动暂停恢复、阻断取消分成三个面板，生成可离线查看的 SVG 和 PNG 预览，并保留 Mermaid 源文。\n3. 对照转换清单、检查图像及引用，完成文档交付验收；不运行单元测试或项目测试套件。",
+    "result": "- T1: 当前核心与图源静态对照一致：七个状态、21条异状态转换及一个创建入口；主流程、暂停恢复和阻断取消分面呈现，门禁说明与引用已核对。\n- T2: 已生成并实际查看1600×1716 PNG，提供离线SVG及包含Mermaid图源的中文说明；明确In Progress到Pending当前仍允许、没有Suspended状态，未落实此前优化建议。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 五文件managed snapshot在完成时复核；图文与源码对照、PNG观察和自评仍适用，最终diff check通过。未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

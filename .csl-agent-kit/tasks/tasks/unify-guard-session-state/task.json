@@ -1,0 +1,61 @@
+{
+  "schema": "task/v2",
+  "id": "unify-guard-session-state",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 Guard 会话与 TUI 的状态来源",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "定位同一 Guard 在浮窗显示 monitoring、会话系统消息却显示 configuring 的原因，并修正该状态不一致。"
+    },
+    {
+      "id": "t2",
+      "description": "一个共享状态机负责 Guard 会话的有效状态与转换。会话管理、TUI 状态栏、各面板和系统消息都使用同一来源。"
+    },
+    {
+      "id": "t3",
+      "description": "首次配置、启动监督、运行中保存设置、暂停、恢复、停止、需处理和完成时，各入口一致反映当前状态。监督受阻时，各状态入口显示橙色 `need_attention`，浮窗注明原因和可用操作。用户打开浮窗可跟进 Guard 接收到的事件、处理阶段和结果。"
+    },
+    {
+      "id": "t4",
+      "description": "新执行流接管 Guard 的命令、状态写入、发布与效果回传。兼容入口进入同一 Core，旧执行流不再并行写入或重新推断 Guard 状态。移除被接管且已确认无调用方的旧 Guard 代码。"
+    },
+    {
+      "id": "t5",
+      "description": "在推进目标或计划批次时，主 Agent 正常结束或失败停下都会唤醒 Guard worker。worker 依据结果和证据判断完成、可继续的下一步或阻塞。单次目标达成后结束，未达成时继续派发获授权的工作。周期目标完成当前批次后休眠并安排延时唤醒，到期由 worker 决定下一项工作。进度和完成条件不使用回合计数或回合上限。"
+    }
+  ],
+  "topic": {
+    "id": "guard-execution-system",
+    "specHash": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+  },
+  "scope": "重写 Guard 的状态与执行流程，覆盖主会话管理、Pi TUI、Guard 查看端及 Rex 兼容入口。[单页架构](../artifacts/unify-guard-session-state/specs/guard-execution-flow.html) 已收录到 Guard 执行系统 Topic。用户已要求开始实施。清理范围是被新流程取代、确认无调用方的 Guard 代码。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unify-guard-session-state.md",
+    "sha256": "067a5f7459cc18de5ee0a1b6d7ea0e11ec091605a52462b205da16d9080cd113",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 11:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对单页提案中的状态所有权、公开状态契约和保留的执行边界。\n2. 实现新 Core、串行命令与事实处理，以及原子提交和版本化快照。验证操作受理、实际生效、重试和旧代次回传。\n3. 让现有 worker、调度器和目标桥接入新执行流。使 worker 在主 Agent 停下时判断目标或批次进度，并在周期批次完成后安排持久化延时唤醒。一次性接管已有 Guard 的会话、配置、目标与投递账本。\n4. 切换会话管理、各 TUI 消费入口、预览和 Rex，移除旧执行路径。Guard 的主终端摘要和浮窗按[面板原型](../artifacts/unify-guard-session-state/specs/guard-execution-flow.html#panel)呈现同一快照。复验截图场景、单次目标、周期批次休眠和唤醒、主 Agent 失败、用户中止、断线重连、审批和未知投递恢复。",
+    "result": "- T1: 以 Pi 1.10.0 和真实查看端复验保存 Goal 后启动。管理回执和 worker 查看结果均从 owner 的同一 revision 显示 monitoring。\n- T2: Guard Core 发布持久化版本化快照。管理、浮窗、状态栏、汇总和 Rex 查看端都读公共快照；观察覆盖实际主会话及共享客户端，未打开独立 Rex 窗口。\n- T3: 隔离 Pi 普通和全屏模式均呈现事件阶段、橙色受阻及完成。真实查看端与桥接覆盖配置、启动、暂停、重启、停止、恢复及等待。\n- T4: 替换了旧状态推断、worker 调度、计数限制和无调用配置入口。新的管理回执及旧客户端入口由静态追踪与隔离 IPC 核对，保留实际在用的身份和旧投递适配。\n- T5: Pi 正常结束及失败各触发一次评估。单次目标完成和失败后的后续派发已复验；周期任务睡眠跨进程更替保留同一时刻，到期派发下一批，隔离中采用本机模型替身。\n- Review gate: Required — 当前 Pi 会话无法派发访问工作区且实际只读的新上下文审阅者。",
+    "verification": "",
+    "block": "- Reason: 实现已通过本机隔离验收。当前 Pi 会话缺少具备新上下文、工作区读取能力及只读工具限制的独立审阅调度工具，状态机、并发命令与兼容边界尚未通过独立审阅。\n- Unblock when: 独立只读审阅者能够读取当前代码快照和 Topic。审阅并处理发现后复验相同范围。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

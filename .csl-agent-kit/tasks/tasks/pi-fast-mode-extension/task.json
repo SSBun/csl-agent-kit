@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "pi-fast-mode-extension",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Pi Fast Mode Extension",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Move Pi-specific extension code into a dedicated `pi/` folder."
+    },
+    {
+      "id": "s2",
+      "description": "Add a Pi extension for OpenAI Codex Fast Mode with `/fast on|off|toggle|status` and `--fast` support."
+    },
+    {
+      "id": "s3",
+      "description": "Update the Pi package manifest and README so Pi loads extensions from the dedicated folder."
+    },
+    {
+      "id": "s4",
+      "description": "Verify JSON validity, extension loading, installer syntax, and package dry-run."
+    },
+    {
+      "id": "s5",
+      "description": "Review changed files and unresolved risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-fast-mode-extension.md",
+    "sha256": "7cccd6efa4b794c4b5b9efb197ce6070107a719095fb0bf34b4e3afab9161ff5",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Move Pi-specific extension code into a dedicated `pi/` folder.\n- [x] Add a Pi extension for OpenAI Codex Fast Mode with `/fast on|off|toggle|status` and `--fast` support.\n- [x] Update the Pi package manifest and README so Pi loads extensions from the dedicated folder.\n- [x] Verify JSON validity, extension loading, installer syntax, and package dry-run.\n- [x] Review changed files and unresolved risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,13 @@
+{
+  "suite": "regression",
+  "cases": "0463995276e5964637beae1cdbea0e1b5afd14725ded709c3f502a71b35d79de",
+  "runner": "f52f9e8de84097635a7ca3989f0fb5acacc97d018093aee4ab6b62a75d9187b1",
+  "old": "ae5ed01ffd8e4fe03702e944e6c4e6058a2d58804a158e6979237f86ac513b4a",
+  "decisions": "c28e91bdb36508f750d8629e844959940640dc0b2984c09ab6be9ee7bcf09860",
+  "sdk": "1.10.0",
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  }
+}

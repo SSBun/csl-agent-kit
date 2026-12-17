@@ -1,0 +1,29 @@
+reports 19 claims 24
+compare-10-1D.json The expression evaluated to a falsy value:
+
+  assert(rows.every(x=>['keep','reject','uncertain'].includes(x.verdict)&&['domain','before','after','guard'].every(k=>typeof x[k]==='string'&&x[k].trim())))
+
+compare-30-1D.json [ 'keep' ]
+compare-40-2D.json [ 'reject' ]
+compare-40-1D.json [ 'keep' ]
+compare-20-1D.json [ 'keep', 'keep' ]
+compare-00-1D.json [ 'keep' ]
+compare-60-1D.json [ 'keep' ]
+compare-60-2D.json [ 'keep' ]
+compare-70-1D.json [ 'keep' ]
+compare-50-2D.json [ 'keep' ]
+compare-p00-2D.json The expression evaluated to a falsy value:
+
+  assert(rows.every(x=>['keep','reject','uncertain'].includes(x.verdict)&&['domain','before','after','guard'].every(k=>typeof x[k]==='string'&&x[k].trim())))
+
+compare-70-2D.json [ 'keep', 'reject' ]
+compare-p10-2D.json [ 'keep' ]
+compare-71-2D.json [ 'reject', 'reject', 'reject' ]
+compare-q00-1D.json [ 'keep' ]
+compare-q00-2D.json [ 'keep' ]
+compare-p10-1D.json The expression evaluated to a falsy value:
+
+  assert(rows.every(x=>['keep','reject','uncertain'].includes(x.verdict)&&['domain','before','after','guard'].every(k=>typeof x[k]==='string'&&x[k].trim())))
+
+compare-q10-1D.json [ 'keep' ]
+compare-q10-2D.json [ 'keep' ]

@@ -1,0 +1,667 @@
+{
+  "split": "final",
+  "C": {
+    "invalid": 0,
+    "negative": 6,
+    "leaks": 0,
+    "positive": 36,
+    "edges": 34,
+    "endpoints": 34,
+    "need": 12,
+    "extensions": 0,
+    "unnecessary": 0,
+    "missing": 12,
+    "wrong": 0,
+    "parentPresent": 34,
+    "parentCorrect": 34,
+    "customParentCorrect": 0,
+    "qualifiers": 18,
+    "qualifierHits": 18,
+    "strict": 24,
+    "roleAware": 29,
+    "strictPrecisionHits": 24,
+    "paths": 18,
+    "reachable": 17,
+    "growth": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "details": [
+      {
+        "name": "routing",
+        "errors": [
+          {
+            "id": 4,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          },
+          {
+            "id": 5,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          }
+        ],
+        "custom": [],
+        "missed": []
+      },
+      {
+        "name": "league",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": false,
+            "goodParent": false,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          },
+          {
+            "id": 2,
+            "endpoints": false,
+            "goodParent": false,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          }
+        ],
+        "custom": [],
+        "missed": []
+      },
+      {
+        "name": "rights",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          },
+          {
+            "id": 2,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          }
+        ],
+        "custom": [],
+        "missed": []
+      },
+      {
+        "name": "sequence",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          },
+          {
+            "id": 2,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          }
+        ],
+        "custom": [],
+        "missed": []
+      },
+      {
+        "name": "vault",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          },
+          {
+            "id": 2,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          }
+        ],
+        "custom": [],
+        "missed": []
+      },
+      {
+        "name": "tournament",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          },
+          {
+            "id": 2,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": false
+          }
+        ],
+        "custom": [],
+        "missed": []
+      }
+    ],
+    "structure": {
+      "correct": 17,
+      "pass": 17,
+      "n": 18,
+      "byTask": [
+        6,
+        5,
+        6
+      ],
+      "failed": [
+        [
+          "league",
+          2
+        ]
+      ]
+    },
+    "full": {
+      "correct": 17,
+      "pass": 17,
+      "n": 18,
+      "byTask": [
+        6,
+        5,
+        6
+      ],
+      "failed": [
+        [
+          "league",
+          2
+        ]
+      ]
+    },
+    "vocabulary": [],
+    "fragments": 0,
+    "usage": {
+      "form": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 25112,
+        "latencyMs": [
+          7827,
+          14765
+        ]
+      },
+      "structure": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 23732,
+        "latencyMs": [
+          4424,
+          6320
+        ]
+      },
+      "full": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 24111,
+        "latencyMs": [
+          4065,
+          5361
+        ]
+      }
+    }
+  },
+  "D": {
+    "invalid": 0,
+    "negative": 6,
+    "leaks": 0,
+    "positive": 36,
+    "edges": 36,
+    "endpoints": 36,
+    "need": 12,
+    "extensions": 12,
+    "unnecessary": 0,
+    "missing": 0,
+    "wrong": 0,
+    "parentPresent": 24,
+    "parentCorrect": 24,
+    "customParentCorrect": 0,
+    "qualifiers": 18,
+    "qualifierHits": 18,
+    "strict": 36,
+    "roleAware": 36,
+    "strictPrecisionHits": 36,
+    "paths": 18,
+    "reachable": 18,
+    "growth": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "details": [
+      {
+        "name": "routing",
+        "errors": [],
+        "custom": [
+          [
+            4,
+            "ENCRYPTS",
+            "ENCRYPTS"
+          ],
+          [
+            5,
+            "DECRYPTS",
+            "DECRYPTS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "league",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "DEFEATED",
+            "DEFEATED"
+          ],
+          [
+            2,
+            "DREW_WITH",
+            "DREW_WITH"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "rights",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "REPRESENTS",
+            "REPRESENTS"
+          ],
+          [
+            2,
+            "SUED",
+            "SUED"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "sequence",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "PRECEDES",
+            "PRECEDES"
+          ],
+          [
+            2,
+            "FOLLOWS",
+            "FOLLOWS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "vault",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "DECIPHERS",
+            "DECIPHERS"
+          ],
+          [
+            2,
+            "ENCIPHERS",
+            "ENCIPHERS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "tournament",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "BEAT",
+            "BEAT"
+          ],
+          [
+            2,
+            "TIED_WITH",
+            "TIED_WITH"
+          ]
+        ],
+        "missed": []
+      }
+    ],
+    "structure": {
+      "correct": 18,
+      "pass": 18,
+      "n": 18,
+      "byTask": [
+        6,
+        6,
+        6
+      ],
+      "failed": []
+    },
+    "full": {
+      "correct": 18,
+      "pass": 18,
+      "n": 18,
+      "byTask": [
+        6,
+        6,
+        6
+      ],
+      "failed": []
+    },
+    "vocabulary": [
+      "BEAT",
+      "DECIPHERS",
+      "DECRYPTS",
+      "DEFEATED",
+      "DREW_WITH",
+      "ENCIPHERS",
+      "ENCRYPTS",
+      "FOLLOWS",
+      "PRECEDES",
+      "REPRESENTS",
+      "SUED",
+      "TIED_WITH"
+    ],
+    "fragments": 4,
+    "usage": {
+      "form": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 25044,
+        "latencyMs": [
+          6806,
+          13894
+        ]
+      },
+      "structure": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 23701,
+        "latencyMs": [
+          4094,
+          4857
+        ]
+      },
+      "full": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 24099,
+        "latencyMs": [
+          4666,
+          6681
+        ]
+      }
+    }
+  },
+  "E": {
+    "invalid": 0,
+    "negative": 6,
+    "leaks": 0,
+    "positive": 36,
+    "edges": 36,
+    "endpoints": 36,
+    "need": 12,
+    "extensions": 11,
+    "unnecessary": 0,
+    "missing": 1,
+    "wrong": 0,
+    "parentPresent": 36,
+    "parentCorrect": 36,
+    "customParentCorrect": 11,
+    "qualifiers": 18,
+    "qualifierHits": 18,
+    "strict": 35,
+    "roleAware": 36,
+    "strictPrecisionHits": 35,
+    "paths": 18,
+    "reachable": 18,
+    "growth": [
+      2,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "details": [
+      {
+        "name": "routing",
+        "errors": [],
+        "custom": [
+          [
+            4,
+            "ASSOCIATED_WITH",
+            "ENCRYPTS"
+          ],
+          [
+            5,
+            "ASSOCIATED_WITH",
+            "DECRYPTS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "league",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "ASSOCIATED_WITH",
+            "DEFEATED"
+          ],
+          [
+            2,
+            "ASSOCIATED_WITH",
+            "DREW_WITH"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "rights",
+        "errors": [
+          {
+            "id": 1,
+            "endpoints": true,
+            "goodParent": true,
+            "qualifiers": true,
+            "extra": false,
+            "missing": true,
+            "bad": false,
+            "role": true
+          }
+        ],
+        "custom": [
+          [
+            2,
+            "ASSOCIATED_WITH",
+            "SUED"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "sequence",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "ASSOCIATED_WITH",
+            "PRECEDES"
+          ],
+          [
+            2,
+            "ASSOCIATED_WITH",
+            "FOLLOWS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "vault",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "ASSOCIATED_WITH",
+            "DECIPHERS"
+          ],
+          [
+            2,
+            "ASSOCIATED_WITH",
+            "ENCIPHERS"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "tournament",
+        "errors": [],
+        "custom": [
+          [
+            1,
+            "ASSOCIATED_WITH",
+            "DEFEATED"
+          ],
+          [
+            2,
+            "ASSOCIATED_WITH",
+            "TIED_WITH"
+          ]
+        ],
+        "missed": []
+      }
+    ],
+    "structure": {
+      "correct": 18,
+      "pass": 18,
+      "n": 18,
+      "byTask": [
+        6,
+        6,
+        6
+      ],
+      "failed": []
+    },
+    "full": {
+      "correct": 18,
+      "pass": 18,
+      "n": 18,
+      "byTask": [
+        6,
+        6,
+        6
+      ],
+      "failed": []
+    },
+    "vocabulary": [
+      "DECIPHERS",
+      "DECRYPTS",
+      "DEFEATED",
+      "DREW_WITH",
+      "ENCIPHERS",
+      "ENCRYPTS",
+      "FOLLOWS",
+      "PRECEDES",
+      "SUED",
+      "TIED_WITH"
+    ],
+    "fragments": 3,
+    "usage": {
+      "form": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 25648,
+        "latencyMs": [
+          7937,
+          9188
+        ]
+      },
+      "structure": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 23916,
+        "latencyMs": [
+          4786,
+          6242
+        ]
+      },
+      "full": {
+        "calls": 6,
+        "errors": 0,
+        "tokens": 24314,
+        "latencyMs": [
+          4339,
+          5957
+        ]
+      }
+    }
+  }
+}

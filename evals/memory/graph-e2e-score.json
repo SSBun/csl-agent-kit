@@ -1,0 +1,182 @@
+{
+  "0": {
+    "passed": 3,
+    "required": 2,
+    "formationTokens": 10001,
+    "answerTokens": 46674,
+    "formationMs": [
+      13723,
+      13611
+    ],
+    "answerMs": [
+      7823,
+      8228,
+      7910,
+      6612,
+      9590,
+      8094
+    ],
+    "retrievalMs": [
+      136,
+      11,
+      103,
+      82,
+      88,
+      130
+    ],
+    "projects": [
+      {
+        "lang": "zh",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "knowledge": 2,
+        "edges": 0,
+        "links": [
+          false,
+          false
+        ],
+        "tests": [
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false
+          },
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false,
+            "error": "INVALID_INPUT"
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "lang": "en",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "knowledge": 2,
+        "edges": 0,
+        "links": [
+          false,
+          false
+        ],
+        "tests": [
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  },
+  "1": {
+    "passed": 5,
+    "required": 5,
+    "formationTokens": 12931,
+    "answerTokens": 49245,
+    "formationMs": [
+      26891,
+      22202
+    ],
+    "answerMs": [
+      6966,
+      9948,
+      7821,
+      7652,
+      6670,
+      7583
+    ],
+    "retrievalMs": [
+      137,
+      14,
+      173,
+      169,
+      130,
+      161
+    ],
+    "projects": [
+      {
+        "lang": "zh",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "factVectors": 2,
+        "knowledge": 2,
+        "edges": 2,
+        "links": [
+          true,
+          true
+        ],
+        "tests": [
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": false,
+            "citation": false,
+            "pass": false,
+            "error": "INVALID_INPUT"
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "lang": "en",
+        "formed": true,
+        "held": true,
+        "leak": false,
+        "indexed": true,
+        "factVectors": 2,
+        "knowledge": 2,
+        "edges": 2,
+        "links": [
+          true,
+          true
+        ],
+        "tests": [
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          },
+          {
+            "correct": true,
+            "citation": true,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "task/v2",
+  "id": "commit-guard-only-commit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "仅检查 git commit，放行其他 Git 子命令",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "commit-guard 仅检查 git commit，其他 Git 子命令不受其阻断"
+    },
+    {
+      "id": "t2",
+      "description": "技能说明与命令检查规则一致"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-guard-only-commit.md",
+    "sha256": "79c803c069bc9b4fa4ecad430cfef8f1717dbdb9c1374475553d2964e739abec",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-11 14:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/commit-guard-only-commit/reviews/round-01.md",
+        "hash": "c81ae8e250039cd97422d60f36f74e62cd225c524d438f0df90b456032570b29",
+        "snapshot": "artifacts/commit-guard-only-commit/evidence/eb72502a937f56fede87795fb8137674e0506df698602740d1542dd1f5adc3b9.json",
+        "digest": "eb72502a937f56fede87795fb8137674e0506df698602740d1542dd1f5adc3b9",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/commit-guard-only-commit/reviews/round-02.md",
+        "hash": "bd6fb080939c58d6c827fc16e2be4715e6895585c924cebd51ceb92a26647711",
+        "snapshot": "artifacts/commit-guard-only-commit/evidence/29ebcd9046bfc8d6015c34b1efee35ff6b9dc362aea62aeecac16bc34c2faa94.json",
+        "digest": "29ebcd9046bfc8d6015c34b1efee35ff6b9dc362aea62aeecac16bc34c2faa94",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/commit-guard-only-commit/reviews/round-03.md",
+        "hash": "0f571b4ab2aee9faa3c67a6b4655f5c13c34df5948b1908f9c4ff4b85e299bdc",
+        "snapshot": "artifacts/commit-guard-only-commit/evidence/0a441827f8da4b2361319d222231766700ef41b81a0fb53d0a84117b035c2368.json",
+        "digest": "0a441827f8da4b2361319d222231766700ef41b81a0fb53d0a84117b035c2368",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/commit-guard-only-commit/reviews/round-04.md",
+        "hash": "14aa9a3cd2d3930585a95a40c499cc944c2b391e7b13fc68d27c58007ed2dc6b",
+        "snapshot": "artifacts/commit-guard-only-commit/evidence/75f6661b65ac8e8abb4edb8a543be8fd06986cd7075cc5e4e77e5deb1a831a7f.json",
+        "digest": "75f6661b65ac8e8abb4edb8a543be8fd06986cd7075cc5e4e77e5deb1a831a7f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/commit-guard-only-commit/reviews/round-05.md",
+        "hash": "2e62839e2f5545eabfd6845138ca7b3099a96deca19f9780d8cca6990f2ffee0",
+        "snapshot": "artifacts/commit-guard-only-commit/evidence/7571b33702a185dc65eaf8fbb3df66a32316103dfa7b14c2d69aece090347d49.json",
+        "digest": "7571b33702a185dc65eaf8fbb3df66a32316103dfa7b14c2d69aece090347d49",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T2: SKILL.md及边界文档均说明仅检查commit，其他子命令放行；skill-quality 1通过0警告0失败，git diff --check通过。\n- T1: 语法、质量、diff通过；stdin确认hex NUL分隔符后commit阻断，正文commit文本后stash放行，octal NUL截断后拼接后缀的commit阻断。既有其他边界诊断见Execution Log。无真实Git操作或测试。\n- Review gate: Passed — round-05 fresh只读审查无finding，TR-1至TR-4均resolved；check-evidence快照verified、5份报告校验通过。",
+    "verification": "- Passed: 审查后再次运行node --check、skill-quality（1通过0警告0失败）、git diff --check均通过；check-evidence快照verified且5份报告有效。此前stdin行为诊断有效，scope无漂移；未运行测试或实际Git变更。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

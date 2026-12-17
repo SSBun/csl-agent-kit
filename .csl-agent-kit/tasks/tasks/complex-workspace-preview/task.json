@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "complex-workspace-preview",
+  "title": "复杂任务工作区预览",
+  "version": 11,
+  "updatedAt": "2026-12-16T00:34:16.583Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T00:31:53.228Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "preview",
+      "description": "工作区预览用生产渲染器展示复杂任务和真实依赖层级"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "scene",
+      "description": "构建复杂任务示例并接入预览"
+    },
+    {
+      "id": "check",
+      "description": "检查渲染、交互和类型"
+    }
+  ],
+  "startedAt": "2026-12-16T00:32:00.650Z",
+  "states": {
+    "scene": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:32:25.321Z",
+      "result": "默认预览从内存加载三层评估计划，复用正式面板与详情。",
+      "finishedAt": "2026-12-16T00:33:32.277Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:33:32.358Z",
+      "result": "默认、complex 及原三个场景 38/72/120 列检查通过，双击孙任务与返回、动画正常。",
+      "finishedAt": "2026-12-16T00:34:15.289Z"
+    }
+  },
+  "results": {
+    "preview": "实际命令入口组件模拟五种调用，核对步骤状态、嵌套、动画及焦点，类型通过。"
+  },
+  "childVersions": {},
+  "summary": "默认展示三层复杂任务，模拟数据在内存中，复用正式渲染器。",
+  "review": {
+    "grade": "R1",
+    "reason": "预览只读内存输入，现有生产调用保留 context 和 record 读取方式，局部可逆 UI 修改，五种调用和严格类型检查验证。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "681f7e4622c01a2252b04392a128888af24204ee69b54a992227ef8dacd36b38",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/complex-preview.ts",
+        "sha256": "d68c57ed302c0ca64d5a6c862defb4239536433967bf185d56099f569a2d5a8d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "a921e153565d8e4c7c88d55b6e6533a9e7ba76a8948dfc24515682ecad882429",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "ddb755a78c23cb2e618eec01a38826d612671879d2ff7c965bcb1f4b6e425c10",
+    "snapshot": "snapshot:complex-workspace-preview:ddb755a78c23cb2e618eec01a38826d612671879d2ff7c965bcb1f4b6e425c10"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "再次验证预览入口、真实 Current 和详情读取。未运行单测或实机操作。",
+    "at": "2026-12-16T00:34:16.435Z"
+  },
+  "completedAt": "2026-12-16T00:34:16.583Z"
+}

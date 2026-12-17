@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "add-pi-guard-session-command",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "新增 Pi 内 Guard 会话命令",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可通过 /guard chat 在当前 Pi 界面的独立浮动窗口打开真实 Guard 会话、读取历史并直接对话，不以 Rex 为前提。"
+    },
+    {
+      "id": "t2",
+      "description": "关闭 Guard 对话后可回到原工作会话，复用同一个 Guard，保留主会话关联、监督生命周期及既有授权边界。"
+    },
+    {
+      "id": "t3",
+      "description": "未部署时不自动创建或启动监督，保留现有 Guard 管理能力和 Rex 窗口入口。"
+    }
+  ],
+  "scope": "为当前 Pi 提供不依赖 Rex 的 Guard 查看与人工对话入口。保留原工作会话、既有 Guard 的执行者身份、职责、生命周期和授权边界，不切换成另一个业务 Agent。暂不改变既有 Rex 导航。此次不启动用户实际 Guard、不操作业务会话、不修改终端或 Rex 权限、不运行单元/项目测试，不提交或发布；保留并行与未提交工作。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-pi-guard-session-command.md",
+    "sha256": "260bb5265a801a951c90157fa8dc212dc4dc76de6fa1001c811d265478cbfa3f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 14:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/add-pi-guard-session-command/reviews/round-01.md",
+        "hash": "582eba8982920fea43631c8d0351c39e8171c9012117553db24089cbd27931d0",
+        "snapshot": "artifacts/add-pi-guard-session-command/evidence/48672ee56e39c51b7ae2812950cff8129af014223f30c6f813aedf2fe2e1b448.json",
+        "digest": "48672ee56e39c51b7ae2812950cff8129af014223f30c6f813aedf2fe2e1b448",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核实 Pi 原生浮层、输入焦点及 Guard 查看连接；复用既有查看客户端的 IPC 与控制规则。\n2. 增加 /guard chat 浮窗，显示独立历史与输入，关闭只断开查看并返回原会话；未部署时只显示状态说明。\n3. 使用隔离数据与合成模型核验真实 SDK 的浮层、聊天、只读、退出、重连和生命周期；完成静态检查、自评及 fresh 只读复审。",
+    "result": "- T1: 当前四文件版本的真实 Pi 1.8.0 InteractiveMode 与 Guard IPC 验证 /guard chat 原生浮窗、历史、流式回复、焦点与缩放，Rex execFile 拦截计数零；见 evidence/floating-smoke-result.json、chat-screen.txt、self-check.md。终端为内存实现，未冒充物理终端。\n- T2: SDK 隔离观察确认主会话消息和草稿不变、同一 Guard/sessionFile、关闭后回复继续、初始取消与独占写入拒绝、请求中不重放草稿；浮窗保留 waiting_user 和 TARGET_HELD，关闭后主会话重启同一 Guard。详见 evidence/self-check.md 与 floating-smoke-result.json。\n- T3: 无 Guard 的浮窗零目标桥/Guard/模型；默认 Node CLI 输入/回复/detach 回归通过。原 Rex 路由与部署 handoff 调用静态保留，strict 类型/语法/文档/打包资源通过；见 evidence/static-result.json。未跑单元/项目测试或真实业务模型。\n- Review gate: Passed — Fresh 独立只读审查 50ed594f-ffb4-45ed-b870-8f06921e7c22 未发现确认缺陷或 Target 阻断证据缺口。托管 round-01 与实际返回原文一致，16 文件快照/报告摘要已核实；无审查后漂移。保留多 Guard 仅静态、初始关闭不覆盖全部竞态及物理终端等非阻断限制。",
+    "verification": "- Passed: 最终核对 16 文件实际内容与 Git 身份，check-evidence verified；round-01 原文/摘要与实际独立审查一致。真实 Pi SDK/Guard IPC 限定集成与 strict 类型、语法、文档、包资源观察仍绑定当前产物，三维自评仍适用。未运行单元/项目测试、物理终端/IME或真实提供商；未操作用户实际 Guard，当前主 Pi 需 reload。初始关闭探针不证明所有连接竞态。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

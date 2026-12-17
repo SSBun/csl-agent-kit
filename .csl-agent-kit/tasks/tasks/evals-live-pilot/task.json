@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "evals-live-pilot",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "验证 V1 回归和 V2 十例真实模型采集",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "验证 BUG-001 单测与边界，真实模型十例内核验盲请求、评分、用量、耗时和恢复。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-live-pilot.md",
+    "sha256": "96671dda0d3dd9b83e616517ff5c91c60cfa504aa282e790e62deced6206ffa5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 19:35)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: V1 单测 11/11 和边界 15/15。V2 真实模型十条独立 JSON 采集，逐条回答级判读符合初始预期，部分恢复缺六条。详见 assessment.md 和 usage.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对请求、原始输出及代码摘要，十个唯一请求，零工具，未重放或进行生产宿主评测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

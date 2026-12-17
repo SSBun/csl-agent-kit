@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "audit-task-agent-skill-language",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "复核全部 Task 与 Agent 技能的英文覆盖",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对当前仓库活动 Task/Agent 技能的主文件、Agent 元数据、运行参考与共享协议，给出英文覆盖结论及非英文位置。"
+    },
+    {
+      "id": "t2",
+      "description": "区分运行规范与中文示例、夹具、用户界面文案，报告范围和限制；不修改技能正文或运行代码。"
+    }
+  ],
+  "scope": "只读核查当前仓库中 task、task-*、agent-* 活动 Skill 的 SKILL.md、Agent 元数据及配套运行文档；额外覆盖 Task 共享协议与项目级 task-target-alignment-eval。以实际文件发现为准，包含本会话目录清单外新出现的 agent-guard。归档/删除技能、仓库外安装副本及全局第三方技能不计入本次“当前仓库”结论。中文示例、测试输入与用户界面字符串独立归类，不将字符搜索直接当作运行规范语言判定。只更新本次任务记录，不翻译、修改或重排技能和代码，不运行测试或模型回放。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/audit-task-agent-skill-language.md",
+    "sha256": "a9f36b25aec49b53d9d02c64e6588b78d6c102f1d3f73e2ddd8149521289a21e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 18:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 固定活动 Skill 与相关文档清单，扫描非英文字符并定位命中。\n2. 阅读主文件、元数据及命中文档上下文，区分实际运行指令、示例/夹具和产品文案。\n3. 保存逐包结论、证据位置与范围限制，按无交付物改动的 R0 完成核查。",
+    "result": "- T1: 已核对当前八个 Task、六个 Agent、一个项目级评测 Skill 及 Task 共享层，共117份文本；八个 Task 的包内运行规范及五份协议为英文，但五个 Agent 主文件含中文，agent-guard 必读契约为中文，Task 还引用中文 storage 规范。逐文件 hash 与中文行号见 language-audit.json。\n- T2: 已将中文运行指令、Agent 元数据、SOP正文与评测输入/关键词、范本、标题示例、生成索引/清单、诊断文案分别归类。范围限当前仓库活动源码；一张JPEG未做OCR，不推断安装/加载状态。未改技能或代码，未运行测试或模型回放。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Passed：当前117份文本和包/文件清单均与扫描报告一致，118文件托管快照已生成；主文件、Agent元数据与相关非英文上下文已核对。结论不是全部英文，明确区别包内Task英文与跨Skill中文依赖；Self Assessment与最终观察一致，所有核查Target完成。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

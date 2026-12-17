@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "memory-bitemporal",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "第 15 轮：双时态事实关系与检索评估",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 B1 上实现事实有效时间与系统记录时间，验证当前、历史、当时所知及时间线查询，实测性能并追加专题报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "scope": "新增项目级双时态事实边、实验命令及评估，保持生产入口不变。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-bitemporal.md",
+    "sha256": "d7751d26713c848cd92693bd25b82baf863d129faf87f77ab09fb1fc14ad770e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 22:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "冻结设计与输入，实施后在开发组验证，再冻结并正式采集，核对索引和命令行，追加专题。",
+    "result": "- T1: 日志 001 及专题第 15 轮，四模式、边界、检索成本与控制。\n- Review gate: Skipped — [no-subagent] Pi 和 MCP 搜索均无独立调度能力，只有自动 R2。",
+    "verification": "- Passed: 锁、快照及正式组复算通过，自评不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

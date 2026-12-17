@@ -1,0 +1,67 @@
+{
+  "schema": "proposal/v2",
+  "id": "guard-ui-design",
+  "version": 1,
+  "updatedAt": "2026-12-16T07:05:46.183Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.183Z",
+  "tags": [
+    "guard-ui-design",
+    "guard",
+    "ui"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "浮层新版：固定状态与配置面板",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/guard-overlay-html-redesign/specs/guard-overlay.html"
+    },
+    {
+      "id": "resource-2",
+      "label": "会话状态图标与深浅配色（含 Idle）",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/preview-guard-status-icons-and-colors/specs/guard-status-icons.html"
+    },
+    {
+      "id": "resource-3",
+      "label": "聊天浮窗组件与消息类型",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/preview-guard-overlay-components/specs/guard-overlay.html"
+    },
+    {
+      "id": "resource-4",
+      "label": "Guards 面板 A/B/C 配色比较",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/prefer-overlay-for-guard-chat/specs/guard-panel-colors.html"
+    }
+  ],
+  "sourceTopic": {
+    "id": "guard-ui-design",
+    "hash": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589",
+    "history": [
+      "guard-overlay-html-redesign",
+      "preview-guard-status-icons-and-colors",
+      "apply-guard-status-icons-and-colors",
+      "preview-guard-overlay-components",
+      "prefer-overlay-for-guard-chat",
+      "guard-terminal-prototype",
+      "guard-preview-message-gallery",
+      "verify-pi-guard-overlay-design-feasibility",
+      "open-guard-overlay-from-status",
+      "add-guard-status-bar-entry",
+      "guard-chat-command-autocomplete",
+      "show-guard-subcommands",
+      "diagnose-guard-read-only-overlay",
+      "guard-model-thinking-selector",
+      "recover-guard-from-overlay",
+      "guard-resume-from-any-state",
+      "change-guard-command-shortcut",
+      "implement-pi-session-guard"
+    ],
+    "snapshot": "12c2dbd9b2bf6b0d78ca6b863198a1602b34587c4f86cd0acb7e7e7afa06a876"
+  },
+  "title": "Guard UI 设计",
+  "bodyHash": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "verify-p2-live",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "真实模型验证 P2 检索与独立审查",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "真实检索和独立审查返回可核对的样例与快照报告。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "e144a44a3b2ac0e3bd387b7c99eaf6d2ceb7e740ce9733cd8930324d080a4912"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/verify-p2-live.md",
+    "sha256": "c033b765de4ea46793b929be599e69b5eab41d69c6c4c664ab647b3e3ad7d81f",
+    "kind": "task",
+    "parent": "subagent-background-management",
+    "status": "completed",
+    "original": "Completed (2026-12-14 22:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/verify-p2-live/reviews/round-01.md",
+        "hash": "29d674e9ce98e5e389158c40ba6c4ed47c9f90a23e7ad6e40636a05e6ad235ba",
+        "snapshot": "artifacts/verify-p2-live/evidence/bf3940a2f9b458ffefb76ce789d590edf3f1e3a505f1861aa609df6dd5ad239e.json",
+        "digest": "bf3940a2f9b458ffefb76ce789d590edf3f1e3a505f1861aa609df6dd5ad239e",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "读取无敏感信息的窗口样例，绑定修正后的快照并核对返回报告。",
+    "result": "- T1: Explorer 6b626516 定位标记及容量，读回第 3、5 行一致。独立反馈由 Review Reports 和最终验证另行核对。\n- Review gate: Passed — 真实独立 Reviewer 核对窗口边界。主代理验证报告头、指纹与快照相符，无阻断项。",
+    "verification": "- Passed: check-evidence 已验证快照和一份受管报告；实际标记与第四、第五项边界吻合。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

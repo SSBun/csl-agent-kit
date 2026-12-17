@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "default-guard-and-built-ins-to-english",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Guard 创建提示改为英文并设置全局语言默认值",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "截图中的 Guard 名称输入框以英文显示名称、后续必填项和默认五分钟检查间隔。"
+    },
+    {
+      "id": "t2",
+      "description": "用户级全局规则在未指定语言时要求内置内容及应用默认文案使用英文，用户所指定的语言优先。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/default-guard-and-built-ins-to-english.md",
+    "sha256": "d647cace9b0a873fbd208c4cb8570cb0f78a1883b1985a1d7199a404a06ed9c3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 10:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 实际 Pi 1.9.0 创建输入框渲染完整英文文案，涵盖名称、后续配置与五分钟间隔，按 Esc 可取消。\n- T2: 用户级有效规则文件新增一条默认英文规则，规则注入脚本实际输出确认三层合并顺序、新条目唯一、用户指定语言优先。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 实际 Pi 1.9.0 渲染通过，取消未创建 Guard。TypeScript、规则合并和差异格式均通过。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

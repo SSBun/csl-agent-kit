@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "split-language-tutor-commits",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按功能拆分已推送的插件提交",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 feat-grammar-history 上的 61f68d6 拆分为按独立功能或关注点组织的 conventional commits。"
+    },
+    {
+      "id": "t2",
+      "description": "拆分后的最终文件内容与原提交完全一致，不丢失功能或用户数据。"
+    },
+    {
+      "id": "t3",
+      "description": "同步更新 SSBun/pi-language-tutor 的同名远端分支，不改 main；远端出现新提交时停止覆盖。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/split-language-tutor-commits.md",
+    "sha256": "5ae01fb674ce4064761aed10a3237d5bc99825c66bb4f6e8f2d25e9e39d43095",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-21 18:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 独立提交 d91c4ea SQLite保存、5410005 浏览、3bab8fa 删除、f4b7b78 句子强调、b321b63 词汇展示；每个提交单独导出并通过tsc和嵌入JS语法检查。\n- T2: HEAD^{tree} 与原61f68d6完全相等；git diff backup HEAD为空，工作树干净；保留本地备份分支chore-backup-grammar-history-61f68d6。\n- T3: 使用精确旧SHA的force-with-lease成功更新origin/feat-grammar-history；ls-remote为b321b6360c330b6874d26474fbdbc7b55df90323，与本地一致；未改main。\n- Review gate: Skipped — R1 可恢复的Git重组且树等价与提交边界已验证。",
+    "verification": "- Passed: 远端和本地均b321b6360c330b6874d26474fbdbc7b55df90323；工作树干净、tree相等；未运行测试，功能分支push不触发CI。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

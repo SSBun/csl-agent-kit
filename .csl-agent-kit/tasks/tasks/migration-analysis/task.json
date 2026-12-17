@@ -1,0 +1,106 @@
+{
+  "schema": "task/v2",
+  "id": "migration-analysis",
+  "title": "任务与主题迁移预检",
+  "version": 19,
+  "updatedAt": "2026-12-15T14:21:04.186Z",
+  "status": "completed",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "全量清点、分类、关联与证据核对，生成迁移分析，不导入"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "scan",
+      "description": "核对格式与历史关系"
+    },
+    {
+      "id": "report",
+      "description": "生成并复查预检报告"
+    }
+  ],
+  "states": {
+    "scan": {
+      "status": "completed",
+      "startedAt": "2026-12-15T14:21:03.038Z",
+      "result": "重扫完成，记录 4748 项哈希，更新报告状态计数",
+      "finishedAt": "2026-12-15T14:21:03.095Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-15T14:21:03.135Z",
+      "result": "重扫完成，记录 4748 项哈希，更新报告状态计数",
+      "finishedAt": "2026-12-15T14:21:03.173Z"
+    }
+  },
+  "results": {
+    "t1": "774 项任务、6 个主题、50 条边、70 项成员、177 轮证据。Git 只读取回四份匹配对象，无历史数据写入。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-15T14:20:29.767Z",
+      "kind": "summary",
+      "text": "只读盘点，结构匹配按规则分类，历史完成未视为新版通过。局限为非标准文本、旧式证据与并行写入。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:20:43.646Z",
+      "kind": "reset",
+      "text": "源任务 protect-pi-writes 和索引发生并发变化，重新生成快照",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "review": {
+    "grade": "R1",
+    "reason": "只读盘点，范围限于本任务报告，分类不授予执行资格，无产品或源数据变更。清单摘要、合计与原始异常抽查可重复核对。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/evidence.json",
+        "sha256": "90a3340790abb917cc08ec93a99bf19dd80a80fc628d2ebb4845deb6d401c955",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/exceptions.json",
+        "sha256": "b7e75a8802bcb205e726ce87265dc822a39c0c0bd7cf4713353d2ce1beaf708d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/inventory.json",
+        "sha256": "63190a00c87973c8944da75e7d3de99370f9fa720948bfbc9fb6aa921c0975e9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/report.md",
+        "sha256": "1c223e9ce35adbef09cf7065ecdbb9983f9db18a4d764d8aab8135620e7d5ffa",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/tasks.json",
+        "sha256": "99f392a281f01d1604a172bbde1e45b8a5896616446c3a85408e95525ab991ba",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/topics.json",
+        "sha256": "a74da4c268c075c8c2a3f0142a10bb98dca1259884adf32ce769c0af70a684bc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "fe862d77a8a088ec00fab330d37db91126a89bd8c60d14ab716c7e83ac54234c",
+    "snapshot": "snapshot:migration-analysis:fe862d77a8a088ec00fab330d37db91126a89bd8c60d14ab716c7e83ac54234c"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "报告及清单合计 774/70/177，快照扫描前后一致，后续源文件发生变化数量 0，执行前须冻结重扫。未运行单测。",
+    "at": "2026-12-15T14:21:03.963Z"
+  },
+  "completedAt": "2026-12-15T14:21:04.186Z"
+}

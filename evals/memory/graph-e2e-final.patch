@@ -1,0 +1,70 @@
+--- core.js
++++ core.js
+@@ -327,12 +327,6 @@
+   const generation=store.graph&&store.native?.prepare('PRAGMA data_version').get().data_version;
+   const finish=result=>{
+     const merged=graph.searchGraph(store,scope,{...input,search:mode},context,result,restricted);
+-    const plain=merged.items.filter(x=>!x.edgeId);
+-    if(plain.length){
+-      const condition=require('./retrieval').eligible(input,filter,context);
+-      const visible=new Map(store.query(`SELECT m.id,m.revision FROM memories m LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE m.id IN (${plain.map(x=>text(x.id)).join(',')}) AND ${condition}`).map(r=>[r.id,r.revision]));
+-      if(plain.some(x=>visible.get(x.id)!==x.revision))throw new MemoryError('STORE_BUSY','Knowledge eligibility changed during retrieval');
+-    }
+     if(generation&&generation!==store.native.prepare('PRAGMA data_version').get().data_version)throw new MemoryError('STORE_BUSY','Memory changed during retrieval');
+     return pack(merged,maxItems,maxChars,maxBytes);
+   };
+--- graph-search.js
++++ graph-search.js
+@@ -80,28 +80,25 @@
+     return restricted ? { items: [], truncated: false } : base;
+   const project = text(scope.projectId),
+     db = store.native;
++  const filter = eligible(
++    input,
++    `m.project_id=${project} AND m.scope='project'`,
++    { tags: { harnesses: ['pi'], ...context?.tags } },
++  );
++  const when = input.validAt ? instant(input.validAt) : Date.now();
+   const known = input.knownAt ? instant(input.knownAt) : null;
+-  function snapshot() {
+-    const filter = eligible(
+-      input,
+-      `m.project_id=${project} AND m.scope='project'`,
+-      { tags: { harnesses: ['pi'], ...context?.tags } },
+-    );
+-    const when = input.validAt ? instant(input.validAt) : Date.now();
+-    const time = `${known === null ? 'f.closed IS NULL' : `f.recorded<=${known} AND (f.closed IS NULL OR f.closed>${known})`} AND coalesce(f.start,f.first_seen)<=${when} AND (f.end IS NULL OR f.end>${when})`;
+-    // Current support authorizes the read. Only project the revision and evidence already observed at knownAt.
+-    const revision =
+-      known === null
+-        ? 'l.revision'
+-        : `(SELECT max(h.revision) FROM memory_links h WHERE h.edge=l.edge AND h.knowledge=l.knowledge AND h.evidence=l.evidence AND h.observed<=${known})`;
+-    const sql = `SELECT f.*,s.name AS sourceName,t.name AS targetName,s.type AS sourceType,t.type AS targetType,l.knowledge,${revision} AS revision,e.id AS evidence,e.kind,e.uri,e.digest,e.excerpt FROM memory_edges f
++  const time = `${known === null ? 'f.closed IS NULL' : `f.recorded<=${known} AND (f.closed IS NULL OR f.closed>${known})`} AND coalesce(f.start,f.first_seen)<=${when} AND (f.end IS NULL OR f.end>${when})`;
++  // Current support authorizes the read. Only project the revision and evidence already observed at knownAt.
++  const revision =
++    known === null
++      ? 'l.revision'
++      : `(SELECT max(h.revision) FROM memory_links h WHERE h.edge=l.edge AND h.knowledge=l.knowledge AND h.evidence=l.evidence AND h.observed<=${known})`;
++  const sql = `SELECT f.*,s.name AS sourceName,t.name AS targetName,s.type AS sourceType,t.type AS targetType,l.knowledge,${revision} AS revision,e.id AS evidence,e.kind,e.uri,e.digest,e.excerpt FROM memory_edges f
+     JOIN memory_entities s ON s.id=f.source JOIN memory_entities t ON t.id=f.target JOIN memory_links l ON l.edge=f.id JOIN memory_evidence e ON e.id=l.evidence AND e.owner=f.project
+     JOIN memories m ON m.id=l.knowledge AND m.revision=l.revision LEFT JOIN memory_attributes a ON a.memory_id=m.id
+     WHERE f.project=${project} AND ${filter} AND ${time} AND ${revision} IS NOT NULL ORDER BY f.id,l.knowledge,e.id`;
+-    return { filter, time, rows: store.query(sql) };
+-  }
+-  const { filter, time, rows } = snapshot();
+-  const edges = new Map();
++  const rows = store.query(sql),
++    edges = new Map();
+   for (const r of rows) {
+     const edge = edges.get(r.id) || {
+       ...r,
+@@ -358,7 +355,7 @@
+     items.push(item);
+   }
+   // Reject any concurrent change of authority or temporal eligibility during inference.
+-  if (JSON.stringify(snapshot().rows) !== JSON.stringify(rows))
++  if (JSON.stringify(store.query(sql)) !== JSON.stringify(rows))
+     throw new MemoryError('STORE_BUSY', 'Relationship snapshot changed');
+   return { ...base, items: items.sort((a, b) => b.score - a.score) };
+ }

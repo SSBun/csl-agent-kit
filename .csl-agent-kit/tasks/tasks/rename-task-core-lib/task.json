@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "rename-task-core-lib",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Task 共享运行层改名为 task-core-lib",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "skills/meta/csl-tasks 改名为 skills/meta/task-core-lib，内部目录和文件内容职责保持原状。"
+    },
+    {
+      "id": "t2",
+      "description": "活动代码、技能说明、脚本路径及相关校验使用新目录，实际读取与模块解析正常。"
+    },
+    {
+      "id": "t3",
+      "description": "任务数据格式、CLI 命令与面板标识保持原状，历史记录、旧审查证据及无关未提交改动不被批量改写。"
+    }
+  ],
+  "scope": "将共享运行层目录 skills/meta/csl-tasks 改为 skills/meta/task-core-lib；保留内部 shared/lib、shared/scripts、shared/protocols 层次和文件内容。同步活动消费者的目录路径与当前文档名称，不更改 CLI 文件名/命令、Pi 面板标识、配置语义或任务数据格式。不批量改写历史分析、已完成任务、旧审查证据或无关工作区改动；本任务不运行单元/项目测试或模型行为回放。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rename-task-core-lib.md",
+    "sha256": "8da85f1e9de47f547efa94bc6c9687625242ec289118255c7f314fc5a5b13f99",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 18:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 冻结实际路径与内容身份，复查机械替换清单、源目录移除和历史材料边界。\n2. 记录本次 R1 四项依据与最终验证，完成原任务并回读状态。",
+    "result": "- T1: 已移动到 skills/meta/task-core-lib；原 shared 层次及 15 文件逐字节一致，旧根不存在，打包包含新目录 15 文件且旧目录 0 文件。\n- T2: 27 个活动消费者仅应用获准路径替换；7 个库加载、10 条导入解析、14 个 Markdown 链接、新 CLI/Hook、语法及项目评测结构验证均通过。\n- T3: 内部核心未改字节，CLI 文件名/命令与 Pi 面板 key 保留；历史分析、旧任务及证据未批量改写，其他消费者内容与实际基线精确一致，无任务数据格式或配置语义变更。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Passed：最终 42 份内容哈希与移动清单一致，61 文件当前快照核验通过，旧目录不存在，workspace validate valid；原内部文件与稳定标识保持，全部完成条件满足，测试/GUI/缓存刷新限制已记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

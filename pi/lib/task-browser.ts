@@ -1,0 +1,523 @@
+import { copyToClipboard, getMarkdownTheme, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { stripVTControlCharacters } from "node:util";
+import { PanelSelection, copyRecord, copyRow, copySection } from "./task-copy.ts";
+import { Markdown, matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import { executionLayout, paintExecution } from "./task-execution.ts";
+import { paintFlow, running, statusBadge } from "./task-dag.ts";
+import type { CheckpointPage, Section } from "./task-detail.ts";
+import { WorkflowView } from "./task-workflow.ts";
+import { columns } from "./workspace-preview.ts";
+
+export type BrowseRow = { historical?: boolean; title: string; key: string; status: string; detail: () => string; sections?: () => Section[] };
+import { panelText } from "./panel-text.ts";
+const labels = ["Workspace", "Proposals"];
+const clean = (text: string) => text.replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, " ");
+
+export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], tab: number, initialKey?: string, clipboard = copyToClipboard, onProposalOpen?: (key: string) => void) {
+	let fullscreen = false;
+	let timer: ReturnType<typeof setInterval> | undefined;
+	let poll: ReturnType<typeof setInterval> | undefined;
+	function stop() { clearInterval(timer); clearInterval(poll); timer = poll = undefined; }
+	await ctx.ui.custom<void>((tui, theme, keys, done) => {
+		const selection = new PanelSelection();
+		let frame = 0, notice = "", visible: string[] = [], lineIndex = 0;
+		let unavailable = false, copying = false;
+		function animate(active: boolean) {
+			const live = detail && !checkpointArchive && sections[section]?.live;
+			if (!live) { clearInterval(poll); poll = undefined; }
+			else if (!poll) {
+				poll = setInterval(refresh, 3000);
+				poll.unref();
+			}
+			if (!active) { clearInterval(timer); timer = undefined; return; }
+			if (!timer) {
+				timer = setInterval(() => { frame++; tui.requestRender(); }, 110);
+				timer.unref();
+			}
+		}
+		fullscreen = "mode" in tui && tui.mode === "fullscreen";
+		const starts = pages.map(() => 0);
+		const positions = pages.map(() => 0);
+		let box = { x: 0, y: 0, width: 0, height: 0, inset: 0, body: 0 };
+		const t = panelText();
+		let tabsAt: { left: number; right: number; tab: number }[] = [];
+		let revealTask = false;
+		let taskHits: (number | undefined)[] = [];
+		let clicked: BrowseRow | undefined;
+		let detail: Markdown | undefined, appendix: Markdown | undefined;
+		let offset = 0, limit = 0, size = 1;
+		let sections: Section[] = [], section = 0, linkIndex = 0;
+		let workflowScroll = 0;
+		let workflow = new WorkflowView();
+		let staleView = false;
+		const trail: { tab: number; index: number; section: number; offset: number; linkIndex: number; workflow: WorkflowView }[] = [];
+		let preview: { sections: Section[]; section: number; offset: number; index: number } | undefined;
+		let resourceFooter = "";
+		let expanded = false, summaryOffset = 0;
+		let checkpointArchive: { pages: (CheckpointPage & { offset: number })[]; index: number; returnOffset: number } | undefined;
+		function openCheckpoints(read: NonNullable<Section["checkpointPage"]>) {
+			try {
+				checkpointArchive = { pages: [{ ...read(), offset: 0 }], index: 0, returnOffset: offset };
+				selectSection(section);
+			} catch { notice = "Checkpoint history unavailable · Press C to retry"; }
+		}
+		function pageCheckpoints(delta: number) {
+			const archive = checkpointArchive!;
+			const next = archive.index + delta;
+			if (next < 0) return;
+			const current = archive.pages[archive.index];
+			if (next === archive.pages.length) {
+				if (current.nextBefore === null) return;
+				try { archive.pages.push({ ...sections[section].checkpointPage!(current.nextBefore), offset: 0 }); }
+				catch { notice = "Checkpoint page unavailable · Try again"; return; }
+			}
+			current.offset = offset;
+			archive.index = next;
+			selectSection(section);
+			offset = archive.pages[next].offset;
+		}
+		function closeCheckpoints() {
+			const back = checkpointArchive!.returnOffset;
+			checkpointArchive = undefined;
+			selectSection(section);
+			offset = back;
+		}
+		let files: { sections: Section[]; section: number; offset: number; linkIndex: number } | undefined;
+		function closeFiles() {
+			if (!files) return;
+			const back = files;
+			files = undefined;
+			sections = back.sections;
+			selectSection(back.section);
+			offset = back.offset;
+			linkIndex = back.linkIndex;
+		}
+		function selectedResource() {
+			return preview ? preview.sections[preview.section].resources?.[preview.index] : detail && sections[section]?.resources?.[linkIndex];
+		}
+		function previewResource() {
+			const item = selectedResource();
+			if (!item || preview) return;
+			try {
+				const body = item.preview();
+				preview = { sections, section, offset, index: linkIndex };
+				sections = [{ name: `Preview · ${item.label}`, body }];
+				selectSection(0);
+			} catch { notice = "Preview unavailable · Check the resource path and access"; }
+		}
+		function closePreview() {
+			if (!preview) return;
+			const back = preview;
+			preview = undefined;
+			sections = back.sections;
+			selectSection(back.section);
+			offset = back.offset;
+			linkIndex = back.index;
+		}
+		async function openResource() {
+			const item = selectedResource();
+			if (!item) return;
+			try { await item.open(); }
+			catch { if (selectedResource() === item) { notice = "Open failed · Check the file and default app"; tui.requestRender(); } }
+		}
+		function links() { return sections[section]?.links ?? []; }
+		function follow() {
+			const link = links()[linkIndex];
+			if (!link) return;
+			const index = pages[link.tab].findIndex(row => row.key === link.key);
+			if (index < 0) { notice = "Record unavailable in this filter"; return; }
+			trail.push({ tab, index: positions[tab], section, offset, linkIndex, workflow });
+			tab = link.tab;
+			positions[tab] = index;
+			openRow(pages[tab][index]);
+		}
+		let execution: { width: number; lines: ReturnType<typeof executionLayout> } | undefined;
+		function changeSection(index: number) {
+			checkpointArchive = undefined;
+			expanded = false;
+			if (sections[section]?.workflow) workflowScroll = offset;
+			selectSection(index);
+			if (sections[section]?.workflow) offset = workflowScroll;
+		}
+		function selectSection(index: number) {
+			execution = undefined;
+			lineIndex = 0;
+			revealTask = false;
+			linkIndex = 0;
+			section = (index + sections.length) % sections.length;
+			const current = sections[section];
+			taskHits = [];
+			const body = checkpointArchive?.pages[checkpointArchive.index].body ?? ((expanded && current.expanded) || current.body);
+			const source = clean(body.replace(/\r\n?/g, "\n").replaceAll("\t", "    "));
+			const extra = sections[section].appendix;
+			appendix = extra ? new Markdown(clean(extra), 0, 0, getMarkdownTheme()) : undefined;
+			detail = new Markdown(source, 0, 0, getMarkdownTheme());
+			offset = 0;
+			clicked = undefined;
+		}
+		let opened: BrowseRow | undefined;
+		function refresh() {
+			if (selection.held || checkpointArchive) return;
+			if (detail && sections[section]?.live && opened) {
+				const scroll = offset;
+				const linkKey = links()[linkIndex]?.key;
+				const name = sections[section].name;
+				try {
+					const fresh = opened.sections?.();
+					if (fresh) {
+						sections = fresh;
+						selectSection(Math.max(0, sections.findIndex(s => s.name === name)));
+						linkIndex = Math.max(0, links().findIndex(l => l.key === linkKey));
+						staleView = false;
+					}
+				} catch { staleView = true; }
+				offset = scroll;
+			}
+			tui.requestRender();
+		}
+		function openRow(row: BrowseRow) {
+			checkpointArchive = undefined;
+			expanded = false;
+			workflow = new WorkflowView();
+			staleView = false;
+			workflowScroll = 0;
+			opened = row;
+			unavailable = false;
+			try { sections = row.sections?.() ?? [{ name: row.title, body: row.detail() }]; }
+			catch { unavailable = true; sections = [{ name: row.title, body: "Record unavailable" }]; }
+			selectSection(Math.max(0, sections.findIndex(s => s.initial)));
+			if (tab === 1 && !unavailable) onProposalOpen?.(row.key);
+		}
+		async function copy(mode: "selection" | "line" | "tab" | "record") {
+			if (copying) return;
+			copying = true;
+			try {
+				const rows = pages[tab];
+				const row = rows[positions[tab]];
+				let value = "";
+				if (mode === "selection") value = selection.text();
+				else if (detail && unavailable) throw new Error("Unavailable");
+				else if (mode === "record") {
+					if (detail) value = copyRecord(files?.sections ?? preview?.sections ?? sections);
+					else if (row) value = row.sections ? copyRecord(row.sections()) : row.detail();
+				} else if (mode === "tab") {
+					value = detail ? checkpointArchive?.pages[checkpointArchive.index].body ?? copySection(sections[section]) : rows.map(copyRow).join("\n");
+				} else if (detail) value = visible.slice(lineIndex).find(s => stripVTControlCharacters(s).trim()) ?? "";
+				else if (row) value = copyRow(row);
+				value = stripVTControlCharacters(value);
+				if (mode === "selection" || (detail && mode === "line")) {
+					if (!detail) value = value.replace(/^› /gm, "  ");
+					if (detail && sections[section].execution) value = value.replace(/^▌ ?/gm, "");
+					if (!detail || sections[section].diagram || sections[section].execution) value = value.replace(/[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏](?= (?:in progress|running)|$)/gm, "▶");
+				}
+				if (!value.trim()) notice = mode === "selection" ? "Drag to select text first" : "Nothing to copy";
+				else {
+					await clipboard(value);
+					notice = `Copied ${mode === "record" ? "Markdown" : mode}`;
+				}
+			} catch { notice = "Copy failed · Check clipboard access or record"; }
+			finally { copying = false; tui.requestRender(); }
+		}
+		// A direct link starts at the detail. Only a visited list belongs in the back stack.
+		const initialIndex = initialKey ? pages[tab].findIndex(row => row.key === initialKey) : -1;
+		const detailIsRoot = initialIndex >= 0;
+		if (detailIsRoot) {
+			positions[tab] = initialIndex;
+			openRow(pages[tab][initialIndex]);
+		}
+		return {
+			dispose: stop,
+			invalidate() { execution = undefined; detail?.invalidate(); appendix?.invalidate(); },
+			handleMouse(event: { type: string; button: string; x: number; y: number; wheelDelta?: number; clickCount?: number }) {
+				const x = event.x - box.x, y = event.y - box.y;
+				const inside = x >= 0 && x < box.width && y >= 0 && y < box.height;
+				const col = x - box.inset, line = y - box.body;
+				if (event.type === "press" && event.button === "left") {
+					notice = "";
+					selection.press(col, line);
+				} else if (event.type === "drag" || event.type === "release") {
+					selection.move(col, line, event.type === "release");
+					if (selection.active) clicked = undefined;
+				} else if (event.type === "wheel" && inside) {
+					selection.clear(); notice = ""; lineIndex = 0;
+					clicked = undefined;
+					const delta = event.wheelDelta ?? 0;
+					if (detail && sections[section].workflow) workflow.manual();
+					if (detail) offset = Math.max(0, Math.min(limit, offset + delta));
+					else {
+						const start = Math.max(0, Math.min(pages[tab].length - size, starts[tab] + delta));
+						starts[tab] = start;
+						positions[tab] = Math.max(start, Math.min(start + size - 1, positions[tab]));
+					}
+				} else if (event.type === "click" && event.button === "left") {
+					if (selection.active && (taskHits[line] !== undefined || (detail && sections[section].workflow))) return;
+					selection.clear(); notice = "";
+					if (detail && line >= 0 && line < visible.length) lineIndex = line;
+					const previous = clicked;
+					clicked = undefined;
+					if (!inside) done();
+					else if (detail && sections[section].workflow && line >= 0 && line < size && col >= 0 && x < box.width - box.inset) workflow.toggle(line);
+					else if (resourceFooter && line === size && col >= 0 && col < visibleWidth(resourceFooter) && x < box.width - box.inset) {
+						const openAt = visibleWidth(resourceFooter.split("[O]")[0]);
+						if (col >= openAt && col < openAt + visibleWidth(`[O] ${t("Open")}`)) void openResource();
+						else if (col < openAt - 3) preview ? closePreview() : previewResource();
+					}
+					else if (detail && col >= 0 && x < box.width - box.inset && taskHits[line] !== undefined) {
+						linkIndex = taskHits[line]!;
+						if (!sections[section].resources) follow();
+						else if (event.clickCount === 2) previewResource();
+					}
+					else if (y === box.body - (box.inset ? 2 : 1)) {
+						const target = tabsAt.find(t => x >= t.left && x < t.right);
+						if (target && detail) changeSection(target.tab);
+						else if (target) tab = target.tab;
+					} else if (!detail && x >= box.inset && x < box.width - box.inset && y >= box.body && y < box.body + size) {
+						const index = starts[tab] + y - box.body;
+						const row = pages[tab][index];
+						if (row) {
+							positions[tab] = index;
+							clicked = row;
+							if (tab === 0 || (event.clickCount === 2 && previous === row)) openRow(row);
+						}
+					}
+				}
+				return { handled: true, render: event.type !== "move" };
+			},
+			handleInput(data) {
+				clicked = undefined;
+				notice = "";
+				if (data === "m" || data === "M" || matchesKey(data, "ctrl+shift+c")) return void copy("record");
+				if (data === "Y" || matchesKey(data, "shift+y")) return void copy("tab");
+				if (data === "y" || matchesKey(data, "y")) return void copy("line");
+				if (matchesKey(data, "ctrl+c")) return void copy("selection");
+				const hadSelection = selection.held;
+				selection.clear(); lineIndex = 0;
+				const backward = matchesKey(data, "shift+tab") || matchesKey(data, "ctrl+shift+tab") || data === "\x1b[1;2Z" || matchesKey(data, "left");
+				const forward = matchesKey(data, "tab") || matchesKey(data, "ctrl+tab") || matchesKey(data, "right") || keys.matches(data, "tui.input.tab");
+				const resources = detail && sections[section].resources;
+				const monitor = detail && sections[section].workflow;
+				const label = files && !preview ? files.sections[files.section].artifacts?.[linkIndex]?.reference : undefined;
+				if (label && data === 'p') {
+					void clipboard(label).then(() => { notice = 'Copied reference'; }, () => { notice = 'Copy failed'; }).finally(() => tui.requestRender());
+					return;
+				}
+				const artifacts = detail && sections[section].artifacts;
+				const readCheckpoints = detail && sections[section].checkpointPage;
+				if (readCheckpoints && (data === "c" || data === "C")) {
+					if (checkpointArchive) closeCheckpoints();
+					else openCheckpoints(readCheckpoints);
+				} else if (checkpointArchive && (data === "[" || data === "]")) pageCheckpoints(data === "[" ? -1 : 1);
+				else if (artifacts?.length && (data === 'f' || data === 'F')) {
+					files = { sections, section, offset, linkIndex };
+					sections = [{ name: 'Deliverables', resources: artifacts, body: artifacts.map(r => r.label).join('\n') }];
+					selectSection(0);
+				} else if (detail && !checkpointArchive && sections[section].expanded && (data === 'd' || data === 'D')) {
+					const link = linkIndex;
+					if (!expanded) summaryOffset = offset;
+					const start = detail.render(Math.max(2, box.width - 2 * box.inset)).length;
+					expanded = !expanded;
+					selectSection(section);
+					offset = expanded ? start : summaryOffset;
+					linkIndex = link;
+				} else if (monitor && matchesKey(data, "enter")) workflow.toggle();
+				else if (monitor && (data === "i" || data === "I")) workflow.fold();
+				else if (monitor && data === " ") workflow.locate(monitor);
+				else if (monitor && (data === "O" || matchesKey(data, "o") || matchesKey(data, "shift+o"))) follow();
+				else if (selectedResource() && matchesKey(data, "o")) void openResource();
+				else if (resources?.length && matchesKey(data, "enter")) previewResource();
+				else if (backward || forward) {
+					if (preview) closePreview();
+					closeFiles();
+					const direction = backward ? -1 : 1;
+					if (detail) changeSection(section + direction);
+					else tab = (tab + labels.length + direction) % labels.length;
+				} else if (keys.matches(data, "tui.select.cancel")) {
+					if (hadSelection) { tui.requestRender(); return; }
+					if (preview) { closePreview(); tui.requestRender(); return; }
+					if (files) { closeFiles(); tui.requestRender(); return; }
+					if (checkpointArchive) { closeCheckpoints(); tui.requestRender(); return; }
+					const back = trail.pop();
+					if (back) {
+						tab = back.tab;
+						positions[tab] = back.index;
+						openRow(pages[tab][back.index]);
+						workflow = back.workflow;
+						selectSection(back.section);
+						offset = back.offset;
+						linkIndex = Math.min(back.linkIndex, Math.max(0, links().length - 1));
+					} else if (!detail || detailIsRoot) return done();
+					else detail = undefined;
+				} else if (detail && links().length && (data === "[" || data === "]")) {
+					revealTask = !!sections[section].taskGroups;
+					linkIndex = (linkIndex + (data === "[" ? -1 : 1) + links().length) % links().length;
+				} else if (detail && !checkpointArchive && matchesKey(data, "enter") && links().length) follow();
+				else if (matchesKey(data, "enter") && !detail) {
+					const row = pages[tab][positions[tab]];
+					if (!row) return;
+					openRow(row);
+				} else {
+					const up = matchesKey(data, "ctrl+p") || keys.matches(data, "tui.select.up");
+					const down = matchesKey(data, "ctrl+n") || keys.matches(data, "tui.select.down");
+					const step = up ? -1 : down ? 1 : matchesKey(data, "pageUp") ? -size : matchesKey(data, "pageDown") ? size : 0;
+					if (monitor && (up || down)) workflow.move(monitor, step);
+					else if (monitor && step) { workflow.manual(); offset = Math.max(0, Math.min(limit, offset + step)); }
+					else if (resources?.length && (up || down)) {
+						linkIndex = Math.max(0, Math.min(resources.length - 1, linkIndex + step));
+						revealTask = true;
+					} else if (detail && sections[section].taskGroups && links().length && (up || down)) {
+						linkIndex = Math.max(0, Math.min(links().length - 1, linkIndex + step));
+						revealTask = true;
+					} else if (detail) offset = Math.max(0, Math.min(limit, offset + step));
+					else {
+						const rows = pages[tab];
+						positions[tab] = Math.max(0, Math.min(rows.length - 1, positions[tab] + step));
+					}
+				}
+				tui.requestRender();
+			},
+			render(screenWidth) {
+				const outerWidth = fullscreen ? Math.max(1, Math.floor(screenWidth * .92)) : screenWidth;
+				const height = Math.max(1, Math.min(tui.terminal.rows - 2, Math.floor(tui.terminal.rows * .85)));
+				const framed = height >= 6 && outerWidth >= 10;
+				const width = framed ? outerWidth - 4 : outerWidth;
+				const border = (s: string) => theme.fg("border", s);
+				const rows = pages[tab], index = positions[tab];
+				const accent = (s: string) => theme.fg("accent", theme.bold(s));
+				box = { x: Math.floor((screenWidth - outerWidth) / 2), y: fullscreen ? Math.floor((tui.terminal.rows - height) / 2) : 0,
+					width: outerWidth, height, inset: framed ? 2 : 0, body: framed ? 3 : height > 1 ? 1 : 0 };
+				tabsAt = [];
+				let left = box.inset;
+				const counter = detail ? `${section + 1}/${sections.length}` : `${rows.length ? index + 1 : 0}/${rows.length}`;
+				const compact = width < 40;
+				const names = detail ? sections.map(s => opened?.sections ? t(s.name) : s.name) : (compact ? ["Work", "Props"] : labels).map(t);
+				if (detail && sections.length > 1 && width < visibleWidth(names.join("  ")) + 4 + counter.length) {
+					for (let i = 0; i < names.length; i++) if (i !== section) names[i] = names[i].slice(0, 2);
+				}
+				const showTabs = width >= visibleWidth(names.join("  ")) + 4 + counter.length;
+				const tabs = names.map((label, i) => {
+					const text = i === (detail ? section : tab) ? accent(`[${label}]`) : label;
+					const right = left + visibleWidth(text);
+					if (showTabs) tabsAt.push({ left, right, tab: i });
+					left = right + 2;
+					return text;
+				}).join("  ");
+				size = Math.max(1, height - (framed ? 5 : 2));
+				const start = Math.max(0, Math.min(rows.length - size, index, Math.max(starts[tab], index - size + 1)));
+				starts[tab] = start;
+				let content: string[];
+				let active = false;
+				taskHits = [];
+				const resources = detail && sections[section].resources;
+				const groups = resources?.length ? [{ name: "", rows: resources.map(item => item.label) }] : detail && sections[section].taskGroups;
+				const monitor = detail && sections[section].workflow;
+				if (monitor) {
+					const layout = workflow.render(monitor, width, size, offset, frame, theme);
+					({ content, offset, limit } = layout);
+					active = monitor.live;
+				} else if (groups) {
+					const lines: { text: string; index?: number }[] = [];
+					let index = 0;
+					for (const group of groups) {
+						if (lines.length) lines.push({ text: "" });
+						if (group.name) lines.push({ text: theme.bold(group.name) });
+						if (!group.rows.length) lines.push({ text: "None" });
+						for (const row of group.rows) {
+							const parts = wrapTextWithAnsi(row, Math.max(2, width));
+							for (const text of parts) lines.push({ index, text });
+							index++;
+						}
+					}
+					if (revealTask) {
+						const first = lines.findIndex(row => row.index === linkIndex);
+						let last = first;
+						while (lines[last + 1]?.index === linkIndex) last++;
+						if (first >= 0) offset = Math.min(first, Math.max(offset, last - size + 1));
+						revealTask = false;
+					}
+					limit = Math.max(0, lines.length - size);
+					offset = Math.min(offset, limit);
+					content = lines.slice(offset, offset + size).map(row => {
+						taskHits.push(row.index);
+						return row.index === linkIndex ? accent(row.text) : row.text;
+					});
+				} else if (detail && sections[section].execution) {
+					const data = sections[section].execution!;
+					if (!execution || execution.width !== width) execution = { width, lines: executionLayout(data, width, theme) };
+					limit = Math.max(0, execution.lines.length - size);
+					offset = Math.min(offset, limit);
+					content = execution.lines.slice(offset, offset + size).map(line => {
+						active ||= running(line.badge);
+						return paintExecution(line, frame, theme);
+					});
+				} else if (detail) {
+					let lines: readonly string[];
+					let chart: ReturnType<NonNullable<Section["diagram"]>> = [], first = 0;
+					try {
+						lines = detail.render(Math.max(2, width));
+						const draw = sections[section].diagram;
+						if (draw) {
+							first = lines.length + 1;
+							chart = draw(width, true);
+							lines = [...lines, "", ...chart.map(r => r.text), ...appendix?.render(Math.max(2, width)) ?? []];
+						}
+					}
+					catch { lines = [theme.fg("error", "Unable to render Markdown")]; }
+					limit = Math.max(0, lines.length - size);
+					offset = Math.min(offset, limit);
+					content = lines.slice(offset, offset + size).map((line, i) => {
+						const row = chart[offset + i - first];
+						if (!row) return line;
+						active ||= running(row.badge);
+						return paintFlow(line, row.state, frame, theme) + (row.badge ? `  ${statusBadge(row.badge, frame, theme)}` : "");
+					});
+				} else {
+					content = rows.slice(start, start + size).map((row, i) => {
+						const title = clean(row.title).replaceAll("\n", " ");
+						active ||= !row.historical && running(row.status);
+						const status = row.status ? statusBadge(row.status, row.historical ? 0 : frame, theme) : "";
+						const left = start + i === index ? accent(`› ${title.trimEnd()}`) : `  ${title.trimEnd()}`;
+						return columns(left, status, width);
+					});
+					if (!content.length) content.push("No entries");
+				}
+				selection.update(content.map(s => truncateToWidth(s, width)), width);
+				visible = content;
+				content = content.map((line, i) => selection.highlight(line, i));
+				animate(active && !selection.held);
+				const heading = detail && (sections.length === 1 || !showTabs) ? accent(sections.length === 1 && !opened?.sections ? rows[index].title : `[${names[section]}]`) : showTabs ? tabs : accent(t(labels[tab]));
+				const header = columns(heading, counter, width);
+				const move = "↑↓ / Ctrl+P/N";
+				const hints = detail ? `${sections.length > 1 ? "Tab Sections · " : ""}Esc ${detailIsRoot && !trail.length ? "Close" : "Back"} · ${move} Scroll` : width < 58 ? "Tab · Ctrl+P/N · Enter · Esc" : `Tab Views · ${move} Move · Enter Details · Esc Close`;
+				const copyHelp = width >= 84 ? "y Line · Y Tab · m Markdown · " : "y/Y/m Copy · ";
+				const link = detail && links()[linkIndex];
+				const jump = detail && sections[section].taskGroups && link
+					? `Tab Sections · Up/Down ${linkIndex + 1}/${links().length} · Enter Open · Esc Back · `
+					: link ? `${links().length > 1 ? `[] ${linkIndex + 1}/${links().length} · ` : ""}Enter ${link.key} · ` : "";
+				const keysText = (text: string) => text.replace(/\b[A-Za-z]+\b/g, t);
+				resourceFooter = notice || selection.active ? "" : keysText(preview ? "[Esc] Back · [O] Open · Up/Down Scroll" : resources?.length ? `[Enter] Preview · [O] Open · Up/Down ${linkIndex + 1}/${resources.length} · ${files ? 'p Copy ref · Esc Results' : 'Tab Sections'}` : "");
+				const monitorHint = monitor ? keysText(`${staleView ? "Refresh failed · Retrying · " : ""}↑↓ Select  Enter Toggle  I Header  Space Focus  `) + (link ? `${links().length > 1 ? "[] " : ""}O ${link.key}  ` : "") + keysText("Tab Views  Esc Back") : "";
+				const shortcuts = detail ? (sections[section].checkpointPage ? 'C Checkpoints · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
+				const archiveHint = checkpointArchive ? `Page ${checkpointArchive.index + 1} · [ Newer  ] Older · Esc History · ↑↓ Scroll` : "";
+				const controls = selection.active ? keysText("Ctrl+C Copy · Esc Clear") : archiveHint ? keysText(archiveHint) : monitorHint || keysText(shortcuts) + (sections[section]?.taskGroups ? keysText(jump) : jump) + keysText(detail && sections[section].taskGroups && link ? copyHelp : hints + " · " + copyHelp);
+				const footer = theme.fg("muted", notice || resourceFooter || controls);
+				while (content.length < size) content.push("");
+				const line = (text: string) => {
+					const clipped = truncateToWidth(text, width);
+					const padded = clipped + " ".repeat(Math.max(0, width - visibleWidth(clipped)));
+					return framed ? border("│ ") + padded + border(" │") : padded;
+				};
+				const rule = "─".repeat(width + 2);
+				const panel = framed
+					? [border(`╭${rule}╮`), line(header), border(`├${rule}┤`), ...content.map(line), line(footer), border(`╰${rule}╯`)]
+					: [...(height > 1 ? [header] : []), ...content, footer].slice(0, height).map(line);
+				if (!fullscreen) return panel;
+				// Own the margins so outside clicks cannot reach the session underneath.
+				const screen = Array<string>(tui.terminal.rows).fill("");
+				panel.forEach((row, i) => { screen[box.y + i] = " ".repeat(box.x) + row; });
+				return screen;
+			},
+		};
+	}, { overlay: true, overlayOptions: () => fullscreen
+		? { anchor: "center", width: "100%", maxHeight: "100%", margin: 0 }
+		: { anchor: "center", width: "92%", maxHeight: "90%", margin: 1 } }).finally(stop);
+}

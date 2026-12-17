@@ -1,0 +1,83 @@
+{
+  "schema": "task/v2",
+  "id": "implement-code-inline-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现按需行内审查说明及 CSL 提交阻断",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "code-inline-review 仅在用户明确调用时生成并维护按逻辑组组织的源码审查说明，支持安全清理"
+    },
+    {
+      "id": "t2",
+      "description": "CSL Hooks 支持 Pi 执行前阻断，提交内容含审查块时阻止并报告位置，工作区独有审查块不阻止提交"
+    },
+    {
+      "id": "t3",
+      "description": "不确定提交内容的命令拒绝执行并提示拆分，保留普通注释、业务代码及暂存选择"
+    }
+  ],
+  "scope": "实现按需 Skill 与内置 CSL before-tool 检查，不安装仓库原生 Git hook，不提交或发布仓库。保护覆盖适配器可见的直接 shell Git 调用，不声称覆盖任意脚本、外部终端或 GUI。保留工作区原有未提交改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-code-inline-review.md",
+    "sha256": "f31ba00da372a9d420b625fea5b45d4fad473a4ddaf2ce9a5d56ae2d8abdd436",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 17:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/implement-code-inline-review/reviews/round-01.md",
+        "hash": "fe474adef91d6a5facc84f3b66a8a4ff56bbda3bdb70939bb7415068e578fb48",
+        "snapshot": "artifacts/implement-code-inline-review/evidence/5163c098fe12358f6f10d29ffe8892a3d2b5549f94195d38a9ec83d02c260585.json",
+        "digest": "5163c098fe12358f6f10d29ffe8892a3d2b5549f94195d38a9ec83d02c260585",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-code-inline-review/reviews/round-02.md",
+        "hash": "f965f099e6cffb19b18eeb1d0f443a80c495f70471c46e7149bb0bc2ca3c2bbb",
+        "snapshot": "artifacts/implement-code-inline-review/evidence/41dfd6c8559204d828788983277269486c49788d9e3a2c77ed961f1edc379b34.json",
+        "digest": "41dfd6c8559204d828788983277269486c49788d9e3a2c77ed961f1edc379b34",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-code-inline-review/reviews/round-03.md",
+        "hash": "887305dbd868b53955561ca5f2c67477c011234acea22be08b87b7d624655086",
+        "snapshot": "artifacts/implement-code-inline-review/evidence/6f87872b72385a6d54f4139f08c145cdde0db546ba0b736690936e51458f4d99.json",
+        "digest": "6f87872b72385a6d54f4139f08c145cdde0db546ba0b736690936e51458f4d99",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-code-inline-review/reviews/round-04.md",
+        "hash": "555c10303f904b347b91a1931618383ea8b525207c62f0f5f6bf1028c7efc128",
+        "snapshot": "artifacts/implement-code-inline-review/evidence/7496f39b801075d618a07fdc971e247a5c568987b41d724c39b97b2e45333aa3.json",
+        "digest": "7496f39b801075d618a07fdc971e247a5c568987b41d724c39b97b2e45333aa3",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-code-inline-review/reviews/round-05.md",
+        "hash": "4bc703a7f23377a41d4f10cb8b4ea1d103a230ddb64a7289e9689ddcba8f769a",
+        "snapshot": "artifacts/implement-code-inline-review/evidence/dab34730328d78aba25f39786373802781369b77c9100d0c937cec185ff8d7a2.json",
+        "digest": "dab34730328d78aba25f39786373802781369b77c9100d0c937cec185ff8d7a2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 补齐 Pi 阻断返回链与检查失败处理。\n2. 实现暂存内容检查、受限提交命令解析与说明格式/清理工作流。\n3. 执行语法、Skill Quality 和隔离行为验证；完成独立审查及最终检查。",
+    "result": "- T1: 核对 SKILL.md、格式说明和 trigger_cases：仅显式启用，主块/关联块及删除例外齐全；evidence/observations-01.json 的清理预览保留 CRLF 并拒绝残缺/夹带代码。\n- T2: evidence/observations-01.json：三宿主 runtime 对干净 index 放行、带标记 index 阻断；工作区与 index 分离正确。evidence/pi-adapter-01.json：实际扩展 tool_call 返回 block 与 reason。\n- T3: repair-05.json 绑定当前guard hash：44既有场景无回退，45静态shell包装组合均拒绝，4普通文本放行，三宿主9次拒绝；干净index+工作区说明放行。语法/质量/whitespace通过，未跑测试套件。\n- Review gate: Passed — 第五轮 fresh 独立只读 Reviewer 无发现、TR-1 resolved，无阻断Target风险；当前快照与5份报告完整性核对通过。",
+    "verification": "- Passed: 最终核验：审查后23文件快照未漂移、5份报告完整性通过；5个JS语法检查与scoped diff whitespace通过；内置hook show在Pi视图valid/enabled/active；Self Assessment与最终结果一致。Skill Quality前检新包PASS、agent-hooks仅2147tokens warning。未跑单元/项目套件；当前会话未reload、未做真实提交端到端验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

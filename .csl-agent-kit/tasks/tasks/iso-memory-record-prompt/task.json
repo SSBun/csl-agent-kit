@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "iso-memory-record-prompt",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "整合 ISO 原则与现行 Memory 记录提示词",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "生成英文Memory记录提示词，整合现行agent-memory契约、五项ISO原则及BCP14，明确知识和记录管理边界"
+    }
+  ],
+  "scope": "交付聊天中的英文提示词草案，组合此前英文草案、五份ISO概念说明与当前agent-memory技能。只生成内容，不安装提示词、不修改技能、后台或记忆库。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/iso-memory-record-prompt.md",
+    "sha256": "d444f16d4f92781508e7573fc5c00e6cca6f1a320c8d1d9dd3decd78f9b12dab",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 10:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已按当前agent-memory逐项构造英文聊天草案：五项ISO应用、BCP14、两级作用域、基础文件、格式日期容量、CAS写入、保真合并、失败恢复边界及最终检查。仅生成文本，未安装或执行。\n- Review gate: Skipped — R0聊天草案，无显式独立审查要求。",
+    "verification": "- Passed: 已对照技能核对关键字段、限额及边界；ISO用途与本地规则分开，旧库只读且不扩大权限。不宣称全文合规或真实模型遵循；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,73 @@
+{
+  "taskId": "memory-permission-bar",
+  "snapshot": "snapshot:memory-permission-bar:8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83",
+  "files": [
+    "bin/memory/formation/bridge.js",
+    "pi/extensions/csl-panel.ts",
+    "pi/lib/memory-permission.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Discover memory permissions beneath Project Proposals and open review.",
+        "location": "pi/extensions/csl-panel.ts:63–75,158–184,221–227; bin/memory/formation/bridge.js:47–59",
+        "observed": "The bridge counts waiting and approved changes for the session-scoped permission event. The panel renders permission lines after Project Proposals and routes their clicks and /memory-review to reviewMemory. When no task section exists, an empty task component still renders permissions. Conflict changes are deliberately excluded from the permission count."
+      },
+      {
+        "requirement": "Require explicit approval of the inspected proposal before saving.",
+        "location": "pi/lib/memory-permission.ts:29–33,77–100; bin/memory/formation/decisions.js:100–133",
+        "observed": "Review checks proposal identity, displays content, scope, evidence and the exact proposal, then requires an approval choice and confirmation. After asynchronous interaction it checks the active context, current pending state and proposal identity again. The backend validates the proposal hash, commits approval and checks write scope before applying. Counterevidence considered: automatic project create/reinforce writes have a separate ready-state path; waiting proposals cannot use that exception."
+      },
+      {
+        "requirement": "Reject waiting proposals without applying their writes.",
+        "location": "pi/lib/memory-permission.ts:50–53,92–100; bin/memory/formation/decisions.js:119–127; bin/memory/formation/control.js:38",
+        "observed": "Reject requires its own confirmation. The backend changes a waiting proposal to rejected and returns before apply. Rejected proposals disappear from the review query. An approved proposal cannot be rejected: both the preview input handler and the backend ALREADY_APPROVED guard prevent that transition."
+      },
+      {
+        "requirement": "Defer review without changing the proposal, including cancellation and stale interaction.",
+        "location": "pi/lib/memory-permission.ts:50–51,83–106; pi/extensions/csl-panel.ts:63–68,259–284",
+        "observed": "Escape and Ctrl+C resolve the preview as later; selection cancellation, declined confirmation and an inactive context return before control is called. The finally block refreshes discovery only for an active context. A reviewing flag prevents concurrent review dialogs. Deferral leaves the proposal eligible for subsequent discovery."
+      },
+      {
+        "requirement": "TR-1: Approved incomplete writes remain discoverable for retry only.",
+        "location": "bin/memory/formation/bridge.js:56–58; bin/memory/formation/control.js:38; pi/lib/memory-permission.ts:23–26,39–41,53,65,84,93–99; bin/memory/formation/decisions.js:108–116,119–142; bin/memory/formation/worker.js:85",
+        "observed": "A failed application retains approved state and records an error. Status and permission discovery include approved rows. Review labels these rows Retry save, displays their error or interruption fallback, and offers retry plus deferral. Retry invokes the existing approve path with the same formation proposal idempotency key. Successful application changes the row to applied and clears its error, removing it from discovery. Counterevidence considered: the worker processes only ready changes, so recovery still requires explicit review; rejection remains blocked by the backend."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1: Resolved in the inspected current files. Approved incomplete writes are discoverable through the permission bar and /memory-review, expose their error and recovery state, and permit explicit retry while preventing rejection."
+    ],
+    "authorEvidence": "None supplied beyond the prior TR-1 ledger description. All observations above come from this read-only inspection; no author test results were inherited.",
+    "limits": "Read-only current-file review; findings: none. Read all three review targets completely, following continuations, and read the supplied control.js, decisions.js and worker.js supporting files completely. No tests were run, as requested. Git status reports csl-panel.ts modified and the other two targets untracked. The supplied snapshot identity is snapshot:memory-permission-bar:8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83; the available checks did not independently recompute its fingerprint. Runtime rendering, Memory Core idempotency internals and queue active/epoch guard internals were outside the supplied file grants and were not independently verified."
+  },
+  "runId": "fa8fbca2-32ce-4ee4-89c2-1308fc7c56ff",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "adbd9795a9b5d1e4a43cb3852ac6161672c82938ae20ad137892665b475944d2"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1: Resolved in the inspected current files. Approved incomplete writes are discoverable through the permission bar and /memory-review, expose their error and recovery state, and permit explicit retry while preventing rejection."
+  ],
+  "checks": "Discover memory permissions beneath Project Proposals and open review. (pi/extensions/csl-panel.ts:63–75,158–184,221–227; bin/memory/formation/bridge.js:47–59): The bridge counts waiting and approved changes for the session-scoped permission event. The panel renders permission lines after Project Proposals and routes their clicks and /memory-review to reviewMemory. When no task section exists, an empty task component still renders permissions. Conflict changes are deliberately excluded from the permission count.\nRequire explicit approval of the inspected proposal before saving. (pi/lib/memory-permission.ts:29–33,77–100; bin/memory/formation/decisions.js:100–133): Review checks proposal identity, displays content, scope, evidence and the exact proposal, then requires an approval choice and confirmation. After asynchronous interaction it checks the active context, current pending state and proposal identity again. The backend validates the proposal hash, commits approval and checks write scope before applying. Counterevidence considered: automatic project create/reinforce writes have a separate ready-state path; waiting proposals cannot use that exception.\nReject waiting proposals without applying their writes. (pi/lib/memory-permission.ts:50–53,92–100; bin/memory/formation/decisions.js:119–127; bin/memory/formation/control.js:38): Reject requires its own confirmation. The backend changes a waiting proposal to rejected and returns before apply. Rejected proposals disappear from the review query. An approved proposal cannot be rejected: both the preview input handler and the backend ALREADY_APPROVED guard prevent that transition.\nDefer review without changing the proposal, including cancellation and stale interaction. (pi/lib/memory-permission.ts:50–51,83–106; pi/extensions/csl-panel.ts:63–68,259–284): Escape and Ctrl+C resolve the preview as later; selection cancellation, declined confirmation and an inactive context return before control is called. The finally block refreshes discovery only for an active context. A reviewing flag prevents concurrent review dialogs. Deferral leaves the proposal eligible for subsequent discovery.\nTR-1: Approved incomplete writes remain discoverable for retry only. (bin/memory/formation/bridge.js:56–58; bin/memory/formation/control.js:38; pi/lib/memory-permission.ts:23–26,39–41,53,65,84,93–99; bin/memory/formation/decisions.js:108–116,119–142; bin/memory/formation/worker.js:85): A failed application retains approved state and records an error. Status and permission discovery include approved rows. Review labels these rows Retry save, displays their error or interruption fallback, and offers retry plus deferral. Retry invokes the existing approve path with the same formation proposal idempotency key. Successful application changes the row to applied and clears its error, removing it from discovery. Counterevidence considered: the worker processes only ready changes, so recovery still requires explicit review; rejection remains blocked by the backend.",
+  "authorEvidence": "None supplied beyond the prior TR-1 ledger description. All observations above come from this read-only inspection; no author test results were inherited.",
+  "limits": "Read-only current-file review; findings: none. Read all three review targets completely, following continuations, and read the supplied control.js, decisions.js and worker.js supporting files completely. No tests were run, as requested. Git status reports csl-panel.ts modified and the other two targets untracked. The supplied snapshot identity is snapshot:memory-permission-bar:8c72ac2b690afa941cb4543fcf7bb89e98fbce231dc4bc45a47eceeb69ba3f83; the available checks did not independently recompute its fingerprint. Runtime rendering, Memory Core idempotency internals and queue active/epoch guard internals were outside the supplied file grants and were not independently verified."
+}

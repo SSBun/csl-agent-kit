@@ -1,0 +1,132 @@
+{
+  "events": [
+    {
+      "name": "routing",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "routing",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "routing",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "league",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "league",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "league",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "rights",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "rights",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "rights",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "sequence",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "sequence",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "sequence",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "vault",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "vault",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "vault",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "tournament",
+      "question": 1,
+      "affected": false,
+      "original": true,
+      "masked": true
+    },
+    {
+      "name": "tournament",
+      "question": 2,
+      "affected": true,
+      "original": true,
+      "masked": false
+    },
+    {
+      "name": "tournament",
+      "question": 3,
+      "affected": false,
+      "original": true,
+      "masked": true
+    }
+  ],
+  "tokens": 23875,
+  "errors": 0
+}

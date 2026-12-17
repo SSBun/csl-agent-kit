@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-016",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Paseo 增加 Codex 快捷子命令",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "按现有 zsh 风格添加最小 wrapper function。"
+    },
+    {
+      "id": "s2",
+      "description": "验证默认 prompt、自定义 prompt、参数转发与 shell 语法。"
+    },
+    {
+      "id": "s3",
+      "description": "完成独立差异复核并记录结果。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-016.md",
+    "sha256": "0c525449e4059b8134d0625e357f3eb41b3963351c443941fae9e894d9dd205e",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 按现有 zsh 风格添加最小 wrapper function。\n- [x] 验证默认 prompt、自定义 prompt、参数转发与 shell 语法。\n- [x] 完成独立差异复核并记录结果。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,221 @@
+--- cli.js
++++ cli.js
+@@ -4,7 +4,6 @@
+ const { MemoryError } = require("./store.js");
+ 
+ const help = `用法：
+-  csl-agent-kit memory embedding status --json
+   csl-agent-kit memory model show|set <provider/model>|reset --json
+   csl-agent-kit memory agent status|enable <projectId>|disable --json
+   csl-agent-kit memory agent show|retry <jobId> --json
+@@ -89,13 +88,12 @@
+   const [operation, ...flags] = args;
+   const json = flags.includes("--json");
+   try {
+-    const admin = ['model','agent','embedding'].includes(operation);
++    const admin = operation === 'model' || operation === 'agent';
+     const params = [];
+     if (admin) while (flags.length && !flags[0].startsWith('--')) params.push(flags.shift());
+     const options = parse(flags);
+-    if (admin && (options.inputFile || options.dryRun || Object.keys(options.values).length)) throw new MemoryError('INVALID_INPUT','Use positional arguments for administrative commands');
+-    if(operation==='embedding'&&(params.length!==1||params[0]!=='status'))throw new MemoryError('INVALID_INPUT','Use memory embedding status');
+-    const response = admin ? {ok:true,data:operation==='embedding'?require('./providers/lifecycle').status():require('./formation/control.js').control(operation,params,options.workspace)}
++    if (admin && (options.inputFile || options.dryRun || Object.keys(options.values).length)) throw new MemoryError('INVALID_INPUT','Use positional arguments for model and agent commands');
++    const response = admin ? {ok:true,data:require('./formation/control.js').control(operation,params,options.workspace)}
+       : runMemory(operation, request(options), {...options,onIndexPending:code=>{
+           console.error(`Memory saved. Vector index pending (${code}). Run memory sync for this scope.`);
+         }});
+--- core.js
++++ core.js
+@@ -374,7 +374,7 @@
+   } finally { store.close(); }
+ }
+ 
+-function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false } = {}) {
++function runMemory(operation, input, { workspace = process.cwd(), onIndexPending } = {}) {
+   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
+   if (operation === 'maintenance') return maintenance(input);
+   if (operation === 'plan') {
+@@ -388,7 +388,7 @@
+   const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+     sync: (store,scope,input) => {
+       fields(input,['scope']);
+-      return require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync) ?? {ok:true,data:null};
++      return require('./providers/local.js').sync(store,scope,predicate(scope,'m'));
+     },
+     reindex: (store,scope,input) => {
+       fields(input,['scope']);
+@@ -415,10 +415,6 @@
+       // that receipt or turn a successful mutation into a failed write.
+       let pending;
+       try {
+-        if (deferIndex && process.env.CSL_MEMORY_EMBEDDING_DIR && !process.env.CSL_MEMORY_SOCKET) {
+-          deferIndex(scope);
+-          return result;
+-        }
+         const sync = require('./providers/local.js').sync(store,scope,predicate(scope,'m'),true);
+         if (sync?.data.skipped) pending = 'INDEX_STALE';
+       } catch (error) {
+--- retrieval.js
++++ retrieval.js
+@@ -271,7 +271,7 @@
+ function search(store,input,queries,filter,context){
+   const lexical=()=>rank(store,input,queries,filter,context);
+   if(!input.search||input.search==='fts5')return lexical();
+-  if (!process.env.CSL_MEMORY_SOCKET && !process.env.CSL_MEMORY_EMBEDDING_DIR) return {...lexical(),fallback:'MODEL_DISABLED'};
++  if (!process.env.CSL_MEMORY_SOCKET) return {...lexical(),fallback:'MODEL_DISABLED'};
+   const local=require('./providers/local');
+   const query=input.query||queries.map(x=>x.query).join(' ');
+   const authorized=()=>store.query(`SELECT m.id,m.scope,m.project_id,m.revision FROM memories m
+--- providers/local.js
++++ providers/local.js
+@@ -10,12 +10,13 @@
+ const fail=code=>{throw new MemoryError(code,'Local semantic search unavailable: '+code);};
+ const dimensions=1024;
+ function infer(op,query,texts,timeout=10000){
+-  const {endpoint}=require('./lifecycle');
+-  const send=socket=>spawnSync('curl',['-q','--silent','--fail','--noproxy','*','--unix-socket',socket,
++  const socket=process.env.CSL_MEMORY_SOCKET;
++  if(!socket || !path.isAbsolute(socket))fail('MODEL_DISABLED');
++  const stat=fs.lstatSync(socket,{throwIfNoEntry:false});
++  if(!stat?.isSocket() || stat.uid!==process.getuid?.() || (stat.mode&0o077))fail('SOCKET_UNAVAILABLE');
++  // No shell, redirect, curl config, proxy or TCP fallback. Text goes through stdin.
++  const result=spawnSync('curl',['-q','--silent','--fail','--noproxy','*','--unix-socket',socket,
+     '--data-binary','@-','http://localhost/infer'],{input:JSON.stringify({op,query,texts}),encoding:'utf8',timeout,maxBuffer:4*1024*1024});
+-  let result=send(endpoint());
+-  // Retry a broken local connection once. Do not retry model errors or timeouts.
+-  if(!process.env.CSL_MEMORY_SOCKET&&[7,52,55,56].includes(result.status))result=send(endpoint(true));
+   if(result.error?.code==='ETIMEDOUT')fail('MODEL_TIMEOUT');
+   if(result.status!==0)fail('MODEL_UNAVAILABLE');
+   let data;
+--- providers/qwen_local.py
++++ providers/qwen_local.py
+@@ -5,8 +5,6 @@
+ import os
+ from pathlib import Path
+ import socketserver
+-import time
+-from importlib.metadata import version
+ from http.server import BaseHTTPRequestHandler
+ 
+ os.environ['HF_HUB_OFFLINE'] = '1'
+@@ -68,27 +66,6 @@
+     def log_message(self, *_):
+         pass
+ 
+-    def setup(self):
+-        self.request.settimeout(10)
+-        super().setup()
+-
+-    def do_GET(self):
+-        if self.path != '/status':
+-            self.send_error(404)
+-            return
+-        models = self.server.models
+-        payload = json.dumps({
+-            'pid': os.getpid(), 'device': models.device, 'model': models.model,
+-            'torch': str(torch.__version__), 'transformers': version('transformers'),
+-            'reranker': models.reranker is not None,
+-            'idleForSeconds': round(time.monotonic() - self.server.last_use, 2),
+-            'mpsAllocatedBytes': torch.mps.current_allocated_memory() if models.device == 'mps' else None,
+-        }).encode()
+-        self.send_response(200)
+-        self.send_header('Content-Length', str(len(payload)))
+-        self.end_headers()
+-        self.wfile.write(payload)
+-
+     def do_POST(self):
+         try:
+             length = int(self.headers['Content-Length'])
+@@ -103,7 +80,6 @@
+             values = []
+             for i in range(0, len(texts), 4):
+                 values.extend(self.server.models.forward(op, texts[i:i+4], data.get('query')))
+-            self.server.last_use = time.monotonic()
+             payload = json.dumps({'model': self.server.models.model, 'values': values}, allow_nan=False).encode()
+         except Exception as exc:
+             print(type(exc).__name__, flush=True)
+@@ -119,7 +95,6 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--embedding', required=True)
+     parser.add_argument('--reranker')
+-    parser.add_argument('--idle-seconds', type=int, default=0)
+     parser.add_argument('--socket', required=True)
+     parser.add_argument('--device', default='mps' if torch.backends.mps.is_available() else 'cpu')
+     args = parser.parse_args()
+@@ -129,12 +104,6 @@
+         server.models = models
+         try:
+             print('Ready', args.device, models.model, flush=True)
+-            server.last_use = time.monotonic()
+-            if args.idle_seconds:
+-                server.timeout = 0.25
+-                while time.monotonic() - server.last_use < args.idle_seconds:
+-                    server.handle_request()
+-            else:
+-                server.serve_forever()
++            server.serve_forever()
+         finally:
+             os.unlink(args.socket)
+--- formation/worker.js
++++ formation/worker.js
+@@ -52,17 +52,10 @@
+       deadline.throwIfAborted();
+       lock(()=>stage(db,job,output,proposals(p,job,entries,output)));
+     }
+-    let pending;
+     for (const row of db.prepare("SELECT * FROM changes WHERE job=? AND state='ready' ORDER BY rowid").all(job.id)) {
+       signal.throwIfAborted();
+-      lock(()=>apply(db,p,row,scope=>{pending=scope;}));
++      lock(()=>apply(db,p,row));
+     }
+-    // Automatic changes belong to this project only. Keep the lease heartbeat
+-    // running and the capture queue unlocked while loading local weights.
+-    if(pending){
+-      signal.throwIfAborted();
+-      await require('./sync-index.js').syncIndex(p.root,pending);
+-    }
+     lock(()=>db.prepare("UPDATE jobs SET state='completed',error=NULL WHERE id=?").run(job.id));
+   } catch (e) {
+     if (signal.aborted) throw e;
+--- formation/decisions.js
++++ formation/decisions.js
+@@ -69,7 +69,7 @@
+   for (const change of changes) insert.run(change.id,job.id,change.state,JSON.stringify(change.proposal));
+   db.prepare('UPDATE jobs SET reason=?,payload=NULL WHERE id=?').run(output.reason,job.id);
+ }
+-function apply(db,p,row,deferIndex) {
++function apply(db,p,row) {
+   const proposal = JSON.parse(row.proposal);
+   if (hash(proposal)!==row.id || !proposal.write) fail('PROPOSAL_CHANGED','Proposal identity mismatch');
+   if (row.state!=='approved' && (row.state!=='ready' || proposal.scope.kind!=='project' || !['create','reinforce'].includes(proposal.action))) fail('APPROVAL_REQUIRED','Explicit approval is required');
+@@ -77,7 +77,7 @@
+   if (!['remember','revise'].includes(operation) || hash(input.scope)!==hash(proposal.scope) ||
+       (input.scope.kind==='project' && input.scope.projectId!==p.projectId)) fail('SCOPE_MISMATCH','Invalid proposal scope');
+   checkWorkspace(p);
+-  const result = runMemory(operation,{...input,idempotencyKey:`formation-${row.id}`},{workspace:p.root,deferIndex});
++  const result = runMemory(operation,{...input,idempotencyKey:`formation-${row.id}`},{workspace:p.root});
+   if (!result.ok) fail(result.error.code,'Memory write failed');
+   const {id,revision} = result.data.memory;
+   db.prepare("UPDATE changes SET state='applied',result=?,error=NULL WHERE id=?").run(JSON.stringify({id,revision}),row.id);
+@@ -92,18 +92,12 @@
+     db.prepare('UPDATE changes SET state=? WHERE id=?').run(approve?'approved':'rejected',id);
+   });
+   if (!approve) return {id,state:'rejected'};
+-  let pending;
+   try {
+-    const receipt = atomic(db,()=>{
++    return atomic(db,()=>{
+       active(db,epoch);
+       const row = db.prepare('SELECT * FROM changes WHERE id=?').get(id);
+-      return {id,state:'applied',result:apply(db,p,row,scope=>{pending=scope;})};
++      return {id,state:'applied',result:apply(db,p,row)};
+     });
+-    if(pending){
+-      // Approval has already committed. Index recovery cannot invalidate its receipt.
+-      try { runMemory('sync',{scope:pending},{workspace:p.root,automaticSync:true}); } catch {}
+-    }
+-    return receipt;
+   } catch(e) {
+     db.prepare("UPDATE changes SET error=? WHERE id=? AND state='approved'").run(e.code || 'WRITE_FAILED',id);
+     throw e;

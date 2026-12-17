@@ -18,6 +18,7 @@ node_modules/
 !.agents/skills/integrate-third-skills/
 !.agents/skills/integrate-third-skills/**
 !.agents/skills/task-target-alignment-eval
+!.agents/skills/csl-evals
 
 # Project agent rules are tracked even if a global gitignore ignores AGENTS.md.
 !/AGENTS.md

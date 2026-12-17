@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-7",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.7  三方合并",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "验证不重叠修改生成新候选，重叠冲突保留供决策，合并后重新验证。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-7.md",
+    "sha256": "14b51188c019e4d64782a094daf4ac728688359d8a9e108f3260f5cfad005ceb",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 12:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-7/reviews/round-01.md",
+        "hash": "8b0f8aeb4d09ebef747eb33afcc51c0a3dad3921ac3eb7d85a7baab7a73ad650",
+        "snapshot": "artifacts/subagent-p5-7/evidence/845e2acb316e37f52496922514236c791cbdea994a92f7aa489403fbf88f167e.json",
+        "digest": "845e2acb316e37f52496922514236c791cbdea994a92f7aa489403fbf88f167e",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "按行比较原文、当前内容和提议，保留原候选，重新绑定依赖。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 8c099b9e-bb0c-4798-b10f-8905760dbac7 已核对，无阻断项。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

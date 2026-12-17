@@ -9,7 +9,7 @@ CSL Agent Kit 把规则注入、任务管理、上下文恢复、纠错学习和
 - **`agent-*`** 管理“Agent 应当如何长期行动”：无条件规则、条件触发、脚本自动化和按需 SOP；
 - **`task-*`** 管理“一个结果如何被承诺、执行、验证和恢复”：任务激活、Target 对齐、计划、队列与评审。
 
-`skill-quality`、`archive` 以及共享 task core/protocol 提供质量、归档与状态管理。
+`archive` 和共享 task core/protocol 提供归档与状态管理。仓库内部的 `csl-evals` 负责质量评估。
 
 ---
 
@@ -40,7 +40,7 @@ CSL Agent Kit 由此建立了一条短而可信的工作路径：
 | **持久指令层** | `agent-rules`、`agent-hooks`、`agent-sops` | 什么行为长期生效、何时注入、按什么条件执行 |
 | **任务执行层** | `task`、`task-plan`、`task-queue`、`task-review`、`task-grill` | 一个或多个结果如何对齐、执行、审查和交接 |
 | **共享状态层** | `task-core-lib` core、Task Target Alignment Protocol | 状态、证据、父子关系、索引和对齐语义如何保持一致 |
-| **辅助质量层** | `skill-quality`、`archive` | Skill 包如何确定性检查；原始会话如何逐字保存 |
+| **归档层** | `archive` | 如何逐字保存原始会话 |
 
 ### 2.2 端到端工作流
 
@@ -98,9 +98,9 @@ Agent Rules 使用 Built-in、User、Project 三层来源：
 
 规则可以叠加，但来源必须透明。用户可以补充内置行为，项目可以增加本地约束；`AGENTS.md` / `CLAUDE.md` 仍由宿主管理，不与 Agent Rules 系统混为一谈。
 
-### 3.3 Agent Hooks：把不同 Agent 的 Hook 能力聚合成一个统一系统
+### 3.3 Agent Hooks 与 Pi 生命周期
 
-Agent Hooks 把 Codex、Claude Code、Pi 等宿主原本不同的 Hook 能力聚合为一套事件、条件、动作和状态模型。用户面对的是同一个 Skill 和同一种规则语义，无需先记住每个宿主的配置文件、payload 结构和生命周期 API。
+CSL Agent Kit 只支持 Pi。Pi 扩展接收生命周期事件，Agent Hooks 负责规则发现、条件求值和动作执行。
 
 #### 统一事件、条件与动作
 
@@ -115,15 +115,7 @@ Agent Hooks 把 Codex、Claude Code、Pi 等宿主原本不同的 Hook 能力聚
 
 条件只有明确计算为 `true` 才触发；事件里缺少的数据是 `unknown`，不会被猜成命中。复杂策略放进经过审查的脚本，简单文件或命令匹配留在声明式条件中。
 
-统一层不要求所有宿主原生事件完全相同。Adapter 把宿主事件转换成统一协议，再明确报告当前 host 是否支持这个 event/action：
-
-- **Codex** 是参考宿主，支持统一协议覆盖的 inject/script，以及协议允许位置的 block；
-- **Claude Code** 共享同一 Hook 协议，按当前实现与 Codex 保持一致；
-- **Pi** 由 `csl-context-hooks` extension 映射生命周期，在可改写模型上下文的位置支持 inject，并对支持事件执行 best-effort script；block、permission/subagent 类事件在 Pi 上不可实现，会明确显示 unsupported；
-- **Cursor V1** 缺少 Prompt 注入通道，对应规则保持 unsupported / inactive，不用文件替换或其他回退伪装为 active；
-- 其他宿主缺少所需通道时，同样保持 inactive，而不是悄悄假装生效。
-
-统一层用同一种语义描述能力，并把宿主差异转成可观察状态。
+`csl-context-hooks` 将 Pi 事件转换为规则输入。`session-start`、`prompt-submit` 和 `after-tool` 可注入上下文。只有 `before-tool` 脚本可以阻止工具执行。其他不支持的动作保持停用。
 
 #### 比 enabled / disabled 更丰富的状态模型
 
@@ -141,13 +133,13 @@ Hook 的完整工作流是：识别 timing/action/scope/condition → 用 CLI �
 
 #### 用户只需要说出“想 Hook 什么”
 
-用户不必直接编写事件 JSON 或宿主配置，可以通过 `agent-hooks` Skill 用自然语言表达意图。Skill 负责识别事件、选择最小条件、生成或更新规则、执行校验，并报告各宿主上的有效状态。
+用户不必直接编写事件 JSON 或宿主配置，可以通过 `agent-hooks` Skill 用自然语言表达意图。Skill 负责识别事件、选择最小条件、生成或更新规则、执行校验，并报告Pi 中的有效状态。
 
 | 用户可以直接说 | Skill 转换后的统一 Hook |
 |---|---|
 | “以后每次新会话开始，都提醒我先检查最终远端 CI。” | global `session-start` + `inject-prompt`；作为一条经确认的持久指令 |
 | “只要 `.csl-agent-kit/tasks/tasks/*.md` 被修改，就发一个可点击的 macOS 通知。” | after-tool + `changed_files` 条件 + `run-script` |
-| “执行 `git push --force` 前阻止操作并说明风险。” | command 条件 + block；Codex/Claude Code 可启用，Pi 明确显示 unsupported |
+| “执行 `git push --force` 前阻止操作并说明风险。” | 使用 `before-tool` 脚本检查命令并返回阻止原因。 |
 | “工具改动 Swift 文件后运行检查脚本，并把脚本输出反馈给 Agent。” | after-tool + changed-file 条件 + `run-script`；在可注入事件上设置 `inject-output: true` |
 | “关闭内置的 workspace workflow gates。” | 修改 inner hook 的 configured override，保留只读源文件，并用 `show` 确认 effective 状态 |
 | “为什么这个 Hook 没有触发？” | `list` / `show` 审计 validation、trust、support、configured、script readiness、effective 与 reasons |
@@ -165,7 +157,7 @@ Hook 的完整工作流是：识别 timing/action/scope/condition → 用 CLI �
 - 创建前展示准确 ID 与正文并等待确认；
 - 持久指令不按用户 Prompt 关键词猜测是否注入。
 
-Agent Hooks 统一分散的宿主能力，同时显式保留能力差异和用户授权边界。
+Agent Hooks 明确区分规则配置、执行能力与用户授权。
 
 ### 3.4 Agent SOPs：按需加载完整流程
 
@@ -308,7 +300,7 @@ Task Target 最重要的作用是让用户再次检查 Agent 是否理解了真�
 
 ### 5.1 Skill Quality：确定性门禁，不冒充测试
 
-`skill-quality` 检查 Skill package 的 frontmatter、JSON/YAML、资源引用、上下文预算和 routing fixtures。失败阻止完成，warning 需要结合语义判断。
+仓库内部的 `csl-evals` 统一技能检查、评估契约生成、单元测试和离线效果评分。静态检查覆盖 Skill package 的 frontmatter、JSON/YAML、资源引用、上下文预算和 routing fixtures。失败阻止完成，warning 需要结合语义判断。
 
 它不运行 package 脚本、项目测试、构建或发布，也不验证普通文档、SOP、Hooks 和 AGENTS 文件。质量门只证明它声明覆盖的结构事实，不冒充完整行为验证。
 
@@ -372,7 +364,7 @@ Task 记录完成条件与证据，不记录 Agent 有多忙；Plan 记录当前
 | “按顺序完成多个独立结果” | `task-queue` | 父子任务 + 最终集成门 |
 | “只审查，不要修改” | `task-review` | 一次 evidence-based feedback |
 | “把这个决定问到底” | `task-grill` | 逐题决策压力测试 |
-| “检查 Skill 包是否符合结构契约” | `skill-quality` | 确定性 package gate |
+| “在本仓库检查 Skill 包是否符合结构契约” | `csl-evals` | 项目内部工具 |
 | “逐字保存这段会话” | `archive` | 非权威历史归档 |
 
 ---
@@ -393,6 +385,6 @@ Task 记录完成条件与证据，不记录 Agent 有多忙；Plan 记录当前
 
 ## 9. 总结
 
-CSL Agent Kit 让 Agent 以可信、可恢复、可验证的方式工作。`agent-*` 管理行为何时、在什么作用域和载体中生效；`task-*` 管理结果的承诺、执行与证明。`skill-quality` 检查技能包，`archive` 保存原始会话，共享核心维护任务状态。
+CSL Agent Kit 让 Agent 以可信、可恢复、可验证的方式工作。`agent-*` 管理行为何时、在什么作用域和载体中生效；`task-*` 管理结果的承诺、执行与证明。`archive` 保存原始会话，共享核心维护任务状态。
 
 > **规则放对地方，结果先于实现，理解先于编辑，证据先于完成，持久化只保存未来真正需要的东西。**

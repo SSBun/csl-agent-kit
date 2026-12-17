@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-target-confirmation-levels",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 Task Target 确认等级与优化空间",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明当前 Task Target 各确认等级的触发条件、判定顺序、交互行为与相关模式的关系。"
+    },
+    {
+      "id": "t2",
+      "description": "基于当前协议、实现与评测识别确认机制的优化空间，并说明依据、取舍及优先级；只做分析，不修改确认机制。"
+    }
+  ],
+  "scope": "只读分析 Task Target 的 L0–L4、confirm/SOLO、delegation 与 Safety 关系，以及运行时、调用入口和现有评测的保障边界；仅更新本任务记录与精确索引项，不修改确认策略、模式配置、代码或评测数据。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-target-confirmation-levels.md",
+    "sha256": "f7d56772a8ee4a962edf56ad324c083e3d225a7720439a2350b020307e64718a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-22 20:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 梳理协议的分支顺序、状态语义、确认复用和重新对齐条件。\n2. 核对模式解析、宿主注入、task core 与评测实现，区分提示契约和机械保证。\n3. 结合具体交互场景形成优化建议、优先级和兼容取舍，验证来源后交付分析。",
+    "result": "- T1: 已对照共享协议、模式解析与 Hook/Task Core 说明 mode→role→L 分支→action→Safety 顺序、L0–L4 条件、真实接受复用及 plan→task 边界；结论和来源见 Decisions。\n- T2: 已核对 Queue 初次建图歧义、L1/L2 表达、SOLO/schema 缺口、运行来源绑定和真实行为覆盖，给出五项优先建议及政策取舍；布局与 55 scenarios/110 cases 数据校验有效，历史报告明确标旧。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 完成前重读核心来源并核对 8 个来源文件 SHA256，无内容漂移；sync/check valid；非测试布局/fixture 验证有效。未运行测试、自测、模型或真实宿主回放，收益与发生频率未实测。宿主未提供 task_focus，已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

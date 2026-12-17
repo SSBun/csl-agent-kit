@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-memory-characters-runtime",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Memory 索引运行时接口不一致",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修复 Memory 索引读取时 store.characters 不可调用的问题，使有效索引能够正常注入"
+    },
+    {
+      "id": "t2",
+      "description": "保留索引预算检查、失败降级和现有记忆数据，不扩大无关改动"
+    }
+  ],
+  "scope": "修复 Memory bridge 的直接 store 加载边界，不改记忆格式、预算、后台服务或其他已有改动。用户已确认目标；不自动重启进程、不运行单元测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-memory-characters-runtime.md",
+    "sha256": "d7cb9d51c1066c56f7b6512a2c1167ffa81f66d73ec7b58ad20f9127162e18e5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 11:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对扩展重载与原生 CommonJS 缓存的关系。\n2. 采用已有的直接无状态依赖刷新方式，保留注入和降级行为。\n3. 用加载诊断、真实索引只读调用及语法检查验证，记录实际会话尚需重载的限制。",
+    "result": "- T1: 修改后通过宿主jiti连续加载两次，store对象均刷新且characters=function，before_agent_start均正常注入Memory、warnings=[]；最后再次读取注入JSON确认两级索引与磁盘全文一致。\n- T2: 仅改bridge的直接store加载；预算检查、catch降级与服务逻辑未改。只读诊断前后两级索引SHA256一致，语法转译0诊断，node --check及git diff --check成功。未运行测试或重载用户进程。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终重新调用before_agent_start，user/project索引全文与磁盘一致且无警告；受管快照校验当前源码，自评依据不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

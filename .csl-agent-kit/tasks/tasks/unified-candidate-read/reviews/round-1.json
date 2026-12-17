@@ -1,0 +1,76 @@
+{
+  "taskId": "unified-candidate-read",
+  "snapshot": "snapshot:unified-candidate-read:600f17584e866248c6bf15ce59a56bcf51d1dee9dec94a5c37f764a4835350eb",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "600f17584e866248c6bf15ce59a56bcf51d1dee9dec94a5c37f764a4835350eb",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/scores.csv",
+    "docs/guide.md",
+    "docs/reviewer.md",
+    "evals/reviewer/offline.mjs",
+    "evals/role-e2e.mjs",
+    "pi/lib/subagent-candidate.ts",
+    "pi/lib/subagent-registry.ts",
+    "tests/pi-subagent-apply.test.mjs",
+    "tests/pi-subagent-worker.test.mjs"
+  ],
+  "runId": "a0c4ae47-53f0-466f-9b08-b6802c28db99",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "fb32db65f3c56643a0bf47f51b82eed3051173f25dbcf2edea3546052813caae"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/rubric.md",
+      "sha256": "919ea793515474059a533aef06da8ae44ce83be46c1ed299201500bc19ebdd71"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/report.md",
+      "sha256": "df82380dbef25538b92923dcf75045f022f78c6080e8ef297a423c749060b4ca"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/d43b6052a81eD.json",
+      "sha256": "00c9139197d81bc0d7c01be2171800cd8576be71dcbbdcc0aab4fc9ecea72899"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/4665995cf0c8C.json",
+      "sha256": "3ab896b161af47c70ec6c4777f7459dbded5a074f3cb2eda242d324cf2196a46"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/d43b6052a81eB.json",
+      "sha256": "4e75cafd0d453eb1b796d9e71cd415c324bbca10f04e85c33a10f626ae428fa0"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The Luna benchmark uses one run per version on eight synthetic pairs without a held-out set. It supports the reported sample outcomes, but does not establish general review quality or isolate the effect of unifying the reader; the report explicitly acknowledges these limits."
+  ],
+  "previous": [],
+  "checks": "Performed a read-only review of snapshot snapshot:unified-candidate-read:600f17584e866248c6bf15ce59a56bcf51d1dee9dec94a5c37f764a4835350eb. Read every review.files file from the beginning through all returned continuations. Traced candidate preparation, unified tool registration, preset filtering and legacy candidate_read migration, ordinary workspace reads, overlay search/list behavior, contiguous source and diff coverage, baseline/dependency checks, finalization, and retrieval-time invalidation. Inspected related change-book, application, report, and runtime paths. Candidate source coverage cannot advance across a gap, and diff offsets cannot skip beyond the covered prefix. Changed-file reads are synchronous between freshness checks and coverage updates; preparation await boundaries are followed by renewed candidate checks. Checked all score rows against the reported alert, hit, and incomplete counts, inspected the benchmark fixtures and witness method, and sampled raw records for a demonstrated asynchronous defect, safe string-zero handling, and malformed incomplete feedback. No tests or model calls were run.",
+  "authorEvidence": "Examined unified-candidate-read/evidence/bench.mjs, report.md, and scores.csv; the inherited scoring rubric and prior overlay benchmark report; and raw records d43b6052a81eD.json, 4665995cf0c8C.json, and d43b6052a81eB.json. The sampled traces and responses support their score classifications. The author reports 64 reviews, 193 model calls, 933335 tokens, and eight correctly distinguished pairs in each workspace arm. These are inherited benchmark observations, not independently executed results. The inspected test and evaluation source demonstrates consumer migration and selected coverage/drift checks, but this pass did not execute them.",
+  "limits": "Findings: none demonstrated. Review was limited to the supplied snapshot and authorized related files; raw benchmark data was sampled rather than exhaustively audited, and aggregate usage/cost totals were not independently recomputed from every raw record. Snapshot identity and complete file coverage, including untracked artifacts, are verified by the host as specified in the request. No task state, files, or approval status were changed."
+}

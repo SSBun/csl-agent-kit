@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "implement-task-summary",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为完成任务增加组件改动摘要",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务完成记录包含单一 Task Summary 章节，按实际修改的代码或组件分段，说明组件位置及具体改动。"
+    },
+    {
+      "id": "t2",
+      "description": "摘要定位到组件根目录，不展开内部文件清单，不重复目标、计划、决策、验证或后续建议；保留现有任务章节职责。"
+    }
+  ],
+  "scope": "落实完成记录中的组件改动摘要；保留现有章节及验收职责，不批量回填历史任务，不修改无关的既有工作区改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-task-summary.md",
+    "sha256": "ac3bd61b683b81bbd1547e46d890d888bdf6c2421e5ca10ac5099b4d834963a0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-10 17:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对 Task、Queue 完成流程及记录解析器对独立章节的处理。\n2. 增加单一 Task Summary 章节契约，并接入完成前的自检流程。\n3. 通过 Skill 质量检查、记录一致性检查及差异检查验证；不运行测试套件。",
+    "result": "- T1: 核对 Task Record Contract 与 Completion、Queue Parent Final Gate：均在 assessment 前维护单一 Task Summary；本任务已按两个实际修改组件写入独立段落，sync/check 保留并接受该章节。\n- T2: 逐段核对新增契约：组件根目录、具体变化、无内部文件清单、无目标/计划/决策/验证/后续建议复述；现有 Result 和 Verification 规则未改。两个 Skill 质量检查均无失败，仅已有规模的 context-budget 警告（7212/2224）；Context validate 与 diff --check 通过，未运行测试。\n- Review gate: Skipped — 当前 R1 assessment 四项依据成立；仅记录约定变更，无本次独立审查请求。之前 deliberate 仅覆盖讨论，不作为本次代码审查。",
+    "verification": "- Passed: 终检两份 Skill SHA-256 与 assessment 一致；读取实际任务确认唯一 Task Summary 含两个组件段落及有效根目录链接，check 与 scoped diff --check 通过。两包质量检查无失败，仅 context-budget 警告；未运行测试或跨会话行为评测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

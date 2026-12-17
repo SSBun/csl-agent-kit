@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "english-execution-evidence-rules",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一新增操作规则的英文格式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "审查指出的操作规则使用英文，并按现有 SOP 和记忆规范中的适用格式核验"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/english-execution-evidence-rules.md",
+    "sha256": "f0ee436c30ce26fe135f11628a172c64e889d4bfba4d2991cf1a3a43d6f55221",
+    "kind": "task",
+    "parent": "resolve-agent-rules-review-findings",
+    "status": "completed",
+    "original": "Completed (2026-11-19 14:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 五个技能的受审查操作指令均已改为英文，并按本地引用的 ISO 29148 要求表述原则核对。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 新增差异无中文，技能质量无失败，git diff --check 通过",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

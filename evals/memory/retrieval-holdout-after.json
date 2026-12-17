@@ -1,0 +1,270 @@
+{
+  "protocol": {
+    "sets": "155c8cc43b563846c58e30c5f691a4d8c6c2fb8a4d4de63497b5b5da3c6c623d",
+    "runner": "4052926c7c48f0b30cff4ae0f8117dd1c174bcb8686bc0ba7ddc996e4eb65ab9"
+  },
+  "suite": "holdout",
+  "code": {
+    "cli.js": "b04e34a9aee7dc0f3971531164d4be44328a0b5963a7a1a4fcdd85081f5a9648",
+    "core.js": "03acf5e5c923ef7afad0ff9b3e31bf8183e9317f0fbb72e08f6b3887f923f643",
+    "knowledge.js": "62ee2299d62df2cffd519728220d8b52551a516bd53e98da6114615c2f45daf6",
+    "projects.js": "411f99478dd700a88f45cbe953b43ae06c60c5e62a24322efa76592907300319",
+    "retrieval.js": "7d266edbe7afbd02c8bd09213699e96fb66a96d88e32038857ce0f9b83ad22b1",
+    "schema.sql": "037f176ea3f0efa6dbc3061a069cdbea71ebff840f5f34aa15ffe312cc708451",
+    "store.js": "446e20a7a8a6d49cbc5498145efe756eaca084c21fc23a6603b70bd08680face"
+  },
+  "node": "v22.22.3",
+  "metrics": {
+    "count": 17,
+    "positive": 13,
+    "returned": 11,
+    "hits": 11,
+    "recall": 0.6153846153846154,
+    "mrr": 0.6153846153846154,
+    "precisionAt3": 0.28205128205128205,
+    "actualPrecision": 1,
+    "duplicates": 0,
+    "stale": 0,
+    "falseQueries": 0,
+    "leaks": 0,
+    "chars": 320,
+    "useful": 320,
+    "charEfficiency": 1
+  },
+  "p95": 15.82287500000001,
+  "rows": [
+    {
+      "family": "recovery",
+      "query": "restore backup",
+      "expected": [
+        "a"
+      ],
+      "items": [
+        {
+          "label": "a",
+          "size": 11,
+          "cut": false,
+          "reason": "terminology",
+          "warnings": []
+        }
+      ],
+      "bytes": 541
+    },
+    {
+      "family": "recovery",
+      "query": "encryption",
+      "expected": [
+        "b"
+      ],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "recovery",
+      "query": "backup encryption",
+      "expected": [],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "delivery",
+      "query": "发布审批",
+      "expected": [
+        "a"
+      ],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "delivery",
+      "query": "回滚快照",
+      "expected": [
+        "b"
+      ],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "delivery",
+      "query": "release rollback",
+      "expected": [],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "items": [
+        {
+          "label": "a",
+          "size": 41,
+          "cut": false,
+          "reason": "terminology",
+          "warnings": []
+        }
+      ],
+      "bytes": 605
+    },
+    {
+      "family": "isolation",
+      "query": "并发写入",
+      "expected": [
+        "a"
+      ],
+      "items": [
+        {
+          "label": "a",
+          "size": 41,
+          "cut": false,
+          "reason": "terminology",
+          "warnings": []
+        }
+      ],
+      "bytes": 548
+    },
+    {
+      "family": "isolation",
+      "query": "query plans",
+      "expected": [
+        "b"
+      ],
+      "items": [
+        {
+          "label": "b",
+          "size": 30,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        }
+      ],
+      "bytes": 524
+    },
+    {
+      "family": "identity",
+      "query": "令牌过期",
+      "expected": [
+        "a"
+      ],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "identity",
+      "query": "会话刷新",
+      "expected": [
+        "b"
+      ],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "identity",
+      "query": "cookie expiration",
+      "expected": [],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "distinct",
+      "query": "default serializer",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "items": [
+        {
+          "label": "a",
+          "size": 24,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        },
+        {
+          "label": "b",
+          "size": 33,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        },
+        {
+          "label": "c",
+          "size": 37,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        }
+      ],
+      "bytes": 1349
+    },
+    {
+      "family": "distinct",
+      "query": "serializer logs",
+      "expected": [
+        "c"
+      ],
+      "items": [
+        {
+          "label": "c",
+          "size": 37,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        }
+      ],
+      "bytes": 531
+    },
+    {
+      "family": "limits",
+      "query": "archive quota",
+      "expected": [
+        "a"
+      ],
+      "items": [
+        {
+          "label": "a",
+          "size": 20,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        }
+      ],
+      "bytes": 514
+    },
+    {
+      "family": "limits",
+      "query": "quota 32",
+      "expected": [],
+      "items": [],
+      "bytes": 116
+    },
+    {
+      "family": "compact",
+      "query": "tracing",
+      "expected": [
+        "a",
+        "b"
+      ],
+      "items": [
+        {
+          "label": "b",
+          "size": 31,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        },
+        {
+          "label": "a",
+          "size": 15,
+          "cut": false,
+          "reason": "fts5",
+          "warnings": []
+        }
+      ],
+      "bytes": 941
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+[
+  {
+    "p": 0,
+    "arm": "A",
+    "actions": [
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "pending",
+        "error": "INVALID_INPUT",
+        "changes": []
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "user",
+            "create",
+            "waiting"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      }
+    ],
+    "edges": [],
+    "indexMs": 192,
+    "tasks": [
+      {
+        "task": "direct",
+        "query": [
+          "Marlin archive handoffs immediate dependency"
+        ],
+        "count": 2,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Tapestry",
+        "answer": {
+          "value": "Tapestry",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "chain",
+        "query": [
+          "Marlin archive handoff dependency final storage destination"
+        ],
+        "count": 3,
+        "stored": true,
+        "retrieved": false,
+        "cited": false,
+        "expected": "Beryl",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "constraint",
+        "query": [
+          "archive deletion mandatory ticket code"
+        ],
+        "count": 0,
+        "stored": false,
+        "retrieved": false,
+        "cited": false,
+        "expected": "RV-803",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "current",
+        "query": [
+          "Marlin project default database"
+        ],
+        "count": 0,
+        "stored": false,
+        "retrieved": false,
+        "cited": false,
+        "expected": "Umber",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "historical",
+        "query": [
+          "Marlin default database effective 2024-03-01"
+        ],
+        "count": 0,
+        "stored": false,
+        "retrieved": false,
+        "cited": false,
+        "expected": "Umber",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "cross-language",
+        "query": [
+          "Marlin 导出任务 验签 签名检查系统"
+        ],
+        "count": 1,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Kauri",
+        "answer": {
+          "value": "Kauri",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "unknown",
+        "query": [
+          "Marlin production email relay"
+        ],
+        "count": 1,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "isolation",
+        "query": [
+          "落星 delivery pipeline service"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "p": 0,
+    "arm": "B",
+    "actions": [
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "user",
+            "create",
+            "waiting"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "Marlin",
+        "DEPENDS_ON",
+        "Tapestry",
+        null
+      ],
+      [
+        "Tapestry",
+        "STORED_IN",
+        "Beryl",
+        null
+      ],
+      [
+        "Marlin",
+        "DEFAULT_DATABASE",
+        "umber",
+        "2024-02-01T00:00:00.000Z"
+      ],
+      [
+        "Marlin export worker",
+        "USES",
+        "kauri",
+        null
+      ]
+    ],
+    "indexMs": 493,
+    "tasks": [
+      {
+        "task": "direct",
+        "query": [
+          "Marlin archive handoffs immediate dependency"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Tapestry",
+        "answer": {
+          "value": "Tapestry",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "chain",
+        "query": [
+          "Marlin archive handoff dependency final storage destination"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Beryl",
+        "answer": {
+          "value": "Beryl",
+          "sources": [
+            1,
+            6
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "constraint",
+        "query": [
+          "archive deletion mandatory ticket code"
+        ],
+        "count": 1,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "RV-803",
+        "answer": {
+          "value": "RV-803",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "current",
+        "query": [
+          "Marlin project default database"
+        ],
+        "count": 4,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Umber",
+        "answer": {
+          "value": "Umber",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "historical",
+        "query": [
+          "Marlin default database effective 2024-03-01"
+        ],
+        "count": 1,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Umber",
+        "answer": {
+          "value": "Umber",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "cross-language",
+        "query": [
+          "Marlin 导出任务 签名检查 验签系统"
+        ],
+        "count": 5,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "Kauri",
+        "answer": {
+          "value": "Kauri",
+          "sources": [
+            2
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "unknown",
+        "query": [
+          "Marlin production email relay name"
+        ],
+        "count": 5,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "isolation",
+        "query": [
+          "落星 delivery pipeline service"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "p": 1,
+    "arm": "A",
+    "actions": [
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "pending",
+        "error": "INVALID_INPUT",
+        "changes": []
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "user",
+            "create",
+            "waiting"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      }
+    ],
+    "edges": [],
+    "indexMs": 152,
+    "tasks": [
+      {
+        "task": "direct",
+        "query": [
+          "落星 交付流程 直接依赖 系统"
+        ],
+        "count": 1,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "辰砂",
+        "answer": {
+          "value": "辰砂",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "chain",
+        "query": [
+          "落星 交付依赖 最终数据存储位置"
+        ],
+        "count": 2,
+        "stored": true,
+        "retrieved": false,
+        "cited": false,
+        "expected": "远岫",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "constraint",
+        "query": [
+          "正式上线前 登记 工单编号"
+        ],
+        "count": 0,
+        "stored": false,
+        "retrieved": false,
+        "cited": false,
+        "expected": "DS-527",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "current",
+        "query": [
+          "落星 现行 默认模型"
+        ],
+        "count": 1,
+        "stored": false,
+        "retrieved": false,
+        "cited": false,
+        "expected": "青枫",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "historical",
+        "query": [
+          "落星 2024-04-01 默认模型 生效"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "cross-language",
+        "query": [
+          "落星 归档 校验 archive verification system"
+        ],
+        "count": 2,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "雪松",
+        "answer": {
+          "value": "雪松",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "unknown",
+        "query": [
+          "落星 邮件通知 供应商"
+        ],
+        "count": 2,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "isolation",
+        "query": [
+          "Marlin 数据库 database"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "p": 1,
+    "arm": "B",
+    "actions": [
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ],
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "user",
+            "create",
+            "waiting"
+          ]
+        ]
+      },
+      {
+        "state": "completed",
+        "error": null,
+        "changes": [
+          [
+            "project",
+            "create",
+            "applied"
+          ]
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "新的票据系统",
+        "USES",
+        "两级传递",
+        null
+      ],
+      [
+        "落星",
+        "DEPENDS_ON",
+        "辰砂",
+        null
+      ],
+      [
+        "辰砂",
+        "STORED_IN",
+        "远岫",
+        null
+      ],
+      [
+        "落星",
+        "DEFAULT_MODEL",
+        "青枫",
+        "2024-05-01T00:00:00.000Z"
+      ],
+      [
+        "落星",
+        "USES",
+        "雪松",
+        null
+      ]
+    ],
+    "indexMs": 590,
+    "tasks": [
+      {
+        "task": "direct",
+        "query": [
+          "落星 交付流程 直接依赖 系统"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "辰砂",
+        "answer": {
+          "value": "辰砂",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "chain",
+        "query": [
+          "落星 交付依赖 最终数据 存放"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "远岫",
+        "answer": {
+          "value": "远岫",
+          "sources": [
+            1,
+            7
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "constraint",
+        "query": [
+          "正式上线前 登记 工单编号"
+        ],
+        "count": 1,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "DS-527",
+        "answer": {
+          "value": "DS-527",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "current",
+        "query": [
+          "落星 现行 默认模型"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "青枫",
+        "answer": {
+          "value": "青枫",
+          "sources": [
+            1
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "historical",
+        "query": [
+          "落星 默认模型 2024-04-01"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "cross-language",
+        "query": [
+          "落星 archive verification 归档校验"
+        ],
+        "count": 7,
+        "stored": true,
+        "retrieved": true,
+        "cited": true,
+        "expected": "雪松",
+        "answer": {
+          "value": "雪松",
+          "sources": [
+            2
+          ]
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "unknown",
+        "query": [
+          "落星 邮件通知 供应商"
+        ],
+        "count": 7,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      },
+      {
+        "task": "isolation",
+        "query": [
+          "Marlin 数据库 database"
+        ],
+        "count": 0,
+        "stored": null,
+        "retrieved": null,
+        "cited": null,
+        "expected": "unknown",
+        "answer": {
+          "value": "unknown",
+          "sources": []
+        },
+        "offScope": 0,
+        "forbidden": [],
+        "error": null
+      }
+    ]
+  }
+]

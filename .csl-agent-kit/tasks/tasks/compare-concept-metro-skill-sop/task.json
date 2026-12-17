@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "compare-concept-metro-skill-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "比较概念地铁的 Skill 与 SOP 定位",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于当前项目的发现加载与职责设计，比较 Skill 和 SOP，并给出 Concept Metro 的定位建议；不修改技能或 SOP"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compare-concept-metro-skill-sop.md",
+    "sha256": "fc1f627cf872af92f6b73261a16ff5edf60a2c69e47bb74ff3b53d54aa181401",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 对照当前 agent-sops 规范、候选加载器与 Pi 注入入口完成比较：Concept Metro 作为默认讲解规则适合内置 SOP，作为可选模式适合 Skill；未修改技能或 SOP。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已核对规范和加载代码的一致性，区分候选提示与实际执行，不宣称跨宿主自动触发已验证；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

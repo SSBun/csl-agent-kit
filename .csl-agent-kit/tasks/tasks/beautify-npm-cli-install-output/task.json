@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "beautify-npm-cli-install-output",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Beautify NPM CLI Install Output",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a CLI output regression test for concise integration-level summaries."
+    },
+    {
+      "id": "s2",
+      "description": "Aggregate symlink and command results by integration instead of printing every unchanged path."
+    },
+    {
+      "id": "s3",
+      "description": "Add `--verbose` for full path and command details."
+    },
+    {
+      "id": "s4",
+      "description": "Verify normal, verbose, JSON, dry-run, and package behavior."
+    },
+    {
+      "id": "s5",
+      "description": "Record review evidence and unresolved risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/beautify-npm-cli-install-output.md",
+    "sha256": "7399698a97002de711d332ccd5a8ddb3becc4ff3b212a157694f8874cedb5757",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a CLI output regression test for concise integration-level summaries.\n- [x] Aggregate symlink and command results by integration instead of printing every unchanged path.\n- [x] Add `--verbose` for full path and command details.\n- [x] Verify normal, verbose, JSON, dry-run, and package behavior.\n- [x] Record review evidence and unresolved risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

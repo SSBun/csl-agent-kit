@@ -1,0 +1,90 @@
+--- core.js
++++ core.js
+@@ -384,7 +384,7 @@
+   } finally { store.close(); }
+ }
+ 
+-function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false, beforeCommit } = {}) {
++function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false } = {}) {
+   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
+   if (operation === 'maintenance') return maintenance(input);
+   if (operation === 'plan') {
+@@ -413,7 +413,7 @@
+     if (input.name !== undefined) string(input.name, "name", 200);
+   }
+   const readOnly = ['retrieve','get','inspect','propose','reindex','sync'].includes(operation) || (operation==='forget' && input.dryRun===true);
+-  const store = openStore({readOnly,beforeCommit});
++  const store = openStore({readOnly});
+   try {
+     if (operation === 'init') {
+       const project = initializeProject(workspace, input.name);
+--- store.js
++++ store.js
+@@ -43,7 +43,7 @@
+   }
+ }
+ 
+-function openStore({ readOnly = false, beforeCommit } = {}) {
++function openStore({ readOnly = false } = {}) {
+   const root = path.resolve(process.env.CSL_AGENT_KIT_HOME || path.join(os.homedir(), ".csl-agent-kit"));
+   const directory = path.join(root, "memory");
+   const file = path.join(directory, "memory.sqlite");
+@@ -102,13 +102,11 @@
+     return {
+       close, query, version: version === 1 && readOnly ? 1 : 2,
+       transaction(sql) {
+-        if (beforeCommit && !db) throw new MemoryError('NATIVE_REQUIRED','Atomic facts require native SQLite');
+         if (!db) return JSON.parse(query(`BEGIN IMMEDIATE;\n${sql}\nCOMMIT;`)[0].payload);
+         try {
+           query('BEGIN IMMEDIATE;');
+           query(sql);
+           const payload = JSON.parse(query('SELECT payload FROM outcome;')[0].payload);
+-          if (beforeCommit && payload.ok) beforeCommit(db,payload.data.memory);
+           query('COMMIT;');
+           return payload;
+         } catch (error) {
+--- formation/agent.js
++++ formation/agent.js
+@@ -36,11 +36,7 @@
+     getExtensions:()=>({extensions:[],errors:[],runtime:sdk.createExtensionRuntime()}),
+     getSkills:()=>({skills:[],diagnostics:[]}),getThemes:()=>({themes:[],diagnostics:[]}),
+     getPrompts:()=>({prompts:[],diagnostics:[]}),getAgentsFiles:()=>({agentsFiles:[]}),
+-    getSystemPrompt:()=>{
+-      if (process.env.CSL_TEMPORAL_FORMATION!=='1') return prompt;
+-      const temporal=require('../../experimental/auto-facts');
+-      return temporal.enabled(p) ? prompt+temporal.prompt : prompt;
+-    },getSystemPromptSource:()=>undefined,
++    getSystemPrompt:()=>prompt,getSystemPromptSource:()=>undefined,
+     getAppendSystemPrompt:()=>[],getAppendSystemPromptSources:()=>[],extendResources(){},async reload(){},
+   };
+   const customTools = ['retrieve','get'].map(operation=>{
+--- formation/decisions.js
++++ formation/decisions.js
+@@ -58,7 +58,6 @@
+       if (ref) proposal.before = runMemory('get',{scope,id:ref.id,revision:ref.revision},{workspace:p.root}).data.memory;
+       state = scope.kind==='project' && ['create','reinforce'].includes(verdict.action) ? 'ready' : 'waiting';
+     } else if (verdict.action==='conflict') state='conflict';
+-    if (process.env.CSL_TEMPORAL_FORMATION==='1') state=require('../../experimental/auto-facts').prepare(p,item,proposal,state);
+     return {id:hash(proposal),state,proposal};
+   });
+ }
+@@ -78,16 +77,11 @@
+   if (!['remember','revise'].includes(operation) || hash(input.scope)!==hash(proposal.scope) ||
+       (input.scope.kind==='project' && input.scope.projectId!==p.projectId)) fail('SCOPE_MISMATCH','Invalid proposal scope');
+   checkWorkspace(p);
+-  const key=`formation-${row.id}`, receipt={};
+-  if (proposal.facts?.some(f=>f.replace || f.time==='uncertain') && row.state!=='approved') fail('APPROVAL_REQUIRED','Temporal review required');
+-  const beforeCommit=(proposal.facts || process.env.CSL_TEMPORAL_FORMATION==='1')
+-    ? require('../../experimental/auto-facts').commit(p,proposal,key,receipt) : undefined;
+-  const result = runMemory(operation,{...input,idempotencyKey:key},{workspace:p.root,deferIndex,beforeCommit});
++  const result = runMemory(operation,{...input,idempotencyKey:`formation-${row.id}`},{workspace:p.root,deferIndex});
+   if (!result.ok) fail(result.error.code,'Memory write failed');
+   const {id,revision} = result.data.memory;
+-  Object.assign(receipt,{id,revision});
+-  db.prepare("UPDATE changes SET state='applied',result=?,error=NULL WHERE id=?").run(JSON.stringify(receipt),row.id);
+-  return receipt;
++  db.prepare("UPDATE changes SET state='applied',result=?,error=NULL WHERE id=?").run(JSON.stringify({id,revision}),row.id);
++  return {id,revision};
+ }
+ function decide(db,p,id,approve,epoch) {
+   atomic(db,()=>{

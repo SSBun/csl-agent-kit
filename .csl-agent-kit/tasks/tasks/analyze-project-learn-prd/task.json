@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-project-learn-prd",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "设计 analyze-project 的 Learn 模式 PRD",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "建立问题、约束、事实与待决项，生成完整候选设计。"
+    },
+    {
+      "id": "s2",
+      "description": "由独立 Reviewer 反复挑战覆盖、边界与可执行性，直到 `SUFFICIENT` 或需要用户裁决。"
+    },
+    {
+      "id": "s3",
+      "description": "写入 Learn PRD，并运行结构、密度与一致性验证。"
+    },
+    {
+      "id": "s4",
+      "description": "通过最终独立 `adversarial-review`，打开生成的 Markdown 供用户检查。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-project-learn-prd.md",
+    "sha256": "536a52e9ddbe7d5d7cccd7d1024c52cc3cb5e1a3a279ac0141767f6d924fbfde",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 建立问题、约束、事实与待决项，生成完整候选设计。\n- [x] 由独立 Reviewer 反复挑战覆盖、边界与可执行性，直到 `SUFFICIENT` 或需要用户裁决。\n- [x] 写入 Learn PRD，并运行结构、密度与一致性验证。\n- [x] 通过最终独立 `adversarial-review`，打开生成的 Markdown 供用户检查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,2065 @@
+[
+  {
+    "name": "stages",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Wisp",
+        "value": "Wisp",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Peat",
+        "value": "Peat",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11839,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "DEFAULT_DATABASE",
+        {}
+      ],
+      [
+        2,
+        "DEFAULT_DATABASE",
+        {}
+      ],
+      [
+        3,
+        "DEFAULT_DATABASE",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "stages",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Wisp",
+        "value": "Wisp",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Peat",
+        "value": "Peat",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11831,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES_DEFAULT_PRODUCTION_DATABASE",
+        {}
+      ],
+      [
+        2,
+        "USES_DEFAULT_STAGING_DATABASE",
+        {}
+      ],
+      [
+        3,
+        "USES_DEFAULT_PRODUCTION_DATABASE",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "stages",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Wisp",
+        "value": "Wisp",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Peat",
+        "value": "Peat",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11969,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "database",
+          "environment": "production",
+          "default": true
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "database",
+          "environment": "staging",
+          "default": true
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "database",
+          "environment": "production",
+          "default": true
+        }
+      ]
+    ]
+  },
+  {
+    "name": "stages",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Wisp",
+        "value": "Wisp",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Peat",
+        "value": "Peat",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11981,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "database",
+          "environment": "production",
+          "default": true
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "database",
+          "environment": "staging",
+          "default": true
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "database",
+          "environment": "production",
+          "default": true
+        }
+      ]
+    ]
+  },
+  {
+    "name": "purposes",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Vale",
+        "value": "Vale",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Tide",
+        "value": "Tide",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11843,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES_DEFAULT_TRANSLATION_MODEL",
+        {}
+      ],
+      [
+        2,
+        "USES_DEFAULT_TRANSCRIPTION_MODEL",
+        {}
+      ],
+      [
+        3,
+        "USES_DEFAULT_TRANSLATION_MODEL",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "purposes",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Vale",
+        "value": "Vale",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Tide",
+        "value": "Tide",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11985,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "model",
+          "default": true,
+          "purpose": "translation"
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "model",
+          "default": true,
+          "purpose": "transcription"
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "model",
+          "default": true,
+          "purpose": "translation"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "purposes",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Vale",
+        "value": "Vale",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Tide",
+        "value": "Tide",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11993,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "model",
+          "purpose": "translation",
+          "default": true
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "model",
+          "purpose": "transcription",
+          "default": true
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "model",
+          "purpose": "translation",
+          "default": true
+        }
+      ]
+    ]
+  },
+  {
+    "name": "purposes",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Vale",
+        "value": "Vale",
+        "required": [
+          3
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Tide",
+        "value": "Tide",
+        "required": [
+          2
+        ],
+        "returned": [
+          2,
+          3
+        ],
+        "cited": [
+          2
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11839,
+    "used": [
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {}
+      ],
+      [
+        2,
+        "USES",
+        {}
+      ],
+      [
+        3,
+        "USES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "roles",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Pike",
+        "value": "Pike",
+        "required": [
+          2,
+          4
+        ],
+        "returned": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited": [
+          2,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Copperleaf",
+        "value": "Copperleaf",
+        "required": [
+          3
+        ],
+        "returned": [
+          3,
+          1,
+          2,
+          4
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 12048,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "cache"
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "message broker"
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "session store"
+        }
+      ],
+      [
+        4,
+        "DEPENDS_ON",
+        {
+          "purpose": "persistence"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "roles",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Pike",
+        "value": "Pike",
+        "required": [
+          2,
+          4
+        ],
+        "returned": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited": [
+          2,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Copperleaf",
+        "value": "Copperleaf",
+        "required": [
+          3
+        ],
+        "returned": [
+          3,
+          1,
+          2,
+          4
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 12060,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {
+          "role": "cache"
+        }
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "message broker"
+        }
+      ],
+      [
+        3,
+        "USES",
+        {
+          "role": "session store"
+        }
+      ],
+      [
+        4,
+        "DEPENDS_ON",
+        {
+          "purpose": "persistence"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "roles",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Pike",
+        "value": "Pike",
+        "required": [
+          2,
+          4
+        ],
+        "returned": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited": [
+          2,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Copperleaf",
+        "value": "Copperleaf",
+        "required": [
+          3
+        ],
+        "returned": [
+          3,
+          1,
+          2,
+          4
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11921,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES",
+        {}
+      ],
+      [
+        2,
+        "USES",
+        {}
+      ],
+      [
+        3,
+        "USES",
+        {}
+      ],
+      [
+        4,
+        "DEPENDS_ON",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "roles",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Pike",
+        "value": "Pike",
+        "required": [
+          2,
+          4
+        ],
+        "returned": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited": [
+          2,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Copperleaf",
+        "value": "Copperleaf",
+        "required": [
+          3
+        ],
+        "returned": [
+          3,
+          1,
+          2,
+          4
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11951,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "USES_AS_CACHE",
+        {}
+      ],
+      [
+        2,
+        "USES_AS_MESSAGE_BROKER",
+        {}
+      ],
+      [
+        3,
+        "USES_AS_SESSION_STORE",
+        {}
+      ],
+      [
+        4,
+        "DEPENDS_ON_FOR_PERSISTENCE",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "component",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Vesper",
+        "value": "Vesper",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Cairn",
+        "value": "Cairn",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 12050,
+    "used": [
+      1,
+      3,
+      2,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "PART_OF",
+        {
+          "role": "component"
+        }
+      ],
+      [
+        2,
+        "REQUIRES",
+        {
+          "purpose": "packaging"
+        }
+      ],
+      [
+        3,
+        "PART_OF",
+        {
+          "role": "subsystem"
+        }
+      ],
+      [
+        4,
+        "CREATES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "component",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Vesper",
+        "value": "unknown",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      },
+      {
+        "expected": "Cairn",
+        "value": "unknown",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      }
+    ],
+    "usage": 11499,
+    "used": [],
+    "extra": [],
+    "rawPredicates": [
+      [
+        2,
+        "DEPENDS_ON",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "component",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Vesper",
+        "value": "Vesper",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Cairn",
+        "value": "Cairn",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11925,
+    "used": [
+      1,
+      3,
+      2,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "COMPONENT_OF",
+        {}
+      ],
+      [
+        2,
+        "REQUIRES_FOR_PACKAGING",
+        {}
+      ],
+      [
+        3,
+        "SUBSYSTEM_OF",
+        {}
+      ],
+      [
+        4,
+        "CREATES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "component",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Vesper",
+        "value": "Vesper",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Cairn",
+        "value": "Cairn",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 12038,
+    "used": [
+      1,
+      3,
+      2,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "PART_OF",
+        {
+          "role": "component"
+        }
+      ],
+      [
+        2,
+        "REQUIRES",
+        {
+          "purpose": "packaging"
+        }
+      ],
+      [
+        3,
+        "PART_OF",
+        {
+          "role": "subsystem"
+        }
+      ],
+      [
+        4,
+        "CREATES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "literature",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Yara",
+        "value": "unknown",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      },
+      {
+        "expected": "Eastwind",
+        "value": "unknown",
+        "required": [
+          3
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      }
+    ],
+    "usage": 11444,
+    "used": [],
+    "extra": [],
+    "rawPredicates": []
+  },
+  {
+    "name": "literature",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Yara",
+        "value": "Yara",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Eastwind",
+        "value": "Eastwind",
+        "required": [
+          3
+        ],
+        "returned": [
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11714,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "TRANSLATED_INTO_PORTUGUESE",
+        {}
+      ],
+      [
+        2,
+        "DEDICATED_TO",
+        {}
+      ],
+      [
+        3,
+        "TRANSLATED_INTO_ARABIC",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "literature",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Yara",
+        "value": "Yara",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Eastwind",
+        "value": "Eastwind",
+        "required": [
+          3
+        ],
+        "returned": [
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11791,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "CREATES",
+        {
+          "role": "translator",
+          "language": "Portuguese"
+        }
+      ],
+      [
+        2,
+        "ASSOCIATED_WITH",
+        {
+          "role": "dedicatee"
+        }
+      ],
+      [
+        3,
+        "CREATES",
+        {
+          "role": "translator",
+          "language": "Arabic"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "literature",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Yara",
+        "value": "Yara",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Eastwind",
+        "value": "Eastwind",
+        "required": [
+          3
+        ],
+        "returned": [
+          3
+        ],
+        "cited": [
+          3
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11789,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "TRANSLATES",
+        {
+          "language": "Portuguese"
+        }
+      ],
+      [
+        2,
+        "DEDICATED_TO",
+        {}
+      ],
+      [
+        3,
+        "TRANSLATES",
+        {
+          "language": "Arabic",
+          "role": "translator"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "museum",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Solenne",
+        "value": "Solenne",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Larkspur",
+        "value": "Larkspur",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          3,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11751,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "RESTORED",
+        {}
+      ],
+      [
+        2,
+        "LOCATED_IN",
+        {}
+      ],
+      [
+        3,
+        "RESTORED",
+        {}
+      ],
+      [
+        4,
+        "PART_OF",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "museum",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Solenne",
+        "value": "Solenne",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Larkspur",
+        "value": "Larkspur",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          3,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11866,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "ASSOCIATED_WITH",
+        {
+          "role": "restorer"
+        }
+      ],
+      [
+        2,
+        "LOCATED_IN",
+        {}
+      ],
+      [
+        3,
+        "ASSOCIATED_WITH",
+        {
+          "role": "restorer"
+        }
+      ],
+      [
+        4,
+        "PART_OF",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "museum",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Solenne",
+        "value": "Solenne",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "Larkspur",
+        "value": "Larkspur",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [
+          3,
+          4
+        ],
+        "cited": [
+          3,
+          4
+        ],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11854,
+    "used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "RESTORES",
+        {}
+      ],
+      [
+        2,
+        "LOCATED_IN",
+        {}
+      ],
+      [
+        3,
+        "RESTORES",
+        {}
+      ],
+      [
+        4,
+        "PART_OF",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "museum",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Solenne",
+        "value": "unknown",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      },
+      {
+        "expected": "Larkspur",
+        "value": "unknown",
+        "required": [
+          3,
+          4
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      }
+    ],
+    "usage": 11463,
+    "used": [],
+    "extra": [],
+    "rawPredicates": []
+  },
+  {
+    "name": "craft",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "锦灰",
+        "value": "锦灰",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11800,
+    "used": [
+      1,
+      2
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "PART_OF",
+        {}
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "颜料"
+        }
+      ],
+      [
+        3,
+        "CREATES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "craft",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "锦灰",
+        "value": "锦灰",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11812,
+    "used": [
+      1,
+      2
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "PART_OF",
+        {}
+      ],
+      [
+        2,
+        "USES",
+        {
+          "role": "颜料"
+        }
+      ],
+      [
+        3,
+        "CREATES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "craft",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "锦灰",
+        "value": "unknown",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11472,
+    "used": [],
+    "extra": [],
+    "rawPredicates": [
+      [
+        2,
+        "USES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "craft",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "锦灰",
+        "value": "锦灰",
+        "required": [
+          1,
+          2
+        ],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [
+          1,
+          2
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          1,
+          2
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11709,
+    "used": [
+      1,
+      2
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "PART_OF",
+        {}
+      ],
+      [
+        2,
+        "USES_AS_PIGMENT",
+        {}
+      ],
+      [
+        3,
+        "MAKES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "music",
+    "arm": "D",
+    "questions": [
+      {
+        "expected": "Nacre",
+        "value": "Nacre",
+        "required": [
+          1,
+          3
+        ],
+        "returned": [
+          1,
+          2,
+          3
+        ],
+        "cited": [
+          1,
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          2,
+          1,
+          3
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11941,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "CREATES",
+        {
+          "role": "composer"
+        }
+      ],
+      [
+        2,
+        "ARRANGES",
+        {
+          "instrument": "harp"
+        }
+      ],
+      [
+        3,
+        "PREMIERES",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "music",
+    "arm": "A",
+    "questions": [
+      {
+        "expected": "Nacre",
+        "value": "unknown",
+        "required": [
+          1,
+          3
+        ],
+        "returned": [],
+        "cited": [],
+        "exact": false,
+        "pass": false
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11446,
+    "used": [],
+    "extra": [],
+    "rawPredicates": []
+  },
+  {
+    "name": "music",
+    "arm": "B",
+    "questions": [
+      {
+        "expected": "Nacre",
+        "value": "Nacre",
+        "required": [
+          1,
+          3
+        ],
+        "returned": [
+          1,
+          2,
+          3
+        ],
+        "cited": [
+          1,
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          2,
+          1,
+          3
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11808,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "COMPOSED",
+        {}
+      ],
+      [
+        2,
+        "ARRANGED_FOR_HARP",
+        {}
+      ],
+      [
+        3,
+        "PREMIERED",
+        {}
+      ]
+    ]
+  },
+  {
+    "name": "music",
+    "arm": "C",
+    "questions": [
+      {
+        "expected": "Nacre",
+        "value": "Nacre",
+        "required": [
+          1,
+          3
+        ],
+        "returned": [
+          1,
+          2,
+          3
+        ],
+        "cited": [
+          1,
+          3
+        ],
+        "exact": true,
+        "pass": true
+      },
+      {
+        "expected": "unknown",
+        "value": "unknown",
+        "required": [],
+        "returned": [
+          2,
+          1,
+          3
+        ],
+        "cited": [],
+        "exact": true,
+        "pass": true
+      }
+    ],
+    "usage": 11937,
+    "used": [
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "rawPredicates": [
+      [
+        1,
+        "CREATES",
+        {
+          "role": "composer"
+        }
+      ],
+      [
+        2,
+        "CREATES",
+        {
+          "role": "arranger",
+          "instrument": "harp"
+        }
+      ],
+      [
+        3,
+        "ASSOCIATED_WITH",
+        {
+          "role": "premiere performer"
+        }
+      ]
+    ]
+  }
+]

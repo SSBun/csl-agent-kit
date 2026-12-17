@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-view-floating-window",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 查看按钮浮窗展示内容",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "点击截图所示 Dashboard 的查看按钮，在当前页面浮窗展示对应内容。"
+    }
+  ],
+  "scope": "仅调整 Memory 审计 Dashboard 的详情展示，不改变 API、权限及写入操作语义。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-view-floating-window.md",
+    "sha256": "dc92c85df268d0c97c72bdc55e13cf4e5666a1d321514f99ef87bfb8cf8fd3a0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 17:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 将现有详情区改为原生模态浮窗，保留内容与操作。\n2. 验证查看、关闭、焦点恢复、窄屏和错误展示。",
+    "result": "- T1: 独立 headless Chrome 使用实际 HTML/CSS/JS 与模拟只读 API，点击查看后原生 dialog.matches(:modal) 为 true，对应文本展示正确；Esc 与按钮关闭、关闭后焦点返回、长文本滚动、390px 单列及浮窗错误提示通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 修正焦点后重新运行浏览器检查全部观察符合预期；最后语法与 diff 空白检查通过，快照绑定三个当前资源。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

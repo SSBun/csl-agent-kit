@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-check-now-history-loop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核对 Guard 立即检查后的历史读取循环",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "匹配截图中的 Guard、手动检查和工具调用，核对状态、轮次结果及触发原因。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-check-now-history-loop.md",
+    "sha256": "dacdc0d8aac8d932ef24f372daddc68c9003ecf1a0b853b105ccab17401463cb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 20:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 20:33 的立即监督遇到目标进入等待态，派发保护拒绝，模型报告 blocked 停止自动监督。20:34 的直接聊天 1 产生 17 次状态查询和 18 次历史查询，20:35:50 正常结束。后续立即检查看到空闲，目标已接收继续提示。旧标题与实时持久化状态由不同更新路径解释。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 截图与日志共享目标版本 1795 及 blocked，运行观察区分两轮并排除超时或派发。未修改运行状态，未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

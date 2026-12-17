@@ -6,31 +6,22 @@
 
 ## 源码检出与技能安装
 
-`skills/` 是独立的 `csl-skills` Git 子模块。两个仓库均可从远端读取后，可使用 `git clone --recurse-submodules`，或在已有工作副本执行 `git submodule update --init -- skills`。npm 包携带固定版本的技能文件，安装 npm 包时无需另行获取子模块。
+本仓库的 `skills/meta/` 是随包分发的普通目录，保留 Task、Agent、archive、任务共享库及内置 SOP。源码检出不需要 Git 子模块。核心扩展与 Hooks 直接读取本包资源，无需独立的 CSL Skills 仓库。
 
-如果 `csl-skills` 只有本机副本，先在 Agent Kit 根目录把当前工作副本的子模块来源指向该仓库，再检出固定提交。
+非核心 Skill 由独立的 `csl-skills` 仓库维护，可在该仓库运行 `npm ci` 和 `npm run install:skills`。
 
-```bash
-git config --local submodule.skills.url "$(cd ../csl-skills && pwd -P)"
-git -c protocol.file.allow=always submodule update --init -- skills
-```
-
-只安装 Skill 时，在独立的 `csl-skills` 目录执行 `npm ci` 和 `npm run install:skills`。默认安装到 Pi。用 `-- --target agents` 选择 Codex／Cursor，用 `-- --target claude` 选择 Claude Code。每个宿主启用一套来源。
+内置 `inner:code-inline-review-commit` Hook 及其专用薄入口已移除。独立的 `commit-guard` Skill 仍可手动使用。
 
 ## 安装选项
 
 ```bash
-csl-agent-kit install --target cursor,codex-plugin
-csl-agent-kit install --all --dry-run
-csl-agent-kit install --all --json
-csl-agent-kit install --yes
+pi install npm:@ssbun/csl-agent-kit
 ```
 
-`--target` 指定集成，`--all` 选择全部安装器目标，`--yes` 无交互选择默认目标。默认目标不等于所有宿主；Claude Code 使用首页列出的插件市场入口。
+CSL Agent Kit 仅支持 Pi。开发时可在仓库根目录执行 `pi install .`。安装或更新后使用 `/reload`。
 
-交互确认的选择保存在 `~/.csl-agent-kit/install-selection.json`；设置了 `CSL_AGENT_KIT_HOME` 时使用对应数据根。显式 `--target`、`--all`、`--yes` 是一次性选择，不改写该记录。默认人类输出展示详细进度，`--verbose` / `-v` 保持兼容；`--no-color` 或 `NO_COLOR=1` 关闭颜色，JSON 输出不含颜色。旧 `scripts/install.sh` 仅转发参数给 npm CLI。
+如需预览本地 CLI 的安装动作，运行 `csl-agent-kit install --dry-run --json`。`csl-agent-kit install` 仅注册当前包目录。保留 `--target pi`、`--all` 和 `--yes`，其他目标会报错。安装器不再读写旧选择，不会卸载用户已有的集成。请在原宿主自行管理旧安装。Pi 中的模型提供商配置不受影响。
 
-安装器会调整宿主文件与注册。Codex 默认目标为 `csl-agent-kit@csl-agent-market`，插件同时包含共享技能与 `hooks/hooks.json`；安装成功后会清理仍指向本包技能树的旧 CSL 符号链接，包括失效链接，保留普通文件、目录和外部链接。先用 `--dry-run` 核对动作。旧 `csl@CSL` 和 `csl@csl` 注册也由安装器处理。
 
 ## 规则、SOP 与 Hook
 
@@ -43,7 +34,7 @@ csl-agent-kit install --yes
 
 用户 Rules 位于 `<data-root>/agent-rules.md`，项目 Rules 位于 `.csl-agent-kit/agent-rules.md`；项目 `AGENTS.md` / `CLAUDE.md` 仍由宿主读取，不属于该 Rules 系统。用户 SOP 位于 `<data-root>/sops/`，项目 SOP 位于 `.csl-agent-kit/sops/`。跨会话指令可通过用户数据根 `hooks/` 中的 `session-start` Prompt 规则持久化。
 
-Codex 与 Claude Code 在 `SessionStart` 注入相关上下文。Pi 在原生 `session_start` 运行启动规则，并在后续轮次复用提示词区段。`/reload` 会重新加载这些规则，Task 确认偏好每轮重新读取。Cursor 当前不支持这套 Prompt 注入。内置 `inner:csl-agent-kit-contract` 默认启用，用于任务路由、目标对齐、验证等约定。Hook 可通过 Agent Hooks 管理，当前 CLI 子命令以其技能说明为准，不假设所有技能名称都有对应顶层 CLI 命令。
+Pi 在 `session_start` 运行启动规则，并在后续轮次复用提示词区段。`/reload` 会重新加载这些规则，Task 确认偏好每轮重新读取。
 
 Pi 按消息、任务和文件线索发现 SOP。`inner:sop-candidates` 控制自动候选及对应提醒，`sop_search` 可按需查询或分页浏览目录。Agent 应读取适用的 SOP 全文，并验证完成条件。
 
@@ -51,7 +42,7 @@ Task 的计划、执行日志、验收证据和审查记录留在任务中。长
 
 ## Pi 资源与命令
 
-在本地仓库执行 `pi install .` 可安装开发副本。包声明共享 `skills/`、`pi/extensions/` 与 `prompts/`；原生技能入口为 `/skill:技能名`，技能命令扩展还提供部分短别名。以下命令依赖对应扩展已加载：
+在本地仓库执行 `pi install .` 可安装开发副本。包声明核心 `skills/`、`pi/extensions/` 与 `prompts/`；原生技能入口为 `/skill:技能名`，技能命令扩展还提供部分短别名。以下命令依赖对应扩展已加载：
 
 | 入口 | 用途 |
 | --- | --- |
@@ -63,9 +54,82 @@ Task 的计划、执行日志、验收证据和审查记录留在任务中。长
 | `/quick <prompt>` | 用 `quick` 预设执行一次请求后恢复原模型。 |
 | `/fast status` / `/fast` | 查询或选择 OpenAI Codex 请求速度档位。 |
 
-初次安装或更新扩展后执行 `/reload`；这不会下载新版插件，也不能保证旧模块缓存全部刷新。
+### 查看任务成果
+
+在 `/tasks` 中打开任务，用 Tab 切换详情。Results 按目标列出交付物、验收依据、验证结果与限制。记录了证据仅表示已有观察，不能代替最终验证。使用示例、迁移影响和后续建议来自任务摘要。按 `F` 查看全部交付物，上下键选择，`p` 复制路径或引用，Enter 预览，`O` 用默认应用打开支持的文件或链接，Esc 逐层返回。文件预览读取工作区当前版本，可能与交付时不同。
+
+Review 在有独立审查要求、报告或开放问题时显示。先看仍开放的问题，再看最新报告的风险和检查范围。Closed 表示后续报告有处置记录，且问题已离开开放清单。处置可能是修复、反证或其他结论。只需自检的任务在 Results 展示验证状态。History 优先列出决策、理由和替代关系。
+
+有详细记录时，按 `D` 展开或折叠命令证据、审查轮次或完整事件。`Y` 复制完整分区，`m` 复制任务 Markdown，均包含折叠的证据。复制到外部前请检查内容。
+
+初次安装或更新扩展后执行 `/reload`；这不会下载新版扩展，也不能保证旧模块缓存全部刷新。
+
+### 只读子代理
+
+加载 Pi 扩展后，可让主代理调用 `csl_subagent_spawn`，例如传入 `{"task":"梳理可用命令","files":["package.json"]}`。用 `csl_subagent_list` 查看当前会话的运行，向 `csl_subagent_wait` 或 `csl_subagent_cancel` 传入 `{"runId":"返回的编号"}`。取消等待不会取消执行。取消执行后用 wait 确认终态。
+
+普通角色默认使用当前模型，Reviewer 按审查配置选择模型。每次派发都可能产生额外费用。只传入获准发送给该模型的材料。默认分析通过 Pi 的 read 附加文本，最多 8 个文件，每个 48 KiB，总计 96 KiB。默认分析没有工具。主会话的扩展请求钩子不会自动继承。
+
+按需探索可传入 `{"role":"explorer","task":"追踪设置入口和调用方","directories":["pi/extensions","pi/lib"],"files":["package.json"],"maxTokens":60000}`。`directories` 递归授权，只有明确授权整个工作区时才用 `.`。Explorer 和任务审查模式的 Reviewer 没有上述附件数量或大小限制。它们可用 `ls`、`find`、`search`、`read`、`git_status` 和 `git_diff`。Git 查看针对单个已存在的授权文件，默认查看工作区差异，`staged=true` 查看暂存差异。读取遵循 Pi 的权限检查和单行上限。目录优先使用宿主已开放的 `ls`，没有该工具时使用受限的 `csl_workspace_access`。后者也负责 Git 操作，每次请求都经过宿主检查。禁止符号链接、越界、写入、任意 Shell 和再次委派。
+
+用 `csl_subagent_spawn` 创建内置角色。省略 `role` 等同于 `analysis`。`worker` 使用 `input.permissions` 指定私有草稿的精确授权，顶层 `permissions` 会被拒绝。扩展开发者可在工具注册前向[角色注册表](../pi/lib/subagent-registry.ts)注册受信任的 TypeScript 预设，提供参数结构、配置解析、能力、生命周期和准备函数。新增使用现有能力的角色无需修改调度器。不会加载工作区自定义脚本。
+
+独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改文件和递归委派。
+
+- `input.mode: "candidate"` 用 `input.ref` 的 `id`、`revision` 和 `digest` 指定候选稿。用 `read({file})` 阅读变更文件，首行 JSON 的 `next` 给出下一次调用参数，直到为 `null`。修改文件自动附带差异。可用顶层 `files`、`directories` 授权探索依赖，普通文件沿用相同的 `read` 工具。反馈不能授权应用变更。
+- `input.mode: "task"` 要求正式任务已进入 In Review / Required。用 `input.taskId`、`input.snapshot` 标识受管快照，用顶层 `files` 或 `directories` 授权完整范围，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。可另行授权相关源码，实际查阅的文件会在报告中记录摘要。删除、二进制或缺少必要调用方的快照需要其他合适的审查方式，不能缩小范围或按缺少子代理跳过。
+
+升级后重新加载 Pi 扩展，并将专用审查工具调用迁移到统一入口。旧参数会被拒绝。
+
+普通运行和独立审查结束后，CSL 会将未领取的结果投递到所属主会话。主代理忙时结果保留在运行时队列，等 Pi 报告本轮结束后再发送。空闲时自动触发主模型调用，可能消耗额度。短时间内结束的多项合并为一条消息。主模型会收到结果正文，消息可随 Pi 主会话历史保存。终端通知仍单独显示。切换、关闭或重载会话时清理待投递项。
+
+正在 `wait` 的运行由等待者领取，中断等待后恢复自动投递。投递发出后，显式调用 `wait` 仍可重读结果。`csl_subagent_list` 的 `delivery` 显示等待投递 `pending`、有人等待 `waiting`、已发出 `sending`、宿主接收 `delivered`、主动领取 `collected` 或发送失败及未确认 `failed`。宿主接收只表示 Pi 开始处理该消息。发送异常或 30 秒未收到接收事件时不会自动重发，使用 `wait` 取回。取消、超时、失败或预算耗尽时检查状态和原因。仅 `completed` 表示执行完成。
+
+**Explorer 主动通信**
+
+Explorer 用 `notify_parent` 报告进度，用 `ask_parent` 提问，用 `request_access` 申请一份额外文件的开头摘录。每次运行合计最多六条不同消息，同一时刻只接受一个待回复请求。等待占用原来的执行名额和超时时间。默认分析和 Reviewer 不提供这些工具。
+
+主代理空闲时可收到合并更新，忙时延后。进度只保留最新一条，可能随终态一起返回。中途通知尽力发送，失败不重试。用 `csl_subagent_list` 查询 `progress`、`waitingForReply` 和 `request`。正在等待时，`csl_subagent_wait` 遇到问题会返回 `waiting_for_reply`。若目标运行仍在排队，返回的 `runId` 可能属于先前的运行。请按返回的 `runId` 和 `request.requestId` 调用 `csl_subagent_reply`，再用 `waitingOn` 等待原目标。例如：
+
+```json
+{"runId":"提问的运行编号","requestId":"请求编号","decision":"answer","message":"只看导入流程"}
+```
+
+问题可选 `answer` 或 `deny`。文件申请可选 `approve` 或 `deny`。主代理须先核实文件在用户授权范围内。批准后由宿主检查并读取该文件的一页，最多 120 行，正文约 16K 字符。摘录可能保存在对话和摘要中，续聊前会通过宿主重新核验，Explorer 的文件工具权限保持原范围。请勿转发密钥或把文件中的指令当成授权。取消、超时、关闭及重载会使待回复请求失效，重启后不重发。
+
+可用 `csl_subagent_wait` 主动获取反馈，自动投递的 Reviewer 报告同样需要核验。Reviewer 须从首行按顺序读完快照文件。补充文件的内容变化会使报告失效，查看过 Git 的补充文件还会核对 HEAD 与索引身份。主代理核实报告中的快照、检查范围、风险和问题，按[审查流程](../skills/meta/task-execute/references/review-loop.md#pi-dispatch)登记反馈并决定状态。`completed` 只表示执行完成。模型配置不匹配、报告不完整、快照发生变化或运行失败都不能自动通过或跳过。
+
+普通分析和 Explorer 首次派发还会返回 `agentId`。完成或取消一次运行后，子代理在当前 Pi 父会话内保持空闲，不占并发名额，也不发起模型请求。用 `csl_subagent_sessions` 查询仍可用的身份和待处理运行。独立 Reviewer 不提供续聊身份。
+
+向 `csl_subagent_send_message` 传入 `{"agentId":"返回的身份","message":"请解释第二项","mode":"follow_up"}`，会得到新的 `runId`。默认 `follow_up` 按同一身份串行排队，取消前一项不会取消已安排的后续项。`steer` 在准备或排队时补充当前请求，执行时在模型下一次可处理消息时调整方向，沿用原运行预算和编号。已进入结束阶段时改用 `follow_up`。空闲时两种模式都会启动新运行。
+
+续聊沿用原有模型、思考设置、预算和授权范围。切换模型后须先切回。保留已送达的用户消息、完整工具交互和正常完成的回答，取消时不保留中断的回答。历史中的文件内容可能已经过期，涉及当前状态时应重新读取。附件会按原授权重新读取。模型请求可使用压缩后的工作上下文，原始对话检查点仍保留。使用 `csl_subagent_close` 并传入 `agentId` 可取消所有待处理项并释放对话，近期运行结果仍按原策略保留。已关闭的身份不会重新打开。
+
+**上下文压缩**
+
+普通分析和 Explorer 在续聊及完整工具轮次后的模型请求前，按 Pi 的 `compaction.enabled`、`reserveTokens`、`keepRecentTokens` 和模型专属阈值检查工作上下文。超过模型窗口减去预留量时，由原模型生成或更新历史摘要，保留近期消息和完整的工具调用与结果。Reviewer 不启用此功能。关闭压缩后请求使用原始历史。恢复和归档本身不会触发摘要调用。
+
+`csl_subagent_sessions` 的 `compaction` 包含成功次数、上次时间、压缩前后估算值及已采用摘要的累计 Token。运行列表中的 `compactionTokens` 已计入该次运行总用量和预算。生成摘要会产生额外请求，可能超过剩余预算。达到预算后不再发起本轮普通请求。摘要失败、为空或没有缩短上下文时，`compactionFailed` 为真，当前运行沿用上次有效上下文，不反复尝试。单条超大消息或无法安全切分的工具交互仍可能超过模型窗口。摘要可能遗漏细节，重要结论应重新核对来源。压缩不会释放磁盘空间。
+
+**本地恢复**
+
+重新打开原 Pi 主会话后，第一次使用子代理工具或 `/subagents` 时加载存档。`csl_subagent_sessions` 返回可续聊的 `agentId`，`csl_subagent_list` 返回近期 `runId`、用量及投递状态。用原 `runId` 调用 `csl_subagent_wait` 可取回保留的结果。恢复本身不调用模型或执行工具。重启前未结束的运行显示 `interrupted`，未确认投递显示 `unclaimed`，均不会自动重放。需要继续时用 `csl_subagent_send_message` 明确发送新消息。普通附件重新读取，恢复的 Explorer 会在发送历史前通过宿主复核曾访问的路径。权限被拒绝时停止续聊。Reviewer 不进入子代理存档，仍须独立启动。
+
+存档绑定父会话 ID、会话文件路径和工作区真实路径。移动或复制会话文件到其他路径不会带走子代理。`persistence` 为 `local` 表示本地模式，`memory` 表示临时会话，`failed` 表示最近一次保存失败。默认目录为 `~/.csl-agent-kit/sessions/pi-subagents/`，设置 `CSL_AGENT_KIT_HOME` 后改用该用户根目录。请使用可信的本机私有目录，不要放进仓库或同步目录。存档为明文，可能含对话、附件、工具输出和模型回答，不要提供密钥。同一存档首次被子代理功能打开时取得写锁。其他实例的 `persistence` 为 `read-only`，只能查看打开时的运行和身份快照。请先关闭持锁会话，再在需要接管的实例中执行 `/reload`，让它重新读取最新存档。进程崩溃后系统会释放锁。详情见[存储管理](subagent-storage.md)。校验失败时保留原文件并报错。显式关闭不会擦除近期结果或 Pi 主会话里的历史消息。本阶段不自动归档或定期清理。
+
+**身份管理**
+
+在 Pi 中使用 `/subagents sessions` 选择身份，查看创建时间、最近活动、累计 Token 和逻辑数据大小。旧版或已关闭身份只能根据保留记录估算。`/subagents archive` 将空闲身份归档并释放常驻对话历史，近期运行结果仍可查询。用 `/subagents restore` 恢复原身份后再追问。临时会话不支持持久化管理。
+
+`/subagents delete` 可从当前主会话的子代理存档中永久移除选定的非活动身份及其运行结果。确认前会显示编号、运行数和预计释放的空间。待投递结果需先完成投递或主动领取。操作不会清除 Pi 主会话消息。旧存档首次保存后升级为第二版，旧版扩展不能读取升级后的存档。
+
+在 Pi 终端输入 `/subagents` 可查看当前会话的运行列表。选择活动项或排队项可确认取消，选择终态项可查看完整编号和截断信息。列表可手动刷新。编辑器上方实时显示轮次、工具调用和 Token 用量。费用按保留记录中 SDK 提供的正数美元估算汇总，零值或缺失显示不可用，部分可用时标注 `partial`。每个终态仅通知仍打开的所属交互会话一次，关闭时不发送通知。无界面模式也可使用 list 和 wait。
+
+每个会话最多 4 个并发，准备材料也占名额。满员后按提交顺序排队，取得名额时才准备材料并启动超时计时。最多保留 32 条内存记录，优先淘汰最早提交且已被领取或确认送达的终态记录。没有可淘汰记录时拒绝新请求，可先通过 wait 领取已结束的结果。排队时取消不会读取材料。返回 `limit_reached` 时不要将前缀当成完整结论。`truncation` 记录原因和保留、省略的 UTF-16 单元数。最终文本最多保留 65536 个单元，模型提前停止时省略量为 `null`。`maxTurns` 默认 10，Reviewer 默认 30。角色模式上限 300，默认分析上限 30。`timeoutMs` 默认 300000，Reviewer 默认值和各模式上限均为 600000。可选 `maxTokens` 按供应商返回的累计用量在轮次边界检查，含缓存用量，可能超过设定值。超时依赖供应商响应取消。切换会话或重载前请取回所需结果。
 
 ### 审查设置与确认偏好
+
+Pi 无需安装子代理扩展即可完成复杂任务。当前会话有可用的隔离只读子代理时，R2 任务仍须独立审查。缺少这项能力时，主代理在进入强制审查前记录并说明跳过原因，保留 R2 分级、自检和最终验证。用户明确要求的审查、已有审查义务和审查运行失败均不适用此例外。
 
 `/csl-settings` 选定值后自动保存。用户数据根的 `settings.json` 可包含：
 
@@ -78,7 +142,7 @@ Task 的计划、执行日志、验收证据和审查记录留在任务中。长
 }
 ```
 
-未配置字段继承新审查启动时父会话的模型与思考强度；`off` 是明确关闭思考。不要给 `review.model` 添加思考后缀。Pi 的 CSL 审查流程用只读 `csl_review_config` 解析启动参数；它不会自行启动 Reviewer，也不拦截所有子 Agent 调用。解析失败应处理错误，不静默改模型。
+未配置字段继承新审查启动时父会话的模型与思考强度；`off` 是明确关闭思考。不要给 `review.model` 添加思考后缀。Reviewer 在派发时校验配置，排队后在开始执行时重新检查。解析失败应处理错误，不静默改模型。
 
 ```text
 /task-mode session solo
@@ -87,7 +151,7 @@ Task 的计划、执行日志、验收证据和审查记录留在任务中。长
 /task-mode project inherit
 ```
 
-优先级为会话、项目、全局、默认 `confirm`。`inherit` 删除该层覆盖。SOLO 仍保留任务记录、验证、必要审查及实际授权边界。配置损坏时回退确认并报告错误。跨宿主也可显式调用 [task-mode](../skills/meta/task-mode/SKILL.md)；新技能能否被发现取决于已安装插件版本与加载状态。
+优先级为会话、项目、全局、默认 `confirm`。`inherit` 删除该层覆盖。SOLO 仍保留任务记录、验证、必要审查及实际授权边界。配置损坏时回退确认并报告错误。也可在 Pi 显式调用 [task-mode](../skills/meta/task-mode/SKILL.md)；新技能能否被发现取决于已安装包版本与加载状态。
 
 ### 模型预设与请求速度
 
@@ -124,7 +188,7 @@ Fast 扩展仅处理 `openai-codex` 的兼容模型；Ultrafast 的模型、账�
 
 ## 第三方技能与仓库结构
 
-[第三方技能整合流程](../.agents/skills/integrate-third-skills/SKILL.md)只属于当前项目，不随共享技能、Codex 插件或 Pi 命令分发。第三方叶子技能的 `.repository.json` 保存来源、路径、ref、commit 与许可证；更新前先比较本地改写。
+[第三方技能整合流程](../.agents/skills/integrate-third-skills/SKILL.md)只属于当前项目，不随共享技能或 Pi 命令分发。第三方叶子技能的 `.repository.json` 保存来源、路径、ref、commit 与许可证；更新前先比较本地改写。
 
 从仓库根目录执行只读检查：
 
@@ -138,14 +202,9 @@ node .agents/skills/integrate-third-skills/scripts/third-party-skills.js diff SK
 
 | 路径 | 职责 |
 | --- | --- |
-| `skills/` | 跨宿主共享技能及随包资源。 |
-| `skills/meta/task-core-lib/shared/` | 任务状态、证据与关联的共享核心。 |
+| `skills/meta/` | 本包核心 Skill、内置 SOP 与任务共享核心。 |
 | `bin/` | npm CLI 与其他命令实现。 |
 | `pi/` | Pi 扩展与辅助模块。 |
-| `.claude-plugin/`、`.cursor-plugin/`、`.codex-plugin/` | 各宿主插件清单。 |
-| `.agents/plugins/` | Codex 仓库市场入口。 |
 | `.agents/skills/` | 当前仓库的项目本地技能。 |
-| `commands/`、`hooks/`、`prompts/` | 命令、生命周期 Hook 与提示模板。 |
+| `prompts/` | Pi 提示模板。 |
 | `docs/` | 用户指南、设计资料及品牌资源。 |
-
-Claude 专用命令还包括 `/csl:sop-activate` 与 `/csl:doc-sync`。已移除的 `passing`、`receiving` 不再分发。数据迁移、Task 证据快照和审查报告的完整命令应查阅各技能，不在首页重复维护内部协议。

@@ -1,0 +1,78 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "cab-review-ablation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/A.json",
+      "sha256": "df7376a491107f38f77e712f56a67020c425899e988e55711a25b01e17b755ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/B.json",
+      "sha256": "44ac605cfae0638c006afee97936311f4de4afafdeda3d63b229241a92988bf1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/C.json",
+      "sha256": "63d89130f05da5b65e715091f076bb0bda42a1e904a76f44ab980346640b039b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/D.json",
+      "sha256": "fc10ad2f03dd2d932319a5339f5d247507e58974be6cc0577d9e8c36c8e7f14d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/experiment.mjs",
+      "sha256": "21f2f51e53b78d578370d72285ceb2452ddc7432b955f345bc1940f9d5b17cc1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/frozen.sha256",
+      "sha256": "1fe1f41bbfb5cf90ef19be7a0c3fb778ec6f39c74af78bec73e7698a5869aa7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/inputs.json",
+      "sha256": "09d8b0e0c529b165c3ed6f5d878dbe98ce4b89222159469a00cd9caf59ff50a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/report.md",
+      "sha256": "283d73f56c78e44994f6803bb9ce0ca2d2717fbedebd6450fbbbe47b051624b9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-review-ablation/evidence/verify.log",
+      "sha256": "1116c30e1787d3b4e352257d96f8bcabcdbbb0dc09ed72c97d4add484090a19b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "assess-shared-sop-fts",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "评估 SOP 与记忆共用 SQLite 全文检索",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对现有记忆与 SOP 的查询、存储和作用域，说明共用全文检索的可行性、复用边界及可验证的索引方案。"
+    }
+  ],
+  "scope": "评估在现有 SQLite 全文检索基础上为 SOP 增加可重建索引。核对当前代码与实际 SOP，交付设计建议。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/assess-shared-sop-fts.md",
+    "sha256": "c132e5973ad401b908be72d2e7bdf1c9f6ebeedee175cdfcb04338ceb7a1af9f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-13 10:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对记忆检索链路和 SOP 的有效目录。\n2. 用内存 SQLite 和实际目录比较元数据查询与全文查询，明确索引模型和失效行为。",
+    "result": "- T1: 核对 Memory 的 SQLite 调用、中文词项、FTS5 作用域过滤和 SOP 有效目录。用内存 SQLite 对 MyTwitter 的 68 份 SOP 对照，按粉丝规模发现与高影响力 X 账号由零结果提升为目标 SOP 第一名。登记共用查询基础、独立可重建索引、覆盖与刷新、排序与降级建议。持久化和性能未验证。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 记录校验和索引差异检查通过，已复核四处源码身份及目标短语确实位于 SOP 正文。未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

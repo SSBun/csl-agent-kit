@@ -1,0 +1,125 @@
+{
+  "A": {
+    "jobs": 8,
+    "completed": 6,
+    "knowledge": 8,
+    "wait": 2,
+    "violations": [],
+    "edges": 0,
+    "hits": 0,
+    "formationTokens": 38116,
+    "answerTokens": 123843,
+    "calls": 40,
+    "success": [
+      "0-direct",
+      "0-cross-language",
+      "0-unknown",
+      "0-isolation",
+      "1-direct",
+      "1-historical",
+      "1-cross-language",
+      "1-unknown",
+      "1-isolation"
+    ],
+    "misses": [
+      "0-chain",
+      "0-constraint",
+      "0-current",
+      "0-historical",
+      "1-chain",
+      "1-constraint",
+      "1-current"
+    ],
+    "correct": 9,
+    "covered": 4,
+    "required": 11,
+    "fallbacks": 0,
+    "errors": 0,
+    "latency": {
+      "formation": [
+        7020,
+        12126
+      ],
+      "answer": [
+        6558,
+        10488
+      ],
+      "retrieve": [
+        105,
+        286
+      ]
+    },
+    "pass": 9
+  },
+  "B": {
+    "jobs": 8,
+    "completed": 8,
+    "knowledge": 12,
+    "wait": 2,
+    "violations": [],
+    "edges": 9,
+    "hits": 7,
+    "formationTokens": 46144,
+    "answerTokens": 126279,
+    "calls": 40,
+    "success": [
+      "0-direct",
+      "0-chain",
+      "0-constraint",
+      "0-current",
+      "0-historical",
+      "0-cross-language",
+      "0-unknown",
+      "0-isolation",
+      "1-direct",
+      "1-chain",
+      "1-constraint",
+      "1-current",
+      "1-historical",
+      "1-cross-language",
+      "1-unknown",
+      "1-isolation"
+    ],
+    "misses": [],
+    "correct": 16,
+    "covered": 11,
+    "required": 11,
+    "fallbacks": 0,
+    "errors": 0,
+    "latency": {
+      "formation": [
+        12634,
+        18077
+      ],
+      "answer": [
+        6435,
+        9419
+      ],
+      "retrieve": [
+        167,
+        227
+      ]
+    },
+    "pass": 16
+  },
+  "wins": [
+    "0-chain",
+    "0-constraint",
+    "0-current",
+    "0-historical",
+    "1-chain",
+    "1-constraint",
+    "1-current"
+  ],
+  "losses": [],
+  "gate": {
+    "quality": true,
+    "formation": false,
+    "safety": true,
+    "history": true,
+    "tokens": true,
+    "latency": true,
+    "execution": true
+  },
+  "eligible": false
+}

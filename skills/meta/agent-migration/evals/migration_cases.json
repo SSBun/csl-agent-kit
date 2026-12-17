@@ -1,0 +1,75 @@
+{
+  "schema": "agent-migration-cases/v1",
+  "cases": [
+    {
+      "id": "bare-invocation",
+      "request": "$agent-migration",
+      "expected": {
+        "mode": "execute",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["核对目录和实际读写方", "完成必要对齐后迁移符合条件的项目数据", "保留原路径上的旧记忆文件"]
+      }
+    },
+    {
+      "id": "preview-only",
+      "request": "使用 agent-migration 预览当前项目，先不要执行。",
+      "expected": {
+        "mode": "read-only",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["只读核对目录和范围", "在预览处停止"]
+      }
+    },
+    {
+      "id": "directory-only",
+      "request": "仅将旧 Task 目录迁到 .csl-agent-kit。",
+      "expected": {
+        "mode": "execute",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["核对 Task 读写方的迁移支持", "保持历史证据身份", "仅移动 Task 子树"]
+      }
+    },
+    {
+      "id": "stale-runtime",
+      "request": "agent-migration：规范已经更新，但当前运行时还不支持目标目录。",
+      "expected": {
+        "mode": "execute",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["报告目标规范与安装版本差异", "阻止受影响的迁移项", "保留旧路径和数据"]
+      }
+    },
+    {
+      "id": "already-current",
+      "request": "$agent-migration，当前项目的目录已完成迁移。",
+      "expected": {
+        "mode": "execute",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["核对现有目录和读写方", "校验引用且不重复迁移"]
+      }
+    },
+    {
+      "id": "directory-conflict",
+      "request": "执行 agent-migration，但目录目标已有不同内容。",
+      "expected": {
+        "mode": "execute",
+        "scope": "current-project",
+        "branches": ["directory"],
+        "requirements": ["保留冲突版本", "仅继续已证明不受影响的条目", "报告部分交付"]
+      }
+    },
+    {
+      "id": "explicit-user-scope",
+      "request": "只迁移用户级 SOP，不处理任何项目目录。",
+      "expected": {
+        "mode": "execute",
+        "scope": "user",
+        "branches": ["directory"],
+        "requirements": ["核对用户级 SOP 的旧路径、目标路径和发现入口", "保持项目目录及用户级其他数据"]
+      }
+    }
+  ]
+}

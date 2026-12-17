@@ -1,0 +1,259 @@
+{
+  "schema": "task/v2",
+  "id": "hard-review",
+  "title": "复杂单模型审查对照",
+  "version": 16,
+  "updatedAt": "2026-12-16T17:20:56.627Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T16:40:58.446Z",
+  "scope": "新合成项目，GPT-6.3、Flash、Luna 分别评估",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "行为验证、真实并发、正确性与时间、推荐"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "构造并验证任务"
+    },
+    {
+      "id": "collect",
+      "description": "盲评与并行实验"
+    },
+    {
+      "id": "score",
+      "description": "核验结果和推荐"
+    }
+  ],
+  "startedAt": "2026-12-16T16:40:58.514Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-16T16:40:58.628Z",
+      "result": "四个项目16配置共21个变化槽位，有限输入穷举，模型无真值。",
+      "finishedAt": "2026-12-16T16:42:28.220Z"
+    },
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T16:42:28.330Z",
+      "result": "两批216项，315次请求，单模型独立执行",
+      "finishedAt": "2026-12-16T17:18:13.070Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T17:18:13.183Z",
+      "result": "首批及追加批穷举评分，核对315个会话。",
+      "finishedAt": "2026-12-16T17:18:59.443Z"
+    }
+  },
+  "results": {
+    "bench": "6个项目24配置，单模型方法对比，Astra两个真实错误。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "f0",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f1",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/protocol.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f2",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f3",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f4",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/score.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f5",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f6",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f7",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f8",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f9",
+      "path": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.csv",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "默认一次契约追踪，可验证时试组合提示加重放。仅合成任务。",
+  "review": {
+    "grade": "R2",
+    "reason": "实际模型比较与行为判定",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs",
+        "sha256": "88d4e41e1dacd57c1343c6346faaa9075d3f4ccfd631832c6013a7a05557bc4a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/cases.mjs",
+        "sha256": "9223ab0fde3990d224331ed1132d01458b1f09596944a6c3cd549920b63596df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/cases.mjs",
+        "sha256": "979841bd6ebcdfc009c4375ba2cd13ab00ce10cd1343418e2204420c6f5c8625",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/scores.csv",
+        "sha256": "5858b41fdb00e3d9ecd98613bd06adf211529140c3896c73c8b7d0f4987442d2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.csv",
+        "sha256": "1944a4d73afa8a19bb377eb5028d93bc971b5f8e8ef4306bf2670f94c3e6c66f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.mjs",
+        "sha256": "bbefd71be6dee070ea8e9a342e3a618d41d96b00bc03943edc5c70ed66c9cd31",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/protocol.md",
+        "sha256": "165ac6b6ef811684b3e14f7319caae3c2e3e448e41dc6ffbfee38cdd7cf2090c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+        "sha256": "78fbc65f62ab0d8a8ec292104516555f6de2efba6d6498cd2f155fe7d5023db3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/score.mjs",
+        "sha256": "1234aa1e9248c04694c6947042a746430a135931cdd3dc5cf8929a8e386fd300",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/scores.csv",
+        "sha256": "378718f0117652fe6a67b4e46500de000ae1d389c4d2201496393a4baa856813",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "310f48b5936a4402d11a813219da3bfec56a2dd32896d13a378dac57a12fdc0f",
+    "snapshot": "snapshot:hard-review:310f48b5936a4402d11a813219da3bfec56a2dd32896d13a378dac57a12fdc0f",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-AB.json",
+        "sha256": "cec19aa0ac1b83ebdaf48552b7bcf48a509e1567cd76627eef1f82d813c77400"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/astra-316952b5-C.json",
+        "sha256": "ba1d772dd64bfdf7f076d24edfedbbe0dc3c77a5e5f77093df200560ce3ccf57"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/score.mjs",
+        "sha256": "43d5def064c7584e7e6cfbe87f5f10c42926df82d4d3045871a6b0d35c14ea73"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/bench.mjs",
+        "sha256": "88d4e41e1dacd57c1343c6346faaa9075d3f4ccfd631832c6013a7a05557bc4a"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/flash-29aab556-AB.json",
+        "sha256": "c9294a00206223dca8c99e9d1210d948d3d78503693dfa0b6ca6996dc058728f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/flash-923275cf-AB.json",
+        "sha256": "df1666bd3548bae98caf3e218ca777789ed3fced4c2b2372635db998e82cd3a5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-A.json",
+        "sha256": "579ceba0c1550e840711f485fc2f6b14b9035c48498a37d9eccfa0e1d4fa29ad"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T17:20:55.198Z",
+      "kind": "review",
+      "text": "核实独立静态审查，无阻塞。非生产链路，未实施配置。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "f9d96ad0-495c-49f5-b00d-a2cc919643c0",
+      "snapshot": "snapshot:hard-review:310f48b5936a4402d11a813219da3bfec56a2dd32896d13a378dac57a12fdc0f",
+      "outcome": "no blocking findings",
+      "archiveHash": "6c6c8d4ddf235fcc416258e2c40be172e3d49541fa17e54f68e6150ab3a11306"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "两批评分核对，216个记录、315独立会话、432行成绩。重新执行n=6与84、86。",
+    "at": "2026-12-16T17:20:55.904Z"
+  },
+  "completedAt": "2026-12-16T17:20:56.627Z"
+}

@@ -2,7 +2,7 @@
 
 存储位置以[统一存储规范](../storage.md)为准。本文项目路径已更新为目标布局；当前实现的读写与发现能力须单独核验，旧项目由 `agent-migration` 显式迁移，不能因 RFC 更新宣称运行时已切换。
 
-- 状态：Accepted
+- 状态：历史设计，跨宿主方案已撤销。当前只支持 Pi，实际能力见[配置指南](../guide.md)与 [Pi Hook 运行时](../../skills/meta/agent-hooks/scripts/lib/runtime.js)。
 - 日期：2026-07-22
 - 优先宿主：Codex、Claude Code、Pi
 - V1 不支持：Cursor、Windows

@@ -1,0 +1,54 @@
+{
+  "schema": "task/v2",
+  "id": "align-task-state-transitions",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一任务系统状态转换与暂停语义",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务运行时、CLI和Agent指引一致遵循已展示图中的七个状态、允许转换及适用门禁。"
+    },
+    {
+      "id": "t2",
+      "description": "主动暂停使用Paused并保存恢复信息；恢复、阻断、取消和完成遵循图示含义，不将Pending或停止执行当作暂停。"
+    },
+    {
+      "id": "t3",
+      "description": "保留按名称定位、既有任务记录及审查验证义务；完成相应检查并明确实际加载和验证范围。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/align-task-state-transitions.md",
+    "sha256": "e40815b0d032e5106aece8db126cba6fa368117e79cb8dfe307849d51e1224c8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-13 12:02)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/align-task-state-transitions/reviews/round-01.md",
+        "hash": "637c9435082c074d2fbdfcba8342cec50b268a4ab2a03e7028e75753198a868a",
+        "snapshot": "artifacts/align-task-state-transitions/evidence/62d500c04a5347b056aba4243d75f94776be08aa8ffa080b16df96157b8ce90b.json",
+        "digest": "62d500c04a5347b056aba4243d75f94776be08aa8ffa080b16df96157b8ce90b",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 对照图示与运行时、CLI、任务技能、全局注入提示，定位语义及入口不一致。\n2. 补充共享状态规范，统一暂停意图、原任务状态维护及回读要求；命令别名复用 pause，不改变七状态转换图。\n3. 验证全部允许/拒绝转换、暂停摘要和门禁保留、名称入口及实际 Hook 输出；不运行单元测试或项目测试套件。\n4. 完成当前内容自检、独立只读审查和最终验证，记录实际加载范围与未验证项。",
+    "result": "- T1: 共享规范与当前运行时21条异状态转换逐项一致；三个任务族引用同一状态规范，原图示转换不变。见验证记录。\n- T2: 新增停止请求分支、暂停意图与回读要求；suspend/stash复用pause并验证八项摘要；临时CLI核对暂停/恢复/阻断/取消/完成边界及失败无写入。\n- T3: 按名称暂停回读及Required保留/旧验证清除已核对；三个宿主真实Hook脚本返回新语义，无diagnostics。未验证所有旧会话实际模型输入、真实Agent回放或多机加载，未迁移历史。\n- Review gate: Passed — fresh只读Reviewer 0deb226d-7b45-4ff1-9ad5-998c809f4cda 无确认finding或Target阻断风险；完整反馈已保存为Review Reports round-01，当前快照与任务指纹已复核。",
+    "verification": "- Passed: 最终13文件快照及round-01报告校验通过，审查无确认finding或Target阻断风险；核心/CLI语法与diff check通过，自评及已记录静态21转换、CLI和Hook输出证据仍适用。未跑测试套件或真实Agent回放，不宣称全部旧宿主已加载。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

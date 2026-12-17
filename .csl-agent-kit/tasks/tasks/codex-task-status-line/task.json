@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "codex-task-status-line",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Codex 创建任务感知状态栏",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Codex TUI 的底部状态区域能持续显示当前 CSL Task 的身份、状态与可用进度信息，体验上对应 Pi 的 Task panel。"
+    },
+    {
+      "id": "t2",
+      "description": "该能力可从当前项目安装或启用，并附有可复现的配置说明。"
+    }
+  ],
+  "scope": "- Include a Codex-native status-line integration that reflects canonical CSL Task state.\n- Do not silently substitute Codex thread state or `update_plan` progress for canonical Task state.\n- Do not modify the user's global Codex configuration merely for verification.",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/codex-task-status-line.md",
+    "sha256": "21cee05605b65f8fe941ae5ef1ad72a380206234d648cceea6c6baa893261f83",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-10-14 17:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. Confirm the supported Codex status-line and plugin extension boundaries.\n2. Resolve whether to ship a supported built-in approximation or maintain a custom Codex build for exact canonical Task state.\n3. Implement, document, and verify the selected integration path.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

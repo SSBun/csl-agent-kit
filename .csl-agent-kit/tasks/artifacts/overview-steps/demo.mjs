@@ -1,0 +1,13 @@
+import {taskPages} from './pi/lib/current-plan.ts';
+import {WorkflowView} from './pi/lib/task-workflow.ts';
+import {store} from './pi/lib/task-store.ts';
+const cwd=process.cwd();
+const base=store(cwd,'record','task','overview-steps');
+const child={...base,id:'child',nodes:[{id:'deep',title:'Nested',status:'blocked',reason:'waiting'}],progress:{completed:0,total:1}};
+const root={...base,nodes:[...base.nodes,{id:'child-node',taskId:'child',title:'Child task',status:child.status},{id:'future',title:'Later',status:'pending'}],progress:{completed:1,total:4},executions:[{nodeId:'check',provider:'pi',executionId:'w',planRevision:1},{provider:'pi',executionId:'missing',planRevision:1}]};
+const agents=[{taskId:root.id,id:'w',role:'worker',title:'Work',status:'running',turns:1},{taskId:child.id,id:'e',role:'explorer',title:'Inspect',status:'needs reply',turns:2},{taskId:root.id,id:'q',status:'queued',role:'analysis',turns:0},{taskId:'other',id:'hidden',title:'Unrelated',status:'running'}];
+const row=taskPages([root],id=>id===root.id?root:child,cwd,()=>agents)[0];
+const sections=row.sections();console.log('initial',sections.find(s=>s.initial).name);const monitor=sections[0].workflow;
+const v=new WorkflowView(),theme={fg:(_,s)=>s,bold:s=>s};console.log(v.render(monitor,90,30,0,0,theme).content.slice(7).join('\n'));
+agents[0].status='failed';const latest=row.sections()[0];console.log(latest.body.split('\n').filter(l=>l.includes('↳')).join('\n'));console.log(v.render(latest.workflow,34,15,0,1,theme).content.slice(7).join('\n'));
+const old=store(cwd,'record','task','task-outcome-view');console.log(taskPages([old],()=>old)[0].sections()[0].workflow.rows.filter(r=>r.child).map(r=>[r.title,r.state]));

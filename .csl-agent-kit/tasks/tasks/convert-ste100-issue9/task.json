@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "convert-ste100-issue9",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "转换 ASD-STE100 写作规则及完整词典",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Issue 9 Part 1 Writing Rules 完整转换为保留英文原文的 Markdown 文件"
+    },
+    {
+      "id": "t2",
+      "description": "Dictionary 全部词条及其数据转换为 JSON 文件，并核对解析准确性与完整性"
+    }
+  ],
+  "scope": "保留英文原文，不翻译、概括或改写。交付到原 PDF 所在下载目录下的 ASD-STE100-Issue9 子目录。Markdown 图片作为配套资源保留。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/convert-ste100-issue9.md",
+    "sha256": "c9a2a02ae70e2b85bf9c7a3a785a8eca37cb41504ab733eae08c77e5d4425454",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 17:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/convert-ste100-issue9/reviews/round-01.md",
+        "hash": "aa8446e99f8b6c6dbc724918348050ec6eac673019d759e70cb2669b79ad34d6",
+        "snapshot": "artifacts/convert-ste100-issue9/evidence/manifest.json",
+        "digest": "f2ab6212e43bcdd99d20c26350458465dafb1f4cc1a3366bf23831e95cb8a19f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/convert-ste100-issue9/reviews/round-02.md",
+        "hash": "b2c174ce6fd93f1bcf3f15569735ba5605460aedd136bccb9bf089976a1d367d",
+        "snapshot": "artifacts/convert-ste100-issue9/evidence/manifest-round2.json",
+        "digest": "d513f854e27829c30ce612c5df0819d8da152821ba13482e2a0062abaa1e67ae",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 完成规则 Markdown、词典 JSON 和全量解析校验。\n2. 对冻结结果执行独立只读复核，处理发现的问题并完成最终验证。",
+    "result": "- T1: Writing Rules Markdown 落盘回读逐页核对，86 页无非空白字符顺序差异；9 节53条规则，两幅原图及语态图文字转录。详见 evidence/verification.json 与下载目录转换校验说明。\n- T2: 2198条记录的276内容页与8792字段字符顺序校验无差异，20页词典说明文本无差异；独立图像清单与JSON关联覆盖129/144页，人工核对流程图17节点18连线及封面引文；原文前言计数差异和特殊空字段已披露。evidence/verification.json 为更新结果。\n- Review gate: Passed — 第二轮独立只读复核无新问题，TR-1已解决；主Agent复核13文件哈希均与冻结清单一致，JSON可解析且全部图片引用存在。",
+    "verification": "- Passed: 完成前重新核对13个文件哈希及清单哈希；2198条JSON记录可解析，Markdown和词典图片引用均存在；此前全量文本与列顺序零差异证据仍适用。53规则/20页词典说明/流程图已覆盖；保留源计数差异和非逐字人工校对限制。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

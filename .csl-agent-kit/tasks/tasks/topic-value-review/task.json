@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "topic-value-review",
+  "title": "评审 Topic 职责与保留价值",
+  "version": 11,
+  "updatedAt": "2026-12-16T03:34:43.438Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T03:33:31.456Z",
+  "scope": "只读评审",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "结合实现和使用数据给出取舍与建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核实行为与使用"
+    },
+    {
+      "id": "evaluate",
+      "description": "评估替代方案与建议"
+    }
+  ],
+  "startedAt": "2026-12-16T03:33:31.537Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:33:44.370Z",
+      "result": "795 条记录中 71 条正式关联均属历史。临时 CLI 复现换行阻断结果及采纳清空进度。",
+      "finishedAt": "2026-12-16T03:34:29.758Z"
+    },
+    "evaluate": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:34:29.941Z",
+      "result": "建议保留共享规格，分离参考与采纳，按影响重新验证，观察原生复用。",
+      "finishedAt": "2026-12-16T03:34:42.843Z"
+    }
+  },
+  "results": {
+    "t1": "当前工作树 bin/tasks/store.js、lifecycle.js、Pi pages 与 CLI 核对。6 个主题，71/777 历史成员，0/18 原生成员及直接 topic 引用。临时 CLI 仅增加换行即拒绝 result，adopt 后完成数 1 降至 0。仅本项目。"
+  },
+  "childVersions": {},
+  "summary": "保留可选跨任务规格，优先修复重新采纳导致的进度重置，再衡量复用。未运行测试套件或 GUI。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅聊天评审，无交付文件变动。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "3ec938a150781f1730bcf0d5548c4b593492429c9311d7b76ea12e0fa9558bcf",
+    "snapshot": "snapshot:topic-value-review:3ec938a150781f1730bcf0d5548c4b593492429c9311d7b76ea12e0fa9558bcf"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "已核对 CLI 统计、隔离复现输出、视图与生命周期实现。区分历史记录和当前原生使用。",
+    "at": "2026-12-16T03:34:43.329Z"
+  },
+  "completedAt": "2026-12-16T03:34:43.438Z"
+}

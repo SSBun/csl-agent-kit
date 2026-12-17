@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "current-skills-audit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Current Skills Audit",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Inventory repository structure and current skill manifests."
+    },
+    {
+      "id": "s2",
+      "description": "Review existing lessons and project documentation."
+    },
+    {
+      "id": "s3",
+      "description": "Audit skill files for structure, trigger clarity, safety rules, and maintainability."
+    },
+    {
+      "id": "s4",
+      "description": "Check supporting scripts, commands, and docs for broken references or drift."
+    },
+    {
+      "id": "s5",
+      "description": "Write findings and recommendations to `docs/analysis/current-skills-audit.md`."
+    },
+    {
+      "id": "s6",
+      "description": "Add a review section with verification evidence."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/current-skills-audit.md",
+    "sha256": "efd6b4301698e0e9463a7ea7a177784fcc1433332ec133987903263c941f59b7",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Inventory repository structure and current skill manifests.\n- [x] Review existing lessons and project documentation.\n- [x] Audit skill files for structure, trigger clarity, safety rules, and maintainability.\n- [x] Check supporting scripts, commands, and docs for broken references or drift.\n- [x] Write findings and recommendations to `docs/analysis/current-skills-audit.md`.\n- [x] Add a review section with verification evidence.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

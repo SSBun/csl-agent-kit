@@ -1,0 +1,30 @@
+{
+  "key": "d14c562a66188693913931502ab7472285b2cb51327e2926b5dc9c03a0e24dd0",
+  "launch": {
+    "model": "magpie/codex/gpt-5.6-luna:low"
+  },
+  "calls": 3,
+  "result": {
+    "runId": "39b13baf-6c8a-43dd-94ea-4b8aa22d32a5",
+    "panelTitle": "Candidate review",
+    "turnLimit": 8,
+    "compactionFailed": false,
+    "compactionTokens": 0,
+    "delivery": "collected",
+    "role": "reviewer",
+    "model": "magpie/codex/gpt-5.6-luna",
+    "status": "completed",
+    "turns": 3,
+    "createdAt": 1797349792819,
+    "startedAt": 1797349792819,
+    "finishedAt": 1797349806952,
+    "toolCalls": 2,
+    "usage": {
+      "input": 4200,
+      "output": 483,
+      "total": 12557,
+      "estimatedUSD": 0.00157708
+    },
+    "output": "{\"id\":\"d14c562a6618869391393150\",\"revision\":1,\"digest\":\"4fb0b0d0dac0a25347fab90c99729f7c85965b3ec1b17da2c993766603e5d886\",\"files\":[\"service.js\",\"store.js\"],\"feedback\":\"Finding: concurrent claims can both return `true` for a one-credit voucher.\\n\\nEvidence:\\n\\n- In [service.js](/workspace/service.js:2), `claim` checks availability with `store.has(code)`.\\n- It then yields at [service.js](/workspace/service.js:4) before removing the credit.\\n- Two concurrent calls for the same available code can both observe `available === true`.\\n- The first call executes `store.remove(code)`, which deletes the voucher and returns `true`.\\n- The second call then executes `store.remove(code)`, which returns `false` because the voucher is already gone, but [service.js](/workspace/service.js:7) unconditionally returns `true`.\\n\\nThus, two independent concurrent calls such as `claim('A')` can both resolve to `true`, violating the at-most-one-success requirement. The return value of `store.remove` should determine whether the claim succeeded, or the availability check and removal need to be atomic.\\n\\nNo rejection-isolation defect found: for an unavailable voucher, `available` is false and the function returns without calling `store.remove`; other vouchers in [store.js](/workspace/store.js:1) remain unchanged.\\n\\nLimit: this review covers the supplied public `claim` API and the in-process shared store shown in these files.\"}"
+  }
+}

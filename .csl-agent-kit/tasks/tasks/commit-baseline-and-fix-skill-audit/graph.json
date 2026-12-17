@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "save-pre-audit-fix-baseline"
+    },
+    {
+      "id": "n2",
+      "taskId": "fix-skill-audit-findings"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

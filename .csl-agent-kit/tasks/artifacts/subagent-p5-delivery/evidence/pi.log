@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: builds bounded recent title context from user and assistant text only
+ok 1 - builds bounded recent title context from user and assistant text only
+  ---
+  duration_ms: 4.64775
+  type: 'test'
+  ...
+# Subtest: reports manual title dispatch failures without starting timeout polling
+ok 2 - reports manual title dispatch failures without starting timeout polling
+  ---
+  duration_ms: 2.682667
+  type: 'test'
+  ...
+# Subtest: formats Agent Hooks session prompts into Pi context
+ok 3 - formats Agent Hooks session prompts into Pi context
+  ---
+  duration_ms: 0.104084
+  type: 'test'
+  ...
+# Subtest: loads startup rules once and dispatches prompt rules for each delivered user message
+ok 4 - loads startup rules once and dispatches prompt rules for each delivered user message
+  ---
+  duration_ms: 2372.426541
+  type: 'test'
+  ...
+# Subtest: routes project SOP candidates and tool reminders through the built-in hook
+not ok 5 - routes project SOP candidates and tool reminders through the built-in hook
+  ---
+  duration_ms: 102.425208
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/tests/pi-context-hooks.test.mjs:267:1'
+  failureType: 'testCodeFailure'
+  error: 'The "string" argument must be of type string. Received type undefined (undefined)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/pi-context-hooks.test.mjs:313:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: finds SOPs by name tokens, description phrases, and aliases in explicit searches
+ok 6 - finds SOPs by name tokens, description phrases, and aliases in explicit searches
+  ---
+  duration_ms: 6.574542
+  type: 'test'
+  ...
+# Subtest: maps Pi file tool results to Agent Hooks changed_files
+ok 7 - maps Pi file tool results to Agent Hooks changed_files
+  ---
+  duration_ms: 625.790875
+  type: 'test'
+  ...
+# Subtest: adds figma-describe guidance only to successful matching Pi tool results
+ok 8 - adds figma-describe guidance only to successful matching Pi tool results
+  ---
+  duration_ms: 4.13125
+  type: 'test'
+  ...
+# Subtest: mixed hooks keep the timer after an observation and hold it during a prompt
+ok 9 - mixed hooks keep the timer after an observation and hold it during a prompt
+  ---
+  duration_ms: 14.215167
+  type: 'test'
+  ...
+# Subtest: temporary blocks back off, progress resets the delay and permission holds stay held
+ok 10 - temporary blocks back off, progress resets the delay and permission holds stay held
+  ---
+  duration_ms: 30.760959
+  type: 'test'
+  ...
+# Subtest: an earlier report reaches the model but only cited criteria can complete a goal
+ok 11 - an earlier report reaches the model but only cited criteria can complete a goal
+  ---
+  duration_ms: 6.065416
+  type: 'test'
+  ...
+# Subtest: changing the schedule during evaluation cancels the old timer proposal
+ok 12 - changing the schedule during evaluation cancels the old timer proposal
+  ---
+  duration_ms: 1.416541
+  type: 'test'
+  ...
+# Subtest: interrupting a scheduled batch evaluation preserves a wake after resume
+ok 13 - interrupting a scheduled batch evaluation preserves a wake after resume
+  ---
+  duration_ms: 3.820792
+  type: 'test'
+  ...
+# Subtest: unknown delivery cannot be claimed again and reconnect preserves pause
+ok 14 - unknown delivery cannot be claimed again and reconnect preserves pause
+  ---
+  duration_ms: 0.68575
+  type: 'test'
+  ...
+# Subtest: selects a preset and reloads configuration for every command
+ok 15 - selects a preset and reloads configuration for every command
+  ---
+  duration_ms: 1.689708
+  type: 'test'
+  ...
+# Subtest: runs one quick prompt and restores the previous model after it settles
+ok 16 - runs one quick prompt and restores the previous model after it settles
+  ---
+  duration_ms: 0.49525
+  type: 'test'
+  ...
+# Subtest: lists presets without changing model or thinking level
+ok 17 - lists presets without changing model or thinking level
+  ---
+  duration_ms: 1.234792
+  type: 'test'
+  ...
+# Subtest: rejects invalid, missing, unsupported, and unauthenticated presets before success
+ok 18 - rejects invalid, missing, unsupported, and unauthenticated presets before success
+  ---
+  duration_ms: 2.774375
+  type: 'test'
+  ...
+# Subtest: absent settings are read-only and inherit the live parent, not a carrier default
+ok 19 - absent settings are read-only and inherit the live parent, not a carrier default
+  ---
+  duration_ms: 1.289708
+  type: 'test'
+  ...
+# Subtest: model and thinking resolve independently; off is not inherit
+ok 20 - model and thinking resolve independently; off is not inherit
+  ---
+  duration_ms: 3.155417
+  type: 'test'
+  ...
+# Subtest: saving preserves unrelated fields; clearing removes only review overrides
+ok 21 - saving preserves unrelated fields; clearing removes only review overrides
+  ---
+  duration_ms: 0.979417
+  type: 'test'
+  ...
+# Subtest: English panel applies each selection before returning, without save or cancel buttons
+ok 22 - English panel applies each selection before returning, without save or cancel buttons
+  ---
+  duration_ms: 2.851
+  type: 'test'
+  ...
+# Subtest: exit retains applied changes; submenu escape does not write; non-TUI does not open the panel
+ok 23 - exit retains applied changes; submenu escape does not write; non-TUI does not open the panel
+  ---
+  duration_ms: 1.298583
+  type: 'test'
+  ...
+# Subtest: bad documents and invalid settings fail closed without overwriting the file
+ok 24 - bad documents and invalid settings fail closed without overwriting the file
+  ---
+  duration_ms: 2.064875
+  type: 'test'
+  ...
+# Subtest: missing models and unsupported effort do not silently fall back or clamp
+ok 25 - missing models and unsupported effort do not silently fall back or clamp
+  ---
+  duration_ms: 1.439875
+  type: 'test'
+  ...
+# Subtest: failed validation retains applied values; clearing works with unavailable parent
+ok 26 - failed validation retains applied values; clearing works with unavailable parent
+  ---
+  duration_ms: 3.4815
+  type: 'test'
+  ...
+# Subtest: overlay uses real TUI keys, persists scoped settings, resizes and reopens
+ok 27 - overlay uses real TUI keys, persists scoped settings, resizes and reopens
+  ---
+  duration_ms: 113.790834
+  type: 'test'
+  ...
+# Subtest: Guard catalogue, pair cancellation, commit and reset
+ok 28 - Guard catalogue, pair cancellation, commit and reset
+  ---
+  duration_ms: 31.142667
+  type: 'test'
+  ...
+# Subtest: Guard creation snapshots the configured defaults before worker launch
+ok 29 - Guard creation snapshots the configured defaults before worker launch
+  ---
+  duration_ms: 3.94675
+  type: 'test'
+  ...
+# Subtest: Guard cron and event validation preserve the previous policy
+ok 30 - Guard cron and event validation preserve the previous policy
+  ---
+  duration_ms: 5.032792
+  type: 'test'
+  ...
+# Subtest: native status follows effective source, refreshes lifecycle and preserves other keys
+ok 31 - native status follows effective source, refreshes lifecycle and preserves other keys
+  ---
+  duration_ms: 1.728542
+  type: 'test'
+  ...
+# Subtest: status fails closed on invalid config and recovers at agent boundaries
+ok 32 - status fails closed on invalid config and recovers at agent boundaries
+  ---
+  duration_ms: 1.329125
+  type: 'test'
+  ...
+# Subtest: non-TUI lifecycle does not write a footer status
+ok 33 - non-TUI lifecycle does not write a footer status
+  ---
+  duration_ms: 0.251208
+  type: 'test'
+  ...
+# Subtest: reloading the settings helper evicts only its stale native task-mode dependency
+ok 34 - reloading the settings helper evicts only its stale native task-mode dependency
+  ---
+  duration_ms: 3.860542
+  type: 'test'
+  ...
+# Subtest: task settings panel persists scopes; command distinguishes confirm from inherit
+ok 35 - task settings panel persists scopes; command distinguishes confirm from inherit
+  ---
+  duration_ms: 2.705292
+  type: 'test'
+  ...
+# Subtest: does not register non-core bug-fix or test-triage aliases
+ok 36 - does not register non-core bug-fix or test-triage aliases
+  ---
+  duration_ms: 7.917959
+  type: 'test'
+  ...
+# Subtest: registers nested skill commands without removed Matt Pocock skills
+ok 37 - registers nested skill commands without removed Matt Pocock skills
+  ---
+  duration_ms: 3.97
+  type: 'test'
+  ...
+# Subtest: passes the pre-dispatch Pi branch boundary to archive
+ok 38 - passes the pre-dispatch Pi branch boundary to archive
+  ---
+  duration_ms: 0.9115
+  type: 'test'
+  ...
+# Subtest: waits for an active turn before capturing the archive boundary
+ok 39 - waits for an active turn before capturing the archive boundary
+  ---
+  duration_ms: 0.762125
+  type: 'test'
+  ...
+# Subtest: refuses archive when the Pi session is not persisted
+ok 40 - refuses archive when the Pi session is not persisted
+  ---
+  duration_ms: 3.450625
+  type: 'test'
+  ...
+# (node:67576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 41 - all files checked before mutation; concurrent application denied; repeat is idempotent
+  ---
+  duration_ms: 25.089042
+  type: 'test'
+  ...
+# Subtest: partial write retains journal and recovery never writes
+ok 42 - partial write retains journal and recovery never writes
+  ---
+  duration_ms: 8.624583
+  type: 'test'
+  ...
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+ok 43 - cross-file drift blocks all writes and coordination reports both overlap types
+  ---
+  duration_ms: 4.981417
+  type: 'test'
+  ...
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+ok 44 - candidate reviewer requires all pages and rejects revision and workspace drift
+  ---
+  duration_ms: 16.911625
+  type: 'test'
+  ...
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 45 - three-way rebase preserves disjoint edits and rejects overlap without writing
+  ---
+  duration_ms: 513.237792
+  type: 'test'
+  ...
+# Subtest: physical view gates creation and command separately and stages only selected content
+ok 46 - physical view gates creation and command separately and stages only selected content
+  ---
+  duration_ms: 41.101542
+  type: 'test'
+  ...
+# Subtest: aborted application never starts writing
+ok 47 - aborted application never starts writing
+  ---
+  duration_ms: 1.423833
+  type: 'test'
+  ...
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+ok 48 - drafts pin the authorized working text and isolate edits and queries
+  ---
+  duration_ms: 762.029
+  type: 'test'
+  ...
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+ok 49 - invalid scope, host denial, collisions and interrupted reads fail closed
+  ---
+  duration_ms: 9.213792
+  type: 'test'
+  ...
+# (node:67578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+ok 50 - cleanup protects current parents, changed ownership and stale previews
+  ---
+  duration_ms: 28.740667
+  type: 'test'
+  ...
+# Subtest: archived statistics stay frozen after another instance saves
+ok 51 - archived statistics stay frozen after another instance saves
+  ---
+  duration_ms: 674.89125
+  type: 'test'
+  ...
+# Subtest: worker edit approval, scope and cumulative budget
+ok 52 - worker edit approval, scope and cumulative budget
+  ---
+  duration_ms: 768.267458
+  type: 'test'
+  ...
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+ok 53 - frozen change sets survive restart without grants and reject stale revisions
+  ---
+  duration_ms: 10.037833
+  type: 'test'
+  ...
+# Subtest: two active Workers announce overlapping intents until cancellation
+ok 54 - two active Workers announce overlapping intents until cancellation
+  ---
+  duration_ms: 3.617958
+  type: 'test'
+  ...
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 55 - candidate review has fresh tools and rechecks the bound revision at retrieval
+  ---
+  duration_ms: 8.463125
+  type: 'test'
+  ...
+# Subtest: denial and revocation grant no draft access
+ok 56 - denial and revocation grant no draft access
+  ---
+  duration_ms: 3.699875
+  type: 'test'
+  ...
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+ok 57 - role tools read only on demand, track pagination and invalidate changed evidence
+  ---
+  duration_ms: 197.427
+  type: 'test'
+  ...
+# Subtest: report identity comes from the owner and incomplete output cannot clear review
+ok 58 - report identity comes from the owner and incomplete output cannot clear review
+  ---
+  duration_ms: 0.6545
+  type: 'test'
+  ...
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+ok 59 - Explorer questions interrupt waits and replies are scoped to a pending request
+  ---
+  duration_ms: 496.829375
+  type: 'test'
+  ...
+# Subtest: communication limits and cancellation leave no reusable approval
+ok 60 - communication limits and cancellation leave no reusable approval
+  ---
+  duration_ms: 0.374084
+  type: 'test'
+  ...
+# Subtest: each analysis has fresh context, no tools and an independent run handle
+ok 61 - each analysis has fresh context, no tools and an independent run handle
+  ---
+  duration_ms: 5.140542
+  type: 'test'
+  ...
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 62 - new runs read role budgets, explicit options win and continuation keeps the original budget
+  ---
+  duration_ms: 3.112209
+  type: 'test'
+  ...
+# Subtest: Pi compaction projects history without replacing the original transcript
+ok 63 - Pi compaction projects history without replacing the original transcript
+  ---
+  duration_ms: 3.374375
+  type: 'test'
+  ...
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+ok 64 - continuations serialize by identity, retain prior answers and close independently
+  ---
+  duration_ms: 0.912292
+  type: 'test'
+  ...
+# Subtest: preparation reserves capacity, honors read denial and isolates cancellation
+ok 65 - preparation reserves capacity, honors read denial and isolates cancellation
+  ---
+  duration_ms: 0.835542
+  type: 'test'
+  ...
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+ok 66 - saved conversations restore without replaying runs or reopening closed identities
+  ---
+  duration_ms: 1.374542
+  type: 'test'
+  ...
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 67 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+  ---
+  duration_ms: 107.70175
+  type: 'test'
+  ...
+# Subtest: terminal events are unique and partial output remains identifiable
+ok 68 - terminal events are unique and partial output remains identifiable
+  ---
+  duration_ms: 0.759833
+  type: 'test'
+  ...
+# Subtest: panel and session focus follow an explicit Task root cutover
+ok 69 - panel and session focus follow an explicit Task root cutover
+  ---
+  duration_ms: 156.817292
+  type: 'test'
+  ...
+# Subtest: storage drift cannot escape widget rendering or timer refresh
+not ok 70 - storage drift cannot escape widget rendering or timer refresh
+  ---
+  duration_ms: 9.651
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/tests/pi-task-overlay.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'widget.join is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/pi-task-overlay.test.mjs:89:25)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: topics stay horizontal, capped at five, with the bound topic first and highlighted
+ok 71 - topics stay horizontal, capped at five, with the bound topic first and highlighted
+  ---
+  duration_ms: 79.4255
+  type: 'test'
+  ...
+# Subtest: task navigation stays compact and leaves recorded recovery details unchanged
+ok 72 - task navigation stays compact and leaves recorded recovery details unchanged
+  ---
+  duration_ms: 41.07625
+  type: 'test'
+  ...
+# Subtest: topics render without tasks and without hyperlink support
+ok 73 - topics render without tasks and without hyperlink support
+  ---
+  duration_ms: 11.529084
+  type: 'test'
+  ...
+# Subtest: updates one TUI component in place and clears session timers
+ok 74 - updates one TUI component in place and clears session timers
+  ---
+  duration_ms: 5.776792
+  type: 'test'
+  ...
+# Subtest: keeps RPC widgets serializable and headless sessions inert
+ok 75 - keeps RPC widgets serializable and headless sessions inert
+  ---
+  duration_ms: 1.453875
+  type: 'test'
+  ...
+# Subtest: keeps TUI task titles plain when the terminal lacks hyperlink support
+ok 76 - keeps TUI task titles plain when the terminal lacks hyperlink support
+  ---
+  duration_ms: 1.542875
+  type: 'test'
+  ...
+# Subtest: persists session focus and keeps a completed task focused until changed or cleared
+ok 77 - persists session focus and keeps a completed task focused until changed or cleared
+  ---
+  duration_ms: 25.289042
+  type: 'test'
+  ...
+# Subtest: restores independent session focus and ignores stale or cleared entries
+ok 78 - restores independent session focus and ignores stale or cleared entries
+  ---
+  duration_ms: 10.08225
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 76
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3278.359083

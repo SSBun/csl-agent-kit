@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "assess-codex-tui-task-panel",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "评估 Codex TUI 插件任务面板可行性",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "对照当前 Codex 插件能力与 Pi 面板实现，说明任务面板可行范围、限制和建议路径。"
+    }
+  ],
+  "scope": "仅探索可行性，核对本会话 codex_tui 接口、实际安装的 Codex CLI、官方插件／UI／配置／App Server 文档及当前 Pi 面板源码。不创建面板、安装插件、改变会话标题或修改产品代码。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/assess-codex-tui-task-panel.md",
+    "sha256": "6a18a3df20709557307ba89fee4a87b8cf126014c87ca95314bc58af20670b13",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-23 15:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对本地宿主与当前会话可用工具，并读取官方能力说明。\n2. 对照 Pi 的宿主 UI 挂载和刷新实现，区分任务数据能力与终端渲染能力。\n3. 给出当前限制与最小替代路径，说明证据边界。",
+    "result": "- T1: 已对照本地 Codex CLI 0.163.0、本会话 codex_tui 工具 schema、Pi refresh/setWidget 与官方 Plugins/MCP UI/Extensions/Config/App Server 文档；结论限定为当前公开接口无 Pi 式 TUI widget 挂载能力，任务数据可复用，建议外置视图，完整客户端可评估 App Server。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: sync/check valid；完成前复核 Pi 的 aboveEditor 挂载、当前 codex_tui 工具清单和官方 status_line/插件 UI 描述一致；无产品改动，未运行测试或开发原型。宿主没有 task_focus，已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

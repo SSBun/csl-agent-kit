@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "commit-guard-status-lines",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交 Guard 状态行与连接提示相关改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本地提交 Guard 状态行、连接提示及其依赖的浮窗改动和任务记录，保留无关工作及暂存状态，不推送。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-guard-status-lines.md",
+    "sha256": "95b570d5a75ac507d50f51a479f74345f9bbc43d3511f8f84824860a48f0aa4c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 21:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "以 HEAD 为基础在临时索引中选择浮窗、连接提示、文档段落和对应任务记录。核对提交与原暂存差异。",
+    "result": "- T1: ac92306 已按范围提交且暂存区差异与原始字节一致，未推送。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 提交检查、相关类型和语法检查通过，未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

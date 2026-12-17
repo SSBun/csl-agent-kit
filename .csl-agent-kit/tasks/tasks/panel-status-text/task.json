@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "panel-status-text",
+  "title": "会话列表状态图标与文字显示开关",
+  "version": 11,
+  "updatedAt": "2026-12-17T03:46:12.623Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T03:43:15.222Z",
+  "scope": "Pi 会话面板和 CSL 设置",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "状态前缀图标，文字默认隐藏，设置可切换"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入设置与状态图标"
+    },
+    {
+      "id": "check",
+      "description": "核对默认值与切换"
+    }
+  ],
+  "startedAt": "2026-12-17T03:43:15.270Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:43:15.358Z",
+      "result": "Task 设置新增用户开关，面板按事件刷新图标与文字。",
+      "finishedAt": "2026-12-17T03:45:07.684Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:45:07.764Z",
+      "result": "临时配置模拟默认关、Enter/Space、重置、重新启动和三类列表。",
+      "finishedAt": "2026-12-17T03:46:11.897Z"
+    }
+  },
+  "results": {
+    "t1": "通过实际设置和面板扩展模拟验证三类状态文字即时开关、图标常驻、轮数与工具保留、重载保留。TypeScript 5.9.3 通过，5.3.2 在两个既有 AbortSignal.any 使用点报错。"
+  },
+  "childVersions": {},
+  "summary": "用户级状态文字开关默认关闭。未运行单元测试或真实 Pi。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅显示偏好和图标，使用原有配置读改写保留其他字段，不影响任务状态和权限，开关可重置。明确的默认值和交互用隔离配置模拟完成，类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "ffaaa823d081ace1e1f00df580791a5adcb68ae6aa7c2c9def5cb513dc5ddf23",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "5c62aea0cce3a91ebbd4e127f333fc4220c16eaebf04ba64c3d4e8284da854c1",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e7b10b97885f24c4cd12f971151eacfcabf9c57e857d9499824b4d3d4c01185f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "9c6c4f2675297079a0565f7763b88f4eb30d01e8bd8a4514af2b91219e0a0047",
+        "git": "973758c17d582337d7bc95860e63e59418e2b2c98e04670ed7c526521a869a69"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "8fc9be8fcd893ccaf9bc738b30e7884ebec3aad3fb51983718f9e7f1a81ca89a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "cef21c7b992cdb02971732efaf4f1107c188ab1ee25f43346972a3909ee54c05",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0eb32ca0e30ab6dddb27b144c2c080eff1b7ab771045e78a1a6b4e874bee53c3",
+    "snapshot": "snapshot:panel-status-text:0eb32ca0e30ab6dddb27b144c2c080eff1b7ab771045e78a1a6b4e874bee53c3"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终设置界面和面板联动、重载通过，使用本地 TypeScript 5.9.3 检查。",
+    "at": "2026-12-17T03:46:12.357Z"
+  },
+  "completedAt": "2026-12-17T03:46:12.623Z"
+}

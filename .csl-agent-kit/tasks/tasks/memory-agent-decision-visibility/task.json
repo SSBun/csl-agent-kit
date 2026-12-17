@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "memory-agent-decision-visibility",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "展示Memory Agent决策说明与记忆变更",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在Memory处理详情中能查看输入对话、Agent公开的分析摘要及候选记忆的处理理由。"
+    },
+    {
+      "id": "t2",
+      "description": "能查看新增、更新、合并或删除的具体记忆内容与前后差异，并区分候选内容与实际已提交结果。"
+    },
+    {
+      "id": "t3",
+      "description": "说明和变更来自真实处理输出与审计；缺失、缓存过期和失败状态明确显示，不编造分析或暴露隐藏思维链。"
+    }
+  ],
+  "scope": "沿用当前批次/工作区详情与两分钟内存过程缓存。输入默认末条，可切换历史；公开回复和提交请求来自真实trace，实际内容以committed审计为准。不增加永久过程日志、不保存隐藏思维链、不改变记忆写入或重试策略。新提示引导未来批次提供简短公开结论和主要依据，不承诺旧批次补写摘要或每次模型必定输出。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-agent-decision-visibility.md",
+    "sha256": "b0eab821f026fce4b1ff0dd67422c9be7fb0daebb5870032e8897911e2dc81f8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 16:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-agent-decision-visibility/reviews/round-01.md",
+        "hash": "70e7c8d5b6a65c5746335558d25e2900db8ccb97b97441a41ec180dd03c12be6",
+        "snapshot": "artifacts/memory-agent-decision-visibility/evidence/ace5c4d9210bb52820363499983ec294045b5598485ff047a86be748f6a976e7.json",
+        "digest": "ace5c4d9210bb52820363499983ec294045b5598485ff047a86be748f6a976e7",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 保留当前只读展示和来源边界，完成独立审查。\n2. 核对最终快照、审查报告与页面可用性后完成。",
+    "result": "- T1: 真实前端资产的隔离Chrome观察确认输入默认末条、历史切换保持、公开说明及memory_apply候选理由可读；browser-observation.json全部相关观察为true。未运行真实模型批次，摘要缺失不补写。\n- T2: 隔离Chrome确认候选请求不等于提交，committed审计正文与before内容可见，完整前后对比沿用原入口；部分提交后工具错误同时显示，缺失审计不冒充成功。具体观察及截图在本任务evidence目录。\n- T3: 核对live.observe仅记录公开text和工具事件；隔离Chrome确认不同批次隔离、过期保留审计、截断提示及读取错误。JS语法与范围diff检查通过；后台空闲重启后实际服务脚本hash与源码一致，见activation.json。未运行单元/项目测试或真实模型批次。\n- Review gate: Passed — 独立只读Reviewer e2b6b8ff-7cf1-4dbe-b760-ae6735340b0f无已确认问题或Target阻断；round-01已保存。父级check-evidence确认15文件快照一致；真实模型说明质量仍属已披露观察限制。",
+    "verification": "- Passed: 独立审查后check-evidence确认15文件快照及round-01报告一致；实际后台运行协议4，服务脚本200且hash与源码相同。Result T1–T3和Self Assessment仍适用；未运行单元/项目测试或真实模型批次。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

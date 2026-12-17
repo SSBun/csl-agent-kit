@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "commit-and-release-csl-agent-kit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Commit And Release CSL Agent Kit",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Confirm release target, package ownership, current/target version, and SemVer impact."
+    },
+    {
+      "id": "s2",
+      "description": "Audit the complete dirty workspace and separate unrelated changes if any."
+    },
+    {
+      "id": "s3",
+      "description": "Update version metadata and changelog for the confirmed release."
+    },
+    {
+      "id": "s4",
+      "description": "Run full local verification, npm pack/publish dry-runs, and inspect package contents."
+    },
+    {
+      "id": "s5",
+      "description": "Present commit, tag, push, and publish commands for explicit confirmation."
+    },
+    {
+      "id": "s6",
+      "description": "Commit only approved files, then execute only confirmed remote release actions."
+    },
+    {
+      "id": "s7",
+      "description": "Verify git and registry state after release."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-and-release-csl-agent-kit.md",
+    "sha256": "62a1f1e89f1521b520879cebd0e2303e3550b6257bb7f550dd3db4feada6d798",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "pending",
+      "s6": "pending",
+      "s7": "pending"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Confirm release target, package ownership, current/target version, and SemVer impact.\n- [x] Audit the complete dirty workspace and separate unrelated changes if any.\n- [x] Update version metadata and changelog for the confirmed release.\n- [x] Run full local verification, npm pack/publish dry-runs, and inspect package contents.\n- [ ] Present commit, tag, push, and publish commands for explicit confirmation.\n- [ ] Commit only approved files, then execute only confirmed remote release actions.\n- [ ] Verify git and registry state after release.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

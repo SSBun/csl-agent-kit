@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-task-confirmation-copy",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简任务确认中的内部流程说明",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "相关任务技能默认使用简洁的用户目标确认文案，避免截图中主动展开内部协议原文、模式和暂停机制的说明。"
+    },
+    {
+      "id": "t2",
+      "description": "保留必要的目标确认及真实阻断说明，并通过受影响技能的质量检查。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-task-confirmation-copy.md",
+    "sha256": "9ee5d86d9491a1406481085a9ed9ef64d056d7817d8d01f0f4dd289eeed6f083",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 16:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 精简共享展示规则并核对三个任务入口。\n2. 检查技能质量、差异格式及确认边界，记录验证局限。",
+    "result": "- T1: 已核对共享协议新增文案边界及两个精简确认句，三个任务入口均读取该协议。\n- T2: 等待确认、真实阻断和上层强制披露保留；task、task-plan、task-queue 质量检查无 failure，仅既有长度 warning；git diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终快照绑定共享协议当前内容；已对照新增文案及确认等待段落，三个消费技能质量检查与差异格式检查完成。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

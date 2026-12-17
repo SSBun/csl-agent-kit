@@ -1,0 +1,94 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-graph-benchmark",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "06708432b19db39cdf3919f09603900d97087ff53ea029ffeb88df070d58ece6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/memory-graph.js",
+      "sha256": "68ab2f7748f6aa412e3605680566b38cd1e4abd7dd9113f55128f5541cae3492",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "25bb61c5d6678d059e6cf280a760a0bb72f8a4a6da945c2ed6e1bc31dd400382",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-audit.js",
+      "sha256": "55fbb6c9363d76e3f0065b49b01b31504f97f56fef45891f00557ca3b3db64c3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-cases.js",
+      "sha256": "ac5e7ce31908695e31c1d6da75efa28d7dbc1e5deb16b9618559f4a0b5144c40",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-design.json",
+      "sha256": "9ddee5a65280bf51bb0cfb3acc1f22b8f69c9843f6e091ab0c9fbaae5302ab63",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-dev-incomplete.jsonl",
+      "sha256": "e01bd0fdac07601ae07662362ad731f527fc81a74fbf5e8c5a583077a20c603e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-dev.jsonl",
+      "sha256": "3d502f0e62a41f9cd6b609eac807fa98c0f5d0347ed30c2e2de4758caf9e423d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-release.json",
+      "sha256": "1d0d6302616661b27824273da8a46755a6e33d760d0cdd3efe10bc287ba5e4fa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-results.jsonl",
+      "sha256": "95d28666cc3761c5550d910448e9a74c2691e4c03ea57a02a5f9f949a95d949b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph.js",
+      "sha256": "89af9e2877645bab52b4a06a7959a8321c562a1788a3c6b19c5750465f3bd61b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

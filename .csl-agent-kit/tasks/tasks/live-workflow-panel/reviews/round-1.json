@@ -1,0 +1,78 @@
+{
+  "taskId": "live-workflow-panel",
+  "snapshot": "snapshot:live-workflow-panel:2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435",
+  "files": [
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-workflow.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Formal Overview uses real record data and opens initially.",
+        "location": "pi/lib/task-detail.ts:64; pi/lib/current-plan.ts:68; pi/lib/task-browser.ts:134",
+        "observed": "Read all three assessed files from beginning to end. The task entry loads the full record, recordSections builds workflowData from that record, and Overview is marked initial. The workflow stages consume recorded nodes, results, review, verification and completion fields rather than the native preview's sample scenes. Historical records deliberately use the separate Original view."
+      },
+      {
+        "requirement": "Keep the summary pinned while stage content scrolls.",
+        "location": "pi/lib/task-workflow.ts:100",
+        "observed": "Rendering constructs the summary separately, subtracts its height from body capacity, and applies offset only to stage lines. Considered scrolling beyond the summary and very short panels: the summary remains outside the scroll slice, and pin truncation reserves at least one body line. Compact and shorter layouts intentionally show fewer summary fields, consistent with the native preview's adaptive header."
+      },
+      {
+        "requirement": "Stages expand and collapse through Enter and mouse interaction.",
+        "location": "pi/lib/task-workflow.ts:78; pi/lib/task-workflow.ts:92; pi/lib/task-workflow.ts:115; pi/lib/task-browser.ts:205; pi/lib/task-browser.ts:250",
+        "observed": "Enter on a workflow invokes toggle before generic link navigation. Expanded IDs control details and Implementation children. Mouse hits map both wrapped detail lines and row headings to their stage ID; pinned lines map to an empty ID and cannot toggle a stage. If collapse hides the selected child, rendering restores selection to Implementation."
+      },
+      {
+        "requirement": "Refresh the formal Overview and recover from read failures.",
+        "location": "pi/lib/task-detail.ts:86; pi/lib/task-browser.ts:24; pi/lib/task-browser.ts:115; pi/lib/task-workflow.ts:130",
+        "observed": "Nonterminal Overviews poll every three seconds and reload through the opened row's sections closure. Successful refresh preserves the section name, proposal link identity, scroll offset and WorkflowView instance. A failing read retains the previous view, marks refresh failure and leaves polling available for retry. Held selection defers refresh. Terminal Overviews stop polling. Timer callbacks and input handlers perform these state changes synchronously on the JS thread; there is no await within the refresh update."
+      },
+      {
+        "requirement": "Use o/O for proposal navigation while Enter toggles workflow stages.",
+        "location": "pi/lib/current-plan.ts:72; pi/lib/current-plan.ts:92; pi/lib/task-browser.ts:83; pi/lib/task-browser.ts:250; pi/lib/task-browser.ts:263",
+        "observed": "Overview links derive from proposal ownership and proposal references. Both lowercase and uppercase O dispatch to follow, whereas Enter dispatches to workflow.toggle. Follow resolves the destination before modifying navigation state; unavailable destinations produce a notice. Successful navigation saves the workflow instance, section, offset and link selection, and Escape restores them. Multiple proposal links can be selected with brackets."
+      },
+      {
+        "requirement": "Perform a read-only static review of the supplied snapshot without tests.",
+        "location": "pi/lib/task-browser.ts; pi/lib/task-detail.ts; pi/lib/task-workflow.ts",
+        "observed": "Performed source reads and inspected Git diffs for the three assessed files; all three diff queries reported no changes. Read the supplied caller, native preview and store-adapter context. No tests, mutations, storage implementation inspection or external library audit were performed."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied. No author test results or self-check claims were used as evidence.",
+    "limits": "One read-only static pass covering the three assessed presentation files and the supplied context, against the host-identified snapshot snapshot:live-workflow-panel:2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435. Snapshot identity validation belongs to the host. Runtime rendering and external key-decoder behavior were not exercised because tests were prohibited. Storage internals and external libraries were outside scope. Findings: none."
+  },
+  "runId": "48194a9d-3b8e-4c39-bddf-d8b0b6833835",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/workflow-preview.ts",
+      "sha256": "49689351bb517d12b1d01bf4133a05ae411a7161bfaeca401201258e84f6e5fa"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "1c7d533bc8f1089e67065026eea9171aebb6f43f2f7cc8c8048b83e11e6957f6"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "7856d5c6b0da036a5c5fcb9dfc7e66bf750b4b634305891d1ec757298235add0"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Formal Overview uses real record data and opens initially. (pi/lib/task-detail.ts:64; pi/lib/current-plan.ts:68; pi/lib/task-browser.ts:134): Read all three assessed files from beginning to end. The task entry loads the full record, recordSections builds workflowData from that record, and Overview is marked initial. The workflow stages consume recorded nodes, results, review, verification and completion fields rather than the native preview's sample scenes. Historical records deliberately use the separate Original view.\nKeep the summary pinned while stage content scrolls. (pi/lib/task-workflow.ts:100): Rendering constructs the summary separately, subtracts its height from body capacity, and applies offset only to stage lines. Considered scrolling beyond the summary and very short panels: the summary remains outside the scroll slice, and pin truncation reserves at least one body line. Compact and shorter layouts intentionally show fewer summary fields, consistent with the native preview's adaptive header.\nStages expand and collapse through Enter and mouse interaction. (pi/lib/task-workflow.ts:78; pi/lib/task-workflow.ts:92; pi/lib/task-workflow.ts:115; pi/lib/task-browser.ts:205; pi/lib/task-browser.ts:250): Enter on a workflow invokes toggle before generic link navigation. Expanded IDs control details and Implementation children. Mouse hits map both wrapped detail lines and row headings to their stage ID; pinned lines map to an empty ID and cannot toggle a stage. If collapse hides the selected child, rendering restores selection to Implementation.\nRefresh the formal Overview and recover from read failures. (pi/lib/task-detail.ts:86; pi/lib/task-browser.ts:24; pi/lib/task-browser.ts:115; pi/lib/task-workflow.ts:130): Nonterminal Overviews poll every three seconds and reload through the opened row's sections closure. Successful refresh preserves the section name, proposal link identity, scroll offset and WorkflowView instance. A failing read retains the previous view, marks refresh failure and leaves polling available for retry. Held selection defers refresh. Terminal Overviews stop polling. Timer callbacks and input handlers perform these state changes synchronously on the JS thread; there is no await within the refresh update.\nUse o/O for proposal navigation while Enter toggles workflow stages. (pi/lib/current-plan.ts:72; pi/lib/current-plan.ts:92; pi/lib/task-browser.ts:83; pi/lib/task-browser.ts:250; pi/lib/task-browser.ts:263): Overview links derive from proposal ownership and proposal references. Both lowercase and uppercase O dispatch to follow, whereas Enter dispatches to workflow.toggle. Follow resolves the destination before modifying navigation state; unavailable destinations produce a notice. Successful navigation saves the workflow instance, section, offset and link selection, and Escape restores them. Multiple proposal links can be selected with brackets.\nPerform a read-only static review of the supplied snapshot without tests. (pi/lib/task-browser.ts; pi/lib/task-detail.ts; pi/lib/task-workflow.ts): Performed source reads and inspected Git diffs for the three assessed files; all three diff queries reported no changes. Read the supplied caller, native preview and store-adapter context. No tests, mutations, storage implementation inspection or external library audit were performed.",
+  "authorEvidence": "None supplied. No author test results or self-check claims were used as evidence.",
+  "limits": "One read-only static pass covering the three assessed presentation files and the supplied context, against the host-identified snapshot snapshot:live-workflow-panel:2e0cc10f673c0a8ce5c81becdcc872c691bf7e4d95c154dad06f98a6379d1435. Snapshot identity validation belongs to the host. Runtime rendering and external key-decoder behavior were not exercised because tests were prohibited. Storage internals and external libraries were outside scope. Findings: none."
+}

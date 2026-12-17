@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-example-modern-format",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Example Modern Format",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update `skills/sop-manager/references/good-sop-example.md` to use the modern SOP structure."
+    },
+    {
+      "id": "s2",
+      "description": "Preserve the example's existing trigger, topic, and frontmatter compatibility."
+    },
+    {
+      "id": "s3",
+      "description": "Include header metadata, purpose, scope, definitions, responsibilities, prerequisites, step-by-step procedure, exception handling, outputs, appendix, and lessons."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the example and `sop-manager` skill references."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP/skill documentation change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-example-modern-format.md",
+    "sha256": "f05ae208b2553b42b1b92b9a9079033d694f3febc25681bbd63ffdc942698157",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update `skills/sop-manager/references/good-sop-example.md` to use the modern SOP structure.\n- [x] Preserve the example's existing trigger, topic, and frontmatter compatibility.\n- [x] Include header metadata, purpose, scope, definitions, responsibilities, prerequisites, step-by-step procedure, exception handling, outputs, appendix, and lessons.\n- [x] Validate the example and `sop-manager` skill references.\n- [x] Audit the SOP/skill documentation change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

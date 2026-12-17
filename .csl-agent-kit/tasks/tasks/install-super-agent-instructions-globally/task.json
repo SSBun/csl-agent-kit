@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "install-super-agent-instructions-globally",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Install Super Agent Instructions Globally",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Back up the existing Codex and Claude instruction targets."
+    },
+    {
+      "id": "s2",
+      "description": "Link Codex, Agent Skills, and Claude Code to the bundled Super Agent instructions."
+    },
+    {
+      "id": "s3",
+      "description": "Verify all symlinks and backups, then run the required local quality gate rule audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/install-super-agent-instructions-globally.md",
+    "sha256": "37f3d53f73f8c0d140ede476204720024abc4adb16618e98294e9a125eb29e8b",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Back up the existing Codex and Claude instruction targets.\n- [x] Link Codex, Agent Skills, and Claude Code to the bundled Super Agent instructions.\n- [x] Verify all symlinks and backups, then run the required local quality gate rule audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

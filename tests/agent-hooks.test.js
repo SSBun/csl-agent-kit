@@ -12,8 +12,6 @@ const agentHooksRuntime = require("../skills/meta/agent-hooks/scripts/lib/runtim
 const agentHooksStore = require("../skills/meta/agent-hooks/scripts/lib/store.js");
 const titleHook = require("../skills/meta/agent-hooks/scripts/refresh-tab-title.js");
 const ruleValidator = require("../skills/meta/agent-hooks/scripts/validate-rules.js");
-const codexProtocol = require("../skills/meta/agent-hooks/references/codex-protocol.json");
-const sessionStartProtocols = require("../skills/meta/agent-hooks/references/session-start-protocols.json");
 
 test("implements V1 three-valued collection and glob semantics", () => {
   const condition = {
@@ -183,19 +181,14 @@ test("CLI creates local project rules and delete preserves scripts", () => {
   }
 });
 
-test("normalizes unknown changed files instead of guessing from tool input", () => {
-  const payload = agentHooks.normalizePayload({
-    hook_event_name: "PostToolUse",
-    session_id: "session",
-    tool_name: "apply_patch",
-    tool_input: { command: "*** Update File: Sources/App.swift" },
-  }, "codex", "after-tool", "/workspace");
+test("Pi file events leave unknown changes unset", () => {
+  const payload = agentHooks.createEvent({host: "pi", event: "after-tool", workspace: "/workspace", tool: {category: "file"}});
 
   assert.equal(payload.changed_files, null);
   assert.equal(payload.tool.category, "file");
 });
 
-test("creates host-neutral standard events for external adapters", () => {
+test("creates standard events from Pi", () => {
   const payload = agentHooks.createEvent({
     event: "after-tool",
     host: "pi",
@@ -211,21 +204,9 @@ test("creates host-neutral standard events for external adapters", () => {
   assert.equal(payload.native.event, "tool_execution_end");
 });
 
-test("normalizes all ten Codex events into complete golden payloads", () => {
-  for (const [nativeEvent, fixture] of Object.entries(codexProtocol.events)) {
-    const payload = agentHooks.normalizePayload({ hook_event_name: nativeEvent, session_id: "s", ...fixture.native }, "codex", fixture.event, "/workspace");
-    assert.equal(payload.event, fixture.event);
-    assert.deepEqual(Object.keys(payload), ["schema", "event", "host", "workspace", "session", "prompt", "tool", "permission", "compact", "subagent", "stop", "changed_files", "native"]);
-    assert.deepEqual(agentHooks.CODEX_CAPABILITIES[fixture.event], fixture.capability);
-    for (const [field, expected] of Object.entries(fixture.expected)) assert.deepEqual(payload[field], expected);
-  }
-});
-
-test("supports verified session-start prompt injection on Claude Code and Pi", () => {
-  for (const [host, fixture] of Object.entries(sessionStartProtocols.supported_hosts)) {
-    assert.deepEqual(agentHooks.HOST_CAPABILITIES[host][fixture.agent_hooks_event], fixture.capability);
-  }
-  assert.equal(agentHooks.HOST_CAPABILITIES.cursor, undefined);
+test("Pi supplies the session-start capability", () => {
+  assert.deepEqual(Object.keys(agentHooks.HOST_CAPABILITIES), ["pi"]);
+  assert.deepEqual(agentHooks.HOST_CAPABILITIES.pi["session-start"], {inject: true, script: true, block: false});
 });
 
 test("project list does not parse untrusted rule content and invalid rules remain recoverable", () => {
@@ -320,8 +301,8 @@ test("bounds regex execution and event runtime while preserving block short-circ
     assert.equal(agentHooks.safeRegexTest("git\\s+commit", "git commit"), true);
     assert.equal(agentHooks.safeRegexTest("(a+)+$", `${"a".repeat(2048)}!`), undefined);
     assert.ok(Date.now() - started < 1000);
-    const payload = agentHooks.normalizePayload({ hook_event_name: "PreToolUse", session_id: "s", tool_name: "Bash", tool_input: { command: "git commit" } }, "codex", "before-tool", data);
-    const result = agentHooks.runEvent(payload, { host: "codex", workspace: data, eventBudgetMs: 2000 });
+    const payload = agentHooks.createEvent({host: "pi", event: "before-tool", workspace: data, tool: {category: "shell", command: "git commit"}});
+    const result = agentHooks.runEvent(payload, { host: "pi", workspace: data, eventBudgetMs: 2000 });
     assert.equal(result.blocked, true);
     assert.equal(result.reason, "alpha");
   } finally {
@@ -340,13 +321,8 @@ test("maps script success, failure, timeout, signal, post-event exit two, and sy
   fs.mkdirSync(scripts, { recursive: true });
   const writeRule = (name, event, script) => fs.writeFileSync(path.join(hooks, `${name}.md`), `---\nschema: agent-hooks/v1\nevent: ${event}\naction: run-script\nenabled: true\nscript: ${script}\n---\n`);
   function runRule(name, event, eventBudgetMs = 2000) {
-    const payload = agentHooks.normalizePayload({
-      hook_event_name: event === "before-tool" ? "PreToolUse" : "PostToolUse",
-      session_id: "s",
-      tool_name: "Bash",
-      tool_input: { command: "printf probe" },
-    }, "codex", event, data);
-    return agentHooks.runEvent(payload, { host: "codex", workspace: data, eventBudgetMs, onlyHooks: [`global:${name}`] });
+    const payload = agentHooks.createEvent({host: "pi", event, workspace: data, tool: {category: "shell", command: "printf probe"}});
+    return agentHooks.runEvent(payload, { host: "pi", workspace: data, eventBudgetMs, onlyHooks: [`global:${name}`] });
   }
 
   try {
@@ -397,98 +373,13 @@ test("runs the Swift changed-file and commit-command RFC examples end to end", (
   fs.writeFileSync(path.join(hooks, "commit.md"), "---\nschema: agent-hooks/v1\nevent: before-tool\naction: run-script\nenabled: true\nscript: probe.sh\nwhen:\n  all:\n    - path: /tool/category\n      op: eq\n      value: shell\n    - path: /tool/command\n      op: regex\n      value: '(^|[;&|]\\s*)git\\s+commit(?:\\s|$)'\n---\n");
   fs.writeFileSync(path.join(hooks, "swift.md"), "---\nschema: agent-hooks/v1\nevent: after-tool\naction: run-script\nenabled: true\nscript: probe.sh\nwhen:\n  some:\n    path: /changed_files\n    where:\n      all:\n        - path: /operation\n          op: in\n          value: [created, modified]\n        - path: /path\n          op: glob\n          value: '**/*.swift'\n---\n");
   try {
-    const commit = agentHooks.normalizePayload({ hook_event_name: "PreToolUse", session_id: "s", tool_name: "Bash", tool_input: { command: "git commit -m test" } }, "codex", "before-tool", data);
-    assert.equal(agentHooks.runEvent(commit, { host: "codex", workspace: data, eventBudgetMs: 2000 }).blocked, true);
-    const swift = agentHooks.normalizePayload({ hook_event_name: "PostToolUse", session_id: "s", tool_name: "apply_patch" }, "codex", "after-tool", data);
+    const commit = agentHooks.createEvent({host: "pi", event: "before-tool", workspace: data, tool: {category: "shell", command: "git commit -m test"}});
+    assert.equal(agentHooks.runEvent(commit, { host: "pi", workspace: data, eventBudgetMs: 2000 }).blocked, true);
+    const swift = agentHooks.createEvent({host: "pi", event: "after-tool", workspace: data});
     swift.changed_files = [{ path: "Sources/App.swift", operation: "modified" }];
-    assert.deepEqual(agentHooks.runEvent(swift, { host: "codex", workspace: data, eventBudgetMs: 2000 }).diagnostics, ["global:swift:block-unsupported"]);
+    assert.deepEqual(agentHooks.runEvent(swift, { host: "pi", workspace: data, eventBudgetMs: 2000 }).diagnostics, ["global:swift:block-unsupported"]);
     swift.changed_files = null;
-    assert.deepEqual(agentHooks.runEvent(swift, { host: "codex", workspace: data, eventBudgetMs: 2000 }).diagnostics, ["global:swift:condition-unknown"]);
-  } finally {
-    if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
-    else process.env.CSL_AGENT_KIT_HOME = previous;
-    fs.rmSync(data, { recursive: true, force: true });
-  }
-});
-
-test("dispatch injects prompt context once and suppresses duplicate diagnostics per session", { concurrency: false }, () => {
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hooks-dispatch-"));
-  const previous = process.env.CSL_AGENT_KIT_HOME;
-  process.env.CSL_AGENT_KIT_HOME = data;
-  const hooks = path.join(data, "hooks");
-  fs.mkdirSync(hooks, { recursive: true });
-  fs.writeFileSync(path.join(hooks, "context.md"), "---\nschema: agent-hooks/v1\nevent: session-start\naction: inject-prompt\nenabled: true\n---\nLoad context.\n");
-  fs.writeFileSync(path.join(hooks, "invalid.md"), "not frontmatter\n");
-  const makeIo = () => {
-    const output = { stdout: "", stderr: "" };
-    return { output, io: { stdout: { write: (value) => { output.stdout += value; } }, stderr: { write: (value) => { output.stderr += value; } } } };
-  };
-
-  try {
-    const native = JSON.stringify({ hook_event_name: "SessionStart", session_id: "same-session", cwd: data });
-    const first = makeIo();
-    assert.equal(agentHooks.dispatch(native, { PLUGIN_ROOT: "/plugin" }, first.io), 0);
-    assert.match(first.output.stdout, /Load context/);
-    assert.match(first.output.stderr, /frontmatter-invalid/);
-    const second = makeIo();
-    assert.equal(agentHooks.dispatch(native, { PLUGIN_ROOT: "/plugin" }, second.io), 0);
-    assert.equal(second.output.stderr, "");
-  } finally {
-    if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
-    else process.env.CSL_AGENT_KIT_HOME = previous;
-    fs.rmSync(data, { recursive: true, force: true });
-  }
-});
-
-test("dispatch injects global session prompts for Claude Code", { concurrency: false }, () => {
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hooks-claude-"));
-  const previous = process.env.CSL_AGENT_KIT_HOME;
-  process.env.CSL_AGENT_KIT_HOME = data;
-  const hooks = path.join(data, "hooks");
-  fs.mkdirSync(hooks, { recursive: true });
-  fs.writeFileSync(path.join(hooks, "directive.md"), "---\nschema: agent-hooks/v1\nevent: session-start\naction: inject-prompt\nenabled: true\n---\nPersistent directive.\n");
-  const output = { stdout: "", stderr: "" };
-  const io = {
-    stdout: { write: (value) => { output.stdout += value; } },
-    stderr: { write: (value) => { output.stderr += value; } },
-  };
-
-  try {
-    const native = JSON.stringify({ hook_event_name: "SessionStart", session_id: "claude", cwd: data });
-    assert.equal(agentHooks.dispatch(native, { CLAUDE_PLUGIN_ROOT: "/plugin" }, io), 0);
-    assert.match(output.stdout, /Persistent directive/);
-    assert.equal(output.stderr, "");
-  } finally {
-    if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
-    else process.env.CSL_AGENT_KIT_HOME = previous;
-    fs.rmSync(data, { recursive: true, force: true });
-  }
-});
-
-test("dispatch maps PermissionRequest and PreCompact blocks to native JSON", { concurrency: false }, () => {
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), "agent-hooks-native-block-"));
-  const previous = process.env.CSL_AGENT_KIT_HOME;
-  process.env.CSL_AGENT_KIT_HOME = data;
-  const scripts = path.join(data, "hooks", "scripts");
-  const hooks = path.join(data, "hooks");
-  fs.mkdirSync(scripts, { recursive: true });
-  fs.mkdirSync(hooks, { recursive: true });
-  fs.writeFileSync(path.join(scripts, "deny.sh"), "#!/bin/sh\nprintf denied >&2\nexit 2\n", { mode: 0o700 });
-  const capture = () => {
-    const output = { stdout: "", stderr: "" };
-    return { output, io: { stdout: { write: (value) => { output.stdout += value; } }, stderr: { write: (value) => { output.stderr += value; } } } };
-  };
-  try {
-    for (const [nativeEvent, event] of [["PermissionRequest", "permission-request"], ["PreCompact", "before-compact"]]) {
-      for (const file of fs.readdirSync(hooks).filter((file) => file.endsWith(".md"))) fs.unlinkSync(path.join(hooks, file));
-      fs.writeFileSync(path.join(hooks, `${event}.md`), `---\nschema: agent-hooks/v1\nevent: ${event}\naction: run-script\nenabled: true\nscript: deny.sh\n---\n`);
-      const captured = capture();
-      assert.equal(agentHooks.dispatch(JSON.stringify({ hook_event_name: nativeEvent, session_id: nativeEvent, cwd: data }), { PLUGIN_ROOT: "/plugin" }, captured.io), 0);
-      const response = JSON.parse(captured.output.stdout);
-      if (nativeEvent === "PermissionRequest") assert.equal(response.hookSpecificOutput.decision.behavior, "deny");
-      else assert.equal(response.continue, false);
-      assert.equal(captured.output.stderr, "");
-    }
+    assert.deepEqual(agentHooks.runEvent(swift, { host: "pi", workspace: data, eventBudgetMs: 2000 }).diagnostics, ["global:swift:condition-unknown"]);
   } finally {
     if (previous === undefined) delete process.env.CSL_AGENT_KIT_HOME;
     else process.env.CSL_AGENT_KIT_HOME = previous;
@@ -504,8 +395,8 @@ test("event deadline covers discovery and stops expired collection evaluation", 
   fs.mkdirSync(hooks, { recursive: true });
   fs.writeFileSync(path.join(hooks, "context.md"), "---\nschema: agent-hooks/v1\nevent: session-start\naction: inject-prompt\nenabled: true\n---\nprompt\n");
   try {
-    const payload = agentHooks.normalizePayload({ hook_event_name: "SessionStart", session_id: "s" }, "codex", "session-start", data);
-    assert.deepEqual(agentHooks.runEvent(payload, { host: "codex", workspace: data, eventBudgetMs: -1 }).diagnostics, ["global:event-budget-exhausted"]);
+    const payload = agentHooks.createEvent({host: "pi", event: "session-start", workspace: data, sessionId: "s"});
+    assert.deepEqual(agentHooks.runEvent(payload, { host: "pi", workspace: data, eventBudgetMs: -1 }).diagnostics, ["global:event-budget-exhausted"]);
     const condition = { some: { path: "/items", where: { path: "/value", op: "eq", value: true } } };
     assert.equal(agentHooks.evaluateCondition(condition, { items: Array.from({ length: 100000 }, () => ({ value: false })) }, Date.now() - 1).value, "unknown");
   } finally {
@@ -526,7 +417,7 @@ test("run-script inject-output surfaces stdout as a prompt on session-start", ()
   fs.writeFileSync(path.join(scripts, "emit.js"), "#!/usr/bin/env node\nprocess.stdout.write('dynamic context');\n", { mode: 0o700 });
   fs.writeFileSync(path.join(hooks, "emit.md"), "---\nschema: agent-hooks/v1\nevent: session-start\naction: run-script\nenabled: true\nscript: emit.js\ninject-output: true\n---\n");
   try {
-    const payload = agentHooks.normalizePayload({ hook_event_name: "SessionStart", session_id: "s" }, "pi", "session-start", data);
+    const payload = agentHooks.createEvent({host: "pi", event: "session-start", workspace: data, sessionId: "s"});
     const result = agentHooks.runEvent(payload, { host: "pi", workspace: data });
     assert.deepEqual(result.diagnostics, []);
     const prompt = result.prompts.find((item) => item.id === "global:emit");
@@ -550,7 +441,7 @@ test("run-script without inject-output keeps stdout out of prompts", () => {
   fs.writeFileSync(path.join(scripts, "emit.js"), "#!/usr/bin/env node\nprocess.stdout.write('ignored');\n", { mode: 0o700 });
   fs.writeFileSync(path.join(hooks, "emit.md"), "---\nschema: agent-hooks/v1\nevent: session-start\naction: run-script\nenabled: true\nscript: emit.js\n---\n");
   try {
-    const payload = agentHooks.normalizePayload({ hook_event_name: "SessionStart", session_id: "s" }, "pi", "session-start", data);
+    const payload = agentHooks.createEvent({host: "pi", event: "session-start", workspace: data, sessionId: "s"});
     const result = agentHooks.runEvent(payload, { host: "pi", workspace: data });
     assert.deepEqual(result.diagnostics, []);
     assert.equal(result.prompts.some((item) => item.id === "global:emit"), false);
@@ -579,7 +470,7 @@ test("inner scope injects built-in, user, and project agent-rules.md in order", 
   process.env.CSL_AGENT_KIT_HOME = data;
   try {
     // Built-in rules require no user or project file and reach every supported session host.
-    for (const host of ["codex", "claude-code", "pi"]) {
+    for (const host of ["pi"]) {
       const payload = agentHooks.createEvent({ event: "session-start", host, workspace: data });
       const result = agentHooks.runEvent(payload, { host, workspace: data });
       const prompt = result.prompts.find((item) => item.id === "inner:agent-rules");
@@ -636,7 +527,7 @@ test("inner CSL Agent Kit contract injects on supported session starts", { concu
   const io = { log() {}, error() {} };
   try {
     const prompts = new Map();
-    for (const host of ["codex", "claude-code", "pi"]) {
+    for (const host of ["pi"]) {
       const payload = agentHooks.createEvent({ event: "session-start", host, workspace: data });
       const result = agentHooks.runEvent(payload, { host, workspace: data });
       const prompt = result.prompts.find((item) => item.id === "inner:csl-agent-kit-contract");

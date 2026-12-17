@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "isolate-memory-formation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "由隔离的 Memory Agent 异步形成长期记忆",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 主 Agent 按需检索，独立 Memory Agent 在回复后异步形成记忆，遵守授权、可追溯及故障恢复要求，完成隔离验证与专题报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/isolate-memory-formation.md",
+    "sha256": "7297afb8b0ad6e31c83524ba1776374bfb96fdd6709dcb7ccac50c8b535d4952",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 23:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 限定 Pi 稳定结束后的可见消息，显式选择项目后建立分支基线与持久队列。\n2. 每批使用 Pi SDK 的隔离会话。通过受限读工具和结构化结果对接既有提案与事务；提供模型配置、审计、审批和恢复 CLI。\n3. 更新主 Agent 协议，在隔离根验证事件、失败、审批与跨会话效果，更新专题报告。当前无只读子代理调度工具。",
+    "result": "- T1: Pi SDK 1.4.0 和 1.10.0 回环评估通过。前台先退出，后台独立读取与提交，用户未批不可见，分支、回放、重试、拒绝和更正均通过。报告第 3 轮与 18 场景对照见 Execution Log 003。\n- Review gate: Skipped — [no-subagent] 当前 Pi 工具仅有 csl_review_config，无 csl_review_spawn 或独立子代理调度，MCP 搜索 subagent|review_spawn 无结果。仅自动 R2，无显式审查或未解决发现。",
+    "verification": "- Passed: 18 文件证据快照、双 SDK 回环、双 SQLite 形成对照、18 场景标签、单文件类型及语法、技能质量与专题 56 链接检查。自评保持，未测真实模型与全仓测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

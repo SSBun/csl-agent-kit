@@ -17,6 +17,7 @@ export interface SopCandidate {
 interface SopQuery {
 	workspace: string;
 	query?: string;
+	explicitQuery?: boolean;
 	operation?: string;
 	filePath?: string;
 	fileEvidence?: string;
@@ -30,15 +31,15 @@ const { searchSops, workspaceFile } = require("../../skills/meta/agent-sops/scri
 };
 const { resolveEntry } = require("../../skills/meta/agent-hooks/scripts/lib/store.js");
 const { ruleStatus } = require("../../skills/meta/agent-hooks/scripts/lib/runtime.js");
-const { readTask, sectionsOf } = require("../../skills/meta/task-core-lib/shared/lib/task-core.js");
+import { store } from "./task-store.ts";
 
 function focusedTaskQuery(workspace: string, taskId: string | undefined): string {
 	if (!taskId) return "";
 	try {
-		const task = readTask(workspace, taskId);
-		if (task.status.state !== "in_progress") return "";
-		const scope = sectionsOf(task.text, "Scope")[0]?.body ?? [];
-		return [task.title, ...task.targets.map(({ text }: { text: string }) => text), ...scope].join("\n").slice(0, 8_192);
+		const task = store(workspace, "show", "task", taskId);
+		if (task.status !== "in_progress") return "";
+		const scope = typeof task.scope === "string" ? task.scope : Object.values(task.scope ?? {}).flat().join("\n");
+		return [task.title, ...task.targets.flatMap(({ description, acceptanceCriteria }: { description: string; acceptanceCriteria?: string[] }) => [description, ...acceptanceCriteria ?? []]), scope].join("\n").slice(0, 8_192);
 	} catch {
 		return "";
 	}
@@ -97,7 +98,7 @@ export function registerSopDiscovery(pi: ExtensionAPI) {
 		parameters: {
 			type: "object",
 			properties: {
-				query: { type: "string", description: "Exact SOP name or search terms" },
+				query: { type: "string", description: "SOP name, name keywords, description phrase, or alias" },
 				operation: { type: "string", description: "Known project type or planned operation" },
 				filePath: { type: "string", description: "File path within this workspace" },
 				useTask: { type: "boolean", description: "Include the current Task title, target, and scope" },
@@ -120,7 +121,7 @@ export function registerSopDiscovery(pi: ExtensionAPI) {
 			if (!browsing && !query && !operation && !filePath) {
 				return { content: [{ type: "text", text: "No current Task to search. Supply a name, file path, or operation." }], details: {} };
 			}
-			const matches = searchSops({ workspace: ctx.cwd, query, operation, filePath });
+			const matches = searchSops({ workspace: ctx.cwd, query, operation, filePath, explicitQuery: true });
 			const available = params.onlyNew ? matches.filter(({ file }) => !seen.has(file)) : matches;
 			const offset = typeof params.offset === "number" && Number.isSafeInteger(params.offset) ? params.offset : 0;
 			const start = params.onlyNew ? 0 : Math.max(0, offset);

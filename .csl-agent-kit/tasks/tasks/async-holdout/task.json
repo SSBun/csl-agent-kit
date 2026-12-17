@@ -1,0 +1,188 @@
+{
+  "schema": "task/v2",
+  "id": "async-holdout",
+  "title": "异步作业隔离审查盲测",
+  "version": 14,
+  "updatedAt": "2026-12-16T08:06:02.496Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T07:59:34.608Z",
+  "scope": "独立合成项目和 Luna low 重复对照",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "验证行为真值，比较两组证据检出、误报和成本"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "fixture",
+      "description": "构建并验证隔离项目和判分规则"
+    },
+    {
+      "id": "live",
+      "description": "采集并核对多次审查"
+    }
+  ],
+  "startedAt": "2026-12-16T07:59:34.676Z",
+  "states": {
+    "fixture": {
+      "status": "completed",
+      "startedAt": "2026-12-16T07:59:34.855Z",
+      "result": "32 次行为见证符合预期，24 次预览输入摘要完全一致，判分约定已固定。",
+      "finishedAt": "2026-12-16T08:01:03.222Z"
+    },
+    "live": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:01:03.428Z",
+      "result": "24 次实测完成，C 12/12，D 10/12，两次误报已追踪。",
+      "finishedAt": "2026-12-16T08:04:31.522Z"
+    }
+  },
+  "results": {
+    "bench": "32 次行为验证，24 份输入摘要一致，工具返回哈希已核对，D 误报集中于 00 的第1和3轮。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/rubric.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "新异步队列四配置三轮，普通组全对，CSL 两次误报。单任务不能推断总体优劣。",
+  "review": {
+    "grade": "R2",
+    "reason": "多条件合成行为及盲测判分需要交叉核对",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/bench.mjs",
+        "sha256": "2d22a6b9b45c263c68bc348ec6fcc0cb75ede5221642ad61a83cd0bb6878533e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+        "sha256": "b72ee9e2dccbb5c24b8f84f25f2f4f5d3635578bd62ca52bcf59b19ef918b6d7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/report.md",
+        "sha256": "b7456e40cd77d912c5b0b6f25ff970101374f47bcf5b9b1e035b803c5f162d0e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/rubric.md",
+        "sha256": "98be2fcf278488a4099b1ad60e7178e84274a5b20483191b32233cf6a3b1b0f4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/scores.csv",
+        "sha256": "be95275bd1fa840e3e514ff0439ea8a5e0f6911b97d635310227d4c380314b5c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6",
+    "snapshot": "snapshot:async-holdout:da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/00-1D.json",
+        "sha256": "254bb8c9754f4fb4bb4e2dec553de1ac8466b0ef30ac15239cd2d13923bf1b24"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/00-2C.json",
+        "sha256": "264db852f091df9a990f9e5301e8ad0e6e4e81969408e102b1c7a5018a77a5a6"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/10-1D.json",
+        "sha256": "159765c279ea1227a94faa8e22b9c1d8a2beaa6c2224f60ff87b4f74631aab5e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/live.log",
+        "sha256": "59172418f39ae3059f8c6b4eca747ad82ea3cd0a1f8a0e2665827529116c298a"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/preview.log",
+        "sha256": "256a102d008ebe058fdee311cef93a3815994a37995d336a06f0a1ce0dbbd7f5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/11-1D.json",
+        "sha256": "6778e2057a9a34e35988f38ef44e3ff042e5c28400d37e7b76cc8ae8c7193edf"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T08:05:52.723Z",
+      "kind": "review",
+      "text": "审查未发现阻塞项。复核单独目录、授权和轨迹，不据此声称底层权限已全面审计。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "101c0705-145f-4c36-8ed4-0d433432466d",
+      "snapshot": "snapshot:async-holdout:da682807274765f1cac6bfc818fcb84c446ed43b96a4b06020165324355dbfa6",
+      "outcome": "no blocking findings",
+      "archiveHash": "d8a45b4ea19e16284d5f4c4e85758a3bf667263c5a191e69ea8c2aebd78c936b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "再次运行32次行为见证，逐行匹配24份用量、耗时和工具次数。未运行项目测试。",
+    "at": "2026-12-16T08:06:01.764Z"
+  },
+  "completedAt": "2026-12-16T08:06:02.496Z"
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "task/v2",
+  "id": "memory-parsing-logs",
+  "title": "自动记忆解析诊断日志",
+  "version": 28,
+  "updatedAt": "2026-12-17T04:59:04.599Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T04:51:20.205Z",
+  "scope": "本地队列与 agent show",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按尝试查看解析过程、结果和校验失败上下文"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "capture",
+      "description": "记录受限诊断"
+    },
+    {
+      "id": "inspect",
+      "description": "接入查询并验证"
+    }
+  ],
+  "startedAt": "2026-12-17T04:51:20.297Z",
+  "states": {
+    "capture": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:55:20.833Z",
+      "result": "TR-1 正常中断保存阶段，租约恢复记录未知阶段。",
+      "finishedAt": "2026-12-17T04:56:11.527Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:56:11.667Z",
+      "result": "历史任务兼容，内存 SQLite 恢复记录显式标记阶段未知。",
+      "finishedAt": "2026-12-17T04:56:11.939Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 已核对 queue toggle 将 running 置 paused/STOPPED 且 epoch 变化，旧进程仅为同任务同次暂停保留非文本阶段；worker 语法检查通过。历史任务空日志、200 条上限、脱敏和崩溃恢复经本地预览核验，未跑项目测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T04:55:16.182Z",
+      "kind": "reset",
+      "text": "TR-1：补齐中断和恢复记录，重新验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T04:57:16.628Z",
+      "kind": "review",
+      "text": "确认 TR-1：停用更换 epoch 后旧 worker 无法通过 owned 写入。将只允许暂停任务保存非文本阶段日志。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T04:59:03.923Z",
+      "kind": "review",
+      "text": "TR-1 已复核，暂停任务仅保留同次阶段，未恢复队列。独立复审无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/worker.js",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/diagnostics.js",
+      "change": "created"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/decisions.js",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/control.js",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/agent.js",
+      "change": "modified"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "runId": "5141d129-0edd-4e64-b8af-8f4c15be070b",
+      "snapshot": "snapshot:memory-parsing-logs:d8d97472451ec3e67fe8f6a945ae3ba97578acf4c665b2a165120b2ddecf5e68",
+      "outcome": "findings",
+      "archiveHash": "c6032ea9dc819374c038f60e0f1977fe227bda85c3212ab6b942086657859d93"
+    },
+    {
+      "runId": "e1d179c4-763f-483b-a2d8-b1ca9a0ecd84",
+      "snapshot": "snapshot:memory-parsing-logs:976f7e811e22f2bfcc37661cd73f4d6a4c1f0d1d7004ccb83c32df07ae20d6ef",
+      "outcome": "no blocking findings",
+      "archiveHash": "4ba2eae14fd5ac0d64fd34d259e5c9aac7d01588b926a21c5b19d7f5b3ea4762"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "TR-1 停用时受限的非文本阶段日志，检查租约和暂停边界。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "3d308bb3c8d53610a964602bec7a0d1b604eb4a95241c1b3d7bec7d9edf370a3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/diagnostics.js",
+        "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "adbd9795a9b5d1e4a43cb3852ac6161672c82938ae20ad137892665b475944d2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "976f7e811e22f2bfcc37661cd73f4d6a4c1f0d1d7004ccb83c32df07ae20d6ef",
+    "snapshot": "snapshot:memory-parsing-logs:976f7e811e22f2bfcc37661cd73f4d6a4c1f0d1d7004ccb83c32df07ae20d6ef",
+    "extra": [
+      {
+        "file": "bin/memory/knowledge.js",
+        "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "388f793bd0cab3296df8bec8f6c49ce7b7541a7daab9d718126cdb0dc0d45fee"
+      },
+      {
+        "file": "bin/memory/formation/graph-contract.js",
+        "sha256": "c875032fed532b16e572a919a557a86cde599c82069d2252d6f5aa721bb08b52"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "五文件 node --check 通过，历史失败任务仍可查询且 logs 为空。内存 SQLite 预览脱敏、200 条、失败差异和恢复。未跑测试套件或真实提取。",
+    "at": "2026-12-17T04:59:04.267Z"
+  },
+  "completedAt": "2026-12-17T04:59:04.599Z"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "enable-guard-session-lifecycle-controls",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持 Guard 会话内暂停停止和重启",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 Guard 查看会话内直接暂停、停止和重启同一个 Guard；停止后仍有可用的重启入口，无需返回主会话手动操作。"
+    },
+    {
+      "id": "t2",
+      "description": "暂停、停止、恢复和重启有明确且可核验的效果，重启保留 Guard 身份、职责及会话，确认旧执行进程退出后才启动新执行者。"
+    },
+    {
+      "id": "t3",
+      "description": "生命周期控制保留目标授权、用户中止和未知投递保护，只读或陈旧客户端不能控制其他实例；反馈、文档与现有管理入口保持一致。"
+    }
+  ],
+  "scope": "补齐 Guard 查看窗口内的生命周期控制，支持直接输入明确的暂停／恢复／停止／重启请求及等价短命令。停止后保留控制入口；主会话仍拥有执行进程生命周期。包括已有主会话管理入口、必要说明与隔离验证，不操作用户现有 Guard 或业务任务，不运行单元／项目测试，不创建 worktree。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/enable-guard-session-lifecycle-controls.md",
+    "sha256": "0ec4db7b24b3ad4b3d6c14afaf0c7de29e72851eca96b58d3a22804b4638fc15",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 20:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/enable-guard-session-lifecycle-controls/reviews/round-01.md",
+        "hash": "7535301f3ddd8bdbcae673ea6cb963d89c14f642f96c5e126d7a51a65a309723",
+        "snapshot": "artifacts/enable-guard-session-lifecycle-controls/evidence/b9df308063a2b3e5ed5ffc37c05a287b747738ded85b05178fa9be5293c132d4.json",
+        "digest": "b9df308063a2b3e5ed5ffc37c05a287b747738ded85b05178fa9be5293c132d4",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 追踪查看客户端、daemon 和主会话 bridge 的控制边界，保存当前行为基线。\n2. 为查看窗口保留连接主会话 bridge 的受控管理通道，校验可写查看者身份；实现串行停止／恢复／重启和旧进程退出核验。\n3. 查看端识别明确、完整的生命周期请求，停止后保留窗口控制，不把模型输出或普通业务消息当管理命令；同步主会话 restart 入口与说明。\n4. 使用隔离存储、合成目标、本机确定性模型和真实进程／IPC／原生客户端验证；运行语法、必要类型与技能质量检查，完成 R2 独立只读审查和最终验证。",
+    "result": "- T1: 真实Guard进程、SDK1.8、Unix IPC及原生client中，完整控制请求实现暂停/恢复/停止/重启；模型请求未返回时可暂停。同窗口停止后可重启，重开已停止Guard不自动启动且可明确重启。基线及当前观察、完整阶段轨迹见本任务evidence；未操作用户实例或实际Rex窗口。\n- T2: lifecycle-smoke-result.json观察pause/resume沿用PID、stop后旧PID身份确认退出、restart更换PID与generation而保留Guard ID/职责/SDK会话及修改后的600秒计划；覆盖活跃重启、初始化暂停保持和已受理操作不因查看端关闭而取消。新实例初始化仍如实显示starting。\n- T3: 真实IPC拒绝只读、跨Guard绑定和陈旧代次；保留用户中止、未结投递、unknown保护，主会话重载可重新取得控制，退出后不可重启。职责回归通过，无业务提示投递；真实SDK扩展加载观察到restart schema。语法、技能质量0失败0警告、11本地链接和2JSON示例通过。曾一轮60秒中断已单独记录并核对清理，当前完整轨迹已通过；未运行单元/项目测试或独立TS语义类型检查。\n- Review gate: Passed — round-01 为实际fresh只读独立审查，未确认finding或Target阻断缺口；负责人复核33文件快照及Git身份一致，精确身份风险已核验。保留真实Rex/硬件和全网络时序未验证的覆盖边界。",
+    "verification": "- Passed: 独立报告已保存并核验，33文件字节和Git身份与审查快照一致，T1-T3及三维自评仍适用。当前完整生命周期轨迹及职责回归、真实SDK扩展schema、语法和技能质量证据有效；中断轮已单独记录并清理，不作为成功。未运行单元/项目测试或独立TS语义检查，未操作真实用户Guard或Rex窗口；旧实例仍需首次加载升级。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

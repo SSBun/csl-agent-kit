@@ -1,0 +1,155 @@
+'use strict';
+const {randomUUID} = require('node:crypto');
+const {setTimeout: delay} = require('node:timers/promises');
+const {atomic,state,active,fail,hash,project,open} = require('./queue.js');
+const {extract,modelConfig} = require('./agent.js');
+const {checkWorkspace,proposals,stage,apply} = require('./decisions.js');
+
+const {traceAttempt,recordRecovery} = require('./diagnostics.js');
+const LEASE = 30000;
+function claim(db,epoch,owner) {
+  return atomic(db,()=>{
+    active(db,epoch);
+    const service = state(db);
+    if (service.owner && service.heartbeat>Date.now()-LEASE) return false;
+    db.prepare('UPDATE service SET owner=?,heartbeat=?,error=NULL').run(owner,Date.now());
+    recordRecovery(db);
+    db.exec("UPDATE jobs SET state=CASE WHEN attempts>=3 THEN 'failed' ELSE 'pending' END,error='INTERRUPTED' WHERE state='running'");
+    return true;
+  });
+}
+function owned(db,epoch,owner,fn) {
+  return atomic(db,()=>{
+    active(db,epoch);
+    if (state(db).owner!==owner) fail('LEASE_LOST','Worker replaced');
+    return fn();
+  });
+}
+function code(e) { return /^[A-Z][A-Z_0-9]{1,64}$/.test(e?.code) ? e.code : 'FORMATION_FAILED'; }
+async function processOne({db,p,epoch,owner,host,signal,extractor=extract}) {
+  const lock = fn=>owned(db,epoch,owner,fn);
+  const job = lock(()=>{
+    const next = db.prepare("SELECT * FROM jobs WHERE state='pending' ORDER BY rowid LIMIT 1").get();
+    if (!next || next.due>Date.now()) return null;
+    db.prepare("UPDATE jobs SET state='running',attempts=attempts+1 WHERE id=?").run(next.id);
+    return next;
+  });
+  if (!job) return false;
+  const trace = traceAttempt(job);
+  function saveTrace(outcome,error,message) {
+    try {
+      atomic(db,()=>{
+        const service=state(db);
+        if (service.enabled && service.epoch===epoch && service.owner===owner) {
+          trace.save(db,outcome,error,message);
+        } else if (service.epoch!==epoch && db.prepare("SELECT 1 FROM jobs WHERE id=? AND state='paused' AND attempts=? AND error='STOPPED'").get(job.id,job.attempts+1)) {
+          // Disabling revokes the lease. Keep only phase metadata for this
+          // paused attempt, without changing the job or restarting formation.
+          trace.clear();
+          trace.save(db,'interrupted','STOPPED');
+        }
+      });
+    } catch { /* Diagnostics are best effort and cannot change disposition. */ }
+  }
+  trace.mark('workspace');
+  try {
+    checkWorkspace(p);
+    if (job.payload!==null) {
+      trace.mark('payload');
+      const entries = JSON.parse(job.payload);
+      if (hash([job.session,entries])!==job.id) fail('EVENT_CHANGED','Payload digest failed');
+      trace.mark('model',{entries:entries.length});
+      const model = modelConfig('show',undefined,host.agentDir);
+      const name = `${model.provider}/${model.id}`;
+      if (job.model && job.model!==name) fail('MODEL_CHANGED','Retry explicitly after a model change');
+      lock(()=>db.prepare('UPDATE jobs SET model=? WHERE id=?').run(name,job.id));
+      job.model=name;
+      const deadline = AbortSignal.any([signal,AbortSignal.timeout(300000)]);
+      const output = await new Promise((resolve,reject)=>{
+        const timeout=()=>reject(Object.assign(Error('Extraction stopped'),{code:'EXTRACTION_STOPPED'}));
+        deadline.addEventListener('abort',timeout,{once:true});
+        Promise.resolve().then(()=>extractor({p,host,model,entries,signal:deadline,onPhase:trace.mark}))
+          .then(resolve,reject).finally(()=>deadline.removeEventListener('abort',timeout));
+      });
+      deadline.throwIfAborted();
+      lock(()=>{
+        trace.mark('candidates',{count:Array.isArray(output?.candidates)?output.candidates.length:null});
+        const changes=proposals(p,job,entries,output,trace);
+        trace.clear();
+        trace.mark('stage',{states:changes.map(change=>change.state)});
+        stage(db,job,output,changes);
+      });
+    } else trace.mark('resume_staged');
+    trace.mark('apply');
+    const pending = new Map();
+    for (const row of db.prepare("SELECT * FROM changes WHERE job=? AND state='ready' ORDER BY rowid").all(job.id)) {
+      signal.throwIfAborted();
+      lock(()=>apply(db,p,row,scope=>pending.set(scope.kind,scope)));
+    }
+    // A batch can affect both this project and the user's preference index.
+    for (const scope of pending.values()) {
+      signal.throwIfAborted();
+      trace.mark('index',{scope:scope.kind});
+      await require('./sync-index.js').syncIndex(p.root,scope);
+    }
+    lock(()=>db.prepare("UPDATE jobs SET state='completed',error=NULL WHERE id=?").run(job.id));
+  } catch (e) {
+    if (signal.aborted || state(db).epoch!==epoch) {
+      saveTrace('interrupted','INTERRUPTED');
+      throw e;
+    }
+    const retry = job.attempts < 2 && !['REVISION_CONFLICT','PROJECT_MISMATCH','MODEL_CHANGED','EVIDENCE_MISMATCH'].includes(e.code);
+    lock(()=>{
+      db.prepare('UPDATE jobs SET state=?,error=?,due=? WHERE id=?').run(retry?'pending':'failed',code(e),Date.now()+1000*4**job.attempts,job.id);
+    });
+    saveTrace(retry?'retry':'failed',code(e),e.message);
+    return true;
+  }
+  saveTrace('completed');
+  return true;
+}
+async function run(p,host,epoch) {
+  const db = open(p);
+  if (!db) return;
+  const owner = randomUUID();
+  if (!claim(db,epoch,owner)) { db.close(); return; }
+  const stop = new AbortController();
+  const cancel = ()=>stop.abort();
+  process.once('SIGTERM',cancel);
+  process.once('SIGINT',cancel);
+  const pulse = setInterval(()=>{
+    try {
+      if (!db.prepare('UPDATE service SET heartbeat=? WHERE owner=? AND enabled=1 AND epoch=?').run(Date.now(),owner,epoch).changes) cancel();
+    } catch { cancel(); }
+  },1000);
+  try {
+    let last = Date.now();
+    while (!stop.signal.aborted) {
+      if (await processOne({db,p,host,epoch,owner,signal:stop.signal})) { last=Date.now(); continue; }
+      if (Date.now()-last>15000 && owned(db,epoch,owner,()=>{
+        if (db.prepare("SELECT 1 FROM jobs WHERE state='pending'").get()) return false;
+        db.exec('UPDATE service SET owner=NULL,heartbeat=NULL');
+        return true;
+      })) break;
+      await delay(250);
+    }
+  } finally {
+    clearInterval(pulse);
+    process.off('SIGTERM',cancel); process.off('SIGINT',cancel);
+    atomic(db,()=>{
+      if (state(db).owner!==owner) return;
+      db.exec("UPDATE jobs SET state='pending',error='INTERRUPTED' WHERE state='running'; UPDATE service SET owner=NULL,heartbeat=NULL");
+    });
+    db.close();
+  }
+}
+if (require.main===module) {
+  const [root,epoch,host] = process.argv.slice(2);
+  const p=project(root);
+  run(p,JSON.parse(host),epoch).catch(e=>{
+    const db=open(p);
+    db?.prepare('UPDATE service SET error=? WHERE epoch=? AND owner IS NULL').run(code(e),epoch);
+    db?.close(); process.exitCode=1;
+  });
+}
+module.exports = {claim,processOne,run,LEASE};

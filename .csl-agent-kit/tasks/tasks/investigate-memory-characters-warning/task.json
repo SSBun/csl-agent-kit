@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "investigate-memory-characters-warning",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "调查 Memory 索引 store.characters 警告",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明截图警告的代码原因、影响、处理建议及证据限制，不修改实现"
+    }
+  ],
+  "scope": "只调查截图警告，不修改实现、不重启用户进程、不运行单元测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/investigate-memory-characters-warning.md",
+    "sha256": "be48151d95469830e5b863c3ef5e3a82a6d550fd716096104001aa16da7507d3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 11:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 核对 memory-bridge.ts:9,65-79 与 store.js:14,458；新进程 characters=function，用户/项目首页156/3493字符，预算4000。异常仅跳过本轮 Memory 索引注入；缓存或加载副本差异待原进程确认，建议完整重启后复查，不修改实现。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 再次直接require确认characters为function，两级首页156/3493且预算4000；核对结论未将缓存猜测写为确定事实，自评不变，未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

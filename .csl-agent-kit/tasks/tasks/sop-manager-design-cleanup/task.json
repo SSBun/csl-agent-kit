@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-manager-design-cleanup",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Manager Design Cleanup",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Rename the process SOP example from `good-sop-example.md` to `process-sop-example.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Update `sop-manager/SKILL.md` so it no longer assumes every SOP is step-based."
+    },
+    {
+      "id": "s3",
+      "description": "Migrate `swift-api-design.md` to the rule SOP format."
+    },
+    {
+      "id": "s4",
+      "description": "Validate frontmatter, references, and SOP structures."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP changes with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-manager-design-cleanup.md",
+    "sha256": "950aa344479fe9311201e0645fc4a3ca682dc6f6ecfc2452d8062dae199abaee",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Rename the process SOP example from `good-sop-example.md` to `process-sop-example.md`.\n- [x] Update `sop-manager/SKILL.md` so it no longer assumes every SOP is step-based.\n- [x] Migrate `swift-api-design.md` to the rule SOP format.\n- [x] Validate frontmatter, references, and SOP structures.\n- [x] Audit the SOP changes with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

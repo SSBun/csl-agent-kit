@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "ssbun-sop-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SSBun SOP Storage",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Move user SOP storage into the SSBun-owned local folder: `~/.ssbun-skills/sops`."
+    },
+    {
+      "id": "s2",
+      "description": "Update SOP lookup, create, learn, see, release, hook, and script path references."
+    },
+    {
+      "id": "s3",
+      "description": "Record the naming correction for short preferences as tips, not rules."
+    },
+    {
+      "id": "s4",
+      "description": "Test the updated skill, script, hook command, and path searches."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/ssbun-sop-storage.md",
+    "sha256": "5159c4705d183259aeb33480a7063a928bf325d6cee0f0199c1b51fbed4bc82d",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Move user SOP storage into the SSBun-owned local folder: `~/.ssbun-skills/sops`.\n- [x] Update SOP lookup, create, learn, see, release, hook, and script path references.\n- [x] Record the naming correction for short preferences as tips, not rules.\n- [x] Test the updated skill, script, hook command, and path searches.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

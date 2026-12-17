@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "task-file-newest-first-rule",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Task File Newest-First Rule",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a local `AGENTS.md` rule requiring newest-first ordering for `tasks/todo.md` and `tasks/lessons.md` entries."
+    },
+    {
+      "id": "s2",
+      "description": "Record this user correction in `tasks/lessons.md`, inserted at the top for readability."
+    },
+    {
+      "id": "s3",
+      "description": "Verify the changed rule structure and formatting."
+    },
+    {
+      "id": "s4",
+      "description": "Update this task entry with review evidence."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-file-newest-first-rule.md",
+    "sha256": "241e10ea3df1842ac2ca2676845721836abd604d122f453002e3e11519091e25",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a local `AGENTS.md` rule requiring newest-first ordering for `tasks/todo.md` and `tasks/lessons.md` entries.\n- [x] Record this user correction in `tasks/lessons.md`, inserted at the top for readability.\n- [x] Verify the changed rule structure and formatting.\n- [x] Update this task entry with review evidence.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

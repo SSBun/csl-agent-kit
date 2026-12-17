@@ -3,7 +3,7 @@ import test from "node:test";
 
 import cslSkillCommands from "../pi/extensions/csl-skill-commands.ts";
 
-test("registers bug-fix without a test-triage alias", () => {
+test("does not register non-core bug-fix or test-triage aliases", () => {
   const commands = new Map();
   cslSkillCommands({
     registerCommand(name, command) {
@@ -11,7 +11,7 @@ test("registers bug-fix without a test-triage alias", () => {
     },
   });
 
-  assert.ok(commands.has("bug-fix"));
+  assert.equal(commands.has("bug-fix"), false);
   assert.equal(commands.has("test-triage"), false);
   assert.equal(commands.has("task-mode"), false, "csl-settings owns /task-mode; do not shadow it with a Skill alias");
 });
@@ -25,17 +25,18 @@ test("registers nested skill commands without removed Matt Pocock skills", () =>
   });
 
   const selectedNames = [
-    "align",
     "archive",
     "task-review",
-    "skill-quality",
     "task",
     "task-plan",
     "task-queue",
-    "git-conflict",
-    "tldr",
   ];
   const removedNames = [
+    "skill-quality",
+    "csl-evals",
+    "align",
+    "git-conflict",
+    "tldr",
     "domain-modeling",
     "grill-me",
     "grill-with-docs",

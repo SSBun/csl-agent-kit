@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "rewrite-triggerify-skill-guidance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Rewrite Triggerify skill guidance",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Define the skill's operational and source-of-truth boundaries."
+    },
+    {
+      "id": "s2",
+      "description": "Document the seven existing management operations."
+    },
+    {
+      "id": "s3",
+      "description": "Add a post-mutation inspection flow using the current CLI."
+    },
+    {
+      "id": "s4",
+      "description": "Document matcher, scope, host-support, and reporting constraints."
+    },
+    {
+      "id": "s5",
+      "description": "Run the required rule audit after user permission."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rewrite-triggerify-skill-guidance.md",
+    "sha256": "1fdea84d565c6a8d594077b7d906cd665fe9c564dd8c4b61d51ffe15ad341f39",
+    "status": "completed",
+    "original": "Completed (2026-07-23 10:46)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Define the skill's operational and source-of-truth boundaries.\n- [x] Document the seven existing management operations.\n- [x] Add a post-mutation inspection flow using the current CLI.\n- [x] Document matcher, scope, host-support, and reporting constraints.\n- [x] Run the required rule audit after user permission.",
+    "result": "Replaced the Triggerify skill with a concise English operational guide. It now treats the CLI as authoritative, uses qualified IDs for mutations, distinguishes configured and effective state, keeps project rules metadata-only, and avoids documenting the unimplemented standalone `check` command.",
+    "verification": "Passed `skill-quality` package validation with no failures or warnings.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

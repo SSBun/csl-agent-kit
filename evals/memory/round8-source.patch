@@ -1,0 +1,72 @@
+--- core.js
++++ core.js
+@@ -295,8 +295,7 @@
+ 
+ function retrieve(store, scope, input) {
+   fields(input, ['scope','query','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search']);
+-  const mode = input.search === undefined ? 'hybrid' : input.search;
+-  if (!['fts5','vector','hybrid','rerank'].includes(mode)) fail('Invalid search mode');
++  if(input.search!==undefined && !['fts5','vector','hybrid','rerank'].includes(input.search)) fail('Invalid search mode');
+   for (const k of ['includeSources','includeExcerpts','includeFlagged']) if (input[k] !== undefined && typeof input[k] !== 'boolean') fail('Invalid source option');
+   if (input.includeExcerpts && !input.includeSources) fail('includeExcerpts requires includeSources');
+   const context = input.context === undefined ? null : knowledge.plan(input.context,input.query);
+@@ -304,14 +303,12 @@
+   if (input.includeUser !== undefined && typeof input.includeUser !== "boolean") fail("includeUser 必须是布尔值。");
+   const budget = input.budget === undefined ? {} : input.budget;
+   fields(budget, ['maxItems','maxChars','maxOutputBytes']);
+-  // Scale the combined foreground budget with the fivefold increase in candidates.
+-  const full = mode === 'hybrid';
+-  const maxItems = integer(budget.maxItems ?? (full ? 15 : 3), 'maxItems', 1, 50);
+-  const maxChars = integer(budget.maxChars ?? (full ? 10000 : 2000), 'maxChars', 1, 100000);
+-  const maxBytes = integer(budget.maxOutputBytes ?? (full ? 40960 : 8192),'maxOutputBytes',1,1048576);
++  const maxItems = integer(budget.maxItems ?? 3, 'maxItems', 1, 50);
++  const maxChars = integer(budget.maxChars ?? 2000, 'maxChars', 1, 100000);
++  const maxBytes = integer(budget.maxOutputBytes ?? 8192,'maxOutputBytes',1,1048576);
+   const filter = scope.kind === "project" && input.includeUser !== false
+     ? `((${predicate(scope, "m")}) OR m.scope='user')` : `(${predicate(scope, "m")})`;
+-  return pack(search(store,{...input,search:mode},queries,filter,context),maxItems,maxChars,maxBytes);
++  return pack(search(store,input,queries,filter,context),maxItems,maxChars,maxBytes);
+ }
+ 
+ function inspect(store,scope,input) {
+--- retrieval.js
++++ retrieval.js
+@@ -217,14 +217,14 @@
+         item.reason='vector';item.score=-row.score;
+       }
+       if(expanded) item.reason='terminology';
+-      if (input.search !== 'hybrid' && !context && metadata.summary && row.content.length>(input.budget?.maxChars??2000) && metadata.summary.length<row.content.length) {
++      if (!context && metadata.summary && row.content.length>(input.budget?.maxChars??2000) && metadata.summary.length<row.content.length) {
+         item.content=metadata.summary;item.summaryOnly=true;
+       }
+       if (context) {
+         item.matchedDimensions = dimensions;
+         item.intentMatch = priority >= 0;
+         if (tags) item.reason = 'applicability';
+-        if (input.search !== 'hybrid' && (metadata.summary || row.content.length > 320)) {
++        if (metadata.summary || row.content.length > 320) {
+           item.content = metadata.summary || row.content.slice(0,320).replace(/[\uD800-\uDBFF]$/,'');
+           item.summaryOnly = true;
+         }
+@@ -271,7 +271,6 @@
+ function search(store,input,queries,filter,context){
+   const lexical=()=>rank(store,input,queries,filter,context);
+   if(!input.search||input.search==='fts5')return lexical();
+-  if (!process.env.CSL_MEMORY_SOCKET) return {...lexical(),fallback:'MODEL_DISABLED'};
+   const local=require('./providers/local');
+   const query=input.query||queries.map(x=>x.query).join(' ');
+   const authorized=()=>store.query(`SELECT m.id,m.scope,m.project_id,m.revision FROM memories m
+--- formation/agent.js
++++ formation/agent.js
+@@ -47,10 +47,7 @@
+       async execute(_id,args) {
+         try {
+           const input = {[key]:args[key],scope:{kind:'project',projectId:p.projectId}};
+-          if (operation==='retrieve') {
+-            input.includeUser=false;
+-            input.search='fts5'; // Keep background formation independent of foreground inference.
+-          }
++          if (operation==='retrieve') input.includeUser=false;
+           const data = runMemory(operation,input,{workspace:p.root}).data;
+           return {content:[{type:'text',text:JSON.stringify(data)}],details:{}};
+         } catch (e) { onToolFailure(); throw e; }

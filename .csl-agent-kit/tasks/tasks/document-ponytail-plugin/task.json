@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "document-ponytail-plugin",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "编写 Ponytail 插件详细报告与技能中文翻译",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "docs/reports/ponytail-plugin-report.md 基于源码完整说明 Ponytail 插件架构及全部命令的实现原则"
+    },
+    {
+      "id": "t2",
+      "description": "报告包含 Ponytail 随附技能提示词的忠实中文翻译"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/document-ponytail-plugin.md",
+    "sha256": "4f6d4c3a301eee84c777a34b71823be3a723ee1bb11a34cfed0c57509ce94ddb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-20 15:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 清点包清单、Pi 扩展、配置与六个随附 Skill 的权威源码。\n2. 追踪模式生命周期、提示词注入、状态显示和命令分发的实现路径。\n3. 按“定义—作用—工作原理—实现方式—命令原则—中文翻译—边界”编写报告。\n4. 对照源码检查命令、模式、技能和翻译覆盖范围。",
+    "result": "- T1: 报告基于 package.json、Pi 扩展、配置与提示词构建源码，覆盖架构、生命周期及六个命令的实现原则\n- T2: 报告附录 A–F 覆盖六个随附 SKILL.md 的 frontmatter 语义与正文中文翻译\n- Review gate: Skipped — 用户未要求独立 adversarial review",
+    "verification": "- Passed: 静态脚本确认 manifest、6 个 Pi 命令、6 个翻译附录、主结构和基准边界均覆盖；git diff --check 通过",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

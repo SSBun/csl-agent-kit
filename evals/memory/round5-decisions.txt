@@ -1,0 +1,93 @@
+'use strict';
+const {runMemory} = require('../core.js');
+const {sensitive} = require('../knowledge.js');
+const {project,hash,fail,active,atomic} = require('./queue.js');
+
+function checkWorkspace(p) {
+  if (project(p.root).file !== p.file) fail('PROJECT_MISMATCH','Workspace identity changed');
+}
+function short(value,limit=500) {
+  if (typeof value!=='string' || !value.trim() || value.length>limit) fail('INVALID_RESPONSE','Missing or excessive evidence');
+  return value;
+}
+function proposals(p, job, entries, output) {
+  checkWorkspace(p);
+  if (!Array.isArray(output?.candidates) || output.candidates.length>8 || sensitive(output)) fail('INVALID_RESPONSE','Invalid or sensitive result');
+  short(output.reason);
+  return output.candidates.map((item,index)=>{
+    const entry = entries.find(e=>e.id===item?.entry);
+    if (!entry || !entry.text.includes(short(item.quote,1000)) || !['user','project'].includes(item.scope)) fail('EVIDENCE_MISMATCH','Missing visible evidence');
+    if ((item.scope==='user' || item.candidate?.metadata?.kind==='preference') && entry.role!=='user') fail('EVIDENCE_MISMATCH','Preference requires user evidence');
+    if (item.candidate?.metadata?.kind==='preference' && item.scope!=='user') fail('INVALID_RESPONSE','Preferences require approval');
+    if (!['completion','decision','failure','preference','correction'].includes(item.event)) fail('INVALID_RESPONSE','Unknown event');
+    const scope = item.scope==='user'?{kind:'user'}:{kind:'project',projectId:p.projectId};
+    const source = {type:'session',uri:`pi:${job.session}/${entry.id}`,digest:hash(entry),excerpt:item.quote};
+    const candidate = {...item.candidate,basis:entry.role==='user'?'user-stated':'observed',sources:[source]};
+    // The model may emit empty optional lists when no technology applies.
+    // Preserve all populated constraints and leave malformed fields to Core.
+    const tags = candidate.metadata?.appliesTo;
+    if (tags && typeof tags==='object' && !Array.isArray(tags)) {
+      const kept = {...tags};
+      for (const key of ['technologies','modules','topics','harnesses','scenarios']) {
+        if (Array.isArray(kept[key]) && !kept[key].length) delete kept[key];
+      }
+      candidate.metadata = {...candidate.metadata,appliesTo:kept};
+      if (!Object.keys(kept).length) delete candidate.metadata.appliesTo;
+    }
+    const request = {scope,event:item.event,assessment:item.assessment,candidate,target:item.target};
+    const verdict = runMemory('propose',request,{workspace:p.root}).data;
+    const reason = short(item.reason);
+    const proposal = {job:job.id,index,scope,source,reason,action:verdict.action,disposition:verdict.reason,related:verdict.related};
+    let state = 'skipped';
+    if (verdict.write) {
+      proposal.write = verdict.write;
+      const ref = verdict.related[0];
+      if (ref) proposal.before = runMemory('get',{scope,id:ref.id,revision:ref.revision},{workspace:p.root}).data.memory;
+      state = scope.kind==='project' && ['create','reinforce'].includes(verdict.action) ? 'ready' : 'waiting';
+    } else if (verdict.action==='conflict') state='conflict';
+    return {id:hash(proposal),state,proposal};
+  });
+}
+
+// Commit the exact plan before touching Memory Core. A crash between databases
+// reuses this same payload and idempotency key instead of calling the model again.
+function stage(db, job, output, changes) {
+  const insert = db.prepare('INSERT INTO changes(id,job,state,proposal) VALUES(?,?,?,?)');
+  for (const change of changes) insert.run(change.id,job.id,change.state,JSON.stringify(change.proposal));
+  db.prepare('UPDATE jobs SET reason=?,payload=NULL WHERE id=?').run(output.reason,job.id);
+}
+function apply(db,p,row) {
+  const proposal = JSON.parse(row.proposal);
+  if (hash(proposal)!==row.id || !proposal.write) fail('PROPOSAL_CHANGED','Proposal identity mismatch');
+  if (row.state!=='approved' && (row.state!=='ready' || proposal.scope.kind!=='project' || !['create','reinforce'].includes(proposal.action))) fail('APPROVAL_REQUIRED','Explicit approval is required');
+  const {operation,input} = proposal.write;
+  if (!['remember','revise'].includes(operation) || hash(input.scope)!==hash(proposal.scope) ||
+      (input.scope.kind==='project' && input.scope.projectId!==p.projectId)) fail('SCOPE_MISMATCH','Invalid proposal scope');
+  checkWorkspace(p);
+  const result = runMemory(operation,{...input,idempotencyKey:`formation-${row.id}`},{workspace:p.root});
+  if (!result.ok) fail(result.error.code,'Memory write failed');
+  const {id,revision} = result.data.memory;
+  db.prepare("UPDATE changes SET state='applied',result=?,error=NULL WHERE id=?").run(JSON.stringify({id,revision}),row.id);
+  return {id,revision};
+}
+function decide(db,p,id,approve,epoch) {
+  atomic(db,()=>{
+    active(db,epoch);
+    const row = db.prepare('SELECT * FROM changes WHERE id=?').get(id);
+    if (!row || !['waiting','approved'].includes(row.state) || hash(JSON.parse(row.proposal))!==id) fail('NOT_PENDING','No matching pending proposal');
+    if (row.state==='approved' && !approve) fail('ALREADY_APPROVED','Reconcile the approved write first');
+    db.prepare('UPDATE changes SET state=? WHERE id=?').run(approve?'approved':'rejected',id);
+  });
+  if (!approve) return {id,state:'rejected'};
+  try {
+    return atomic(db,()=>{
+      active(db,epoch);
+      const row = db.prepare('SELECT * FROM changes WHERE id=?').get(id);
+      return {id,state:'applied',result:apply(db,p,row)};
+    });
+  } catch(e) {
+    db.prepare("UPDATE changes SET error=? WHERE id=? AND state='approved'").run(e.code || 'WRITE_FAILED',id);
+    throw e;
+  }
+}
+module.exports = {checkWorkspace,proposals,stage,apply,decide};

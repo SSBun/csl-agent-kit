@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "remove-rtk-include-from-agents-template",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove RTK Include From AGENTS Template",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove `@/Users/caishilin/.codex/RTK.md` from `/Users/caishilin/.codex/AGENTS.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Remove the same include from `/Users/caishilin/Desktop/personal/skills/skills/inject-may-agents/references/AGENTS.template.md`."
+    },
+    {
+      "id": "s3",
+      "description": "Update the AGENTS contract test so RTK include is not required."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `/Users/caishilin/Desktop/personal/skills/tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Run validation and local quality gate audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-rtk-include-from-agents-template.md",
+    "sha256": "a7a75a549ff6788924e1fe1917742115142509112e4ab35ab821e27f2c72b536",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove `@/Users/caishilin/.codex/RTK.md` from `/Users/caishilin/.codex/AGENTS.md`.\n- [x] Remove the same include from `/Users/caishilin/Desktop/personal/skills/skills/inject-may-agents/references/AGENTS.template.md`.\n- [x] Update the AGENTS contract test so RTK include is not required.\n- [x] Record the correction in `/Users/caishilin/Desktop/personal/skills/tasks/lessons.md`.\n- [x] Run validation and local quality gate audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "configure-astra-context-1050k",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将当前 Astra 上下文配置调整为 1050k",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明当前 272k 上下文配置的来源。"
+    },
+    {
+      "id": "t2",
+      "description": "将当前 gpt-6-astra 的上下文配置调整为 1050000 tokens，并验证配置读取结果。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/configure-astra-context-1050k.md",
+    "sha256": "967fddfe51aab65f69798c2b2fef4b2847e20edd5666912d18001695b0cbdbf1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-11 17:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对当前会话的 provider、模型、推理强度及模型目录中的上下文元数据。\n2. 使用 Pi 官方支持的单模型覆盖，仅调整当前 Astra 的上下文窗口，保留其他模型和输出配置。\n3. 通过离线模型加载、JSON 结构与改动范围检查验证；说明当前会话的刷新步骤及未验证的服务端限制。",
+    "result": "- T1: 会话环境确认为 openai-codex/gpt-6-astra、xhigh；修改前离线 Pi 模型列表为 272K，models-store.json 中该模型 contextWindow=272000、maxTokens=128000，models.json 原先仅有 gpt-5.6-sol 的 872000 覆盖。\n- T2: 在 /Users/caishilin/.pi/agent/models.json 仅新增 openai-codex.modelOverrides.gpt-6-astra.contextWindow=1050000；离线 pi --no-extensions --list-models gpt-6-astra 加载成功，窗口显示舍入后的 1.1M、输出仍为 128K。JSON 与去除新增项后的语义 SHA256 验证其他配置不变；settings.json 与 models-store.json 哈希不变。当前会话需用 /model 重新选择模型；未发送大上下文服务端请求，未运行测试。\n- Review gate: Skipped — 当前 R1 的四项依据已记录：单模型官方覆盖可逆、范围明确，修改前后实际离线加载与未改配置哈希检查通过；无显式独立审查要求。",
+    "verification": "- Passed: 最终重新执行 Pi 离线模型列表成功：Astra=1.1M 舍入显示、输出128K；JSON精确值1050000和最终SHA256均与assessment一致；任务范围diff检查与Context校验通过。仅验证本地配置加载，当前UI需/model重选，未发送1050k请求或运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

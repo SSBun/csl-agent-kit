@@ -1,0 +1,198 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-p5-delivery",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/subagent-p5-delivery/evidence/integration.log",
+      "sha256": "33ad83cb0ba9e067837ca1846bfe92ac5278932dafdea21ddae55605b4a1e1a7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/subagent-p5-delivery/evidence/integration.mjs",
+      "sha256": "ccb9a7639690c23129317f417efc72fbbe0b4859e386baee72a4f6da39a3f267",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/subagent-p5-delivery/evidence/pi.log",
+      "sha256": "77c795efa83a93d2bedcea562f9e59104f313566a8bf4fe59509babf79340ea9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "de58dea0fd47fd31c7b2976a7444efd43c780129997cb24517dda2e13e45c772",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-candidate.ts",
+      "sha256": "651a512df2807becffb98b898b5bb87a2bdcf517d6a77cb8315330d8a090fc5c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-inventory.ts",
+      "sha256": "e0d96c8617823a081b3b3580da2198cd0ad875a0e0f91053174a33dfce237826",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-parent.ts",
+      "sha256": "af722e1a351175a71020579601b62463c31132171a758cca453f4a06f809be02",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-roles.ts",
+      "sha256": "02048da1821d9f5c432fae83884702b9cde0c618e24c844b8c4fbba52ad50a4d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "bfcb8ee2147b9d75aa0bcd2c716633317c085943836bcb06efa4f5daf19f87fd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-store.ts",
+      "sha256": "074e0b367038ec44b06ff464dd7183c607fbda7bb38ff0726dadaa49cea55566",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-worker.ts",
+      "sha256": "3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-workspace.ts",
+      "sha256": "bf2d48a8d04f38ad06a6ac5790f28fb87892bf4a7eaa31fd920aea77956f5dbf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-apply.test.mjs",
+      "sha256": "8c21fd027b00bec1d20b9ba6b5d313d5e9eea0cc1cf83d10246e759fdeb6b027",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-overlay.test.mjs",
+      "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-storage.test.mjs",
+      "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-worker.test.mjs",
+      "sha256": "ba7984dbe0869f21a52013678908b2a301b5454198b42e82043fa0fe64f6d251",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "59f85d182b7b3e433a62d38cd037b06e880bf0bd1321f0bf35e9362c138eb2f8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

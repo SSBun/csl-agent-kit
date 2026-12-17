@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "verify-subagent-live-p4",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4 真实模型端到端验证",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "隔离调用真实 Pi 模型验证通信、并发、压缩和跨进程续聊，报告实际结果及限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/verify-subagent-live-p4.md",
+    "sha256": "55617da454dd469cb15b6335195c4d6a4a284234ee7be775bf104bc75b6384ad",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:54)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "通过 Pi 1.10.0 加载仓库扩展，使用隔离的主会话和合成工作区，经已配置的 magpie/codex/gpt-6.1-sol 请求真实模型。对照 SDK 直接调工具和主模型派发入口。",
+    "result": "- T1: 日志 001 七份真实请求观察，父模型派发路径成功，保留直接调用读取异常。\n- Review gate: Skipped — 只读验证，未修改产品",
+    "verification": "- Passed: 核对七份日志共 39 次响应及六项源码摘要。已区分真实父模型入口与直接工具入口。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

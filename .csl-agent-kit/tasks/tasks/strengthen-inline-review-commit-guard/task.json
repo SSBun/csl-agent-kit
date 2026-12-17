@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "strengthen-inline-review-commit-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "加强临时审查说明提交检测",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "完整暂存内容任意位置包含由 @code 与 -review 拼接而成的保留字符串时拒绝提交，不依赖注释前缀、文件类型或 begin/end 是否完整"
+    },
+    {
+      "id": "t2",
+      "description": "不含保留字符串的普通业务注释不被阻断；工作区与暂存内容仍分开处理，检查不修改或暂存文件"
+    },
+    {
+      "id": "t3",
+      "description": "补充并运行相关回归测试，明确精确字符串匹配的识别范围及限制"
+    }
+  ],
+  "scope": "用户明确选择基于既有特殊标记的字符串搜索，不进行自然语言语义判断，不添加推送检查。沿用当前测试工作的授权，运行相关回归测试。规则适用于字符串、行尾、文档示例和二进制中的同形保留文本，不设文件豁免。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/strengthen-inline-review-commit-guard.md",
+    "sha256": "8fd4c3e22220d0055aedc0c61d579e7ea3027a58cfe78f754987709a7269c92d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 14:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/strengthen-inline-review-commit-guard/reviews/round-01.md",
+        "hash": "82ad457bd29b120b39c8558dc658dd1828e7870f3171f3e26e33e8743fce1960",
+        "snapshot": "artifacts/strengthen-inline-review-commit-guard/evidence/68de4435086111ac76465cee2663994a05e1e20cd24f174af326c88a6d036d10.json",
+        "digest": "68de4435086111ac76465cee2663994a05e1e20cd24f174af326c88a6d036d10",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 用精确固定字符串扫描完整 index，移除注释前缀要求。\n2. 更新规则说明及测试，覆盖任意位置标记、普通内容与未暂存说明的区别。\n3. 协议自身代码和文档使用等价的字符串拼接／占位表示，避免新规则阻止正常协议实现提交；保持生成和清理协议不变。\n4. 运行回归与技能质量门禁，独立审查后最终验证。",
+    "result": "- T1: 完整index扫描使用git grep -F固定字符串，去除原注释前缀正则。新增字符串、行尾、JSON残缺后缀、Markdown示例、文本嵌入、非注释二进制6类场景均阻断；完整/残缺原标记回归继续通过。见evidence/tests.log和task-owned.diff。\n- T2: 普通注释/业务字符串继续放行，未暂存说明不影响干净index，index及工作区只读回归通过。协议代码和文档改用拼接或转义，无文件白名单；临时repo暂存两个完整技能包通过新扫描，清理协议及CRLF回归通过。\n- T3: 相关套件91/91通过、0跳过；guard行97.24%、分支91.21%。两个技能包quality通过，两脚本syntax及变更文件空白检查通过。规则文档明确精确字符串、大小写及不识别无标记/编码文本的边界。不重跑已有6项失败的无关Hooks套件；未执行真实提交或推送。\n- Review gate: Passed — 独立Reviewer df93a494-da2f-4de1-a29b-12093dbb92c9 Findings:none，round-01已保存并核验；主会话check-evidence逐文件核对12文件快照一致，审查提出的有条件快照证据缺口已消除。真实宿主加载/提交限制保留。",
+    "verification": "- Passed: 最终快照及1份审查报告摘要校验通过，hook入口可执行权限有效；清理预览按原node调用契约无需可执行位。T1–T3、91项通过的回归及Self Assessment仍对应当前内容；无真实提交、推送或宿主重载。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

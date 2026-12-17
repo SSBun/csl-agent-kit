@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "add-pi-tips-and-sop-lifecycle-hooks",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Add Pi Tips And SOP Lifecycle Hooks",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add test fixtures for Pi session context injection, SOP candidate routing, tool reminders, and Figma result reminders."
+    },
+    {
+      "id": "s2",
+      "description": "Refactor SOP candidate routing into a reusable module without changing the Codex hook behavior."
+    },
+    {
+      "id": "s3",
+      "description": "Add a Pi extension using `session_start`, `session_compact`, `input`, `before_agent_start`, `tool_call`, and `tool_result`."
+    },
+    {
+      "id": "s4",
+      "description": "Inject tips and SOP summaries from `~/.csl-agent-kit/` into Pi's per-turn system prompt."
+    },
+    {
+      "id": "s5",
+      "description": "Update package scripts, README, and changelog."
+    },
+    {
+      "id": "s6",
+      "description": "Run Node tests, Pi extension loading tests, skill validation, package checks, and local quality gate audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-pi-tips-and-sop-lifecycle-hooks.md",
+    "sha256": "6296baae0ec048fd28d322116e09c2d030ca411b07013a40df5ced44150643ec",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add test fixtures for Pi session context injection, SOP candidate routing, tool reminders, and Figma result reminders.\n- [x] Refactor SOP candidate routing into a reusable module without changing the Codex hook behavior.\n- [x] Add a Pi extension using `session_start`, `session_compact`, `input`, `before_agent_start`, `tool_call`, and `tool_result`.\n- [x] Inject tips and SOP summaries from `~/.csl-agent-kit/` into Pi's per-turn system prompt.\n- [x] Update package scripts, README, and changelog.\n- [x] Run Node tests, Pi extension loading tests, skill validation, package checks, and local quality gate audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

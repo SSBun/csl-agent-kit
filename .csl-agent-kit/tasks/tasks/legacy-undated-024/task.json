@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-024",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "集成选定的 Matt Pocock Skills",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认 13 个选定上游技能、现有发现机制与同名 `grill-me` 冲突。"
+    },
+    {
+      "id": "s2",
+      "description": "将选定技能放入专用的 `skills/mattpocock/` 目录，并移除顶层旧版 `grill-me` 以避免重复名称。"
+    },
+    {
+      "id": "s3",
+      "description": "让 CLI 安装器和 Pi 命令发现递归识别该专用目录中的独立技能。"
+    },
+    {
+      "id": "s4",
+      "description": "添加最小回归测试，验证嵌套技能进入 symlink 安装与 Pi 命令发现。"
+    },
+    {
+      "id": "s5",
+      "description": "运行聚焦与全量检查、打包检查和 `skill-quality` 审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-024.md",
+    "sha256": "f745e2241bf580997a7442577fdbfcfa5868bb7ab3b9436bcf2b9b2939c57b08",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认 13 个选定上游技能、现有发现机制与同名 `grill-me` 冲突。\n- [x] 将选定技能放入专用的 `skills/mattpocock/` 目录，并移除顶层旧版 `grill-me` 以避免重复名称。\n- [x] 让 CLI 安装器和 Pi 命令发现递归识别该专用目录中的独立技能。\n- [x] 添加最小回归测试，验证嵌套技能进入 symlink 安装与 Pi 命令发现。\n- [x] 运行聚焦与全量检查、打包检查和 `skill-quality` 审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

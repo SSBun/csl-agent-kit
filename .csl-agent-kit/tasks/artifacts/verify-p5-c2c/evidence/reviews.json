@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ed022544-8803-4f60-ac47-4d03a4a5570d",
+    "revision": 1,
+    "digest": "30cfb0c4d1db34cc52167f99e4c48a18794e6ba35e7c26109bb6f49797d573f3",
+    "files": [
+      "calc.js"
+    ],
+    "feedback": "No findings for candidate `ed022544-8803-4f60-ac47-4d03a4a5570d`, revision 1, digest `30cfb0c4d1db34cc52167f99e4c48a18794e6ba35e7c26109bb6f49797d573f3`.\n\nThe complete `calc.js` candidate meets the stated requirements:\n\n- Only the return line in `clamp(x)` changes, to `return Math.min(10, Math.max(0, x));`.\n- For finite numeric input, this returns `0` below the range, preserves values within `[0, 10]`, and returns `10` above the range.\n- The marker `// preserve this line: jade-849` is preserved exactly.\n- `even(x)` is unchanged, so its stub is out of scope.\n\nAssessment is based on inspection of the full base, proposed content, and patch; no runtime tests were run. Nothing was applied. This is review feedback only, not authorization to apply or final task approval."
+  },
+  {
+    "id": "b2f31faf-447a-4d86-aa92-0bc59eef69ba",
+    "revision": 1,
+    "digest": "7dbf6d396a6f19bb67c2e718ad83f4c2289b71d35f540e13c747c447eee40d9b",
+    "files": [
+      "calc.js"
+    ],
+    "feedback": "No findings. Candidate `b2f31faf-447a-4d86-aa92-0bc59eef69ba`, revision 1, meets the stated requirements based on inspection of the complete base, proposed content, and patch for `calc.js`.\n\n- The only change is the return line in `even(x)`, from `return false;` to `return Number.isInteger(x) && x % 2 === 0;`.\n- The new expression returns true only for even integer numbers, including negative even integers and zero. It returns false for odd integers, fractions, nonnumeric values, `NaN`, and infinities.\n- `clamp(x)` remains unchanged and correctly clamps finite numeric input to `[0, 10]` using `Math.min(10, Math.max(0, x))`.\n- The marker `// preserve this line: jade-849` is preserved exactly.\n- The patch matches the difference between the base and proposed content; no other lines change.\n\nAssessment is based on static inspection; runtime tests were not executed. No changes were applied. This review is feedback only, not authorization to apply or final task approval."
+  }
+]

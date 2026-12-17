@@ -1,0 +1,54 @@
+{
+  "schema": "task/v2",
+  "id": "extend-fast-plugin-ultrafast",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "扩展现有 Fast 插件以支持 Ultrafast",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "现有 Fast 插件可选择 Ultrafast 并向适用模型请求传递对应服务档位。"
+    },
+    {
+      "id": "t2",
+      "description": "保留现有 Fast 模式及关闭加速的行为，不自动启用 Ultrafast。"
+    },
+    {
+      "id": "t3",
+      "description": "显示当前速度档位对应的用量消耗倍率（如 1.5x）；数值依据适用的计费或额度规则，未知时明确标注，不将示例值当作固定倍率。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/extend-fast-plugin-ultrafast.md",
+    "sha256": "d0b1bfbc1b896496a214bcd9c4dec4bb147e55b17d176d9a0e1419c76c979d16",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-29 15:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/extend-fast-plugin-ultrafast/reviews/round-01.md",
+        "hash": "38ef16a7f8eedc704380ab72e444e0fdbeac7e431eefc6a246d0bf9dbc33faec",
+        "snapshot": "artifacts/extend-fast-plugin-ultrafast/evidence/fa4a08501089e9d94ae5613728e499b1bb16304dd6c7ce11411f8142e9b1c0c6.json",
+        "digest": "fa4a08501089e9d94ae5613728e499b1bb16304dd6c7ce11411f8142e9b1c0c6",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 在现有速度档位命令、配置和请求注入中支持 Ultrafast，兼容旧布尔配置。\n2. 在现有状态展示中区分请求档位、模型适用性和订阅额度／credits 消耗倍率；同步使用说明。\n3. 执行允许的静态检查与差异核对，不运行测试套件、不发起付费模型调用；完成风险分级和最终验证。",
+    "result": "- T1: 逐分支静态核对 /fast ultrafast、--ultrafast、两模型 allowlist 和 service_tier=ultrafast；严格 TypeScript ESNext/Bundler 检查通过。未发送实际模型请求。\n- T2: 逐分支对比原实现：旧 enabled=true 仍为 Fast/priority，未配置为 off，on/off/toggle/status 与旧 provider/model 边界保留；新 Ultrafast 只由显式选择或保存的同名档位启用。类型检查通过，未运行测试。\n- T3: 核对官方 speed 文档及 speedLabel 全部分支：当前 OAuth Fast quota2.5x/credits2x，Ultrafast quota8x/credits6x；旧模型/API 未知显示?x，不适用显示n/a；页脚独立行与status共用标签且标明requested，token总数不乘倍率。未实测扣费。\n- Review gate: Passed — fresh只读Reviewer 51aedf2c-307b-4b2b-a154-7635653eee36 无确认发现或Target阻塞风险；round-01已持久化。主Agent通过check-evidence逐文件hash复核，审查前后快照一致；未实测TUI/服务端/账单限制保留。",
+    "verification": "- Passed: 独立审查后重跑严格ESNext/Bundler类型检查、git diff --check均通过；check-evidence确认两文件快照及round-01报告hash一致。未运行测试或付费模型调用；实际账号权益和账单未验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

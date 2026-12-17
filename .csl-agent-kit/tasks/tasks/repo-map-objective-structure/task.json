@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-objective-structure",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Objective Structure",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove subjective/audit-style sections from the repo-map skill."
+    },
+    {
+      "id": "s2",
+      "description": "Update repo-map examples to show objective structure, modules, and key types."
+    },
+    {
+      "id": "s3",
+      "description": "Rewrite the generated `ZHShortStory` repo-map file in the objective format."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the skill, examples, and generated file."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-objective-structure.md",
+    "sha256": "dc33bbe7c77ded02bfcd7dabd6bc135d2a9e423eb0c399412d4d184abb4d306a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove subjective/audit-style sections from the repo-map skill.\n- [x] Update repo-map examples to show objective structure, modules, and key types.\n- [x] Rewrite the generated `ZHShortStory` repo-map file in the objective format.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the skill, examples, and generated file.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

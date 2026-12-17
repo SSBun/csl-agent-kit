@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "auto-migrate-invalid-workspace-context",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "默认迁移旧版 Workspace Context",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "workspace-context 在当前工作区发现缺失或无效 Project Core 的旧版 tasks/context.md 时，无需另行确认便默认执行迁移，使后续 core 与 validate 成功"
+    },
+    {
+      "id": "t2",
+      "description": "自动迁移只写入有权威来源支持的 Core 与 Packs，保留无法安全迁移的原内容，并在验证失败时恢复写前文件"
+    },
+    {
+      "id": "t3",
+      "description": "默认 Agent 规则、workflow gates、skill metadata、行为 fixtures、消费者检查与 Context Pack 对迁移语义保持一致"
+    },
+    {
+      "id": "t4",
+      "description": "当前任务的全部且仅相关改动以一个 focused conventional-style Git commit 提交，其他本地改动保持未暂存"
+    }
+  ],
+  "scope": "- 包含：当前工作区已有旧版 Context 的自动恢复迁移。\n- 排除：扫描或批量迁移其他工作区，以及在缺少可靠来源时编造 Core 内容。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/auto-migrate-invalid-workspace-context.md",
+    "sha256": "5645e38ba19bf3c06cbd01450c50de0c0106a6637636ec116d3239de897ec8bb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-20 17:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 明确自动迁移触发、来源、保留、回滚与降级边界。\n2. 同步默认消费者、发现元数据、行为 fixtures 和持久 Context Pack。\n3. 运行非测试结构检查、Context 校验及 skill package 审计。\n4. 检查工作树，隔离并提交当前任务相关改动。",
+    "result": "- T1: SKILL Session Gate 与 Default Migration 规定现有 pre-v1/无效 Core 在披露前自动迁移，并由 query fixture 映射为 MigrateThenLoadCore。\n- T2: 迁移契约要求最小权威来源、禁止占位事实和跨工作区扫描、保留未解决旧文本，并在 core/validate 失败时恢复精确写前内容。\n- T3: super-agent rules、workflow gates、skill metadata、README、routing/query fixtures、消费者断言与 CTX-workspace-context 已同步默认迁移语义。\n- T4: 已创建 focused commit，提交仅含当前任务相关路径；git status 确认其他本地改动继续未暂存。\n- Review gate: Skipped — 用户未要求独立 adversarial review。",
+    "verification": "- Passed: 已检查 staged snapshot、提交路径、git show 与提交后的 git status；结构检查和 diff check 通过，未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

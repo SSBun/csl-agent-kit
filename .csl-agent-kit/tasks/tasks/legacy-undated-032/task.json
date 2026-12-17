@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-032",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Swift 样例迁移为样式规则参考",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "用逐条规则和短示例创建 `swift-style.md`，覆盖 enum 注释、`MARK`、extension 与多参数方法布局。"
+    },
+    {
+      "id": "s2",
+      "description": "合并旧用户级 `swift-code-style.md` 的适用规则并删除该文件，同时删除被替代的 `swift.swift`。"
+    },
+    {
+      "id": "s3",
+      "description": "更新 Code Style SOP 的引用和 workspace context。"
+    },
+    {
+      "id": "s4",
+      "description": "验证 Markdown、引用、差异格式与技能规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-032.md",
+    "sha256": "36c6761670c8ca3391dad5b45337a6f1e364212f4354a7d1df7308240d7c8e60",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 用逐条规则和短示例创建 `swift-style.md`，覆盖 enum 注释、`MARK`、extension 与多参数方法布局。\n- [x] 合并旧用户级 `swift-code-style.md` 的适用规则并删除该文件，同时删除被替代的 `swift.swift`。\n- [x] 更新 Code Style SOP 的引用和 workspace context。\n- [x] 验证 Markdown、引用、差异格式与技能规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

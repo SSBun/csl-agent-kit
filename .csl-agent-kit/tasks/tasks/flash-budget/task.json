@@ -1,0 +1,229 @@
+{
+  "schema": "task/v2",
+  "id": "flash-budget",
+  "title": "Flash 输出预算与故障恢复实测",
+  "version": 14,
+  "updatedAt": "2026-12-16T10:51:51.443Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:36:18.272Z",
+  "scope": "同批合成案例 G 四预算和失败后 H 恢复",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "比较有效性、命中、误报、耗时与费用"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "collect",
+      "description": "配对采集与真实按需重试"
+    },
+    {
+      "id": "score",
+      "description": "逐份判读与核算"
+    }
+  ],
+  "startedAt": "2026-12-16T10:36:18.341Z",
+  "states": {
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:36:18.443Z",
+      "result": "128次首轮及16次按需重试",
+      "finishedAt": "2026-12-16T10:47:39.916Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:47:40.031Z",
+      "result": "首轮110/128，恢复后125/128，保留两次误报与一次重试失败。",
+      "finishedAt": "2026-12-16T10:49:07.355Z"
+    }
+  },
+  "results": {
+    "bench": "128+16，校验会话和原始配对，按行为编码。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "f0",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f1",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f2",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/score.py",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f3",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f4",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/labels.txt",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f5",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "8192首轮31/32，16384含恢复32/32，局限于四个合成项目。",
+  "review": {
+    "grade": "R2",
+    "reason": "模型实验评分与恢复策略",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/bench.mjs",
+        "sha256": "52189f970f6a589f5ed16795f52cfba9b503ac31f2307b580b5181bd2753bc9f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/cases.mjs",
+        "sha256": "4b4046ae7cb6a8d7146e6b85bbd76529ba5c8ecb35f1952e114ddab73cd51dda",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/labels.txt",
+        "sha256": "06d225bb56a026354e6aa947cae5a4b7663673930dd7511712c18ffd799f53d4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+        "sha256": "6882a638f0bf06c91b155a5ceca4751f35f2358efe3b7ff173cca0e13c91b9b7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/score.py",
+        "sha256": "2b1d63b700b4ffcb20cd31463b6261fd542a9b0cf6d83ed538ebaf1431dbf6ae",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/scores.csv",
+        "sha256": "84782c260c4ba0c1becb9923267b048790611f173ac3dd29d902ed5b38fd6e67",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8",
+    "snapshot": "snapshot:flash-budget:c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/preview.log",
+        "sha256": "94049e64755548ebe3bb6ccc2b04d3c622dbffc903a7d82c7ed85e58b2804de5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/rubric.md",
+        "sha256": "e664591972a652669cfd2857c77d8fb931e2511fca085d9ad9ab0aecbd0512e5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-messages01-2G.json",
+        "sha256": "cfef05ece4951018105f2e9824dd6ef5c3337150860f482021ebdf5c0c139cb3"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-messages10-1G.json",
+        "sha256": "dfd41b440a59a2ab9859662d234f4f229750ff3c7d22c2bc7113d34eab5f9d79"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-publish10-1G.json",
+        "sha256": "ae5fb97a5127963b8413de770d4081506fabebb01f2897c003239ceaa028f5de"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-quota01-2G.json",
+        "sha256": "5a9530dbf5bff844ab7631eac755f65ea3cfd8b86e3cee377b168b3963d62065"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/2300-labels01-2G.json",
+        "sha256": "3d6e3508bdb4e670a03fd94f421b2224f07039a6f92d6bfbc24398f4434eb310"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-labels00-2G.json",
+        "sha256": "2a36f1446d8576a371015cf033adfa63c245e8a8274e2ed596e04a6ca8269018"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-messages11-1G.json",
+        "sha256": "d5b88e170bca7a2dadd8fe9bc2a4c946aeb8f0c11af787462c8a2df6dcca8328"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/retry-16384-messages01-2H.json",
+        "sha256": "70eb79eec94e75d80c4c11079c9693de2b8ef02d8c19765532561ceaa0aec057"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/2300-publish00-2G.json",
+        "sha256": "8c2562c92eb6dfebf01ea0d936c5455fa316462ba9e657faf37dbdb9d19771e9"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-publish10-2G.json",
+        "sha256": "719463b58d7809aeb55fab19b06fa72289306c4674a916912b285e3c6cf8d0ef"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/8192-quota01-1G.json",
+        "sha256": "24afc7fd614e53cff6c86b70ad300c256a2a44268081bf156cedc8b8b083a413"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/retry-8192-quota01-1H.json",
+        "sha256": "a0ebf1b4b8d719f3ab931456d67a24bd41d6b5753164111f40bb81e88e7a55bf"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T10:51:50.088Z",
+      "kind": "review",
+      "text": "独立静态复核无阻塞。已检查七份额外字段与误报，样本外推有限。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "2b6f11c7-e3c0-49cc-ad18-fb97541ac331",
+      "snapshot": "snapshot:flash-budget:c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8",
+      "outcome": "no blocking findings",
+      "archiveHash": "5ecd749ef8b5536dc9822c0c9cf50a13ee88419b41127f450c1f3669d9e0d790"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "核对144份会话与输入摘要、行为见证、正式解析器、CSV调用耗时和费用总数。首轮110/128，恢复后125/128。",
+    "at": "2026-12-16T10:51:50.800Z"
+  },
+  "completedAt": "2026-12-16T10:51:51.443Z"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "integrate-memory-task-entry",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将长期记忆接入 Task 统一入口的实施方案",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "内置会话契约要求适用的 Task 在目标明确后按需检索长期记忆，并指向共享流程。启动注入保持契约正文和运行时模式的职责。"
+    },
+    {
+      "id": "t2",
+      "description": "执行、规划、Queue 及恢复路径按当前范围检索。检索失效时普通任务可继续，记忆内容只作为有来源的历史参考。"
+    },
+    {
+      "id": "t3",
+      "description": "通过最终验证并完成的任务可保存有证据且可复用的经验。写入有范围、来源和稳定幂等键。"
+    }
+  ],
+  "scope": "将已审阅的英文文案接入会话契约、工程指导、完成指导和共享记忆协议。覆盖任务执行、规划、Queue 及恢复路径，复用现有 Hook 注册、模式解析和记忆 CLI。保留现有目标对齐、权限、审查和完成门禁。真实业务记忆或项目身份的写入不属于实施验证范围。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/integrate-memory-task-entry.md",
+    "sha256": "320f38f5b7b83a826179af07ffda5515e501b3a25d787b30895f3cb154d3c15c",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 14:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "pending",
+      "t3": "pending"
+    },
+    "reports": [],
+    "plan": "1. 复核契约精简改动的交付基线。新增共享记忆协议，在契约增加一条任务记忆要求，通过已有 Engineering 和 Completion Guidance 接入适用阶段。如果发布基线尚无共享指导，改由三个工作流直接引用同一协议，避免双重触发。\n2. 复用 `agent-memory` 的 CLI 契约。调用仍由 Agent 在任务步骤发起，沿用现有宿主 Hook 注册、模式解析、授权和审查门禁。校验发布包包含共享协议、Skill 和 CLI。\n3. 用隔离数据根验证启动正文无记忆内容，任务查询命中适用记忆，未初始化时仅按需降级，区分空结果和数据库故障。验证范围隔离、候选排除、来源引用、写入重试幂等、仅在任务完成后写入，以及含指令的记忆不会改变执行范围。\n4. 在真实新会话中分别核验启动、Task 执行与恢复、规划、Queue 和显式记忆请求。分开记录脚本、CLI 和宿主行为证据。检查受影响 Skill 的 skill-quality，并为跨宿主契约变更预留独立只读审查。",
+    "result": "- T1: 四份英文内容及五个链接经核对。相对任务开始工作树，默认 confirm 脚本注入仅新增一条记忆指引；通过共享调度器复核 Pi、Codex、Claude Code 的默认 confirm、SOLO 和无效配置回退，均注入应有契约与模式，未创建记忆存储。\n- Review gate: Required — 当前缺少可读取范围快照的全新只读 Reviewer 调度能力，且 T2/T3 尚需真实会话证据。",
+    "verification": "",
+    "block": "- Reason: 当前工具无法调度全新且强制只读的独立 Reviewer，亦无可在当前会话直接验证所需新宿主会话任务行为的入口。代码、验证和范围快照保留，T2 和 T3 尚待运行证据。\n- Unblock when: 可核验新宿主会话完成任务检索、恢复或完成后写入，且提供可读当前快照的全新只读 Reviewer 调度能力。补齐 T2、T3 证据后进入独立审查及最终核验。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

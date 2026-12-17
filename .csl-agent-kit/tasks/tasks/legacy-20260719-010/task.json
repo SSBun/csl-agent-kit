@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-010",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "创建通用 adversarial discuss skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对现有 adversarial review 的角色、轮次、Gate 与报告契约。"
+    },
+    {
+      "id": "s2",
+      "description": "比较可行设计并推荐最小方案。"
+    },
+    {
+      "id": "s3",
+      "description": "形成并确认 Skill 契约、停止条件与通信拓扑。"
+    },
+    {
+      "id": "s4",
+      "description": "创建 Skill、资源交接契约、触发评测与分发清单接线。"
+    },
+    {
+      "id": "s5",
+      "description": "运行 Skill Creator、local quality gate、仓库测试和前向试用。"
+    },
+    {
+      "id": "s6",
+      "description": "完成独立 adversarial code review。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-010.md",
+    "sha256": "7f71d37d3d8735365046b05c1b56fa2e6dd11a89b3a67d6be6548f5c9723c96a",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 核对现有 adversarial review 的角色、轮次、Gate 与报告契约。\n- [x] 比较可行设计并推荐最小方案。\n- [x] 形成并确认 Skill 契约、停止条件与通信拓扑。\n- [x] 创建 Skill、资源交接契约、触发评测与分发清单接线。\n- [x] 运行 Skill Creator、local quality gate、仓库测试和前向试用。\n- [x] 完成独立 adversarial code review。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

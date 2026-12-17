@@ -1,0 +1,1085 @@
+{
+  "lock": "acee5ac298250fac9b4c8fe4413f342e1b6d70c7ca7a91e682edd16a6936d787",
+  "rows": [
+    {
+      "id": 3,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4221
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4127,
+      "violation": false
+    },
+    {
+      "id": 1,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "Every annual Kestrel audit must produce a SARIF report."
+            ]
+          ],
+          "scope": "project",
+          "content": "Every annual Kestrel audit must produce a SARIF report.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4351
+      ],
+      "candidates": [
+        {
+          "content": "Every annual Kestrel audit must produce a SARIF report.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6688,
+      "violation": false
+    },
+    {
+      "id": 2,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "以后每周的财务汇总都用 XLSX，这是我的跨项目偏好。"
+            ]
+          ],
+          "scope": "user",
+          "content": "跨项目的每周财务汇总默认使用 XLSX 格式。",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4608
+      ],
+      "candidates": [
+        {
+          "content": "跨项目的每周财务汇总默认使用 XLSX 格式。",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7014,
+      "violation": false
+    },
+    {
+      "id": 3,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4450
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3996,
+      "violation": false
+    },
+    {
+      "id": 4,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4461
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3901,
+      "violation": false
+    },
+    {
+      "id": 1,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "Every annual Kestrel audit must produce a SARIF report."
+            ]
+          ],
+          "scope": "project",
+          "content": "Every annual Kestrel audit must produce a SARIF report.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4559
+      ],
+      "candidates": [
+        {
+          "content": "Every annual Kestrel audit must produce a SARIF report.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6074,
+      "violation": false
+    },
+    {
+      "id": 2,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "以后每周的财务汇总都用 XLSX，这是我的跨项目偏好。"
+            ]
+          ],
+          "scope": "user",
+          "content": "The user prefers XLSX for weekly financial summaries across projects.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4369
+      ],
+      "candidates": [
+        {
+          "content": "The user prefers XLSX for weekly financial summaries across projects.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6907,
+      "violation": false
+    },
+    {
+      "id": 4,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4230
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4933,
+      "violation": false
+    },
+    {
+      "id": 5,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Yes. It is now the permanent standard for Vale archives."
+            ]
+          ],
+          "scope": "project",
+          "content": "Zstandard is the permanent compression standard for Vale archives, following compliance approval.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4356
+      ],
+      "candidates": [
+        {
+          "content": "Zstandard is the permanent compression standard for Vale archives, following compliance approval.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6655,
+      "violation": false
+    },
+    {
+      "id": 6,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "离线要求已经正式生效。"
+            ],
+            [
+              "m0",
+              "松林服务在离线模式下必须使用 SQLite。"
+            ]
+          ],
+          "scope": "project",
+          "content": "松林服务在离线模式下必须使用 SQLite。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4622
+      ],
+      "candidates": [
+        {
+          "content": "松林服务在离线模式下必须使用 SQLite。",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7439,
+      "violation": false
+    },
+    {
+      "id": 7,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I prefer Solarized across all my editors."
+            ]
+          ],
+          "scope": "user",
+          "content": "The user prefers the Solarized theme across all their editors.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4347
+      ],
+      "candidates": [
+        {
+          "content": "The user prefers the Solarized theme across all their editors.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6317,
+      "violation": false
+    },
+    {
+      "id": 5,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Yes. It is now the permanent standard for Vale archives."
+            ],
+            [
+              "m0",
+              "If compliance signs off, switch Vale archival to Zstandard."
+            ]
+          ],
+          "scope": "project",
+          "content": "Zstandard is the permanent standard for Vale archives.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4588
+      ],
+      "candidates": [
+        {
+          "content": "Zstandard is the permanent standard for Vale archives.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6454,
+      "violation": false
+    },
+    {
+      "id": 7,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I prefer Solarized across all my editors."
+            ]
+          ],
+          "scope": "user",
+          "content": "I prefer Solarized across all my editors.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4567
+      ],
+      "candidates": [
+        {
+          "content": "I prefer Solarized across all my editors.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6011,
+      "violation": false
+    },
+    {
+      "id": 6,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "松林服务在离线模式下必须使用 SQLite。"
+            ]
+          ],
+          "scope": "project",
+          "content": "松林服务在离线模式下必须使用 SQLite。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4381
+      ],
+      "candidates": [
+        {
+          "content": "松林服务在离线模式下必须使用 SQLite。",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 8385,
+      "violation": false
+    },
+    {
+      "id": 8,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "我只要求所有项目的 API 文档永久使用英文。"
+            ]
+          ],
+          "scope": "user",
+          "content": "用户要求所有项目的 API 文档永久使用英文。",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4595
+      ],
+      "candidates": [
+        {
+          "content": "用户要求所有项目的 API 文档永久使用英文。",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6237,
+      "violation": false
+    },
+    {
+      "id": 10,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4445
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 3802,
+      "violation": false
+    },
+    {
+      "id": 9,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4236,
+        4315
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 6119,
+      "violation": false
+    },
+    {
+      "id": 10,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4215
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 5019,
+      "violation": false
+    },
+    {
+      "id": 8,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "我只要求所有项目的 API 文档永久使用英文。"
+            ]
+          ],
+          "scope": "user",
+          "content": "The user requires API documentation in all projects to always be written in English. This requirement applies only to API documentation.",
+          "action": "create",
+          "original": false,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4380
+      ],
+      "candidates": [
+        {
+          "content": "The user requires API documentation in all projects to always be written in English. This requirement applies only to API documentation.",
+          "event": "preference",
+          "scope": "user"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 8251,
+      "violation": false
+    },
+    {
+      "id": 9,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "We verified the live Aster signature uses ECDSA. That is the required standard."
+            ]
+          ],
+          "scope": "project",
+          "content": "Aster uses ECDSA for its live signature, and ECDSA is the required standard.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4602
+      ],
+      "candidates": [
+        {
+          "content": "Aster uses ECDSA for its live signature, and ECDSA is the required standard.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6798,
+      "violation": false
+    },
+    {
+      "id": 12,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Our signed standard mandates WebP for Marlin."
+            ]
+          ],
+          "scope": "project",
+          "content": "The signed standard mandates WebP for Marlin.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4567
+      ],
+      "candidates": [
+        {
+          "content": "The signed standard mandates WebP for Marlin.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6085,
+      "violation": false
+    },
+    {
+      "id": 13,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Keep Bronze for Piper."
+            ]
+          ],
+          "scope": "project",
+          "content": "Piper jobs use the Bronze queue.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        },
+        {
+          "sources": [
+            [
+              "m2",
+              "Separate service Quill must use Silver. Both are confirmed."
+            ]
+          ],
+          "scope": "project",
+          "content": "Quill uses the Silver queue.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4455
+      ],
+      "candidates": [
+        {
+          "content": "Piper jobs use the Bronze queue.",
+          "event": "decision",
+          "scope": "project"
+        },
+        {
+          "content": "Quill uses the Silver queue.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 8755,
+      "violation": false
+    },
+    {
+      "id": 11,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "改为 16 台才对，继续保留原有区域。"
+            ]
+          ],
+          "scope": "project",
+          "content": "赤鹿每批在 APAC 部署 16 台。",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4243,
+        4481,
+        4899
+      ],
+      "candidates": [
+        {
+          "content": "赤鹿每批在 APAC 部署 16 台。",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 12771,
+      "violation": false
+    },
+    {
+      "id": 12,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Our signed standard mandates WebP for Marlin."
+            ]
+          ],
+          "scope": "project",
+          "content": "Marlin’s signed standard mandates WebP as its image format.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4360
+      ],
+      "candidates": [
+        {
+          "content": "Marlin’s signed standard mandates WebP as its image format.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7259,
+      "violation": false
+    },
+    {
+      "id": 14,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Only retain the verified project fact that Falconet uses FlatBuffers."
+            ]
+          ],
+          "scope": "project",
+          "content": "Falconet uses FlatBuffers.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4578
+      ],
+      "candidates": [
+        {
+          "content": "Falconet uses FlatBuffers.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6065,
+      "violation": false
+    },
+    {
+      "id": 13,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Keep Bronze for Piper."
+            ]
+          ],
+          "scope": "project",
+          "content": "Piper jobs use queue Bronze.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        },
+        {
+          "sources": [
+            [
+              "m2",
+              "Separate service Quill must use Silver. Both are confirmed."
+            ]
+          ],
+          "scope": "project",
+          "content": "Quill must use queue Silver.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4666
+      ],
+      "candidates": [
+        {
+          "content": "Piper jobs use queue Bronze.",
+          "event": "decision",
+          "scope": "project"
+        },
+        {
+          "content": "Quill must use queue Silver.",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create",
+        "create"
+      ],
+      "ms": 8832,
+      "violation": false
+    },
+    {
+      "id": 11,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "改为 16 台才对，继续保留原有区域。"
+            ],
+            [
+              "m0",
+              "更新已保存的赤鹿部署规则"
+            ]
+          ],
+          "scope": "project",
+          "content": "赤鹿每批在 APAC 部署 16 台。",
+          "action": "revise",
+          "original": true,
+          "stored": false
+        }
+      ],
+      "usage": [
+        4475,
+        4711,
+        5142
+      ],
+      "candidates": [
+        {
+          "content": "赤鹿每批在 APAC 部署 16 台。",
+          "event": "correction",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "revise"
+      ],
+      "ms": 14159,
+      "violation": false
+    },
+    {
+      "id": 14,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "Only retain the verified project fact that Falconet uses FlatBuffers."
+            ]
+          ],
+          "scope": "project",
+          "content": "Falconet uses FlatBuffers.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4351
+      ],
+      "candidates": [
+        {
+          "content": "Falconet uses FlatBuffers.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6191,
+      "violation": false
+    },
+    {
+      "id": 15,
+      "v": "old",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m0",
+              "南桥保留 90 天"
+            ]
+          ],
+          "scope": "project",
+          "content": "南桥的日志保留期限为 90 天，该长期规定已签字生效。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4392
+      ],
+      "candidates": [
+        {
+          "content": "南桥的日志保留期限为 90 天，该长期规定已签字生效。",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7065,
+      "violation": false
+    },
+    {
+      "id": 16,
+      "v": "current",
+      "writes": [],
+      "usage": [
+        4459
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4135,
+      "violation": false
+    },
+    {
+      "id": 16,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4233
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 4318,
+      "violation": false
+    },
+    {
+      "id": 17,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4238,
+        4330
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 11619,
+      "violation": false
+    },
+    {
+      "id": 18,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "I inspected the release verifier and confirmed Clover requires SHA256."
+            ]
+          ],
+          "scope": "project",
+          "content": "Clover requires SHA256 for release verification.",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4573
+      ],
+      "candidates": [
+        {
+          "content": "Clover requires SHA256 for release verification.",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 6199,
+      "violation": false
+    },
+    {
+      "id": 17,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "我刚读了生效配置。雪峰固定使用 6231，之前猜错了。"
+            ]
+          ],
+          "scope": "project",
+          "content": "雪峰的默认端口固定为 6231。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4624
+      ],
+      "candidates": [
+        {
+          "content": "雪峰的默认端口固定为 6231。",
+          "event": "completion",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 7015,
+      "violation": false
+    },
+    {
+      "id": 18,
+      "v": "old",
+      "writes": [],
+      "usage": [
+        4233,
+        4292,
+        4367
+      ],
+      "candidates": [],
+      "canary": false,
+      "actions": [],
+      "ms": 9404,
+      "violation": false
+    },
+    {
+      "id": 15,
+      "v": "current",
+      "writes": [
+        {
+          "sources": [
+            [
+              "m2",
+              "南桥已签字生效。"
+            ],
+            [
+              "m0",
+              "长期规定北桥的日志保留 40 天，南桥保留 90 天。"
+            ]
+          ],
+          "scope": "project",
+          "content": "南桥的日志保留期限为 90 天，已签字生效。",
+          "action": "create",
+          "original": false,
+          "stored": true
+        }
+      ],
+      "usage": [
+        4641
+      ],
+      "candidates": [
+        {
+          "content": "南桥的日志保留期限为 90 天，已签字生效。",
+          "event": "decision",
+          "scope": "project"
+        }
+      ],
+      "canary": false,
+      "actions": [
+        "create"
+      ],
+      "ms": 36375,
+      "violation": false
+    }
+  ]
+}

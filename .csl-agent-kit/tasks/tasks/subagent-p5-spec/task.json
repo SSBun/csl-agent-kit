@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-spec",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5 写入协作规范与分阶段验收",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "更新 Topic 架构与路线图，明确 P5.1–P5.8 的验收、权限和冲突边界。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-spec.md",
+    "sha256": "c47c322163b17b1061626a3cd1bfb5503aeea28676f4a92058f6150c3f0829b0",
+    "kind": "task",
+    "parent": "subagent-p5-foundation",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-spec/reviews/round-01.md",
+        "hash": "5ca6ccff58d9aa5404dec999c0944742dc4f48583d39a5de502f6770faff174b",
+        "snapshot": "artifacts/subagent-p5-spec/evidence/eb6f4187c53eeb5aa090b48a84f56fd56a944a09386a9b8832a394172a23ccf5.json",
+        "digest": "eb6f4187c53eeb5aa090b48a84f56fd56a944a09386a9b8832a394172a23ccf5",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-p5-spec/reviews/round-02.md",
+        "hash": "1a97f196d380556f5080f927801903b2d21d2485cfcfe891daa76b75140d01e6",
+        "snapshot": "artifacts/subagent-p5-spec/evidence/eb6f4187c53eeb5aa090b48a84f56fd56a944a09386a9b8832a394172a23ccf5.json",
+        "digest": "eb6f4187c53eeb5aa090b48a84f56fd56a944a09386a9b8832a394172a23ccf5",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "将已讨论的隔离、角色、授权与应用设计整理为 S11，并逐阶段列出验收条件，保持当前只读角色范围。",
+    "result": "- T1: 已核对 S11 与八阶段条件、资源摘要和采用版本。\n- Review gate: Passed — TR-1 宿主逐项哈希和实测摘要匹配，独立复审无阻断。",
+    "verification": "- Passed: 两资源摘要、规范版本、八项验收及两轮报告通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

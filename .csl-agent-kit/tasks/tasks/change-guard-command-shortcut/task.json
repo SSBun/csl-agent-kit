@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "change-guard-command-shortcut",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Guard 快捷键改为 Command Shift G",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Guard 使用 Command+Shift+G，对应 Pi 的 super+shift+g；移除原 Ctrl+Shift+G 注册，同步使用说明，并核对新的注册不再与该内置搜索键冲突。"
+    }
+  ],
+  "scope": "仅调整 Guard 选择菜单的快捷键注册与使用说明。保留当前处理函数和其他未提交改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/change-guard-command-shortcut.md",
+    "sha256": "36b610bca90cf218421eab7b0c9c32b33ff8b15325a6f6f8f0eb897bc2ff5281",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 10:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 使用 Pi 已支持的 super 修饰键替换 Guard 注册，同步文档。\n2. 通过真实 Pi SDK 加载扩展并检查注册及内置绑定冲突；比较本次差异，完成任务记录。",
+    "result": "- T1: Pi 1.8.0 真实 SDK 加载当前 csl-guard.ts 后仅注册 super+shift+g；原 ctrl+shift+g 注册已移除，指南已更新为 Command+Shift+G；扩展错误、快捷键诊断和当前有效内置键位冲突均为零，内置 searchPrevious 仍保留 shift+enter、ctrl+shift+g。未验证硬件输入，未运行单元或项目测试。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终注册与文档一致，定向搜索无旧注册；git diff --check 通过；当前两文件已冻结为快照。真实 SDK 加载检查通过，未运行单元测试或项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

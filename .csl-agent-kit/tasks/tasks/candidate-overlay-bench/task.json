@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "candidate-overlay-bench",
+  "title": "Candidate 跨文件审查四组配对实验",
+  "version": 12,
+  "updatedAt": "2026-12-16T06:38:24.023Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:31:53.660Z",
+  "scope": "合成项目、真实 Luna、实验性只读视图",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "对照审查策略与工作区视图，量化检出、误报与成本"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "collect",
+      "description": "冻结样本，采集四组模型反馈"
+    },
+    {
+      "id": "score",
+      "description": "核对证据与误报，完成配对统计"
+    }
+  ],
+  "startedAt": "2026-12-16T06:32:02.033Z",
+  "states": {
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:32:02.205Z",
+      "result": "64 份反馈，四组各 16，初始输入按对一致。",
+      "finishedAt": "2026-12-16T06:37:14.721Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:37:14.925Z",
+      "result": "核验64份报告及读取轨迹，四组有效命中0/0/8/6，单列条件告警。",
+      "finishedAt": "2026-12-16T06:38:22.813Z"
+    }
+  },
+  "results": {
+    "bench": "核对8个初始摘要各出现8次，64份反馈与工具记录，报告比较策略、上下文、失效和成本。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "r0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "r1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/scores.json",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "r2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/rubric.md",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "实验性可探索视图提高配对辨别，普通8/8、CSL6/8。单模型单轮，未改产品。",
+  "review": {
+    "grade": "R1",
+    "reason": "交付为单次实验报告与观察记录，范围限定合成项目，无产品消费者或配置变更，可直接撤回。逐条核对并重算配对统计。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/report.md",
+        "sha256": "849957773fb7f57d9cc6a688217148bdfba1379a8c5d29dfa2d6b81e16fbb71d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/rubric.md",
+        "sha256": "919ea793515474059a533aef06da8ae44ce83be46c1ed299201500bc19ebdd71",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/scores.json",
+        "sha256": "55b2561eee925b21c9f6ea64caa07e218fbd5fd34855647b039588b1e916fed9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "581827e3dae9c0ffc8bfce72414e3a422e847b12b5a4670601009a0e0e6f55ae",
+    "snapshot": "snapshot:candidate-overlay-bench:581827e3dae9c0ffc8bfce72414e3a422e847b12b5a4670601009a0e0e6f55ae"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "再次读取64条评分和对应记录，核对各组告警、命中和探索次数。",
+    "at": "2026-12-16T06:38:23.765Z"
+  },
+  "completedAt": "2026-12-16T06:38:24.023Z"
+}

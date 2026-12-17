@@ -6,6 +6,7 @@ export const guardOverlayOptions = { anchor: "center", width: "92%", maxHeight: 
 
 import type { guardProgress } from "./guard-presentation.ts";
 
+import { panelText } from "./panel-text.ts";
 const tabs = ["Chat", "Progress", "Activity", "Settings"];
 const processKinds = new Set<GuardMessage["kind"]>(["thinking", "tool-call", "tool-result", "mcp", "progress", "retry"]);
 const backgrounds = {
@@ -40,6 +41,7 @@ export class GuardOverlay {
 	readonly capturesViewportInput = true;
 	private content: GuardMessageList;
 	private scroll: ScrollView;
+	private readonly t = panelText();
 	private tab = 0;
 	private selected = 0;
 	private dismissed = false;
@@ -138,7 +140,8 @@ export class GuardOverlay {
 		this.editorHeight = 0;
 		this.bodyHeight = 0;
 		const height = Math.floor(this.tui.terminal.rows * 0.85) - 2;
-		if (width < 34 || height < 16) return [truncateToWidth("Guard · Enlarge terminal · Esc closes", width, "")];
+		const t = this.t;
+		if (width < 34 || height < 16) return [truncateToWidth(t("Guard · Enlarge terminal · Esc closes"), width, "")];
 		const view = this.getContent();
 		const compact = height < 22 || width < 55;
 		const shortHints = compact && width < 48;
@@ -160,7 +163,7 @@ export class GuardOverlay {
 		const heading = truncateToWidth(title + caption, Math.max(1, contentWidth - visibleWidth(badge) - 1), "…", true) + " " + badge;
 		const lines = [border(`╭${"─".repeat(width - 4)}×─╮`), row(heading, true, true)];
 		this.regions.push({ y: 0, start: width - 3, end: width - 2, action: this.close });
-		const label = (text: string) => tint("#8fb9ac", "#436761", text.padEnd(7));
+		const label = (text: string) => tint("#8fb9ac", "#436761", t(text) + " ".repeat(Math.max(0, 7 - visibleWidth(t(text)))));
 		const field = (name: string, value: string, highlighted = false) => row(`${label(name)}${truncateToWidth(value, contentWidth - 7, "…")}`, true, highlighted);
 		const goal = view.goal || "Describe your Goal in chat";
 		const goalWidth = contentWidth - 7;
@@ -198,11 +201,11 @@ export class GuardOverlay {
 		for (const [index, group] of view.controls.entries()) {
 			if (index && height - lines.length < 11) break;
 			addButtons(group.map(control => ({
-				text: th.fg(control.action ? control.color || "success" : "dim", `[${control.label}]`), action: control.action,
+				text: th.fg(control.action ? control.color || "success" : "dim", `[${t(control.label)}]`), action: control.action,
 			})), true, " ");
 		}
 		if (!compact) lines.push(rule());
-		addButtons(tabs.map((name, index) => ({
+		addButtons(tabs.map(t).map((name, index) => ({
 			text: compact ? th.fg(index === this.tab ? "accent" : "muted", index === this.tab ? `[${name}]` : name) : index === this.tab ? tint("#7fc9ac", "#436761", `● ${name}`) : th.fg("muted", `○ ${name}`),
 			action: () => this.openTab(index),
 		})), false, compact ? " " : "   ");
@@ -213,7 +216,7 @@ export class GuardOverlay {
 			return message.detail && message.kind !== "summary" ? { ...message, detail: undefined, meta: undefined } : message;
 		});
 		const page = tabs[this.tab];
-		this.content.setMessages(this.tab === 0 ? conversation : [{ author: page, kind: "system", text: page === "Progress" ? view.progress.text : page === "Activity" ? view.activity : view.configuration }]);
+		this.content.setMessages(this.tab === 0 ? conversation : [{ author: t(page), kind: "system", text: page === "Progress" ? view.progress.text : page === "Activity" ? view.activity : view.configuration }]);
 		const input = [...this.editor.render(contentWidth)];
 		const completing = this.editor.isShowingAutocomplete();
 		this.editorHeight = Math.min(input.length, completing ? 6 : 4, Math.max(1, height - lines.length - 6));
@@ -245,7 +248,7 @@ export class GuardOverlay {
 		}
 		lines.push(...visible.map(text => row(text)), rule());
 		if (showDetailButton) {
-			const details = this.showDetails ? "[− Hide details]" : "[+ Show details]";
+			const details = t(this.showDetails ? "[− Hide details]" : "[+ Show details]");
 			this.regions.push({ y: lines.length, start: 2, end: 2 + visibleWidth(details), action: this.toggleDetails });
 			lines.push(row(th.fg("accent", details) + th.fg("muted", " · Ctrl+D")));
 		}
@@ -253,7 +256,7 @@ export class GuardOverlay {
 		lines.push(...input.slice(this.editorOffset, this.editorOffset + this.editorHeight).map(text => row(text)));
 		lines.push(row(menu ? th.fg("muted", `↑↓ ${menu.selected + 1}/${menu.items.length} · Tab fill · Esc hide`) : view.messageProgress
 			? th.fg("accent", `◌ ${view.messageProgress}`)
-			: th.fg("muted", compact ? "Tab views · PgUp/Dn · Esc" : "Enter send · Tab views · PgUp/PgDn scroll · Esc close")));
+			: th.fg("muted", t(compact ? "Tab views · PgUp/Dn · Esc" : "Enter send · Tab views · PgUp/PgDn scroll · Esc close"))));
 		if (showShortcutHint) lines.push(row(th.fg("dim", view.shortcutHint!)));
 		lines.push(border(`╰${"─".repeat(inner)}╯`));
 		return lines;

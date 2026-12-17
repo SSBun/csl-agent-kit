@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-english-supervision",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "定位 Guard 英文启动未生效及重复回复的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图、实际 Guard 记录和对应入口，解释英文启动请求后的 idle 状态及重复回复，并说明可用的启动入口和证据范围。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-english-supervision.md",
+    "sha256": "e2aa2b1a49bf4f0f4fe7c89cb766d59009b2bf51b844cda7b32687dc6c42b571",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 11:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 原实例只读 IPC 观察到 idle、配置就绪、enabled=false、无下次检查，原模型历史只有一条普通聊天回复且无工具调用。当前查看端语法和快照输出解释了英文命令未匹配及系统摘要重印，并核对现有启动入口。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对两处症状、原实例状态、单条模型回复和查看端系统摘要；语法计算确认 /start、开始监督的已支持中文入口及 start monitoring。未启动原 Guard 或运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

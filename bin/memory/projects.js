@@ -69,7 +69,7 @@ function initializeProject(workspace, name) {
   return readProject(location);
 }
 
-function resolveScope(input, workspace, store) {
+function resolveScope(input, workspace, store, readOnly = false) {
   const scope = input.scope === undefined ? { kind: "project" } : input.scope;
   if (!scope || typeof scope !== "object" || Array.isArray(scope) || !["user", "project"].includes(scope.kind)) {
     throw new MemoryError("INVALID_INPUT", "scope.kind 必须是 user 或 project。");
@@ -89,8 +89,12 @@ function resolveScope(input, workspace, store) {
     return { kind: "project", projectId: id };
   }
   const project = readProject(locate(workspace));
-  registerProject(store, project);
-  return { kind: "project", projectId: project.projectId };
+  const registered = store.query(`SELECT project_id FROM project_locations WHERE path=${text(project.root)};`)[0];
+  if (registered && registered.project_id !== project.projectId) {
+    throw new MemoryError('PROJECT_MISMATCH', 'Workspace identity changed. Check memory.json and explicitly run init to rebind.');
+  }
+  if (!registered && !readOnly) registerProject(store, project);
+  return { kind: 'project', projectId: project.projectId };
 }
 
 function registerProject(store, project) {
@@ -102,4 +106,4 @@ function registerProject(store, project) {
     COMMIT;`);
 }
 
-module.exports = { initializeProject, resolveScope, registerProject };
+module.exports = { initializeProject, resolveScope, registerProject, locate, readProject };

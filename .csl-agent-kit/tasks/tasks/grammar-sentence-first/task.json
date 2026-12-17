@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-sentence-first",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将完整纠正句置于解析详情顶部",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "整句自然表达显示在逐条纠错之前，其他内容和行为不变。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-sentence-first.md",
+    "sha256": "e522c4abbbb932d46a18e021aa7b9ad2782435e2c51290b3c4e6536ff0172c93",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 17:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 整句渲染语句仅出现一次，且在纠错循环前；JS语法解析及git diff --check通过。\n- Review gate: Skipped — R1 机械顺序调整已直接验证。",
+    "verification": "- Passed: 原记录报告 HTML 顺序唯一性、语法和 diff check 通过。\n- 记录修正：原 Verification 在 HTML 后含乱码，损坏内容无法据此恢复；Review Assessment 保留了当时记录的 Snapshot，本次未重新核验历史文件或运行上述检查。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

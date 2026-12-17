@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-051",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "添加工作区上下文沉淀机制",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "在默认 `AGENTS.md` 模板中加入 `tasks/context.md` 的读取、自动沉淀和当前事实维护规则。"
+    },
+    {
+      "id": "s2",
+      "description": "创建默认的零字节 `tasks/context.md`。"
+    },
+    {
+      "id": "s3",
+      "description": "验证规则内容、空文件状态、`~/.agents/AGENTS.md` 软链接生效情况，并运行 local quality gate 规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-051.md",
+    "sha256": "3e49f1ff71f9e80b537cc7457ecb63aec56d57a2b7823908af386fa98ff80de6",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 在默认 `AGENTS.md` 模板中加入 `tasks/context.md` 的读取、自动沉淀和当前事实维护规则。\n- [x] 创建默认的零字节 `tasks/context.md`。\n- [x] 验证规则内容、空文件状态、`~/.agents/AGENTS.md` 软链接生效情况，并运行 local quality gate 规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

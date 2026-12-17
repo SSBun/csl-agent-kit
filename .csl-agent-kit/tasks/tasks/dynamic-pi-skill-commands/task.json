@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "dynamic-pi-skill-commands",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dynamic Pi Skill Commands",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Replace the hard-coded CSL skill command list with dynamic discovery from `skills/*/SKILL.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Parse each skill name from the folder name and description from `SKILL.md` frontmatter."
+    },
+    {
+      "id": "s3",
+      "description": "Keep the existing `/skill-name` alias behavior and busy-session follow-up behavior."
+    },
+    {
+      "id": "s4",
+      "description": "Verify extension loading, discovered command count, descriptions, package dry-run, and diff check."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dynamic-pi-skill-commands.md",
+    "sha256": "4099270818c9dc49ff69af471dc501137f38b711bc783d05cbfd0852287f6a88",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Replace the hard-coded CSL skill command list with dynamic discovery from `skills/*/SKILL.md`.\n- [x] Parse each skill name from the folder name and description from `SKILL.md` frontmatter.\n- [x] Keep the existing `/skill-name` alias behavior and busy-session follow-up behavior.\n- [x] Verify extension loading, discovered command count, descriptions, package dry-run, and diff check.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

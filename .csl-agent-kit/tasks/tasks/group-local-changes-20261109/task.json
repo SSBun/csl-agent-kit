@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "group-local-changes-20261109",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按独立关注点拆分并提交全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "检查所有已跟踪与未跟踪改动，按独立关注点生成 conventional-style Git 提交，保留原始改动内容"
+    },
+    {
+      "id": "t2",
+      "description": "核对提交清单和最终工作区状态，披露任何未提交项及验证限制"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/group-local-changes-20261109.md",
+    "sha256": "5f958a952004294d62b90c22cbc39c9748332d8e62dcfe0947848f47a93dd702",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-09 11:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T2: 已核对 13 个功能与数据提交及 Git 状态；仅剩 14 个受阻未跟踪文件，暂存区为空；16 包质量检查和 34 文件语法检查通过，未运行测试。结果及未提交文件列在本任务记录。",
+    "verification": "",
+    "block": "- Reason: 14 个历史文件含提交保护禁止的审查标记；6 个任务证据文件触发实际拒绝，8 个 Memory 历史文件具有同样内容。不能为完成提交擅自改写不可变历史证据。\n- Unblock when: 用户明确决定这些历史文件的处置方式，并提供可通过提交保护的内容或明确将其排除于本次提交范围；不得绕过保护。\n受阻文件：\n- `.csl-agent-kit/memory/.history/4f60d6f2-1ab2-4a12-b8e2-eb72392f9fc9.json`\n- `.csl-agent-kit/memory/.history/5f615477-b4db-4073-a98e-51cd1dda8269.json`\n- `.csl-agent-kit/memory/.history/6da861be-e3c8-4221-ad10-ab06a727ca9b.json`\n- `.csl-agent-kit/memory/.history/8bbfa74a-3017-4b32-8778-7c59294785a7.json`\n- `.csl-agent-kit/memory/.history/8fc25804-a44c-4046-a69b-86b8654df2f4.json`\n- `.csl-agent-kit/memory/.history/af249c4e-eb75-4cd9-816c-62622bbce43c.json`\n- `.csl-agent-kit/memory/.history/ef7567d0-a0d6-4523-b224-571807acfb7d.json`\n- `.csl-agent-kit/memory/.history/fe9dc18a-c8bf-489b-8889-c10a8d463c1e.json`\n- `.csl-agent-kit/tasks/artifacts/memory-file-count-budget/evidence/reorganization-before.json`\n- `.csl-agent-kit/tasks/artifacts/memory-file-count-budget/evidence/reorganization-before.md`\n- `.csl-agent-kit/tasks/artifacts/split-commit-guard/evidence/baseline.json`\n- `.csl-agent-kit/tasks/artifacts/split-commit-guard/evidence/task-owned.diff`\n- `.csl-agent-kit/tasks/artifacts/strengthen-inline-review-commit-guard/evidence/baseline.json`\n- `.csl-agent-kit/tasks/artifacts/strengthen-inline-review-commit-guard/evidence/task-owned.diff`"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

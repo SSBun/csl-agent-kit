@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "demonstrate-guard-delegated-instruction",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在隔离 Pi 主会话演示 Guard 直接下达任务指令",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用模拟 Guard 指令演示带来源的直接任务派发，并核对隔离 Pi 主会话接收消息和实际产生本地执行证据。"
+    }
+  ],
+  "scope": "优化前通过一次隔离模拟核对用户想要的交互，使用本地样例任务和模型夹具。交付为对话中的指令样例及实际传输、执行观察。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/demonstrate-guard-delegated-instruction.md",
+    "sha256": "540640b034957c83e928a861a5c552428eec3fe4664e1fc093ac7193547641a4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 18:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 隔离 Pi 1.9.0 通过 Guard 使用的 follow-up 入口送达 user 消息。本地模型夹具要求执行 write，Pi 生成临时回执文件并返回完成回复。见 evidence/observations.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 观察 JSON 与模型实际请求、临时回执读回及会话结果一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

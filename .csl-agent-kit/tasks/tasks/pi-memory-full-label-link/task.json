@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "pi-memory-full-label-link",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Pi 底栏 Memory 标签整段可点击",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "底栏已有 Memory Dashboard 链接时，图标和同行 Memory 状态文本均指向同一链接。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-memory-full-label-link.md",
+    "sha256": "20f9a5249b9f28650b2a8c02621cc70616f072e6e72afd13da5807a990e33454",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-19 16:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: OSC 8 覆盖完整图标和有颜色的状态文本。无链接、非 TUI 或不支持链接时保持原文。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Node 语法和 git diff --check 通过，未实地点按或运行项目测试",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

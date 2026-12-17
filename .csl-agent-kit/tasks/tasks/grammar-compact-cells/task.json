@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-compact-cells",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "压缩语法详情并将删除入口移到列表单元格",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "每条语法列表单元格提供删除按钮，保留删除确认且不误触记录选择。"
+    },
+    {
+      "id": "t2",
+      "description": "解析详情采用类似 Pi 面板的紧凑表达，减少重复标签与空白，完整保留解析内容。"
+    },
+    {
+      "id": "t3",
+      "description": "不改变语法存储、搜索、筛选及闪卡行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-compact-cells.md",
+    "sha256": "0a0cae42ffa44171fdf38f97df06a3c051aba28687e4853d2b0634d0abb1cedd",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 17:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 真实隐藏 Glimpse WebView 验证两个 cell 都有删除按钮、详情无删除按钮，删除非选中记录不切换 selected，取消有效，失败保留、成功回执后才移除。\n- T2: 真实 WebView 两条纠错各为紧凑 grammar-line，短行实测高度 23px；原文、纠正和解释保留；教学句型仍展示。类型检查及 diff check 通过。\n- T3: 本任务只修改 web/grammar.html；DB桥接删除协议、保存实现、闪卡不变。WebView 搜索无匹配验证通过，筛选表达式未变。\n- Review gate: Skipped — R1 局部界面更改有真实WebView行为验证，无独立审查要求。",
+    "verification": "- Passed: 原记录报告 WebView 交互和内容检查通过、短行 23px、类型检查与 diff check 通过；未运行测试套件。\n- 记录修正：原 Verification 的 SHA256 字段含乱码，无法据此恢复原值；Review Assessment 保留了当时记录的 Snapshot，本次未重新核验历史文件或运行上述检查。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

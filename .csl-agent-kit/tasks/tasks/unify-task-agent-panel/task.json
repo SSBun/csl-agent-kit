@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "unify-task-agent-panel",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 Pi 任务与子代理面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "正式面板合并任务和代理，保留主题、详情、独立运行与窄屏浏览"
+    }
+  ],
+  "topic": {
+    "id": "task-system-v2",
+    "specHash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unify-task-agent-panel.md",
+    "sha256": "e2caf49f55fd4efedfd893fb36cf0411f15b4dd8ab0ddd971a37c9ea9e312171",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 16:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/unify-task-agent-panel/reviews/round-01.md",
+        "hash": "fec7ffd8a530531fe7a84bf652cea214390f6f4cfded004d2bdf7dccf022260d",
+        "snapshot": "artifacts/unify-task-agent-panel/evidence/e697e559debce7d604b81912b1085b71d59c256beedb7298751e2bb2e4f06e74.json",
+        "digest": "e697e559debce7d604b81912b1085b71d59c256beedb7298751e2bb2e4f06e74",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unify-task-agent-panel/reviews/round-02.md",
+        "hash": "1ac4ceae1fb5c63e2382a17751dda3e0d0db845ce70a7e8249b275f58beb57e8",
+        "snapshot": "artifacts/unify-task-agent-panel/evidence/a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7.json",
+        "digest": "a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unify-task-agent-panel/reviews/round-03.md",
+        "hash": "400cd2d899ef8c62a25ea68ebe33aae85896806adfc8dda34a3c6c8169190a97",
+        "snapshot": "artifacts/unify-task-agent-panel/evidence/1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385.json",
+        "digest": "1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unify-task-agent-panel/reviews/round-04.md",
+        "hash": "d8f18a407c241aae5a4effe4bada136e3652294e400f7ac7edde810eff71072a",
+        "snapshot": "artifacts/unify-task-agent-panel/evidence/1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385.json",
+        "digest": "1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unify-task-agent-panel/reviews/round-05.md",
+        "hash": "997629b009295969d22fcc310d50c8f99edc5787cecadca719f19ffbb9dd6467",
+        "snapshot": "artifacts/unify-task-agent-panel/evidence/1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385.json",
+        "digest": "1f1ff5b78202840d3db692a5b66178c2d1c6c9d297838bc76f2e55fb8cbfc385",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "复用正式容器和预览渲染，接入真实任务摘要、显式代理引用，提供只读浏览并核对。",
+    "result": "- T1: 日志 002–004：真实索引和模拟代理渲染、无焦点主题及类型检查通过。send 展开 options 保留 panelTaskId\n- Review gate: Passed — 第五轮无阻断。TR-1 继承 options；TR-2 七文件和清单哈希匹配；TR-3 无焦点时保留主题，聚焦时完整主题在浏览器查看。",
+    "verification": "- Passed: 复核后七文件与快照吻合，严格类型、真实索引及模拟代理 32/72 列和三视图核对通过，未运行单测和真实模型端到端。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

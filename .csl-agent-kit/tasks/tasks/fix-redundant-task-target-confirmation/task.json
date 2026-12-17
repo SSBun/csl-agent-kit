@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-redundant-task-target-confirmation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 Task Target 重复确认原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于示例和现行 Task Target 规则，说明第二次确认产生的直接原因与根本原因"
+    },
+    {
+      "id": "t2",
+      "description": "判断该行为是否符合现行协议，并指出消除重复确认所需改变的语义边界，但不实施修改"
+    }
+  ],
+  "scope": "只分析现象与现行规则，不修改协议、代码或评测文件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-redundant-task-target-confirmation.md",
+    "sha256": "be982636fdd3b0a96a2f0e0142c0dab028ad3b3a5a60001eeb26396daf2b57e8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-31 11:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已对照用户示例、LinguaMark 设计/实现任务记录与共享对齐协议，定位到通用阶段切换询问和新实施任务 L2 门禁叠加，以及确认状态不跨新 Target 继承\n- T2: 现行协议明确要求每个新的非平凡 Target 首次显示 L2，并仅允许已接受且未变化的同一 Target 直接继续；已给出不改代码的语义修正边界分析\n- Review gate: Skipped — 用户未要求独立 adversarial review",
+    "verification": "- Passed: 逐条核对共享对齐协议、task 与 task-plan 契约、两个 LinguaMark 任务记录及相关评测场景；未修改协议、代码或评测文件，未运行项目测试",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

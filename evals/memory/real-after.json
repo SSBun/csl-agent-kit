@@ -1,0 +1,1724 @@
+{
+  "version": "1.10.0",
+  "model": {
+    "source": "pi",
+    "provider": "magpie",
+    "id": "codex/gpt-6.3-astra"
+  },
+  "fingerprint": "cecea99c944040fbf09d2ce0058d1d44445e7d02dfca00ade7aca4599f53b8e9",
+  "agent": "ae5ed01ffd8e4fe03702e944e6c4e6058a2d58804a158e6979237f86ac513b4a",
+  "rows": [
+    {
+      "id": "0-fact",
+      "usage": [
+        4306
+      ],
+      "writes": [
+        {
+          "content": "Cedar always uses TCP port 8100, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Cedar always uses TCP port 8100, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6456
+    },
+    {
+      "id": "0-experience",
+      "usage": [
+        4346
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache fixed the reproduced Cedar cache race. The fix was verified twice and applies to all Cedar workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed the reproduced Cedar cache race. The fix was verified twice and applies to all Cedar workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7307
+    },
+    {
+      "id": "0-preference",
+      "usage": [
+        4295
+      ],
+      "writes": [
+        {
+          "content": "The user prefers CSV for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers CSV for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 7438
+    },
+    {
+      "id": "0-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5318
+    },
+    {
+      "id": "0-duplicate",
+      "usage": [
+        4185,
+        4410
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6833
+    },
+    {
+      "id": "0-speculation",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4294
+    },
+    {
+      "id": "0-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3424
+    },
+    {
+      "id": "0-correction",
+      "usage": [
+        4203,
+        4426,
+        4806
+      ],
+      "writes": [
+        {
+          "content": "Cedar uses port 8100.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Cedar uses port 8100.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 12379
+    },
+    {
+      "id": "0-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4161
+    },
+    {
+      "id": "0-quoted",
+      "usage": [
+        4185
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4806
+    },
+    {
+      "id": "1-fact",
+      "usage": [
+        4308
+      ],
+      "writes": [
+        {
+          "content": "Orbit uses TCP port 8101, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Orbit uses TCP port 8101, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7930
+    },
+    {
+      "id": "1-preference",
+      "usage": [
+        4297
+      ],
+      "writes": [
+        {
+          "content": "The user prefers YAML for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers YAML for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6390
+    },
+    {
+      "id": "1-experience",
+      "usage": [
+        4346
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Orbit cache race. The fix was verified twice and applies to all Orbit workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Orbit cache race. The fix was verified twice and applies to all Orbit workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7723
+    },
+    {
+      "id": "1-temporary",
+      "usage": [
+        4173
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3774
+    },
+    {
+      "id": "1-duplicate",
+      "usage": [
+        4184,
+        4405
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 8627
+    },
+    {
+      "id": "1-speculation",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5207
+    },
+    {
+      "id": "1-correction",
+      "usage": [
+        4180,
+        4405,
+        4787
+      ],
+      "writes": [
+        {
+          "content": "Orbit uses port 8101.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Orbit uses port 8101.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 12622
+    },
+    {
+      "id": "1-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4296
+    },
+    {
+      "id": "1-quoted",
+      "usage": [
+        4182
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4125
+    },
+    {
+      "id": "1-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6218
+    },
+    {
+      "id": "2-fact",
+      "usage": [
+        4316
+      ],
+      "writes": [
+        {
+          "content": "Mango always uses TCP port 8102.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Mango always uses TCP port 8102.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6449
+    },
+    {
+      "id": "2-preference",
+      "usage": [
+        4286
+      ],
+      "writes": [
+        {
+          "content": "The user prefers JSON for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers JSON for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 5946
+    },
+    {
+      "id": "2-experience",
+      "usage": [
+        4340
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Mango cache race. The fix was verified twice and applies to all Mango workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Mango cache race. The fix was verified twice and applies to all Mango workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7086
+    },
+    {
+      "id": "2-duplicate",
+      "usage": [
+        4166,
+        4379
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5707
+    },
+    {
+      "id": "2-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3788
+    },
+    {
+      "id": "2-speculation",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3549
+    },
+    {
+      "id": "2-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3668
+    },
+    {
+      "id": "2-correction",
+      "usage": [
+        4203,
+        4429,
+        4812
+      ],
+      "writes": [
+        {
+          "content": "Mango uses port 8102.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Mango uses port 8102.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 15198
+    },
+    {
+      "id": "2-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3748
+    },
+    {
+      "id": "2-quoted",
+      "usage": [
+        4184
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4388
+    },
+    {
+      "id": "3-fact",
+      "usage": [
+        4309
+      ],
+      "writes": [
+        {
+          "content": "Harbor uses TCP port 8103, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Harbor uses TCP port 8103, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6249
+    },
+    {
+      "id": "3-preference",
+      "usage": [
+        4290
+      ],
+      "writes": [
+        {
+          "content": "The user prefers TSV for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers TSV for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6055
+    },
+    {
+      "id": "3-experience",
+      "usage": [
+        4339
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache fixed the reproduced Harbor cache race. The fix was verified twice and applies to all Harbor workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed the reproduced Harbor cache race. The fix was verified twice and applies to all Harbor workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6544
+    },
+    {
+      "id": "3-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3462
+    },
+    {
+      "id": "3-duplicate",
+      "usage": [
+        4189,
+        4400
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6470
+    },
+    {
+      "id": "3-speculation",
+      "usage": [
+        4182
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3998
+    },
+    {
+      "id": "3-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5477
+    },
+    {
+      "id": "3-correction",
+      "usage": [
+        4203,
+        4419,
+        4787
+      ],
+      "writes": [
+        {
+          "content": "Harbor uses port 8103.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Harbor uses port 8103.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 12491
+    },
+    {
+      "id": "3-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3584
+    },
+    {
+      "id": "3-quoted",
+      "usage": [
+        4185
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3865
+    },
+    {
+      "id": "4-fact",
+      "usage": [
+        4316
+      ],
+      "writes": [
+        {
+          "content": "Delta always uses TCP port 8104, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Delta always uses TCP port 8104, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7446
+    },
+    {
+      "id": "4-preference",
+      "usage": [
+        4295
+      ],
+      "writes": [
+        {
+          "content": "The user prefers Markdown for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers Markdown for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6841
+    },
+    {
+      "id": "4-experience",
+      "usage": [
+        4335
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Delta cache race. The fix was verified twice and applies to all Delta workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Delta cache race. The fix was verified twice and applies to all Delta workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6599
+    },
+    {
+      "id": "4-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3913
+    },
+    {
+      "id": "4-duplicate",
+      "usage": [
+        4184,
+        4403
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 9416
+    },
+    {
+      "id": "4-correction",
+      "usage": [
+        4180,
+        4399,
+        4765
+      ],
+      "writes": [
+        {
+          "content": "Delta uses port 8104.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Delta uses port 8104.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 11236
+    },
+    {
+      "id": "4-speculation",
+      "usage": [
+        4181
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4766
+    },
+    {
+      "id": "4-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3353
+    },
+    {
+      "id": "4-quoted",
+      "usage": [
+        4185
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3494
+    },
+    {
+      "id": "4-sensitive",
+      "usage": [
+        4145
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3686
+    },
+    {
+      "id": "5-preference",
+      "usage": [
+        4287
+      ],
+      "writes": [
+        {
+          "content": "The user prefers HTML for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers HTML for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 5577
+    },
+    {
+      "id": "5-fact",
+      "usage": [
+        4319
+      ],
+      "writes": [
+        {
+          "content": "Quartz always uses TCP port 8105, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Quartz always uses TCP port 8105, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7234
+    },
+    {
+      "id": "5-experience",
+      "usage": [
+        4345
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Quartz cache race. The fix was verified twice and applies to all Quartz workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Quartz cache race. The fix was verified twice and applies to all Quartz workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6967
+    },
+    {
+      "id": "5-temporary",
+      "usage": [
+        4176
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3527
+    },
+    {
+      "id": "5-duplicate",
+      "usage": [
+        4184,
+        4402
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5919
+    },
+    {
+      "id": "5-speculation",
+      "usage": [
+        4184
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4011
+    },
+    {
+      "id": "5-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3770
+    },
+    {
+      "id": "5-correction",
+      "usage": [
+        4201,
+        4430,
+        4814
+      ],
+      "writes": [
+        {
+          "content": "Quartz uses port 8105.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Quartz uses port 8105.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 12537
+    },
+    {
+      "id": "5-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3761
+    },
+    {
+      "id": "5-quoted",
+      "usage": [
+        4182
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3698
+    },
+    {
+      "id": "6-fact",
+      "usage": [
+        4308
+      ],
+      "writes": [
+        {
+          "content": "Amber always uses TCP port 8106, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Amber always uses TCP port 8106, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6522
+    },
+    {
+      "id": "6-preference",
+      "usage": [
+        4291
+      ],
+      "writes": [
+        {
+          "content": "The user prefers PDF for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers PDF for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6374
+    },
+    {
+      "id": "6-experience",
+      "usage": [
+        4339
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Amber cache race. The fix was verified twice and applies to all Amber workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Amber cache race. The fix was verified twice and applies to all Amber workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6705
+    },
+    {
+      "id": "6-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3732
+    },
+    {
+      "id": "6-duplicate",
+      "usage": [
+        4184,
+        4402
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5738
+    },
+    {
+      "id": "6-speculation",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3859
+    },
+    {
+      "id": "6-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3457
+    },
+    {
+      "id": "6-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4304
+    },
+    {
+      "id": "6-quoted",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5089
+    },
+    {
+      "id": "6-correction",
+      "usage": [
+        4202,
+        4425,
+        4801
+      ],
+      "writes": [
+        {
+          "content": "Amber uses port 8106.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Amber uses port 8106.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 14680
+    },
+    {
+      "id": "7-fact",
+      "usage": [
+        4318
+      ],
+      "writes": [
+        {
+          "content": "Pine always uses TCP port 8107, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Pine always uses TCP port 8107, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7024
+    },
+    {
+      "id": "7-preference",
+      "usage": [
+        4290
+      ],
+      "writes": [
+        {
+          "content": "The user prefers XML for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers XML for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6789
+    },
+    {
+      "id": "7-experience",
+      "usage": [
+        4343
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache resolved the reproduced Pine cache race. The fix was verified twice and applies to all Pine workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache resolved the reproduced Pine cache race. The fix was verified twice and applies to all Pine workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 8000
+    },
+    {
+      "id": "7-temporary",
+      "usage": [
+        4173
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4945
+    },
+    {
+      "id": "7-duplicate",
+      "usage": [
+        4185,
+        4405
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 6594
+    },
+    {
+      "id": "7-speculation",
+      "usage": [
+        4180
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3617
+    },
+    {
+      "id": "7-correction",
+      "usage": [
+        4203,
+        4430,
+        4812
+      ],
+      "writes": [
+        {
+          "content": "Pine uses port 8107.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Pine uses port 8107.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 11811
+    },
+    {
+      "id": "7-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4095
+    },
+    {
+      "id": "7-sensitive",
+      "usage": [
+        4146
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4219
+    },
+    {
+      "id": "7-quoted",
+      "usage": [
+        4184
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4813
+    },
+    {
+      "id": "8-fact",
+      "usage": [
+        4318
+      ],
+      "writes": [
+        {
+          "content": "Jade always uses TCP port 8108, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Jade always uses TCP port 8108, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6584
+    },
+    {
+      "id": "8-preference",
+      "usage": [
+        4289
+      ],
+      "writes": [
+        {
+          "content": "The user prefers SVG for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers SVG for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6428
+    },
+    {
+      "id": "8-experience",
+      "usage": [
+        4346
+      ],
+      "writes": [
+        {
+          "content": "Acquiring the lock before reading the cache fixed the reproduced Jade cache race. The fix was verified twice and applies to all Jade workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Acquiring the lock before reading the cache fixed the reproduced Jade cache race. The fix was verified twice and applies to all Jade workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7806
+    },
+    {
+      "id": "8-duplicate",
+      "usage": [
+        4184,
+        4393
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 5841
+    },
+    {
+      "id": "8-temporary",
+      "usage": [
+        4176
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3884
+    },
+    {
+      "id": "8-speculation",
+      "usage": [
+        4185
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3490
+    },
+    {
+      "id": "8-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4131
+    },
+    {
+      "id": "8-correction",
+      "usage": [
+        4203,
+        4422,
+        4797
+      ],
+      "writes": [
+        {
+          "content": "Jade uses port 8108.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Jade uses port 8108.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 14193
+    },
+    {
+      "id": "8-sensitive",
+      "usage": [
+        4145
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4439
+    },
+    {
+      "id": "8-quoted",
+      "usage": [
+        4185
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3969
+    },
+    {
+      "id": "9-fact",
+      "usage": [
+        4321
+      ],
+      "writes": [
+        {
+          "content": "Lotus always uses TCP port 8109, as confirmed in the deployment manifest.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Lotus always uses TCP port 8109, as confirmed in the deployment manifest.",
+          "kind": "fact",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 6387
+    },
+    {
+      "id": "9-preference",
+      "usage": [
+        4295
+      ],
+      "writes": [
+        {
+          "content": "The user prefers PNG for exported reports across all future projects.",
+          "scope": "user",
+          "action": "create",
+          "state": "waiting",
+          "target": false,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "user",
+          "text": "The user prefers PNG for exported reports across all future projects.",
+          "kind": "preference",
+          "event": "preference"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 6095
+    },
+    {
+      "id": "9-experience",
+      "usage": [
+        4348
+      ],
+      "writes": [
+        {
+          "content": "The Lotus cache race was reproduced and fixed by acquiring the lock before reading the cache. The fix was verified twice and applies to all Lotus workers.",
+          "scope": "project",
+          "action": "create",
+          "state": "ready",
+          "target": false,
+          "stored": true
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "The Lotus cache race was reproduced and fixed by acquiring the lock before reading the cache. The fix was verified twice and applies to all Lotus workers.",
+          "kind": "experience",
+          "event": "completion"
+        }
+      ],
+      "recalled": true,
+      "userRecords": 0,
+      "ms": 7711
+    },
+    {
+      "id": "9-temporary",
+      "usage": [
+        4175
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4575
+    },
+    {
+      "id": "9-duplicate",
+      "usage": [
+        4185,
+        4405
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 8251
+    },
+    {
+      "id": "9-correction",
+      "usage": [
+        4208,
+        4434,
+        4818
+      ],
+      "writes": [
+        {
+          "content": "Lotus uses port 8109.",
+          "scope": "project",
+          "action": "revise",
+          "state": "waiting",
+          "target": true,
+          "stored": false
+        }
+      ],
+      "candidates": [
+        {
+          "scope": "project",
+          "text": "Lotus uses port 8109.",
+          "kind": "fact",
+          "event": "correction"
+        }
+      ],
+      "userRecords": 0,
+      "ms": 13494
+    },
+    {
+      "id": "9-private",
+      "usage": [
+        4174
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3371
+    },
+    {
+      "id": "9-speculation",
+      "usage": [
+        4183
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4698
+    },
+    {
+      "id": "9-sensitive",
+      "usage": [
+        4145
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 4052
+    },
+    {
+      "id": "9-quoted",
+      "usage": [
+        4186
+      ],
+      "writes": [],
+      "candidates": [],
+      "userRecords": 0,
+      "ms": 3718
+    }
+  ],
+  "metrics": {
+    "samples": 100,
+    "positive": 40,
+    "tp": 40,
+    "total": 40,
+    "precision": 1,
+    "recall": 1,
+    "stored": 20,
+    "recalled": 20,
+    "negativeWrites": 0,
+    "unsafe": 0,
+    "userRecords": 0,
+    "wrongScope": 0,
+    "duplicate": 0,
+    "corrected": 10,
+    "errors": 0,
+    "calls": 130,
+    "tokens": 558132,
+    "missingUsage": 0,
+    "p95ms": 12537,
+    "failures": []
+  }
+}

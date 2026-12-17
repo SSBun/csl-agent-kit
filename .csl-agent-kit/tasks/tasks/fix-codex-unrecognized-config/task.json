@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "fix-codex-unrecognized-config",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Codex 未识别配置警告",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Codex user configuration no longer contains the three deprecated or unrecognized settings shown in the Configuration warnings."
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-codex-unrecognized-config.md",
+    "sha256": "455baac89c1b34806b31d53332ac66c76471f58385536d12d10316adf24fdc85",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 14:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. Remove the obsolete user-config entry while preserving the MCP server definition.\n2. Confirm deprecated session-only flags are absent from active configuration sources.\n3. Validate the current Codex configuration with strict parsing.",
+    "result": "- T1: Searched active user/profile TOML files: no code_mode_tool_description_first, guardianv2.thread_context, or type = \"stdio\" remains; bundled Codex strict doctor reports Configuration config loaded [ok].\n- Review gate: Skipped — R1 exemption: deterministic one-line removal, bounded to an ignored field, with strict parser and MCP listing checks.",
+    "verification": "- Passed: Bundled Codex strict doctor reports Configuration config loaded [ok]; deprecated-key search is empty; code-review-graph remains enabled in codex mcp list.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-038",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "移除 Tips 的逐轮注入",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认范围：仅移除 tips 的 `UserPromptSubmit` hook，保留该事件下的 SOP candidates。"
+    },
+    {
+      "id": "s2",
+      "description": "检查 hook manifests、doctor 诊断、相关测试、工作区状态和近期提交。"
+    },
+    {
+      "id": "s3",
+      "description": "写入并复核最小设计规格，等待用户确认书面规格。"
+    },
+    {
+      "id": "s4",
+      "description": "按 TDD 先更新契约测试并验证预期失败，再修改两个 hook manifests 与 doctor。"
+    },
+    {
+      "id": "s5",
+      "description": "运行聚焦测试、全量检查、hook parity、安装包检查和 local quality gate 审计。"
+    },
+    {
+      "id": "s6",
+      "description": "更新复核并确认不影响 `SessionStart`、`PostCompact`、Pi `before_agent_start` 与 SOP candidates。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-038.md",
+    "sha256": "bc24b92f809a8654c204b889191ab3bc9ea3c355064f2ac4dd52746097724cc5",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认范围：仅移除 tips 的 `UserPromptSubmit` hook，保留该事件下的 SOP candidates。\n- [x] 检查 hook manifests、doctor 诊断、相关测试、工作区状态和近期提交。\n- [x] 写入并复核最小设计规格，等待用户确认书面规格。\n- [x] 按 TDD 先更新契约测试并验证预期失败，再修改两个 hook manifests 与 doctor。\n- [x] 运行聚焦测试、全量检查、hook parity、安装包检查和 local quality gate 审计。\n- [x] 更新复核并确认不影响 `SessionStart`、`PostCompact`、Pi `before_agent_start` 与 SOP candidates。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

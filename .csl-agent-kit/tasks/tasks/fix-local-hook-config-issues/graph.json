@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "migrate-claude-agent-hooks-plugin"
+    },
+    {
+      "id": "n2",
+      "taskId": "repair-codex-marketplace-config"
+    },
+    {
+      "id": "n3",
+      "taskId": "clean-orphan-hook-artifacts"
+    },
+    {
+      "id": "n4",
+      "taskId": "fix-pi-title-dispatch-timeout"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "kind": "after"
+    }
+  ]
+}

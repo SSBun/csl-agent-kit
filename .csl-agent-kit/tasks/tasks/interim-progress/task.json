@@ -1,0 +1,227 @@
+{
+  "schema": "task/v2",
+  "id": "interim-progress",
+  "title": "实现长任务阶段性进度与成果",
+  "version": 22,
+  "updatedAt": "2026-12-17T04:49:26.591Z",
+  "status": "completed",
+  "proposalId": "task-system-v2",
+  "createdAt": "2026-12-17T04:33:57.742Z",
+  "scope": "结构化检查点、恢复、Pi 显示和 Agent 指引的基础版",
+  "references": [
+    {
+      "kind": "task",
+      "id": "interim-progress-design"
+    }
+  ],
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "core",
+      "description": "检查点可提交读取，重试、暂停和重规划保持一致"
+    },
+    {
+      "id": "pi",
+      "description": "会话及详情显示已保存进展，并提供 Agent 指引"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "storage",
+      "description": "实现检查点契约、原子存储、CLI 和恢复"
+    },
+    {
+      "id": "presentation",
+      "description": "接入 Pi 面板和 Agent 指引"
+    },
+    {
+      "id": "validation",
+      "description": "核对合成工作区端到端流程与回归边界"
+    }
+  ],
+  "startedAt": "2026-12-17T04:33:57.785Z",
+  "states": {
+    "storage": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:33:57.860Z",
+      "result": "检查点契约、历史查询和中断事务恢复已接入。",
+      "finishedAt": "2026-12-17T04:40:34.572Z"
+    },
+    "presentation": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:40:34.645Z",
+      "result": "Pi 会话步骤、Overview 和 History 已接入，Task 技能质量检查通过。",
+      "finishedAt": "2026-12-17T04:40:34.725Z"
+    },
+    "validation": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:40:34.796Z",
+      "result": "真实 CLI 和模拟 Pi 通过 328→1000、事务中断恢复、分页、暂停、重开和终态验收。",
+      "finishedAt": "2026-12-17T04:41:58.428Z"
+    }
+  },
+  "results": {
+    "core": "临时工作区实测 3 模式、事件部分写入恢复、请求幂等、版本与代次隔离、暂停重试、纠正、旧记录读取、分页和完成验收。",
+    "pi": "Session Task 与正式 Overlay 模拟核对 32/80/140 列。TR-1 已修复：History 按 C 读取完整归档，以 12 条和重规划场景核对第 2 页旧摘要、证据、恢复说明和滚动返回。TS 5.9.3 及 Task 技能检查通过。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T04:45:46.276Z",
+      "kind": "review",
+      "text": "已定位 TR-1：History 展示事件索引，但未读旧归档详情。将复用 checkpoints 分页命令补齐。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T04:49:25.649Z",
+      "kind": "review",
+      "text": "TR-1 已用正式 Pi 浏览器模拟核对，分页旧检查点全文、恢复与卷动可使用，复审无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "c3f2cfa2-30a1-49a4-b74c-30e2bdc5801b",
+      "snapshot": "snapshot:interim-progress:d8c37e9feb1065816da6fe8e8efdc373028a13ca5d0ea22c10b887a9835b6a2d",
+      "outcome": "findings",
+      "archiveHash": "da17166594110bc2f4fc5165f342fdcb71656dbae301cc78a0e925c5a55c53ae"
+    },
+    {
+      "runId": "47b02079-e062-433f-885b-7e547f646f97",
+      "snapshot": "snapshot:interim-progress:780cc46855a7e31131b5fd53f6886bda6949a293f00761d8244b975daea5263e",
+      "outcome": "no blocking findings",
+      "archiveHash": "3f69336f0d950050ae43cc0a9fc7057b05cd37be296c8c01e1ead5eb114fd900"
+    }
+  ],
+  "summary": "P6 已挂设计稿并归属实施任务。基础版包含检查点、恢复、Pi 和 Agent 指引。未运行单元测试和真实客户端。",
+  "review": {
+    "grade": "R2",
+    "reason": "TR-1 修复后核对新的快照，审查持久化及历史显示。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/checkpoint.js",
+        "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "2a8b41e86f5c578c1bb0479233e5a94fa2b5fa6e76b8e063b5ab616dcf234158",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "8365ee5969d3a946e436729a5a35c9636083dd1b24786ba33e63a0d53275f72c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "5cb9f2ad61fcfbf7e6b4151bf9a99d070c70a52de576058610eefec77f091a64",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "f9094025d94f655f5665272b382c520bf141bd14a55e78b8a648e81c75724ec7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "c354ed27acfb3b1a4967f92f8fd0c1f1141e8835cd7922eed6629f2aec58f17f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-checkpoint.ts",
+        "sha256": "bbb2f37d3a7010ec929ecf2f1895a1951b48821e53f7bb0707ea6df9ffeb946f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "4a96fec8581da66dc93666d3ceb0abaefd49f8ccdb1992fb4074ace61e5650e9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts",
+        "sha256": "f4d5ef9c6fc772135a3a5b658a6a1e577fe2d3869d81af193703c138cd6bc84d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "0757e7137e747abfcbbf7923eebbcd0bb8f8d0d338a5b91415cde3ae4b6381ea",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-steps.ts",
+        "sha256": "cd6e205d86984845808814f1903441159039ebe8c802c1101895ddf4aa52560d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "29157fa2feaccef1d0959becd5730358d22f57d2a5279406997cd335a2e0af71",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "3a7f4c186715a29658daaae71c4ee830b3326c27fa2f9baaf1a048d1aea87c91",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "9ee2e316ed38706d9f91669b10bc181cda27f47b474de40a027310c0a06495ba",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "780cc46855a7e31131b5fd53f6886bda6949a293f00761d8244b975daea5263e",
+    "snapshot": "snapshot:interim-progress:780cc46855a7e31131b5fd53f6886bda6949a293f00761d8244b975daea5263e",
+    "extra": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "e02226fa9a0d9106a1e47da16f5f5ee1146d8c2ab9770d2cf7986e0332fd8e0b"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "5c62aea0cce3a91ebbd4e127f333fc4220c16eaebf04ba64c3d4e8284da854c1"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "2cc9bc7a15ba200ca9c0b04d85753eb318a12c6e5265692f650dbbbd8e6ac80a"
+      },
+      {
+        "file": "pi/lib/task-execution.ts",
+        "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/interim-progress-design/plan.md",
+        "sha256": "cf056d0e76b5322350c1967035a642a1c30bab6acf61c78f9f82a7b3a91aea9d"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对独立审查快照、Task Skill 检查与类型。合成 CLI 数据验证 328→1000、部分事件恢复和幂等，正式 Pi 模拟验证会话轮询与 History 归档分页。未运行单元套件或真实 Pi。",
+    "at": "2026-12-17T04:49:26.123Z"
+  },
+  "completedAt": "2026-12-17T04:49:26.591Z"
+}

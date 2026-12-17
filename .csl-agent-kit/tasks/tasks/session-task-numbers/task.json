@@ -1,0 +1,71 @@
+{
+  "schema": "task/v2",
+  "id": "session-task-numbers",
+  "title": "会话任务短编号与自然语言引用",
+  "version": 11,
+  "updatedAt": "2026-12-17T02:56:41.604Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T02:55:01.990Z",
+  "scope": "Pi Session Task",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "会话任务显示稳定编号，按编号继续可解析到真实任务 ID"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "显示编号并向 Agent 提供映射"
+    },
+    {
+      "id": "check",
+      "description": "核对重排、重载及引用"
+    }
+  ],
+  "startedAt": "2026-12-17T02:55:02.037Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:55:02.106Z",
+      "result": "按首次聚焦顺序编号并支持只读查询。",
+      "finishedAt": "2026-12-17T02:56:04.635Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:56:25.077Z",
+      "result": "模拟三条截图任务重排和恢复、活动标题、中文和英文编号解析。",
+      "finishedAt": "2026-12-17T02:56:41.174Z"
+    }
+  },
+  "results": {
+    "t1": "模拟 Pi session_tree 从分支记录重建编号，#2 重排后仍解析 six-proposal-rows。taskNumber 查询未改变焦点。未知编号提示不可解析。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "编号仅在同一分支有效，按首次聚焦分配；未运行单元测试或真实 Pi。",
+  "review": {
+    "grade": "R1",
+    "reason": "局限于单一扩展的显示和只读 ID 解析。沿用已有分支记录，无持久化迁移，查询不改变焦点或执行状态，变更可逆。模拟检查重排、恢复、无效编号和双语引用，静态类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "6aab5bb18b5ad4689b8f50bb1ae3d6e305de0b1e77b0f35fa06086e5001c707c",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "79a03acd7b49c1b0ee31024dca95545d125976e75a10acaf98ee37b21051073c",
+    "snapshot": "snapshot:session-task-numbers:79a03acd7b49c1b0ee31024dca95545d125976e75a10acaf98ee37b21051073c"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对正式扩展类型、同一分支恢复和编号只读查询结果。",
+    "at": "2026-12-17T02:56:41.503Z"
+  },
+  "completedAt": "2026-12-17T02:56:41.604Z"
+}

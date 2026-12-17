@@ -1,0 +1,46 @@
+PASS integrate-third-skills — /Users/caishilin/Desktop/personal/csl-agent-kit/.agents/skills/integrate-third-skills
+PASS csl-evals — /Users/caishilin/Desktop/personal/csl-agent-kit/evals/skills/csl-evals
+WARNING task-target-alignment-eval — /Users/caishilin/Desktop/personal/csl-agent-kit/evals/skills/task-target-alignment-eval
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1557.
+PASS agent-guard — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard
+WARNING agent-hooks — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-hooks
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1486.
+PASS agent-memory — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-memory
+WARNING agent-migration — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-migration
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1723.
+PASS agent-rules — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-rules
+PASS agent-sops — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-sops
+PASS archive — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/archive
+PASS task — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task
+WARNING task-execute — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-execute
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1955.
+PASS task-grill — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-grill
+WARNING task-mode — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-mode
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1282.
+WARNING task-plan — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-plan
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 1435.
+WARNING task-queue — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-queue
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 2028.
+WARNING task-review — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-review
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 2427.
+WARNING task-topic — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-topic
+  warning [context-budget] Estimated initial-load tokens exceed the 1000-token budget: 2256.
+Summary: 9 passed, 9 warning, 0 failed.
+agent-guard: 23 evaluation cases
+agent-hooks: 11 evaluation cases
+agent-memory: no evaluation cases
+agent-migration: 18 evaluation cases
+agent-rules: no evaluation cases
+agent-sops: no evaluation cases
+archive: 16 evaluation cases
+task: 11 evaluation cases
+task-execute: 20 evaluation cases
+task-grill: no evaluation cases
+task-mode: 12 evaluation cases
+task-plan: 13 evaluation cases
+task-queue: 12 evaluation cases
+task-review: 57 evaluation cases
+task-topic: 13 evaluation cases
+integrate-third-skills: 11 evaluation cases
+csl-evals: 14 evaluation cases
+task-target-alignment-eval: no evaluation cases

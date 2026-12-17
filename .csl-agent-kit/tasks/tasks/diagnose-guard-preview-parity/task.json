@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-preview-parity",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查明新开 Guard 浮窗与预览的差异",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图、当前运行记录和两个渲染入口说明真实 Guard 与预览的布局、内容及连接状态差异，标注已证实的原因。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-preview-parity.md",
+    "sha256": "5bfbad0782d8cda3b0c042c90eaad2ffefb1334c48f9bd47deb90cdd81396dd4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 14:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已查预览与真实浮窗的独立布局、不同样例与运行数据、配色与默认折叠，且核验截图匹配实例目前能响应、无配置和历史。此前断线具体原因未知。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 两处源码直接追踪及真实 Guard 只读 IPC 核对；没有运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

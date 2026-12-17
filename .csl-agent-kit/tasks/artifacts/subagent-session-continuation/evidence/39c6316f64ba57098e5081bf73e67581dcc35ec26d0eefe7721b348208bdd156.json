@@ -1,0 +1,63 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-session-continuation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "831718b4b4db8cd8d5ba14020d24c9462c2a194a5048302dbc7baa588912d3e8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+      "sha256": "94914a0cb1d379d5fccda03ef6bd2ea184bc65728b2653770505c10ac455ccbc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "1fcf1657dc606985d0845fc2f8f09deafd5cb3ff8d7a07ba9ec9d0674a956f3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "bf0f293458104aab7102bdeb8f71c2772669152bfc5e6c2ac6aeeae7b2b203b7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "bcfa4243cbec3be48efac799127cab417b24e5887f20b1469f185f8ca0020d52",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "b41482649ec0bd772b0828bf532d5e61698d0709409e0079af47197e146d5672",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

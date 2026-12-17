@@ -1,0 +1,217 @@
+--- core.js
++++ core.js
+@@ -2,7 +2,7 @@
+ const { MemoryError, text, openStore } = require("./store.js");
+ const { initializeProject, resolveScope, registerProject } = require("./projects.js");
+ 
+-const { search, searchMany, pack, feedback: votes, conflict, warnings } = require('./retrieval.js');
++const { search, pack, feedback: votes, conflict, warnings } = require('./retrieval.js');
+ const knowledge = require('./knowledge.js');
+ const statuses = ["candidate", "active", "superseded", "retracted"];
+ const bases = ["user-stated", "observed", "inferred"];
+@@ -294,9 +294,7 @@
+ }
+ 
+ function retrieve(store, scope, input) {
+-  fields(input, ['scope','query','queries','fusion','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search']);
+-  const questions = knowledge.questions(input.query,input.queries);
+-  if(input.fusion!==undefined && (!questions.length || !['coverage','rrf'].includes(input.fusion))) fail('Use coverage or rrf with queries');
++  fields(input, ['scope','query','includeUser','budget','includeSources','includeExcerpts','includeFlagged','context','search']);
+   const mode = input.search === undefined ? 'hybrid' : input.search;
+   if (!['fts5','vector','hybrid','rerank'].includes(mode)) fail('Invalid search mode');
+   for (const k of ['includeSources','includeExcerpts','includeFlagged']) if (input[k] !== undefined && typeof input[k] !== 'boolean') fail('Invalid source option');
+@@ -313,14 +311,6 @@
+   const maxBytes = integer(budget.maxOutputBytes ?? (full ? 40960 : 8192),'maxOutputBytes',1,1048576);
+   const filter = scope.kind === "project" && input.includeUser !== false
+     ? `((${predicate(scope, "m")}) OR m.scope='user')` : `(${predicate(scope, "m")})`;
+-  if (questions.length>1) {
+-    if(mode==='rerank') fail('Use one query for reranking');
+-    const plans=questions.map(query=>{
+-      const terms=context?knowledge.plan(input.context,query).queries:[query];
+-      return {query,terms:terms.map(term=>({query:term,exact:matchQuery(term)}))};
+-    });
+-    return pack(searchMany(store,{...input,search:mode},plans,filter,context),maxItems,maxChars,maxBytes);
+-  }
+   return pack(search(store,{...input,search:mode},queries,filter,context),maxItems,maxChars,maxBytes);
+ }
+ 
+@@ -388,12 +378,10 @@
+   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
+   if (operation === 'maintenance') return maintenance(input);
+   if (operation === 'plan') {
+-    fields(input,['query','queries','context']);
+-    const questions=knowledge.questions(input.query,input.queries);
++    fields(input,['query','context']);
+     if (input.query !== undefined) string(input.query,'query',1000);
+     const data = knowledge.plan(input.context === undefined ? {} : input.context,input.query);
+     data.queries.forEach(matchQuery);
+-    if(questions.length){questions.forEach(matchQuery);data.questions=questions;}
+     return {ok:true,data};
+   }
+   if (['remember','revise','feedback','forget'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+--- knowledge.js
++++ knowledge.js
+@@ -47,18 +47,6 @@
+   if (meta.confidence !== undefined && !['low', 'medium', 'high'].includes(meta.confidence)) invalid('Invalid confidence');
+   return meta;
+ }
+-function questions(query,extra){
+-  if(extra===undefined)return [];
+-  if(!Array.isArray(extra)||extra.length>3||typeof query!=='string')invalid('Use query and up to three additional queries');
+-  const seen=new Set(),result=[];
+-  for(const raw of [query,...extra]){
+-    const value=phrase(raw,1000);
+-    const key=value.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+-    if(!seen.has(key))result.push(raw);
+-    seen.add(key);
+-  }
+-  return result;
+-}
+ function plan(context, query) {
+   object(context, ['intent', ...dimensions], 'context');
+   const { intent, ...rest } = context;
+@@ -166,4 +154,4 @@
+   write.input.expectedMatch = {id:rows[0].id,expectedRevision:rows[0].revision};
+   return result('reinforce','new-evidence',rows,write);
+ }
+-module.exports = { normalizeKnowledge, plan, questions, matches, sensitive, propose };
++module.exports = { normalizeKnowledge, plan, matches, sensitive, propose };
+--- retrieval.js
++++ retrieval.js
+@@ -265,64 +265,17 @@
+     });
+   }
+   const hits=[...byId.values()].sort((a,b)=>b.score-a.score);
+-  return {items:hits.map(({item,score,channels})=>{
+-    const hit={...item,score,reason:'rrf',channels};
+-    resultKeys.set(hit,resultKeys.get(item));
+-    return hit;
+-  }),
++  return {items:hits.map(({item,score,channels})=>({...item,score,reason:'rrf',channels})),
+     truncated:lexical.truncated||semantic.truncated||lexical.items.length>20};
+ }
+-// Fuse each question independently before combining ranks. Never compare raw
+-// BM25 or cosine scores across different queries. Reserve only actual hits.
+-function combine(lists,method){
+-  const entries=new Map();
+-  const groups=lists.map(({items},index)=>items.slice(0,20).map((item,i)=>{
+-    const key=resultKeys.get(item);
+-    const hit=entries.get(key)||{...item,score:0,questionIndexes:[]};
+-    hit.score+=1/(61+i);
+-    hit.questionIndexes.push(index);
+-    entries.set(key,hit);
+-    return hit;
+-  }));
+-  const chosen=new Set();
+-  if(method!=='rrf'){
+-    for(let i=0;i<2;i++)for(const group of groups){
+-      if(group[i])chosen.add(group[i]);
+-    }
+-  }
+-  for(const hit of [...entries.values()].sort((a,b)=>b.score-a.score))chosen.add(hit);
+-  return {items:[...chosen],truncated:lists.some(list=>list.truncated||list.items.length>20)};
+-}
+-function authorizedRows(store,input,filter,context){
+-  return store.query(`SELECT m.id,m.scope,m.project_id,m.revision FROM memories m
+-    LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE ${eligible(input,filter,context)}`);
+-}
+-function searchMany(store,input,plans,filter,context){
+-  const lexical=({query,terms})=>rank(store,{...input,query},terms,filter,context);
+-  const fallback=code=>({...combine(plans.map(lexical),input.fusion),fallback:code});
+-  if(input.search==='fts5')return fallback();
+-  if(!process.env.CSL_MEMORY_SOCKET&&!process.env.CSL_MEMORY_EMBEDDING_DIR)return fallback('MODEL_DISABLED');
+-  const authorized=()=>authorizedRows(store,input,filter,context);
+-  try{
+-    const hits=require('./providers/local').nearestMany(authorized(),plans.map(p=>p.query));
+-    const lists=plans.map((plan,i)=>{
+-      const semantic=rank(store,{...input,query:plan.query},plan.terms,filter,context,hits[i]);
+-      semantic.truncated=hits[i].length===20;
+-      return input.search==='vector'?semantic:fusion(lexical(plan),semantic);
+-    });
+-    const merged=combine(lists,input.fusion);
+-    const current=new Map(authorized().map(row=>[row.id,row.revision]));
+-    if(merged.items.some(item=>current.get(item.id)!==item.revision))return fallback('INDEX_STALE');
+-    return {...merged,search:input.search};
+-  }catch(error){return fallback(error instanceof MemoryError?error.code:'INDEX_UNAVAILABLE');}
+-}
+ function search(store,input,queries,filter,context){
+   const lexical=()=>rank(store,input,queries,filter,context);
+   if(!input.search||input.search==='fts5')return lexical();
+   if (!process.env.CSL_MEMORY_SOCKET && !process.env.CSL_MEMORY_EMBEDDING_DIR) return {...lexical(),fallback:'MODEL_DISABLED'};
+   const local=require('./providers/local');
+   const query=input.query||queries.map(x=>x.query).join(' ');
+-  const authorized=()=>authorizedRows(store,input,filter,context);
++  const authorized=()=>store.query(`SELECT m.id,m.scope,m.project_id,m.revision FROM memories m
++    LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE ${eligible(input,filter,context)}`);
+   const fallback=error=>({...lexical(),fallback:error instanceof MemoryError?error.code:'INDEX_UNAVAILABLE'});
+   try{
+     const hits=local.nearest(authorized(),query,input.search==='rerank' ? .32 : .45);
+@@ -382,4 +335,4 @@
+   }
+   return {ok:true,data};
+ }
+-module.exports = {rank,search,searchMany,pack,feedback,conflict,warnings};
++module.exports = {rank,search,pack,feedback,conflict,warnings};
+--- providers/local.js
++++ providers/local.js
+@@ -141,10 +141,7 @@
+   });
+ }
+ function nearest(rows,query,minimum=.45){
+-  return nearestMany(rows,[query],minimum)[0];
+-}
+-function nearestMany(rows,queries,minimum=.45){
+-  const groups=new Map(),hits=queries.map(()=>[]);
++  const groups=new Map(),hits=[];
+   for(const row of rows){
+     const file=fileFor({kind:row.scope,projectId:row.project_id});
+     if(!groups.has(file))groups.set(file,new Map());
+@@ -152,7 +149,7 @@
+   }
+   if(!rows.length)return hits;
+   for(const file of groups.keys())if(!fs.existsSync(file))fail('INDEX_MISSING');
+-  const {model,values:targets}=queries.length===1?infer('query',queries[0]):infer('queries',undefined,queries);
++  const {model,values:[target]}=infer('query',query);
+   for(const [file,wanted] of groups){
+     const db=database(file,true);
+     try{
+@@ -164,18 +161,14 @@
+         const bytes=row.embedding;
+         if(bytes.length!==dimensions*4)fail('INVALID_VECTOR');
+         const vector=new Float32Array(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length));
+-        let norm=0;
+-        for(let i=0;i<dimensions;i++)norm+=vector[i]*vector[i];
+-        if(!Number.isFinite(norm)||Math.abs(norm-1)>.001)fail('INVALID_VECTOR');
+-        for(const [index,target] of targets.entries()){
+-          let score=0;
+-          for(let i=0;i<dimensions;i++)score+=vector[i]*target[i];
+-          if(score>=minimum)hits[index].push({id:row.id,revision:row.revision,score});
+-        }
++        let score=0,norm=0;
++        for(let i=0;i<dimensions;i++){score+=vector[i]*target[i];norm+=vector[i]*vector[i];}
++        if(!Number.isFinite(score)||Math.abs(norm-1)>.001)fail('INVALID_VECTOR');
++        if(score>=minimum)hits.push({id:row.id,revision:row.revision,score});
+       }
+       if(wanted.size)fail('INDEX_STALE');
+     }finally{db.close();}
+   }
+-  return hits.map(list=>list.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,20));
++  return hits.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,20);
+ }
+-module.exports={rebuild,sync,nearest,nearestMany,infer};
++module.exports={rebuild,sync,nearest,infer};
+--- providers/qwen_local.py
++++ providers/qwen_local.py
+@@ -45,9 +45,9 @@
+ 
+     @torch.inference_mode()
+     def forward(self, op, texts, query):
+-        if op in ('documents', 'query', 'queries'):
+-            if op in ('query', 'queries'):
+-                texts = [f'Instruct: {TASK}\nQuery: {item}' for item in texts]
++        if op in ('documents', 'query'):
++            if op == 'query':
++                texts = [f'Instruct: {TASK}\nQuery: {query}']
+             batch = self.tokenizer(texts, padding=True, truncation=True, max_length=1024, return_tensors='pt').to(self.device)
+             last = self.encoder(**batch, use_cache=False).last_hidden_state[:, -1].float()
+             return torch.nn.functional.normalize(last, dim=1).cpu().tolist()

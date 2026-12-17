@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "session-only-task-details",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "仅在 This Session 展示任务处理详情",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仅 This Session 展示当前产物、下一动作、所需输入及阻塞恢复详情；Workspace 与无会话聚焦的普通列表不展示这些详情。"
+    },
+    {
+      "id": "t2",
+      "description": "其他任务的标题、状态与进度展示保持不变。"
+    }
+  ],
+  "scope": "仅调整 Pi 任务导航的恢复详情可见范围；共享任务记录、CLI JSON 与生命周期逻辑保持不变。普通 `/tasks` 输出不属于 This Session，不展示恢复详情。保留已有未提交改动；不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/session-only-task-details.md",
+    "sha256": "cd96c86d1e8d0d0af3d009b4eff042be9bf0400879abd07fefc2bb6a4fcdb62b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-23 15:03)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 将恢复详情限制为 This Session，移除共享列表和普通命令输出的详情。\n2. 同步回归断言、说明和受影响 Context，执行授权范围内的语法检查与渲染观察。\n3. 自查显示范围、保留行为和本任务增量，记录验证证据与完成状态。",
+    "result": "- T1: 直接渲染预览观察到恢复字段仅出现在有效 This Session；Workspace、无聚焦、清除及失效聚焦、RPC 与 /tasks 均无恢复详情；Completed/Aborted 聚焦继续隐藏旧提示。\n- T2: 五个样例任务在各列表及 /tasks 中均保留标题、状态图标与 1/2 进度；对修改前副本的增量检查确认行格式、排序、限制数、链接及进度逻辑未变，样例任务文件内容未改写。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终重跑 TS/JS 语法检查与 git diff --check 通过，复查恢复渲染唯一条件调用及所有列表入口，task_focus 确认当前任务；四个文件已冻结为 managed snapshot，终态写入重新核对其字节身份。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

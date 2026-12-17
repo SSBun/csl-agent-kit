@@ -1,0 +1,196 @@
+1.4.0
+request [ 'system', 'user' ] [ 'alpha' ]
+ids true true true queued
+request [ 'system', 'user', 'assistant', 'user' ] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie'
+]
+request [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot'
+]
+outputs delta echo42 [
+  {
+    agentId: '76be5f30-b246-41ec-bd06-f5999d4c2fe4',
+    role: 'analysis',
+    model: 'faux/faux-1',
+    status: 'idle',
+    runIds: []
+  }
+]
+request [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user'
+] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot',
+  'echo42',  'golf'
+]
+cancel cancelled
+request [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'user'
+] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot',
+  'echo42',  'golf',  'india'
+]
+resume hotel
+close { agentId: '76be5f30-b246-41ec-bd06-f5999d4c2fe4', status: 'closed' } []
+rejected Unknown subagent session
+nested false {"runId":"2ae9360b-15fb-4321-a9a9-df5895dbce17","agentId":"78671f6f-f5f3-4e4d-a15e-74634912a330","role":"explorer","mode undefined
+explorer 1 0 true false false user [{"type":"text","text":"{\"task\":\"Inspect file\",\"files\":[\"pi/agents/explorer.md\"],\"directori
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+explorer 1 1 true false false toolResult [{"type":"text","text":"1: ---\n2: name: explorer\n3: tools: read, search, ls, find, git_status, git
+explorer result 78671f6f-f5f3-4e4d-a15e-74634912a330 first-answer
+nested false {"runId":"332a0e98-97f4-4168-bfae-fc9d5a6999c1","agentId":"78671f6f-f5f3-4e4d-a15e-74634912a330","role":"explorer","mode undefined
+explorer 2 0 true true false user [{"type":"text","text":"{\"task\":\"Inspect again\",\"files\":[\"pi/agents/explorer.md\"],\"director
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+explorer 2 1 true true false toolResult [{"type":"text","text":"1: ---\n2: name: explorer\n3: tools: read, search, ls, find, git_status, git
+explorer result 78671f6f-f5f3-4e4d-a15e-74634912a330 second-answer
+queued close true cancelled cancelled 4
+promoted outputs admitted next
+notifications 8 8 36 undefined
+resume cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+reload cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+quit cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+wait completed undefined 20
+registration {
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached
+1.10.0
+request [ 'system', 'user' ] [ 'alpha' ]
+ids true true true queued
+request [ 'system', 'user', 'assistant', 'user' ] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie'
+]
+request [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot'
+]
+outputs delta echo42 [
+  {
+    agentId: 'de00bfc2-fef5-49e6-b1e6-d5885a0e2f17',
+    role: 'analysis',
+    model: 'faux/faux-1',
+    status: 'idle',
+    runIds: []
+  }
+]
+request [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user'
+] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot',
+  'echo42',  'golf'
+]
+cancel cancelled
+request [
+  'system',    'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'assistant', 'user',
+  'user'
+] [
+  'alpha',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'bravo',   'bravo', 'bravo',
+  'charlie', 'delta', 'foxtrot',
+  'echo42',  'golf',  'india'
+]
+resume hotel
+close { agentId: 'de00bfc2-fef5-49e6-b1e6-d5885a0e2f17', status: 'closed' } []
+rejected Unknown subagent session
+nested false {"runId":"d8edb0af-ac50-4029-a7de-de5f1d2ee9c8","agentId":"96c59b2b-b0de-4b91-8725-4c155089eace","role":"explorer","mode undefined
+explorer 1 0 true false false user [{"type":"text","text":"{\"task\":\"Inspect file\",\"files\":[\"pi/agents/explorer.md\"],\"directori
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+explorer 1 1 true false false toolResult [{"type":"text","text":"1: ---\n2: name: explorer\n3: tools: read, search, ls, find, git_status, git
+explorer result 96c59b2b-b0de-4b91-8725-4c155089eace first-answer
+nested false {"runId":"7b586713-d57d-49aa-86c6-57c17ab5342a","agentId":"96c59b2b-b0de-4b91-8725-4c155089eace","role":"explorer","mode undefined
+explorer 2 0 true true false user [{"type":"text","text":"{\"task\":\"Inspect again\",\"files\":[\"pi/agents/explorer.md\"],\"director
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff
+---
+Investigate the requested question using only undefined
+explorer 2 1 true true false toolResult [{"type":"text","text":"1: ---\n2: name: explorer\n3: tools: read, search, ls, find, git_status, git
+explorer result 96c59b2b-b0de-4b91-8725-4c155089eace second-answer
+queued close true cancelled cancelled 4
+promoted outputs admitted next
+notifications 8 8 36 undefined
+resume cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+reload cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+quit cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+wait completed undefined 20
+registration {
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached

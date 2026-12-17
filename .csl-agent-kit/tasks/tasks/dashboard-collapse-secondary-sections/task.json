@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-collapse-secondary-sections",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 变更记录置顶并默认折叠其他区块",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实际产生记忆变更的记录区位于 Dashboard 页面顶部且默认展开。"
+    },
+    {
+      "id": "t2",
+      "description": "其他内容区块默认折叠，用户仍可展开查看和操作。"
+    }
+  ],
+  "scope": "仅调整 Dashboard 内容区块顺序与默认折叠状态，保留筛选、分页、浮窗及数据处理。标题和刷新按钮保持原位。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-collapse-secondary-sections.md",
+    "sha256": "d5a8df321b3cadf103e00d68a10e913a13ca64508fdf487ae5cfb3b40511c738",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 17:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 记忆变更记录置于主内容顶部并默认展开，其他六个区块默认折叠。\n2. 验证折叠、展开操作、筛选及浮窗回归。",
+    "result": "- T1: Chrome实际DOM观察main首个区块为记忆变更记录，唯一open；默认请求仍为changesOnly=true。\n- T2: Chrome观察其他6个details默认关闭，范围可手动展开且提交筛选后仍展开；原有浮窗及窄屏交互通过，错误提示在折叠区外可见。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终diff空白检查通过；当前内容与浏览器观察快照一致，只有记忆变更记录带open，其余六区块默认折叠。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "deliberate-task-target-bypass",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "研判 Task Target 免确认执行条件",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "形成明确的 Task Target 免确认策略建议，涵盖默认行为、适用条件、风险与保护措施。"
+    },
+    {
+      "id": "t2",
+      "description": "形成不依赖 TASK_GO 的 Task Target 交互优化建议，明确默认直行条件、确认触发条件与兼容迁移边界。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/deliberate-task-target-bypass.md",
+    "sha256": "4bb5d4707dea1a5186934cd7fdcb5f85b9ef97ef67bd97ea98f41608ae612fde",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-27 11:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Deliberate Synthesizer–Challenger loop resolved D1–D3 and reached SUFFICIENT; the complete recommendation was saved to tasks/artifacts/deliberate-task-target-bypass/discussions/2026-08-27-task-target-direct-execution.md.\n- T2: Current protocol and every TASK_GO reference were inspected; the recommendation removes magic markers, treats semantically complete user instructions as authorization, and keeps confirmation only for material deltas or unresolved user choices.\n- Review gate: Skipped — The user requested design advice, not an approval-gated adversarial review.",
+    "verification": "- Passed: Source inspection confirmed TASK_GO is owned by the shared alignment protocol and referenced only by the task description, contract tests, and Context summary; the proposed migration covers each consumer while preserving canonical records and independent safety gates.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

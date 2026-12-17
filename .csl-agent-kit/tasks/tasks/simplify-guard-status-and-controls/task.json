@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-guard-status-and-controls",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "简化 Guard 状态、控制与投递恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Guard 面板、状态栏和聊天仅使用 `idle`、`configuring`、`monitoring`、`need_attention`、`completed` 五种面向用户的状态。已就绪的 `idle` 有单独图标。同一句「继续监督」可启动已配置的 Guard 或恢复原 Guard，`completed` 需明确「开始新一轮」。"
+    },
+    {
+      "id": "t2",
+      "description": "打开、使用或关闭 Guard 聊天浮窗时，Guard 继续定时及按事件观察，目标 Agent 已有工作继续执行。目标若空闲且满足授权和投递条件，浮窗可保持打开，Guard 仍可派发。目标忙碌、真实待用户确认或投递结果未知时，只要仍能观察，就保持 `monitoring` 并显示实际原因。`need_attention` 仅用于监控本身无法继续且需要用户处理。观察、设置、立即检查、暂停和停止不因旧投递而受阻。"
+    },
+    {
+      "id": "t3",
+      "description": "重启后 Guard 自动核对旧投递并结算有可靠结束证据的记录。有无结论的投递时，在同一 Guard 聊天汇总并提供「忽略」与「继续处理」。等待选择期间保持观察，仅暂缓可能重复的派发。保留 Guard 身份、配置、会话、原始投递、已有授权及旧入口兼容。"
+    }
+  ],
+  "scope": "聚焦 Pi Guard 的面板、状态栏、聊天控制，以及查看端到 daemon 和主会话桥的恢复路径。沿用 Guard 自身角色、监督计划、任务授权和目标会话暂停规则。旧版 Rex 流程保留兼容性。运行验证使用隔离的目标会话和本机模型替身。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-guard-status-and-controls.md",
+    "sha256": "c2496185195d64a3546f50bacc538d2d2869e0e072cf8ac35ceccd0fd2e68c9c",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 18:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 在现有工作树划定前一轮首次启动与标题、消息呈现改动的实际边界。归并现有状态展示，使用统一状态表达和与权限匹配的操作。让显式继续监督覆盖首次启动、暂停恢复和原 Guard 进程已停止三条路径。配置状态、确认停止、新一轮及旧命令仍可从正常入口访问。\n2. 让可用的查看、配置和只读检查沿用当前连接及公开状态。将投递保护留在真正提交指令的路径，通过当前目标状态和投递回执复查。Guard 浮窗打开期间验证定时、事件和目标已有工作继续运行，符合条件的自动派发可完成，真实的目标待确认仍挡住派发。过程中保留聊天、草稿和相同 Guard ID。\n3. 复用投递历史核验逻辑，在重启时自动结算有证据的旧投递，并在原聊天汇总仍未知的投递。实现「忽略」与「继续处理」的可观察结果。将等待选择的限制放在会重复执行的派发上，保护原始账本和当前监督。\n4. 使用实际 Pi 浮窗、隔离 Guard 进程和 Unix IPC，回放配置缺项与就绪图标、启动、暂停、停止后恢复、普通等待、需要处理的错误、完成后显式开启新一轮和旧命令兼容。核对重启后的自动结算、等待选择、忽略、继续处理以及目标分支、代次、证据不足和重复输入。检查语法与 TypeScript，按实际改动核对受影响的技能说明和独立审查能力。",
+    "result": "- T1: 真实 Pi 1.9.0 界面及桥接状态观察配置缺项、✓ idle、monitoring、完成后显式新一轮、模型错误 need_attention。暂停和停止后原 Guard 从继续监督入口恢复，首次就绪但未启用的原 Guard 同样可恢复。旧命令仍有原入口，代表操作通过。见 observations.json。\n- T2: 真实 fullscreen 浮窗打开时有实际定时唤醒、目标工作和自动提示接收；regular 模式在工作中打开同样可读状态。真实目标确认期间仍观察并由桥拒绝派发。旧投递期间立即检查保持可用，无进展达到阈值时继续观察。见 observations.json。\n- T3: 真实守护进程、查看端和 IPC 核对重启自动结算、原聊天汇总、选择等待与同任务保护。实验选择忽略保留历史并阻止旧指令重发；选择继续后本地模型替身引用当前分支断点，观察到新的样例指令。隔离记录，无生产数据变更。见 observations.json。\n- Review gate: Required — 当前 Pi 会话未提供能在新上下文中读取工作区且实际只读的独立审查调度工具。",
+    "verification": "",
+    "block": "- Reason: 实现、隔离运行证据与当前快照已固定。当前 Pi 会话缺少具备独立新上下文、只读权限及工作区访问的 Reviewer 调度能力，必需的独立审查未执行。\n- Unblock when: 独立只读 Reviewer 可以访问当前固定快照并完成审查，有确认发现时修复和复查，再执行最终验收。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

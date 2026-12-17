@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "assess-subagent-compaction",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核验 Pi 原生压缩对 CSL 子代理的适用性",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核实两版 SDK 的可复用压缩接口、运行时接入条件及权限和成本边界。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/assess-subagent-compaction.md",
+    "sha256": "dc52a94f3f180dd0ae3bfadd84734438f6c61edb371dce67e8c69fc57ee61cc2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:03)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对两版 Pi SDK 的公开导出、宿主调用路径和子代理消息输入，使用合成消息观察摘要接口。",
+    "result": "- T1: 两版 SDK 公开接口、模拟摘要和当前运行时路径见日志 001。\n- Review gate: Skipped — 仅只读接口调研",
+    "verification": "- Passed: 两版切分与模拟摘要一致，已核对宿主调用路径，未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

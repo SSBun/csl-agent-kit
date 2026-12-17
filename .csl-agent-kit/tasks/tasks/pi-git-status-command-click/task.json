@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "pi-git-status-command-click",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Pi 底栏 Git 状态添加 Fork 超链接",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 Git 状态放回 Pi 底部状态栏，继续显示 git clean 或 git dirty(N)。"
+    },
+    {
+      "id": "t2",
+      "description": "在当前普通终端模式按住 Command 点击 Git 状态链接时，用 Fork 打开当前仓库根目录。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-git-status-command-click.md",
+    "sha256": "473d746077137b1321014065b1daed10ade55d76d206b628f6f2b44c206971ac",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-19 15:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 底栏 setStatus 输出状态文本和 OSC 8 包裹，现有计数逻辑保留。\n- T2: 扩展从子目录生成根目录链接，macOS 通过注册处理器调用 Fork 返回 0；无效和非仓库链接被拒绝。未实际操作终端鼠标。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 扩展语法、应用签名及 git diff --check 通过，未运行单元或项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

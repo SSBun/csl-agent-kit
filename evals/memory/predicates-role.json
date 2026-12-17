@@ -1,0 +1,138 @@
+{
+  "A": {
+    "roleMatches": [],
+    "withRole": 0,
+    "distinctPredicateAndQualifierValues": 3,
+    "explicitReplacementClaims": [
+      [
+        "stages",
+        1,
+        3
+      ],
+      [
+        "purposes",
+        1,
+        3
+      ]
+    ],
+    "wrongClosures": [],
+    "returned": 16,
+    "twoHopPass": 1
+  },
+  "B": {
+    "roleMatches": [],
+    "withRole": 27,
+    "distinctPredicateAndQualifierValues": 23,
+    "explicitReplacementClaims": [
+      [
+        "stages",
+        1,
+        3
+      ],
+      [
+        "purposes",
+        1,
+        3
+      ]
+    ],
+    "wrongClosures": [],
+    "returned": 41,
+    "twoHopPass": 8
+  },
+  "C": {
+    "roleMatches": [
+      [
+        "literature",
+        1,
+        "CREATES",
+        "translator"
+      ],
+      [
+        "literature",
+        2,
+        "ASSOCIATED_WITH",
+        "dedicatee"
+      ],
+      [
+        "literature",
+        3,
+        "CREATES",
+        "translator"
+      ],
+      [
+        "museum",
+        1,
+        "ASSOCIATED_WITH",
+        "restorer"
+      ],
+      [
+        "museum",
+        3,
+        "ASSOCIATED_WITH",
+        "restorer"
+      ],
+      [
+        "music",
+        1,
+        "CREATES",
+        "composer"
+      ],
+      [
+        "music",
+        2,
+        "CREATES",
+        "arranger"
+      ],
+      [
+        "music",
+        3,
+        "ASSOCIATED_WITH",
+        "premiere performer"
+      ]
+    ],
+    "withRole": 27,
+    "distinctPredicateAndQualifierValues": 22,
+    "explicitReplacementClaims": [
+      [
+        "stages",
+        1,
+        3
+      ],
+      [
+        "purposes",
+        1,
+        3
+      ]
+    ],
+    "wrongClosures": [],
+    "returned": 41,
+    "twoHopPass": 8
+  },
+  "D": {
+    "roleMatches": [
+      [
+        "music",
+        1,
+        "CREATES",
+        "composer"
+      ]
+    ],
+    "withRole": 27,
+    "distinctPredicateAndQualifierValues": 22,
+    "explicitReplacementClaims": [
+      [
+        "stages",
+        1,
+        3
+      ],
+      [
+        "purposes",
+        1,
+        3
+      ]
+    ],
+    "wrongClosures": [],
+    "returned": 41,
+    "twoHopPass": 8
+  }
+}

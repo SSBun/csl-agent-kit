@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "investigate-task-target-guard-triggering",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "排查 Task Target 确认关卡很少触发的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "查明当前 Task Target guard 的触发与继续条件，并说明确认关卡很少触发的工作流原因及证据"
+    }
+  ],
+  "scope": "- 本次仅排查工作流，区分正常免等待、Target 展示遗漏与应等待但继续；不修改协议、Skill、宿主代码或其他任务。\n- 不运行测试、自检测试或模型评测；不把历史任务结果当作当前真实会话触发率证明。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/investigate-task-target-guard-triggering.md",
+    "sha256": "31af6aa51a16dd7ef6a91996234e791da3972feeafe2e62ee893f1f537fcb8b2",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-09-14 11:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 交付已核对的协议差异、接入职责和证据边界，不以很少等待推断整个 guard 没有触发。\n2. 后续若用户要求修复，先确定是恢复首次必停，还是保留自动继续并收紧错误放行；不把当前排查授权当作修改授权。\n3. 若要定位具体漏触发，核对实际会话中的原始请求、Target 展示、用户回复与首次实质工具调用，分别判定漏展示和漏等待；任何测试或模型运行另取当前授权。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

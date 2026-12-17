@@ -1,0 +1,56 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-plan-e-design",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system.md",
+      "sha256": "82ae43366ce99098f71f516638a88a6636bb98ee0b436a8f3288bfa103b88480",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9dbdd4d0288af048dd1675637148c88382b2962e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9dbdd4d0288af048dd1675637148c88382b2962e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/detailed-design.md",
+      "sha256": "59b7f41f40a8d97ed63681aec953ded79b5034a41afe42aa54de2c591c7bba10",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a06669de1edc77482cf542051e7afea6442b382"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a06669de1edc77482cf542051e7afea6442b382",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/revisions/81b620d4faf74dcc58ba1ff7a7de6aa01c0d2305a47111c647f25b1a06e8158e.md",
+      "sha256": "81b620d4faf74dcc58ba1ff7a7de6aa01c0d2305a47111c647f25b1a06e8158e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/revisions/f50a2fe82c77cc6f0b8267a3522ea7d1a17abc51477a8b793012e569027473fe.md",
+      "sha256": "f50a2fe82c77cc6f0b8267a3522ea7d1a17abc51477a8b793012e569027473fe",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

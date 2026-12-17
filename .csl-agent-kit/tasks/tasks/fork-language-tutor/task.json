@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fork-language-tutor",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Fork 语言学习插件并克隆到个人目录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "ssbun/pi-language-tutor 是 mackt/pi-language-tutor 的 GitHub fork。"
+    },
+    {
+      "id": "t2",
+      "description": "仓库克隆到 /Users/caishilin/Desktop/personal/pi-language-tutor，可供后续编辑；本次不修改插件功能。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fork-language-tutor.md",
+    "sha256": "bb9fe30ade4bfd7f42d6d66b481b82d6ff7dfc0fa4d35f9ca524b59ee5b9a2a2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 16:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: gh repo view 返回 SSBun/pi-language-tutor、isFork=true、parent=mackt/pi-language-tutor。\n- T2: 本地 clone 成功；git status --short 为空，HEAD=aeaa9fa36b4fc9e147b8ebc23cf38cdda426f72d；origin 为 SSBun fork，upstream 为 mackt 原项目。gh 已自动配置 upstream，重复添加被安全拒绝，随后核实正确。\n- Review gate: Skipped — R1：机械克隆且工作树干净，远端归属已直接核实。",
+    "verification": "- Passed: fork parent 正确，本地 HEAD aeaa9fa36b4fc9e147b8ebc23cf38cdda426f72d 工作树干净，origin/upstream 正确；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}
