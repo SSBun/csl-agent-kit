@@ -20,7 +20,7 @@ export type TaskRegion = {
 	proposals?: { id: string; title: string; status: string }[];
 	taskAt?(x: number, y: number): string | undefined;
 	topicAt?(x: number, y: number): string | undefined;
-	openTask?(id: string): void;
+	openTask?(id: string, destination?: { section: "Plan" | "Review"; node?: string }): void;
 	openTopic?(key: string): void;
 	render(width: number, showStatusText?: boolean, translate?: (text: string) => string): readonly string[];
 };
@@ -89,6 +89,7 @@ export class ActivityView {
 		}
 		const titleY = wide ? 1 : 0;
 		const planRows: string[] = [];
+		const planNodes: (string | undefined)[] = [];
 		if (showPlan) {
 			const count = wide || !agents.length ? 4 : 2;
 			const active = plan.findIndex(step => step.state === "active" || step.state === "blocked");
@@ -98,6 +99,7 @@ export class ActivityView {
 				const icon = step.state === "done" ? theme.fg("success", "✓") : step.state === "active" ? theme.fg("accent", "▶")
 					: step.state === "blocked" ? theme.fg("warning", "!") : theme.fg("muted", step.state === "pending" ? "○" : "·");
 				const number = plan.length > count ? `${start + i + 1}/${plan.length} ` : "";
+				planNodes.push(step.nodeId);
 				planRows.push(truncateToWidth(`  ${icon} ${number}${clean(step.title)}`, leftWidth));
 			}
 			left.splice(titleY + 1, 0, ...planRows);
@@ -109,7 +111,8 @@ export class ActivityView {
 			const hitTitle = task && y === titleY && x < visibleWidth(task.title) + (wide ? 0 : 2);
 			const hitPlan = planLine && x >= 2 && x < visibleWidth(planLine);
 			const id = task ? hitTitle || hitPlan ? task.id : undefined : component.taskAt?.(x, y);
-			if (id && component.openTask) return { key: `task:${id}`, open: () => component.openTask!(id) };
+			const node = hitPlan ? planNodes[y - titleY - 1] : undefined;
+			if (id && component.openTask) return { key: `task:${id}:${node ?? ""}`, open: () => component.openTask!(id, hitPlan ? { section: "Plan", node } : undefined) };
 			const topic = task ? task.topic && y === topicY && x < visibleWidth(task.topic) + 2 ? task.topicKey : undefined : component.topicAt?.(x, y);
 			if (topic && component.openTopic) return { key: `topic:${topic}`, open: () => component.openTopic!(topic) };
 		};

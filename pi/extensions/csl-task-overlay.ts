@@ -50,7 +50,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 		if (panel && Array.isArray(panel.agents)) activity = { session: panel.session, agents: panel.agents };
 	});
 	const publish = (content: PanelContent) => pi.events.emit(PANEL_SECTION_EVENT, { id: "tasks", content });
-	async function show(ctx: ExtensionContext, proposals = false, key?: string, tags?: string) {
+	async function show(ctx: ExtensionContext, proposals = false, key?: string, tags?: string, destination?: Parameters<NonNullable<TaskRegion["openTask"]>>[1]) {
 		if (browsing) return;
 		browsing = true;
 		try {
@@ -71,7 +71,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 				if (!branch || branch !== session || id.startsWith("legacy:") || viewed[0] === id) return;
 				viewed = [id, ...viewed.filter(key => key !== id)].slice(0, 3);
 				refresh();
-			});
+			}, destination);
 		} catch (error) { ctx.ui.notify(clean(String(error)), "warning"); }
 		finally { browsing = false; }
 	}
@@ -98,11 +98,11 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 			if (!task && !rows.length && !proposals.length) return publish(undefined);
 			publish((_tui, theme) => {
 				let widths: number[] = [];
-				const region: TaskRegion & { invalidate(): void } = {
+				const region = {
 					proposals,
 					summary: task ? { ...summary(task, topic), title: `T${numbers.get(task.id)} ${clean(task.title)}` } : undefined,
 					invalidate() { widths = []; },
-					openTask(id) { if (ctx === session) void show(ctx, false, id === header ? undefined : id); },
+					openTask(id, destination) { if (ctx === session) void show(ctx, false, id === header ? undefined : id, undefined, destination); },
 					openTopic(id) { if (ctx === session) void show(ctx, true, id || undefined); },
 					taskAt(x, y) { if (x >= 0 && x < widths[y]) return y === 0 ? header : rows[y - 1]?.id; },
 					render(width, showStatusText = true, t = text => text) {
@@ -116,7 +116,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 						widths = lines.map(line => visibleWidth(line));
 						return lines;
 					},
-				};
+				} satisfies TaskRegion & { invalidate(): void };
 				return region;
 			});
 		} catch (error) {

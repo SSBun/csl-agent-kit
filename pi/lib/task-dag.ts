@@ -106,5 +106,5 @@ export function flowLines(flow: Flow, title: string, width: number, indent = wid
 	const hanging = compact ? "  " : indent + flow.continuation.padEnd(span) + "  ";
 	const label = `${flow.label}  ${title}${flow.incoming ? `  (${flow.incoming})` : ""}`;
 	const body = wrapTextWithAnsi(label, Math.max(2, width - visibleWidth(prefix))).map((s, i) => (i ? hanging : prefix) + s);
-	return { before: compact ? [] : flow.before.map(s => indent + s), body, after: compact ? [] : flow.after.map(s => indent + s) };
+	return { before: compact ? [] : flow.before.map(s => indent + s), body, hanging, after: compact ? [] : flow.after.map(s => indent + s) };
 }

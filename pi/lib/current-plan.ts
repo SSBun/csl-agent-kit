@@ -1,5 +1,5 @@
 import { checkpointDetails, checkpointQuantity, type StepCheckpoint } from "./task-checkpoint.ts";
-import { route, flowLines, badgeWidth } from "./task-dag.ts";
+import { sectionText } from "./task-copy.ts";
 import { recordSections, type RecordFields, type Section } from "./task-detail.ts";
 import { resourceAction, type ResourceAction } from "./proposal-resource.ts";
 import { store } from "./task-store.ts";
@@ -47,23 +47,15 @@ function layers(task: Task) {
 	}
 	return rows;
 }
-function diagram(t: Task) {
-	const rows = layers(t);
-	const routes = route(rows.map(r => r.node.id), t.edges, !t.graphHash);
-	return rows.map(({ node }, i) => {
-		const reason = node.waitingFor?.length && node.reason === `Waiting for ${node.waitingFor.join(", ")}` ? undefined : node.reason;
-		return { node, flow: routes[i], label: clean(`${node.taskId ? "Task · " : ""}${node.title}${reason ? ` · ${reason}` : ""}`) };
-	});
-}
-const legend = (t: Task) => `Execution plan   ${t.progress.completed}/${t.progress.total}${t.graphHash ? "   → after   ⇒ depends on   ╪ crossing" : ""}`;
+
 export function summary(task: Task, topic?: Item): TaskSummary {
-	const plan: PlanStep[] = layers(task).map(({ node }) => ({ title: clean(node.title), childId: node.taskId,
+	const plan: PlanStep[] = layers(task).map(({ node }) => ({ nodeId: node.id, title: clean(node.title), childId: node.taskId,
 		state: node.status === "completed" ? "done" : ["in_progress", "in_review"].includes(node.status) ? "active"
 			: ["pending", "ready"].includes(node.status) ? "pending" : "blocked",
 		interim: node.checkpoint && { quantity: checkpointQuantity(node.checkpoint.progress, node.checkpoint.unit), summary: clean(node.checkpoint.summary), at: node.checkpoint.at } }));
 	const { total, completed } = task.progress;
 	const count = total ? `${completed}/${total} steps` : `${Object.keys(task.results ?? {}).length}/${task.targets.length} targets`;
-	return { id: task.id, title: clean(task.title), progress: `${clean(warning(task) || status(task))} · ${count}`, complete: task.status === "completed",
+	return { id: task.id, status: task.status, title: clean(task.title), progress: `${clean(warning(task) || status(task))} · ${count}`, complete: task.status === "completed",
 		topicKey: topic?.id, topic: topic && clean(topic.title), plan };
 }
 type ReadTask = (key: string, full?: boolean) => Task;
@@ -94,7 +86,7 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 		}
 		return views;
 	};
-	return { sections, detail: () => sections().map(s => s.diagram ? `${s.body}\n\n${s.diagram(96).map(line => line.text).join("\n")}\n\n${s.appendix ?? ""}` : s.body).join("\n\n") };
+	return { sections, detail: () => sections().map(s => s.name === "Plan" ? sectionText(s, 96) : s.body).join("\n\n") };
 }
 function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 	const refs = (t.references ?? []).flatMap(r => r.kind === "proposal" && r.id ? [r.id] : []);
@@ -106,8 +98,7 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 		const context = [t.proposalId && `Proposal · ${t.proposalId}`, ...refs.map(id => `Reference · ${id}`)];
 		return [{ name: "Original", body: [...context, body].filter(Boolean).join("\n\n"), links }];
 	}
-	const rows = diagram(t);
-	const plan = rows.length ? [legend(t)] : [];
+	const plan = layers(t).map(row => row.node);
 	const children = new Map<string, Task>();
 	const pending = [t];
 	for (const parent of pending) for (const node of parent.nodes) {
@@ -124,24 +115,6 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 	for (const section of sections) {
 		if (section.name === "Overview") section.links = links;
 		else if (t.proposalId) section.links = [{ tab: 1, key: t.proposalId }];
-	}
-	const section = sections.find(s => s.name === "Plan");
-	if (section && rows.length) {
-		const reserve = Math.max(...rows.map(({ node }) => badgeWidth(status(node)))) + 2;
-		const draw = (width: number, badges = false) => rows.flatMap(({ flow, label, node }) => {
-			const state = status(node);
-			const separate = badges && width - reserve < 12;
-			const lines = flowLines(flow, badges ? label : `${label} · ${state}`, badges && !separate ? width - reserve : width);
-			if (separate) lines.body.push("");
-			return [...lines.before.map(text => ({ text })), ...lines.body.map((text, i) => ({ text,
-				state: i ? undefined : state, badge: badges && i === lines.body.length - 1 ? state : undefined })), ...lines.after.map(text => ({ text }))];
-		});
-		let cachedWidth = -1, lines: ReturnType<typeof draw> = [];
-		section.diagram = (width, badges) => {
-			if (!badges) return draw(width);
-			if (width !== cachedWidth) { lines = draw(width, true); cachedWidth = width; }
-			return lines;
-		};
 	}
 	return sections;
 }

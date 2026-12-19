@@ -117,12 +117,14 @@ export default function cslPanel(pi: ExtensionAPI): void {
 							const id = status ? status.ids[event.y] : task.taskAt?.(event.x, event.y);
 							if (!id || (status && event.x >= visibleWidth(status.lines[event.y]))) return;
 							const progress = status && event.y === 0 && event.x >= status.progressX;
-							const key = progress ? `activity:${id}` : id;
+							const node = status?.nodes[event.y];
+							const review = status && event.y === 0 && event.x < 2 && task.summary?.status === "in_review";
+							const key = progress ? `activity:${id}` : `${id}:${node ?? ""}:${!!review}`;
 							if (event.type === "press") pressed = key;
 							if (event.type === "click" && pressed === key) {
 								pressed = undefined;
 								if (progress && context) void details(context).catch(() => context?.ui.notify("Unable to open activity.", "warning"));
-								else task.openTask?.(id);
+								else task.openTask?.(id, node ? { section: "Plan", node } : review ? { section: "Review" } : undefined);
 							}
 							return { handled: true };
 						},

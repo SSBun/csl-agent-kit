@@ -8,8 +8,8 @@ export type AgentActivity = {
 	created: number; started?: number; finished?: number;
 };
 export type AgentPanel = { session: string; agents: AgentActivity[]; handled: boolean; open?: (id?: string) => void };
-export type PlanStep = { title: string; childId?: string; state?: "done" | "active" | "pending" | "blocked"; interim?: { quantity: string; summary: string; at: string } };
-export type TaskSummary = { id: string; title: string; topic?: string; topicKey?: string; progress: string; complete: boolean; plan?: PlanStep[] };
+export type PlanStep = { nodeId?: string; title: string; childId?: string; state?: "done" | "active" | "pending" | "blocked"; interim?: { quantity: string; summary: string; at: string } };
+export type TaskSummary = { id: string; status?: string; title: string; topic?: string; topicKey?: string; progress: string; complete: boolean; plan?: PlanStep[] };
 
 const clean = (text: string) => text.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
 

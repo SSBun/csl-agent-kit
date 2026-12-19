@@ -1,6 +1,7 @@
 import { stripVTControlCharacters } from "node:util";
 import { visibleWidth } from "@earendil-works/pi-tui";
 import type { BrowseRow } from "./task-browser.ts";
+import { flowLines } from "./task-dag.ts";
 import type { Section } from "./task-detail.ts";
 
 type Point = { x: number; y: number };
@@ -67,10 +68,24 @@ export class PanelSelection {
 export function copyRow(row: BrowseRow) {
 	return [row.title, row.status].filter(Boolean).join(" · ");
 }
+export function sectionText(s: Section, width: number, fenced = false) {
+	const data = s.execution;
+	if (!data) return s.expanded ?? s.body;
+	const parts = [s.body];
+	if (data.graph) parts.push("→ after   ⇒ depends on   ╪ crossing");
+	for (const b of data.blocks) {
+		const name = [b.node.title, b.state, b.flow.label !== b.node.id && b.node.id, b.node.taskId].filter(Boolean).join(" · ");
+		const flow = flowLines(b.flow, name, width);
+		const graph = [...flow.before, ...flow.body, ...flow.after].join("\n");
+		parts.push(fenced ? `\`\`\`text\n${graph}\n\`\`\`` : graph,
+			[b.start, b.end].filter(Boolean).join(" → "), b.waiting ?? "", b.reason ?? "", b.result ?? "",
+			b.progress ? `${b.progress.completed}/${b.progress.total} steps` : "", ...b.checkpoint, b.review ?? "", ...b.refs);
+	}
+	if (data.other.length) parts.push("## Additional executions", ...data.other);
+	return [...parts, s.appendix].filter(Boolean).join("\n\n");
+}
 export function copySection(s: Section) {
-	if (!s.diagram) return s.expanded ?? s.body;
-	const graph = s.diagram(4096).map(row => row.text).join("\n");
-	return [s.body, `\`\`\`text\n${graph}\n\`\`\``, s.appendix].filter(Boolean).join("\n\n");
+	return sectionText(s, 4096, true);
 }
 export function copyRecord(sections: Section[]) {
 	if (sections.length === 1) return copySection(sections[0]);

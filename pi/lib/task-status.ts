@@ -27,9 +27,9 @@ export function taskStatus(task: TaskSummary, width: number, theme: Theme, showS
 			const when = width >= 44 ? `${at.slice(11, 19)} UTC` : "";
 			lines.push({ text: theme.fg("muted", columns(indent + clean(detail), when, width)), id });
 		}
-		return lines;
+		return lines.map(row => ({ ...row, node: step.childId ? undefined : step.nodeId }));
 	});
 	const lines = [heading, ...rows.map(row => row.text)];
 	const progressX = visibleWidth(heading) - Math.min(visibleWidth(progress), Math.max(1, width - 5));
-	return { lines, progressX, ids: [task.id, ...rows.map(row => row.id)] };
+	return { lines, progressX, ids: [task.id, ...rows.map(row => row.id)], nodes: [undefined, ...rows.map(row => row.node)] };
 }
