@@ -1,0 +1,269 @@
+{
+  "schema": "task/v2",
+  "id": "adaptive-task-progress",
+  "title": "更新 Task 进度提示词并对比新旧行为",
+  "version": 22,
+  "updatedAt": "2026-12-19T12:32:44.289Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T12:28:20.242Z",
+  "scope": "Task Skill 与对照评估",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自主执行和进度同步规则落地，提供新旧模型行为对比与限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "ac147bdd-2a8a-422f-a938-9fbbfe7bfa2f",
+      "planRevision": 1
+    },
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "437a47d9-adc4-4b26-8b24-d72bfe9664b1",
+      "planRevision": 1
+    },
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "024ae2cc-9113-443c-abbf-b05a5f8be29d",
+      "planRevision": 1
+    },
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "31d24753-b29c-4b77-8306-ec6a034d9e72",
+      "planRevision": 1
+    },
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "d7c266aa-8795-4d2e-9d01-cd5ad0fb044c",
+      "planRevision": 1
+    },
+    {
+      "nodeId": "bench",
+      "provider": "pi",
+      "executionId": "9aeaab6b-a532-4884-adea-951252263f58",
+      "planRevision": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "edit",
+      "description": "核对协议并重组提示词"
+    },
+    {
+      "id": "bench",
+      "description": "对照评估两版提示词",
+      "tracking": {
+        "mode": "count",
+        "unit": "variants",
+        "total": 2
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核对评分与技能质量"
+    }
+  ],
+  "startedAt": "2026-12-19T12:28:26.161Z",
+  "states": {
+    "edit": {
+      "status": "completed",
+      "startedAt": "2026-12-19T12:29:00.032Z",
+      "result": "已分离入口原则、操作决策和 CLI 参数，保留旧版快照",
+      "finishedAt": "2026-12-19T12:30:11.849Z"
+    },
+    "bench": {
+      "status": "completed",
+      "startedAt": "2026-12-19T12:30:11.960Z",
+      "result": "对照共34次情景作答，另附评分与局限",
+      "finishedAt": "2026-12-19T12:32:25.399Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T12:32:25.519Z",
+      "result": "技能检查和差异检查通过，核对两轮评分及自然规划对照",
+      "finishedAt": "2026-12-19T12:32:25.749Z"
+    }
+  },
+  "results": {
+    "t1": "三层英文提示词已核对，移除固定提交时机。六次独立模型会话，A–G均14/14，H自主时机从0/2到2/2。自然规划均主动配置，未观察到漏配差异。技能检查无警告。"
+  },
+  "childVersions": {},
+  "checkpointGeneration": 5,
+  "checkpoints": {
+    "bench": {
+      "planRevision": 1,
+      "generation": 5,
+      "nodeId": "bench",
+      "checkpointId": "both",
+      "progress": {
+        "completed": 2,
+        "total": 2
+      },
+      "summary": "两版六个会话已核对",
+      "evidence": {
+        "observed": "A至G两版均14/14，H新版两轮可自选"
+      },
+      "resume": "核对报告",
+      "requestHash": "ef8a67da8dc8c82c72adbc24fb1f035675e9a1689cbe12b9700b21731f6c3348",
+      "unit": "variants",
+      "at": "2026-12-19T12:32:25.246Z",
+      "advancedAt": "2026-12-19T12:32:25.246Z",
+      "version": 13
+    }
+  },
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/SKILL.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/checkpoints.md",
+      "change": "created"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/artifacts/benchmark.md",
+      "change": "created"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/SKILL.md",
+      "change": "created"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/operations.md",
+      "change": "created"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/reversed.txt",
+      "change": "created"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/rubric.md",
+      "change": "created"
+    },
+    {
+      "id": "file-8",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/scenarios.txt",
+      "change": "created"
+    }
+  ],
+  "summary": "Task 可自主选择执行与上报策略。模拟对照支持频率自主，未验证实际长任务或 UI。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标清楚，仅调整 Task 进度提示及其参考文档和本地对照报告。影响限于提示策略，未改变运行时、授权或存储，可直接回退。逐段核对接口、六会话行为对照与技能质量检查覆盖文案要求，未推断实际漏配率。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/artifacts/benchmark.md",
+        "sha256": "600a56eda493579664a70c3885cd8a894a73d3ed0d8c9824f2c6587c5a45b211",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/SKILL.md",
+        "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/operations.md",
+        "sha256": "b6d655b3617165f605abe93c430fe2890bcb4d7a7a040348c2f0ff244eb512a1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/reversed.txt",
+        "sha256": "735ff6f9bfc04af019562696a027dae1063435f190c7568b2eb6882e66d94b9c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/rubric.md",
+        "sha256": "e8e0521aab1ad0260e096195f77db0a357f970937e7add73f044e17f01dc4677",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/evidence/scenarios.txt",
+        "sha256": "7183647e57bb67d63becf352fd354f879fcb7c95fd5157c0399e4e9feab860fe",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "5a2aae1b1aedec98132bd7f88b920e7b7965a9790b77c4f69596ff11d4712625",
+        "git": "5d7bd58853f23e8c8fcac5e2183330887ef43d78ab539b4729fa33e77459c4cd"
+      },
+      {
+        "file": "skills/meta/task/references/checkpoints.md",
+        "sha256": "86a70085243015d29ab1663cf0aad3757c2fe1b01bb0fc75c7b21e16d3232a4d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "1b14e67d3f95bb8e71ee914b29e84ce44e5a0ca9ec57c3e3515b828e1e5c21d4",
+        "git": "05ca17b5a2c1449d0188e82ab71715572dcc83c22fd6a7e6ee92966c607ac78f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8a8cb123ea6d7569afcfe35239030492a522b3c8d53cc73a7bc86cc09f2fdcff",
+    "snapshot": "snapshot:adaptive-task-progress:8a8cb123ea6d7569afcfe35239030492a522b3c8d53cc73a7bc86cc09f2fdcff"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终技能检查1通过0警告，差异检查通过，三份提示摘要与报告一致。模型对照仅评估决策。",
+    "at": "2026-12-19T12:32:43.839Z"
+  },
+  "completedAt": "2026-12-19T12:32:44.289Z"
+}
