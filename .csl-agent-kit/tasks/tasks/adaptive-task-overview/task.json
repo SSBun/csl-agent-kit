@@ -1,0 +1,281 @@
+{
+  "schema": "task/v2",
+  "id": "adaptive-task-overview",
+  "title": "实施动态任务 Overview",
+  "version": 28,
+  "updatedAt": "2026-12-19T06:20:59.520Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T06:02:18.983Z",
+  "scope": "Pi 任务详情概览、导航、入口与复制",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "overview",
+      "description": "按任务状态展示活动、目标、工作流与成果，支持展开、跨页定位、返回和入口选择"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "view",
+      "description": "实现动态概览与信息折叠"
+    },
+    {
+      "id": "navigate",
+      "description": "接入浏览器、跨页导航和默认入口"
+    },
+    {
+      "id": "verify",
+      "description": "验证多状态、宽度与操作"
+    }
+  ],
+  "startedAt": "2026-12-19T06:02:24.419Z",
+  "states": {
+    "view": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:18:18.593Z",
+      "result": "概览始终参与状态轮询。按状态展示和折叠模型保留。",
+      "finishedAt": "2026-12-19T06:18:30.404Z"
+    },
+    "navigate": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:18:30.646Z",
+      "result": "确认导航和刷新复用已有 WorkflowView，轮询只在活动分区中启用，选择文本时暂停。",
+      "finishedAt": "2026-12-19T06:18:30.973Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:18:31.243Z",
+      "result": "TS 5.9 与模拟终端刷新通过，见 evidence/refresh.log。",
+      "finishedAt": "2026-12-19T06:19:01.875Z"
+    }
+  },
+  "results": {
+    "overview": "模拟终端七状态，45/80/120 列，跳转文件、审查、验证与关联任务往返、折叠复制见 evidence/render.log。终态轮询修改后 3 秒自动更新到执行中，Enter 定位 Step 3，见 evidence/refresh.log。TS 5.9 通过。未运行单元测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T06:18:05.536Z",
+      "kind": "reset",
+      "text": "独立审查未登记有效报告。核实终态概览停止刷新，补充重新打开后的状态更新并对新快照复核。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:20:52.236Z",
+      "kind": "review",
+      "text": "独立复核无阻塞问题。TR-1 已在概览启用实时读取后验证，refresh.log 观察 completed 切回 in_progress 及 Enter 对应步骤，范围为模拟终端。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "pi/lib/task-workflow.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": "pi/lib/task-steps.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "path": "pi/lib/task-plan-view.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file7",
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file8",
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file9",
+      "kind": "file",
+      "path": "pi/lib/agent-activity.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file10",
+      "kind": "file",
+      "path": "pi/lib/workspace-preview.ts",
+      "targetIds": [
+        "overview"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "动态概览按状态展示活动、证据及成果，支持跨页跳转和终态刷新。模拟终端验证。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核概览展示、导航和终态刷新。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "42645a8b5ed8b22b75296b2530b2d5270b4703d93c032d492eeac072c3b33a2d",
+        "git": "909fb5efef9ac81eebe3a57f3420cebd950cdda9bdc51ba7825ae52eae2f613f"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "c236191097c269a733bcad310854329f910343bed8a994da79502d4a2eafa2b0",
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "da748a839d8d353cfad77e9aac16141324ae206d088359c9365e0541b08a4f29",
+        "git": "87bfbdf6ae92eeed115decf39958386ac553730d1962065558bdf810f9c9ab73"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "774472e0f5c4205a3f9969e9e09f744cc0cab1972ba5669349df9e2d4c004db0",
+        "git": "3bddd6e2ff1b9ad37ad3961be51fe7b68f55261b97bf2a92574157d7730ccfac"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "dc4b68672065a6873697b24f062e9c69c61891bba1c87b7087aa8096b2f1a422",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "36aaf264ae7450da78033322e30dacf479146fc44047907f73b1b79d28ab23fe",
+        "git": "84ecb69df355608054af1c77e76bd1e91cc12d7213968d3e89ff4cfd24df0600"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts",
+        "sha256": "7dc908bdeafaed75c8cbfcb2f3bdd3c19254dce182f50196950ceab95f6c95d2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "b5269f47123c8113134c6319ac5569af787fceab12bbdd41f987ec55fd4a4a6d",
+        "git": "ec664d4007ca01389950779e7eb75a88189435956fc25db4249c8f48a35a3fed"
+      },
+      {
+        "file": "pi/lib/task-steps.ts",
+        "sha256": "8c7d1f093712d2b8197ebfba1d7de7b9dc805aeb9f02a8635f3011a353096fa4",
+        "git": "38f0d76a36b4119ca698f30050a09b5fab0c0b496148d2d1f8dcda429b9eb1cc"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "6b4611019bb6667293e23a95f98fd8d21df4327cf3152dfb4ea7d980db24f288",
+        "git": "ea33dc6a3a79ba1970bb81ce81e9eac0c517bd850dd59b391246d5651a266e0d"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3",
+        "git": "bfd3e35940e82133f7b2c4319977d1760a60e63892cd739507ea12ac34c1fdb3"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1ad72eff37b3dc662e97f0ecb42e67d50bf0f070e2fd760930cd87de6f15afb5",
+    "snapshot": "snapshot:adaptive-task-overview:1ad72eff37b3dc662e97f0ecb42e67d50bf0f070e2fd760930cd87de6f15afb5",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-overview/evidence/render.log",
+        "sha256": "87f8d0c798a270656c8ee841d260399a5d241879c9203b6115e2a13faf80343d"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/adaptive-task-overview/evidence/refresh.log",
+        "sha256": "a95019fc7d9243f5773f8b6bc3dbff523c5aeba8383d46fa9e8d83c7830d432e"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "81d35e1f9334112ade5ec7b4e926984a004ac04984e1e0145f1c9bc5025fb25e"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts",
+        "sha256": "d2e64efce6ab7939febd439a021ae05ca92bc56d6d4129b3e441b66084932df6"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "a52552d2-f0be-4286-8a2c-556d9f8ba5b5",
+      "snapshot": "snapshot:adaptive-task-overview:1ad72eff37b3dc662e97f0ecb42e67d50bf0f070e2fd760930cd87de6f15afb5",
+      "outcome": "no blocking findings",
+      "archiveHash": "706298de74c5372106a97f1063173c69327a64ec3df6ce6cace37946088a315d"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终源码类型检查、git diff --check 通过。七种状态和导航在模拟终端验证，终态刷新修复后再次确认三种宽度及步骤跳转；未运行单元测试及真实终端鼠标与系统剪贴板验证。",
+    "at": "2026-12-19T06:20:58.810Z"
+  },
+  "completedAt": "2026-12-19T06:20:59.520Z"
+}

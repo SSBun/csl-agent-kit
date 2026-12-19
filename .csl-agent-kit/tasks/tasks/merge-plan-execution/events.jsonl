@@ -1,0 +1,12 @@
+{"id":"merge-plan-execution","version":1,"type":"task.created","at":"2026-12-17T07:23:55.773Z","change":{"status":"pending","planRevision":1}}
+{"id":"merge-plan-execution","version":2,"type":"task.start","at":"2026-12-17T07:24:02.689Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"merge-plan-execution","version":3,"type":"task.node","at":"2026-12-17T07:24:34.143Z","change":{"status":"in_progress","planRevision":1,"nodeId":"merge","nodeStatus":"in_progress"}}
+{"id":"merge-plan-execution","version":4,"type":"task.node","at":"2026-12-17T07:26:11.499Z","change":{"status":"in_progress","planRevision":1,"nodeId":"merge","nodeStatus":"completed"}}
+{"id":"merge-plan-execution","version":5,"type":"task.node","at":"2026-12-17T07:26:11.705Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"merge-plan-execution","version":6,"type":"task.node","at":"2026-12-17T07:27:05.917Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"merge-plan-execution","version":7,"type":"task.describe","at":"2026-12-17T07:27:06.035Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"merge-plan-execution","version":8,"type":"task.result","at":"2026-12-17T07:27:06.146Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"merge-plan-execution","version":9,"type":"task.note","at":"2026-12-17T07:27:06.259Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"merge-plan-execution","version":10,"type":"task.assess","at":"2026-12-17T07:27:06.385Z","change":{"status":"in_review","planRevision":1}}
+{"id":"merge-plan-execution","version":11,"type":"task.verify","at":"2026-12-17T07:27:15.656Z","change":{"status":"in_review","planRevision":1}}
+{"id":"merge-plan-execution","version":12,"type":"task.complete","at":"2026-12-17T07:27:15.860Z","change":{"status":"completed","planRevision":1}}

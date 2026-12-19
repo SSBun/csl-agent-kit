@@ -1,0 +1,100 @@
+{
+  "taskId": "adaptive-task-overview",
+  "snapshot": "snapshot:adaptive-task-overview:1ad72eff37b3dc662e97f0ecb42e67d50bf0f070e2fd760930cd87de6f15afb5",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "1ad72eff37b3dc662e97f0ecb42e67d50bf0f070e2fd760930cd87de6f15afb5",
+  "files": [
+    "pi/extensions/csl-panel.ts",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/agent-activity.ts",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-plan-view.ts",
+    "pi/lib/task-status.ts",
+    "pi/lib/task-steps.ts",
+    "pi/lib/task-workflow.ts",
+    "pi/lib/workspace-preview.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "列表打开 Overview；会话面板步骤与审查图标支持定向入口，保留子任务链接",
+        "location": "pi/lib/task-detail.ts:37；pi/lib/task-browser.ts:218；pi/extensions/csl-panel.ts:118；pi/lib/task-status.ts:19",
+        "observed": "列表打开使用 initial 标记进入 Overview；面板普通步骤传递 Plan/node，审查图标传递 Review；子任务行继续使用 childId。定向入口覆盖默认 Overview，未被 initial 标记拦截。"
+      },
+      {
+        "requirement": "按状态优先显示活动、阻塞和成果，步骤进度与目标证据分开",
+        "location": "pi/lib/task-workflow.ts:58",
+        "observed": "阻塞提示优先，审查态优先呈现审查，其后显示活动；终态优先显示摘要、产物和质量。顶部进度读取 task.progress，目标证据单独读取 targets/results，未以步骤完成比例替代目标证据。"
+      },
+      {
+        "requirement": "工作流及上下文可折叠，支持键盘导航和窄屏",
+        "location": "pi/lib/task-workflow.ts:157；pi/lib/task-browser.ts:392",
+        "observed": "方向键移动，Space 折叠，e/c 全部展开或折叠，Enter 执行动作；展开状态按稳定路径保存，刷新后选中项消失会回退至父项。内容按可用宽度换行，最终逐行截宽；静态检查未发现要求范围内的阻断路径。"
+      },
+      {
+        "requirement": "跳转步骤、产物预览、审查、验证及关联记录，并支持返回",
+        "location": "pi/lib/task-browser.ts:123；pi/lib/task-browser.ts:152；pi/lib/task-browser.ts:162；pi/lib/task-browser.ts:406",
+        "observed": "动作分别进入 Plan/node、资源预览、Review、Results 的 Verification 或关联记录。预览与记录导航分别保存返回状态；Esc 恢复原章节、位置及视图。预览失败保留原视图，关联记录不存在时提示并保持当前位置。"
+      },
+      {
+        "requirement": "刷新、失败重试及退出清理",
+        "location": "pi/lib/task-browser.ts:40；pi/lib/task-browser.ts:199；pi/lib/task-browser.ts:640；pi/lib/task-detail.ts:37",
+        "observed": "Overview 始终 live，以三秒轮询重新读取记录；刷新读取失败保留已有内容并继续重试，成功后清除失败标记。文本选择期间暂停刷新；dispose 和 custom 的 finally 均清理计时器。终态 Overview 不再因停止动画而停止轮询。"
+      },
+      {
+        "requirement": "完整复制不受折叠和视口限制",
+        "location": "pi/lib/task-workflow.ts:137；pi/lib/task-browser.ts:232；pi/lib/task-copy.ts:71",
+        "observed": "Overview 文本递归包含全部行及子项，与展开状态无关；Y 复制章节源文本，m 复制全部章节，Plan 复制包含节点详情和历史附录。剪贴板失败有提示，finally 释放复制锁，可再次尝试。"
+      }
+    ],
+    "risks": [
+      "[Evidence Gap] render.log 明确属于旧快照 bfa24b…；refresh.log 未内嵌快照标识。两者仅作为作者观察，当前快照身份依照宿主校验，本次未独立计算指纹。",
+      "[Verification Gap] 未运行测试或模拟终端；实际终端键码、鼠标事件顺序和剪贴板互操作未独立验证。首次读取失败会显示 Record unavailable，需退出重开才能重新读取；现有材料未明确承诺此路径自动恢复，因此未列为缺陷。"
+    ],
+    "previous": [
+      "TR-1：已解决（静态证据）。此前未入账的终态记录重新打开刷新问题，由 task-detail.ts:37 的 Overview live:true 修复；task-browser.ts:40 的轮询条件与动画独立。作者 refresh.log:7-32 记录重新读取、completed 切换至 in_progress 及步骤定位，与代码路径一致。"
+    ],
+    "authorEvidence": "已单独查阅 render.log 和 refresh.log。前者记录七状态、45/80/120 列及预览、审查、验证、关联导航和复制观察，并声明 TypeScript 5.9 退出码 0；后者记录修复后的终态切换与步骤定位。这些均为继承证据，本次未复跑。",
+    "limits": "本次为只读静态审查，已从头逐页读取指定 11 个文件及两份日志，按需读取复制、结果展示和存储适配直接依赖，并查看相关差异。范围限于所给 Overview 验收及直接调用路径；未修改文件、运行测试或授予完成许可。"
+  },
+  "runId": "a52552d2-f0be-4286-8a2c-556d9f8ba5b5",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/adaptive-task-overview/evidence/render.log",
+      "sha256": "87f8d0c798a270656c8ee841d260399a5d241879c9203b6115e2a13faf80343d"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/adaptive-task-overview/evidence/refresh.log",
+      "sha256": "a95019fc7d9243f5773f8b6bc3dbff523c5aeba8383d46fa9e8d83c7830d432e"
+    },
+    {
+      "file": "pi/lib/task-copy.ts",
+      "sha256": "81d35e1f9334112ade5ec7b4e926984a004ac04984e1e0145f1c9bc5025fb25e"
+    },
+    {
+      "file": "pi/lib/task-outcomes.ts",
+      "sha256": "d2e64efce6ab7939febd439a021ae05ca92bc56d6d4129b3e441b66084932df6"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "[Evidence Gap] render.log 明确属于旧快照 bfa24b…；refresh.log 未内嵌快照标识。两者仅作为作者观察，当前快照身份依照宿主校验，本次未独立计算指纹。",
+    "[Verification Gap] 未运行测试或模拟终端；实际终端键码、鼠标事件顺序和剪贴板互操作未独立验证。首次读取失败会显示 Record unavailable，需退出重开才能重新读取；现有材料未明确承诺此路径自动恢复，因此未列为缺陷。"
+  ],
+  "previous": [
+    "TR-1：已解决（静态证据）。此前未入账的终态记录重新打开刷新问题，由 task-detail.ts:37 的 Overview live:true 修复；task-browser.ts:40 的轮询条件与动画独立。作者 refresh.log:7-32 记录重新读取、completed 切换至 in_progress 及步骤定位，与代码路径一致。"
+  ],
+  "checks": "列表打开 Overview；会话面板步骤与审查图标支持定向入口，保留子任务链接 (pi/lib/task-detail.ts:37；pi/lib/task-browser.ts:218；pi/extensions/csl-panel.ts:118；pi/lib/task-status.ts:19): 列表打开使用 initial 标记进入 Overview；面板普通步骤传递 Plan/node，审查图标传递 Review；子任务行继续使用 childId。定向入口覆盖默认 Overview，未被 initial 标记拦截。\n按状态优先显示活动、阻塞和成果，步骤进度与目标证据分开 (pi/lib/task-workflow.ts:58): 阻塞提示优先，审查态优先呈现审查，其后显示活动；终态优先显示摘要、产物和质量。顶部进度读取 task.progress，目标证据单独读取 targets/results，未以步骤完成比例替代目标证据。\n工作流及上下文可折叠，支持键盘导航和窄屏 (pi/lib/task-workflow.ts:157；pi/lib/task-browser.ts:392): 方向键移动，Space 折叠，e/c 全部展开或折叠，Enter 执行动作；展开状态按稳定路径保存，刷新后选中项消失会回退至父项。内容按可用宽度换行，最终逐行截宽；静态检查未发现要求范围内的阻断路径。\n跳转步骤、产物预览、审查、验证及关联记录，并支持返回 (pi/lib/task-browser.ts:123；pi/lib/task-browser.ts:152；pi/lib/task-browser.ts:162；pi/lib/task-browser.ts:406): 动作分别进入 Plan/node、资源预览、Review、Results 的 Verification 或关联记录。预览与记录导航分别保存返回状态；Esc 恢复原章节、位置及视图。预览失败保留原视图，关联记录不存在时提示并保持当前位置。\n刷新、失败重试及退出清理 (pi/lib/task-browser.ts:40；pi/lib/task-browser.ts:199；pi/lib/task-browser.ts:640；pi/lib/task-detail.ts:37): Overview 始终 live，以三秒轮询重新读取记录；刷新读取失败保留已有内容并继续重试，成功后清除失败标记。文本选择期间暂停刷新；dispose 和 custom 的 finally 均清理计时器。终态 Overview 不再因停止动画而停止轮询。\n完整复制不受折叠和视口限制 (pi/lib/task-workflow.ts:137；pi/lib/task-browser.ts:232；pi/lib/task-copy.ts:71): Overview 文本递归包含全部行及子项，与展开状态无关；Y 复制章节源文本，m 复制全部章节，Plan 复制包含节点详情和历史附录。剪贴板失败有提示，finally 释放复制锁，可再次尝试。",
+  "authorEvidence": "已单独查阅 render.log 和 refresh.log。前者记录七状态、45/80/120 列及预览、审查、验证、关联导航和复制观察，并声明 TypeScript 5.9 退出码 0；后者记录修复后的终态切换与步骤定位。这些均为继承证据，本次未复跑。",
+  "limits": "本次为只读静态审查，已从头逐页读取指定 11 个文件及两份日志，按需读取复制、结果展示和存储适配直接依赖，并查看相关差异。范围限于所给 Overview 验收及直接调用路径；未修改文件、运行测试或授予完成许可。"
+}

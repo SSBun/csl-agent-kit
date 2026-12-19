@@ -1,0 +1,86 @@
+{
+  "taskId": "implement-plan-tab",
+  "snapshot": "snapshot:implement-plan-tab:20b2fab67e335896c8eeb08e784e7edb85892d4752795a420ae63dbeaa70eacf",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "20b2fab67e335896c8eeb08e784e7edb85892d4752795a420ae63dbeaa70eacf",
+  "files": [
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-copy.ts",
+    "pi/lib/task-dag.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-execution.ts",
+    "pi/lib/task-plan-view.ts"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-2",
+        "requirement": "[Defect] 中：窄屏下仍能读取任务级 hold、旧主题及过期输入提示。",
+        "location": "pi/lib/task-plan-view.ts:130-147",
+        "trigger": "打开带较长 hold 或 stale 输入列表的任务，将面板缩窄；或降低终端高度，使 Plan 的 size 不超过 3。",
+        "impact": "任务级 notice 只构造成单行，最终被 truncateToWidth 截断，且没有展开或横向查看路径；size 不超过 3 时 header 最多保留一行，notice 被整体舍弃。用户在 Plan 中无法读取完整阻塞信息，低高度时连存在阻塞提示都看不到。",
+        "fix": "将任务状态和 notice 纳入可换行、可滚动的内容，或提供明确的完整提示查看入口；低高度布局也应保留提示的可发现性和可访问性。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "TR-1：Plan 显示任务整体状态、任务级提示，并保留节点阻塞原因。",
+        "location": "pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:24-38；pi/lib/task-plan-view.ts:45-53,128-147",
+        "observed": "notice 已从 recordSections 传入 executionData，Plan 页头渲染整体 state 和 notice；waiting 始终渲染，reason 在展开时完整渲染、折叠时显示摘要。常规宽高路径已修复；窄屏及低高度存在 TR-2 所述反证。"
+      },
+      {
+        "requirement": "每步骤只出现一次，并显示依赖关系。",
+        "location": "pi/lib/current-plan.ts:27-49,106；pi/lib/task-execution.ts:19-20；pi/lib/task-dag.ts:8-65,102-109",
+        "observed": "节点经拓扑分层后逐个生成一个 block；route 保留具名入边及 after/depends_on 区别，宽图降级仍保留具名关系。此结论以输入为有效 DAG 为前提，未在授权范围内验证存储层约束。"
+      },
+      {
+        "requirement": "执行详情、折叠及定位。",
+        "location": "pi/lib/task-execution.ts:14-33；pi/lib/task-plan-view.ts:28-71,95-112",
+        "observed": "当前修订的节点执行引用进入对应 block，其他引用进入 Additional executions；展开显示时间、checkpoint、结果、review 和引用。空格切换当前节点，e/c 操作全部分组，f 定位运行节点并回退到 blocked 节点。"
+      },
+      {
+        "requirement": "刷新保留手动焦点，并能处理刷新失败。",
+        "location": "pi/lib/task-browser.ts:168-185；pi/lib/task-plan-view.ts:87-90,114-126",
+        "observed": "刷新保留 PlanView 实例；手动移动关闭 follow，重建布局按节点 ID 和节点内偏移恢复焦点。读取失败保留旧 sections，标记 Refresh failed，后续轮询继续尝试；文本选择期间暂停刷新。"
+      },
+      {
+        "requirement": "完整复制不受折叠和视口限制。",
+        "location": "pi/lib/task-browser.ts:201-229；pi/lib/task-copy.ts:71-96",
+        "observed": "Y 和整记录复制遍历 execution 的全部 blocks，包含等待原因、结果、checkpoint、review、执行引用及历史 appendix，不读取当前折叠状态或视口。剪贴板失败显示失败提示，finally 清除 copying，允许重试。"
+      },
+      {
+        "requirement": "子任务查看与返回。",
+        "location": "pi/lib/current-plan.ts:107-117；pi/lib/task-browser.ts:137-145,327-330,365-374",
+        "observed": "子任务详情读取失败时保留父快照；只有状态及版本匹配的子记录补充详情。o 按节点 taskId 跳转，返回恢复原 PlanView；过滤列表中缺少子任务时明确提示 unavailable。"
+      }
+    ],
+    "risks": [
+      "[Verification Gap] 本次已按顺序完整读取七个指定文件，未运行测试。未提供可独立核验 fingerprint 的机制；Git 仅确认 task-plan-view.ts 为未跟踪文件，无法据此证明当前内容与声明的快照哈希完全一致。",
+      "[Evidence Gap] 未提供有效 DAG 的存储层校验、终端运行记录或精确的窄屏验收尺寸；相关运行表现及非法图输入行为未验证。"
+    ],
+    "previous": [
+      "TR-1：实质性进展。任务整体状态与 notice 已传入并渲染，节点级阻塞原因仍保留；常规布局中的原缺失路径已修复。提示在窄屏及低高度下的可读性问题另记 TR-2。"
+    ],
+    "authorEvidence": "未提供作者自检记录、测试输出或演示证据；上述观察均来自本次独立静态读取，未将作者证据视为已验证事实。",
+    "limits": "实际模式为只读静态复核，范围为指定七个文件及提供的 TR-1 ledger；未修改文件、运行测试或改变任务状态。快照声明为 snapshot:implement-plan-tab:20b2fab67e335896c8eeb08e784e7edb85892d4752795a420ae63dbeaa70eacf，无法独立验证其哈希。"
+  },
+  "runId": "01fd8d86-09db-4c9d-850e-f61f9f49d678",
+  "mode": "independent subagent",
+  "workspaceEvidence": [],
+  "outcome": "findings",
+  "findings": [
+    "TR-2: [Defect] 中：窄屏下仍能读取任务级 hold、旧主题及过期输入提示。 at pi/lib/task-plan-view.ts:130-147. 打开带较长 hold 或 stale 输入列表的任务，将面板缩窄；或降低终端高度，使 Plan 的 size 不超过 3。 → 任务级 notice 只构造成单行，最终被 truncateToWidth 截断，且没有展开或横向查看路径；size 不超过 3 时 header 最多保留一行，notice 被整体舍弃。用户在 Plan 中无法读取完整阻塞信息，低高度时连存在阻塞提示都看不到。. 将任务状态和 notice 纳入可换行、可滚动的内容，或提供明确的完整提示查看入口；低高度布局也应保留提示的可发现性和可访问性。"
+  ],
+  "risks": [
+    "[Verification Gap] 本次已按顺序完整读取七个指定文件，未运行测试。未提供可独立核验 fingerprint 的机制；Git 仅确认 task-plan-view.ts 为未跟踪文件，无法据此证明当前内容与声明的快照哈希完全一致。",
+    "[Evidence Gap] 未提供有效 DAG 的存储层校验、终端运行记录或精确的窄屏验收尺寸；相关运行表现及非法图输入行为未验证。"
+  ],
+  "previous": [
+    "TR-1：实质性进展。任务整体状态与 notice 已传入并渲染，节点级阻塞原因仍保留；常规布局中的原缺失路径已修复。提示在窄屏及低高度下的可读性问题另记 TR-2。"
+  ],
+  "checks": "TR-1：Plan 显示任务整体状态、任务级提示，并保留节点阻塞原因。 (pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:24-38；pi/lib/task-plan-view.ts:45-53,128-147): notice 已从 recordSections 传入 executionData，Plan 页头渲染整体 state 和 notice；waiting 始终渲染，reason 在展开时完整渲染、折叠时显示摘要。常规宽高路径已修复；窄屏及低高度存在 TR-2 所述反证。\n每步骤只出现一次，并显示依赖关系。 (pi/lib/current-plan.ts:27-49,106；pi/lib/task-execution.ts:19-20；pi/lib/task-dag.ts:8-65,102-109): 节点经拓扑分层后逐个生成一个 block；route 保留具名入边及 after/depends_on 区别，宽图降级仍保留具名关系。此结论以输入为有效 DAG 为前提，未在授权范围内验证存储层约束。\n执行详情、折叠及定位。 (pi/lib/task-execution.ts:14-33；pi/lib/task-plan-view.ts:28-71,95-112): 当前修订的节点执行引用进入对应 block，其他引用进入 Additional executions；展开显示时间、checkpoint、结果、review 和引用。空格切换当前节点，e/c 操作全部分组，f 定位运行节点并回退到 blocked 节点。\n刷新保留手动焦点，并能处理刷新失败。 (pi/lib/task-browser.ts:168-185；pi/lib/task-plan-view.ts:87-90,114-126): 刷新保留 PlanView 实例；手动移动关闭 follow，重建布局按节点 ID 和节点内偏移恢复焦点。读取失败保留旧 sections，标记 Refresh failed，后续轮询继续尝试；文本选择期间暂停刷新。\n完整复制不受折叠和视口限制。 (pi/lib/task-browser.ts:201-229；pi/lib/task-copy.ts:71-96): Y 和整记录复制遍历 execution 的全部 blocks，包含等待原因、结果、checkpoint、review、执行引用及历史 appendix，不读取当前折叠状态或视口。剪贴板失败显示失败提示，finally 清除 copying，允许重试。\n子任务查看与返回。 (pi/lib/current-plan.ts:107-117；pi/lib/task-browser.ts:137-145,327-330,365-374): 子任务详情读取失败时保留父快照；只有状态及版本匹配的子记录补充详情。o 按节点 taskId 跳转，返回恢复原 PlanView；过滤列表中缺少子任务时明确提示 unavailable。",
+  "authorEvidence": "未提供作者自检记录、测试输出或演示证据；上述观察均来自本次独立静态读取，未将作者证据视为已验证事实。",
+  "limits": "实际模式为只读静态复核，范围为指定七个文件及提供的 TR-1 ledger；未修改文件、运行测试或改变任务状态。快照声明为 snapshot:implement-plan-tab:20b2fab67e335896c8eeb08e784e7edb85892d4752795a420ae63dbeaa70eacf，无法独立验证其哈希。"
+}

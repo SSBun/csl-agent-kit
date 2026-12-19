@@ -1,0 +1,73 @@
+{
+  "schema": "task/v2",
+  "id": "redesign-plan-tab",
+  "title": "计划与执行合并页改版方案",
+  "version": 12,
+  "updatedAt": "2026-12-17T07:31:43.845Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T07:30:53.030Z",
+  "scope": "仅设计 Pi 任务详情合并页",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "design",
+      "description": "给出信息层级、交互、布局与验收方案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "layout",
+      "description": "结合现有数据和操作设计布局"
+    },
+    {
+      "id": "verify",
+      "description": "核对交互与边界场景"
+    }
+  ],
+  "startedAt": "2026-12-17T07:30:58.826Z",
+  "states": {
+    "layout": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:31:23.402Z",
+      "result": "完成统一步骤列表方案",
+      "finishedAt": "2026-12-17T07:31:33.516Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:31:33.717Z",
+      "result": "Enter 和方括号保留给链接。空格只在计划页展开。覆盖并行、历史、无步骤和窄屏。",
+      "finishedAt": "2026-12-17T07:31:43.278Z"
+    }
+  },
+  "results": {
+    "design": "计划记录定义统一步骤行、状态、展开层级及刷新策略。对照当前 task-browser 和 task-execution 的按键与数据字段，验收覆盖长结果、并行和阻塞。仅设计。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-17T07:31:33.404Z",
+      "kind": "plan",
+      "text": "保留计划与执行入口。顶部显示完成数、运行与阻塞数。用计划顺序和依赖线组织唯一的步骤列表，每行显示状态、标题、耗时，阻塞原因常显，当前步骤默认展开。Space 展开结果、子任务进度、审查和执行引用，保留 Enter 链接和滚动复制。按节点 ID 保持刷新位置。无归属引用和历史版本单独折叠。分阶段实现统一数据、渲染、交互及窄屏验收。",
+      "planRevision": 1
+    }
+  ],
+  "summary": "以计划步骤为主线，就地查看执行信息。保留现有链接和复制操作。方案未实施。",
+  "review": {
+    "grade": "R1",
+    "reason": "单页设计建议，范围明确，影响仅为任务计划，无运行时改动，风险低；已对照现有操作和字段核实可行性。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "4e5951d2a067985dc4be38d054d77aefbfc3df74f6c20d1b13625556d10d5785",
+    "snapshot": "snapshot:redesign-plan-tab:4e5951d2a067985dc4be38d054d77aefbfc3df74f6c20d1b13625556d10d5785"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对计划记录和最终展示，包含布局、按键、状态和验收条件，无代码变更。",
+    "at": "2026-12-17T07:31:43.738Z"
+  },
+  "completedAt": "2026-12-17T07:31:43.845Z"
+}
