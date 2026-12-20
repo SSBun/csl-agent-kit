@@ -93,20 +93,49 @@ test("Explorer questions interrupt waits and replies are scoped to a pending req
   } finally { runs.shutdown(); }
 });
 
-test("communication limits and cancellation leave no reusable approval", { skip }, async () => {
+test("repeated questions and progress share no quota and cancellation leaves no reusable approval", { skip }, async () => {
   const { ParentChannel } = await import("../pi/lib/subagent-parent.ts");
   const controller = new AbortController();
   const channel = new ParentChannel(controller.signal, () => {});
   const [notify, , request] = channel.tools();
   await assert.rejects(request.execute("x", { file: "../secret", message: "no" }));
   for (let i = 0; i < 5; i++) await notify.execute("n", { message: `update ${i}` });
-  await assert.rejects(notify.execute("n", { message: "update 4" }), /Duplicate/);
+  await notify.execute("n", { message: "update 4" });
+  for (let i = 0; i < 9; i++) {
+    const answer = channel.ask("Same question?");
+    await channel.reply({ requestId: channel.request.requestId, decision: "answer", message: "yes" }, () => assert.fail());
+    assert.equal(await answer, "yes");
+  }
   const pending = request.execute("r", { file: "package.json", message: "inspect" });
   const requestId = channel.request.requestId;
-  await assert.rejects(notify.execute("n", { message: "last" }), /limit/);
+  await notify.execute("n", { message: "last" });
   controller.abort();
   await assert.rejects(pending, /cancelled/);
   await assert.rejects(channel.reply({ requestId, decision: "approve" }, () => assert.fail()));
+});
+
+test("parent receipts isolate batches, preserve findings and allow late acknowledgement", { skip }, async () => {
+  const { ParentChannel } = await import("../pi/lib/subagent-parent.ts");
+  const channel = new ParentChannel(new AbortController().signal, () => {});
+  const [notify] = channel.tools();
+  await notify.execute("1", { type: "finding", message: "evidence" });
+  channel.stage("a");
+  await notify.execute("2", { type: "warning", message: "risk" });
+  const answer = channel.ask("Proceed?");
+  channel.receipt("a", "delivered");
+  assert.equal(channel.urgent, true);
+  assert.equal(channel.requestDelivery, "pending");
+  channel.stage("b");
+  channel.receipt("b", "failed");
+  assert.equal(channel.ready, true);
+  channel.stage("c");
+  channel.receipt("c", "unknown");
+  assert.equal(channel.requestDelivery, "unknown");
+  channel.receipt("c", "delivered");
+  assert.deepEqual(channel.updates.map(item => item.delivery), ["delivered", "delivered"]);
+  assert.equal(channel.requestDelivery, "delivered");
+  await channel.reply({ requestId: channel.request.requestId, decision: "answer", message: "yes" }, () => assert.fail());
+  assert.equal(await answer, "yes");
 });
 
 test("each analysis has fresh context, no tools and an independent run handle", { skip }, async () => {

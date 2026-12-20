@@ -1,0 +1,103 @@
+{
+  "taskId": "improve-parent-channel",
+  "snapshot": "snapshot:improve-parent-channel:f9098bb8c12078b75e9c5ed9fcdb9e9ce003a9b13cb9d05344ac0b63c543658c",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "f9098bb8c12078b75e9c5ed9fcdb9e9ce003a9b13cb9d05344ac0b63c543658c",
+  "files": [
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Cross-run waits — category: concurrency/liveness; severity: medium. An outstanding request must become visible to another wait when its dedicated waiter is interrupted.",
+        "location": "pi/lib/subagent-runtime.ts:900-903, 913-920, 929-931",
+        "trigger": "Caller A waits on active run X. Caller B waits on active run Y, then B's wait signal is aborted. Before B's asynchronous cleanup decrements Y.waiters, Y issues ask_parent. A's wake callback excludes Y because Y.waiters is still nonzero; B's interrupted wait subsequently exits and decrements that count without waking requestListeners. This ordering is possible across promise continuations on one JS thread and requires no interleaving of synchronous statements.",
+        "impact": "A remains asleep even though Y now has an outstanding request and no waiter. If the parent is busy, automatic delivery's idle check also prevents notification. The request can remain unattended until X finishes or a deadline expires, defeating cross-run attention handling.",
+        "fix": "After decrementing waiters in wait's finally block, wake requestListeners when the run has become eligible for cross-run attention. Reevaluate outstanding requests and urgent notices at that ownership transition, in addition to scheduling automatic delivery."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Remove the parent question count cap and permit repeated questions.",
+        "location": "pi/lib/subagent-parent.ts:61-77, 113-130",
+        "observed": "ask checks nonempty input, one outstanding request, path validity and cancellation; it has no count or duplicate-message limit. Resolving a question clears pending state. Identical progress is an idempotent no-op. The supplied tests describe nine repeated questions, but were not executed."
+      },
+      {
+        "requirement": "Do not expose get_context through the parent communication interface.",
+        "location": "pi/lib/subagent-parent.ts:112-141; pi/lib/subagent-registry.ts:60-75; pi/lib/subagent-session.ts:32-38, 65-74",
+        "observed": "ParentChannel constructs only notify_parent, ask_parent and request_access. Capability enforcement rejects unexpected tools. Restricted sessions bind the supplied implementations, constrain allowed tool names and check actual active tool names. The inspected exposure filter only removes or wraps tools; it does not add get_context."
+      },
+      {
+        "requirement": "Typed notifications and delivery recovery.",
+        "location": "pi/lib/subagent-parent.ts:19-50, 119-139; pi/lib/subagent-runtime.ts:535-590, 935-945; pi/extensions/csl-subagent.ts:134-142, 249-258",
+        "observed": "Progress replaces prior progress while findings, warnings and blocked notices retain individual IDs. Staging and receipts operate by batch. A rejected send retries each item once; missing receipts become unknown and retain their batch for late acknowledgement. Inspection exposes delivery state, and wait claims retained notifications. A completed run includes retained updates in its result, so completion before automatic notification does not discard those updates."
+      },
+      {
+        "requirement": "Cross-run waits and interruption recovery.",
+        "location": "pi/lib/subagent-runtime.ts:711-715, 893-932",
+        "observed": "Requests and urgent notices wake registered waits, which search other active runs while respecting dedicated waiters. Wait interruption leaves the run active and removes listeners. Counterevidence: releasing the dedicated waiter changes eligibility without waking other waits, producing TR-1."
+      },
+      {
+        "requirement": "Active steering remains scoped to non-review runs and handles preparation.",
+        "location": "pi/extensions/csl-subagent.ts:260-269; pi/lib/subagent-runtime.ts:425-455, 694-695, 756-762",
+        "observed": "The public entry point requires exactly one runId or agentId. Direct steering validates parent identity, workspace, active state and message size. Before execution it accumulates additional input; during execution it queues an Agent steering message. Reviewer runs receive no requestOwner, so the steering guard rejects them during preparation as well as execution."
+      },
+      {
+        "requirement": "Reviewer isolation and exact run-local file approval.",
+        "location": "pi/lib/subagent-registry.ts:355-357, 414-435; pi/lib/subagent-runtime.ts:508-530, 683-695, 719, 729; pi/lib/subagent-workspace.ts:311-323; pi/lib/subagent-session.ts:43-69",
+        "observed": "The effective reviewer definition is nonresumable and exposes scoped workspace tools plus request_access. Reviewer runs start without conversation history and cannot receive direct steering. Approval routes to the exact run's approveFile function, with rollback when reading or approval cancellation fails. Session resources contain no discovered workspace instructions, skills or extensions. Parent request IDs and the busy guard prevent concurrent handling of one approval."
+      }
+    ],
+    "risks": [
+      "The supplied snapshot fingerprint was host-provided; available read and Git tools did not independently recompute it. No drift was observed during this pass.",
+      "External Pi AgentSession scheduling and sendMessage receipt behavior were inspected only through the supplied integration code. Runtime interoperability was not executed because tests were explicitly prohibited."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined tests/pi-subagent.test.mjs in full as authored assertions, including repeated questions, batch receipts, cancellation and reviewer isolation. None were run, and no independent author execution log was supplied.",
+    "limits": "One read-only review pass covering all nine supplied files from beginning to end, relevant diffs, and granted excerpts for subagent-definitions.ts, subagent-exposure.ts and reviewer.md. No tests, edits, task-state changes or approval actions were performed. Findings are limited to parent communication changes; unrelated implementation changes were outside scope."
+  },
+  "runId": "37b920e0-a9cd-457f-8b45-cb0e13057891",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/agents/reviewer.md",
+      "sha256": "0c4bcb5644b0e147d8ff79970e46b51e783dc357a8b516b1475d4f1e2dce1cfc"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Cross-run waits — category: concurrency/liveness; severity: medium. An outstanding request must become visible to another wait when its dedicated waiter is interrupted. at pi/lib/subagent-runtime.ts:900-903, 913-920, 929-931. Caller A waits on active run X. Caller B waits on active run Y, then B's wait signal is aborted. Before B's asynchronous cleanup decrements Y.waiters, Y issues ask_parent. A's wake callback excludes Y because Y.waiters is still nonzero; B's interrupted wait subsequently exits and decrements that count without waking requestListeners. This ordering is possible across promise continuations on one JS thread and requires no interleaving of synchronous statements. → A remains asleep even though Y now has an outstanding request and no waiter. If the parent is busy, automatic delivery's idle check also prevents notification. The request can remain unattended until X finishes or a deadline expires, defeating cross-run attention handling.. After decrementing waiters in wait's finally block, wake requestListeners when the run has become eligible for cross-run attention. Reevaluate outstanding requests and urgent notices at that ownership transition, in addition to scheduling automatic delivery."
+  ],
+  "risks": [
+    "The supplied snapshot fingerprint was host-provided; available read and Git tools did not independently recompute it. No drift was observed during this pass.",
+    "External Pi AgentSession scheduling and sendMessage receipt behavior were inspected only through the supplied integration code. Runtime interoperability was not executed because tests were explicitly prohibited."
+  ],
+  "previous": [],
+  "checks": "Remove the parent question count cap and permit repeated questions. (pi/lib/subagent-parent.ts:61-77, 113-130): ask checks nonempty input, one outstanding request, path validity and cancellation; it has no count or duplicate-message limit. Resolving a question clears pending state. Identical progress is an idempotent no-op. The supplied tests describe nine repeated questions, but were not executed.\nDo not expose get_context through the parent communication interface. (pi/lib/subagent-parent.ts:112-141; pi/lib/subagent-registry.ts:60-75; pi/lib/subagent-session.ts:32-38, 65-74): ParentChannel constructs only notify_parent, ask_parent and request_access. Capability enforcement rejects unexpected tools. Restricted sessions bind the supplied implementations, constrain allowed tool names and check actual active tool names. The inspected exposure filter only removes or wraps tools; it does not add get_context.\nTyped notifications and delivery recovery. (pi/lib/subagent-parent.ts:19-50, 119-139; pi/lib/subagent-runtime.ts:535-590, 935-945; pi/extensions/csl-subagent.ts:134-142, 249-258): Progress replaces prior progress while findings, warnings and blocked notices retain individual IDs. Staging and receipts operate by batch. A rejected send retries each item once; missing receipts become unknown and retain their batch for late acknowledgement. Inspection exposes delivery state, and wait claims retained notifications. A completed run includes retained updates in its result, so completion before automatic notification does not discard those updates.\nCross-run waits and interruption recovery. (pi/lib/subagent-runtime.ts:711-715, 893-932): Requests and urgent notices wake registered waits, which search other active runs while respecting dedicated waiters. Wait interruption leaves the run active and removes listeners. Counterevidence: releasing the dedicated waiter changes eligibility without waking other waits, producing TR-1.\nActive steering remains scoped to non-review runs and handles preparation. (pi/extensions/csl-subagent.ts:260-269; pi/lib/subagent-runtime.ts:425-455, 694-695, 756-762): The public entry point requires exactly one runId or agentId. Direct steering validates parent identity, workspace, active state and message size. Before execution it accumulates additional input; during execution it queues an Agent steering message. Reviewer runs receive no requestOwner, so the steering guard rejects them during preparation as well as execution.\nReviewer isolation and exact run-local file approval. (pi/lib/subagent-registry.ts:355-357, 414-435; pi/lib/subagent-runtime.ts:508-530, 683-695, 719, 729; pi/lib/subagent-workspace.ts:311-323; pi/lib/subagent-session.ts:43-69): The effective reviewer definition is nonresumable and exposes scoped workspace tools plus request_access. Reviewer runs start without conversation history and cannot receive direct steering. Approval routes to the exact run's approveFile function, with rollback when reading or approval cancellation fails. Session resources contain no discovered workspace instructions, skills or extensions. Parent request IDs and the busy guard prevent concurrent handling of one approval.",
+  "authorEvidence": "Examined tests/pi-subagent.test.mjs in full as authored assertions, including repeated questions, batch receipts, cancellation and reviewer isolation. None were run, and no independent author execution log was supplied.",
+  "limits": "One read-only review pass covering all nine supplied files from beginning to end, relevant diffs, and granted excerpts for subagent-definitions.ts, subagent-exposure.ts and reviewer.md. No tests, edits, task-state changes or approval actions were performed. Findings are limited to parent communication changes; unrelated implementation changes were outside scope."
+}

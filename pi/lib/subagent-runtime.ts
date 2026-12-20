@@ -58,6 +58,7 @@ class Run {
 	readonly usage = { input: 0, output: 0, total: 0, estimatedUSD: null as number | null };
 	status: Status = "queued";
 	readonly createdAt: number;
+	lastActivityAt?: number;
 	startedAt?: number;
 	finishedAt?: number;
 	tool?: string;
@@ -164,6 +165,7 @@ class Run {
 		const abort = () => agent.abort();
 		signal.addEventListener("abort", abort, { once: true });
 		const unsubscribe = agent.subscribe(event => {
+			this.lastActivityAt = Date.now();
 			if (event.type === "tool_execution_start" || event.type === "tool_execution_end") {
 				if (event.type === "tool_execution_start") this.toolCalls++;
 				this.tool = event.type === "tool_execution_start" ? event.toolName : undefined;
@@ -451,6 +453,7 @@ export class SessionRuns {
 
 	private communication(run: Run) {
 		return { runId: run.runId, agentId: run.agentId, progress: run.channel?.progress,
+			updates: run.channel?.updates, requestDelivery: run.channel?.requestDelivery,
 			request: run.channel?.request, waitingForReply: !!run.channel?.request };
 	}
 
@@ -488,6 +491,7 @@ export class SessionRuns {
 			const messages = this.messages();
 			if (!runs.length && !messages.length) return;
 			const batch = randomUUID();
+			let updatesStaged = false;
 			try {
 				if (!this.host.idle()) return;
 				for (const run of runs) {
@@ -495,17 +499,24 @@ export class SessionRuns {
 					run.delivery = "sending";
 				}
 				// Pi's extension sendMessage returns void. Only message_start confirms receipt.
-				if (runs.length) this.receipts.set(batch, setTimeout(() => this.receipt(batch, false), 30000));
+				this.receipts.set(batch, setTimeout(() => this.receipt(batch, false, true), 30000));
 				const results = runs.map(run => {
 					const { delivery: _delivery, ...result } = this.result(run);
 					return result;
 				});
 				this.save();
-				const updates = messages.map(run => this.communication(run));
-				for (const run of messages) run.channel!.claim();
+				const updates = messages.map(run => {
+					const update = this.communication(run);
+					run.channel!.stage(batch);
+					return { ...update, updates: update.updates?.filter(item => item.delivery === "pending"),
+						request: update.requestDelivery === "pending" ? update.request : undefined,
+						waitingForReply: update.requestDelivery === "pending" };
+				});
+				updatesStaged = true;
 				this.host.send(batch, [...updates, ...results]);
 			} catch {
 				this.receipt(batch, false);
+				if (updatesStaged && messages.some(run => run.channel?.ready)) this.scheduleDelivery();
 				for (const run of runs) if (run.delivery === "pending") run.delivery = "failed";
 				this.save();
 			}
@@ -516,14 +527,17 @@ export class SessionRuns {
 		return [...this.runs.values()].filter(run => !run.active && !run.waiters && run.delivery === "pending");
 	}
 
-	receipt(batch: string, accepted = true) {
+	receipt(batch: string, accepted = true, uncertain = false) {
 		clearTimeout(this.receipts.get(batch));
 		this.receipts.delete(batch);
 		for (const run of this.runs.values()) {
+			run.channel?.receipt(batch, accepted ? "delivered" : uncertain ? "unknown" : "failed");
 			if (run.batch !== batch || run.delivery === "collected") continue;
 			run.delivery = accepted ? "delivered" : "failed";
 			if (accepted) run.batch = undefined;
 		}
+		// Failed or unconfirmed sends can make urgent notices actionable again.
+		if (!accepted) for (const wake of this.requestListeners) wake();
 		this.save();
 	}
 
@@ -628,7 +642,7 @@ export class SessionRuns {
 				setWorker: worker => { run.worker = worker; },
 				channel: () => run.channel ??= new ParentChannel(run.controller.signal, () => {
 					this.notify();
-					if (run.channel?.request) for (const wake of this.requestListeners) wake();
+					if (run.channel?.request || run.channel?.urgent) for (const wake of this.requestListeners) wake();
 					this.scheduleDelivery();
 				}),
 			});
@@ -707,7 +721,17 @@ export class SessionRuns {
 
 	private persistence() { return this.readOnly ? "read-only" : this.persistenceFailed ? "failed" : this.store ? "local" : "memory"; }
 
-	list() { return [...this.runs.values()].map(run => ({ ...run.summary(), ...(run.channel ? this.communication(run) : {}), ...(run.intents && run.active ? { writeIntents: this.coordination().intents.filter(item => item.runs.includes(run.runId)) } : {}), persistence: this.persistence() })); }
+	inspect(id: string) {
+		const run = this.get(id);
+		const lastActivityAt = run.finishedAt ?? run.lastActivityAt ?? run.startedAt ?? run.createdAt;
+		return { ...run.summary(), ...this.communication(run), lastActivityAt, persistence: this.persistence() };
+	}
+
+	list() {
+		let intents: ReturnType<SessionRuns["coordination"]>["intents"] | undefined;
+		return [...this.runs.values()].map(run => ({ ...this.inspect(run.runId),
+			...(run.intents && run.active ? { writeIntents: (intents ??= this.coordination().intents).filter(item => item.runs.includes(run.runId)) } : {}) }));
+	}
 
 	revoke(id: string) {
 		this.requireWriter();
@@ -792,12 +816,14 @@ export class SessionRuns {
 		run.waiters++;
 		try {
 			while (run.active) {
-				// A queued follow-up can be blocked behind an Explorer waiting for this parent.
-				const blocked = () => run.channel?.request ? run : run.status === "queued"
-					? [...this.runs.values()].find(item => item.active && item.channel?.request) : undefined;
+				// Do not steal requests from another active wait.
+				const blocked = () => run.channel?.request ? run : [...this.runs.values()].find(item =>
+					item.active && !item.waiters && item.channel?.request) ?? [...this.runs.values()].find(item =>
+					item.active && (item === run || !item.waiters) && item.channel?.urgent);
 				const pending = blocked();
 				if (pending) {
 					pending.channel!.claim();
+					if (!pending.channel!.request) return { ...this.communication(pending), status: "attention" as const, waitingOn: id, output: undefined };
 					return { ...this.communication(pending), status: "waiting_for_reply" as const, waitingOn: id, output: undefined };
 				}
 				let wake!: () => void;
@@ -815,11 +841,16 @@ export class SessionRuns {
 			}
 			signal?.throwIfAborted();
 			if (this.closed && run.status !== "cancelled") throw new Error("Subagent session closed");
+			run.channel?.claim();
 			run.delivery = "collected";
 			this.save();
 			return this.result(run);
 		} finally {
 			run.waiters--;
+			// An interrupted wait can release a request after other waits have already skipped it.
+			if (!run.waiters && run.active && signal?.aborted && (run.channel?.request || run.channel?.urgent)) {
+				for (const wake of this.requestListeners) wake();
+			}
 			this.scheduleDelivery();
 		}
 	}
@@ -834,7 +865,7 @@ export class SessionRuns {
 				this.notify();
 			}
 		}
-		return { ...run.summary(), changeSet: this.book.list().find(item => item.runId === run.runId), progress: run.channel?.progress, output: run.output };
+		return { ...run.summary(), changeSet: this.book.list().find(item => item.runId === run.runId), progress: run.channel?.progress, updates: run.channel?.updates, output: run.output };
 	}
 
 	shutdown() {

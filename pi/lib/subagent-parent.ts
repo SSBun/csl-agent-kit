@@ -16,12 +16,38 @@ export interface ParentReply {
 const result = (text: string) => ({ content: [{ type: "text" as const, text }], details: {} });
 const message = Type.String({ minLength: 1, maxLength: 1000 });
 
+type Notice = { id: string; type: "finding" | "warning" | "blocked"; message: string };
+type Delivery = "pending" | "sending" | "delivered" | "failed" | "unknown";
+
 // The mailbox lives only for this run. Neither prompts nor pending approvals are replayed.
 export class ParentChannel {
-	private seen = new Set<string>();
+	private notices: Notice[] = [];
+	private delivery = new Map<string, { state: Delivery; batch?: string }>();
+	private retryUsed = new Set<string>();
+	private progressId?: string;
 	private pending?: { request: ParentRequest; resolve: (text: string) => void; busy: boolean };
-	private announced = false;
-	private dirty = false;
+	private get ids() {
+		return [this.request?.requestId, ...this.notices.map(item => item.id), this.progressId].filter((id): id is string => !!id);
+	}
+	private state(id: string) { return this.delivery.get(id)?.state ?? "pending"; }
+	get updates() { return this.notices.map(item => ({ ...item, delivery: this.state(item.id) })); }
+	get requestDelivery() { return this.request && this.state(this.request.requestId); }
+	get urgent() { return this.notices.some(item => item.type !== "finding" && ["pending", "failed", "unknown"].includes(this.state(item.id))); }
+	get ready() { return this.ids.some(id => this.state(id) === "pending"); }
+	stage(batch: string) {
+		for (const id of this.ids) if (this.state(id) === "pending") this.delivery.set(id, { batch, state: "sending" });
+	}
+	receipt(batch: string, state: "delivered" | "failed" | "unknown") {
+		for (const [id, entry] of this.delivery) {
+			if (entry.batch !== batch) continue;
+			// Retry a rejected send once. A missing receipt is ambiguous, so keep it inspectable.
+			if (state === "failed" && !this.retryUsed.has(id)) {
+				this.retryUsed.add(id);
+				this.delivery.delete(id);
+			} else this.delivery.set(id, { state, batch: state === "unknown" ? batch : undefined });
+		}
+	}
+	claim() { for (const id of this.ids) this.delivery.set(id, { state: "delivered" }); }
 	progress?: string;
 	private readonly signal: AbortSignal;
 	private readonly changed: () => void;
@@ -31,30 +57,22 @@ export class ParentChannel {
 	}
 
 	get request() { return this.pending?.request; }
-	get ready() { return this.dirty || (!!this.pending && !this.announced); }
-	claim() { this.announced = true; this.dirty = false; }
-
-	private accept(key: string) {
-		this.signal.throwIfAborted();
-		if (this.seen.has(key)) throw new Error("Duplicate parent message");
-		if (this.seen.size >= 6) throw new Error("Parent communication limit reached");
-		this.seen.add(key);
-	}
+	private forget(id: string) { this.delivery.delete(id); this.retryUsed.delete(id); }
 	ask(raw: string, file?: string, edit = false) {
 		const text = raw.trim();
 		if (!text || this.pending) throw new Error("A single nonempty request is required");
 		if (file !== undefined && (!file || /[\\:\x00-\x1f]/.test(file) || file.split("/").some(p => !p || [".", "..", ".git"].includes(p.toLowerCase())))) throw new Error("Use one workspace-relative file");
-		this.accept(JSON.stringify([file, text, edit]));
+		this.signal.throwIfAborted();
 		const request: ParentRequest = { requestId: randomUUID(), kind: edit ? "edit" : file === undefined ? "question" : "access", message: text, file };
 		return new Promise<string>((resolve, reject) => {
-			const abort = () => { this.pending = undefined; reject(new Error("Parent request cancelled")); };
+			const abort = () => { this.forget(request.requestId); this.pending = undefined; reject(new Error("Parent request cancelled")); };
 			this.signal.addEventListener("abort", abort, { once: true });
 			this.pending = { request, busy: false, resolve: value => {
 				this.signal.removeEventListener("abort", abort);
+				this.forget(request.requestId);
 				this.pending = undefined;
 				resolve(value);
 			} };
-			this.announced = false;
 			this.changed();
 		});
 	}
@@ -91,14 +109,18 @@ export class ParentChannel {
 	}
 
 	tools(): AgentTool[] {
-		const notify: AgentTool<typeof note> = { name: "notify_parent", label: "Notify parent", executionMode: "sequential",
-			description: "Report significant progress without waiting. Latest update replaces previous updates.", parameters: note,
+		const notify: AgentTool<typeof notification> = { name: "notify_parent", label: "Notify parent", executionMode: "sequential",
+			description: "Report without waiting. Progress replaces the previous progress. Retain findings. Use warning or blocked for urgent issues. Use ask_parent when an answer is required.", parameters: notification,
 			execute: async (_, args) => {
 				const value = args.message.trim();
 				if (!value) throw new Error("Empty progress message");
-				this.accept(`progress:${value}`);
-				this.progress = value;
-				this.dirty = true;
+				this.signal.throwIfAborted();
+				if (!args.type || args.type === "progress") {
+					if (value === this.progress) return result("Progress unchanged");
+					if (this.progressId) this.forget(this.progressId);
+					this.progressId = randomUUID();
+					this.progress = value;
+				} else this.notices.push({ id: randomUUID(), type: args.type, message: value });
 				this.changed();
 				return result("Progress recorded");
 			} };
@@ -111,5 +133,8 @@ export class ParentChannel {
 		return [notify, ask, request];
 	}
 }
+const notification = Type.Object({ message, type: Type.Optional(Type.Union([
+	Type.Literal("progress"), Type.Literal("finding"), Type.Literal("warning"), Type.Literal("blocked"),
+])) });
 const note = Type.Object({ message });
 const access = Type.Object({ message, file: Type.String({ minLength: 1, maxLength: 512 }) });

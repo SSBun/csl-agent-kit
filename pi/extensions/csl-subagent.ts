@@ -228,9 +228,13 @@ export default function subagents(pi: ExtensionAPI) {
 		exposure: "model-only",
 		name: "csl_subagent_list",
 		label: "List analysis runs",
-		description: "List active and recent CSL runs in this session, including pending Explorer requests, progress, status, delivery and token counts. Use wait to recover failed or unclaimed deliveries. Interrupted runs were not replayed.",
-		parameters: Type.Object({}),
-		async execute(_id, _params, _signal, _update, ctx) { return result(runs(ctx).list()); },
+		description: "List runs or inspect one runId without claiming results. Check updates, requestDelivery and pending requests. Use reply for unresolved requests, including failed or unknown notifications. Use wait to recover failed or unclaimed deliveries. Interrupted runs were not replayed.",
+		parameters: Type.Object({ runId: Type.Optional(Type.String({ minLength: 1 })) }),
+		async execute(_id, params, _signal, _update, ctx) {
+			const owner = runs(ctx);
+			if (params.runId) return result(owner.inspect(params.runId));
+			return result(owner.list());
+		},
 	});
 	pi.registerTool({
 		exposure: "model-only", name: "csl_subagent_send_message", label: "Message a subagent",
@@ -314,7 +318,7 @@ export default function subagents(pi: ExtensionAPI) {
 	pi.registerTool({
 		name: "csl_subagent_wait",
 		label: "Wait for analysis",
-		description: "Wait for one CSL run. On waiting_for_reply, reply to the returned runId and request.requestId, then wait again on waitingOn. Interrupting the wait leaves the run active. Only completed results are complete. For partial text, truncation records retained and omitted UTF-16 units (null means unknown). Verify the returned analysis before using it.",
+		description: "Wait for one CSL run. Any run may interrupt for a request or urgent update. On attention, inspect updates and resume waitingOn. On waiting_for_reply, reply to the returned runId and request.requestId, then wait again on waitingOn. Interrupting the wait leaves the run active. Only completed results are complete. For partial text, truncation records retained and omitted UTF-16 units (null means unknown). Verify the returned analysis before using it.",
 		parameters: handle,
 		async execute(_id, { runId }, signal, _update, ctx) { return result(await runs(ctx).wait(runId, signal)); },
 	});
