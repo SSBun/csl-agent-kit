@@ -248,8 +248,8 @@ function change(root, kind, key, operation, input) {
     value.createdAt = updatedAt;
     for (const k of ["scope", "background", "references"]) if (input[k] !== undefined) value[k] = input[k];
     value.intent = input.intent ?? "execute";
-    if (input.required !== undefined) check(typeof input.required === "boolean", "Invalid review requirement");
-    value.required = input.required ?? false;
+    check(input.required === undefined || input.required === true, "Only required:true can be decided before verification");
+    if (input.required) value.required = true;
     Object.assign(value, { targets: input.targets, planRevision: 1, executions: [] });
     const raw = setPlan(root, value, input.graph === undefined && input.steps === undefined ? { steps: [] } : input);
     return commit(root, kind, value, "task.created", null, raw);
@@ -335,6 +335,7 @@ function change(root, kind, key, operation, input) {
   }
   if (operation === "link") {
     fields(input, ["expected", "provider", "executionId", "scope", "nodeId"]);
+    check(!prior.review, "Reassess after resetting the task before linking new execution");
     check(prior.status === "in_progress", "Execution requires active task");
     if (input.nodeId !== undefined) check(scope.nodes.some(n => n.id === input.nodeId && !n.taskId && n.status === "in_progress"), "Execution requires active local node");
     const { expected, ...ref } = input;

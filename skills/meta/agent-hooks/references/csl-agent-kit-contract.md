@@ -21,8 +21,8 @@ Work in this order:
 2. **Align** — Establish and align the intended outcome before substantive work.
 3. **Prepare** — Read relevant authoritative sources; apply the selected Skill's capability preflight.
 4. **Execute** — Make the minimum correct and surgical change.
-5. **Verify** — The main Agent self-checks the observable outcome and records evidence and limitations before review.
-6. **Review** — Classify the actual result under the Task workflow's R0/R1/R2 protocol. If the host has no suitable subagent facility, record and disclose the automatic R2 skip under Review Grading before setting Required. Keep self-check and final verification. This exception never covers explicit or existing review obligations or failed reviews. For all other R2 or explicit ordinary reviews, use a fresh independent Reviewer to find omissions, then let the main Agent verify findings and own the task-review remediation loop before completion.
+5. **Verify** — The main Agent verifies targets and records evidence and limitations. It must never review its own work.
+6. **Review** — Lock independent review as soon as a mandatory condition is known, before or during execution. Decide that review is unnecessary only after verifying the actual result. Never downgrade a requirement. Dispatch a fresh isolated read-only Reviewer for each required pass. If unavailable or incomplete, retry or block. The owner repairs findings and verifies the final result.
 
 Do not skip alignment or verification merely because the implementation appears obvious.
 

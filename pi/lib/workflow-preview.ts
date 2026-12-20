@@ -65,7 +65,7 @@ function sample(index: number) {
 	const coverage = index >= 10 ? 2 : index === 9 ? 1 : 0;
 	add("check", "Self-check", phase(9), `${coverage}/2 targets`, "T1  Select and preview both Markdown documents, then return.", "T2  Verify the path argument and handle missing files.");
 	if (index >= 9) add("desktop", "Launch desktop app", "skipped", "Skipped · optional", "The opener is intercepted. No external application is launched in this sample.");
-	add("review", "Independent review", phase(10), index > 10 ? "R2 · passed" : index === 10 ? "R2 · Reviewer" : "", "Scope  4 files · Resource access, selection and return paths", index > 10 ? "Report  No blocking findings." : "Check   Inspect the delivery snapshot independently.");
+	add("review", "Independent review", phase(10), index > 10 ? "Passed" : index === 10 ? "Reviewer" : "", "Scope  4 files · Resource access, selection and return paths", index > 10 ? "Report  No blocking findings." : "Check   Inspect the delivery snapshot independently.");
 	add("verify", "Final verification", phase(11), index > 11 ? "Passed" : "", "Compare file hashes with the reviewed snapshot and recheck both targets.");
 	add("finish", "Completed", index === 12 ? "completed" : "pending", index === 12 ? "14:36:26" : "", index === 12 ? "Delivered  Preview and opener integration · simulated evidence only" : "Requires current evidence, review and final verification.");
 	return { rows, coverage, revised };

@@ -40,7 +40,7 @@ function targets(t: Task): Entry[] {
 }
 function quality(t: Task, count: number): Entry[] {
 	const gate = t.review, findings = t.reviewLedger?.entries ?? [];
-	const exempt = gate?.status === "passed" && gate.grade !== "R2";
+	const exempt = gate?.status === "not_required" || (gate?.status === "passed" && !t.required && gate.grade !== "R2");
 	const skipped = exempt || gate?.status === "skipped";
 	const runningReview = t.status === "in_review" && !gate?.feedback && !findings.length && !skipped && gate?.status !== "passed";
 	const state = gate?.feedback ? "ready" : findings.length ? "blocked" : skipped ? "skipped" : gate?.status === "passed" ? "completed" : runningReview ? "in_review" : gate?.status ?? "pending";

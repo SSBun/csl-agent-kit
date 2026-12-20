@@ -165,11 +165,15 @@ function record(kind, key, data) {
   if (data.inputs !== undefined) hash(data.inputs);
   if (data.required !== undefined) check(typeof data.required === "boolean", "Invalid review requirement");
   if (data.review) {
-    check(["R0", "R1", "R2"].includes(data.review.grade) && data.review.planRevision === data.planRevision, "Invalid assessment");
+    const { grade, status } = data.review;
+    const valid = data.required
+      ? (grade === undefined || grade === "R2") && ["required", "passed"].includes(status)
+      : grade === undefined ? data.required === false && status === "not_required" : ["R0", "R1"].includes(grade) && status === "passed";
+    check(valid && data.review.planRevision === data.planRevision, "Invalid assessment");
     hash(data.review.fingerprint);
     check(Array.isArray(data.review.files) && data.review.snapshot === `snapshot:${data.id}:${data.review.fingerprint}`, "Invalid snapshot");
     if (data.required) {
-      check(data.review.grade === "R2" && data.review.files.length > 0, "Required review missing");
+      check(data.review.files.length > 0, "Required review missing");
       if (data.review.status === "passed") {
         const last = data.reports?.at(-1);
         check(last?.outcome === "no blocking findings" && last.snapshot === data.review.snapshot, "Missing independent review");
@@ -189,7 +193,7 @@ function record(kind, key, data) {
   }
   for (const [key, value] of Object.entries(data.results ?? {})) details.result(data, id(key), value);
   if (data.status === "completed") {
-    check(data.review?.status === "passed" && data.verification?.status === "passed", "Missing completion gates");
+    check(["passed", "not_required"].includes(data.review?.status) && data.verification?.status === "passed", "Missing completion gates");
     check(data.targets.every(target => Object.hasOwn(data.results ?? {}, target.id)), "Missing target evidence");
   }
   version(data.planRevision);

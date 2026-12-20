@@ -122,7 +122,7 @@ test("completed child can change proposal ownership without invalidating its acc
   parent("start", { expected: 1 });
   childTask("start", { expected: 1 });
   childTask("result", { expected: 2, targetId: "t1", evidence: "Delivered" });
-  childTask("assess", { expected: 3, grade: "R1", reason: "Fixture" });
+  childTask("assess", { expected: 3, required: false, reason: "Fixture" });
   childTask("verify", { expected: 4, evidence: "Verified" });
   const completed = childTask("complete", { expected: 5 });
   parent("integrate", { expected: 2, evidence: "Child integrated" });
@@ -222,6 +222,26 @@ for (const hold of ["pause", "block"]) test(`${hold} restores only interrupted w
   assert.deepEqual(context().ready, ["manual"]);
 });
 
+test("review lock invalidates exemption and survives reset", t => {
+  const { call } = fixture(t);
+  const change = (op, expected, data = {}) => call(op, "task", "run", { expected, ...data });
+  const result = { targetId: "t1", evidence: "observed" };
+  const exempt = { required: false, reason: "bounded" };
+  call("create", "task", "run", task);
+  change("start", 1);
+  change("result", 2, result);
+  change("assess", 3, exempt);
+  change("verify", 4, { evidence: "verified" });
+  const locked = change("require-review", 5, { reason: "new risk" });
+  assert.equal(locked.required, true);
+  assert.equal(locked.verification, undefined);
+  assert.throws(() => change("complete", 6), /assessment/);
+  change("reset", 6, { reason: "scope changed" });
+  change("start", 7);
+  change("result", 8, result);
+  assert.throws(() => change("assess", 9, exempt), /still required/);
+});
+
 test("parallel branches must join before acceptance and review snapshots expire", t => {
   const { call, root } = fixture(t);
   const graph = { nodes: ["a", "b", "c"].map(id => ({ id, description: id })),
@@ -236,11 +256,13 @@ test("parallel branches must join before acceptance and review snapshots expire"
   start("a"); start("b"); finish("a");
   assert.throws(() => start("c"), /eligible/);
   finish("b"); start("c"); finish("c");
-  assert.throws(() => change("assess", { grade: "R1", reason: "local" }), /evidence/);
+  assert.throws(() => change("assess", { required: false, reason: "local" }), /evidence/);
   change("result", { targetId: "t1", evidence: "observed" });
   const file = path.resolve(root, "../..", "output.txt");
   fs.writeFileSync(file, "accepted");
-  change("assess", { grade: "R1", reason: "local", files: ["output.txt"] });
+  change("assess", { required: false, reason: "local", files: ["output.txt"] });
+  assert.equal(context().status, "in_progress");
+  assert.equal(context().review.status, "not_required");
   assert.throws(() => change("complete"), /verification/);
   change("verify", { evidence: "observed" });
   fs.writeFileSync(file, "changed");

@@ -18,7 +18,7 @@ export type RecordFields = {
 	results?: Record<string, string | { summary: string; evidence: Observation[]; limitations?: string[] }>;
 	notes?: { at: string; kind: string; text: string; reason?: string; source?: string; id?: string; supersedes?: string }[];
 	verification?: { evidence: string; checks?: { name: string; status: string; observed: string }[]; limitations?: string[] };
-	review?: { grade: string; status: string; reason: string; feedback?: Report; snapshot: string };
+	review?: { grade?: string; status: string; reason: string; feedback?: Report; snapshot: string };
 	reports?: Report[]; reviewLedger?: { entries: { id?: string; firstPass?: number; finding: string }[] };
 	revisions?: { revision: number; revisedAt?: string; reason?: string; steps?: { description: string; id: string }[];
 		graph?: { nodes: { id: string; taskId?: string; description?: string }[]; edges: Task["edges"] } }[];

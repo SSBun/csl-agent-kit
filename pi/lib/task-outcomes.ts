@@ -25,7 +25,7 @@ function results(t: Task): Section | undefined {
 		checks = t.verification,
 		data = t.results ?? {};
 	const answered = t.targets.filter((target) => Object.hasOwn(data, target.id)).length;
-	const self = t.review?.status === "passed" && t.review.grade !== "R2";
+	const self = t.review?.status === "not_required" || (t.review?.status === "passed" && !t.required && t.review.grade !== "R2");
 	if (!files.length && !answered && !checks && !t.integration && !self) return;
 	const limits = [...(checks?.limitations ?? [])];
 	const evidence: string[] = [],
@@ -133,7 +133,7 @@ function review(t: Task): Section | undefined {
 				? "Awaiting owner confirmation"
 				: ledger.length
 					? "Open findings"
-					: gate?.grade === "R2" && gate.status === "passed"
+					: (t.required || gate?.grade === "R2") && gate?.status === "passed"
 						? "Passed"
 						: gate?.status === "skipped"
 							? "Skipped"

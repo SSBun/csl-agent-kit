@@ -168,7 +168,7 @@ try {
 	mutate("create", { title: "Demo", targets: [{ id: "t", description: "Inspect sample" }] });
 	mutate("start", { expected: 1 });
 	mutate("result", { expected: 2, targetId: "t", evidence: "local sample" });
-	mutate("assess", { expected: 3, files: [file], grade: "R2", reason: "integration" });
+	mutate("assess", { expected: 3, files: [file], required: true, reason: "integration" });
 	const context = () => store(cwd, "context", "task", taskId);
 	const snapshot = context().review.snapshot;
 	const report = {

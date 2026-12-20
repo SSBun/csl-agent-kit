@@ -2,7 +2,7 @@
 
 const { check, fields, id, text, digest, encode } = require("./model.js");
 const evidence = require("../../skills/meta/task-core-lib/shared/lib/workspace-evidence.js");
-const actions = ["start", "pause", "block", "cancel", "reopen", "node", "note", "result", "assess", "report", "verify", "complete", "adopt", "integrate", "reset", "describe"];
+const actions = ["start", "pause", "block", "cancel", "reopen", "node", "note", "result", "require-review", "assess", "report", "verify", "complete", "adopt", "integrate", "reset", "describe"];
 
 function topology(plan) {
   if (plan.graph) return plan.graph;
@@ -37,6 +37,7 @@ function view(task, plan, child, enabled = true) {
 }
 function invalidate(task) {
   if (task.review?.feedback) task.reports = [...task.reports ?? [], task.review.feedback];
+  if (task.required === false) delete task.required;
   delete task.review;
   delete task.verification;
   delete task.completedAt;
@@ -103,7 +104,16 @@ function transition(workspace, task, action, input, context) {
     text(value);
     task.notes = [...task.notes ?? [], { at, kind, text: value, planRevision: task.planRevision }];
   };
-  if (action === "start") {
+  // Exempt tasks stay editable. A new result or scope needs a new decision.
+  if (status === "in_progress" && task.review && ["node", "describe", "note", "result", "integrate", "assess"].includes(action)) invalidate(task);
+  if (action === "require-review") {
+    args("reason"); from("pending", "in_progress", "paused", "blocked", "in_review");
+    check(!task.required, "Independent review already required");
+    note("decision", input.reason);
+    invalidate(task);
+    task.required = true;
+    if (status === "in_review") task.status = "in_progress";
+  } else if (action === "start") {
     args(); from("pending", "paused", "blocked");
     task.status = "in_progress";
     task.startedAt ??= at;
@@ -188,21 +198,21 @@ function transition(workspace, task, action, input, context) {
       task.results = { ...task.results, [input.targetId]: input.evidence };
     }
   } else if (action === "assess") {
-    args("grade", "reason", "files"); from("in_progress"); gates(task, nodes);
+    args("required", "reason", "files"); from("in_progress"); gates(task, nodes);
     text(input.reason);
-    check(["R0", "R1", "R2"].includes(input.grade), "Unknown review grade");
-    check(!task.required || input.grade === "R2", "Independent review is still required");
+    const { required } = input;
+    check(typeof required === "boolean", "Expected a boolean review decision");
+    check(!task.required || required, "Independent review is still required");
     const scopeFiles = input.files ?? [];
     check(Array.isArray(scopeFiles), "Expected files");
     for (const d of task.deliverables ?? []) if (d.path) check(scopeFiles.includes(d.path), `Missing deliverable in review scope: ${d.path}`);
     const files = capture(workspace, scopeFiles);
-    const required = input.grade === "R2";
     check(!required || files.length, "Independent review requires a snapshot");
-    const fingerprint = digest(encode({ task, files }));
     task.required = required;
-    task.review = { grade: input.grade, reason: input.reason, status: required ? "required" : "passed", files,
+    const fingerprint = digest(encode({ task, files }));
+    task.review = { reason: input.reason, status: required ? "required" : "not_required", files,
       planRevision: task.planRevision, fingerprint, snapshot: `snapshot:${task.id}:${fingerprint}` };
-    task.status = "in_review";
+    if (required) task.status = "in_review";
   } else if (action === "feedback" || action === "report") {
     if (action === "feedback") args("report");
     else args("runId", "evidence");
@@ -230,8 +240,9 @@ function transition(workspace, task, action, input, context) {
     if (r.findings.length) { invalidate(task); task.status = "in_progress"; task.results = {}; delete task.summary; delete task.integration; }
     else { review.status = "passed"; review.extra = r.workspaceEvidence; }
   } else if (action === "verify" || action === "complete") {
-    from("in_review"); gates(task, nodes); verifyReview(workspace, task);
-    check(task.review.status === "passed", "Review not passed");
+    from("in_review", "in_progress"); gates(task, nodes); verifyReview(workspace, task);
+    if (status === "in_progress") check(task.required === false && task.review.status === "not_required", "Missing exemption");
+    else check(task.review.status === "passed", "Review not passed");
     if (action === "verify") {
       args("evidence", "checks", "limitations"); text(input.evidence);
       task.verification = { status: "passed", evidence: input.evidence, at, checks: input.checks, limitations: input.limitations };

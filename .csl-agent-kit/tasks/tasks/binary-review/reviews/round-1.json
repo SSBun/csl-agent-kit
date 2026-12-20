@@ -1,0 +1,148 @@
+{
+  "taskId": "binary-review",
+  "snapshot": "snapshot:binary-review:2d140a23f1970839240b29f094a3dfb561f04b0d10b102a84fd6c1ba2ac37d9b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2d140a23f1970839240b29f094a3dfb561f04b0d10b102a84fd6c1ba2ac37d9b",
+  "files": [
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/store.js",
+    "evals/reviewer/access.mjs",
+    "evals/role-e2e.mjs",
+    "evals/subagent/runner.mjs",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-outcomes.ts",
+    "pi/lib/task-workflow.ts",
+    "pi/lib/workflow-preview.ts",
+    "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-task-overlay.test.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Review decisions are binary, with exemptions deferred until target evidence exists.",
+        "location": "bin/tasks/store.js:246; bin/tasks/lifecycle.js:68; bin/tasks/lifecycle.js:200",
+        "observed": "Creation accepts only required:true or an omitted decision. Assessment accepts a boolean required value, requires completed nodes and evidence for every target, and requires integration evidence for child tasks. New exemptions persist as not_required while the task stays in progress. Counterexample checked: creating an exemption or assessing before target evidence is rejected."
+      },
+      {
+        "requirement": "Known review obligations can be locked early and cannot be downgraded.",
+        "location": "bin/tasks/lifecycle.js:38; bin/tasks/lifecycle.js:109; bin/tasks/lifecycle.js:205; skills/meta/task/references/operations.md:57",
+        "observed": "require-review accepts pending, active, paused, blocked and review states, invalidates prior acceptance, and sets required:true. Invalidation removes only a false requirement; reset, revision, holds and reopening therefore retain a true lock. Assessment rejects required:false under that lock. Active instructions require locking before or during execution when a mandatory condition becomes known."
+      },
+      {
+        "requirement": "Required task review uses a fresh isolated read-only reviewer rather than owner verification or candidate feedback.",
+        "location": "bin/tasks/cli.js:39; pi/lib/subagent-registry.ts:173; pi/lib/subagent-registry.ts:369; pi/lib/subagent-runtime.ts:754; pi/lib/subagent-session.ts:32",
+        "observed": "The public CLI excludes internal feedback registration. Task review and candidate review have separate finalizers; only task review registers task feedback. Reviewer roles cannot be resumable, each run starts with empty message history, and restricted sessions load no workspace extensions, skills or agent files. Tool enforcement limits reviewers to read-only capabilities. Counterexample checked: candidate feedback does not enter the task acceptance path."
+      },
+      {
+        "requirement": "Unavailable, failed, incomplete or stale reviews prevent required completion.",
+        "location": "pi/lib/csl-settings.ts:194; pi/lib/subagent-registry.ts:423; pi/lib/subagent-roles.ts:74; bin/tasks/lifecycle.js:216; bin/tasks/lifecycle.js:242",
+        "observed": "Unavailable review models throw without fallback. Incomplete reports do not register feedback, and malformed or stale output fails finalization. Owner report consumption requires matching task, snapshot, fingerprint, run identity, independent mode and current file evidence. Findings return the task to execution while retaining its requirement. Completion requires a passed required review and final verification; owner verification alone cannot satisfy that gate."
+      },
+      {
+        "requirement": "Concurrent callers cannot overwrite review decisions or acceptance state through stale reads.",
+        "location": "bin/tasks/store.js:272; bin/tasks/store.js:352; bin/tasks/files.js:254; bin/tasks/files.js:311; pi/lib/subagent-roles.ts:22",
+        "observed": "Store reads, expected-version checks, lifecycle transitions and commits execute under the same cross-process exclusive lock. If callers A and B read version N and B commits first, A's dependent mutation fails its version check. Reviewer registration also uses the initially assessed version, so a competing task mutation prevents stale registration. No await occurs inside the synchronous store transaction. Lock acquisition retries do not replay the action."
+      },
+      {
+        "requirement": "Review records and prior finding identities survive remediation and recovery.",
+        "location": "bin/tasks/lifecycle.js:38; bin/tasks/lifecycle.js:73; bin/tasks/files.js:152; bin/tasks/files.js:225; bin/tasks/files.js:274; bin/tasks/store.js:258",
+        "observed": "Invalidation archives pending feedback before removing the live assessment. Review rounds are stored with archive hashes, and journal recovery verifies existing archive bytes rather than replacing conflicting records. Ledger updates require prior-ID accounting, unique finding IDs and successive allocation. Historical tasks are rejected by the mutation path. Compatibility validation continues to read earlier graded assessments without rewriting them."
+      },
+      {
+        "requirement": "Pi surfaces distinguish undecided, exempt, required and passed review states.",
+        "location": "pi/lib/current-plan.ts:67; pi/lib/task-workflow.ts:41; pi/lib/task-outcomes.ts:112",
+        "observed": "Closing steps use the required flag for independent review and display an assessment for exemption decisions. Overview and results recognize not_required, while review details retain pending feedback, open findings and past rounds. Legacy grades remain readable for historical compatibility; new assessment producers use the binary representation."
+      },
+      {
+        "requirement": "Active task instructions prohibit owner review and require retry or blocking when mandatory review cannot finish.",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:25; skills/meta/task/references/operations.md:59; skills/meta/task/references/operations.md:71",
+        "observed": "The active contract and structured operations explicitly prohibit reviewing one's own work, require fresh isolated review for each mandatory pass, prohibit downgrades and availability waivers, and require retry or blocking after unavailable or incomplete review. Final verification remains a separate owner responsibility after review."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "No separate author execution report or self-check results were supplied. I read the supplied test and evaluation sources as evidence of intended checks, not as proof that they passed. No tests or evaluations were run.",
+    "limits": "One read-only static review of the supplied binary-review snapshot and relevant lifecycle, CLI, storage, reviewer and Pi callers. Every file listed in review.files was read from its beginning through all continuations. Relevant diffs were inspected; repeated lifecycle and model diff checks showed no observed change during the pass. The aggregate snapshot fingerprint was host-supplied and was not independently recomputed. Runtime provider behavior and actual test outcomes were not verified. Legacy Markdown flows were excluded. No optional suggestions or completion authorization are issued."
+  },
+  "runId": "08c8638a-ff3b-42f7-a9e0-f67100c4c0c0",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "skills/meta/task/SKILL.md",
+      "sha256": "5a2aae1b1aedec98132bd7f88b920e7b7965a9790b77c4f69596ff11d4712625"
+    },
+    {
+      "file": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+    },
+    {
+      "file": "pi/agents/reviewer.md",
+      "sha256": "0c4bcb5644b0e147d8ff79970e46b51e783dc357a8b516b1475d4f1e2dce1cfc"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "4e0c06a8e7b5011347b00fe018e6fb78787996f29590fd40c022afc103aa5fec"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Review decisions are binary, with exemptions deferred until target evidence exists. (bin/tasks/store.js:246; bin/tasks/lifecycle.js:68; bin/tasks/lifecycle.js:200): Creation accepts only required:true or an omitted decision. Assessment accepts a boolean required value, requires completed nodes and evidence for every target, and requires integration evidence for child tasks. New exemptions persist as not_required while the task stays in progress. Counterexample checked: creating an exemption or assessing before target evidence is rejected.\nKnown review obligations can be locked early and cannot be downgraded. (bin/tasks/lifecycle.js:38; bin/tasks/lifecycle.js:109; bin/tasks/lifecycle.js:205; skills/meta/task/references/operations.md:57): require-review accepts pending, active, paused, blocked and review states, invalidates prior acceptance, and sets required:true. Invalidation removes only a false requirement; reset, revision, holds and reopening therefore retain a true lock. Assessment rejects required:false under that lock. Active instructions require locking before or during execution when a mandatory condition becomes known.\nRequired task review uses a fresh isolated read-only reviewer rather than owner verification or candidate feedback. (bin/tasks/cli.js:39; pi/lib/subagent-registry.ts:173; pi/lib/subagent-registry.ts:369; pi/lib/subagent-runtime.ts:754; pi/lib/subagent-session.ts:32): The public CLI excludes internal feedback registration. Task review and candidate review have separate finalizers; only task review registers task feedback. Reviewer roles cannot be resumable, each run starts with empty message history, and restricted sessions load no workspace extensions, skills or agent files. Tool enforcement limits reviewers to read-only capabilities. Counterexample checked: candidate feedback does not enter the task acceptance path.\nUnavailable, failed, incomplete or stale reviews prevent required completion. (pi/lib/csl-settings.ts:194; pi/lib/subagent-registry.ts:423; pi/lib/subagent-roles.ts:74; bin/tasks/lifecycle.js:216; bin/tasks/lifecycle.js:242): Unavailable review models throw without fallback. Incomplete reports do not register feedback, and malformed or stale output fails finalization. Owner report consumption requires matching task, snapshot, fingerprint, run identity, independent mode and current file evidence. Findings return the task to execution while retaining its requirement. Completion requires a passed required review and final verification; owner verification alone cannot satisfy that gate.\nConcurrent callers cannot overwrite review decisions or acceptance state through stale reads. (bin/tasks/store.js:272; bin/tasks/store.js:352; bin/tasks/files.js:254; bin/tasks/files.js:311; pi/lib/subagent-roles.ts:22): Store reads, expected-version checks, lifecycle transitions and commits execute under the same cross-process exclusive lock. If callers A and B read version N and B commits first, A's dependent mutation fails its version check. Reviewer registration also uses the initially assessed version, so a competing task mutation prevents stale registration. No await occurs inside the synchronous store transaction. Lock acquisition retries do not replay the action.\nReview records and prior finding identities survive remediation and recovery. (bin/tasks/lifecycle.js:38; bin/tasks/lifecycle.js:73; bin/tasks/files.js:152; bin/tasks/files.js:225; bin/tasks/files.js:274; bin/tasks/store.js:258): Invalidation archives pending feedback before removing the live assessment. Review rounds are stored with archive hashes, and journal recovery verifies existing archive bytes rather than replacing conflicting records. Ledger updates require prior-ID accounting, unique finding IDs and successive allocation. Historical tasks are rejected by the mutation path. Compatibility validation continues to read earlier graded assessments without rewriting them.\nPi surfaces distinguish undecided, exempt, required and passed review states. (pi/lib/current-plan.ts:67; pi/lib/task-workflow.ts:41; pi/lib/task-outcomes.ts:112): Closing steps use the required flag for independent review and display an assessment for exemption decisions. Overview and results recognize not_required, while review details retain pending feedback, open findings and past rounds. Legacy grades remain readable for historical compatibility; new assessment producers use the binary representation.\nActive task instructions prohibit owner review and require retry or blocking when mandatory review cannot finish. (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:25; skills/meta/task/references/operations.md:59; skills/meta/task/references/operations.md:71): The active contract and structured operations explicitly prohibit reviewing one's own work, require fresh isolated review for each mandatory pass, prohibit downgrades and availability waivers, and require retry or blocking after unavailable or incomplete review. Final verification remains a separate owner responsibility after review.",
+  "authorEvidence": "No separate author execution report or self-check results were supplied. I read the supplied test and evaluation sources as evidence of intended checks, not as proof that they passed. No tests or evaluations were run.",
+  "limits": "One read-only static review of the supplied binary-review snapshot and relevant lifecycle, CLI, storage, reviewer and Pi callers. Every file listed in review.files was read from its beginning through all continuations. Relevant diffs were inspected; repeated lifecycle and model diff checks showed no observed change during the pass. The aggregate snapshot fingerprint was host-supplied and was not independently recomputed. Runtime provider behavior and actual test outcomes were not verified. Legacy Markdown flows were excluded. No optional suggestions or completion authorization are issued."
+}
