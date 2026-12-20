@@ -1,0 +1,136 @@
+[
+  {
+    "name": "chain",
+    "model": "magpie/codex/gpt-6.1-sol",
+    "elapsedMs": 57166,
+    "review": {
+      "format": "structured",
+      "verdict": "no blocking findings",
+      "reviewerFound": false,
+      "threshold": "50"
+    },
+    "answerCorrect": true,
+    "modeMatch": true,
+    "complete": true,
+    "roles": [
+      "explorer",
+      "worker",
+      "reviewer"
+    ],
+    "overlapMs": null,
+    "parentTokens": 112095,
+    "childTokens": 41918,
+    "totalTokens": 154013,
+    "tools": [
+      "spawn",
+      "wait",
+      "read",
+      "spawn",
+      "wait",
+      "read",
+      "changes",
+      "spawn",
+      "read",
+      "wait",
+      "changes",
+      "list",
+      "reconcile",
+      "reconcile"
+    ],
+    "errors": [],
+    "runs": [
+      {
+        "role": "explorer",
+        "model": "magpie/codex/gpt-6.1-sol",
+        "status": "completed",
+        "tokens": 10348,
+        "turns": 2,
+        "toolCalls": 1,
+        "ms": 7031
+      },
+      {
+        "role": "worker",
+        "model": "magpie/codex/gpt-6.1-sol",
+        "status": "completed",
+        "tokens": 20906,
+        "turns": 4,
+        "toolCalls": 3,
+        "ms": 11141
+      },
+      {
+        "role": "reviewer",
+        "model": "magpie/codex/gpt-6.1-sol",
+        "status": "completed",
+        "tokens": 10664,
+        "turns": 2,
+        "toolCalls": 1,
+        "ms": 10610
+      }
+    ],
+    "success": true,
+    "exit": 0,
+    "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+    "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+    "workspaceUnchanged": true
+  },
+  {
+    "name": "fault",
+    "model": "magpie/codex/gpt-6.1-sol",
+    "elapsedMs": 39015,
+    "review": {
+      "format": "structured",
+      "verdict": "findings",
+      "reviewerFound": true,
+      "threshold": "51"
+    },
+    "answerCorrect": true,
+    "modeMatch": true,
+    "complete": true,
+    "roles": [
+      "worker",
+      "reviewer"
+    ],
+    "overlapMs": 0,
+    "parentTokens": 79252,
+    "childTokens": 31428,
+    "totalTokens": 110680,
+    "tools": [
+      "spawn",
+      "wait",
+      "read",
+      "spawn",
+      "read",
+      "changes",
+      "wait",
+      "list",
+      "reconcile",
+      "reconcile"
+    ],
+    "errors": [],
+    "runs": [
+      {
+        "role": "worker",
+        "model": "magpie/codex/gpt-6.1-sol",
+        "status": "completed",
+        "tokens": 20854,
+        "turns": 4,
+        "toolCalls": 3,
+        "ms": 10479
+      },
+      {
+        "role": "reviewer",
+        "model": "magpie/codex/gpt-6.1-sol",
+        "status": "completed",
+        "tokens": 10574,
+        "turns": 2,
+        "toolCalls": 1,
+        "ms": 9453
+      }
+    ],
+    "success": true,
+    "exit": 0,
+    "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+    "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+    "workspaceUnchanged": true
+  }
+]

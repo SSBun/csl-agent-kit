@@ -1,0 +1,51 @@
+{
+  "name": "serial",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "elapsedMs": 27087,
+  "answerCorrect": true,
+  "modeMatch": true,
+  "complete": true,
+  "roles": [
+    "explorer",
+    "explorer"
+  ],
+  "overlapMs": 0,
+  "parentTokens": 48172,
+  "childTokens": 20816,
+  "totalTokens": 68988,
+  "tools": [
+    "spawn",
+    "wait",
+    "read",
+    "spawn",
+    "wait",
+    "read",
+    "list"
+  ],
+  "errors": [],
+  "runs": [
+    {
+      "role": "explorer",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 10385,
+      "turns": 2,
+      "toolCalls": 1,
+      "ms": 6718
+    },
+    {
+      "role": "explorer",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 10431,
+      "turns": 2,
+      "toolCalls": 1,
+      "ms": 7735
+    }
+  ],
+  "success": true,
+  "exit": 0,
+  "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+  "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+  "workspaceUnchanged": true
+}

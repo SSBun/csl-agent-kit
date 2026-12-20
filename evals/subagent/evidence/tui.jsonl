@@ -1,0 +1,7 @@
+{"name":"stall","alert":true,"health":"stalled","status":"completed","ready":false,"ms":34875}
+{"name":"compact","status":"completed","retained":true,"compactionTokens":0,"failed":false}
+{"name":"restart","pending":true,"kind":"question"}
+{"name":"restore","interrupted":true,"remaining":0}
+{"name":"compact","status":"completed","retained":true,"compactionTokens":7070,"failed":false}
+{"name":"stall","alert":true,"health":"stalled","status":"completed","ready":true,"ms":34987}
+{"name":"long","pending":true,"health":"normal","status":"completed","retained":true,"ms":130104}

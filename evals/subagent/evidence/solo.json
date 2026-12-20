@@ -1,0 +1,24 @@
+{
+  "name": "solo",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "elapsedMs": 11499,
+  "answerCorrect": true,
+  "modeMatch": true,
+  "complete": true,
+  "roles": [],
+  "overlapMs": null,
+  "parentTokens": 22285,
+  "childTokens": 0,
+  "totalTokens": 22285,
+  "tools": [
+    "read",
+    "read"
+  ],
+  "errors": [],
+  "runs": [],
+  "success": true,
+  "exit": 0,
+  "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+  "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+  "workspaceUnchanged": true
+}

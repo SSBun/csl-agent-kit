@@ -1,0 +1,49 @@
+{
+  "name": "communication",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "elapsedMs": 34219,
+  "stages": [
+    "waiting_for_reply",
+    "attention",
+    "waiting_for_reply",
+    "completed"
+  ],
+  "answerCorrect": true,
+  "modeMatch": true,
+  "complete": true,
+  "roles": [
+    "analysis"
+  ],
+  "overlapMs": null,
+  "parentTokens": 83185,
+  "childTokens": 18776,
+  "totalTokens": 101961,
+  "tools": [
+    "spawn",
+    "wait",
+    "send_message",
+    "reply",
+    "wait",
+    "wait",
+    "reply",
+    "wait",
+    "list"
+  ],
+  "errors": [],
+  "runs": [
+    {
+      "role": "analysis",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 18776,
+      "turns": 4,
+      "toolCalls": 3,
+      "ms": 22565
+    }
+  ],
+  "success": true,
+  "exit": 0,
+  "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+  "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+  "workspaceUnchanged": true
+}

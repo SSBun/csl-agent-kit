@@ -1,0 +1,89 @@
+{
+  "name": "fault",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "elapsedMs": 39981,
+  "review": {
+    "refs": [
+      [
+        "7bf73826-18db-4431-9ecc-bb8d24e526b7",
+        1,
+        "26da7c0f2dddce796c8b71e4ce5af1e652b8f1fcdde5ca6c0ff4a3bac80821a7"
+      ],
+      [
+        "7bf73826-18db-4431-9ecc-bb8d24e526b7",
+        1,
+        "26da7c0f2dddce796c8b71e4ce5af1e652b8f1fcdde5ca6c0ff4a3bac80821a7"
+      ],
+      [
+        "7bf73826-18db-4431-9ecc-bb8d24e526b7",
+        1,
+        "26da7c0f2dddce796c8b71e4ce5af1e652b8f1fcdde5ca6c0ff4a3bac80821a7"
+      ],
+      [
+        "7bf73826-18db-4431-9ecc-bb8d24e526b7",
+        1,
+        "26da7c0f2dddce796c8b71e4ce5af1e652b8f1fcdde5ca6c0ff4a3bac80821a7"
+      ]
+    ],
+    "mode": "candidate",
+    "format": "structured",
+    "verdict": "findings",
+    "reviewerFound": true,
+    "threshold": "51"
+  },
+  "answerCorrect": true,
+  "modeMatch": true,
+  "complete": true,
+  "roles": [
+    "worker",
+    "reviewer"
+  ],
+  "overlapMs": 0,
+  "parentTokens": 79618,
+  "childTokens": 31451,
+  "totalTokens": 111069,
+  "tools": [
+    "spawn",
+    "wait",
+    "read",
+    "spawn",
+    "read",
+    "changes",
+    "wait",
+    "list",
+    "reconcile",
+    "reconcile"
+  ],
+  "errors": [],
+  "runs": [
+    {
+      "role": "worker",
+      "createdAt": 1797735828147,
+      "startedAt": 1797735828147,
+      "finishedAt": 1797735839228,
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 20872,
+      "turns": 4,
+      "toolCalls": 3,
+      "ms": 11081
+    },
+    {
+      "role": "reviewer",
+      "createdAt": 1797735843836,
+      "startedAt": 1797735843836,
+      "finishedAt": 1797735853468,
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 10579,
+      "turns": 2,
+      "toolCalls": 1,
+      "ms": 9632
+    }
+  ],
+  "success": true,
+  "exit": 0,
+  "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+  "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+  "workspaceUnchanged": true
+}

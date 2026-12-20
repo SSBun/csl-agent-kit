@@ -1,0 +1,52 @@
+{
+  "name": "parallel",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "elapsedMs": 22875,
+  "answerCorrect": true,
+  "modeMatch": true,
+  "complete": true,
+  "roles": [
+    "explorer",
+    "explorer"
+  ],
+  "overlapMs": 4458,
+  "parentTokens": 40130,
+  "childTokens": 20825,
+  "totalTokens": 60955,
+  "tools": [
+    "spawn",
+    "spawn",
+    "read",
+    "wait",
+    "read",
+    "read",
+    "read",
+    "list"
+  ],
+  "errors": [],
+  "runs": [
+    {
+      "role": "explorer",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 10417,
+      "turns": 2,
+      "toolCalls": 1,
+      "ms": 7574
+    },
+    {
+      "role": "explorer",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "status": "completed",
+      "tokens": 10408,
+      "turns": 2,
+      "toolCalls": 1,
+      "ms": 8999
+    }
+  ],
+  "success": true,
+  "exit": 0,
+  "fixture": "6e8e86069b7594608b41e746f4a42761c64164d2914f0a72c76f5b1f1503fc3c",
+  "source": "f7d624446ff707df6dc84eeb09750adaa468dc530ad35e39f2158238909c5778",
+  "workspaceUnchanged": true
+}
