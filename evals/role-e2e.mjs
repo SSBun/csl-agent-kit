@@ -199,6 +199,10 @@ try {
 	assert.equal(context().review.feedback.model, `${model.provider}/${model.id}:off`);
 	assert.equal(context().review.feedback.runId, run.runId);
 	assert.equal(context().status, "in_review");
+	mutate("report", { expected: context().version, runId: run.runId, evidence: "Verified sample feedback" });
+	assert.equal(context().review.status, "passed");
+	assert.equal((await invoke("csl_subagent_reconcile", { runId: run.runId })).checked, true);
+	assert.equal((await wait(run)).status, "completed");
 	fs.appendFileSync(join(cwd, file), "changed");
 	assert.equal((await wait(run)).status, "failed");
 	console.log("task review, stored feedback without auto-approval, drift rejection OK");

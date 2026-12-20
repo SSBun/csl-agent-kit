@@ -21,9 +21,8 @@ export function rolePrompt(role: Role) {
 
 export function reviewScope(cwd: string, review: Review, access: Awaited<ReturnType<typeof workspaceTools>>) {
 	const { taskId, snapshot } = review;
-	let registration: { version: number; feedback: string } | undefined;
-	function current() {
-		const task = store(cwd, "context", "task", taskId);
+	let registration: { version: number; sequence: number; feedback: string } | undefined;
+	function current(task = store(cwd, "context", "task", taskId)) {
 		const assessment = task.review;
 		if (task.status !== "in_review" || assessment?.status !== "required" || assessment.snapshot !== snapshot ||
 			task.topicCurrent === false || task.stale.length || task.hold || JSON.stringify(assessment.feedback) !== registration?.feedback) {
@@ -41,10 +40,27 @@ export function reviewScope(cwd: string, review: Review, access: Awaited<ReturnT
 		...review, fingerprint: initial.review.fingerprint, ledger, files: [...required.keys()],
 		register(report: object) {
 			const saved = store(cwd, "feedback", "task", taskId, { expected: initial.version, report });
-			registration = { version: saved.version, feedback: JSON.stringify(report) };
+			// Timeline sequence also counts proposal assignments and removals.
+			registration = { version: saved.version, sequence: saved.version + (saved.ownership?.revision ?? 0), feedback: JSON.stringify(report) };
 		},
 		check() {
-			if (current().version !== (registration?.version ?? initial.version)) throw new Error("Review scope changed");
+			const task = store(cwd, "context", "task", taskId);
+			if (registration && task.version > registration.version) {
+				// report archives the exact feedback and consumes the pending assessment.
+				// A reset also archives feedback, but must never count as an owner report.
+				const record = store(cwd, "record", "task", taskId);
+				const last = record.reports?.at(-1);
+				const sequence = registration.sequence;
+				const events = record.timeline.filter((event: { version: number }) => event.version > sequence);
+				const passed = last?.outcome === "no blocking findings" && record.review?.status === "passed" &&
+					record.review.snapshot === snapshot && ["in_review", "completed"].includes(record.status);
+				const findings = last?.outcome === "findings" && !record.review && record.status === "in_progress";
+				if (record.version !== task.version || record.planRevision !== initial.planRevision || task.hold || task.stale.length ||
+					task.topicCurrent === false || JSON.stringify(last) !== registration.feedback || (!passed && !findings) ||
+					events[0]?.type !== "task.report" || events.slice(1).some((event: { type: string }) =>
+						!passed || !["task.verify", "task.complete"].includes(event.type))) throw new Error("Review scope changed");
+				verifyReview(cwd, passed ? record : initial);
+			} else if (current(task).version !== (registration?.version ?? initial.version)) throw new Error("Review scope changed");
 			for (const [file, hash] of required) {
 				if (access.observed.get(file)?.sha256 !== hash) throw new Error("Snapshot file missing or changed");
 			}
