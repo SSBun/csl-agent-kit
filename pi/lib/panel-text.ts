@@ -2,6 +2,7 @@ import { panelLanguage } from "./csl-settings.ts";
 
 // Only look up UI strings. Keep command IDs, submitted choices and record contents intact.
 const chinese: Record<string, string> = {
+	slow: "较慢", stalled: "疑似停滞",
 	Preview: "预览", turns: "轮", days: "天", s: "秒", "Project ID": "项目 ID", "An idle worker starts when needed.": "后台进程按需启动。",
 	"Check interval or cron with IANA zone. Scheduled also uses it between batches.": "设置检查间隔或带 IANA 时区的 cron 表达式。定时模式也使用此设置安排批次。",
 	"1–36500 days. Changes cleanup previews only. No automatic deletion.": "1–36500 天。仅影响清理预览，不会自动删除。", "Enter opens Review settings.": "按 Enter 打开审查设置。", "Follows the parent at launch.": "启动时继承父代理。", "Checked at turn boundaries. R removes the budget.": "每轮结束时检查。按 R 取消预算。", "Permissions are granted per request.": "按请求单独授权。", "1–30 turns": "1–30 轮", "1–300 turns": "1–300 轮", "1–600 seconds": "1–600 秒",

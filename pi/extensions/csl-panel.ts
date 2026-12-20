@@ -171,7 +171,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 								const turns = a.limit ? `${a.turns}/${a.limit}` : String(a.turns);
 								const seconds = Math.max(0, Math.floor((Date.now() - (a.started ?? a.created)) / 1000));
 								const elapsed = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-								const stateText = showText ? theme.fg(color, t(clean(state))) + " · " : "";
+								const stateText = showText || state !== "running" ? theme.fg(color, t(clean(state))) + " · " : "";
 								agentLine(a.id, columns(`${theme.fg(color, icon)} ${label}`, stateText + theme.fg("muted", elapsed), agentWidth));
 								const usage = `${turns} turns · ${a.tokens.toLocaleString("en-US")} tokens`;
 								const tool = a.tool ? ` · ${clean(a.tool)}` : "";
