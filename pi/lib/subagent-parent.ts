@@ -24,6 +24,12 @@ export class ParentChannel {
 	private notices: Notice[] = [];
 	private delivery = new Map<string, { state: Delivery; batch?: string }>();
 	private retryUsed = new Set<string>();
+	private askedAt?: number;
+	readonly history: { at: number; kind: string; message: string; file?: string; decision?: string; replyMs?: number }[] = [];
+	private record(entry: ParentChannel["history"][number]) {
+		this.history.push(entry);
+		if (this.history.length > 100) this.history.shift();
+	}
 	private progressId?: string;
 	private pending?: { request: ParentRequest; resolve: (text: string) => void; busy: boolean };
 	private get ids() {
@@ -56,6 +62,11 @@ export class ParentChannel {
 		this.changed = changed;
 	}
 
+	alert(message: string) {
+		this.record({ at: Date.now(), kind: "warning", message });
+		this.notices.push({ id: randomUUID(), type: "warning", message });
+		this.changed();
+	}
 	get request() { return this.pending?.request; }
 	private forget(id: string) { this.delivery.delete(id); this.retryUsed.delete(id); }
 	ask(raw: string, file?: string, edit = false) {
@@ -64,11 +75,14 @@ export class ParentChannel {
 		if (file !== undefined && (!file || /[\\:\x00-\x1f]/.test(file) || file.split("/").some(p => !p || [".", "..", ".git"].includes(p.toLowerCase())))) throw new Error("Use one workspace-relative file");
 		this.signal.throwIfAborted();
 		const request: ParentRequest = { requestId: randomUUID(), kind: edit ? "edit" : file === undefined ? "question" : "access", message: text, file };
+		this.askedAt = Date.now();
+		this.record({ at: this.askedAt, kind: request.kind, message: text, file });
 		return new Promise<string>((resolve, reject) => {
 			const abort = () => { this.forget(request.requestId); this.pending = undefined; reject(new Error("Parent request cancelled")); };
 			this.signal.addEventListener("abort", abort, { once: true });
 			this.pending = { request, busy: false, resolve: value => {
 				this.signal.removeEventListener("abort", abort);
+				this.record({ at: Date.now(), kind: "reply", message: request.kind, decision: this.decision, replyMs: Date.now() - this.askedAt! });
 				this.forget(request.requestId);
 				this.pending = undefined;
 				resolve(value);
@@ -77,9 +91,11 @@ export class ParentChannel {
 		});
 	}
 
+	private decision?: string;
 	async reply(reply: ParentReply, read: (file: string) => Promise<string>, grant?: (file: string) => void) {
 		const item = this.pending;
 		if (!item || item.busy || reply.requestId !== item.request.requestId) throw new Error("Unknown, expired or already handled parent request");
+		this.decision = reply.decision;
 		const text = reply.message?.trim();
 		const { file } = item.request;
 		if (reply.decision === "deny") { item.resolve(`Denied. ${text ?? ""}`); return "denied"; }
@@ -110,7 +126,7 @@ export class ParentChannel {
 
 	tools(): AgentTool[] {
 		const notify: AgentTool<typeof notification> = { name: "notify_parent", label: "Notify parent", executionMode: "sequential",
-			description: "Report without waiting. Progress replaces the previous progress. Retain findings. Use warning or blocked for urgent issues. Use ask_parent when an answer is required.", parameters: notification,
+			description: "Report without waiting. Progress replaces the previous progress. Retain findings. Use warning or blocked for urgent issues. Ask a separate question when an answer is required.", parameters: notification,
 			execute: async (_, args) => {
 				const value = args.message.trim();
 				if (!value) throw new Error("Empty progress message");
@@ -120,7 +136,10 @@ export class ParentChannel {
 					if (this.progressId) this.forget(this.progressId);
 					this.progressId = randomUUID();
 					this.progress = value;
-				} else this.notices.push({ id: randomUUID(), type: args.type, message: value });
+				} else {
+					this.record({ at: Date.now(), kind: args.type, message: value });
+					this.notices.push({ id: randomUUID(), type: args.type, message: value });
+				}
 				this.changed();
 				return result("Progress recorded");
 			} };

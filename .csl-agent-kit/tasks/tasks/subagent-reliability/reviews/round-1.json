@@ -1,0 +1,114 @@
+{
+  "taskId": "subagent-reliability",
+  "snapshot": "snapshot:subagent-reliability:2692f9b1e265bcd50c4c6d5f46d2ae9151d352410ab7c382476e44ffd0402929",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2692f9b1e265bcd50c4c6d5f46d2ae9151d352410ab7c382476e44ffd0402929",
+  "files": [
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/run-detail.ts",
+    "pi/lib/subagent-compaction.ts",
+    "pi/lib/subagent-health.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-runtime.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] Medium: task-scoped outstanding candidate reminders must retain replacement drafts through merge and revision.",
+        "location": "pi/lib/subagent-runtime.ts:990; pi/lib/subagent-runtime.ts:910",
+        "trigger": "Create a Worker candidate linked to task T, call csl_subagent_merge on it, then reject or discard the original candidate. The merged candidate is submitted with runId `merge:<source digest>`, which has no communication checkpoint. attention(T) determines candidate ownership exclusively by finding a checkpoint with the candidate's runId. Revising the rejected original with the merged submission also preserves this synthetic runId.",
+        "impact": "The unapplied replacement candidate disappears from csl_subagent_list({check:true,taskId:T}). After the original run's reminder is handled, the task-scoped completion check can report no outstanding work despite a submitted draft remaining. The global check still exposes the candidate, but without its task association.",
+        "fix": "Persist task ownership or source lineage on candidates and carry it through merge and revision. Resolve task-scoped reminders from that durable metadata rather than requiring a matching live or archived run checkpoint."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Advisory health and queue detection",
+        "location": "pi/lib/subagent-health.ts:5; pi/lib/subagent-runtime.ts:496",
+        "observed": "Health thresholds distinguish queued and executing runs, suppress warnings while awaiting a reply, and emit advisory channel alerts on transitions to stalled. Detection does not cancel or restart execution. Repeated checks in the same state do not repeat alerts."
+      },
+      {
+        "requirement": "Inert communication recovery and restart reconciliation without replay",
+        "location": "pi/lib/subagent-runtime.ts:282; pi/lib/subagent-health.ts:27; pi/lib/subagent-runtime.ts:918",
+        "observed": "Restore reconstructs ordinary run records as terminal interrupted records and loads communication as data without reconstructing ParentChannel callbacks or pending permissions. Reconciliation requires terminal collected or delivered results. Nonresumable runs remain represented by communication checkpoints. Tests include pending-question restart and rejection of stale replies."
+      },
+      {
+        "requirement": "Budget accounting and metrics",
+        "location": "pi/lib/subagent-runtime.ts:158; pi/lib/subagent-runtime.ts:523; pi/lib/subagent-runtime.ts:803",
+        "observed": "Reported assistant and summary usage contributes to the token budget; turn boundaries stop exhausted runs, and summary exhaustion throws before further execution. Metrics expose queue delay, reply and delivery percentiles, capacity and reclamation counters. Supplied tests assert budget visibility and bounded dispatch; they were inspected, not executed."
+      },
+      {
+        "requirement": "Any/all group waits, interruption and reservation cleanup",
+        "location": "pi/lib/subagent-runtime.ts:1028",
+        "observed": "Targets are validated and waiter counts increment synchronously before the first await. Another caller cannot interleave between that validation and reservation on the same JS thread. Listeners are registered synchronously before yielding; abort and wake paths remove listeners, and finally releases reservations. Any collects one terminal target and returns remaining IDs; all collects every target. Pending questions and urgent updates can interrupt an unfinished wait."
+      },
+      {
+        "requirement": "Task-scoped outstanding result, candidate and reviewer reminders",
+        "location": "pi/lib/subagent-runtime.ts:889; pi/extensions/csl-subagent.ts:255",
+        "observed": "Checks filter run checkpoints by task ID, preserve reviewer feedback until reconciliation, and independently list unapplied submitted candidates. Candidate reminders survive checking the source run. Counterevidence: merged candidates acquire a synthetic runId without a task checkpoint, causing TR-1."
+      },
+      {
+        "requirement": "Panel details and nonclaiming inspection",
+        "location": "pi/lib/run-detail.ts:35; pi/lib/subagent-runtime.ts:858",
+        "observed": "The detail viewer uses inspect rather than wait, so opening it does not collect results. It renders budget, health, communication history, changes and retained output, and hides reviewer output behind the review workflow. Disposal clears its refresh timer."
+      },
+      {
+        "requirement": "Compaction preserves system and tool headers",
+        "location": "pi/lib/subagent-compaction.ts:20; pi/lib/subagent-compaction.ts:63",
+        "observed": "Projection preserves the entire leading system-message prefix, and first compaction starts after that prefix. Cut adjustment retains the newest assistant/tool-result batch. Summary failure falls back to the previous projection, and charged usage remains counted. The authorized session excerpt confirms scoped tools and native compaction being disabled; exact dependency behavior was not independently executed."
+      },
+      {
+        "requirement": "Fault-test coverage",
+        "location": "tests/pi-subagent.test.mjs:366; tests/pi-subagent.test.mjs:394; tests/pi-subagent.test.mjs:458",
+        "observed": "Read the complete supplied test file. Cases cover group cancellation, stalled and queued alerts, restart with a pending question, deadline cancellation, rejected notification sends, repeated collection and record backpressure. These are source-level coverage observations, not passing test results."
+      }
+    ],
+    "risks": [
+      "The supplied snapshot fingerprint was not independently reproducible with the available tools. The runtime is locally modified; the compaction diff was inspected. No observed drift establishes that the supplied identity is wrong.",
+      "Dependency internals and additional test fixtures were not inspected or executed. End-to-end tool-header compaction and fault-test execution therefore remain unverified."
+    ],
+    "previous": [],
+    "authorEvidence": "No separate author self-check or execution evidence was supplied. Test assertions were treated as artifacts, not proof of successful execution.",
+    "limits": "Read-only pass covering every listed review file from its beginning through all continuations, plus the three additionally supplied files. Examined authorized excerpts of subagent-session.ts and subagent-merge.ts to trace decisive callers. No tests were run because execution authorization and an execution tool were absent. Guard, new get_context behavior and ask caps were outside scope."
+  },
+  "runId": "43685474-5e90-4c14-9e20-9a7ca9b477da",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] Medium: task-scoped outstanding candidate reminders must retain replacement drafts through merge and revision. at pi/lib/subagent-runtime.ts:990; pi/lib/subagent-runtime.ts:910. Create a Worker candidate linked to task T, call csl_subagent_merge on it, then reject or discard the original candidate. The merged candidate is submitted with runId `merge:<source digest>`, which has no communication checkpoint. attention(T) determines candidate ownership exclusively by finding a checkpoint with the candidate's runId. Revising the rejected original with the merged submission also preserves this synthetic runId. → The unapplied replacement candidate disappears from csl_subagent_list({check:true,taskId:T}). After the original run's reminder is handled, the task-scoped completion check can report no outstanding work despite a submitted draft remaining. The global check still exposes the candidate, but without its task association.. Persist task ownership or source lineage on candidates and carry it through merge and revision. Resolve task-scoped reminders from that durable metadata rather than requiring a matching live or archived run checkpoint."
+  ],
+  "risks": [
+    "The supplied snapshot fingerprint was not independently reproducible with the available tools. The runtime is locally modified; the compaction diff was inspected. No observed drift establishes that the supplied identity is wrong.",
+    "Dependency internals and additional test fixtures were not inspected or executed. End-to-end tool-header compaction and fault-test execution therefore remain unverified."
+  ],
+  "previous": [],
+  "checks": "Advisory health and queue detection (pi/lib/subagent-health.ts:5; pi/lib/subagent-runtime.ts:496): Health thresholds distinguish queued and executing runs, suppress warnings while awaiting a reply, and emit advisory channel alerts on transitions to stalled. Detection does not cancel or restart execution. Repeated checks in the same state do not repeat alerts.\nInert communication recovery and restart reconciliation without replay (pi/lib/subagent-runtime.ts:282; pi/lib/subagent-health.ts:27; pi/lib/subagent-runtime.ts:918): Restore reconstructs ordinary run records as terminal interrupted records and loads communication as data without reconstructing ParentChannel callbacks or pending permissions. Reconciliation requires terminal collected or delivered results. Nonresumable runs remain represented by communication checkpoints. Tests include pending-question restart and rejection of stale replies.\nBudget accounting and metrics (pi/lib/subagent-runtime.ts:158; pi/lib/subagent-runtime.ts:523; pi/lib/subagent-runtime.ts:803): Reported assistant and summary usage contributes to the token budget; turn boundaries stop exhausted runs, and summary exhaustion throws before further execution. Metrics expose queue delay, reply and delivery percentiles, capacity and reclamation counters. Supplied tests assert budget visibility and bounded dispatch; they were inspected, not executed.\nAny/all group waits, interruption and reservation cleanup (pi/lib/subagent-runtime.ts:1028): Targets are validated and waiter counts increment synchronously before the first await. Another caller cannot interleave between that validation and reservation on the same JS thread. Listeners are registered synchronously before yielding; abort and wake paths remove listeners, and finally releases reservations. Any collects one terminal target and returns remaining IDs; all collects every target. Pending questions and urgent updates can interrupt an unfinished wait.\nTask-scoped outstanding result, candidate and reviewer reminders (pi/lib/subagent-runtime.ts:889; pi/extensions/csl-subagent.ts:255): Checks filter run checkpoints by task ID, preserve reviewer feedback until reconciliation, and independently list unapplied submitted candidates. Candidate reminders survive checking the source run. Counterevidence: merged candidates acquire a synthetic runId without a task checkpoint, causing TR-1.\nPanel details and nonclaiming inspection (pi/lib/run-detail.ts:35; pi/lib/subagent-runtime.ts:858): The detail viewer uses inspect rather than wait, so opening it does not collect results. It renders budget, health, communication history, changes and retained output, and hides reviewer output behind the review workflow. Disposal clears its refresh timer.\nCompaction preserves system and tool headers (pi/lib/subagent-compaction.ts:20; pi/lib/subagent-compaction.ts:63): Projection preserves the entire leading system-message prefix, and first compaction starts after that prefix. Cut adjustment retains the newest assistant/tool-result batch. Summary failure falls back to the previous projection, and charged usage remains counted. The authorized session excerpt confirms scoped tools and native compaction being disabled; exact dependency behavior was not independently executed.\nFault-test coverage (tests/pi-subagent.test.mjs:366; tests/pi-subagent.test.mjs:394; tests/pi-subagent.test.mjs:458): Read the complete supplied test file. Cases cover group cancellation, stalled and queued alerts, restart with a pending question, deadline cancellation, rejected notification sends, repeated collection and record backpressure. These are source-level coverage observations, not passing test results.",
+  "authorEvidence": "No separate author self-check or execution evidence was supplied. Test assertions were treated as artifacts, not proof of successful execution.",
+  "limits": "Read-only pass covering every listed review file from its beginning through all continuations, plus the three additionally supplied files. Examined authorized excerpts of subagent-session.ts and subagent-merge.ts to trace decisive callers. No tests were run because execution authorization and an execution tool were absent. Guard, new get_context behavior and ask caps were outside scope."
+}

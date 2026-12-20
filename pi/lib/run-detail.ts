@@ -41,6 +41,11 @@ export async function showRun(ctx: ExtensionContext, owner: SessionRuns, id: str
 					`${t("Turns")}   ${run.turns}${run.turnLimit ? `/${run.turnLimit}` : ""} · ${run.toolCalls} calls · ${run.tool ?? "—"}`,
 					`${t("Usage")}   ${run.usage.total} tokens · ${run.usage.estimatedUSD == null ? "cost unavailable" : `~$${run.usage.estimatedUSD.toFixed(4)}`}`,
 					`${t("Elapsed")} ${run.startedAt ? duration(run.startedAt, run.finishedAt) : "—"} · ${run.delivery}`,
+					`Health  ${run.health} · ${run.failure ?? run.status} · last activity ${new Date(run.lastActivityAt).toISOString()}`,
+					`Budget  ${run.remaining.turns ?? "—"} turns · ${run.remaining.tokens ?? "—"} tokens · ${run.remaining.timeMs == null ? "—" : Math.ceil(run.remaining.timeMs / 1000) + "s"} remaining`,
+					...(run.progress ? [`Progress  ${run.progress}`] : []),
+					...(run.request ? [`Request  ${run.request.kind} · ${run.requestDelivery} · ${run.request.message}`] : []),
+					...run.history.map(event => `${event.kind} · ${event.message}${event.decision ? ` · ${event.decision} (${event.replyMs}ms)` : ""}`),
 					...run.changes.map(change => `Changes ${change.status} · ${change.paths.join(", ")}`),
 					"", t(run.truncation ? "Result (partial)" : "Result"), run.error ?? "", run.review ? "Review feedback is available through the review workflow." : run.output || (run.finishedAt ? "No retained output" : "In progress"),
 				];

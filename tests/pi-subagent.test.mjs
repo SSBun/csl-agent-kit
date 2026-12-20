@@ -353,6 +353,33 @@ test("automatic delivery batches unclaimed runs and preserves failed sends for w
   runs.shutdown();
 });
 
+test('group waits reserve results, expose budgets and release other runs after any', { skip }, async t => {
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  t.after(() => { release(); runs.shutdown(); });
+  provider.setResponses([async () => { await gate; return fauxAssistantMessage('later'); }, fauxAssistantMessage('first')]);
+  const a = await runs.spawn(ctx, 'off', { task: 'later', panelTaskId: 'demo', maxTurns: 4, maxTokens: 8000 });
+  const b = await runs.spawn(ctx, 'off', { task: 'first', panelTaskId: 'demo' });
+  const ids = [a.runId, b.runId];
+  await assert.rejects(runs.waitGroup([a.runId, a.runId], 'all'), /distinct/);
+  const first = await runs.waitGroup(ids, 'any');
+  assert.equal(first.results[0].output, 'first');
+  assert.deepEqual(first.remaining, [a.runId]);
+  assert.equal(runs.inspect(a.runId).remaining.tokens, 8000);
+  assert.equal(runs.inspect(a.runId).remaining.turns, 4);
+  assert.equal(runs.attention('demo').needsAttention.length, 1);
+  assert.deepEqual(runs.attention('other').needsAttention, []);
+  const controller = new AbortController();
+  const cancelled = runs.waitGroup(ids, 'all', controller.signal);
+  controller.abort();
+  await assert.rejects(cancelled, /interrupted/);
+  const all = runs.waitGroup(ids, 'all');
+  release();
+  assert.deepEqual((await all).results.map(r => r.output), ['later', 'first']);
+  assert.deepEqual(runs.attention().needsAttention, []);
+});
+
 test("terminal events are unique and partial output remains identifiable", { skip }, async () => {
   const events = [];
   const { runs, ctx, provider, fauxAssistantMessage } = await setup(run => { if (run) events.push(run.runId); });

@@ -1,3 +1,4 @@
+import { health, failure, recover, percentile95, type Checkpoint } from "./subagent-health.ts";
 import { physicalCheck } from "./subagent-physical.ts";
 import { mergeCandidate } from "./subagent-merge.ts";
 import { builtins, enforceTools, type Request, type Validation } from "./subagent-registry.ts";
@@ -58,6 +59,9 @@ class Run {
 	readonly usage = { input: 0, output: 0, total: 0, estimatedUSD: null as number | null };
 	status: Status = "queued";
 	readonly createdAt: number;
+	maxTokens?: number;
+	timeoutMs?: number;
+	settledDeliveryAt?: number;
 	lastActivityAt?: number;
 	startedAt?: number;
 	finishedAt?: number;
@@ -225,6 +229,20 @@ export class SessionRuns {
 	private application?: Journal;
 	private applying?: AbortController;
 	private book = new ChangeBook();
+	private archiveLog = new Map<string, Checkpoint>();
+	private checkpoint(run: Run): Checkpoint {
+		const previous = this.archiveLog.get(run.runId);
+		return { runId: run.runId, taskId: run.panelTaskId, role: run.role, status: run.status,
+			delivery: run.delivery, checked: previous?.checked, review: !!run.validation || previous?.review,
+			progress: run.channel?.progress ?? previous?.progress, pendingKind: run.channel ? run.channel.request?.kind : previous?.pendingKind,
+			history: run.channel?.history ?? previous?.history ?? [], updates: run.channel?.updates ?? previous?.updates };
+	}
+	private checkpoints() {
+		const candidates = new Set(this.book.list().map(item => item.runId));
+		const records = new Map([...this.archiveLog].filter(([id, entry]) => !entry.checked || this.runs.has(id) || candidates.has(id)));
+		for (const run of this.runs.values()) records.set(run.runId, this.checkpoint(run));
+		return [...records.values()];
+	}
 	private snapshot() {
 		const conversations = [...this.conversations.values()];
 		if (this.archived.size) {
@@ -234,7 +252,7 @@ export class SessionRuns {
 			conversations.push(...saved);
 		}
 		const runs = [...this.runs.values()].filter(run => run.agentId).map(run => ({ ...run.summary(), output: run.output }));
-		return { conversations, runs, changes: this.book.snapshot(), application: this.application };
+		return { conversations, runs, communication: this.checkpoints(), applied: this.book.list().filter(item => this.applied.has(item.digest)).map(item => item.digest), changes: this.book.snapshot(), application: this.application };
 	}
 
 	private save() {
@@ -260,6 +278,9 @@ export class SessionRuns {
 		this.book = new ChangeBook((data as { changes?: Candidate[] }).changes);
 		this.application = (data as { application?: Journal }).application;
 		if (this.application) this.book.get(this.application);
+		const applied = (data as { applied?: string[] }).applied;
+		if (Array.isArray(applied)) this.applied = new Set(applied);
+		for (const entry of recover((data as { communication?: unknown }).communication)) this.archiveLog.set(entry.runId, entry);
 		const invalid = () => new Error("Invalid saved subagent state");
 		if (!Array.isArray(conversations) || !Array.isArray(runs) || runs.length > 32) throw invalid();
 		for (const session of conversations) {
@@ -389,7 +410,7 @@ export class SessionRuns {
 		const records = before.runs.filter(r => r.agentId === id);
 		if (!records.length && !before.conversations.some(c => c.id === id)) throw new Error("Unknown agent");
 		if (records.some(r => r.delivery === "sending" || r.delivery === "pending" || r.delivery === "waiting")) throw new Error("Wait for delivery before deleting");
-		const after = { ...before, conversations: before.conversations.filter(c => c.id !== id), runs: before.runs.filter(r => r.agentId !== id) };
+		const after = { ...before, communication: before.communication.filter(entry => !records.some(r => r.runId === entry.runId)), conversations: before.conversations.filter(c => c.id !== id), runs: before.runs.filter(r => r.agentId !== id) };
 		const stamp = createHash("sha256").update(JSON.stringify([id, before])).digest("hex");
 		return { count: records.length, bytes: this.store.bytes(before) - this.store.bytes(after), commit: () => {
 			if (this.closed || this.applying || this.application || createHash("sha256").update(JSON.stringify([id, this.snapshot()])).digest("hex") !== stamp) throw new Error("Preview expired. Review changes again.");
@@ -397,7 +418,7 @@ export class SessionRuns {
 			this.conversations.delete(id);
 			this.archived.delete(id);
 			this.restored.delete(id);
-			for (const r of records) this.runs.delete(r.runId);
+			for (const r of records) { this.runs.delete(r.runId); this.archiveLog.delete(r.runId); }
 		} };
 	}
 
@@ -436,6 +457,40 @@ export class SessionRuns {
 	private receipts = new Map<string, ReturnType<typeof setTimeout>>();
 	private host?: { settings?(): ReturnType<ExtensionAPI["getSettings"]>["compaction"]; idle(): boolean; send(batch: string, results: unknown[]): void; warn?(): void };
 
+	private monitor?: ReturnType<typeof setInterval>;
+	private alerts = new Map<string, string>();
+	private monitorRuns() {
+		if (this.monitor || this.closed) return;
+		this.monitor = setInterval(() => this.checkHealth(), 1000);
+		this.monitor.unref?.();
+	}
+	checkHealth(now = Date.now()) {
+		let changed = false, active = false;
+		for (const run of this.runs.values()) {
+			active ||= run.active;
+			const state = this.healthOf(run, now);
+			if (state === (this.alerts.get(run.runId) ?? "normal")) continue;
+			changed = true;
+			if (state === "normal") this.alerts.delete(run.runId);
+			else this.alerts.set(run.runId, state);
+			if (state === "stalled") {
+				this.channel(run).alert(run.status === "queued" ? "Queue delay: inspect slots and earlier runs." : "No recent activity. Check the current tool before intervening.");
+			}
+		}
+		if (changed) this.notify();
+		if (!active) { clearInterval(this.monitor); this.monitor = undefined; }
+	}
+	private healthOf(run: Run, now: number) {
+		return health(run.status, now - (run.lastActivityAt ?? run.startedAt ?? run.createdAt), !!run.channel?.request, run.timeoutMs);
+	}
+	private channel(run: Run) {
+		return run.channel ??= new ParentChannel(run.controller.signal, () => {
+			this.save();
+			this.notify();
+			if (run.channel?.request || run.channel?.urgent) for (const wake of this.requestListeners) wake();
+			this.scheduleDelivery();
+		});
+	}
 	constructor(observer?: (terminal?: RunSummary) => void, host?: SessionRuns["host"], store?: ReturnType<typeof sessionStore>) {
 		this.store = store;
 		try { this.restore(store?.load()); }
@@ -452,6 +507,9 @@ export class SessionRuns {
 	}
 
 	private communication(run: Run) {
+		const archived = this.archiveLog.get(run.runId);
+		if (archived && !run.channel && !run.active) return { runId: run.runId, agentId: run.agentId,
+			progress: archived.progress, updates: archived.updates, requestDelivery: undefined, request: undefined, waitingForReply: false };
 		return { runId: run.runId, agentId: run.agentId, progress: run.channel?.progress,
 			updates: run.channel?.updates, requestDelivery: run.channel?.requestDelivery,
 			request: run.channel?.request, waitingForReply: !!run.channel?.request };
@@ -477,6 +535,7 @@ export class SessionRuns {
 			if (!conversation.reads.includes(entry)) conversation.reads.push(entry);
 			return page;
 		}, run.worker && (file => { run.worker!.grant(file); run.intents!.add(file); }));
+		this.save();
 		this.notify();
 		return { runId: id, requestId: reply.requestId, decision };
 	}
@@ -534,7 +593,7 @@ export class SessionRuns {
 			run.channel?.receipt(batch, accepted ? "delivered" : uncertain ? "unknown" : "failed");
 			if (run.batch !== batch || run.delivery === "collected") continue;
 			run.delivery = accepted ? "delivered" : "failed";
-			if (accepted) run.batch = undefined;
+			if (accepted) { run.batch = undefined; run.settledDeliveryAt ??= Date.now(); }
 		}
 		// Failed or unconfirmed sends can make urgent notices actionable again.
 		if (!accepted) for (const wake of this.requestListeners) wake();
@@ -591,18 +650,22 @@ export class SessionRuns {
 		if (queued && [...this.runs.values()].every(run => run.active) && this.runs.size >= 32) throw new Error("Subagent queue full");
 		for (const [id, old] of this.runs) {
 			if (this.runs.size < 32) break;
-			if (!old.active && (!this.host || old.delivery === "delivered" || old.delivery === "collected")) this.runs.delete(id);
+			if (!old.active && !old.waiters && (old.delivery === "delivered" || old.delivery === "collected")) {
+				this.runs.delete(id);
+				this.alerts.delete(id);
+				if (this.book.list().some(item => item.runId === id) || ((old.validation || old.delivery !== "collected" || old.status !== "completed") && !this.archiveLog.get(id)?.checked)) this.archiveLog.set(id, this.checkpoint(old));
+				else this.archiveLog.delete(id);
+			}
 		}
 		if (this.runs.size >= 32) throw new Error("Subagent records full. Collect outstanding results with wait.");
 		const run = new Run(role.id, `${model.provider}/${model.id}`, changed => {
 			const session = changed.agentId && this.conversations.get(changed.agentId);
 			if (session) session.lastActivity = Date.now();
-			if (changed.agentId && (changed.status !== "running" || !changed.tool)) this.save();
 			if (changed.changes) {
-				this.book.submit(changed.changes, changed.runId);
+				this.book.submit(changed.changes, changed.runId, changed.panelTaskId);
 				changed.changes = undefined;
-				this.save();
 			}
+			if (!changed.active || (changed.agentId && (changed.status !== "running" || !changed.tool))) this.save();
 			this.notify(changed.active ? undefined : changed.summary());
 			if (!changed.active) {
 				for (const wake of this.requestListeners) wake();
@@ -612,6 +675,9 @@ export class SessionRuns {
 		});
 		run.panelTaskId = plan.taskId ?? request.panelTaskId;
 		run.turnLimit = maxTurns;
+		run.maxTokens = maxTokens;
+		run.timeoutMs = timeoutMs;
+		this.monitorRuns();
 		const target = grants?.edit?.[0] ?? grants?.create?.[0] ?? files[0];
 		run.panelTitle = request.panelTitle?.trim() || plan.title || target?.split(/[\\/]/).pop();
 		this.runs.set(run.runId, run);
@@ -631,7 +697,9 @@ export class SessionRuns {
 		}
 		const selected = model;
 		const start = async () => {
+			this.alerts.delete(run.runId);
 			run.begin(timeoutMs);
+			this.save();
 			if (ctx.sessionManager?.getSessionId() !== ownerId) throw new Error("Parent session changed");
 			if (queued) resolved.revalidate();
 			this.store?.check();
@@ -640,11 +708,7 @@ export class SessionRuns {
 				restored: !!conversation && this.restored.has(conversation.id),
 				candidate: ref => this.book.get(ref),
 				setWorker: worker => { run.worker = worker; },
-				channel: () => run.channel ??= new ParentChannel(run.controller.signal, () => {
-					this.notify();
-					if (run.channel?.request || run.channel?.urgent) for (const wake of this.requestListeners) wake();
-					this.scheduleDelivery();
-				}),
+				channel: () => this.channel(run),
 			});
 			enforceTools(resolved.capability, prepared.tools);
 			run.validation = prepared.validation;
@@ -709,7 +773,7 @@ export class SessionRuns {
 		const run = this.runs.get(id);
 		if (!run) return;
 		const review = !!run.validation;
-		return { ...run.summary(), waitingForReply: !!run.channel?.request && run.active,
+		return { ...this.inspect(id), waitingForReply: !!run.channel?.request && run.active,
 			output: review ? undefined : run.output, review, changes: this.book.list().filter(item => item.runId === id) };
 	}
 
@@ -724,13 +788,69 @@ export class SessionRuns {
 	inspect(id: string) {
 		const run = this.get(id);
 		const lastActivityAt = run.finishedAt ?? run.lastActivityAt ?? run.startedAt ?? run.createdAt;
-		return { ...run.summary(), ...this.communication(run), lastActivityAt, persistence: this.persistence() };
+		const saved = this.archiveLog.get(id);
+		const now = Date.now();
+		const remaining = {
+			turns: run.turnLimit === undefined ? undefined : Math.max(0, run.turnLimit - run.turns),
+			tokens: run.maxTokens === undefined ? undefined : Math.max(0, run.maxTokens - run.usage.total),
+			timeMs: run.timeoutMs === undefined ? undefined : Math.max(0, run.timeoutMs - (run.startedAt ? (run.finishedAt ?? now) - run.startedAt : 0)),
+		};
+		return { ...run.summary(), ...this.communication(run), lastActivityAt, persistence: this.persistence(), remaining,
+			health: this.healthOf(run, now), failure: failure(run.summary()), progress: run.channel?.progress ?? saved?.progress,
+			updates: run.channel?.updates ?? saved?.updates, history: run.channel?.history ?? saved?.history ?? [] };
 	}
+
+	attention(taskId?: string) {
+		const needsAttention: { runId: string; reason: string; taskId?: string; candidateId?: string }[] = [];
+		const candidates = this.book.list();
+		const checkpoints = this.checkpoints();
+		for (const item of checkpoints) {
+			if (taskId && item.taskId !== taskId) continue;
+			const run = this.runs.get(item.runId);
+			if (item.checked && !run?.active) continue;
+			const add = (reason: string) => needsAttention.push({ runId: item.runId, taskId: item.taskId, reason });
+			if (run?.active) {
+				const state = this.healthOf(run, Date.now());
+				add(run.channel?.request ? "reply" : state === "stalled" && run.status === "queued" ? "queue_blocked" : state === "normal" ? run.status : state);
+				if (run.channel?.urgent) add("urgent_update");
+				if (item.updates?.some(update => ["unknown", "failed"].includes(update.delivery))) add("delivery_problem");
+			} else {
+				if (item.status !== "completed") add(item.status);
+				else if (item.review) add("review_feedback");
+				else if (item.delivery !== "collected") add(run ? "verify_result" : "reconcile_result");
+			}
+		}
+		for (const candidate of candidates) {
+			const task = candidate.taskId ?? checkpoints.find(entry => entry.runId === candidate.runId)?.taskId;
+			if (candidate.status === "submitted" && (!taskId || taskId === task) && !this.applied.has(candidate.digest))
+				needsAttention.push({ runId: candidate.runId, taskId: task, reason: "candidate", candidateId: candidate.id });
+		}
+		return { needsAttention, applicationPending: !!this.application, persistence: this.persistence() };
+	}
+
+	private applied = new Set<string>();
+	reconcile(id: string) {
+		this.requireWriter();
+		const run = this.runs.get(id);
+		const record = run ? this.checkpoint(run) : this.archiveLog.get(id);
+		if (!record || run?.active || (run && !["delivered", "collected"].includes(run.delivery))) throw new Error("Collect the terminal result before reconciliation");
+		if (run?.validation && run.status === "completed") {
+			this.result(run);
+			if (run.error) { this.save(); throw new Error(run.error); }
+		}
+		this.archiveLog.set(id, { ...record, checked: true });
+		this.save();
+		return { runId: id, checked: true, persistence: this.persistence() };
+	}
+
+	recovery() { return [...this.archiveLog.values()].filter(item => !this.runs.has(item.runId) && !item.checked); }
 
 	list() {
 		let intents: ReturnType<SessionRuns["coordination"]>["intents"] | undefined;
-		return [...this.runs.values()].map(run => ({ ...this.inspect(run.runId),
-			...(run.intents && run.active ? { writeIntents: (intents ??= this.coordination().intents).filter(item => item.runs.includes(run.runId)) } : {}) }));
+		return [...this.runs.values()].map(run => {
+			const { history: _history, ...summary } = this.inspect(run.runId);
+			return { ...summary, ...(run.intents && run.active ? { writeIntents: (intents ??= this.coordination().intents).filter(item => item.runs.includes(run.runId)) } : {}) };
+		});
 	}
 
 	revoke(id: string) {
@@ -749,11 +869,16 @@ export class SessionRuns {
 		const candidate = this.book.get(ref);
 		const controller = this.applying = new AbortController();
 		try {
-			return await applyCandidate(ctx, candidate, AbortSignal.any([signal, controller.signal]), journal => {
+			const outcome = await applyCandidate(ctx, candidate, AbortSignal.any([signal, controller.signal]), journal => {
 				const copy = structuredClone(journal);
 				store.save({ ...this.snapshot(), application: copy });
 				this.application = copy;
 			}, recovery, () => { this.requireWriter(); store.check(); });
+			if (outcome.status === "applied" || outcome.status === "already_applied") {
+				this.applied.add(candidate.digest);
+				this.save();
+			}
+			return outcome;
 		} finally { this.applying = undefined; }
 	}
 
@@ -776,7 +901,7 @@ export class SessionRuns {
 		this.requireWriter();
 		if (this.application || this.applying || this.book.get(source).status !== "submitted") throw new Error("Stale merge source");
 		const next = new ChangeBook(this.book.snapshot());
-		next.submit(merged, `merge:${source.digest}`);
+		next.submit(merged, `merge:${source.digest}`, source.taskId ?? this.runs.get(source.runId)?.panelTaskId ?? this.archiveLog.get(source.runId)?.taskId);
 		this.store?.save({ ...this.snapshot(), changes: next.snapshot() });
 		this.book = next;
 		return next.list().find(item => item.id === merged.id);
@@ -810,26 +935,34 @@ export class SessionRuns {
 	}
 
 	async wait(id: string, signal?: AbortSignal) {
+		const reply = await this.waitGroup([id], "all", signal);
+		return reply.status === "results" ? reply.results[0] : { ...reply, waitingOn: id };
+	}
+
+	async waitGroup(ids: string[], mode: "any" | "all", signal?: AbortSignal) {
 		this.requireWriter();
-		const run = this.get(id);
+		if (!ids.length || new Set(ids).size !== ids.length) throw new Error("Specify distinct run IDs");
+		const targets = ids.map(id => this.get(id));
+		const owned = new Set(targets);
+		const ready = () => mode === "all" ? targets.every(run => !run.active) : targets.some(run => !run.active);
+		const blocked = () => targets.find(run => run.active && run.channel?.request) ?? [...this.runs.values()].find(item =>
+			item.active && !item.waiters && item.channel?.request) ?? [...this.runs.values()].find(item =>
+			item.active && (owned.has(item) || !item.waiters) && item.channel?.urgent);
 		signal?.throwIfAborted();
-		run.waiters++;
+		for (const run of targets) run.waiters++;
 		try {
-			while (run.active) {
-				// Do not steal requests from another active wait.
-				const blocked = () => run.channel?.request ? run : [...this.runs.values()].find(item =>
-					item.active && !item.waiters && item.channel?.request) ?? [...this.runs.values()].find(item =>
-					item.active && (item === run || !item.waiters) && item.channel?.urgent);
+			while (!ready()) {
 				const pending = blocked();
 				if (pending) {
 					pending.channel!.claim();
-					if (!pending.channel!.request) return { ...this.communication(pending), status: "attention" as const, waitingOn: id, output: undefined };
-					return { ...this.communication(pending), status: "waiting_for_reply" as const, waitingOn: id, output: undefined };
+					this.save();
+					return { ...this.communication(pending), status: pending.channel!.request ? "waiting_for_reply" as const : "attention" as const,
+						waitingOn: ids, mode, output: undefined };
 				}
 				let wake!: () => void;
 				let interrupt!: () => void;
 				await new Promise<void>((resolve, reject) => {
-					wake = () => { if (!run.active || blocked()) resolve(); };
+					wake = () => { if (ready() || blocked()) resolve(); };
 					interrupt = () => reject(new Error("Wait interrupted"));
 					this.requestListeners.add(wake);
 					signal?.addEventListener("abort", interrupt, { once: true });
@@ -840,15 +973,19 @@ export class SessionRuns {
 				signal?.throwIfAborted();
 			}
 			signal?.throwIfAborted();
-			if (this.closed && run.status !== "cancelled") throw new Error("Subagent session closed");
-			run.channel?.claim();
-			run.delivery = "collected";
+			const completed = mode === "any" ? [targets.find(run => !run.active)!] : targets;
+			if (this.closed && completed.some(run => run.status !== "cancelled")) throw new Error("Subagent session closed");
+			const results = completed.map(run => {
+				run.channel?.claim();
+				run.delivery = "collected";
+				run.settledDeliveryAt ??= Date.now();
+				return this.result(run);
+			});
 			this.save();
-			return this.result(run);
+			return { status: "results" as const, results, remaining: targets.filter(run => !completed.includes(run)).map(run => run.runId) };
 		} finally {
-			run.waiters--;
-			// An interrupted wait can release a request after other waits have already skipped it.
-			if (!run.waiters && run.active && signal?.aborted && (run.channel?.request || run.channel?.urgent)) {
+			for (const run of targets) run.waiters--;
+			if (targets.some(run => !run.waiters && run.active && (run.channel?.request || run.channel?.urgent))) {
 				for (const wake of this.requestListeners) wake();
 			}
 			this.scheduleDelivery();
@@ -860,12 +997,13 @@ export class SessionRuns {
 			try { run.validation.check(); }
 			catch {
 				run.status = "failed";
+				this.archiveLog.delete(run.runId);
 				run.error = "Review invalidated by drift";
 				run.output = undefined;
 				this.notify();
 			}
 		}
-		return { ...run.summary(), changeSet: this.book.list().find(item => item.runId === run.runId), progress: run.channel?.progress, updates: run.channel?.updates, output: run.output };
+		return { ...run.summary(), changeSet: this.book.list().find(item => item.runId === run.runId), progress: run.channel?.progress ?? this.archiveLog.get(run.runId)?.progress, updates: run.channel?.updates ?? this.archiveLog.get(run.runId)?.updates, output: run.output };
 	}
 
 	shutdown() {
@@ -873,6 +1011,7 @@ export class SessionRuns {
 		this.save();
 		this.closed = true;
 		this.store?.close?.();
+		clearInterval(this.monitor);
 		clearTimeout(this.deliveryTimer);
 		for (const timer of this.receipts.values()) clearTimeout(timer);
 		this.receipts.clear();
