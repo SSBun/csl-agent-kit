@@ -10,7 +10,7 @@ import { registerWorkspaceAccess } from "../lib/subagent-workspace.ts";
 
 const scope = {
 	files: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { description: "Authorized workspace-relative files. Default analysis only: up to 8 attachments, 48 KiB each and 96 KiB total." })),
-	directories: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { description: "Explorer and Reviewer only. Explicitly authorized relative directories, recursively. Use . only with whole-workspace authorization." })),
+	directories: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { description: "Scoped roles use authorized relative directories recursively. Reviewer already has project-wide read access." })),
 	maxTokens: Type.Optional(Type.Integer({ minimum: 1, description: "Cumulative reported token budget, checked at turn boundaries." })),
 	maxTurns: Type.Optional(Type.Integer({ minimum: 1, maximum: 300, description: "Default analysis allows at most 30 turns." })),
 	timeoutMs: Type.Optional(Type.Integer({ minimum: 1, maximum: 600000 })),
@@ -218,7 +218,7 @@ export default function subagents(pi: ExtensionAPI) {
 		exposure: "model-only",
 		name: "csl_subagent_spawn",
 		label: "Start subagent",
-		description: "Spawn a registered role. Default analysis uses attachments only. Explorer uses granted paths. Worker needs input.permissions for isolated drafts. Reviewer is fresh and read-only. Use input {mode:'task',taskId,snapshot} with grants covering the required snapshot, or {mode:'candidate',ref} with optional files/directories for read-only exploration of the proposed workspace. When authorized for the whole project, pass directories:['.']; omit grants for candidate-only review. Supply factual requirements without author history or desired verdict. Model and thinking resolve automatically. Candidate feedback cannot replace task review. Never infer approval from completion. Use runId to wait or cancel. Before task completion use csl_subagent_list with check:true and reconcile relevant work.",
+		description: "Spawn a registered role. Default analysis uses attachments only. Explorer uses granted paths. Worker needs input.permissions for isolated drafts. Reviewer runs in a fresh session with project-wide read-only access. Use input {mode:'task',taskId,snapshot} or {mode:'candidate',ref}. Files and directories do not narrow Reviewer access. Reviewer has no shell, write or permission request tools. Supply factual requirements without author history or desired verdict. Model and thinking resolve automatically. Candidate feedback cannot replace task review. Never infer approval from completion. Use runId to wait or cancel. Before task completion use csl_subagent_list with check:true and reconcile relevant work.",
 		parameters: Type.Object({
 			title: Type.Optional(Type.String({ minLength: 1, maxLength: 96, description: "Short display name for this assignment. Use a distinct title for each parallel run. Do not include secrets." })),
 			taskId: Type.Optional(Type.String({ pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", description: "Set the owning canonical task ID for panel grouping when known. Display only. Omit for independent work." })),
@@ -317,7 +317,7 @@ export default function subagents(pi: ExtensionAPI) {
 	});
 	pi.registerTool({
 		name: "csl_subagent_reply", label: "Reply to subagent",
-		description: "Answer or deny a pending question. For edit, approve only a user-authorized run-local draft upgrade. For access, approve only the exact requested file within existing user authorization, otherwise deny. Approval shares one host-checked excerpt in conversation history. Then wait again.",
+		description: "Answer or deny a pending question. For edit, approve only a user-authorized run-local draft upgrade. For access, approve only the exact requested file within existing user authorization, otherwise deny. Access requests share one host-checked excerpt. Then wait again.",
 		parameters: Type.Object({ runId: Type.String(), requestId: Type.String(),
 			decision: Type.Union([Type.Literal("answer"), Type.Literal("approve"), Type.Literal("deny")]),
 			message: Type.Optional(Type.String({ maxLength: 4000 })) }),

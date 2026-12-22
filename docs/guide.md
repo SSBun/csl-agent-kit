@@ -74,10 +74,10 @@ Review 在有独立审查要求、报告或开放问题时显示。先看仍开�
 
 用 `csl_subagent_spawn` 创建内置角色。省略 `role` 等同于 `analysis`。`worker` 使用 `input.permissions` 指定私有草稿的精确授权，顶层 `permissions` 会被拒绝。扩展开发者可在工具注册前向[角色注册表](../pi/lib/subagent-registry.ts)注册受信任的 TypeScript 预设，提供参数结构、配置解析、能力、生命周期和准备函数。新增使用现有能力的角色无需修改调度器。不会加载工作区自定义脚本。
 
-独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改文件和递归委派。
+独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式默认都能按需只读整个项目。顶层 `files` 和 `directories` 不会缩小读取范围。Reviewer 没有 Shell、写入或权限申请工具。旧版仅含 `candidate_read` 读取能力的预设仍只能查看候选稿。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改文件和递归委派。
 
-- `input.mode: "candidate"` 用 `input.ref` 的 `id`、`revision` 和 `digest` 指定候选稿。用 `read({file})` 阅读变更文件，首行 JSON 的 `next` 给出下一次调用参数，直到为 `null`。修改文件自动附带差异。可用顶层 `files`、`directories` 授权探索依赖，普通文件沿用相同的 `read` 工具。反馈不能授权应用变更。
-- `input.mode: "task"` 要求正式任务已进入 In Review / Required。用 `input.taskId`、`input.snapshot` 标识受管快照，用顶层 `files` 或 `directories` 授权完整范围，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。可另行授权相关源码，实际查阅的文件会在报告中记录摘要。删除、二进制或缺少必要调用方的快照需要其他合适的审查方式，不能缩小范围或按缺少子代理跳过。
+- `input.mode: "candidate"` 用 `input.ref` 的 `id`、`revision` 和 `digest` 指定候选稿。用 `read({file})` 阅读变更文件，首行 JSON 的 `next` 给出下一次调用参数，直到为 `null`。修改文件自动附带差异。可直接用相同的 `read` 工具查看项目依赖。反馈不能授权应用变更。
+- `input.mode: "task"` 要求正式任务已进入 In Review / Required。用 `input.taskId`、`input.snapshot` 标识受管快照，快照决定必读文件，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。实际查阅的补充文件会在报告中记录摘要。删除、二进制或缺少必要调用方的快照需要其他合适的审查方式，不能缩小范围或按缺少子代理跳过。
 
 升级后重新加载 Pi 扩展，并将专用审查工具调用迁移到统一入口。旧参数会被拒绝。
 

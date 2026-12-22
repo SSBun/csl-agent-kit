@@ -1,0 +1,344 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-project-read",
+  "title": "Reviewer 默认全项目只读",
+  "version": 14,
+  "updatedAt": "2026-12-22T06:16:30.953Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T06:08:33.167Z",
+  "scope": "任务和候选审查，无申请、Shell 或写入能力",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Reviewer 默认读取项目，保留候选视图，不暴露权限申请和执行写入工具"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "access",
+      "description": "调整审查视图与工具集"
+    },
+    {
+      "id": "sync",
+      "description": "同步说明、回归场景及静态核验"
+    }
+  ],
+  "startedAt": "2026-12-22T06:08:33.263Z",
+  "states": {
+    "access": {
+      "status": "completed",
+      "startedAt": "2026-12-22T06:08:55.953Z",
+      "result": "注册表默认根目录，移除 Reviewer 申请工具及运行时授权入口，保留两种校验",
+      "finishedAt": "2026-12-22T06:10:52.750Z"
+    },
+    "sync": {
+      "status": "completed",
+      "startedAt": "2026-12-22T06:10:53.009Z",
+      "result": "技能门禁、语法及差异检查通过，实际加载注册表确认只读工具集。",
+      "finishedAt": "2026-12-22T06:12:04.047Z"
+    }
+  },
+  "results": {
+    "t1": "核对注册表解析、任务快照和候选视图，默认加入项目根目录，实际加载 roleTools 仅显示六个只读工具。无权限请求。保留仅候选旧预设。未运行单元测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/agents/reviewer.md",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "docs/guide.md",
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "change": "modified"
+    }
+  ],
+  "summary": "Reviewer 默认只读全项目，文件清单不再限制范围，保留路径保护与候选内容。无 Shell、写入及权限请求。未重载宿主。",
+  "review": {
+    "reason": "审查角色权限边界变化",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "372e128c462f5f2e30e0bf4f0aa7d8ae68daa162248a602de1fd6b04b6f37f46",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "a99030dcc99d8b3d872872a49d0f3ff543e2e49815dce78d2d3c0e887d0f2b44",
+        "git": "c04660fb6959577dc2983f34b4d07c6b93ae3068a87b47fbbb1b6a94bd20f5ee"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "cd01c12307f18c1bc7b27077d562dc7230ca1aa1ebae69805c1b59c2f318972b",
+        "git": "a272495c1e6ac4e734a64a21d05d166aa1e70dd1feb4eba1055b081a17806947"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "d61e15eccf121c6516ec602e0fd070b2567856a43789777a90038e0b62d1f960",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "74801950c4ee43d4b31838dfc9048a178ac6e5ed207e651b1c1f7786119e07cd",
+        "git": "740013e9be2a1cb15215cd2d1e3f56a42bd62d8ff5bd1466f008b3653161fda8"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "656c78071828bf86c482236fa4dc5084e6c2d61becd9bd31a1f9b2764776a4b6",
+        "git": "a091eecc2444cb69e8c2ae7e4315837ee435956826c0cbceca79c697c8faac70"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "57af4fd42deba50911c7a6f1f0a76d8972f51838f49949102719f8a3d2b25c33",
+        "git": "339af37e449196d621495e080afad6ff98102e36e5a67199b675d29704a4fc68"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4",
+    "snapshot": "snapshot:reviewer-project-read:6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+      },
+      {
+        "file": "skills/meta/task-review/references/review_workflow.md",
+        "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+      },
+      {
+        "file": "tests/agent-hooks.test.js",
+        "sha256": "ea05d74ffc5a2ed282ef5c9f300a27836a6342e3b80008bd1c9d9b0616d31df7"
+      },
+      {
+        "file": "tests/archive-session.test.mjs",
+        "sha256": "54c81b99814cc1b186b92830484f3b1a86f2e8b55c778f81eaef05373a99b285"
+      },
+      {
+        "file": "tests/cli-install-output.test.js",
+        "sha256": "28668f06d7e3d5a67ab0f99ed53f8ee1921630d8c50c8a9af04ab70be767d99c"
+      },
+      {
+        "file": "tests/csl-tasks-core.test.mjs",
+        "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec"
+      },
+      {
+        "file": "tests/evals.test.mjs",
+        "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e"
+      },
+      {
+        "file": "tests/fixtures/agent-memory-session.mjs",
+        "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs",
+        "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f"
+      },
+      {
+        "file": "tests/fixtures/worker-session.mjs",
+        "sha256": "a74c781ef23b15e29b6aecda8277fd54cc1e8fb77a4a95970bd62d5dfd0bbe21"
+      },
+      {
+        "file": "tests/pi-context-hooks.test.mjs",
+        "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3"
+      },
+      {
+        "file": "tests/pi-file-protection.test.mjs",
+        "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d"
+      },
+      {
+        "file": "tests/pi-guard.test.mjs",
+        "sha256": "8173c5e7c4a48d9969d454b77dec9158e072556f10a1da78f9edbf42c848d69d"
+      },
+      {
+        "file": "tests/pi-model-presets.test.mjs",
+        "sha256": "5cd65bbaf128f22a83c9f4e6c53368879e26b907446811f22e71b8071e6159f1"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "5e9a9ee34808b8d8a1e37367c9aed66b9bafcc1591bd9c311ac78d5b1ce61db7"
+      },
+      {
+        "file": "tests/pi-skill-commands.test.mjs",
+        "sha256": "11241e9657f7f566c2bfd6b27cabd7ce96f5d85e5c3381cfa47f844489ee7838"
+      },
+      {
+        "file": "tests/pi-subagent-apply.test.mjs",
+        "sha256": "970441d5745cf336159b7607fd8acb3803ff421c446042313b0584b8e20144c8"
+      },
+      {
+        "file": "tests/pi-subagent-overlay.test.mjs",
+        "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8"
+      },
+      {
+        "file": "tests/pi-subagent-storage.test.mjs",
+        "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs",
+        "sha256": "0d50ae3a919dc78c8430b9f1b5e74064a1f79e7ddaa534621c1b29a75099017e"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "2e970e4df76351af4029a7595f25d01c72275ee0daec0d0e59da594ccaa30f50"
+      },
+      {
+        "file": "tests/run-pi-tests.js",
+        "sha256": "57262afc144e0beebd7b8a489a8a0a4d70f0687ad106edb47b3106427addf091"
+      },
+      {
+        "file": "tests/skill-quality.test.mjs",
+        "sha256": "d9f5f174634fa98c360b6f0a24acf648eb98951f70171e5330512aa591108a23"
+      },
+      {
+        "file": "tests/subagent-delegation.test.mjs",
+        "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91"
+      },
+      {
+        "file": "tests/task-evidence.test.mjs",
+        "sha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7"
+      },
+      {
+        "file": "tests/task-files.test.mjs",
+        "sha256": "11ad38389985273c3911e6880dcb384828eeac21115560882b70ad6c7f79f730"
+      },
+      {
+        "file": "tests/task-mode.test.js",
+        "sha256": "5e61d80165cb479c2f47b70978c23e4037cab1c6dd114e790c9203d39ab58132"
+      },
+      {
+        "file": "tests/task-storage-migration.test.mjs",
+        "sha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "7ca1ce04596e8bddf293d16a6b60f46246e5b82277f95f1f386cedadbf89f2dc"
+      },
+      {
+        "file": "tests/third-party-skills.test.js",
+        "sha256": "eab661ae795810dc79e3be1be31eeedb2f542b65d5c2b0288010ea45e85f51cc"
+      },
+      {
+        "file": "tests/topics.test.mjs",
+        "sha256": "7897ffbace541712d5ee56286b3dd551bda8e6796f7b0bdb4cca868204057d7d"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts",
+        "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-22T06:16:30.110Z",
+      "kind": "review",
+      "text": "核对两种模式根目录权限、六工具名单和旧预设例外。无阻塞发现。独立审查宽泛搜索有失败，精确读取可用。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "1a4f625b-1016-411c-85bd-1a32e283d441",
+      "snapshot": "snapshot:reviewer-project-read:6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4",
+      "outcome": "no blocking findings",
+      "archiveHash": "8920860d5ca0c3ee6f2949e1c6385e2ce31773f08a1e1f44b33ed227f37d4d74"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "语法和技能门禁通过，角色注册表实读仅六项只读工具，项目外路径和符号链接仍拒绝。未运行单元测试和重载验证。",
+    "at": "2026-12-22T06:16:30.629Z"
+  },
+  "completedAt": "2026-12-22T06:16:30.953Z"
+}

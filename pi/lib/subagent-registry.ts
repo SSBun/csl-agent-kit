@@ -161,7 +161,8 @@ export class AgentRegistry {
 			throw new Error("Review requires read-only access");
 		// Legacy candidate-only grants must not become permission to read unchanged files.
 		const legacyOnly = capability === "candidate" && preset?.tools?.includes("candidate_read") && !preset.tools.includes("read");
-		const plan = role.plan({ task, files: legacyOnly ? [] : files, directories: legacyOnly ? [] : directories, input });
+		const scope = base.id === "reviewer" ? [...new Set([".", ...directories])] : directories;
+		const plan = role.plan({ task, files: legacyOnly ? [] : files, directories: legacyOnly ? [] : scope, input });
 		if (!!plan.grants !== (capability === "draft")) throw new Error("Unexpected draft grants");
 		if (preset) {
 			const prepare = plan.prepare.bind(plan);
