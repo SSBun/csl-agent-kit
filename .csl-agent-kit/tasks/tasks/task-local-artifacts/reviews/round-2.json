@@ -1,0 +1,100 @@
+{
+  "taskId": "task-local-artifacts",
+  "snapshot": "snapshot:task-local-artifacts:6508288216e87001a457987f1a8c6e607667fa3c037c736a558715eecd0d0c49",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6508288216e87001a457987f1a8c6e607667fa3c037c736a558715eecd0d0c49",
+  "files": [
+    "docs/guide.md",
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-artifacts.ts",
+    "skills/meta/agent-migration/references/storage.md",
+    "skills/meta/task-execute/references/artifacts.md",
+    "skills/meta/task/references/operations.md"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Medium — Artifact title discovery must reject redirected ancestor directories and must not read outside the selected task's artifacts directory.",
+        "location": "pi/lib/task-artifacts.ts:19–32",
+        "trigger": "Open a task through /tasks → pages → taskDetail → taskArtifacts while a separate process B can rename and redirect its artifacts directory. After the initial directory validation, B redirects that directory to an external directory before A's first lstatSync. A obtains the external Markdown file's identity. B restores the original directory before A's realpathSync, so check() succeeds. B redirects the directory again before openSync; O_NOFOLLOW only rejects a symlink in the final filename, so A opens the external regular file. During the second check(), B leaves the redirect for lstatSync and restores the original directory before realpathSync. Both sampled identities match the external descriptor, and the path equality checks succeed.",
+        "impact": "A reads up to 4096 bytes from the external file and can expose its heading as the artifact label. The descriptor identity checks prevent the previously reported final-file replacement but do not establish containment of the opened descriptor under concurrent ancestor replacement.",
+        "fix": "Bind containment and opening to stable directory handles using a mechanism that rejects ancestor traversal, or otherwise fail closed when descriptor containment cannot be established. Separate pathname lstat and realpath samples cannot establish this invariant against concurrent directory replacement."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Only place files already produced by the task in task-local artifacts and evidence directories; do not generate documents or migrate existing files.",
+        "location": "skills/meta/task/references/operations.md:11; skills/meta/task-execute/references/artifacts.md:1; skills/meta/agent-migration/references/storage.md:25",
+        "observed": "The instructions consistently assign reader-facing Markdown to flat artifacts/ and supporting files to evidence/, create directories only when saving files, preserve explicit destinations and historical paths, and prohibit generating files merely to populate directories. The browser discovery implementation performs reads only."
+      },
+      {
+        "requirement": "Show an optional Artifacts task-detail section and reuse existing resource preview/open behavior.",
+        "location": "pi/lib/current-plan.ts:72; pi/lib/task-browser.ts:95; pi/lib/proposal-resource.ts:33",
+        "observed": "Task details discover documents using the loaded task ID and add the section only when discovery returns entries. Existing Results deliverable actions remain intact. Artifacts use Section.resources, whose existing browser handlers support selection, preview, opening, returning from preview, and error notices. No new preview or external application implementation was introduced."
+      },
+      {
+        "requirement": "Discover only flat, non-hidden Markdown files and tolerate absent or unreadable artifacts.",
+        "location": "pi/lib/task-artifacts.ts:7",
+        "observed": "The task ID is constrained, readdirSync filters non-hidden .md names case-insensitively and sorts them, and regular-file checks exclude directories. Missing directories return an empty list; individual failures skip entries. Title reads are bounded to 4096 bytes and descriptors close in finally, including identity-check failures. Static symlink redirects are rejected. Concurrent ancestor replacement remains the TR-1 counterexample."
+      },
+      {
+        "requirement": "Resolve TR-1's title discovery check/open race, including redirected ancestors.",
+        "location": "pi/lib/task-artifacts.ts:19–34",
+        "observed": "O_NOFOLLOW blocks replacement of the final filename with a symlink, O_NONBLOCK avoids blocking on a substituted special file, and fstat identity comparisons reject ordinary replacement with another inode. Counterevidence: ancestor symlinks remain traversable by openSync, and each check() samples identity and containment in separate filesystem calls. A separate process can switch directories between those calls; synchronous execution on A's JavaScript thread does not prevent that interleaving."
+      },
+      {
+        "requirement": "Browsing must not initialize task storage or create artifact directories.",
+        "location": "pi/lib/task-artifacts.ts:7; bin/tasks/files.js:46",
+        "observed": "Artifact discovery calls no mkdir, initialization, migration, or task mutation operation. The storage implementation separately gates directory creation behind init and selects structured storage through format.json. The supplied discovery path does not invoke that initialization path."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1: substantive progress, still open. The supplied implementation blocks the original final-filename symlink substitution with O_NOFOLLOW and descriptor identity comparisons. It does not resolve redirected ancestor containment: the interleaving described in TR-1 still permits an external descriptor to satisfy both pathname checks and supply the displayed heading."
+    ],
+    "authorEvidence": "None supplied beyond the prior finding ledger and snapshot metadata. No author test results or self-check observations were provided or treated as independently verified evidence.",
+    "limits": "Independent static Task re-review of the supplied snapshot. Read all 13 supplied files from their beginnings through every continuation; inspected Git diffs for current-plan.ts and task-artifacts.ts. No tests or mutations were performed. Host handles snapshot hashes and identity verification. Unrelated concurrent panel behavior was outside scope except the Artifacts label. The finding is based on explicit cross-process filesystem interleavings, without a runtime reproduction."
+  },
+  "runId": "5f99ac38-98f4-453c-9442-504c17b3c072",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": "skills/meta/task/SKILL.md",
+      "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "951e829239e61518484632a93fcfb472d42f7b671cb9800c166f9857c15b94ed"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Medium — Artifact title discovery must reject redirected ancestor directories and must not read outside the selected task's artifacts directory. at pi/lib/task-artifacts.ts:19–32. Open a task through /tasks → pages → taskDetail → taskArtifacts while a separate process B can rename and redirect its artifacts directory. After the initial directory validation, B redirects that directory to an external directory before A's first lstatSync. A obtains the external Markdown file's identity. B restores the original directory before A's realpathSync, so check() succeeds. B redirects the directory again before openSync; O_NOFOLLOW only rejects a symlink in the final filename, so A opens the external regular file. During the second check(), B leaves the redirect for lstatSync and restores the original directory before realpathSync. Both sampled identities match the external descriptor, and the path equality checks succeed. → A reads up to 4096 bytes from the external file and can expose its heading as the artifact label. The descriptor identity checks prevent the previously reported final-file replacement but do not establish containment of the opened descriptor under concurrent ancestor replacement.. Bind containment and opening to stable directory handles using a mechanism that rejects ancestor traversal, or otherwise fail closed when descriptor containment cannot be established. Separate pathname lstat and realpath samples cannot establish this invariant against concurrent directory replacement."
+  ],
+  "risks": [],
+  "previous": [
+    "TR-1: substantive progress, still open. The supplied implementation blocks the original final-filename symlink substitution with O_NOFOLLOW and descriptor identity comparisons. It does not resolve redirected ancestor containment: the interleaving described in TR-1 still permits an external descriptor to satisfy both pathname checks and supply the displayed heading."
+  ],
+  "checks": "Only place files already produced by the task in task-local artifacts and evidence directories; do not generate documents or migrate existing files. (skills/meta/task/references/operations.md:11; skills/meta/task-execute/references/artifacts.md:1; skills/meta/agent-migration/references/storage.md:25): The instructions consistently assign reader-facing Markdown to flat artifacts/ and supporting files to evidence/, create directories only when saving files, preserve explicit destinations and historical paths, and prohibit generating files merely to populate directories. The browser discovery implementation performs reads only.\nShow an optional Artifacts task-detail section and reuse existing resource preview/open behavior. (pi/lib/current-plan.ts:72; pi/lib/task-browser.ts:95; pi/lib/proposal-resource.ts:33): Task details discover documents using the loaded task ID and add the section only when discovery returns entries. Existing Results deliverable actions remain intact. Artifacts use Section.resources, whose existing browser handlers support selection, preview, opening, returning from preview, and error notices. No new preview or external application implementation was introduced.\nDiscover only flat, non-hidden Markdown files and tolerate absent or unreadable artifacts. (pi/lib/task-artifacts.ts:7): The task ID is constrained, readdirSync filters non-hidden .md names case-insensitively and sorts them, and regular-file checks exclude directories. Missing directories return an empty list; individual failures skip entries. Title reads are bounded to 4096 bytes and descriptors close in finally, including identity-check failures. Static symlink redirects are rejected. Concurrent ancestor replacement remains the TR-1 counterexample.\nResolve TR-1's title discovery check/open race, including redirected ancestors. (pi/lib/task-artifacts.ts:19–34): O_NOFOLLOW blocks replacement of the final filename with a symlink, O_NONBLOCK avoids blocking on a substituted special file, and fstat identity comparisons reject ordinary replacement with another inode. Counterevidence: ancestor symlinks remain traversable by openSync, and each check() samples identity and containment in separate filesystem calls. A separate process can switch directories between those calls; synchronous execution on A's JavaScript thread does not prevent that interleaving.\nBrowsing must not initialize task storage or create artifact directories. (pi/lib/task-artifacts.ts:7; bin/tasks/files.js:46): Artifact discovery calls no mkdir, initialization, migration, or task mutation operation. The storage implementation separately gates directory creation behind init and selects structured storage through format.json. The supplied discovery path does not invoke that initialization path.",
+  "authorEvidence": "None supplied beyond the prior finding ledger and snapshot metadata. No author test results or self-check observations were provided or treated as independently verified evidence.",
+  "limits": "Independent static Task re-review of the supplied snapshot. Read all 13 supplied files from their beginnings through every continuation; inspected Git diffs for current-plan.ts and task-artifacts.ts. No tests or mutations were performed. Host handles snapshot hashes and identity verification. Unrelated concurrent panel behavior was outside scope except the Artifacts label. The finding is based on explicit cross-process filesystem interleavings, without a runtime reproduction."
+}

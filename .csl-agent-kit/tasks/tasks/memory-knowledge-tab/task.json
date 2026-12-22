@@ -1,0 +1,124 @@
+{
+  "schema": "task/v2",
+  "id": "memory-knowledge-tab",
+  "title": "记忆页浏览知识条目",
+  "version": 12,
+  "updatedAt": "2026-12-17T12:59:29.712Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T12:56:38.168Z",
+  "scope": "项目及用户级有效知识只读浏览",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "记忆子标签浏览全部有效知识与原文"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入分级列表与切换"
+    },
+    {
+      "id": "verify",
+      "description": "核对数量、导航和详情"
+    }
+  ],
+  "startedAt": "2026-12-17T12:56:38.242Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T12:56:38.367Z",
+      "result": "动态与知识视图按K或点击切换，只读查询沿用现有范围谓词。",
+      "finishedAt": "2026-12-17T12:59:28.579Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T12:59:28.700Z",
+      "result": "逐条对照inspect/get，87条ID与全文一致。",
+      "finishedAt": "2026-12-17T12:59:28.833Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 1.10.0模拟点击、键盘、末行87/87用户详情、切换恢复位置及窄屏均通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/core.js",
+      "change": "modified"
+    }
+  ],
+  "summary": "知识子页显示当前项目82条与用户级5条，保留动态默认视图。",
+  "review": {
+    "grade": "R1",
+    "reason": "只读本地展示，复用已有范围解析和谓词，无授权或存储变更，全部记录可直接对照核验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "c7f34760fa5c7783c3da78ac4fb3532bd971c7bf1c9e591af45cb2236aee6746",
+        "git": "ee6b70da0222f554c646598155d45cb1af2d46c9f504f4baff34f598d3b8dd40"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "d64af1cde490f3ff5b7925c2562484cad0a55325017aa0ca4a910bf400698308",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "a26c4b899164cac5208230509c981627ba963f31709bcfcbbcc6e5abbe5abd0e",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "acd9ac132636a4b84bc195fee480d87827e0266db22ec7f22c132b31ba2c8045",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9a6d48be135d1e2e8559be915b13bb8d1de7eb3d0bfdfcf0f76c7da001dd47ad",
+    "snapshot": "snapshot:memory-knowledge-tab:9a6d48be135d1e2e8559be915b13bb8d1de7eb3d0bfdfcf0f76c7da001dd47ad"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "实际87条与分级查询逐项一致，类型、语法及diff检查通过，模拟导航已验证，未跑项目测试。",
+    "at": "2026-12-17T12:59:29.473Z"
+  },
+  "completedAt": "2026-12-17T12:59:29.712Z"
+}

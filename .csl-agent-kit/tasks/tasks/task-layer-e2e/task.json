@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "task-layer-e2e",
+  "title": "任务分层端到端验证",
+  "version": 11,
+  "updatedAt": "2026-12-20T09:50:48.118Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T09:47:19.654Z",
+  "scope": "隔离 Pi 与 CLI 测试和回归报告",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "报告展示配置间的执行等价性及回归结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "regression",
+      "description": "回归套件"
+    },
+    {
+      "id": "host",
+      "description": "宿主端到端验证"
+    }
+  ],
+  "startedAt": "2026-12-20T09:47:19.862Z",
+  "states": {
+    "regression": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:47:35.114Z",
+      "result": "Overlay 12/12；综合检查清单失败，拆跑各套件并记录失败。",
+      "finishedAt": "2026-12-20T09:48:45.099Z"
+    },
+    "host": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:48:45.396Z",
+      "result": "Pi 1.10.0 本地模型桩，三种扩展配置各跑 print 和 PTY，六组通过。",
+      "finishedAt": "2026-12-20T09:50:46.226Z"
+    }
+  },
+  "results": {
+    "t1": "evidence/host.log、tui.log 退出 0，跨进程恢复、工具轨迹、暂停/空闲、重复拒绝与检查点通过。summary.json 记录综合清单失败和 314 通过 11 失败。"
+  },
+  "childVersions": {},
+  "summary": "分层 E2E 六组通过。模型决策用本地脚本模拟，未连接 X。全仓未绿，原重构独立审查仍阻塞。",
+  "review": {
+    "grade": "R0",
+    "reason": "只执行测试并保存任务内证据，无产品或测试源文件改动",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "da4ca09c861d6dc9c1b9dcccbd97f273d23d5cf7feb98a947fe3a04ea1bd38a3",
+    "snapshot": "snapshot:task-layer-e2e:da4ca09c861d6dc9c1b9dcccbd97f273d23d5cf7feb98a947fe3a04ea1bd38a3"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核两组脚本退出码、三种终端工具结果、六套统计与重构十个文件哈希。测试报告包含全部失败和局限。",
+    "at": "2026-12-20T09:50:47.851Z"
+  },
+  "completedAt": "2026-12-20T09:50:48.118Z"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "memory-knowledge-properties",
+  "title": "知识详情展示关键属性",
+  "version": 12,
+  "updatedAt": "2026-12-18T03:57:17.175Z",
+  "status": "completed",
+  "createdAt": "2026-12-18T03:54:37.623Z",
+  "scope": "记忆知识条目只读详情",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "全文不重复，显示实际属性、适用条件与来源"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "按记录结构呈现详情"
+    },
+    {
+      "id": "verify",
+      "description": "核对项目和用户级条目及终端渲染"
+    }
+  ],
+  "startedAt": "2026-12-18T03:54:37.695Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-18T03:54:37.802Z",
+      "result": "按需get读取当前范围详情，展示属性和来源，标题不重复。",
+      "finishedAt": "2026-12-18T03:57:04.076Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-18T03:57:16.273Z",
+      "result": "检查91条详情，Pi模拟项目和用户记录、滚动来源和返回。",
+      "finishedAt": "2026-12-18T03:57:16.383Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 1.10.0模拟74列，tracking正文换行、范围、事实、依据、适用条件及来源(2)可见，返回原位置，用户级标题正确。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "知识详情按需显示属性、时间版本、来源摘录。未跑项目测试或实机窗口操作。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅本地两文件只读格式化，使用已有get范围和原生详情，无权限及存储变化，影响可回退，91条及模拟界面可直接验证。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "742cee2ea51a0f5160f296eb4a4f6161d074906cc7fe958fed6e79cfd43784c6",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "373fb5568a2f558642ac94794029ad2bc30a74e97ad86065ad8dc577b58acda9",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "71e1e732bbebfed1351c4bcbbb6ae0b82c67e46c10020580dc9d449e5eded217",
+    "snapshot": "snapshot:memory-knowledge-properties:71e1e732bbebfed1351c4bcbbb6ae0b82c67e46c10020580dc9d449e5eded217"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "来源标题调整后复核滚动、返回、类型及差异检查通过。",
+    "at": "2026-12-18T03:57:17.016Z"
+  },
+  "completedAt": "2026-12-18T03:57:17.175Z"
+}

@@ -15,14 +15,17 @@ export function duration(start: number, end = Date.now()) {
 	return seconds < 60 ? `${seconds}s` : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
 }
 
+export type TaskRuntime = (id: string) => "running" | "needs reply" | "idle";
 export type TaskRegion = {
+	runtime?: TaskRuntime;
+	animating?: boolean;
 	summary?: TaskSummary;
 	proposals?: { id: string; title: string; status: string }[];
 	taskAt?(x: number, y: number): string | undefined;
 	topicAt?(x: number, y: number): string | undefined;
 	openTask?(id: string, destination?: { section: "Plan" | "Review"; node?: string }): void;
 	openTopic?(key: string): void;
-	render(width: number, showStatusText?: boolean, translate?: (text: string) => string): readonly string[];
+	render(width: number, showStatusText?: boolean, translate?: (text: string) => string, runningIcon?: string): readonly string[];
 };
 type Hit = { key: string; open: () => void };
 
@@ -57,7 +60,7 @@ export class ActivityView {
 		return { handled: true, render: event.type === "click" };
 	}
 
-	render(component: TaskRegion, panel: AgentPanel | undefined, width: number, theme: Theme, empty: boolean, showUsage = true) {
+	render(component: TaskRegion, panel: AgentPanel | undefined, width: number, theme: Theme, empty: boolean, showUsage = true, t = (text: string) => text) {
 		this.hit = this.overAgents = undefined;
 		if (width < 2) return [];
 		const task = component.summary;
@@ -77,11 +80,11 @@ export class ActivityView {
 		const folded = foldable && !this.expanded;
 		const wide = agents.length > 0 && width >= 100 && !empty && !folded;
 		const leftWidth = wide ? Math.floor(width * .36) : width;
-		const left = empty ? [] : task ? taskHeading(task, leftWidth, theme) : [...component.render(leftWidth)];
+		const left = empty ? [] : task ? taskHeading(task, leftWidth, theme) : [...component.render(leftWidth, undefined, t)];
 		const plan = task?.complete ? undefined : task?.plan;
 		const showPlan = !!plan?.length;
 		if (wide && task) {
-			const heading = theme.bold(theme.fg("accent", showPlan ? "Task plan" : "Task"));
+			const heading = theme.bold(theme.fg("accent", t(showPlan ? "Task plan" : "Task")));
 			const title = truncateToWidth(clean(task.title), leftWidth);
 			const progress = theme.fg("muted", task.progress);
 			if (showPlan) left.splice(0, 1, columns(heading, progress, leftWidth), title);
@@ -131,7 +134,7 @@ export class ActivityView {
 		const active = agents.filter(a => !a.queued && a.finished == null).length;
 		const summary = [ [active, "active"], [agents.filter(a => a.queued).length, "queued"],
 			[agents.filter(a => a.status === "completed").length, "done"], [agents.filter(failed).length, "failed"],
-			[agents.filter(a => a.status === "cancelled").length, "cancelled"] ].filter(([n]) => n).map(pair => pair.join(" ")).join(" · ");
+			[agents.filter(a => a.status === "cancelled").length, "cancelled"] ].filter(([n]) => n).map(([n, state]) => `${n} ${t(String(state))}`).join(" · ");
 		const total = `${tokens(agents.reduce((n, a) => n + a.tokens, 0))} tokens`;
 		const range = this.limit ? `${this.offset + 1}–${this.offset + visible.length}/${agents.length} ↕` : `${agents.length}`;
 		const format = (role: string, title: string, status: string, turns: string, usage: string, time: string, tool: string) => {
@@ -140,18 +143,18 @@ export class ActivityView {
 			return `${pad(role, 10)} ${pad(title, w - visibleWidth(tail) - 12)} ${tail}`;
 		};
 		if (!folded) {
-			right.push(columns(theme.bold(theme.fg("accent", "Subagents")), dim(range), w));
-			if (!compact) right.push(dim(format("Role", "Assignment", "Status", "Turns", "Tokens", "Elapsed", "Tool")));
+			right.push(columns(theme.bold(theme.fg("accent", t("Subagents"))), dim(range), w));
+			if (!compact) right.push(dim(format(t("Role"), t("Assignment"), t("Status"), t("Turns"), "Tokens", t("Elapsed"), t("Tool"))));
 			for (const a of visible) {
 				const state = a.status ?? "running";
 				const color = failed(a) ? "error" : state === "needs reply" ? "warning" : state === "completed" ? "success" : a.queued || a.finished != null ? "muted" : "accent";
-				const title = (task && !linked(a) ? "Other · " : "") + (a.title ? clean(a.title) : a.id.slice(0, 8));
+				const title = (task && !linked(a) ? `${t("Other")} · ` : "") + (a.title ? clean(a.title) : a.id.slice(0, 8));
 				const icon = failed(a) ? "✗" : state === "needs reply" ? "?" : state === "completed" ? "✓" : a.queued || a.finished != null ? "○" : "▶";
-				right.push(format(a.role, title, theme.fg(color, `${icon} ${state.replaceAll("_", " ")}`), `${a.turns}${a.limit ? `/${a.limit}` : ""}`, tokens(a.tokens),
+				right.push(format(a.role, title, theme.fg(color, `${icon} ${t(state.replaceAll("_", " "))}`), `${a.turns}${a.limit ? `/${a.limit}` : ""}`, tokens(a.tokens),
 					a.started ? duration(a.started, a.finished) : "—", a.tool ? clean(a.tool) : "—"));
 			}
 		}
-		const stat = `${foldable ? (folded ? "▸ Subagents · " : "▾ ") : ""}${summary}`;
+		const stat = `${foldable ? (folded ? `▸ ${t("Subagents")} · ` : "▾ ") : ""}${summary}`;
 		right.push(dim(compact || !showUsage ? truncateToWidth(stat, w) : columns(stat, total, w)));
 		this.overAgents = (x, y) => x >= startX && y >= startY && y < startY + right.length;
 		this.hit = (x, y) => {

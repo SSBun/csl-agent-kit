@@ -1,0 +1,101 @@
+{
+  "taskId": "task-local-artifacts",
+  "snapshot": "snapshot:task-local-artifacts:ad7db3ea12e9988b8a5c2b7a30f54656d9ee84ad37888be007fe35145baf9aa8",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "ad7db3ea12e9988b8a5c2b7a30f54656d9ee84ad37888be007fe35145baf9aa8",
+  "files": [
+    "docs/guide.md",
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-artifacts.ts",
+    "skills/meta/agent-migration/references/storage.md",
+    "skills/meta/task-execute/references/artifacts.md",
+    "skills/meta/task/references/operations.md"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] Medium — Artifact discovery must not follow redirected task directories or read files outside the selected task’s artifact directory.",
+        "location": "pi/lib/task-artifacts.ts:19–29",
+        "trigger": "Caller A opens task details through pages → taskDetail → taskArtifacts. After A’s check() validates a regular Markdown file at line 23, a separate process B replaces that file with a symlink to an external regular file before A executes openSync(file, 'r') at line 24. These filesystem operations can interleave across processes despite being synchronous in A.",
+        "impact": "openSync follows the replacement symlink, and fstatSync only checks that its target is a regular file. A then reads up to 4096 bytes outside the selected task directory and can expose an external '# …' heading as the artifact label in the task browser. The later resourceAction workspace guard does not protect this initial title read.",
+        "fix": "Bind validation to the file descriptor used for reading. Reject symlink traversal during opening, verify descriptor identity against the validated entry, and account for redirected ancestor directories. Skip entries whose identity or containment cannot be established."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Route files only when task-owned output is otherwise produced; do not incentivize file generation.",
+        "location": "skills/meta/task/references/operations.md:11; skills/meta/task-execute/references/artifacts.md:1",
+        "observed": "Both instructions explicitly condition placement on work already producing a file and prohibit generating documents, summaries or copies merely to populate storage. Reader-facing Markdown goes directly into artifacts, while supporting files go into evidence."
+      },
+      {
+        "requirement": "Preserve explicit destinations, existing project documents, dedicated archives, legacy files and runtime records.",
+        "location": "skills/meta/task-execute/references/artifacts.md:7; skills/meta/task/references/operations.md:13; skills/meta/agent-migration/references/storage.md:23",
+        "observed": "The instructions preserve these exceptions explicitly. The storage table identifies historical paths as preserved in place. The new taskArtifacts implementation performs reads only and contains no relocation, directory creation or record mutation."
+      },
+      {
+        "requirement": "Provide an optional Artifacts section through the existing browser.",
+        "location": "pi/lib/current-plan.ts:72; pi/lib/task-browser.ts:95; pi/lib/task-browser.ts:297; pi/lib/task-browser.ts:364",
+        "observed": "Task details add the section only when discovery returns documents. The section supplies existing ResourceAction resources; existing browser handlers implement selection, Enter preview, open and return navigation. Results deliverable actions remain intact. Preview and open failures produce notices without replacing the underlying task view."
+      },
+      {
+        "requirement": "Limit discovery to the selected task’s flat, non-hidden Markdown files and handle missing or unreadable entries.",
+        "location": "pi/lib/task-artifacts.ts:7",
+        "observed": "The task ID guard rejects path syntax, discovery uses the documented task-local directory, and listing filters hidden names and non-.md names without recursion. Missing directories return an empty list; individual entry errors are caught; opened descriptors close in finally. Static symlinks and directory redirections are rejected by realpath comparisons. Counterevidence: validation and opening are separate operations, permitting the cross-process replacement described in TR-1."
+      },
+      {
+        "requirement": "Reuse existing preview and external-open safety checks.",
+        "location": "pi/lib/proposal-resource.ts:12; pi/lib/proposal-resource.ts:20; pi/lib/proposal-resource.ts:58; pi/lib/task-artifacts.ts:32",
+        "observed": "Artifact actions delegate to resourceAction, whose preview resolves workspace containment, bounds preview bytes and checks regular files. External opening rejects executable modes and listed executable extensions before invoking the platform opener with an argument array. These checks occur after discovery and therefore do not prevent TR-1’s title read."
+      },
+      {
+        "requirement": "Keep unrelated panel changes outside review scope except the Artifacts label.",
+        "location": "pi/lib/panel-text.ts:38; docs/guide.md:61",
+        "observed": "The complete panel-text snapshot was read; substantive review was limited to the Artifacts translation. The guide describes the same optional section, flat Markdown filtering, existing browser controls and placement exceptions implemented or instructed by the other snapshot files."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied. No author self-check results or test claims were used as evidence.",
+    "limits": "Read-only static review of all seven review.files from their beginnings through every continuation, plus the supplied browser, resource, task-detail, task-skill, overlay entry point and storage-opening code needed for tracing. Inspected available diffs for the placement instructions, guide and current-plan integration; task-artifacts.ts is untracked. Snapshot identity and hashing remain host-owned as requested. No tests, file generation, mutations or task-state changes were performed. The concurrency finding is established by filesystem operation ordering, without a runtime reproduction."
+  },
+  "runId": "b36599aa-e09b-44fe-a198-689427a31ec7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "951e829239e61518484632a93fcfb472d42f7b671cb9800c166f9857c15b94ed"
+    },
+    {
+      "file": "skills/meta/task/SKILL.md",
+      "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] Medium — Artifact discovery must not follow redirected task directories or read files outside the selected task’s artifact directory. at pi/lib/task-artifacts.ts:19–29. Caller A opens task details through pages → taskDetail → taskArtifacts. After A’s check() validates a regular Markdown file at line 23, a separate process B replaces that file with a symlink to an external regular file before A executes openSync(file, 'r') at line 24. These filesystem operations can interleave across processes despite being synchronous in A. → openSync follows the replacement symlink, and fstatSync only checks that its target is a regular file. A then reads up to 4096 bytes outside the selected task directory and can expose an external '# …' heading as the artifact label in the task browser. The later resourceAction workspace guard does not protect this initial title read.. Bind validation to the file descriptor used for reading. Reject symlink traversal during opening, verify descriptor identity against the validated entry, and account for redirected ancestor directories. Skip entries whose identity or containment cannot be established."
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Route files only when task-owned output is otherwise produced; do not incentivize file generation. (skills/meta/task/references/operations.md:11; skills/meta/task-execute/references/artifacts.md:1): Both instructions explicitly condition placement on work already producing a file and prohibit generating documents, summaries or copies merely to populate storage. Reader-facing Markdown goes directly into artifacts, while supporting files go into evidence.\nPreserve explicit destinations, existing project documents, dedicated archives, legacy files and runtime records. (skills/meta/task-execute/references/artifacts.md:7; skills/meta/task/references/operations.md:13; skills/meta/agent-migration/references/storage.md:23): The instructions preserve these exceptions explicitly. The storage table identifies historical paths as preserved in place. The new taskArtifacts implementation performs reads only and contains no relocation, directory creation or record mutation.\nProvide an optional Artifacts section through the existing browser. (pi/lib/current-plan.ts:72; pi/lib/task-browser.ts:95; pi/lib/task-browser.ts:297; pi/lib/task-browser.ts:364): Task details add the section only when discovery returns documents. The section supplies existing ResourceAction resources; existing browser handlers implement selection, Enter preview, open and return navigation. Results deliverable actions remain intact. Preview and open failures produce notices without replacing the underlying task view.\nLimit discovery to the selected task’s flat, non-hidden Markdown files and handle missing or unreadable entries. (pi/lib/task-artifacts.ts:7): The task ID guard rejects path syntax, discovery uses the documented task-local directory, and listing filters hidden names and non-.md names without recursion. Missing directories return an empty list; individual entry errors are caught; opened descriptors close in finally. Static symlinks and directory redirections are rejected by realpath comparisons. Counterevidence: validation and opening are separate operations, permitting the cross-process replacement described in TR-1.\nReuse existing preview and external-open safety checks. (pi/lib/proposal-resource.ts:12; pi/lib/proposal-resource.ts:20; pi/lib/proposal-resource.ts:58; pi/lib/task-artifacts.ts:32): Artifact actions delegate to resourceAction, whose preview resolves workspace containment, bounds preview bytes and checks regular files. External opening rejects executable modes and listed executable extensions before invoking the platform opener with an argument array. These checks occur after discovery and therefore do not prevent TR-1’s title read.\nKeep unrelated panel changes outside review scope except the Artifacts label. (pi/lib/panel-text.ts:38; docs/guide.md:61): The complete panel-text snapshot was read; substantive review was limited to the Artifacts translation. The guide describes the same optional section, flat Markdown filtering, existing browser controls and placement exceptions implemented or instructed by the other snapshot files.",
+  "authorEvidence": "None supplied. No author self-check results or test claims were used as evidence.",
+  "limits": "Read-only static review of all seven review.files from their beginnings through every continuation, plus the supplied browser, resource, task-detail, task-skill, overlay entry point and storage-opening code needed for tracing. Inspected available diffs for the placement instructions, guide and current-plan integration; task-artifacts.ts is untracked. Snapshot identity and hashing remain host-owned as requested. No tests, file generation, mutations or task-state changes were performed. The concurrency finding is established by filesystem operation ordering, without a runtime reproduction."
+}

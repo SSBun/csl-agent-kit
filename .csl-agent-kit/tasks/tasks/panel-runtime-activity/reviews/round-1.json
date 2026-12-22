@@ -1,0 +1,77 @@
+{
+  "taskId": "panel-runtime-activity",
+  "snapshot": "snapshot:panel-runtime-activity:e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69",
+  "files": [
+    "pi/extensions/csl-panel.ts",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/agent-activity.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-status.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "同会话、同任务的子代理在主代理空闲时维持活动；等待、结束及其他任务不得误触发。",
+        "location": "pi/extensions/csl-task-overlay.ts:60-83,127-155,227-235；pi/extensions/csl-subagent.ts:66-82；pi/extensions/csl-panel.ts:153-189",
+        "observed": "发布接口携带 session、运行 ID、可选 taskId、queued、status 和 finished。消费者先校验会话，再排除已结束和排队记录；running、slow、stalled 映射为 running，needs reply 单独保留。agent_end 仅清除 mainRunning，runtime 仍读取子代理状态。反例检查：其他会话事件被拒绝，其他任务的显式 taskId 不会使焦点任务运行，结束后的完整事件快照会移除原活动状态；等待回复不会进入 running 分支。同任务存在运行中和等待回复的多个代理时，running 优先，且不受数组顺序影响。"
+      },
+      {
+        "requirement": "TR-1：恢复提示进入有编号及无编号的用户消息，同时不授权自动恢复。",
+        "location": "pi/extensions/csl-task-overlay.ts:239-268；pi/lib/task-status.ts:24-25",
+        "observed": "before_agent_start 对用户消息先独立生成 resume 提示，再处理编号引用；只有 refs 和 resolved 同时为空才提前返回。无编号消息可携带恢复提示，有编号消息的 content 同时包含恢复提示和引用解析。提示要求先核对已验证结果与检查点，并明确不授权恢复。反例检查：同任务显式运行或通过当前修订执行记录关联的代理仍存在时，workerState 阻止生成提示；非用户消息直接返回。提示仅覆盖活动任务中无子任务关联的 active 或 ready 节点。"
+      },
+      {
+        "requirement": "TR-2：非焦点可见任务通过执行记录关联运行状态。",
+        "location": "pi/extensions/csl-task-overlay.ts:60-68,142-155,172-178；pi/lib/current-plan.ts:19-20",
+        "observed": "缺少 taskId 的代理按 run:<运行ID> 存储；refresh 在出现此类记录时，对所有可见活动任务读取执行记录，并非仅检查焦点任务。workerState 要求 executionId 匹配且 planRevision 等于任务当前修订，结果由列表 runtime 消费。反例检查：非焦点但处于 rows 中的活动任务包含在 ids 集合；旧修订的同一执行关联被跳过。关联记录读取失败时不猜测运行状态，仍保留显式 taskId 的查询路径。"
+      },
+      {
+        "requirement": "运行状态变化保留持久进度、检查点及计划状态。",
+        "location": "pi/lib/current-plan.ts:52-101；pi/lib/task-status.ts:8-37；pi/extensions/csl-task-overlay.ts:163",
+        "observed": "summary 从持久任务计算节点状态、步骤数量、检查点摘要及收尾步骤；runtime 仅传给渲染器，未写回任务记录。taskStatus 使用运行态替换活动图标和可选状态文字，继续渲染 quantity、interim 和全部计划步骤。反例检查：主代理结束、子代理等待或运行态变为空闲均不会删除持久数量及检查点；空闲活动节点额外展示继续前核对进度的提示。"
+      },
+      {
+        "requirement": "初始化、重复事件、错误及清理路径不会破坏运行态消费与恢复。",
+        "location": "pi/extensions/csl-task-overlay.ts:81-83,186-208,219-238；pi/extensions/csl-panel.ts:212-239,246-269；pi/extensions/csl-subagent.ts:121-157",
+        "observed": "session_start 清除主代理运行标记和 workers，再恢复焦点及编号；重复且等价的工作状态快照不重复刷新。任务关联读取失败被局部捕获，refresh 的 busy 错误保留已有面板，其他错误发布可见警告。面板动画在重建时按活动代理或任务状态启停，shutdown 清理计时器、订阅及组件。恢复发布接口仅展示 preview 中已结束的记录，未把存档运行重新当作活动执行。反例检查：取消或失败记录只要带 finished 即被任务活动聚合排除；计时器刷新只重读状态，不会恢复执行或修改进度。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：按用户点名的复核项检查，当前快照中的有编号和无编号用户消息均可携带恢复提示，相关路径已覆盖。所供 ledger.entries 为空，未提供历史缺陷原文，不能对未提供的历史范围作进一步结案判断。",
+      "TR-2：按用户点名的复核项检查，当前快照已遍历非焦点可见活动任务的当前修订执行记录，相关路径已覆盖。所供 ledger.entries 为空，未将该编号重新分配给新发现。"
+    ],
+    "authorEvidence": "未提供独立作者自检、测试结果或历史审查证据。本报告依据实际文件内容及读取到的 csl-task-overlay.ts、task-status.ts 工作区 Git diff，不继承作者验证结论。",
+    "limits": "实际模式为单次只读静态审查；Findings: none。已从头完整读取用户列出的八个文件并跟随全部读取续页。审查边界从既有 AGENT_PANEL_EVENT 发布接口及主代理事件回调开始，覆盖到面板与活动视图渲染；不包含上游调度实现。未运行测试、修改文件或改变任务状态。快照标识采用所供 snapshot:panel-runtime-activity:e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69，工具未提供该聚合指纹的独立重算能力；未观察到明确漂移证据。结论限于所读取内容及静态可追踪路径，不构成完成授权。"
+  },
+  "runId": "2e5bb833-554a-4cb8-a896-3348346b10d7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "bc59a2407a675949d8343e498203653fbb3cdd38f4f3c775d7c2ac502b844940"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "699cabaa42951d23e45087e0ebd18f49f15567295e49d9aa7be38327f9ad39d8"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：按用户点名的复核项检查，当前快照中的有编号和无编号用户消息均可携带恢复提示，相关路径已覆盖。所供 ledger.entries 为空，未提供历史缺陷原文，不能对未提供的历史范围作进一步结案判断。",
+    "TR-2：按用户点名的复核项检查，当前快照已遍历非焦点可见活动任务的当前修订执行记录，相关路径已覆盖。所供 ledger.entries 为空，未将该编号重新分配给新发现。"
+  ],
+  "checks": "同会话、同任务的子代理在主代理空闲时维持活动；等待、结束及其他任务不得误触发。 (pi/extensions/csl-task-overlay.ts:60-83,127-155,227-235；pi/extensions/csl-subagent.ts:66-82；pi/extensions/csl-panel.ts:153-189): 发布接口携带 session、运行 ID、可选 taskId、queued、status 和 finished。消费者先校验会话，再排除已结束和排队记录；running、slow、stalled 映射为 running，needs reply 单独保留。agent_end 仅清除 mainRunning，runtime 仍读取子代理状态。反例检查：其他会话事件被拒绝，其他任务的显式 taskId 不会使焦点任务运行，结束后的完整事件快照会移除原活动状态；等待回复不会进入 running 分支。同任务存在运行中和等待回复的多个代理时，running 优先，且不受数组顺序影响。\nTR-1：恢复提示进入有编号及无编号的用户消息，同时不授权自动恢复。 (pi/extensions/csl-task-overlay.ts:239-268；pi/lib/task-status.ts:24-25): before_agent_start 对用户消息先独立生成 resume 提示，再处理编号引用；只有 refs 和 resolved 同时为空才提前返回。无编号消息可携带恢复提示，有编号消息的 content 同时包含恢复提示和引用解析。提示要求先核对已验证结果与检查点，并明确不授权恢复。反例检查：同任务显式运行或通过当前修订执行记录关联的代理仍存在时，workerState 阻止生成提示；非用户消息直接返回。提示仅覆盖活动任务中无子任务关联的 active 或 ready 节点。\nTR-2：非焦点可见任务通过执行记录关联运行状态。 (pi/extensions/csl-task-overlay.ts:60-68,142-155,172-178；pi/lib/current-plan.ts:19-20): 缺少 taskId 的代理按 run:<运行ID> 存储；refresh 在出现此类记录时，对所有可见活动任务读取执行记录，并非仅检查焦点任务。workerState 要求 executionId 匹配且 planRevision 等于任务当前修订，结果由列表 runtime 消费。反例检查：非焦点但处于 rows 中的活动任务包含在 ids 集合；旧修订的同一执行关联被跳过。关联记录读取失败时不猜测运行状态，仍保留显式 taskId 的查询路径。\n运行状态变化保留持久进度、检查点及计划状态。 (pi/lib/current-plan.ts:52-101；pi/lib/task-status.ts:8-37；pi/extensions/csl-task-overlay.ts:163): summary 从持久任务计算节点状态、步骤数量、检查点摘要及收尾步骤；runtime 仅传给渲染器，未写回任务记录。taskStatus 使用运行态替换活动图标和可选状态文字，继续渲染 quantity、interim 和全部计划步骤。反例检查：主代理结束、子代理等待或运行态变为空闲均不会删除持久数量及检查点；空闲活动节点额外展示继续前核对进度的提示。\n初始化、重复事件、错误及清理路径不会破坏运行态消费与恢复。 (pi/extensions/csl-task-overlay.ts:81-83,186-208,219-238；pi/extensions/csl-panel.ts:212-239,246-269；pi/extensions/csl-subagent.ts:121-157): session_start 清除主代理运行标记和 workers，再恢复焦点及编号；重复且等价的工作状态快照不重复刷新。任务关联读取失败被局部捕获，refresh 的 busy 错误保留已有面板，其他错误发布可见警告。面板动画在重建时按活动代理或任务状态启停，shutdown 清理计时器、订阅及组件。恢复发布接口仅展示 preview 中已结束的记录，未把存档运行重新当作活动执行。反例检查：取消或失败记录只要带 finished 即被任务活动聚合排除；计时器刷新只重读状态，不会恢复执行或修改进度。",
+  "authorEvidence": "未提供独立作者自检、测试结果或历史审查证据。本报告依据实际文件内容及读取到的 csl-task-overlay.ts、task-status.ts 工作区 Git diff，不继承作者验证结论。",
+  "limits": "实际模式为单次只读静态审查；Findings: none。已从头完整读取用户列出的八个文件并跟随全部读取续页。审查边界从既有 AGENT_PANEL_EVENT 发布接口及主代理事件回调开始，覆盖到面板与活动视图渲染；不包含上游调度实现。未运行测试、修改文件或改变任务状态。快照标识采用所供 snapshot:panel-runtime-activity:e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69，工具未提供该聚合指纹的独立重算能力；未观察到明确漂移证据。结论限于所读取内容及静态可追踪路径，不构成完成授权。"
+}

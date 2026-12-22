@@ -518,6 +518,16 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
   } finally { store.close(); }
 }
 
+// One scoped read per list, without fetching evidence or revision history.
+function listActiveMemories(workspace, user = false) {
+  const store = openStore({readOnly:true});
+  try {
+    const scope = resolveScope(user ? {scope:{kind:'user'}} : {}, workspace, store, true);
+    return store.query(`SELECT id,content FROM memories WHERE (${predicate(scope)})
+      AND status='active' ORDER BY id DESC;`);
+  } finally { store.close(); }
+}
+
 // Explicit corrections may address an expired or flagged active record.
 function reviewTarget(workspace, requested, targetId) {
   const store = openStore({readOnly:true});
@@ -534,4 +544,4 @@ function reviewTarget(workspace, requested, targetId) {
   } finally { store.close(); }
 }
 
-module.exports = { runMemory, reviewTarget };
+module.exports = { runMemory, listActiveMemories, reviewTarget };

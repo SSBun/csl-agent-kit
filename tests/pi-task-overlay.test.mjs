@@ -1,682 +1,264 @@
-import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import os from "node:os";
-import path from "node:path";
-import test from "node:test";
-import { pathToFileURL } from "node:url";
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { visibleWidth, setCapabilities, resetCapabilitiesCache } from '@earendil-works/pi-tui';
+import session from '../pi/extensions/csl-task-session.ts';
+import overlay from '../pi/extensions/csl-task-overlay.ts';
+import { store } from '../pi/lib/task-store.ts';
+import { PANEL_SECTION_EVENT } from '../pi/lib/panel.ts';
 
-import { resetCapabilitiesCache, setCapabilities, visibleWidth } from "@earendil-works/pi-tui";
-
-const require = createRequire(import.meta.url);
-const topics = require("../skills/meta/task-core-lib/shared/lib/topic-core.js");
-const taskCore = require("../skills/meta/task-core-lib/shared/lib/task-core.js");
-import cslTaskOverlay from "../pi/extensions/csl-task-overlay.ts";
-
-test("panel and session focus follow an explicit Task root cutover", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-panel-cutover-"));
-  const migration = require("../skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js");
-  mkdirSync(path.join(cwd, ".csl-agent-kit/migrations"), { recursive: true });
-  taskCore.createTask(cwd, { id: "sample", title: "Migration task", kind: "task", targets: ["T1: Preserve focus"] });
-  const { handlers, tools, entries } = installFakeExtension();
-  let widget;
-  const ctx = { cwd, hasUI: true, mode: "tui", sessionManager: { getBranch: () => entries }, ui: {
-    setWidget(_key, value) { widget = typeof value === "function" ? value({ requestRender() {} }, { bold: s => s, fg: (_c, s) => s }) : undefined; },
-    notify() {},
-  } };
-  setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-  try {
-    await handlers.get("session_start")({}, ctx);
-    await tools.get("task_focus").execute("focus", { taskId: "sample" }, undefined, undefined, ctx);
-    migration.prepare(cwd, "cutover"); migration.apply(cwd, "cutover");
-    await handlers.get("session_tree")({}, ctx);
-    const rendered = widget.render(200).join("\n");
-    assert.match(rendered, /This Session/);
-    assert.match(rendered, /0\/1/);
-    assert.ok(rendered.includes(".csl-agent-kit/tasks/tasks/sample.md"));
-    await tools.get("task_focus").execute("focus-again", { taskId: "sample" }, undefined, undefined, ctx);
-  } finally {
-    await handlers.get("session_shutdown")?.({}, ctx);
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
-});
-
-test("storage drift cannot escape widget rendering or timer refresh", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-panel-errors-"));
-  const originalSetInterval = globalThis.setInterval;
-  const originalClearInterval = globalThis.clearInterval;
-  let tick;
-  globalThis.setInterval = (callback) => {
-    tick = callback;
-    return { unref() {} };
-  };
-  globalThis.clearInterval = () => {};
-  let widget;
-  const ctx = { cwd, hasUI: true, mode: "tui", sessionManager: { getBranch: () => [] }, ui: {
-    setWidget(_key, value) {
-      widget = typeof value === "function"
-        ? value({ requestRender() {} }, { bold: s => s, fg: (_c, s) => s }) : value;
-    },
-    notify() {},
-  } };
-  const { handlers } = installFakeExtension();
-  const storage = require("../skills/meta/task-core-lib/shared/lib/task-storage.js");
-  const originalLayout = storage.layout;
-  setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-  try {
-    topics.createTopic(cwd, "demo", "Visible topic", { scope: "Shared", spec: "FR-1: Example", decisions: "None", dependencies: [] });
-    await handlers.get("session_start")({}, ctx);
-    assert.match(widget.render(120).join("\n"), /Visible topic/);
-    mkdirSync(path.join(cwd, ".csl-agent-kit/tasks"), { recursive: true });
-    for (const width of [0, 1, 2, 8, 40, 120, 240]) {
-      const lines = widget.render(width);
-      assert.ok(lines.every(line => visibleWidth(line) <= width));
-      if (width === 240) assert.match(lines.join("\n"), /Task panel unavailable:.*completed storage migration/);
-    }
-    assert.throws(() => storage.layout(cwd), /completed storage migration/);
-    assert.doesNotThrow(() => tick());
-    assert.match(widget.join("\n"), /Task panel unavailable/);
-    rmSync(path.join(cwd, ".csl-agent-kit/tasks"), { recursive: true });
-    tick();
-    assert.match(widget.render(120).join("\n"), /Visible topic/);
-    let calls = 0;
-    storage.layout = (workspace) => {
-      if (++calls === 2) throw new Error("late refresh failure\n\x1b[31m");
-      return originalLayout(workspace);
-    };
-    assert.doesNotThrow(() => tick());
-    assert.match(widget.join("\n"), /late refresh failure/);
-    assert.doesNotMatch(widget.join(""), /[\x00-\x1f\x7f-\x9f]/);
-    storage.layout = originalLayout;
-    tick();
-    assert.match(widget.render(120).join("\n"), /Visible topic/);
-  } finally {
-    storage.layout = originalLayout;
-    await handlers.get("session_shutdown")?.({}, ctx);
-    globalThis.setInterval = originalSetInterval;
-    globalThis.clearInterval = originalClearInterval;
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
-});
-
-function installFakeExtension() {
-  const handlers = new Map();
-  const commands = new Map();
-  const tools = new Map();
-  const entries = [];
-  let currentContext;
+const entry = taskId => ({ type: 'custom', customType: 'csl-task-focus', data: { taskId } });
+function fixture(t, mode = 'tui', display = 'on') {
+  const cwd = mkdtempSync(join(tmpdir(), 'csl task panel-'));
+  const call = (...args) => store(cwd, ...args);
+  const { root } = call('init');
+  const handlers = new Map(), commands = new Map(), tools = new Map(), entries = [], sections = [], messages = [];
+  const ctx = { cwd, hasUI: mode !== 'print', mode, sessionManager: { getBranch: () => entries, getSessionId: () => 'session' }, ui: { notify: message => messages.push(message) } };
   const listeners = new Map();
-  cslTaskOverlay({
-    events: {
-      on(name, listener) {
-        if (!listeners.has(name)) listeners.set(name, new Set());
-        listeners.get(name).add(listener);
-        return () => listeners.get(name)?.delete(listener);
-      },
-      emit(name, data) {
-        // This harness checks the Task section. The SDK smoke covers composition.
-        if (name === "csl:panel:section" && data.id === "tasks") currentContext?.ui.setWidget("csl-panel", data.content);
-        for (const listener of listeners.get(name) || []) listener(data);
-      },
-    },
+  const api = {
+    events: { on(name, handler) { listeners.set(name, handler); return () => listeners.delete(name); }, emit(name, data) {
+      listeners.get(name)?.(data);
+      if (name === PANEL_SECTION_EVENT && display === 'broken') throw Error('Panel unavailable');
+      if (name === PANEL_SECTION_EVENT && data.id === 'tasks' && display !== 'hidden') sections.push(data.content);
+    } },
     on(name, handler) {
-      handlers.set(name, (event, ctx) => { currentContext = ctx; return handler(event, ctx); });
+      if (!handlers.has(name)) handlers.set(name, []);
+      handlers.get(name).push(handler);
     },
-    registerCommand(name, command) {
-      commands.set(name, command);
-    },
-    registerTool(tool) {
-      tools.set(tool.name, tool);
-    },
-    appendEntry(customType, data) {
-      entries.push({ type: "custom", customType, data });
-    },
-  });
-  return { handlers, commands, tools, entries };
+    registerTool: tool => tools.set(tool.name, tool),
+    registerCommand: (key, command) => commands.set(key, command),
+    appendEntry: (customType, data) => entries.push({ type: 'custom', customType, data }),
+  };
+  if (display !== 'absent') overlay(api);
+  session(api);
+  const fire = (name, event = {}) => {
+    const results = handlers.get(name).map(handler => handler(event, ctx));
+    return name === 'before_agent_start' ? results.find(Boolean) : Promise.all(results);
+  };
+  const focus = (args = {}) => tools.get('task_focus').execute('id', args, undefined, undefined, ctx);
+  const command = (name, args) => commands.get(name).handler(args, ctx);
+  const region = () => sections.at(-1)({}, { bold: s => s, fg: (_, s) => s });
+  const create = (id, extra = {}) => call('create', 'task', id, { title: `Task ${id}`, scope: 'panel', targets: [{ id: 'one', description: 'Inspect' }], steps: [], ...extra });
+  t.after(async () => { await fire('session_shutdown'); resetCapabilitiesCache(); rmSync(cwd, { recursive: true, force: true }); });
+  return { cwd, root, call, create, entries, sections, messages, fire, focus, command, region };
 }
 
-test("topics stay horizontal, capped at five, with the bound topic first and highlighted", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl 主题 panel-"));
-  const { handlers, tools, commands } = installFakeExtension();
-  let widget;
-  const ctx = {
-    cwd, hasUI: true, mode: "tui",
-    sessionManager: { getBranch: () => [] },
-    ui: {
-      setWidget(_key, content) {
-        widget = typeof content === "function" ? content({ requestRender() {} }, {
-          fg(token, text) { assert.equal(token, "accent"); return `\x1b[36m${text}\x1b[39m`; },
-          bold(text) { return `\x1b[1m${text}\x1b[22m`; },
-        }) : undefined;
-      },
-      notify() {},
-    },
-  };
-  setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-  try {
-    const spec = { scope: "Shared", spec: "FR-1: Example", decisions: "None", dependencies: [] };
-    for (let i = 0; i < 7; i++) {
-      topics.createTopic(cwd, `topic-${i}`, `主题 ${i}`, spec);
+test('task presentation has no execution hooks and session imports no display modules', () => {
+  const source = name => readFileSync(new URL(`../pi/${name}.ts`, import.meta.url), 'utf8');
+  for (const name of ['extensions/csl-task-overlay', 'lib/task-renderer', 'lib/task-interaction', 'lib/task-projection']) {
+    assert.doesNotMatch(source(name), /before_agent_start|registerTool|appendEntry|sendUserMessage|sendMessage|task-store|bin\/tasks|csl-task-session/, name);
+  }
+  for (const name of ['extensions/csl-task-session', 'lib/task-references', 'lib/task-focus']) {
+    assert.doesNotMatch(source(name), /task-(overlay|projection|interaction|renderer)|pi-tui|hasUI|PANEL_|current-plan|authorize resumption/, name);
+  }
+});
+
+test('session semantics survive optional and faulty presentation', async t => {
+  for (const [mode, display] of [['tui', 'on'], ['tui', 'hidden'], ['tui', 'absent'], ['print', 'on'], ['tui', 'broken']]) {
+    const f = fixture(t, mode, display);
+    f.create('sample', { steps: [{ id: 'step', description: 'Inspect' }] });
+    f.call('start', 'task', 'sample', { expected: 1 });
+    await f.fire('session_start');
+    await f.focus({ taskId: 'sample' });
+    const prompt = text => f.fire('before_agent_start', { messageType: 'user', prompt: text });
+    assert.equal(prompt('我现在明确授权你继续进行任务'), undefined);
+    assert.equal(prompt('T1').message.content, 'T1: task sample (in_progress)');
+    if (display === 'on' && mode === 'tui') {
+      assert.match(f.region().render(100)[1], /◌ T1/);
+      assert.deepEqual(f.sections.at(-1)({}, { fg() { throw Error('theme'); } }).render(100), []);
     }
-    const archived = topics.createTopic(cwd, "archived", "Archived excluded", spec);
-    topics.setState(cwd, archived.id, "Archived", archived.version);
-    const task = taskCore.createTask(cwd, { id: "demo", title: "当前任务", kind: "task", targets: ["T1: Example"] });
-    topics.association(cwd, "demo", "self:topic-0", {
-      expectedTask: topics.hash(task.text), expectedTopic: topics.readTopic(cwd, "topic-0").version,
-      mode: "implementation", applies: "FR-1", purpose: "Example",
-    });
-    const taskFile = path.join(cwd, "tasks/tasks/demo.md");
-    writeFileSync(taskFile, `${readFileSync(taskFile, "utf8")}\n## Plan\n\n- Next action: Check the shared contract\n`);
-    const before = readFileSync(taskFile, "utf8");
-    const topicBefore = readFileSync(topics.readTopic(cwd, "topic-0").file, "utf8");
-    await handlers.get("session_start")({}, ctx);
-    await tools.get("task_focus").execute("focus", { taskId: "demo" }, undefined, undefined, ctx);
-    const rendered = widget.render(120);
-    assert.match(rendered[0], /This Session.*📁 Topics/);
-    assert.ok(rendered[0].includes(`\x1b]8;;${pathToFileURL(path.join(cwd, "tasks/topics.md")).href}\x1b\\📁 Topics\x1b]8;;\x1b\\`));
-    assert.ok(rendered.every(line => !line.includes("│")));
-    const text = rendered.join("\n");
-    assert.doesNotMatch(text, /Next action: Check the shared contract/);
-    assert.equal((text.match(/主题 \d/g) ?? []).length, 5);
-    assert.match(rendered[1], /├─ \x1b\[1m\x1b\[36m/);
-    assert.ok(!text.includes("\x1b[7m"));
-    assert.match(rendered[1], /主题 0/);
-    assert.ok(text.includes(pathToFileURL(topics.readTopic(cwd, "topic-0").file).href));
-    assert.ok(!text.includes(archived.title));
-    for (const width of [0, 1, 2, 3, 8, 20, 40, 80, 120]) {
-      const lines = widget.render(width);
-      assert.ok(lines.every(line => visibleWidth(line) <= width), `overflow at ${width}`);
-      assert.ok(lines.every(line => !line.includes("│")), `divider at ${width}`);
-      if (width >= 40) assert.match(lines[0], /This Session.*Topics/, `stacked at ${width}`);
-    }
-    assert.equal(readFileSync(taskFile, "utf8"), before);
-    assert.equal(readFileSync(topics.readTopic(cwd, "topic-0").file, "utf8"), topicBefore);
-    await commands.get("task-focus").handler("clear", ctx);
-    assert.ok(!widget.render(120).join("\n").includes("\x1b[1m"));
-  } finally {
-    await handlers.get("session_shutdown")({}, ctx);
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
+    f.call('pause', 'task', 'sample', { expected: 2, reason: 'Requested' });
+    await f.fire('session_tree');
+    const paused = f.call('record', 'task', 'sample');
+    assert.equal(prompt('continue T1').message.content, 'T1: task sample (paused)');
+    assert.equal((await f.focus({ taskNumber: 1 })).details.taskId, 'sample');
+    assert.deepEqual(f.call('record', 'task', 'sample'), paused);
+    f.call('start', 'task', 'sample', { expected: 3 });
+    assert.equal(prompt('task #1').message.content, 'T1: task sample (in_progress)');
+    assert.deepEqual(f.entries, [entry('sample')]);
   }
 });
 
-test("task navigation stays compact and leaves recorded recovery details unchanged", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-task-recovery-"));
-  const { handlers, tools, commands } = installFakeExtension();
-  let widget;
-  const messages = [];
-  const ctx = {
-    cwd, hasUI: true, mode: "tui", sessionManager: { getBranch: () => [] },
-    ui: {
-      setWidget(_key, content) { widget = typeof content === "function" ? content({ requestRender() {} }) : undefined; },
-      notify(message) { messages.push(message); },
-    },
-  };
-  setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-  try {
-    mkdirSync(path.join(cwd, "tasks/tasks"), { recursive: true });
-    const records = [
-      ["demo", "进行中", "- Current artifacts: draft.md\n- Next action: Compare draft\n- Required input: Owner\x1b[31m examples\n"],
-      ["blocked", "Blocked", "- Next action: Retry later\n\n## Block\n\n- Reason: Missing examples\n- Unblock when: Examples supplied\n"],
-      ["cancelled", "Cancelled", "- Next action: Resume with owner\n"],
-      ["done", "Completed", "- Next action: Completed hint must hide\n"],
-      ["aborted", "Aborted", "- Next action: Aborted hint must hide\n"],
-    ];
-    const indexFile = path.join(cwd, "tasks/tasks.md");
-    const index = `# Tasks\n\n${records.map(([id, status]) => `- [${id}](tasks/${id}.md) — ${status}`).join("\n")}\n- [Linked](tasks/linked.md) — Pending\n- [Outside](../outside.md) — Pending\n`;
-    writeFileSync(indexFile, index);
-    for (const [id, , notes] of records) writeFileSync(path.join(cwd, `tasks/tasks/${id}.md`), `# ${id}\n\n## Plan\n\n${notes}`);
-    writeFileSync(path.join(cwd, "outside.md"), "# Outside\n\n## Plan\n\n- Next action: Private outside hint\n");
-    symlinkSync(path.join(cwd, "outside.md"), path.join(cwd, "tasks/tasks/linked.md"));
-    const taskFile = path.join(cwd, "tasks/tasks/demo.md"), before = readFileSync(taskFile, "utf8");
-    await handlers.get("session_start")({}, ctx);
-    let output = widget.render(200).join("\n");
-    assert.doesNotMatch(output, /↳|Current artifacts|Next action|Required input|Block reason|Unblock when|hint must hide|Private outside hint/);
-    await tools.get("task_focus").execute("focus", { taskId: "demo" }, undefined, undefined, ctx);
-    output = widget.render(200).join("\n");
-    assert.match(output, /This Session/);
-    assert.match(output, /└─ 🔄 demo/);
-    assert.doesNotMatch(output, /↳|Current artifacts|Next action|Required input|Block reason|Unblock when|Missing examples|Examples supplied|Resume with owner|\x1b/);
-    assert.doesNotMatch(output.split("📁 Workspace")[1], /↳/);
-    for (const width of [0, 1, 2, 3, 8, 20, 80]) assert.ok(widget.render(width).every((line) => visibleWidth(line) <= width), `overflow at ${width}`);
-    await commands.get("tasks").handler("", ctx);
-    assert.doesNotMatch(messages.at(-1), /↳|Current artifacts|Next action|Required input|Block reason|Unblock when|hint must hide|Private outside hint|\x1b/);
-    assert.equal(readFileSync(taskFile, "utf8"), before);
-    assert.equal(readFileSync(indexFile, "utf8"), index);
-    writeFileSync(taskFile, before.replace("Compare draft", "Compare revised draft"));
-    await commands.get("tasks").handler("", ctx);
-    assert.equal(widget.render(200).join("\n"), output);
-    await tools.get("task_focus").execute("blocked", { taskId: "blocked" }, undefined, undefined, ctx);
-    output = widget.render(200).join("\n");
-    assert.match(output, /└─ 🚫 blocked/);
-    assert.doesNotMatch(output, /↳|Next action|Block reason|Unblock when|Missing examples|Examples supplied/);
-    assert.doesNotMatch(output.split("📁 Workspace")[1], /↳/);
-    await tools.get("task_focus").execute("cancelled", { taskId: "cancelled" }, undefined, undefined, ctx);
-    assert.match(widget.render(200).join("\n"), /└─ ⏹️ cancelled/);
-    assert.doesNotMatch(widget.render(200).join("\n"), /↳|Next action|Resume with owner/);
-    await tools.get("task_focus").execute("linked", { taskId: "linked" }, undefined, undefined, ctx);
-    assert.doesNotMatch(widget.render(200).join("\n"), /↳|Private outside hint/);
-    await tools.get("task_focus").execute("done", { taskId: "done" }, undefined, undefined, ctx);
-    assert.match(widget.render(200)[0], /This Session/);
-    assert.match(widget.render(200)[1], /✅ done/);
-    assert.doesNotMatch(widget.render(200).join("\n"), /↳|Completed hint must hide/);
-    await tools.get("task_focus").execute("aborted", { taskId: "aborted" }, undefined, undefined, ctx);
-    assert.doesNotMatch(widget.render(200).join("\n"), /↳|Aborted hint must hide/);
-    await commands.get("task-focus").handler("clear", ctx);
-    assert.doesNotMatch(widget.render(200).join("\n"), /This Session|↳/);
-  } finally {
-    await handlers.get("session_shutdown")({}, ctx);
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
+test('focus reads structured records, restores the same identity and ignores legacy indexes', async t => {
+  const f = fixture(t);
+  mkdirSync(join(f.cwd, 'tasks'));
+  writeFileSync(join(f.cwd, 'tasks/tasks.md'), '- [Legacy](tasks/legacy.md) — Pending');
+  f.create('sample');
+  f.call('start', 'task', 'sample', { expected: 1 });
+  await f.fire('session_start');
+  assert.match(f.region().render(100)[0], /Project Tasks/);
+  assert.equal((await f.focus({ taskId: 'sample' })).details.storageSchema, 'task-storage/v2');
+  await f.fire('session_tree');
+  assert.match(f.region().summary.progress, /0\/4 steps/);
+  assert.deepEqual(f.region().summary.plan.map(row => row.state), ['active', 'pending', 'pending', 'pending']);
+  assert.equal(f.region().summary.id, 'sample');
+  await assert.rejects(f.focus({ taskId: 'legacy' }), /Unknown task/);
 });
 
-test("topics render without tasks and without hyperlink support", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-topics-only-"));
-  const { handlers } = installFakeExtension();
-  let widget;
-  const ctx = {
-    cwd, hasUI: true, mode: "tui", sessionManager: { getBranch: () => [] },
-    ui: { setWidget(_key, content) { widget = typeof content === "function" ? content({ requestRender() {} }) : undefined; }, notify() {} },
-  };
-  setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-  try {
-    topics.createTopic(cwd, "only", "Only topic", { scope: "Shared", spec: "FR-1: Example", decisions: "None", dependencies: [] });
-    await handlers.get("session_start")({}, ctx);
-    const text = widget.render(80).join("\n");
-    assert.match(text, /📁 Topics/);
-    assert.match(text, /└─ Only topic/);
-    assert.ok(!text.includes("│"));
-    assert.match(text, /Only topic/);
-    assert.ok(!text.includes("\x1b]8;"));
-  } finally {
-    await handlers.get("session_shutdown")({}, ctx);
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
+test('a damaged record does not escape refresh and the panel recovers after repair', async t => {
+  const f = fixture(t);
+  f.create('demo');
+  f.entries.push(entry('demo'));
+  await f.fire('session_start');
+  const file = join(f.root, 'tasks/demo/task.json');
+  const before = readFileSync(file);
+  writeFileSync(file, '{broken');
+  await f.fire('session_tree');
+  assert.match(f.sections.at(-1)[0], /⚠/);
+  assert.doesNotMatch(f.sections.at(-1)[0], /[\x00-\x1f]/);
+  writeFileSync(file, before);
+  await f.fire('session_tree');
+  assert.match(f.region().render(120).join('\n'), /Task demo/);
 });
 
-test("updates one TUI component in place and clears session timers", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl task overlay-"));
-  const originalSetInterval = globalThis.setInterval;
-  const originalClearInterval = globalThis.clearInterval;
+test('active proposal comes first, numbers remain stable and rendering is bounded', async t => {
+  const f = fixture(t);
+  for (let i = 0; i < 7; i++) f.call('create', 'proposal', `p-${i}`, { title: `主题 ${i}` });
+  f.create('demo', { proposalId: 'p-0' });
+  f.call('start', 'task', 'demo', { expected: 1 });
+  await f.fire('session_start');
+  await f.focus({ taskId: 'demo' });
+  const view = f.region();
+  assert.equal(view.proposals[0].id, 'p-0');
+  assert.equal(new Set(view.proposals.map(p => p.label)).size, 7);
+  assert.equal(view.summary.topicKey, 'p-0');
+  assert.match(view.summary.topic, /P1 主题 0/);
+  for (const width of [0, 1, 2, 3, 8, 20, 40, 80, 120]) assert.ok(view.render(width).every(s => visibleWidth(s) <= width), `overflow at ${width}`);
+  const prompt = f.fire('before_agent_start', { messageType: 'user', prompt: 'T1 and P1' });
+  assert.match(prompt.message.content, /P1: proposal p-0/);
+  assert.match(prompt.message.content, /T1: task demo/);
+});
+
+test('navigation stays compact, does not expose recovery details or follow legacy symlinks', async t => {
+  const f = fixture(t);
+  mkdirSync(join(f.cwd, 'tasks/tasks'), { recursive: true });
+  writeFileSync(join(f.cwd, 'outside.md'), 'Private outside hint');
+  symlinkSync(join(f.cwd, 'outside.md'), join(f.cwd, 'tasks/tasks/linked.md'));
+  for (const id of ['blocked', 'cancelled']) {
+    f.create(id);
+    f.call('start', 'task', id, { expected: 1 });
+    f.call(id === 'blocked' ? 'block' : 'cancel', 'task', id, { expected: 2, reason: 'Private recovery details' });
+  }
+  const before = f.call('record', 'task', 'blocked');
+  await f.fire('session_start');
+  for (const taskId of ['blocked', 'cancelled']) await f.focus({ taskId });
+  await assert.rejects(f.focus({ taskId: 'linked' }), /Unknown task/);
+  const text = f.region().render(200).join('\n');
+  assert.match(text, /! T1 Task blocked/);
+  assert.match(text, /× T2 Task cancelled/);
+  assert.doesNotMatch(text, /Private|\x1b/);
+  assert.deepEqual(f.call('record', 'task', 'blocked'), before);
+});
+
+test('proposal-only workspaces render without requiring tasks or hyperlinks', async t => {
+  const f = fixture(t);
+  f.call('create', 'proposal', 'only', { title: 'Only proposal' });
+  await f.fire('session_start');
+  assert.deepEqual(f.region().render(80), []);
+  assert.equal(f.region().proposals[0].title, 'P1 Only proposal');
+});
+
+test('timer refreshes session data and clears on restart and shutdown', async t => {
   const timers = [];
-
-  setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-  globalThis.setInterval = (callback, delay) => {
-    const timer = {
-      callback,
-      delay,
-      cleared: false,
-      unreferenced: false,
-      unref() {
-        this.unreferenced = true;
-      },
-    };
+  t.mock.method(globalThis, 'setInterval', (callback, delay) => {
+    const timer = { callback, delay, unref() { this.unreferenced = true; } };
     timers.push(timer);
     return timer;
-  };
-  globalThis.clearInterval = (timer) => {
-    timer.cleared = true;
-  };
-
-  try {
-    mkdirSync(path.join(cwd, "tasks", "tasks"), { recursive: true });
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      "# 任务索引\n\n- [Demo task](tasks/demo.md) — In Progress (2026-07-26 18:09)\n",
-    );
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks", "demo.md"),
-      "# Demo task\n\n## Target\n\n- [ ] T1: Finish the task\n",
-    );
-
-    const { handlers } = installFakeExtension();
-    const registrations = [];
-    let widget;
-    let renderRequests = 0;
-    const ctx = {
-      cwd,
-      hasUI: true,
-      mode: "tui",
-      sessionManager: { getBranch: () => [] },
-      ui: {
-        setWidget(_key, content) {
-          registrations.push(content);
-          widget = typeof content === "function"
-            ? content({ requestRender: () => renderRequests++ })
-            : undefined;
-        },
-        notify() {},
-      },
-    };
-
-    await handlers.get("session_start")({}, ctx);
-    assert.equal(typeof registrations[0], "function");
-    assert.ok(widget.render(200)[0].includes(`\x1b]8;;${pathToFileURL(path.join(cwd, "tasks/tasks.md")).href}\x1b\\📋 Tasks\x1b]8;;\x1b\\`));
-    const taskLine = widget.render(200).at(-1);
-    const taskUrl = pathToFileURL(path.join(cwd, "tasks", "tasks", "demo.md")).href;
-    assert.match(taskLine, /🔄 \(0\/1\)/);
-    assert.ok(taskUrl.includes("%20"));
-    assert.ok(taskLine.includes(`\x1b]8;;${taskUrl}\x1b\\Demo task\x1b]8;;\x1b\\`));
-    assert.equal(timers[0].delay, 5_000);
-    assert.equal(timers[0].unreferenced, true);
-
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      "# 任务索引\n\n- [Demo task](tasks/demo.md) — Completed (2026-07-26 18:10)\n",
-    );
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks", "demo.md"),
-      "# Demo task\n\n## Target\n\n- [x] T1: Finish the task\n",
-    );
-
-    const firstWidget = widget;
-    timers[0].callback();
-    assert.equal(registrations.length, 1);
-    assert.equal(widget, firstWidget);
-    assert.equal(renderRequests, 1);
-    assert.match(widget.render(200).at(-1), /✅ \(1\/1\)/);
-
-    writeFileSync(path.join(cwd, "tasks", "tasks.md"), "# 任务索引\n");
-    timers[0].callback();
-    assert.equal(registrations.length, 2);
-    assert.equal(registrations.at(-1), undefined);
-    assert.equal(widget, undefined);
-
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      "# 任务索引\n\n- [Demo task](tasks/demo.md) — Completed (2026-07-26 18:10)\n",
-    );
-    timers[0].callback();
-    assert.equal(registrations.length, 3);
-    assert.equal(typeof registrations.at(-1), "function");
-    assert.notEqual(widget, firstWidget);
-    assert.match(widget.render(200).at(-1), /✅ \(1\/1\)/);
-
-    await handlers.get("session_start")({}, ctx);
-    assert.equal(timers[0].cleared, true);
-    assert.equal(timers.length, 2);
-
-    await handlers.get("session_shutdown")({}, ctx);
-    assert.equal(timers[1].cleared, true);
-  } finally {
-    globalThis.setInterval = originalSetInterval;
-    globalThis.clearInterval = originalClearInterval;
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
+  });
+  t.mock.method(globalThis, 'clearInterval', timer => { if (timer) timer.cleared = true; });
+  const f = fixture(t);
+  f.create('demo');
+  f.entries.push(entry('demo'));
+  await f.fire('session_start');
+  assert.equal(timers[0].delay, 5000);
+  assert.ok(timers[0].unreferenced);
+  assert.equal(f.region().summary, undefined);
+  f.call('start', 'task', 'demo', { expected: 1 });
+  timers[0].callback();
+  assert.equal(f.region().summary.id, 'demo');
+  await f.fire('session_start');
+  assert.ok(timers[0].cleared);
+  await f.fire('session_shutdown');
+  assert.ok(timers[1].cleared);
+  assert.equal(f.sections.at(-1), undefined);
 });
 
-test("keeps RPC widgets serializable and headless sessions inert", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-task-overlay-modes-"));
-  setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-  try {
-    mkdirSync(path.join(cwd, "tasks", "tasks"), { recursive: true });
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      "# 任务索引\n\n- [Demo task](tasks/demo.md) — Pending (2026-07-26 18:09)\n",
-    );
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks", "demo.md"),
-      "# Demo task\n\n## Target\n\n- [ ] T1: Finish the task\n",
-    );
-
-    const { handlers: rpcHandlers } = installFakeExtension();
-    const rpcWidgets = [];
-    const rpcCtx = {
-      cwd,
-      hasUI: true,
-      mode: "rpc",
-      sessionManager: {
-        getBranch: () => [{ type: "custom", customType: "csl-task-focus", data: { taskId: "demo" } }],
-      },
-      ui: {
-        setWidget(_key, content) {
-          rpcWidgets.push(content);
-        },
-        notify() {},
-      },
-    };
-    await rpcHandlers.get("session_start")({}, rpcCtx);
-    assert.ok(Array.isArray(rpcWidgets[0]));
-    assert.match(rpcWidgets[0].at(-1), /⏳ \(0\/1\) Demo task/);
-    assert.doesNotMatch(rpcWidgets[0].at(-1), /\x1b]8;;/);
-    await rpcHandlers.get("session_shutdown")({}, rpcCtx);
-
-    const { handlers: headlessHandlers } = installFakeExtension();
-    let setWidgetCalled = false;
-    await headlessHandlers.get("session_start")({}, {
-      cwd,
-      hasUI: false,
-      mode: "print",
-      sessionManager: {
-        getBranch: () => [{ type: "custom", customType: "csl-task-focus", data: { taskId: "demo" } }],
-      },
-      ui: {
-        setWidget() {
-          setWidgetCalled = true;
-        },
-        notify() {},
-      },
-    });
-    assert.equal(setWidgetCalled, false);
-  } finally {
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
+test('RPC sections are serializable and headless sessions stay inert', async t => {
+  const rpc = fixture(t, 'rpc');
+  rpc.create('demo');
+  await rpc.fire('session_start');
+  const rows = rpc.sections.at(-1);
+  assert.deepEqual(JSON.parse(JSON.stringify(rows)), rows);
+  assert.match(rows.at(-1), /⏳ Task demo/);
+  assert.doesNotMatch(rows.join(''), /\x1b/);
+  const headless = fixture(t, 'print');
+  headless.create('demo');
+  await headless.fire('session_start');
+  assert.equal(headless.sections.length, 0);
 });
 
-test("keeps TUI task titles plain when the terminal lacks hyperlink support", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-task-overlay-plain-"));
+test('plain session labels have bounded click targets and no link escapes', async t => {
   setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-  try {
-    mkdirSync(path.join(cwd, "tasks", "tasks"), { recursive: true });
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      "# 任务索引\n\n- [Demo task](tasks/demo.md) — Pending (2026-07-26 18:09)\n",
-    );
-    writeFileSync(path.join(cwd, "tasks", "tasks", "demo.md"), "# Demo task\n");
-
-    const { handlers } = installFakeExtension();
-    let widget;
-    const ctx = {
-      cwd,
-      hasUI: true,
-      mode: "tui",
-      sessionManager: { getBranch: () => [] },
-      ui: {
-        setWidget(_key, content) {
-          widget = typeof content === "function"
-            ? content({ requestRender() {} })
-            : undefined;
-        },
-        notify() {},
-      },
-    };
-
-    await handlers.get("session_start")({}, ctx);
-    assert.match(widget.render(200).at(-1), /⏳ Demo task/);
-    assert.doesNotMatch(widget.render(200).at(-1), /\x1b]8;;/);
-    await handlers.get("session_shutdown")({}, ctx);
-  } finally {
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
-  }
+  const f = fixture(t);
+  f.create('demo');
+  f.entries.push(entry('demo'));
+  await f.fire('session_start');
+  const view = f.region();
+  const row = view.render(80)[1];
+  assert.match(row, /⏳ T1 Task demo/);
+  assert.doesNotMatch(row, /\x1b/);
+  assert.equal(view.taskAt(0, 1), 'demo');
+  assert.equal(view.taskAt(visibleWidth(row), 1), undefined);
+  view.invalidate();
+  assert.equal(view.taskAt(0, 1), undefined);
 });
 
-test("persists session focus and keeps a completed task focused until changed or cleared", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-task-overlay-focus-"));
-  setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-  try {
-    mkdirSync(path.join(cwd, "tasks", "tasks"), { recursive: true });
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      [
-        "# 任务索引",
-        "",
-        "- [Other task](tasks/other.md) — Pending (2026-07-26 18:10)",
-        "- [Demo task](tasks/demo.md) — In Progress (2026-07-26 18:09)",
-        "",
-      ].join("\n"),
-    );
-    writeFileSync(path.join(cwd, "tasks", "tasks", "other.md"), "# Other task\n");
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks", "demo.md"),
-      "# Demo task\n\n## Target\n\n- [ ] T1: Finish the task\n",
-    );
-
-    const { handlers, commands, tools, entries } = installFakeExtension();
-    let widget;
-    const ctx = {
-      cwd,
-      hasUI: true,
-      mode: "tui",
-      sessionManager: { getBranch: () => [] },
-      ui: {
-        setWidget(_key, content) {
-          widget = typeof content === "function"
-            ? content({ requestRender() {} })
-            : undefined;
-        },
-        notify() {},
-      },
-    };
-
-    await handlers.get("session_start")({}, ctx);
-    assert.match(widget.render(200)[0], /📋 Tasks/);
-
-    const focusTool = tools.get("task_focus");
-    assert.equal(tools.has("csl_task_focus"), false);
-    assert.equal(tools.has("task_target_confirm"), false);
-    assert.match(focusTool.promptGuidelines[0], /task, task-plan, or task-queue/);
-    assert.match(focusTool.promptGuidelines[0], /creates, resumes, reopens, or activates/);
-    assert.doesNotMatch(focusTool.promptGuidelines[0], /csl-task/);
-    await focusTool.execute("call-1", { taskId: "demo" }, undefined, undefined, ctx);
-    assert.deepEqual(entries.at(-1), {
-      type: "custom",
-      customType: "csl-task-focus",
-      data: { taskId: "demo" },
-    });
-    assert.match(widget.render(200)[0], /📋 This Session/);
-    assert.match(widget.render(200)[1], /🔄 \(0\/1\) Demo task/);
-    assert.match(widget.render(200)[2], /📁 Workspace/);
-    assert.ok(!widget.render(200)[2].includes("\x1b]8;"));
-    assert.match(widget.render(200)[3], /⏳ Other task/);
-
-    setCapabilities({ images: null, trueColor: true, hyperlinks: true });
-    await commands.get("tasks").handler("", ctx);
-    assert.ok(widget.render(200)[2].includes(`\x1b]8;;${pathToFileURL(path.join(cwd, "tasks/tasks.md")).href}\x1b\\📁 Workspace\x1b]8;;\x1b\\`));
-    setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-    await commands.get("tasks").handler("", ctx);
-
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      [
-        "# 任务索引",
-        "",
-        "- [Other task](tasks/other.md) — Pending (2026-07-26 18:10)",
-        "- [Demo task](tasks/demo.md) — Completed (2026-07-26 18:11)",
-        "",
-      ].join("\n"),
-    );
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks", "demo.md"),
-      "# Demo task\n\n## Target\n\n- [x] T1: Finish the task\n",
-    );
-    await commands.get("tasks").handler("", ctx);
-    assert.match(widget.render(200)[0], /📋 This Session/);
-    assert.match(widget.render(200)[1], /✅ \(1\/1\) Demo task/);
-
-    await commands.get("task-focus").handler("other", ctx);
-    assert.deepEqual(entries.at(-1).data, { taskId: "other" });
-    assert.match(widget.render(200)[1], /⏳ Other task/);
-
-    const focused = await focusTool.execute("call-read", {}, undefined, undefined, ctx);
-    assert.match(focused.content[0].text, /Focused task: other/);
-    assert.equal(focused.details.taskId, "other");
-
-    const noFocus = await focusTool.execute("call-read-none", {}, undefined, undefined, { ...ctx, sessionManager: { getBranch: () => [] } });
-    assert.match(noFocus.content[0].text, /Focused task: other/); // live mirror wins over a stale branch
-
-    await commands.get("task-focus").handler("clear", ctx);
-    assert.equal(commands.has("csl-task-focus"), false);
-    assert.equal(commands.has("csl-tasks"), false);
-    assert.deepEqual(entries.at(-1).data, { taskId: null });
-    const cleared = await focusTool.execute("call-read-cleared", {}, undefined, undefined, ctx);
-    assert.match(cleared.content[0].text, /No focused task/);
-    assert.match(widget.render(200)[0], /📋 Tasks/);
-    assert.ok(widget.render(200).every((line) => !line.includes("This Session")));
-
-    await assert.rejects(
-      focusTool.execute("call-2", { taskId: "missing" }, undefined, undefined, ctx),
-      /Canonical task not found: missing/,
-    );
-    await handlers.get("session_shutdown")({}, ctx);
-  } finally {
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
+test('completed task retains focus until changed or cleared and lookup never changes focus', async t => {
+  const f = fixture(t);
+  f.create('demo'); f.create('other');
+  await f.fire('session_start');
+  await f.focus({ taskId: 'demo' });
+  assert.deepEqual(f.entries.at(-1), entry('demo'));
+  let expected = 1;
+  for (const [op, data] of [['start', {}], ['result', { targetId: 'one', evidence: 'Checked' }], ['assess', { required: false, reason: 'Observation', files: [] }], ['verify', { evidence: 'Checked' }], ['complete', {}]]) {
+    f.call(op, 'task', 'demo', { expected: expected++, ...data });
+    await f.fire('session_tree');
+    if (op !== 'complete') {
+      const { progress, plan } = f.region().summary;
+      const done = ['start', 'result', 'assess', 'verify'].indexOf(op);
+      assert.ok(progress.endsWith(`${done}/4 steps`));
+      assert.equal(plan[done].state, 'active');
+    } else assert.equal(f.region().summary, undefined);
   }
+  await f.fire('session_tree');
+  assert.equal((await f.focus()).details.taskId, 'demo');
+  assert.match(f.region().render(100)[1], /✅ T1 Task demo/);
+  await f.command('task-focus', 'other');
+  assert.equal((await f.focus({ taskNumber: 1 })).details.taskId, 'demo');
+  assert.equal((await f.focus()).details.taskId, 'other');
+  await f.command('task-focus', 'clear');
+  assert.deepEqual(f.entries.at(-1), entry(null));
+  assert.equal((await f.focus()).details.taskId, null);
+  await assert.rejects(f.focus({ taskId: 'missing' }), /Unknown task/);
 });
 
-test("restores independent session focus and ignores stale or cleared entries", { concurrency: false }, async () => {
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "csl-task-overlay-restore-"));
-  setCapabilities({ images: null, trueColor: true, hyperlinks: false });
-  try {
-    mkdirSync(path.join(cwd, "tasks", "tasks"), { recursive: true });
-    writeFileSync(
-      path.join(cwd, "tasks", "tasks.md"),
-      [
-        "# 任务索引",
-        "",
-        "- [Demo task](tasks/demo.md) — In Progress (2026-07-26 18:10)",
-        "- [Other task](tasks/other.md) — Pending (2026-07-26 18:09)",
-        "",
-      ].join("\n"),
-    );
-    writeFileSync(path.join(cwd, "tasks", "tasks", "demo.md"), "# Demo task\n");
-    writeFileSync(path.join(cwd, "tasks", "tasks", "other.md"), "# Other task\n");
-
-    const cases = [
-      { taskId: "demo", expected: /Demo task/, grouped: true },
-      { taskId: "other", expected: /Other task/, grouped: true },
-      { taskId: "missing", expected: /📋 Tasks/, grouped: false },
-      { taskId: null, expected: /📋 Tasks/, grouped: false },
-    ];
-    for (const fixture of cases) {
-      const { handlers } = installFakeExtension();
-      let widget;
-      const ctx = {
-        cwd,
-        hasUI: true,
-        mode: "tui",
-        sessionManager: {
-          getBranch: () => [{
-            type: "custom",
-            customType: "csl-task-focus",
-            data: { taskId: fixture.taskId },
-          }],
-        },
-        ui: {
-          setWidget(_key, content) {
-            widget = typeof content === "function"
-              ? content({ requestRender() {} })
-              : undefined;
-          },
-          notify() {},
-        },
-      };
-
-      await handlers.get("session_start")({}, ctx);
-      const lines = widget.render(200);
-      assert.match(fixture.grouped ? lines[1] : lines[0], fixture.expected);
-      assert.equal(lines.some((line) => line.includes("This Session")), fixture.grouped);
-      await handlers.get("session_shutdown")({}, ctx);
-    }
-  } finally {
-    resetCapabilitiesCache();
-    rmSync(cwd, { recursive: true, force: true });
+test('branch changes rebuild numbering and ignore stale or cleared focus', async t => {
+  const f = fixture(t);
+  for (const id of ['a', 'b', 'c', 'd']) f.create(id);
+  f.entries.push(...['a', 'b', 'c', 'd', 'b'].map(entry));
+  await f.fire('session_start');
+  const lines = f.region().render(100);
+  assert.equal(lines.length, 5);
+  assert.match(lines[1], /T2 Task b/);
+  assert.equal((await f.focus({ taskNumber: 1 })).details.taskId, 'a');
+  for (const id of ['b', 'missing', null]) {
+    f.entries.splice(0, f.entries.length, entry(id));
+    await f.fire('session_tree');
+    assert.equal((await f.focus()).details.taskId, id === 'b' ? 'b' : null);
+    if (id === 'b') assert.equal((await f.focus({ taskNumber: 1 })).details.taskId, 'b');
+    else assert.match(f.region().render(100)[0], /Project Tasks/);
+    await assert.rejects(f.focus({ taskNumber: 2 }), /Unknown session task/);
   }
 });

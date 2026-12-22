@@ -68,7 +68,7 @@ regular 模式可用 `/guard` 或 `/guard chat` 打开聊天，也可用 `/guard
 
 ## 命令入口与查看
 
-正常加载本包时，`csl-panel`、`csl-task-overlay` 和 `csl-guard` 一起被发现。若手动筛选扩展，应保留这三个入口。更新源码不会自动刷新已运行会话；首次加载需要 Pi `/reload` 或新会话。
+正常加载本包时，Pi 会自动发现各扩展。手动筛选时，任务焦点与编号解析需要 `csl-task-session`，Guard 需要 `csl-guard`。`csl-panel` 提供统一面板，`csl-task-overlay` 提供可选的任务展示和浏览命令。关闭任务展示不影响任务执行或 Guard 监督。更新源码后请在 Pi 中执行 `/reload` 或启动新会话。
 
 在支持鼠标的 Pi 界面点击命令补全中的 `/guard`，可查看全部子命令。用键盘输入 `/guard` 后加空格，也会显示同一组补全。选择子命令后，补齐所需的 ID 或 JSON，再按 Enter 执行。
 

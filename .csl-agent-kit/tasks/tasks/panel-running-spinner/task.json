@@ -1,0 +1,120 @@
+{
+  "schema": "task/v2",
+  "id": "panel-running-spinner",
+  "title": "面板运行图标动画",
+  "version": 12,
+  "updatedAt": "2026-12-19T09:43:48.550Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T09:41:58.682Z",
+  "scope": "Pi 面板运行状态",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "icon",
+      "description": "运行时显示稳定旋转图标，停止后不再刷新动画"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "animate",
+      "description": "接入运行帧与刷新时钟"
+    },
+    {
+      "id": "inspect",
+      "description": "检查帧宽与停止刷新"
+    }
+  ],
+  "startedAt": "2026-12-19T09:42:04.281Z",
+  "states": {
+    "animate": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:42:25.371Z",
+      "result": "面板共用 100ms 动画时钟并传入同一帧",
+      "finishedAt": "2026-12-19T09:43:18.932Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:43:19.180Z",
+      "result": "采集全部十帧，宽度均为60列，切至空闲360ms内零刷新",
+      "finishedAt": "2026-12-19T09:43:47.065Z"
+    }
+  },
+  "results": {
+    "icon": "以模拟 Pi 事件驱动实际面板组件，独立审查行 1150ms 内采集到 10 种帧，每行 60 列，空闲 360ms 零重绘。类型与差异检查通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "panel",
+      "kind": "file",
+      "targetIds": [
+        "icon"
+      ],
+      "path": "pi/extensions/csl-panel.ts"
+    },
+    {
+      "id": "overlay",
+      "kind": "file",
+      "targetIds": [
+        "icon"
+      ],
+      "path": "pi/extensions/csl-task-overlay.ts"
+    },
+    {
+      "id": "status",
+      "kind": "file",
+      "targetIds": [
+        "icon"
+      ],
+      "path": "pi/lib/task-status.ts"
+    },
+    {
+      "id": "region",
+      "kind": "file",
+      "targetIds": [
+        "icon"
+      ],
+      "path": "pi/lib/agent-activity.ts"
+    }
+  ],
+  "summary": "Pi 运行图标以每秒十帧转动，共享刷新时钟。未在真实终端观察，未跑单测。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅替换面板运行符号并复用面板时钟，状态与操作不变，影响限定在显示层，可通过重载恢复。实测十帧等宽且空闲停止，类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "b39f7917fee2b6dff277a723db47d8d8a481a3f534d87ed58c3063496250aefa",
+        "git": "2cd9b46527596d4a3eaa2265b3e528a2cc669ebcadf5fbe1aaebca4880bed691"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "7982567e2a7e0c243b2c1e811dc48d5ebd199fd8fdc27903137c0a7606a1cba5",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "cd13dabc6d1119f7121f0ae02af614b3f4252a0463170bcf8e996321faf9ca29",
+        "git": "63aeaff96c5b4d75c4f8de89a7589cb498bc87f2e4a8f0f738088b49fb7bdc5b"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "31ab666627f276e7a6af961b3c235f571b8bbc37cefe1083d0a90ef7621cd835",
+        "git": "6abb303d81693de8df6fe343114a7e9b3f6c3f116e3ecd793e8ec984d26c8ff7"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1371e6a4db741cec671e1bb7dbb1388e9eb4b583ecd765ea160ecee8deab2343",
+    "snapshot": "snapshot:panel-running-spinner:1371e6a4db741cec671e1bb7dbb1388e9eb4b583ecd765ea160ecee8deab2343"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "差异检查通过，复核关闭和会话切换清除时钟，审查标题保留。",
+    "at": "2026-12-19T09:43:48.034Z"
+  },
+  "completedAt": "2026-12-19T09:43:48.550Z"
+}

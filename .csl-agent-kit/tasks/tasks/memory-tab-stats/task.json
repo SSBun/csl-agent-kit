@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "memory-tab-stats",
+  "title": "记忆标签页固定知识统计",
+  "version": 12,
+  "updatedAt": "2026-12-17T09:26:35.159Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T09:23:48.436Z",
+  "scope": "记忆列表顶部和只读统计",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "固定展示数据库大小及分级知识数量并保留导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "header",
+      "description": "接入统计和布局"
+    },
+    {
+      "id": "verify",
+      "description": "核对数据和滚动行为"
+    }
+  ],
+  "startedAt": "2026-12-17T09:23:48.514Z",
+  "states": {
+    "header": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:23:48.630Z",
+      "result": "统计按标签进入时只读获取，独立于列表渲染，窄屏换行。",
+      "finishedAt": "2026-12-17T09:25:31.490Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:25:31.596Z",
+      "result": "主库 1.22 MiB，项目 76 用户 5，总 81。模拟滚动统计行固定，点击首条打开对应作业，切换工作区正常。",
+      "finishedAt": "2026-12-17T09:26:24.441Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 1.10.0 加载器模拟 98/36 列、13 行，真实 inspect 校验两级知识数，滚动与点击正确。类型检查通过，未跑测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "默认记忆页固定显示共享主库大小、项目与用户级有效知识数。进入标签时刷新。",
+  "review": {
+    "grade": "R1",
+    "reason": "只读统计和局部布局，需求明确，影响限于记忆列表，无写入和权限变更，风险低，真实数据与滚动、点击预览直接验证。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "336525c2c8045aa5dc89e457c3c6ecbf2f7e14b1438370ced95d469f0b31235c",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "6f0e602907ec5b2f8a3cba5e81edd9ceed7d006b3588ec9818c3e098e9f78500",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "43da53e77eea50060796a058b199a0fada2b16a8c908aff46ba1131c21edce63",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e98e5f604f2178fd9a48b7fd8affc4ab2654a92b33e21e9e57f1fbdaaf5d6129",
+    "snapshot": "snapshot:memory-tab-stats:e98e5f604f2178fd9a48b7fd8affc4ab2654a92b33e21e9e57f1fbdaaf5d6129"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终检查三文件 diff、类型和分级统计，主库 1.22 MiB、项目 76 用户 5。模拟面板预览验证滚动与鼠标偏移。",
+    "at": "2026-12-17T09:26:34.971Z"
+  },
+  "completedAt": "2026-12-17T09:26:35.159Z"
+}

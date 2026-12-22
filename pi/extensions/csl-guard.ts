@@ -254,7 +254,7 @@ export default function cslGuard(pi: ExtensionAPI): void {
 		const current = getBridge(ctx);
 		if (action === "list") return current.summaries();
 		if (action === "create") {
-			if (!panelReady) ctx.ui.notify("统一面板未加载；请同时启用 csl-panel、csl-task-overlay 和 csl-guard。", "warning");
+			if (!panelReady) ctx.ui.notify("统一面板未加载；如需显示 Guard 状态，请启用 csl-panel。", "warning");
 			return current.create(input);
 		}
 		if (!guardId) throw new Error("请使用 /guard list 中的完整 Guard ID。");

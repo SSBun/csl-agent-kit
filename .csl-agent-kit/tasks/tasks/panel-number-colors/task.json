@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "panel-number-colors",
+  "title": "区分面板任务和提案编号颜色",
+  "version": 8,
+  "updatedAt": "2026-12-19T12:02:37.365Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T12:01:55.760Z",
+  "scope": "面板任务行前缀",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "colors",
+      "description": "任务和提案编号使用不同主题色，保留原文与布局"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-19T12:02:00.995Z",
+  "results": {
+    "colors": "tsc 和 git diff --check 通过。实际前缀函数用模拟主题输出两段独立颜色，T7 P5 含尾空格宽 6，无提案宽 3，Pi 截断至 5 列。未运行单测或在宿主重载。"
+  },
+  "deliverables": [
+    {
+      "id": "overlay",
+      "targetIds": [
+        "colors"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "任务列表编号分别使用 accent 和 warning。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标明确，仅列表渲染传主题，其他调用保留纯文本，显示风险低且可逆。tsc 和 git diff --check 通过。实际前缀函数用模拟主题输出两段独立颜色，T7 P5 含尾空格宽 6，无提案宽 3，Pi 截断至 5 列。未运行单测或在宿主重载。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "6c2b0b5e54ee3c51a908372e3dc362d4ddff75eab8262f24efec3e1822726d2b",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "42d5f158800eb4eab7ffc9b36aaaa099b81043369c70e6ba3aa4dbdd8f1fb8a7",
+    "snapshot": "snapshot:panel-number-colors:42d5f158800eb4eab7ffc9b36aaaa099b81043369c70e6ba3aa4dbdd8f1fb8a7"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "tsc 和 git diff --check 通过。实际前缀函数用模拟主题输出两段独立颜色，T7 P5 含尾空格宽 6，无提案宽 3，Pi 截断至 5 列。未运行单测或在宿主重载。",
+    "at": "2026-12-19T12:02:37.240Z"
+  },
+  "completedAt": "2026-12-19T12:02:37.365Z"
+}

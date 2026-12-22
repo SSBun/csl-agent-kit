@@ -16,17 +16,33 @@ export default function cslPanel(pi: ExtensionAPI): void {
 	let showText = false;
 	const proposalIcons: Record<string, string> = { draft: "○", accepted: "◆", implemented: "✓", deferred: "Ⅱ", dropped: "×" };
 	let panel: AgentPanel | undefined;
-	const activeAgents = () => panel?.session === context?.sessionManager.getSessionId()
-		? panel?.agents.filter(agent => agent.finished == null) ?? [] : [];
+	const activeAgents = () => panel && panel.session === context?.sessionManager.getSessionId()
+		? panel.agents.filter(agent => agent.finished == null && !agent.queued &&
+			["running", "slow", "stalled", "needs reply"].includes(agent.status ?? "running")) : [];
 	const emptyTasks = () => ({ render: () => [] as string[], invalidate() {} });
 	let toolbar: ReturnType<typeof systemToolbar> | undefined;
-	let agentClock: ReturnType<typeof setInterval> | undefined;
+	const frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
+	let frame = 0;
+	let animationClock: ReturnType<typeof setInterval> | undefined;
+	function animate(enabled: boolean) {
+		if (!enabled) {
+			clearInterval(animationClock);
+			animationClock = undefined;
+		} else if (!animationClock) {
+			animationClock = setInterval(() => {
+				frame = (frame + 1) % frames.length;
+				requestRender?.();
+			}, 100);
+			animationClock.unref?.();
+		}
+	}
 	let requestRender: (() => void) | undefined;
 	let context: ExtensionContext | undefined;
 	let redraw: (() => void) | undefined;
 	let rebuild: (() => void) | undefined;
 	async function details(ctx: ExtensionContext) {
 		if (redraw || ctx.mode !== "tui") return;
+		const translate = panelText();
 		const view = new ActivityView();
 		let clock: ReturnType<typeof setInterval> | undefined;
 		try {
@@ -46,8 +62,8 @@ export default function cslPanel(pi: ExtensionAPI): void {
 					},
 					render(width) {
 						const task = components.get("tasks")?.component as TaskRegion | undefined;
-						const rows = view.render(task ?? { render: () => [] }, panel, width, theme, !task);
-						return [...(rows.length ? rows : ["No current activity"]), theme.fg("muted", "↑↓ Scroll · Esc Close")].map(line => truncateToWidth(line, width));
+						const rows = view.render(task ?? { render: () => [] }, panel, width, theme, !task, true, translate);
+						return [...(rows.length ? rows : [translate("No current activity")]), theme.fg("muted", translate("↑↓ Scroll · Esc Close"))].map(line => truncateToWidth(line, width));
 					},
 				};
 			}, { overlay: true, overlayOptions: { anchor: "center", width: "96%", maxHeight: "90%", margin: 1 } });
@@ -63,6 +79,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 		}
 		redraw?.();
 		if (!toolbar && !sections.size && !activeAgents().length) {
+			animate(false);
 			rebuild = undefined;
 			context.ui.setWidget("csl-panel", undefined, { placement: "aboveEditor" });
 			return;
@@ -83,7 +100,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 					const task = component as TaskRegion;
 					let status: ReturnType<typeof taskStatus> | undefined;
 					const proposalHits = new Map<number, { id: string; width: number }>();
-					let agentX = 0;
+					let agentX = 0, proposalX = 0, taskWidth = 0, taskHeight = 0;
 					const agentHits = new Map<number, { id: string; width: number }>();
 					let pressed: string | undefined;
 					const section = {
@@ -93,8 +110,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 							if (event.type === "press") pressed = undefined;
 							if (event.x < 0) return;
 							const proposal = proposalHits.get(event.y);
-							if (proposal && (!agentX || event.x < agentX)) {
-								if (event.x >= proposal.width) return;
+							if (proposal && event.x >= proposalX && event.x < proposalX + proposal.width) {
 								const key = `proposal:${proposal.id}`;
 								if (event.type === "press") pressed = key;
 								if (event.type === "click" && pressed === key) {
@@ -114,11 +130,15 @@ export default function cslPanel(pi: ExtensionAPI): void {
 								}
 								return { handled: true };
 							}
-							const id = status ? status.ids[event.y] : task.taskAt?.(event.x, event.y);
-							if (!id || (status && event.x >= visibleWidth(status.lines[event.y]))) return;
-							const progress = status && event.y === 0 && event.x >= status.progressX;
-							const node = status?.nodes[event.y];
-							const review = status && event.y === 0 && event.x < 2 && task.summary?.status === "in_review";
+							if (event.x >= taskWidth || event.y >= taskHeight) return;
+							const row = event.y - 1;
+							const detail = status && row >= 0 && row < status.lines.length ? status : undefined;
+							const listY = status && row >= status.lines.length ? event.y - status.lines.length + 1 : event.y;
+							const id = detail ? detail.ids[row] : task.taskAt?.(event.x, listY);
+							if (!id || (detail && event.x >= visibleWidth(detail.lines[row]))) return;
+							const progress = detail && row === 0 && event.x >= detail.progressX;
+							const node = detail?.nodes[row];
+							const review = detail && row === 0 && event.x < 2 && task.summary?.status === "in_review";
 							const key = progress ? `activity:${id}` : `${id}:${node ?? ""}:${!!review}`;
 							if (event.type === "press") pressed = key;
 							if (event.type === "click" && pressed === key) {
@@ -130,53 +150,59 @@ export default function cslPanel(pi: ExtensionAPI): void {
 						},
 						render(width: number) {
 							const agents = activeAgents();
-							const split = agents.length > 0 && width >= 96 && sections.has("tasks");
-							const leftWidth = split ? Math.floor((width - 4) * .46) : width;
-							status = task.summary ? taskStatus(task.summary, leftWidth, theme, showText, t) : undefined;
-							const lines = [...(status?.lines ?? task.render(leftWidth, showText, t))];
-							proposalHits.clear();
-							function proposalLine(id: string, text: string) {
-								const line = truncateToWidth(text, leftWidth);
-								proposalHits.set(lines.length, { id, width: visibleWidth(line) });
-								lines.push(line);
+							const count = 1 + (task.proposals?.length ? 1 : 0) + (agents.length ? 1 : 0);
+							const split = width >= count * 28;
+							const leftWidth = split ? Math.floor((width - 4 * (count - 1)) / count) : width;
+							taskWidth = leftWidth;
+							const icon = frames[frame];
+							const lines = [...task.render(leftWidth, showText, t, icon)];
+							status = task.summary ? taskStatus(task.summary, leftWidth, theme, showText, t, icon, task.runtime) : undefined;
+							// The focused task is first, immediately below the list heading.
+							if (status) lines.splice(1, 1, ...status.lines);
+							taskHeight = lines.length;
+							const nextColumn = () => split ? lines.reduce((max, line) => Math.max(max, visibleWidth(line)), 0) + 4 : 0;
+							function column(x: number, size: number, hits: typeof agentHits) {
+								hits.clear();
+								let y = x || !lines.length ? 0 : lines.length + 1;
+								return (id: string, text: string) => {
+									if (y > lines.length) lines.push("");
+									const line = truncateToWidth(text, size);
+									hits.set(y, { id, width: visibleWidth(line) });
+									const left = lines[y] ?? "";
+									lines[y++] = left + " ".repeat(Math.max(0, x - visibleWidth(left))) + line;
+								};
 							}
-							if (task.proposals?.length) {
-								if (lines.length) lines.push("");
+							function renderProposals() {
+								proposalX = nextColumn();
+								const proposalWidth = width - proposalX;
+								const proposalLine = column(proposalX, proposalWidth, proposalHits);
+								if (!task.proposals?.length) return;
 								proposalLine("", theme.bold(theme.fg("accent", `${t("Project Proposals")} (${task.proposals.length})`)));
 								for (const p of task.proposals.slice(0, 6)) {
 									const tail = showText ? theme.fg("muted", `  ${t(p.status)}`) : "";
 									const title = p.title.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
-									proposalLine(p.id, truncateToWidth(`${proposalIcons[p.status] ?? "?"} ${title}`, Math.max(1, leftWidth - visibleWidth(tail))) + tail);
+									proposalLine(p.id, truncateToWidth(`${proposalIcons[p.status] ?? "?"} ${title}`, Math.max(1, proposalWidth - visibleWidth(tail))) + tail);
 								}
 							}
-							agentHits.clear();
-							agentX = split && lines.length ? leftWidth + 4 : 0;
-							const agentWidth = width - agentX;
-							if (agents.length && !agentX && lines.length) lines.push("");
-							let y = agentX ? 0 : lines.length;
-							function agentLine(id: string, text: string) {
-								const line = truncateToWidth(text, agentWidth);
-								agentHits.set(y, { id, width: visibleWidth(line) });
-								const left = lines[y] ?? "";
-								lines[y++] = left + " ".repeat(Math.max(0, agentX - visibleWidth(left))) + line;
-							}
+							agentX = nextColumn();
+							const agentWidth = leftWidth;
+							const agentLine = column(agentX, agentWidth, agentHits);
 							if (agents.length) agentLine("", theme.bold(theme.fg("accent", `${t("Subagents")} (${agents.length})`)));
 							for (const a of agents) {
-								const state = a.status || (a.queued ? "queued" : "running");
-								const waiting = state === "needs reply";
-								const color = waiting ? "warning" : a.queued ? "muted" : "accent";
-								const icon = waiting ? "?" : a.queued ? "○" : "▶";
+								const state = a.status ?? "running";
+								const color = state === "running" ? "accent" : "warning";
 								const clean = (value: string) => value.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
 								const label = clean(`${a.role} · ${a.title || a.id.slice(0, 8)}`);
 								const turns = a.limit ? `${a.turns}/${a.limit}` : String(a.turns);
 								const seconds = Math.max(0, Math.floor((Date.now() - (a.started ?? a.created)) / 1000));
 								const elapsed = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-								const stateText = showText || state !== "running" ? theme.fg(color, t(clean(state))) + " · " : "";
-								agentLine(a.id, columns(`${theme.fg(color, icon)} ${label}`, stateText + theme.fg("muted", elapsed), agentWidth));
-								const usage = `${turns} turns · ${a.tokens.toLocaleString("en-US")} tokens`;
+								const stateText = showText || state !== "running" ? theme.fg(color, t(state)) + " · " : "";
+								agentLine(a.id, columns(`${theme.fg(color, state === "needs reply" ? "?" : icon)} ${label}`, stateText + theme.fg("muted", elapsed), agentWidth));
+								const usage = `${turns} ${t(a.turns === 1 && !a.limit ? "turn" : "turns")} · ${a.tokens.toLocaleString("en-US")} tokens`;
 								const tool = a.tool ? ` · ${clean(a.tool)}` : "";
 								agentLine(a.id, theme.fg("muted", `  ${usage}${tool}`));
 							}
+							renderProposals();
 							return lines;
 						},
 					};
@@ -192,6 +218,8 @@ export default function cslPanel(pi: ExtensionAPI): void {
 				const tasks = sections.get("tasks"), guards = sections.get("guards");
 				if (tasks || activeAgents().length) add("tasks", tasks ?? emptyTasks);
 				else components.delete("tasks");
+				const region = components.get("tasks")?.component as TaskRegion | undefined;
+				animate(!!(activeAgents().some(agent => agent.status !== "needs reply") || region?.animating));
 				if (guards) add("guards", guards);
 				tui.requestRender();
 			};
@@ -209,13 +237,6 @@ export default function cslPanel(pi: ExtensionAPI): void {
 		const update = data as AgentPanel;
 		if (!context?.hasUI || context.mode !== "tui" || context.sessionManager.getSessionId() !== update.session) return;
 		panel = update;
-		if (!activeAgents().length) {
-			clearInterval(agentClock);
-			agentClock = undefined;
-		} else if (!agentClock) {
-			agentClock = setInterval(() => requestRender?.(), 1000);
-			agentClock.unref?.();
-		}
 		paint();
 		update.handled = true;
 	});
@@ -230,6 +251,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 		catch { showText = false; }
 		toolbar?.dispose();
 		requestRender = undefined;
+		animate(false);
 		toolbar = ctx.hasUI && ctx.mode === "tui" ? systemToolbar(() => requestRender?.()) : undefined;
 		context = ctx;
 		rebuild = undefined;
@@ -241,8 +263,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 		toolbar?.dispose();
 		toolbar = undefined;
 		requestRender = undefined;
-		clearInterval(agentClock);
-		agentClock = undefined;
+		animate(false);
 		unsubscribeStatus();
 		unsubscribeAgents();
 		unsubscribe();

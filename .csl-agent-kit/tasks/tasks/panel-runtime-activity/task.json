@@ -1,0 +1,179 @@
+{
+  "schema": "task/v2",
+  "id": "panel-runtime-activity",
+  "title": "按主代理与子代理活动显示任务状态",
+  "version": 24,
+  "updatedAt": "2026-12-20T08:38:37.460Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T08:30:14.700Z",
+  "scope": "Pi 任务面板及恢复提示",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "display",
+      "description": "按会话和任务聚合代理活动，空闲时停止动画并提示核对进度"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "render",
+      "description": "接入运行状态与面板显示"
+    },
+    {
+      "id": "check",
+      "description": "核对状态切换和兼容性"
+    }
+  ],
+  "startedAt": "2026-12-20T08:30:29.295Z",
+  "states": {
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:36:02.006Z",
+      "result": "修复 TR-1 消息拼接和 TR-2 所有可见任务及展开子任务的执行关联。",
+      "finishedAt": "2026-12-20T08:36:23.158Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:36:23.370Z",
+      "result": "tsc 与差异检查通过，检查带编号及无编号消息、后台列表与子任务匹配。",
+      "finishedAt": "2026-12-20T08:36:36.930Z"
+    }
+  },
+  "results": {
+    "display": "两入口 tsc 和 git diff --check 通过。静态追踪主代理事件、子代理发布与任务行渲染，结束、等待和跨会话已分离，恢复提示独立于编号，当前计划关联覆盖可见任务。未运行测试或现场 TUI。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T08:35:46.274Z",
+      "kind": "reset",
+      "text": "首轮审查未完成，核实 TR-1 恢复提示遗漏、TR-2 后台任务关联遗漏，修复后重新验收",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T08:38:24.099Z",
+      "kind": "review",
+      "text": "复核两个问题均已解决，恢复提示独立拼接，后台任务按当前修订匹配。独立静态审查无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/agent-activity.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "按主代理焦点和同会话子代理归属显示任务活动，提示恢复核对，保留持久进度。未实机验证。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨扩展生命周期与并发状态聚合",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "ceff31813994ae1fcd088aeaccda6954856cb43c87403267b5570fefb1032352",
+        "git": "fa8587ca4aa5f120769f7b089c9521a895562a89eb8e5a0ba0ece0d6c73c5ee9"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "7a7c4bc7298d4dba8eb232e4371ddd4211091be029a171262821c0bf1e424c3a",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3",
+        "git": "63aeaff96c5b4d75c4f8de89a7589cb498bc87f2e4a8f0f738088b49fb7bdc5b"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "e122cae5709a89151d023eee5a1f4b94b429ad85d878883e0bf3150537f3ecd2",
+        "git": "24bef793337719559364d668a47fbd1c7586db45ffbd9b057f1279d19c1d1360"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "446e71be4fd0571d0376f08f317e8e02d672abc7c8fc423f0c022aae8cd34ba8",
+        "git": "6abb303d81693de8df6fe343114a7e9b3f6c3f116e3ecd793e8ec984d26c8ff7"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69",
+    "snapshot": "snapshot:panel-runtime-activity:e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69",
+    "extra": [
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "bc59a2407a675949d8343e498203653fbb3cdd38f4f3c775d7c2ac502b844940"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "699cabaa42951d23e45087e0ebd18f49f15567295e49d9aa7be38327f9ad39d8"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "2e5bb833-554a-4cb8-a896-3348346b10d7",
+      "snapshot": "snapshot:panel-runtime-activity:e67681e664c7908834eb8943d3bb37538ae460a072d0a096388f45093c5fdf69",
+      "outcome": "no blocking findings",
+      "archiveHash": "e8dc86b68540adb1674c1b1d2d9ff51b77647709b2a3264606dcd9ce737f038e"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复审后两入口类型检查与 git diff --check 均通过。复核主代理空闲、等待、跨任务关联和恢复消息，未运行单测及现场 TUI。",
+    "at": "2026-12-20T08:38:37.216Z"
+  },
+  "completedAt": "2026-12-20T08:38:37.460Z"
+}

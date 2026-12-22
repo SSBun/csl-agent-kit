@@ -1,0 +1,177 @@
+{
+  "schema": "task/v2",
+  "id": "task-panel-memory-tab",
+  "title": "将 Memory 整合进任务面板",
+  "version": 24,
+  "updatedAt": "2026-12-17T09:13:05.626Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T09:04:58.056Z",
+  "scope": "任务面板、记忆入口及提案操作",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory 成为任务面板第四页，取消独立窗口，保留原有能力"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "tab",
+      "description": "统一入口和页面"
+    },
+    {
+      "id": "verify",
+      "description": "核对切换、底栏和提案操作"
+    }
+  ],
+  "startedAt": "2026-12-17T09:04:58.132Z",
+  "states": {
+    "tab": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:11:44.438Z",
+      "result": "核对合并后的四页入口、回调与事件仍在。",
+      "finishedAt": "2026-12-17T09:11:44.567Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:11:44.695Z",
+      "result": "类型检查与安装版 Pi 模拟导航通过，工作区、提案、产物、记忆可循环切换。",
+      "finishedAt": "2026-12-17T09:11:44.805Z"
+    }
+  },
+  "results": {
+    "t1": "合并版 Pi 1.10 加载渲染，记忆页显示 41 完成 4 失败，Enter 进入概览，Esc 返回，Tab 循环四页；点击标签、底栏事件、两个命令均在任务浏览器内。类型检查通过。未实操审批。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T09:11:28.954Z",
+      "kind": "reset",
+      "text": "并行计划视图改动导致浏览器快照变化，重新核验。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:13:05.185Z",
+      "kind": "review",
+      "text": "复核入口、导航、确认检查，独立复审无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-memory.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "移除独立窗口，记忆作为任务面板第四页，保留底栏和命令。",
+  "review": {
+    "grade": "R2",
+    "reason": "共享窗口及审批入口",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c",
+        "git": "1c5218327959b8886f3b975017898ded1d6f18719f528bacada858eec2c594c1"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "c473dd53de1e177952243cf0d6fbe181bf72099ad064b86d1b5d2046dbd9707e",
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "c34913697113a5ed8af048ddd0f7dbf1afdcb275d639248986dcda0c9b57da4e",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "0066b884993cbbd22ddce6b2ff440722adfd99f43d70321c370f2347fc810277",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9bf991d42153b57e3d9fc8ada3c6b17a7b295bcf7b4b776ec2d80a8f579a2443",
+    "snapshot": "snapshot:task-panel-memory-tab:9bf991d42153b57e3d9fc8ada3c6b17a7b295bcf7b4b776ec2d80a8f579a2443",
+    "extra": [
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "pi/lib/guard-status.ts",
+        "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "c412e2439cf92c80a346e4db43dfeb71ca9ff7e685c8cfee432b74fa2a48311f"
+      },
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "520b33e7-0392-4528-b034-633bd553e3c5",
+      "snapshot": "snapshot:task-panel-memory-tab:9bf991d42153b57e3d9fc8ada3c6b17a7b295bcf7b4b776ec2d80a8f579a2443",
+      "outcome": "no blocking findings",
+      "archiveHash": "35dee75678ff31e83a0072d79adf932172f245a290d10cc5c0a2398cf448392f"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "合并版本类型与 diff 检查通过，Pi 加载器验证四页切换。未跑项目测试或真实审批。",
+    "at": "2026-12-17T09:13:05.413Z"
+  },
+  "completedAt": "2026-12-17T09:13:05.626Z"
+}

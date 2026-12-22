@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "adjacent-proposals",
+  "title": "提案紧邻任务面板",
+  "version": 8,
+  "updatedAt": "2026-12-20T10:38:00.456Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T10:36:22.355Z",
+  "scope": "Pi 面板列定位",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "layout",
+      "description": "提案紧邻任务右侧，保留窄屏和点击定位"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-20T10:36:29.668Z",
+  "results": {
+    "layout": "提取实际 section 渲染及鼠标处理代码，以模拟数据检查 200 列双栏、180 列三栏及 38 列堆叠，提案紧邻任务相隔四格，点击分别命中 p 和 a。"
+  },
+  "deliverables": [
+    {
+      "id": "panel",
+      "targetIds": [
+        "layout"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "提案跟随任务实际宽度，子代理排在之后。使用模拟数据，未重载 Pi 或运行测试套件。",
+  "required": false,
+  "review": {
+    "reason": "目标明确，仅面板内调整列位置和命中范围，可局部回退，不改数据，已检查宽窄屏和点击。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "d6af20e55edfffb4d726d8e226c3b58361452af31cf65b9b32e285d12ad77716",
+        "git": "fa8587ca4aa5f120769f7b089c9521a895562a89eb8e5a0ba0ece0d6c73c5ee9"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "689c68baa83258c26a7204b3db86ef5d813cdc24d5d69708553b65d366bf2fff",
+    "snapshot": "snapshot:adjacent-proposals:689c68baa83258c26a7204b3db86ef5d813cdc24d5d69708553b65d366bf2fff"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核渲染与点击共用列坐标，三种布局输出正确，差异格式检查通过。",
+    "at": "2026-12-20T10:37:58.588Z"
+  },
+  "completedAt": "2026-12-20T10:38:00.456Z"
+}

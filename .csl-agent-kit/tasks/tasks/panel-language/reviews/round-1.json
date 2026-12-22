@@ -1,0 +1,134 @@
+{
+  "taskId": "panel-language",
+  "snapshot": "snapshot:panel-language:3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc",
+  "files": [
+    "pi/extensions/csl-panel.ts",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/agent-activity.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/guard-overlay.ts",
+    "pi/lib/memory-permission.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/run-detail.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-status.ts",
+    "tests/pi-settings.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "通用标签提供英文默认值和简中持久化",
+        "location": "pi/lib/csl-settings.ts:38,128-138,166-177；pi/lib/settings-overlay.ts:50-59,282-310",
+        "observed": "设置入口从 General 开始；语言选择将稳定值 en 或 zh-CN 写入用户级 settings.json。缺失文件返回空文档，未配置、未知语言值或读取失败时使用英文，读取不创建文件。保存重新读取文档并保留 panel 的其他字段，通过独立临时文件和 rename 替换；写入错误由编辑器捕获并显示，支持重试。保存成功后重新取得翻译函数并发出刷新事件。"
+      },
+      {
+        "requirement": "主要面板固定标题、导航和常用操作提示共用语言",
+        "location": "pi/lib/panel-text.ts:4-46；pi/lib/settings-overlay.ts:323-357；pi/lib/task-browser.ts:392-501；pi/lib/guard-overlay.ts:143-259；pi/lib/memory-permission.ts:39-115；pi/lib/run-detail.ts:10-57",
+        "observed": "各入口通过 panelText 读取相同设置，使用精确字典匹配；设置页即时切换，其他查看器在打开时捕获语言，与界面所述重新打开后生效一致。任务浏览导航、监督固定页签和按钮、记忆导航、运行详情固定字段及关闭提示已接入。反证检查发现仍有英文动态详情、单位和部分错误文案；原请求明确不要求全部文案与动态详情，因此未据此提出缺陷。"
+      },
+      {
+        "requirement": "复核所指 TR-1：活动详情标题、表头、提示和任务回退路径",
+        "location": "pi/extensions/csl-panel.ts:28-57；pi/lib/agent-activity.ts:60-88,128-152；pi/extensions/csl-task-overlay.ts:99-118",
+        "observed": "实际 workspace-activity 命令及进度点击入口创建翻译函数并传入 ActivityView。Task/Task plan、Subagents、角色/任务/状态/轮数/耗时/工具表头、空态及滚动关闭提示均走翻译。无 summary 时，ActivityView 将同一翻译函数传给 component.render；任务区域再翻译 Session Task: 和固定状态，不翻译任务标题。未传翻译函数的默认参数保持原行为。检查到模拟 workspace-preview 仍使用默认英文，但该演示入口不构成已说明主要面板范围内的阻断问题。"
+      },
+      {
+        "requirement": "保留用户内容和交互",
+        "location": "pi/lib/agent-activity.ts:97-115,142-160；pi/extensions/csl-task-overlay.ts:105-116；pi/lib/task-browser.ts:178-219,286-376,392；pi/lib/settings-overlay.ts:265-310",
+        "observed": "活动任务、计划步骤和代理标题直接清理后渲染；任务浏览正文及复制源未整体翻译，普通无 sections 记录标题保留原文。设置选择显示翻译值，但提交仍取原始 choice；快捷键和鼠标打开动作仍消费原 ID 与原回调。取消、返回、复制及查看器释放定时器路径保留。"
+      },
+      {
+        "requirement": "语言与状态文字设置互不覆盖的常规保存路径",
+        "location": "pi/lib/csl-settings.ts:133-147；pi/lib/settings-overlay.ts:53-57,71-77；pi/extensions/csl-panel.ts:221-229",
+        "observed": "语言和状态文字均在保存时合并当前 panel 对象；同一 JS 线程内这些同步读写之间没有 await，不能构造两个普通事件回调在读写中途切换的路径。语言保存后发出的事件携带实际状态文字开关，主面板同时刷新翻译函数和开关。跨进程无锁合并的限制另列为风险，不将未明确承诺的并发保证判为缺陷。"
+      }
+    ],
+    "risks": [
+      "用户提到 TR-1，但 review.ledger.entries 为空，未提供原始问题正文及此前证据。本次已覆盖用户指定的四条路径；无法独立认定历史 TR-1 的全部验收条件均已解决。",
+      "panel-language 的跨进程并发设置保存未提供保证或验证证据：A 读取文档后，B 可保存状态文字或其他设置，随后 A 的 rename 会覆盖 B 的更新。原子替换可防止半截 JSON，但不提供并发字段合并。当前要求未明确此保证，因此作为未验证边界报告。",
+      "快照绑定和漂移检查按用户约定由宿主负责，本次未独立验证宿主提供的 fingerprint。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自查报告或执行日志。已完整静态阅读 tests/pi-settings.test.mjs，其中语言测试覆盖切换、跨视图、重开、重置及保留状态文字开关；这些是未执行的测试定义，不作为测试通过的证据。",
+    "limits": "本次为只读静态审查，已从头按顺序读取 review.files 的全部十二个文件及所有续页，并追踪相关设置入口、活动入口和任务标题依赖；检查了活动实现 diff。未运行测试、未修改文件或任务状态。审查对象为所供 snapshot:panel-language:3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc；pi 其他文件仅作为依赖查阅。未对动态详情全文翻译、底层权限实现或整个仓库作完成性判断。"
+  },
+  "runId": "57851fde-6a18-448c-9908-b4b07edbfbaf",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "29157fa2feaccef1d0959becd5730358d22f57d2a5279406997cd335a2e0af71"
+    },
+    {
+      "file": "pi/extensions/csl-settings.ts",
+      "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315"
+    },
+    {
+      "file": "pi/extensions/csl-ansi.ts",
+      "sha256": "9ac6d02170eb569d2fd1ba71d179e1f8a6f809612753a8feebc6126b06f3c02d"
+    },
+    {
+      "file": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "7ef4e5dda7b14ce1b725e2a92528c3650e8b03c66d59d6d8841789f8d17ce0a8"
+    },
+    {
+      "file": "pi/extensions/csl-file-protection.ts",
+      "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+    },
+    {
+      "file": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "5c199439e5681b16b2e516482f81e22bfb08ddee23fda91b96df784d3042f71d"
+    },
+    {
+      "file": "pi/extensions/csl-guard.ts",
+      "sha256": "b7ae604b7f1a50fe6244dd7c01a3ad9921f5bce772f1dcec79cadb5e0aac4902"
+    },
+    {
+      "file": "pi/extensions/csl-memory.ts",
+      "sha256": "483dd9f26304851f6e66f31e67f55958d562eb263cebcd86e25a440e50e0c44f"
+    },
+    {
+      "file": "pi/extensions/csl-model-presets.ts",
+      "sha256": "4e18d1ab1a66eefbaa3b58e3e1bce3a78f8b4d75d25d39ecc9162a1d1d23c034"
+    },
+    {
+      "file": "pi/extensions/csl-skill-commands.ts",
+      "sha256": "5487bb55d7e7a98107a75857512df68ba025603867b83052b694651f3b458a3b"
+    },
+    {
+      "file": "pi/extensions/csl-subagent-storage.ts",
+      "sha256": "6de256f87277b9a3ce11474538cda2206307ca653f14f19a797dea1c001e72b3"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "ec912247b62362321b00d876f99edf2cc11a4d9cd52847a16cd91c3f7065f6e9"
+    },
+    {
+      "file": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+    },
+    {
+      "file": "pi/extensions/openai-codex-fast.ts",
+      "sha256": "647d6600d4999107c35c47f53cd29834aa5e1ce715de35d3b686d3031411a4c9"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "用户提到 TR-1，但 review.ledger.entries 为空，未提供原始问题正文及此前证据。本次已覆盖用户指定的四条路径；无法独立认定历史 TR-1 的全部验收条件均已解决。",
+    "panel-language 的跨进程并发设置保存未提供保证或验证证据：A 读取文档后，B 可保存状态文字或其他设置，随后 A 的 rename 会覆盖 B 的更新。原子替换可防止半截 JSON，但不提供并发字段合并。当前要求未明确此保证，因此作为未验证边界报告。",
+    "快照绑定和漂移检查按用户约定由宿主负责，本次未独立验证宿主提供的 fingerprint。"
+  ],
+  "previous": [],
+  "checks": "通用标签提供英文默认值和简中持久化 (pi/lib/csl-settings.ts:38,128-138,166-177；pi/lib/settings-overlay.ts:50-59,282-310): 设置入口从 General 开始；语言选择将稳定值 en 或 zh-CN 写入用户级 settings.json。缺失文件返回空文档，未配置、未知语言值或读取失败时使用英文，读取不创建文件。保存重新读取文档并保留 panel 的其他字段，通过独立临时文件和 rename 替换；写入错误由编辑器捕获并显示，支持重试。保存成功后重新取得翻译函数并发出刷新事件。\n主要面板固定标题、导航和常用操作提示共用语言 (pi/lib/panel-text.ts:4-46；pi/lib/settings-overlay.ts:323-357；pi/lib/task-browser.ts:392-501；pi/lib/guard-overlay.ts:143-259；pi/lib/memory-permission.ts:39-115；pi/lib/run-detail.ts:10-57): 各入口通过 panelText 读取相同设置，使用精确字典匹配；设置页即时切换，其他查看器在打开时捕获语言，与界面所述重新打开后生效一致。任务浏览导航、监督固定页签和按钮、记忆导航、运行详情固定字段及关闭提示已接入。反证检查发现仍有英文动态详情、单位和部分错误文案；原请求明确不要求全部文案与动态详情，因此未据此提出缺陷。\n复核所指 TR-1：活动详情标题、表头、提示和任务回退路径 (pi/extensions/csl-panel.ts:28-57；pi/lib/agent-activity.ts:60-88,128-152；pi/extensions/csl-task-overlay.ts:99-118): 实际 workspace-activity 命令及进度点击入口创建翻译函数并传入 ActivityView。Task/Task plan、Subagents、角色/任务/状态/轮数/耗时/工具表头、空态及滚动关闭提示均走翻译。无 summary 时，ActivityView 将同一翻译函数传给 component.render；任务区域再翻译 Session Task: 和固定状态，不翻译任务标题。未传翻译函数的默认参数保持原行为。检查到模拟 workspace-preview 仍使用默认英文，但该演示入口不构成已说明主要面板范围内的阻断问题。\n保留用户内容和交互 (pi/lib/agent-activity.ts:97-115,142-160；pi/extensions/csl-task-overlay.ts:105-116；pi/lib/task-browser.ts:178-219,286-376,392；pi/lib/settings-overlay.ts:265-310): 活动任务、计划步骤和代理标题直接清理后渲染；任务浏览正文及复制源未整体翻译，普通无 sections 记录标题保留原文。设置选择显示翻译值，但提交仍取原始 choice；快捷键和鼠标打开动作仍消费原 ID 与原回调。取消、返回、复制及查看器释放定时器路径保留。\n语言与状态文字设置互不覆盖的常规保存路径 (pi/lib/csl-settings.ts:133-147；pi/lib/settings-overlay.ts:53-57,71-77；pi/extensions/csl-panel.ts:221-229): 语言和状态文字均在保存时合并当前 panel 对象；同一 JS 线程内这些同步读写之间没有 await，不能构造两个普通事件回调在读写中途切换的路径。语言保存后发出的事件携带实际状态文字开关，主面板同时刷新翻译函数和开关。跨进程无锁合并的限制另列为风险，不将未明确承诺的并发保证判为缺陷。",
+  "authorEvidence": "未提供独立作者自查报告或执行日志。已完整静态阅读 tests/pi-settings.test.mjs，其中语言测试覆盖切换、跨视图、重开、重置及保留状态文字开关；这些是未执行的测试定义，不作为测试通过的证据。",
+  "limits": "本次为只读静态审查，已从头按顺序读取 review.files 的全部十二个文件及所有续页，并追踪相关设置入口、活动入口和任务标题依赖；检查了活动实现 diff。未运行测试、未修改文件或任务状态。审查对象为所供 snapshot:panel-language:3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc；pi 其他文件仅作为依赖查阅。未对动态详情全文翻译、底层权限实现或整个仓库作完成性判断。"
+}

@@ -2,12 +2,14 @@ import { checkpointDetails, checkpointQuantity, type StepCheckpoint } from "./ta
 import { sectionText } from "./task-copy.ts";
 import { recordSections, type RecordFields, type Section } from "./task-detail.ts";
 import { resourceAction, type ResourceAction } from "./proposal-resource.ts";
+import { taskArtifacts } from "./task-artifacts.ts";
+import { panelText } from "./panel-text.ts";
 import { store } from "./task-store.ts";
 import type { BrowseRow } from "./task-browser.ts";
 import type { PlanStep, TaskSummary } from "./workspace-preview.ts";
 
 export type Item = { proposalIds?: string[]; proposalId?: string; tags?: string[]; migrated?: boolean; id: string; title: string; status: string; historicalStatus?: string; topic?: { id: string; specHash?: string } };
-type Node = Item & { checkpoint?: StepCheckpoint; version?: number; startedAt?: string; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
+type Node = Item & { tracking?: { total?: number; unit?: string; milestones?: unknown[] }; checkpoint?: StepCheckpoint; version?: number; startedAt?: string; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
 export type Task = Item & RecordFields & {
 	original?: string; origin?: { status: string; targetStates: Record<string, string>; reports: { integrity: string }[] };
 	nodes: Node[]; edges: { from: string; to: string; kind: string }[]; graphHash?: string;
@@ -47,14 +49,55 @@ function layers(task: Task) {
 	}
 	return rows;
 }
+function stepQuantity(node: Node, readChild?: ReadTask) {
+	if (node.taskId && readChild) {
+		try {
+			const child = readChild(node.taskId);
+			if (child.version !== node.version || child.status !== node.status) return;
+			return checkpointQuantity(lifecycleProgress(child), "steps");
+		} catch { return; } // Keep the parent visible during child updates.
+	}
+	if (node.checkpoint) return checkpointQuantity(node.checkpoint.progress, node.checkpoint.unit);
+	const tracking = node.tracking;
+	const total = tracking?.total ?? tracking?.milestones?.length;
+	if (total && node.status !== "completed") return `—/${total} ${tracking?.unit ?? "milestones"}`;
+}
 
-export function summary(task: Task, topic?: Item): TaskSummary {
+// Derive the panel's closing steps from persisted task gates. Never mutate the execution graph.
+function closingSteps(task: Task): PlanStep[] {
+	const steps: PlanStep[] = [];
+	let ready = task.progress.completed === task.progress.total && ["in_progress", "in_review"].includes(task.status);
+	function add(title: string, done: boolean, quantity?: string) {
+		steps.push({ title, quantity, state: done ? "done" : ready ? "active" : "pending" });
+		ready = ready && done;
+	}
+	const t = panelText();
+	if (task.nodes.some(node => node.taskId)) add(t("Integrate child tasks"), !!task.integration);
+	const results = task.targets.filter(target => Object.hasOwn(task.results ?? {}, target.id)).length;
+	add(t("Target evidence"), results === task.targets.length, `${results}/${task.targets.length}`);
+	const review = task.review;
+	if (task.required || review?.grade === "R2") add(t("Independent review"), review?.status === "passed", review?.grade);
+	else add(t("Assessment"), !!review, review ? t("Not required") : undefined);
+	add(t("Final verification"), task.verification?.status === "passed");
+	add(t("Complete task"), task.status === "completed");
+	return steps;
+}
+
+function lifecycleProgress(task: Task, closing = closingSteps(task)) {
+	return { total: task.progress.total + closing.length,
+		completed: task.progress.completed + closing.filter(step => step.state === "done").length };
+}
+
+export function summary(task: Task, topic?: Item, readChild?: ReadTask): TaskSummary {
 	const plan: PlanStep[] = layers(task).map(({ node }) => ({ nodeId: node.id, title: clean(node.title), childId: node.taskId,
 		state: node.status === "completed" ? "done" : ["in_progress", "in_review"].includes(node.status) ? "active"
 			: ["pending", "ready"].includes(node.status) ? "pending" : "blocked",
-		interim: node.checkpoint && { quantity: checkpointQuantity(node.checkpoint.progress, node.checkpoint.unit), summary: clean(node.checkpoint.summary), at: node.checkpoint.at } }));
-	const { total, completed } = task.progress;
-	const count = total ? `${completed}/${total} steps` : `${Object.keys(task.results ?? {}).length}/${task.targets.length} targets`;
+		quantity: stepQuantity(node, readChild),
+		interim: node.checkpoint && { summary: clean(node.checkpoint.summary), at: node.checkpoint.at } }));
+	const closing = closingSteps(task);
+	plan.push(...closing);
+	const { total, completed } = lifecycleProgress(task, closing);
+	const count = `${completed}/${total} steps`;
 	return { id: task.id, status: task.status, title: clean(task.title), progress: `${clean(warning(task) || status(task))} · ${count}`, complete: task.status === "completed",
 		topicKey: topic?.id, topic: topic && clean(topic.title), plan };
 }
@@ -70,6 +113,11 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 				...resourceAction(cwd, { ...d, id: d.id ?? d.kind }),
 				reference: d.path ?? d.url ?? `${d.proposalId}@${d.version}`,
 			}));
+		}
+		const documents = cwd ? taskArtifacts(cwd, task.id, task.deliverables) : [];
+		if (documents.length) {
+			const section = { name: "Artifacts", resources: documents, body: documents.map(d => d.label).join("\n") };
+			views.splice(results ? views.indexOf(results) + 1 : views.length, 0, section);
 		}
 		const history = views.find(s => s.name === "History");
 		if (cwd && history && task.timeline?.some(e => e.type === "task.checkpoint")) {
@@ -119,7 +167,7 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 	return sections;
 }
 export function taskPages(items: Item[], read: ReadTask, cwd?: string, activity?: Activity): BrowseRow[] {
-	return items.map(t => ({ key: t.id, title: clean(t.title), status: status(t), historical: !!t.historicalStatus, ...taskDetail(read, t.id, cwd, activity) }));
+	return items.map(t => ({ key: t.id, proposalId: t.proposalId, title: clean(t.title), status: status(t), historical: !!t.historicalStatus, ...taskDetail(read, t.id, cwd, activity) }));
 }
 export function pages(cwd: string, tags?: string, activity?: Activity): BrowseRow[][] {
 	const items = list(cwd, "task");

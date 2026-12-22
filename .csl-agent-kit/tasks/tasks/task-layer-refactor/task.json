@@ -1,0 +1,151 @@
+{
+  "schema": "task/v2",
+  "id": "task-layer-refactor",
+  "title": "分离任务会话、投影和展示",
+  "version": 11,
+  "updatedAt": "2026-12-20T09:41:28.800Z",
+  "status": "blocked",
+  "createdAt": "2026-12-20T09:31:03.206Z",
+  "scope": "Pi 执行与展示隔离",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "展示可选且执行入口和恢复协议独立"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "split",
+      "description": "拆分会话和展示"
+    },
+    {
+      "id": "verify",
+      "description": "架构约束、用例和验证"
+    }
+  ],
+  "startedAt": "2026-12-20T09:31:03.286Z",
+  "states": {
+    "split": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:31:13.661Z",
+      "result": "会话独立，投影与展示分离，去除恢复提示",
+      "finishedAt": "2026-12-20T09:34:11.346Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:34:11.643Z",
+      "result": "架构扫描、任务入口与面板类型检查、测试文件语法、扩展导入通过。Guard 使用宿主配套 pi-tui 1.4 类型通过。",
+      "finishedAt": "2026-12-20T09:35:50.368Z"
+    }
+  },
+  "results": {
+    "t1": "会话单独加载任务引用与焦点。展示只读分支投影，移除恢复注入。检查工具注册与提示来源、无 UI 分支、测试文件语法及类型。未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-session.ts",
+      "change": "created"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/pi-task-overlay.test.mjs",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-interaction.ts",
+      "change": "created"
+    },
+    {
+      "id": "file7",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-projection.ts",
+      "change": "created"
+    },
+    {
+      "id": "file8",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-references.ts",
+      "change": "created"
+    },
+    {
+      "id": "file9",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-renderer.ts",
+      "change": "created"
+    }
+  ],
+  "summary": "已拆分任务会话与展示，保留核心恢复协议。默认 Guard 类型解析存在两版 TUI 冲突，使用宿主配套类型检查通过。未运行单测或真实会话。",
+  "notes": [
+    {
+      "at": "2026-12-20T09:41:28.800Z",
+      "kind": "block",
+      "text": "独立静态审查未报告代码缺陷，缺快照核对证据后已补 evidence/check.json。后续两次审查均返回 Model request failed。恢复条件为审查模型可用，重新 start、核对版本和重新评审，保留 R2 门槛。",
+      "planRevision": 1
+    }
+  ],
+  "reason": "独立静态审查未报告代码缺陷，缺快照核对证据后已补 evidence/check.json。后续两次审查均返回 Model request failed。恢复条件为审查模型可用，重新 start、核对版本和重新评审，保留 R2 门槛。"
+}

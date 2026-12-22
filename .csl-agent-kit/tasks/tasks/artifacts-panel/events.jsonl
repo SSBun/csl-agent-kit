@@ -1,0 +1,14 @@
+{"id":"artifacts-panel","version":1,"type":"task.created","at":"2026-12-17T08:37:34.683Z","change":{"status":"pending","planRevision":1}}
+{"id":"artifacts-panel","version":2,"type":"task.start","at":"2026-12-17T08:37:34.782Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"artifacts-panel","version":3,"type":"task.node","at":"2026-12-17T08:37:34.906Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"in_progress"}}
+{"id":"artifacts-panel","version":4,"type":"task.node","at":"2026-12-17T08:41:40.135Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"completed"}}
+{"id":"artifacts-panel","version":5,"type":"task.node","at":"2026-12-17T08:41:40.608Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"artifacts-panel","version":6,"type":"task.node","at":"2026-12-17T08:41:41.070Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"artifacts-panel","version":7,"type":"task.describe","at":"2026-12-17T08:41:41.929Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"artifacts-panel","version":8,"type":"task.result","at":"2026-12-17T08:41:42.401Z","change":{"status":"in_progress","planRevision":1,"targetId":"panel"}}
+{"id":"artifacts-panel","version":9,"type":"task.note","at":"2026-12-17T08:41:42.847Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"artifacts-panel","version":10,"type":"task.assess","at":"2026-12-17T08:41:43.333Z","change":{"status":"in_review","planRevision":1}}
+{"id":"artifacts-panel","version":11,"type":"task.feedback","at":"2026-12-17T08:45:12.658Z","change":{"status":"in_review","planRevision":1}}
+{"id":"artifacts-panel","version":12,"type":"task.report","at":"2026-12-17T08:45:27.025Z","change":{"status":"in_review","planRevision":1}}
+{"id":"artifacts-panel","version":13,"type":"task.verify","at":"2026-12-17T08:45:27.708Z","change":{"status":"in_review","planRevision":1}}
+{"id":"artifacts-panel","version":14,"type":"task.complete","at":"2026-12-17T08:45:28.381Z","change":{"status":"completed","planRevision":1}}

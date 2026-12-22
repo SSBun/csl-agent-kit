@@ -1,0 +1,109 @@
+{
+  "schema": "task/v2",
+  "id": "memory-scope-tabs",
+  "title": "记忆面板按项目和全局切换",
+  "version": 12,
+  "updatedAt": "2026-12-21T02:55:26.951Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T02:53:17.785Z",
+  "scope": "Memory 面板双标签和 K 键",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Project 和 Global 分开显示，k 和点击可切换，保留处理入口"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "按范围组织列表并更新导航"
+    },
+    {
+      "id": "check",
+      "description": "核对数据范围和交互"
+    }
+  ],
+  "startedAt": "2026-12-21T02:53:35.220Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-21T02:53:53.110Z",
+      "result": "按范围读取记忆和审批项，改用双标签。",
+      "finishedAt": "2026-12-21T02:54:45.585Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-21T02:54:57.325Z",
+      "result": "实际面板组件按 k 切换两次，项目 288、全局 7 个 ID 均匹配。",
+      "finishedAt": "2026-12-21T02:55:25.292Z"
+    }
+  },
+  "results": {
+    "t1": "当前工作区 browseTasks 模拟终端渲染和输入 k 两次，项目、全局、项目依次显示，读库逐项匹配 288、7、288 条，项目另有 4 作业。静态检查点击和审批路径。未运行测试套件，本机 tsc 版本不支持所需参数。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "browser",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    },
+    {
+      "id": "memory",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "text",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "Memory 按项目和全局分组，k 或点击切换。审批按范围显示，作业归项目页。已核验模拟终端输入与实际数据，未在 Pi 窗口手动操作。",
+  "required": false,
+  "review": {
+    "reason": "范围和快捷键已由组件渲染及只读数据核实，仅重组同一面板原本可见的列表，读取失败保留提示，写入和确认路径未变，显示问题可恢复，无审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "623e3eb4dd5d09681d32655bc6b15f1f123f5354cc41e9eb9542f6cb99111ac9",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "653a17d9f1283d08715c40afaac2436eec2a5e0a31b6afac524ca3b28f2f24d9",
+        "git": "24bef793337719559364d668a47fbd1c7586db45ffbd9b057f1279d19c1d1360"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "39d889cfc594097e185d103d2fe756bd3ce7bd1743dc5e521657b2682f7cd4be",
+        "git": "1f890c9e3a074ea8fcaafbae4fa717e88cfb49b7980c4bfcd05aed9b33e8d039"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2fb5eb01afb6bc44dd75ce7658b9fbe4e0ba542aa607273983ddd9c6eab87653",
+    "snapshot": "snapshot:memory-scope-tabs:2fb5eb01afb6bc44dd75ce7658b9fbe4e0ba542aa607273983ddd9c6eab87653"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "三个文件语法检查及 git diff --check 通过，组件双向切换和范围匹配已核验。",
+    "at": "2026-12-21T02:55:26.541Z"
+  },
+  "completedAt": "2026-12-21T02:55:26.951Z"
+}

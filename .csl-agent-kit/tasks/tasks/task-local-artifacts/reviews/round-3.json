@@ -1,0 +1,84 @@
+{
+  "taskId": "task-local-artifacts",
+  "snapshot": "snapshot:task-local-artifacts:e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3",
+  "files": [
+    "docs/guide.md",
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-artifacts.ts",
+    "skills/meta/agent-migration/references/storage.md",
+    "skills/meta/task-execute/references/artifacts.md",
+    "skills/meta/task/references/operations.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Task detail discovery must not automatically read document contents or disclose external headings through path substitution.",
+        "location": "pi/lib/task-artifacts.ts:1",
+        "observed": "The complete discovery function uses realpathSync, readdirSync and lstatSync only. Labels come from a registered deliverable label and filename; there is no heading reader, openSync or content read. Tracing /tasks through csl-task-overlay.ts:224, current-plan.ts:157 and current-plan.ts:72 reaches this metadata-only discovery. A separate process can replace an ancestor between synchronous filesystem calls, but that cannot cause document contents to be read during listing because no listing branch consumes contents."
+      },
+      {
+        "requirement": "Show an optional Task detail Artifacts section containing task-local readable Markdown filenames and registered labels.",
+        "location": "pi/lib/current-plan.ts:83; pi/lib/task-artifacts.ts:6; pi/lib/panel-text.ts:38",
+        "observed": "Discovery accepts validated task IDs, lists only direct non-hidden files with a case-insensitive .md suffix, sorts filenames, and checks regular-file status and canonical paths. Exact workspace-relative deliverable paths supply optional labels. Task detail inserts Artifacts only when discovery returns documents, and the panel dictionary includes its translation. Missing directories and failed per-file checks produce an empty or reduced list instead of preventing the task record from opening."
+      },
+      {
+        "requirement": "Reuse existing explicit preview/open interactions and preserve registered deliverables in Results.",
+        "location": "pi/lib/current-plan.ts:76; pi/lib/task-artifacts.ts:24; pi/lib/task-browser.ts:98; pi/lib/task-browser.ts:310; pi/lib/proposal-resource.ts:53",
+        "observed": "Artifacts wrap resourceAction and defer content preview and application opening until the existing resource actions are invoked. Arrow selection, Enter preview, open actions and Esc recovery use the existing resources UI. Preview and open failures produce notices. Results still receives registered deliverables and retains the F deliverable list. The pathname checks are not atomic against another process replacing ancestors; the TR-1 resolution establishes absence of automatic content reading, not race-proof containment for explicit preview/open."
+      },
+      {
+        "requirement": "Apply task-local placement only to files otherwise produced; do not automatically generate files or migrate historical content.",
+        "location": "skills/meta/task-execute/references/artifacts.md:3; skills/meta/task/references/operations.md:11; skills/meta/agent-migration/references/storage.md:25; docs/guide.md:61",
+        "observed": "Instructions consistently place reader-facing Markdown directly in task-local artifacts and supporting files in evidence, create directories only when saving a needed file, respect explicit destinations, and preserve project documentation, dedicated archives, historical paths and runtime-managed records. The discovery implementation has no storage creation or migration operations. Reading bin/tasks/files.js separately showed initialization, journal recovery and normal writes do not add artifact or evidence generation."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 — resolved for the reported automatic external-content disclosure. pi/lib/task-artifacts.ts now performs metadata-only discovery and obtains labels exclusively from registered labels and filenames. Even if process B substitutes ancestor directories between process A's filesystem calls, discovery has no operation that reads the external document or extracts its heading. Explicit preview/open remains a separate user-triggered path using the existing resource implementation."
+    ],
+    "authorEvidence": "None supplied beyond the requirements packet, snapshot identity and previous TR-1 ledger. No author test results or self-check claims were used as independent verification.",
+    "limits": "Independent read-only static Task re-review of supplied snapshot snapshot:task-local-artifacts:e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3. Read all 13 supplied files from their beginnings through every continuation. Inspected the Git diff for task-artifacts.ts, which reported no changes relative to the available baseline; this did not establish the historical fix diff. Snapshot hashes and drift validation are handled by the host. No tests were run, as instructed. Concurrent unrelated panel changes were excluded except the Artifacts label. Runtime rendering and application-launch behavior were traced statically rather than exercised."
+  },
+  "runId": "8eeec7f5-3874-44e0-ae0d-867be88b5275",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": "skills/meta/task/SKILL.md",
+      "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "951e829239e61518484632a93fcfb472d42f7b671cb9800c166f9857c15b94ed"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 — resolved for the reported automatic external-content disclosure. pi/lib/task-artifacts.ts now performs metadata-only discovery and obtains labels exclusively from registered labels and filenames. Even if process B substitutes ancestor directories between process A's filesystem calls, discovery has no operation that reads the external document or extracts its heading. Explicit preview/open remains a separate user-triggered path using the existing resource implementation."
+  ],
+  "checks": "Task detail discovery must not automatically read document contents or disclose external headings through path substitution. (pi/lib/task-artifacts.ts:1): The complete discovery function uses realpathSync, readdirSync and lstatSync only. Labels come from a registered deliverable label and filename; there is no heading reader, openSync or content read. Tracing /tasks through csl-task-overlay.ts:224, current-plan.ts:157 and current-plan.ts:72 reaches this metadata-only discovery. A separate process can replace an ancestor between synchronous filesystem calls, but that cannot cause document contents to be read during listing because no listing branch consumes contents.\nShow an optional Task detail Artifacts section containing task-local readable Markdown filenames and registered labels. (pi/lib/current-plan.ts:83; pi/lib/task-artifacts.ts:6; pi/lib/panel-text.ts:38): Discovery accepts validated task IDs, lists only direct non-hidden files with a case-insensitive .md suffix, sorts filenames, and checks regular-file status and canonical paths. Exact workspace-relative deliverable paths supply optional labels. Task detail inserts Artifacts only when discovery returns documents, and the panel dictionary includes its translation. Missing directories and failed per-file checks produce an empty or reduced list instead of preventing the task record from opening.\nReuse existing explicit preview/open interactions and preserve registered deliverables in Results. (pi/lib/current-plan.ts:76; pi/lib/task-artifacts.ts:24; pi/lib/task-browser.ts:98; pi/lib/task-browser.ts:310; pi/lib/proposal-resource.ts:53): Artifacts wrap resourceAction and defer content preview and application opening until the existing resource actions are invoked. Arrow selection, Enter preview, open actions and Esc recovery use the existing resources UI. Preview and open failures produce notices. Results still receives registered deliverables and retains the F deliverable list. The pathname checks are not atomic against another process replacing ancestors; the TR-1 resolution establishes absence of automatic content reading, not race-proof containment for explicit preview/open.\nApply task-local placement only to files otherwise produced; do not automatically generate files or migrate historical content. (skills/meta/task-execute/references/artifacts.md:3; skills/meta/task/references/operations.md:11; skills/meta/agent-migration/references/storage.md:25; docs/guide.md:61): Instructions consistently place reader-facing Markdown directly in task-local artifacts and supporting files in evidence, create directories only when saving a needed file, respect explicit destinations, and preserve project documentation, dedicated archives, historical paths and runtime-managed records. The discovery implementation has no storage creation or migration operations. Reading bin/tasks/files.js separately showed initialization, journal recovery and normal writes do not add artifact or evidence generation.",
+  "authorEvidence": "None supplied beyond the requirements packet, snapshot identity and previous TR-1 ledger. No author test results or self-check claims were used as independent verification.",
+  "limits": "Independent read-only static Task re-review of supplied snapshot snapshot:task-local-artifacts:e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3. Read all 13 supplied files from their beginnings through every continuation. Inspected the Git diff for task-artifacts.ts, which reported no changes relative to the available baseline; this did not establish the historical fix diff. Snapshot hashes and drift validation are handled by the host. No tests were run, as instructed. Concurrent unrelated panel changes were excluded except the Artifacts label. Runtime rendering and application-launch behavior were traced statically rather than exercised."
+}

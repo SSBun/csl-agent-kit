@@ -1,0 +1,78 @@
+{
+  "taskId": "artifacts-tab",
+  "snapshot": "snapshot:artifacts-tab:4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/task-browser.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "在 /tasks 内增加产物标签，不增加独立面板。",
+        "location": "pi/extensions/csl-task-overlay.ts:58-84；pi/lib/task-browser.ts:15-28、420-430",
+        "observed": "show 在原有任务、提案页数组后追加产物页，并交给同一个 browseTasks；浏览器第三个标签为 Artifacts。普通 /tasks 从 Workspace 开始，可通过 Tab 或标签点击进入产物列表。检查了新增入口，产物路径没有创建独立面板或独立产物命令。"
+      },
+      {
+        "requirement": "保留 /tasks artifacts 筛选直达。",
+        "location": "pi/extensions/csl-task-overlay.ts:238-246；pi/lib/task-artifacts.ts:6-22；pi/lib/current-plan.ts:129-165",
+        "observed": "命令按 artifacts 单词边界识别参数，剩余文本作为 query 传入 show；即使 query 为空，也通过 artifactQuery !== undefined 选中第三页。筛选将关键词转为小写，并要求所有关键词都匹配文件名、任务 ID 或任务标题组成的标签。标题来自未按提案标签过滤的任务列表；枚举也包含无结构化任务记录的历史目录。筛选过程没有调用 preview 或读取文档正文。"
+      },
+      {
+        "requirement": "产物列表选择、预览与打开保持可用。",
+        "location": "pi/lib/task-browser.ts:102-134、187-200、290-296、352-353、381-402；pi/lib/proposal-resource.ts:12-31、53-64",
+        "observed": "上下键更新当前行；列表 Enter 经 openRow 调用 resource.preview，双击也可进入预览。selectedResource 优先返回产物行资源，因此列表和预览内的 O 都打开当前文件。预览限制为 256 KiB，并明确标注截断；打开使用默认应用。预览异常被转换为 Record unavailable，打开异常显示 Open failed，均未直接退出浏览器。"
+      },
+      {
+        "requirement": "预览后可返回列表、保留选择，并能够从失败状态恢复。",
+        "location": "pi/lib/task-browser.ts:187-198、231-237、360-384、510-512",
+        "observed": "/tasks artifacts 只设置初始标签，没有传 initialKey，因此 detailIsRoot 为 false。预览内 Esc 清除 detail 并返回原列表，positions 和 starts 保留；列表再次 Esc 关闭。若预览读取失败，可 Esc 返回后再次 Enter，重新执行读取；打开失败后可再次按 O 重试。检查了 detailIsRoot 分支，它不会使该命令的预览首次 Esc 就关闭整个浏览器。"
+      },
+      {
+        "requirement": "产物枚举与操作限制在约定文档范围内，并处理首次使用和文件失效。",
+        "location": "pi/lib/task-artifacts.ts:7-14、25-49；pi/lib/proposal-resource.ts:12-18、58-63",
+        "observed": "任务根目录不存在时返回空列表；产物目录缺失或不可读时跳过。仅纳入合法任务 ID 下 artifacts 直属、非隐藏的 .md 普通文件，按任务 ID 和文件名排序。枚举及预览、打开前均检查真实路径和普通文件属性，资源层再次检查工作区边界；已失效文件经浏览器错误分支呈现。相关枚举代码没有创建目录或写入文件。"
+      },
+      {
+        "requirement": "用户文档与产物标签导航一致；审查排除记忆页、计划页及翻译改动。",
+        "location": "docs/guide.md:57-69；pi/extensions/csl-task-overlay.ts；pi/lib/task-browser.ts",
+        "observed": "已从首行顺序读完 review.files 中三个文件及全部续页，并检查其工作区差异。指南描述的标签入口、关键词 AND 筛选、Enter 预览、O 打开和 Esc 返回与上述静态路径一致。差异混有记忆页及计划页内容，本次未将这些独立功能纳入缺陷判定。未发现本次产物导航范围内有证据支持的阻断缺陷。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "未提供作者自检记录、测试输出或其他独立验证证据；文档中的功能说明仅作为待核对声明。本报告依据本次独立静态读取与 Git 差异检查。",
+    "limits": "本次为只读静态审查，范围为 snapshot:artifacts-tab:4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953 的产物标签导航。补充读取 task-artifacts.ts、proposal-resource.ts 和 current-plan.ts 以追踪数据与资源操作；未运行测试、未实际启动 TUI 或默认应用、未修改文件或任务状态。快照指纹由宿主提供，本次没有独立重新计算；读取期间未观察到内容漂移。记忆页、计划页和翻译功能不在审查范围。"
+  },
+  "runId": "13e78dd3-b397-48e5-931d-6ca5ee0914a8",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "c412e2439cf92c80a346e4db43dfeb71ca9ff7e685c8cfee432b74fa2a48311f"
+    },
+    {
+      "file": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "在 /tasks 内增加产物标签，不增加独立面板。 (pi/extensions/csl-task-overlay.ts:58-84；pi/lib/task-browser.ts:15-28、420-430): show 在原有任务、提案页数组后追加产物页，并交给同一个 browseTasks；浏览器第三个标签为 Artifacts。普通 /tasks 从 Workspace 开始，可通过 Tab 或标签点击进入产物列表。检查了新增入口，产物路径没有创建独立面板或独立产物命令。\n保留 /tasks artifacts 筛选直达。 (pi/extensions/csl-task-overlay.ts:238-246；pi/lib/task-artifacts.ts:6-22；pi/lib/current-plan.ts:129-165): 命令按 artifacts 单词边界识别参数，剩余文本作为 query 传入 show；即使 query 为空，也通过 artifactQuery !== undefined 选中第三页。筛选将关键词转为小写，并要求所有关键词都匹配文件名、任务 ID 或任务标题组成的标签。标题来自未按提案标签过滤的任务列表；枚举也包含无结构化任务记录的历史目录。筛选过程没有调用 preview 或读取文档正文。\n产物列表选择、预览与打开保持可用。 (pi/lib/task-browser.ts:102-134、187-200、290-296、352-353、381-402；pi/lib/proposal-resource.ts:12-31、53-64): 上下键更新当前行；列表 Enter 经 openRow 调用 resource.preview，双击也可进入预览。selectedResource 优先返回产物行资源，因此列表和预览内的 O 都打开当前文件。预览限制为 256 KiB，并明确标注截断；打开使用默认应用。预览异常被转换为 Record unavailable，打开异常显示 Open failed，均未直接退出浏览器。\n预览后可返回列表、保留选择，并能够从失败状态恢复。 (pi/lib/task-browser.ts:187-198、231-237、360-384、510-512): /tasks artifacts 只设置初始标签，没有传 initialKey，因此 detailIsRoot 为 false。预览内 Esc 清除 detail 并返回原列表，positions 和 starts 保留；列表再次 Esc 关闭。若预览读取失败，可 Esc 返回后再次 Enter，重新执行读取；打开失败后可再次按 O 重试。检查了 detailIsRoot 分支，它不会使该命令的预览首次 Esc 就关闭整个浏览器。\n产物枚举与操作限制在约定文档范围内，并处理首次使用和文件失效。 (pi/lib/task-artifacts.ts:7-14、25-49；pi/lib/proposal-resource.ts:12-18、58-63): 任务根目录不存在时返回空列表；产物目录缺失或不可读时跳过。仅纳入合法任务 ID 下 artifacts 直属、非隐藏的 .md 普通文件，按任务 ID 和文件名排序。枚举及预览、打开前均检查真实路径和普通文件属性，资源层再次检查工作区边界；已失效文件经浏览器错误分支呈现。相关枚举代码没有创建目录或写入文件。\n用户文档与产物标签导航一致；审查排除记忆页、计划页及翻译改动。 (docs/guide.md:57-69；pi/extensions/csl-task-overlay.ts；pi/lib/task-browser.ts): 已从首行顺序读完 review.files 中三个文件及全部续页，并检查其工作区差异。指南描述的标签入口、关键词 AND 筛选、Enter 预览、O 打开和 Esc 返回与上述静态路径一致。差异混有记忆页及计划页内容，本次未将这些独立功能纳入缺陷判定。未发现本次产物导航范围内有证据支持的阻断缺陷。",
+  "authorEvidence": "未提供作者自检记录、测试输出或其他独立验证证据；文档中的功能说明仅作为待核对声明。本报告依据本次独立静态读取与 Git 差异检查。",
+  "limits": "本次为只读静态审查，范围为 snapshot:artifacts-tab:4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953 的产物标签导航。补充读取 task-artifacts.ts、proposal-resource.ts 和 current-plan.ts 以追踪数据与资源操作；未运行测试、未实际启动 TUI 或默认应用、未修改文件或任务状态。快照指纹由宿主提供，本次没有独立重新计算；读取期间未观察到内容漂移。记忆页、计划页和翻译功能不在审查范围。"
+}

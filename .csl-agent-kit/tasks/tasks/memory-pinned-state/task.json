@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "memory-pinned-state",
+  "title": "固定运行状态并说明失败记录操作",
+  "version": 12,
+  "updatedAt": "2026-12-17T09:35:21.301Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T09:31:43.610Z",
+  "scope": "记忆页统计和失败记录只读详情",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "固定运行状态，展示失败诊断及可选操作"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "调整顶部和失败详情"
+    },
+    {
+      "id": "verify",
+      "description": "核对布局及实际记录"
+    }
+  ],
+  "startedAt": "2026-12-17T09:31:43.690Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:31:43.827Z",
+      "result": "状态固定在知识统计下方，详情按需读取日志和显示命令。",
+      "finishedAt": "2026-12-17T09:35:20.258Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:35:20.380Z",
+      "result": "98/36列渲染和点击滚动正确，4条历史记录只读核验。",
+      "finishedAt": "2026-12-17T09:35:20.491Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 1.10.0 加载器中滚动后首项变为4b0a6d1e，固定区未变，点击打开对应详情。无重试，无写入。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "运行状态移至顶部，显示诊断和手动排查方式。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部只读展示，复用已有show，不执行重试。类型及模拟界面直接验证。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "b07396379758ade3a09853a98f5e82f387c901468a94903e89dd47e50c34e45f",
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "41aabdb9f9aa4af42c96718b9798f1f1f0b0c61c94ae0a41c6c0c5a1554a1096",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "117062f132db4f60b73c81e29636971d6af2c57bb958dcfe6a21f84be3124416",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "991231c26c00708a14aed98936d1a5d52710d380a0b09120afef39f18ac19c53",
+    "snapshot": "snapshot:memory-pinned-state:991231c26c00708a14aed98936d1a5d52710d380a0b09120afef39f18ac19c53"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "类型、diff检查通过，模拟滚动与窄屏核验完成，两条日志可用，两条历史无日志。未跑项目测试。",
+    "at": "2026-12-17T09:35:21.124Z"
+  },
+  "completedAt": "2026-12-17T09:35:21.301Z"
+}

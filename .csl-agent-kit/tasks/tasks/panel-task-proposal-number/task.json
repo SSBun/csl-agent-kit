@@ -1,0 +1,107 @@
+{
+  "schema": "task/v2",
+  "id": "panel-task-proposal-number",
+  "title": "任务编号后显示所属提案编号",
+  "version": 12,
+  "updatedAt": "2026-12-19T09:58:13.972Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T09:56:55.376Z",
+  "scope": "Pi 任务标题",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "label",
+      "description": "已绑定任务显示 Tn Pm 标题，未绑定保留原格式"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "format",
+      "description": "统一编号显示"
+    },
+    {
+      "id": "preview",
+      "description": "核对关联与未关联标题"
+    }
+  ],
+  "startedAt": "2026-12-19T09:57:01.568Z",
+  "states": {
+    "format": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:57:16.936Z",
+      "result": "会话列表、展开标题和浏览器共用所属提案编号",
+      "finishedAt": "2026-12-19T09:57:55.104Z"
+    },
+    "preview": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:57:55.361Z",
+      "result": "面板预览 T1 P5 与 T2，P5 与右栏一致，命中仍为原任务，浏览器行包含所属提案 ID",
+      "finishedAt": "2026-12-19T09:58:13.100Z"
+    }
+  },
+  "results": {
+    "label": "实际项目数据及模拟会话渲染出 T1 P5 和 T2，右栏 subagent 为 P5，taskAt(6,2) 返回 subagent-session-rollout。浏览器 pages 提供相同 owner，展开标题与列表共用格式函数。类型检查通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "overlay",
+      "kind": "file",
+      "targetIds": [
+        "label"
+      ],
+      "path": "pi/extensions/csl-task-overlay.ts"
+    },
+    {
+      "id": "plan",
+      "kind": "file",
+      "targetIds": [
+        "label"
+      ],
+      "path": "pi/lib/current-plan.ts"
+    },
+    {
+      "id": "browser",
+      "kind": "file",
+      "targetIds": [
+        "label"
+      ],
+      "path": "pi/lib/task-browser.ts"
+    }
+  ],
+  "summary": "任务编号后显示所属提案编号，未绑定时保留原样。已做组件预览，未运行单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "明确的标题格式修改，沿用已有会话和提案编号，仅读取归属字段并改变显示，不改变编号分配及点击目标。风险限于可恢复的标题展示，已预览绑定、未绑定、命中和浏览器数据并检查类型。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "5fbbff26fd3141330cc7c5f23c6669bf4b4e70df6fa3f2b676fe7ccd256b369b",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "bc59a2407a675949d8343e498203653fbb3cdd38f4f3c775d7c2ac502b844940",
+        "git": "a70aa9337eda903f5b022e756da8d0382dfe1ef07c4fd0dfaed02f64a3e8707e"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "b27ed73e21033cce81878aed1915d4f8c1eb6eeb01fbe7e6477f6d6f7193fab6",
+        "git": "1f890c9e3a074ea8fcaafbae4fa717e88cfb49b7980c4bfcd05aed9b33e8d039"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "10187aab1f9ee834d14b0e58df4438fdd249a60de7f39dfec959355e846ef04a",
+    "snapshot": "snapshot:panel-task-proposal-number:10187aab1f9ee834d14b0e58df4438fdd249a60de7f39dfec959355e846ef04a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "三文件差异检查通过，核对前缀取自直接绑定的 proposalId。",
+    "at": "2026-12-19T09:58:13.782Z"
+  },
+  "completedAt": "2026-12-19T09:58:13.972Z"
+}

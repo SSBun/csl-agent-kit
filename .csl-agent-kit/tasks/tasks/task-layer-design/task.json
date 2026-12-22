@@ -1,0 +1,63 @@
+{
+  "schema": "task/v2",
+  "id": "task-layer-design",
+  "title": "任务执行与展示分层设计",
+  "version": 10,
+  "updatedAt": "2026-12-20T09:23:07.572Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T09:22:44.334Z",
+  "scope": "仅设计",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "界面可移除且执行语义一致的分层方案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "映射职责并定义等价验收"
+    }
+  ],
+  "startedAt": "2026-12-20T09:22:44.407Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:22:51.887Z",
+      "result": "已核对 Overlay 的刷新、会话、注入与工具注册边界，记录分层和验收计划。",
+      "finishedAt": "2026-12-20T09:23:06.515Z"
+    }
+  },
+  "results": {
+    "t1": "Overlay 第120行只限制刷新，第239行起独立注册提示与工具。方案将工具和引用移出显示层，并用相同执行轨迹验收。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-20T09:23:06.266Z",
+      "kind": "plan",
+      "text": "设计交付：核心维护版本、依赖和持久状态。执行层按用户授权和 Task 协议核对结果，区分任务暂停、节点暂停和空闲。会话层独立注册 task_focus，按分支恢复 T/P 引用，只按需解析事实。只读投影合并任务和运行信号，Overlay 只画不可变快照。先迁移会话能力，再移除隐藏恢复提示，再拆展示。用同一输入比较显示、隐藏、未加载、无 UI 和绘制异常下的工具、上下文、状态迁移与外部动作。",
+      "planRevision": 1
+    }
+  ],
+  "summary": "已交付分层设计，仅静态核对，未实施或运行测试。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅对话设计与计划记录，无交付文件变动",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "273baaf29e8df8771ed3716998fd8f70dbb9a676dffb90659bc75e1d336b5f52",
+    "snapshot": "snapshot:task-layer-design:273baaf29e8df8771ed3716998fd8f70dbb9a676dffb90659bc75e1d336b5f52"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对设计覆盖 task_focus、引用、恢复、检查点和无 UI 失效隔离，未做运行时验证。",
+    "at": "2026-12-20T09:23:07.356Z"
+  },
+  "completedAt": "2026-12-20T09:23:07.572Z"
+}

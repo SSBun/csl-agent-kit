@@ -1,0 +1,124 @@
+{
+  "schema": "task/v2",
+  "id": "panel-inner-progress",
+  "title": "会话面板显示步骤内部进度",
+  "version": 12,
+  "updatedAt": "2026-12-17T12:55:08.167Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T12:51:58.026Z",
+  "scope": "运行中任务的步骤进度",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "有内部进度的步骤显示对应进度，无进度的步骤保持原样"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "display",
+      "description": "接入步骤进度并显示"
+    },
+    {
+      "id": "check",
+      "description": "核对不同进度类型的渲染"
+    }
+  ],
+  "startedAt": "2026-12-17T12:51:58.099Z",
+  "states": {
+    "display": {
+      "status": "completed",
+      "startedAt": "2026-12-17T12:52:20.616Z",
+      "result": "步骤行右侧显示检查点数量、已知总量或子任务进度。",
+      "finishedAt": "2026-12-17T12:54:04.361Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T12:54:04.562Z",
+      "result": "36、76 列渲染显示计数、里程碑、子任务、未上报总量；40 列核对 ID、零值与读取失败降级。",
+      "finishedAt": "2026-12-17T12:54:46.634Z"
+    }
+  },
+  "results": {
+    "t1": "工作区 summary → taskStatus 显示 25/100 records、1/3 milestones、8 items 和实际子任务 1/2 steps。长标题保留数量，摘要和子任务 ID 正确，过期或读取失败隐藏子进度。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/current-plan.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/workspace-preview.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "步骤进度右对齐，保留摘要。仅有总量时用破折号标记未上报。未运行测试套件或实机验证。",
+  "review": {
+    "grade": "R1",
+    "reason": "显示位置及缺值处理明确。仅影响面板摘要与渲染，复用只读查询，失败保留原行，可回退。多宽度渲染和 Node 类型检查核对数量、摘要及行映射。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "fdb4476fd304c611ca20afccb4355421eb164d40dfaef957c97dc62e719aa87e",
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "13f3e7f9f2f49fed44e9fd45f42265063f88369885528cd1fed673c081d6b017",
+        "git": "3bddd6e2ff1b9ad37ad3961be51fe7b68f55261b97bf2a92574157d7730ccfac"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "15651397838486bb705d418df306dbccd55862c9c4c15e621892852f47084a22",
+        "git": "ec664d4007ca01389950779e7eb75a88189435956fc25db4249c8f48a35a3fed"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "84c6766305b6a6b65ad1cdeb906184e529785fa891de1b3abfce974bbd4b1c38",
+        "git": "bfd3e35940e82133f7b2c4319977d1760a60e63892cd739507ea12ac34c1fdb3"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3039c4ab4eb4b07cb15df236f2255255bf1c65ae3d769d6c43f7cbbf6ffddff9",
+    "snapshot": "snapshot:panel-inner-progress:3039c4ab4eb4b07cb15df236f2255255bf1c65ae3d769d6c43f7cbbf6ffddff9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 Node 类型检查与 diff --check 通过，渲染核对覆盖有无进度和异常降级。",
+    "at": "2026-12-17T12:55:07.917Z"
+  },
+  "completedAt": "2026-12-17T12:55:08.167Z"
+}

@@ -2,9 +2,9 @@
   "schema": "task/v2",
   "id": "panel-language",
   "title": "通用面板语言设置",
-  "version": 10,
-  "updatedAt": "2026-12-17T06:43:45.915Z",
-  "status": "in_review",
+  "version": 24,
+  "updatedAt": "2026-12-17T06:54:11.814Z",
+  "status": "completed",
   "createdAt": "2026-12-17T06:35:47.345Z",
   "scope": "Pi 面板",
   "intent": "execute",
@@ -31,20 +31,34 @@
   "states": {
     "settings": {
       "status": "completed",
-      "startedAt": "2026-12-17T06:36:26.178Z",
-      "result": "通用标签、语言词典及用户级 panel.language 读写已接入",
-      "finishedAt": "2026-12-17T06:38:36.033Z"
+      "startedAt": "2026-12-17T06:51:08.985Z",
+      "result": "复核首标签与保存路径，命令入口隔离预览重开后读取 zh-CN",
+      "finishedAt": "2026-12-17T06:51:09.109Z"
     },
     "panels": {
       "status": "completed",
-      "startedAt": "2026-12-17T06:38:36.300Z",
-      "result": "已连接任务、提案、监督、记忆和子代理。临时配置渲染及 Pi 1.10.0 类型检查通过。",
-      "finishedAt": "2026-12-17T06:43:45.490Z"
+      "startedAt": "2026-12-17T06:51:09.301Z",
+      "result": "TR-1 已补活动标题表头及回退路径，145 列渲染保留用户文本，类型检查通过",
+      "finishedAt": "2026-12-17T06:51:52.605Z"
     }
   },
   "results": {
-    "t1": "临时用户目录中 openSettings 从 General 切换简中后重开保留选择，40 列渲染未超宽，状态文字偏好保留，R 恢复英文。追踪各面板的词典调用，Pi 1.10.0 类型检查通过。仓库旧版 0.80.10 缺少导出，未运行测试或完整宿主。"
+    "t1": "临时目录 /csl-settings 真实命令处理器模拟终端切换简中并重开，32 列无超宽，R 重置和保留状态偏好另经预览。追踪任务、监督、记忆、运行及活动详情。活动 145 列预览显示中文标题、保留英文任务名。Pi 1.10.0 类型检查通过。仓库旧版 0.80.10 缺导出。未运行测试或完整宿主。"
   },
+  "notes": [
+    {
+      "at": "2026-12-17T06:50:50.940Z",
+      "kind": "reset",
+      "text": "复核 TR-1 活动详情未接入，修复后重新验证",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:54:07.686Z",
+      "kind": "review",
+      "text": "核实 TR-1 活动详情传入翻译函数、回退任务区及中文表头并用 145 列预览复核。无阻断发现，跨进程并发保存仍沿用原有文件替换策略。",
+      "planRevision": 1
+    }
+  ],
   "childVersions": {},
   "deliverables": [
     {
@@ -144,75 +158,156 @@
       ]
     }
   ],
-  "summary": "新增通用语言设置，各主要面板共用。部分动态提示、错误和详情仍为英文，未运行测试。",
+  "summary": "通用语言设置与各主要面板共用。修复 TR-1 活动详情。部分动态提示、错误和详情仍英文，未运行测试。",
   "review": {
     "grade": "R2",
-    "reason": "涉及多个交互面板、保存和中文显示宽度",
-    "status": "required",
+    "reason": "多个面板交互和保存，复核 TR-1",
+    "status": "passed",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
-        "sha256": "231c84f6f4037b6340e477d2cdc9dba52e83c689da8945cb4bf1d4ddd84629ab",
-        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+        "sha256": "944c814e829afa258f259a182b39229f07a0b13d0b46aa5d67d248cf87b27843",
+        "git": "909fb5efef9ac81eebe3a57f3420cebd950cdda9bdc51ba7825ae52eae2f613f"
       },
       {
         "file": "pi/extensions/csl-task-overlay.ts",
         "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55",
-        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
       },
       {
         "file": "pi/lib/agent-activity.ts",
-        "sha256": "e60b4a098b98ecf7cbda613078bea2b03d864859fb651ebf5227f6ee508841d5",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "sha256": "eda5a1a8329937e93a1e1e88da902863691bd205fa2426b92eef1342e80595dd",
+        "git": "87bfbdf6ae92eeed115decf39958386ac553730d1962065558bdf810f9c9ab73"
       },
       {
         "file": "pi/lib/csl-settings.ts",
         "sha256": "33cd4ae3a7487d1d85a0d8df281b4799b59270c233ca62ccab5ad4811bac75aa",
-        "git": "973758c17d582337d7bc95860e63e59418e2b2c98e04670ed7c526521a869a69"
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
       },
       {
         "file": "pi/lib/guard-overlay.ts",
         "sha256": "d2d90db9fb6562a5ff638a8636d1a6ceb49def4de1a51f783ae7a10a88372ac1",
-        "git": "f3e3bec6efa352892620fd79d8d975f95ddc6f6f658180be2175c8ef06395320"
+        "git": "53570d2368597459412757ff44e08c3aea5b3a8f305fda0fc206523b71d14838"
       },
       {
         "file": "pi/lib/memory-permission.ts",
         "sha256": "6c1c4100b67b6ac8b9d75756a344dc412804d1d143012a680f73a019fc0caeb6",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "git": "576f4e043aa51eabe31ed3e07f775eeded5607845b3cb42b03495247d7b999b8"
       },
       {
         "file": "pi/lib/panel-text.ts",
-        "sha256": "70eda3e56ed61198c0270128e052ec5f055faba92373679fe63641a044b5c4b8",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "sha256": "6e7df64fdcc77b53eddbbcdc0ca80d09b51571c2f88e61a6b49f02bf15a2b7de",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
       },
       {
         "file": "pi/lib/run-detail.ts",
         "sha256": "06b1aab1300e36e2e46ba7edf1cc2e8e13f819cca6084ca6435952eece9b0ebc",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "git": "7a6bfecdbdeed4f67c20e6421208e59ef2ed13944911168f79fe1282c018ae8e"
       },
       {
         "file": "pi/lib/settings-overlay.ts",
         "sha256": "7f5d1e0fb85c90d4fefa2636f9f1674c4c69d934488cbf3b0b6dbd7430298b7b",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "git": "8cc85eb9882b4dae7f8d555cb629b04804f2b62f4eef5ad5e26fd1f634afc0e4"
       },
       {
         "file": "pi/lib/task-browser.ts",
         "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
       },
       {
         "file": "pi/lib/task-status.ts",
         "sha256": "21abf1a74dea10aba33bdfcf475e2f8aa6b5ed4e463e0f7d8b578db68eb995c2",
-        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+        "git": "ec664d4007ca01389950779e7eb75a88189435956fc25db4249c8f48a35a3fed"
       },
       {
         "file": "tests/pi-settings.test.mjs",
         "sha256": "5e9a9ee34808b8d8a1e37367c9aed66b9bafcc1591bd9c311ac78d5b1ce61db7",
-        "git": "f2562b0a492e5870896ba964811c47da0c9fd35e4b9cc31dffa43097c9ee6b93"
+        "git": "b79a408a658b3b32a32885bb78cb49f5ea886f8549d69c3d279c20d64a4c1b5f"
       }
     ],
     "planRevision": 1,
-    "fingerprint": "a8e0cc0a91838637ffa1b9f47d434008b874096b0e5825c58f5818e7caf8413a",
-    "snapshot": "snapshot:panel-language:a8e0cc0a91838637ffa1b9f47d434008b874096b0e5825c58f5818e7caf8413a"
-  }
+    "fingerprint": "3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc",
+    "snapshot": "snapshot:panel-language:3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc",
+    "extra": [
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "29157fa2feaccef1d0959becd5730358d22f57d2a5279406997cd335a2e0af71"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315"
+      },
+      {
+        "file": "pi/extensions/csl-ansi.ts",
+        "sha256": "9ac6d02170eb569d2fd1ba71d179e1f8a6f809612753a8feebc6126b06f3c02d"
+      },
+      {
+        "file": "pi/extensions/csl-context-hooks.ts",
+        "sha256": "7ef4e5dda7b14ce1b725e2a92528c3650e8b03c66d59d6d8841789f8d17ce0a8"
+      },
+      {
+        "file": "pi/extensions/csl-file-protection.ts",
+        "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+      },
+      {
+        "file": "pi/extensions/csl-guard-preview.ts",
+        "sha256": "5c199439e5681b16b2e516482f81e22bfb08ddee23fda91b96df784d3042f71d"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "b7ae604b7f1a50fe6244dd7c01a3ad9921f5bce772f1dcec79cadb5e0aac4902"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "483dd9f26304851f6e66f31e67f55958d562eb263cebcd86e25a440e50e0c44f"
+      },
+      {
+        "file": "pi/extensions/csl-model-presets.ts",
+        "sha256": "4e18d1ab1a66eefbaa3b58e3e1bce3a78f8b4d75d25d39ecc9162a1d1d23c034"
+      },
+      {
+        "file": "pi/extensions/csl-skill-commands.ts",
+        "sha256": "5487bb55d7e7a98107a75857512df68ba025603867b83052b694651f3b458a3b"
+      },
+      {
+        "file": "pi/extensions/csl-subagent-storage.ts",
+        "sha256": "6de256f87277b9a3ce11474538cda2206307ca653f14f19a797dea1c001e72b3"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "ec912247b62362321b00d876f99edf2cc11a4d9cd52847a16cd91c3f7065f6e9"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+      },
+      {
+        "file": "pi/extensions/openai-codex-fast.ts",
+        "sha256": "647d6600d4999107c35c47f53cd29834aa5e1ce715de35d3b686d3031411a4c9"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "57851fde-6a18-448c-9908-b4b07edbfbaf",
+      "snapshot": "snapshot:panel-language:3bd35e2a46b38543ed2f95cbe3a12e39643681a858bc7ed05f4acef9574ea0dc",
+      "outcome": "no blocking findings",
+      "archiveHash": "e33e8cf1ff40378e15458ffeec5379a015f8357d748afce19f962dfd9504c378"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 Pi 1.10.0 类型检查及测试文件语法检查通过，核对设置、活动预览与独立复核结果。未运行测试或完整 Pi 宿主。",
+    "at": "2026-12-17T06:54:11.431Z"
+  },
+  "completedAt": "2026-12-17T06:54:11.814Z"
 }

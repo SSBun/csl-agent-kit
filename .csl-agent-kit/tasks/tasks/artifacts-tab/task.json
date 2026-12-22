@@ -1,0 +1,158 @@
+{
+  "schema": "task/v2",
+  "id": "artifacts-tab",
+  "title": "将产物整合到任务面板标签",
+  "version": 28,
+  "updatedAt": "2026-12-17T09:12:43.534Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T09:02:05.015Z",
+  "scope": "替换独立面板，保留筛选、预览打开返回",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "tab",
+      "description": "任务浏览器产物标签"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "整合三个标签"
+    },
+    {
+      "id": "check",
+      "description": "验证命令和切换"
+    }
+  ],
+  "startedAt": "2026-12-17T09:03:07.057Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:09:12.230Z",
+      "result": "已核实产物位于下标 2，独立命令已移除，记忆保留下标 3。",
+      "finishedAt": "2026-12-17T09:09:12.749Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:09:30.317Z",
+      "result": "四标签版本实测工作区到提案到产物，预览返回，严格类型检查通过。",
+      "finishedAt": "2026-12-17T09:10:20.440Z"
+    }
+  },
+  "results": {
+    "tab": "核实新版本保留产物导航且严格类型通过。四标签模拟终端验证产物 57 条，选中第二条预览后返回 2/57，反向切回提案，旧任务筛选与空结果可用。未启动外部应用，未运行单测。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T09:09:11.237Z",
+      "kind": "reset",
+      "text": "并行记忆、计划面板改动使旧快照失效，重新验证实际集成。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:11:08.415Z",
+      "kind": "pause",
+      "text": "并行计划改动，刷新快照。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:12:42.444Z",
+      "kind": "review",
+      "text": "核对第三标签与导航、筛选及原有标签位置，独立审查无阻断发现。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "targetIds": [
+        "tab"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "targetIds": [
+        "tab"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": "docs/guide.md",
+      "targetIds": [
+        "tab"
+      ]
+    }
+  ],
+  "summary": "产物作为任务浏览器第三个标签，保留 /tasks artifacts 筛选直达。",
+  "review": {
+    "grade": "R2",
+    "reason": "共享浏览器的键盘与鼠标导航",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "a2a9680bd7bf3a52aa556a3da71afe2d03eaac76eed3a2a46f41b40e30832259",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "c473dd53de1e177952243cf0d6fbe181bf72099ad064b86d1b5d2046dbd9707e",
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "0066b884993cbbd22ddce6b2ff440722adfd99f43d70321c370f2347fc810277",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953",
+    "snapshot": "snapshot:artifacts-tab:4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953",
+    "extra": [
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "c412e2439cf92c80a346e4db43dfeb71ca9ff7e685c8cfee432b74fa2a48311f"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "13e78dd3-b397-48e5-931d-6ca5ee0914a8",
+      "snapshot": "snapshot:artifacts-tab:4b930f03adedf91f7849f1d8ce24b0894ce576f2ba751c1a2d0b7f68fd6a1953",
+      "outcome": "no blocking findings",
+      "archiveHash": "0bb80701a22f19410454899ce94d879473c449de4b276a090c69a6baf079764a"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "审查后差异检查通过，模拟四标签导航、57 份文档、预览返回、筛选和类型检查通过。无单测与真实桌面启动。",
+    "at": "2026-12-17T09:12:42.982Z"
+  },
+  "completedAt": "2026-12-17T09:12:43.534Z"
+}

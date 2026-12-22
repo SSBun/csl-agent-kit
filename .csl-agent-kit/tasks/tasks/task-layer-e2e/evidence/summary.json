@@ -1,0 +1,97 @@
+{
+  "Pi": "1.10.0",
+  "Node": "22.22.3",
+  "check": "Pi skill manifest differs from built-in packages",
+  "说明": "前六项为分套件统计，其余为专项或重跑，不能重复相加。先运行 python3 host.py absent overlay panel，再运行 python3 tui.py panel overlay absent，工作目录为仓库根，脚本应放入空临时目录。使用本地模型桩和隔离工作区。",
+  "results": {
+    "tasks": {
+      "pass": 148,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "task index and review reports resolve to isolated same-slug files",
+        "task artifact producers use stable task-owned paths",
+        "task workflow skills own canonical records and routes",
+        "injected CSL Agent Kit contract defines behavior without runtime mechanics",
+        "historical review reports preserve compact human-readable dialogue",
+        "SOLO contracts bypass grading and SOP-only pauses while keeping real boundaries",
+        "new CLI entry, spec package and manifest expose Topic without adding a task kind"
+      ]
+    },
+    "cli": {
+      "pass": 16,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "Pi package exports every project-owned leaf skill",
+        "ships task-review as the only ordinary review skill"
+      ]
+    },
+    "agent-hooks": {
+      "pass": 29,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "runs the Swift changed-file and commit-command RFC examples end to end"
+      ]
+    },
+    "archive": {
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    "evals": {
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    "pi": {
+      "pass": 97,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "overlay uses real TUI keys, persists scoped settings, resizes and reopens"
+      ]
+    },
+    "overlay": {
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    "storage": {
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    "repi": {
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "overlay uses real TUI keys, persists scoped settings, resizes and reopens"
+      ]
+    },
+    "rehooks": {
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [
+        "runs the Swift changed-file and commit-command RFC examples end to end"
+      ]
+    }
+  }
+}

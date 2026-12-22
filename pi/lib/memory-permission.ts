@@ -1,11 +1,102 @@
-import { panelText } from "./panel-text.ts";
+import { statSync } from "node:fs";
+import { homedir } from "node:os";
+import { resolve } from "node:path";
 import { createRequire } from "node:module";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import type { BrowseRow } from "./task-browser.ts";
+import { panelText } from "./panel-text.ts";
 
 const require = createRequire(import.meta.url);
 const { control } = require("../../bin/memory/formation/control.js");
+const corePath = require.resolve("../../bin/memory/core.js");
+// Pi can retain the pre-browser CommonJS exports across /reload.
+if (!require(corePath).listActiveMemories) delete require.cache[corePath];
+const { runMemory, listActiveMemories } = require(corePath);
 const { hash } = require("../../bin/memory/formation/queue.js");
+
+function databaseSize() {
+	const home = process.env.CSL_AGENT_KIT_HOME || resolve(homedir(), ".csl-agent-kit");
+	try {
+		const bytes = statSync(resolve(home, "memory", "memory.sqlite")).size;
+		const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+		let value = bytes, index = 0;
+		while (value >= 1024 && index < units.length - 1) { value /= 1024; index++; }
+		return `${Number(value.toFixed(2))} ${units[index]}`;
+	} catch { return "—"; }
+}
+
+// Read on entry, never during scrolling or terminal redraws.
+export function memoryStats(ctx: ExtensionContext) {
+	function active(user: boolean): number | undefined {
+		try {
+			const input = user ? { limit: 1, scope: { kind: "user" } } : { limit: 1 };
+			return runMemory("inspect", input, { workspace: ctx.cwd }).data.stats.active;
+		} catch { return undefined; }
+	}
+	const project = active(false), user = active(true);
+	return { size: databaseSize(), project, user, total: project === undefined || user === undefined ? undefined : project + user };
+}
+type KnowledgeItem = {
+	id: string; content: string; status: string; revision: number; basis: string;
+	createdAt: string; updatedAt: string; applicability?: string;
+	metadata?: { kind?: string; subject?: string; key?: string; value?: string; confidence?: string;
+		needsVerification?: boolean; appliesTo?: Record<string, string[]> };
+	sources: { type: string; uri: string; excerpt?: string }[];
+};
+
+function knowledgeDetail(ctx: ExtensionContext, id: string, user: boolean) {
+	const t = panelText();
+	const scope = { kind: user ? "user" : "project" };
+	const item: KnowledgeItem = runMemory("get", { id, scope }, { workspace: ctx.cwd }).data.memory;
+	if (item.status !== "active") return t("Unavailable");
+	const meta = item.metadata ?? {};
+	const lines = [item.content, ""];
+	const field = (name: string, value?: string) => {
+		if (value && value !== item.content) lines.push(`${t(name)}  ·  ${value}`);
+	};
+	field("Scope", t(user ? "User level" : "Current project"));
+	field("Kind", meta.kind && t(meta.kind));
+	field("Basis", t(item.basis));
+	if (meta.needsVerification) lines.push(t("Needs verification"));
+	field("Confidence", meta.confidence);
+	field("Applies when", item.applicability);
+	for (const [name, tags] of Object.entries(meta.appliesTo ?? {})) {
+		if (Array.isArray(tags)) field(name, tags.join(" · "));
+	}
+	field("Subject", meta.subject);
+	field("Key", meta.key);
+	field("Value", meta.value);
+	lines.push("");
+	field("Created", new Date(item.createdAt).toLocaleString());
+	field("Updated", new Date(item.updatedAt).toLocaleString());
+	field("Revision", String(item.revision));
+	field("ID", item.id);
+	if (item.sources.length) lines.push("", `${t("Sources")} (${item.sources.length})`);
+	for (const [i, source] of item.sources.entries()) {
+		lines.push(`${i + 1}. ${t(source.type)} · ${source.uri}`);
+		if (source.excerpt && source.excerpt !== item.content) lines.push(`   ${source.excerpt}`);
+	}
+	return lines.join("\n").split(/\r?\n/).map(clean).join("\n");
+}
+
+function knowledgeRows(ctx: ExtensionContext, user: boolean): BrowseRow[] {
+	const t = panelText();
+	const scope = t(user ? "Global" : "Project");
+	try {
+		const items: { id: string; content: string }[] = listActiveMemories(ctx.cwd, user);
+		return items.map(item => {
+			const body = item.content.split(/\r?\n/).map(clean).join(" ");
+			const detail = () => knowledgeDetail(ctx, item.id, user);
+			return { key: item.id, status: "", title: body, detail,
+				sections: () => [{ name: `${scope} · ${t("Knowledge")}`, body: detail() }] };
+		});
+	} catch {
+		return [{ key: `unavailable-${user}`, status: "", title: `${scope} · ${t("Unavailable")}`, detail: () => t("Unavailable") }];
+	}
+}
+
+export const MEMORY_TAB = 3;
+export const OPEN_MEMORY = "csl:tasks:open-memory";
 type Pending = { id: string; job: string; state: string; error?: string };
 type Proposal = {
 	action: string; reason: string; scope: { kind: string; projectId?: string };
@@ -17,6 +108,8 @@ type Status = {
 	counts?: { state: string; total: number }[];
 	unresolved?: { id: string; state: string; error?: string }[];
 };
+export type MemoryAction = { item: Pending; proposal: Proposal };
+export type MemoryDecision = MemoryAction & { choice: "approve" | "reject" };
 const clean = (text: string) => text.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, " ");
 function status(ctx: ExtensionContext): Status {
 	if (process.env.CSL_MEMORY_ENABLED === "0") return { enabled: false };
@@ -31,107 +124,77 @@ function inspect(ctx: ExtensionContext, item: Pending): Proposal {
 	if (!row || hash(row.proposal) !== item.id) throw new Error("Proposal changed");
 	return row.proposal;
 }
-
-type Decision = { choice: "approve" | "reject"; item: Pending; proposal: Proposal };
-function preview(ctx: ExtensionContext, s: Status) {
-	const items = pending(s);
-	const count = (key: string) => s.counts?.find(c => c.state === key)?.total ?? 0;
-	const t = panelText();
-	const tabs = [t("Overview"), `${t("Proposals")} (${items.length})`];
-	return ctx.ui.custom<Decision | undefined>((tui, theme, keys, done) => {
-		let tab = 0, index = 0, offset = 0, page = 1, expanded = false;
-		let viewed: Decision["proposal"] | undefined;
-		const select = (next: number) => {
-			index = next;
-			offset = 0;
-			expanded = false;
-			viewed = undefined;
-			if (tab && items[index]) {
-				try { viewed = inspect(ctx, items[index]); } catch { /* A concurrent decision can invalidate the selection. */ }
-			}
-		};
-		const accent = (text: string) => theme.fg("accent", text);
-		const muted = (text: string) => theme.fg("muted", text);
-		const border = (text: string) => theme.fg("border", text);
-		return {
-			invalidate() {},
-			handleInput(data) {
-				if (keys.matches(data, "tui.select.cancel") || matchesKey(data, "ctrl+c")) return done(undefined);
-				if (matchesKey(data, "tab") || matchesKey(data, "shift+tab")) {
-					tab = 1 - tab;
-					select(index);
-				} else if (tab && items.length > 1 && (matchesKey(data, "left") || matchesKey(data, "right"))) {
-					select((index + (matchesKey(data, "left") ? -1 : 1) + items.length) % items.length);
-				} else if (viewed && matchesKey(data, "d")) { expanded = !expanded; offset = 0; }
-				else if (viewed && matchesKey(data, "a")) return done({ choice: "approve", item: items[index], proposal: viewed });
-				else if (viewed && items[index].state === "waiting" && matchesKey(data, "r")) return done({ choice: "reject", item: items[index], proposal: viewed });
-				else if (keys.matches(data, "tui.select.down")) offset++;
-				else if (keys.matches(data, "tui.select.up")) offset--;
-				else if (keys.matches(data, "tui.select.pageDown")) offset += page;
-				else if (keys.matches(data, "tui.select.pageUp")) offset -= page;
-				tui.requestRender();
-			},
-			render(width) {
-				const w = Math.max(1, width - 4);
-				const height = Math.max(7, Math.floor(tui.terminal.rows * .85) - 2);
-				const line = (value: string) => {
-					const text = truncateToWidth(value, w);
-					return border("│ ") + text + " ".repeat(Math.max(0, w - visibleWidth(text))) + border(" │");
-				};
-				const nav = tabs.map((name, i) => i === tab ? accent(`[${name}]`) : muted(name)).join(w < 48 ? " " : "    ");
-				const head = [theme.bold(`${t("CSL Agent Kit Memory")}   ·   ${t(s.enabled ? clean(s.worker ?? "Enabled") : "Off")}`),
-					visibleWidth(nav) > w ? accent(`[${tabs[tab]}]`) : nav, border("─".repeat(w))];
-				const body: string[] = [];
-				const section = (name: string, value: string) => {
-					body.push(muted(t(name).toUpperCase()), ...value.split("\n").flatMap(v => wrapTextWithAnsi(clean(v), w)), "");
-				};
-				let hint = "";
-				if (!tab) {
-					body.push(muted(t("Automatic learning").toUpperCase()), `  ${t(s.enabled ? "On · Silent" : "Off")}`, "", muted(t("JOBS")));
-					for (const [label, n] of [["Active", count("pending") + count("running")], ["Completed", count("completed")], ["Failed", count("failed")], ["Paused", count("paused")]] as const) {
-						const value = label === "Failed" && n ? theme.fg("error", String(n)) : accent(String(n));
-						body.push(`  ${t(label)}${" ".repeat(Math.min(22, Math.max(10, w - 7)) - visibleWidth(t(label)))}${value}`);
-					}
-					if (s.error) section("Worker error", s.error);
-					if (s.unresolved?.length) {
-						body.push("", muted(t("UNRESOLVED JOBS")));
-						for (const job of [...s.unresolved].reverse()) body.push(...wrapTextWithAnsi(`  ${job.id.slice(0, 8)}   ${clean(job.error ?? job.state)}`, w));
-					}
-				} else if (!viewed) {
-					body.push(items.length ? "Proposal unavailable. Reopen Memory to refresh." : t("No pending proposals."));
-				} else {
-					const item = items[index], p = viewed, input = p.write.input;
-					const retry = item.state === "approved";
-					body.push(accent(`${index + 1}/${items.length}   ${clean(p.action)} · ${scopeLabel(ctx, p)}`), "");
-					if (retry) section("Approved · save incomplete", item.error ?? "Write interrupted.");
-					section("Proposed memory", input.content);
-					section("Applies when", input.applicability ?? "No additional conditions");
-					section("Before", p.before?.content ?? "No existing memory");
-					section("Evidence", p.source.excerpt);
-					section("Reason", p.reason);
-					if (expanded) { section("Exact proposal", JSON.stringify(p, null, 2)); section("Proposal ID", item.id); }
-					hint = `${items.length > 1 ? t("←→ Proposal   ") : ""}${t(retry ? "A Retry save" : "A Approve   R Reject")}   D ${t(expanded ? "Summary" : "Details")}`;
-				}
-				const foot = [...(hint ? wrapTextWithAnsi(hint, w) : []), t("↑↓ Scroll   Tab Views   Esc Close")].map(muted);
-				while (head.length + foot.length + 3 > height && head.length > 1) head.shift();
-				page = Math.max(1, height - head.length - foot.length - 2);
-				offset = Math.max(0, Math.min(offset, body.length - page));
-				const visible = Array.from({ length: page }, (_, i) => body[offset + i] ?? "");
-				return [border(`╭${"─".repeat(w + 2)}╮`), ...[...head, ...visible, ...foot].map(line), border(`╰${"─".repeat(w + 2)}╯`)]
-					.map(row => truncateToWidth(row, width));
-			},
-		};
-	}, { overlay: true, overlayOptions: { anchor: "center", width: "92%", maxHeight: "90%", margin: 1 } });
-}
-
 function scopeLabel(ctx: ExtensionContext, p: Proposal) {
 	return p.scope.kind === "user" ? "User · all projects" : `Project · ${clean(p.scope.projectId ?? ctx.cwd)}`;
 }
 
-export async function reviewMemory(ctx: ExtensionContext, active: () => boolean) {
+type Attempt = { attempt: number; outcome: string; error?: string; elapsedMs?: number; detail?: string;
+	events?: { stage: string; stopReason?: string }[]; candidate?: { rule?: string } };
+function jobDetail(ctx: ExtensionContext, id: string) {
+	const t = panelText();
+	const { job, logs } = control("agent", ["show", id], ctx.cwd) as {
+		job: { state: string; error?: string; model?: string; attempts: number; created: number }; logs?: Attempt[];
+	};
+	const lines = [job.error ?? job.state, id, new Date(job.created).toLocaleString(),
+		`${t("Model")} · ${job.model ?? "—"}`, `${t("Attempts")} · ${job.attempts}`, ""];
+	if (job.error === "MODEL_FAILED") lines.push(t("Check model availability and connectivity before retrying."));
+	else if (job.error === "EVIDENCE_MISMATCH") lines.push(t("The citation did not pass validation. Check the source and quote before retrying."));
+	else if (job.state === "paused") lines.push(t("Check whether automatic learning is enabled."));
+	lines.push("", t("Diagnostics"));
+	if (!logs?.length) lines.push(t("No retained logs for this job."));
+	for (const log of [...(logs ?? [])].reverse()) {
+		const last = log.events?.at(-1);
+		lines.push([`#${log.attempt ?? "—"}`, log.error ?? log.outcome, last?.stage, last?.stopReason,
+			log.elapsedMs != null ? `${log.elapsedMs} ms` : undefined].filter(Boolean).join(" · "));
+		if (log.candidate?.rule || log.detail) lines.push([log.candidate?.rule, log.detail].filter(Boolean).join(" · "));
+	}
+	if (/^[a-f0-9]{64}$/.test(id)) {
+		lines.push("", t("Inspect logs"), `csl-agent-kit memory agent show ${id} --json`);
+		if (job.state === "failed" || job.state === "paused") lines.push("", t("Retry may resend the original messages to the configured model."), `csl-agent-kit memory agent retry ${id} --json`);
+	}
+	return lines.join("\n");
+}
+
+export function memoryPage(ctx: ExtensionContext, globalScope: boolean) {
+	const t = panelText();
+	const row = (key: string, title: string, body: string): BrowseRow => ({ key, title, status: "", detail: () => body });
+	let s: Status;
+	try { s = status(ctx); } catch { return { rows: knowledgeRows(ctx, globalScope), state: t("Unavailable"), jobs: [], error: true }; }
+	const items = pending(s);
+	const count = (key: string) => s.counts?.find(c => c.state === key)?.total ?? 0;
+	const jobs = [["Active", count("pending") + count("running")], ["Completed", count("completed")], ["Failed", count("failed")], ["Paused", count("paused")]] as const;
+	const state = s.enabled ? t(clean(s.worker ?? "Enabled")) : t("Off");
+	const rows: BrowseRow[] = [];
+	if (!globalScope && s.error) rows.push(row("worker-error", `${t("Worker error")} · ${clean(s.error)}`, clean(s.error)));
+	for (const item of items) {
+		try {
+			const proposal = inspect(ctx, item);
+			if (proposal.scope.kind !== (globalScope ? "user" : "project")) continue;
+			const input = proposal.write.input;
+			const retry = item.state === "approved";
+			const title = `${t(retry ? "Approved · save incomplete" : "Proposed memory")} · ${clean(input.content)}`;
+			const body = [`${clean(proposal.action)} · ${scopeLabel(ctx, proposal)}`,
+				...(retry ? [clean(item.error ?? "Write interrupted.")] : []),
+				`${t("Proposed memory")}\n${input.content}`, `${t("Applies when")}\n${input.applicability ?? "No additional conditions"}`,
+				`${t("Before")}\n${proposal.before?.content ?? "No existing memory"}`, `${t("Evidence")}\n${proposal.source.excerpt}`,
+				`${t("Reason")}\n${proposal.reason}`].join("\n\n");
+			rows.push({ ...row(item.id, title, body), memory: { item, proposal }, sections: () => [
+				{ name: "Summary", body }, { name: "Details", body: `${item.id}\n\n${JSON.stringify(proposal, null, 2)}` },
+			] });
+		} catch { if (!globalScope) rows.push(row(item.id, t("Proposed memory"), "Proposal unavailable. Reopen Memory to refresh.")); }
+	}
+	rows.push(...knowledgeRows(ctx, globalScope));
+	if (globalScope) return { rows, state, jobs: [], error: false };
+	for (const job of [...(s.unresolved ?? [])].reverse()) {
+		const label = `${t(job.state === "failed" ? "Failed" : "Paused")} · ${job.id.slice(0, 8)} · ${clean(job.error ?? job.state)}`;
+		rows.push({ key: job.id, title: label, status: "", detail: () => jobDetail(ctx, job.id) });
+	}
+	return { rows, state, jobs: s.counts ? jobs : [], error: false };
+}
+
+export async function decideMemory(ctx: ExtensionContext, active: () => boolean, decision: MemoryDecision) {
 	try {
-		const decision = await preview(ctx, status(ctx));
-		if (!active() || !decision) return;
+		if (!active()) return;
 		const { item, choice, proposal: p } = decision;
 		if (choice !== "approve" && (choice !== "reject" || item.state !== "waiting")) return;
 		const title = item.state === "approved" ? "Retry saving this approved memory?" : choice === "approve" ? "Save this memory?" : "Reject this proposal?";

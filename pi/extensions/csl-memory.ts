@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { bindFooterStatus } from "../lib/guard-status.ts";
-import { reviewMemory } from "../lib/memory-permission.ts";
+import { OPEN_MEMORY } from "../lib/memory-permission.ts";
 import { getAgentDir, getPackageDir, VERSION, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const require = createRequire(import.meta.url);
@@ -11,17 +11,12 @@ export default function memoryFormation(pi: ExtensionAPI) {
   for (const file of ["../../bin/memory/formation/bridge.js", "../../bin/memory/panel-status.js"]) {
     delete require.cache[require.resolve(file)];
   }
-  let label = "", reviewing = false;
+  let label = "";
   let current: ExtensionContext | undefined;
   let release: (() => void) | undefined;
-  async function open() {
-    const ctx = current;
-    if (!ctx || reviewing) return;
-    reviewing = true;
-    try { await reviewMemory(ctx, () => current === ctx); }
-    finally { reviewing = false; }
+  function open() {
+    if (current) pi.events.emit(OPEN_MEMORY, { session: current.sessionManager.getSessionId() });
   }
-  pi.registerCommand("memory-review", { description: "Inspect memory activity and proposals", handler: open });
   pi.on("session_start", (_event, ctx) => {
     release?.();
     label = "";
