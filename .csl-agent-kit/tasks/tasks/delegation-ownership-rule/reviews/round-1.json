@@ -1,0 +1,44 @@
+{
+  "taskId": "delegation-ownership-rule",
+  "snapshot": "snapshot:delegation-ownership-rule:cfba8e6b0b725f9d76deb656fa0265caa4c7b6d3f7aca548779c618aa31359a0",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "cfba8e6b0b725f9d76deb656fa0265caa4c7b6d3f7aca548779c618aa31359a0",
+  "files": [
+    "skills/meta/agent-hooks/references/csl-agent-kit-contract.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "在 Complete simple, bounded work 规则后追加指定文本，且仅出现一次。",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:9",
+        "observed": "已从头通读完整文件（第 1–50 行）。第 9 行为 Complete simple, bounded work 规则；第 10 行紧接其后，逐字包含要求的两句英文，全文仅出现一次。"
+      },
+      {
+        "requirement": "保持原结构。",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:6",
+        "observed": "工作区差异仅在既有项目符号列表中新增两条规则，没有删除、改写或重排其他内容；标题、Operating Sequence、Unified Task workflow、Execution Evidence 和 Contract Boundary 结构保持不变。反向核对发现，Git 基线中尚无 Complete simple, bounded work 规则，因此差异包含该规则和要求追加的规则两行；当前文本的位置与内容符合用户描述，但该基线不能证明前一规则在本次修改前已存在。"
+      },
+      {
+        "requirement": "保持既有授权边界。",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:8",
+        "observed": "第 8 行仍要求遇到实质授权变化、独立安全边界及用户明确停止时暂停；第 10 行将自主管理明确限定在用户既有授权内；第 33 行继续要求保留授权边界；第 47 行仍明确本合同不授予超出用户请求的权限，也不替代独立安全确认。新增规则没有删除这些限制。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "未提供作者自检记录或其他作者证据。上述观察来自本次直接读取完整文件、工作区差异、暂存区差异及文件 Git 状态；暂存区无差异。",
+    "limits": "本次为只读单文件文本审核，未检查运行时、执行测试或修改任何文件。审核对象为所提供 snapshot 标识对应路径的当前可读工作区内容；工具未提供独立计算该 snapshot 指纹的能力，因此未独立核验所给指纹。未发现有证据支持的阻断问题。"
+  },
+  "runId": "057556d2-9271-4bbd-bea9-4fdec65cc0ef",
+  "mode": "independent subagent",
+  "workspaceEvidence": [],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "在 Complete simple, bounded work 规则后追加指定文本，且仅出现一次。 (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:9): 已从头通读完整文件（第 1–50 行）。第 9 行为 Complete simple, bounded work 规则；第 10 行紧接其后，逐字包含要求的两句英文，全文仅出现一次。\n保持原结构。 (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:6): 工作区差异仅在既有项目符号列表中新增两条规则，没有删除、改写或重排其他内容；标题、Operating Sequence、Unified Task workflow、Execution Evidence 和 Contract Boundary 结构保持不变。反向核对发现，Git 基线中尚无 Complete simple, bounded work 规则，因此差异包含该规则和要求追加的规则两行；当前文本的位置与内容符合用户描述，但该基线不能证明前一规则在本次修改前已存在。\n保持既有授权边界。 (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:8): 第 8 行仍要求遇到实质授权变化、独立安全边界及用户明确停止时暂停；第 10 行将自主管理明确限定在用户既有授权内；第 33 行继续要求保留授权边界；第 47 行仍明确本合同不授予超出用户请求的权限，也不替代独立安全确认。新增规则没有删除这些限制。",
+  "authorEvidence": "未提供作者自检记录或其他作者证据。上述观察来自本次直接读取完整文件、工作区差异、暂存区差异及文件 Git 状态；暂存区无差异。",
+  "limits": "本次为只读单文件文本审核，未检查运行时、执行测试或修改任何文件。审核对象为所提供 snapshot 标识对应路径的当前可读工作区内容；工具未提供独立计算该 snapshot 指纹的能力，因此未独立核验所给指纹。未发现有证据支持的阻断问题。"
+}
