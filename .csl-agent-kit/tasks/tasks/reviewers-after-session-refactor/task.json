@@ -1,0 +1,66 @@
+{
+  "schema": "task/v2",
+  "id": "reviewers-after-session-refactor",
+  "title": "复核子代理重构后的两种 Reviewer",
+  "version": 11,
+  "updatedAt": "2026-12-19T12:22:21.762Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T12:19:31.801Z",
+  "scope": "对当前工作区只读复核，重点检查 Pi Session、Core、材料和审查边界",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "review",
+      "description": "确认两种审查模式在重构后实际可达能力、执行与登记路径，并明确回归和验证局限"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "追踪重构后的角色、引擎及权限路径"
+    },
+    {
+      "id": "verify",
+      "description": "离线核对两种模式的行为与兼容性"
+    }
+  ],
+  "startedAt": "2026-12-19T12:19:31.844Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-19T12:19:31.946Z",
+      "result": "确认 Markdown 定义、Session/Core 路由、Reviewer 独立白名单与 Full Agent 委派路径。",
+      "finishedAt": "2026-12-19T12:20:37.679Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T12:20:37.774Z",
+      "result": "经注册的 Pi 工具离线运行默认 Session 与显式 Core：材料、同轮审批、拒绝、过期证据、任务反馈和最终验收成立。16 项候选分页通过。",
+      "finishedAt": "2026-12-19T12:22:21.308Z"
+    }
+  },
+  "results": {
+    "review": "在当前重构源码执行 evals/reviewer/access.mjs、evals/reviewer/offline.mjs（16 个候选，60 页）及既有 Session rollout Reviewer 观察脚本。以 native Faux ModelRegistry 经实际 AgentSession 路径和配置 Core 复现两模式，覆盖作者材料、拒绝、单文件补读、证据变动与独立登记；Task 经 report/verify/complete。类型检查通过。docs/reviewer.md:61 与 docs/guide.md:186 的补读说明过期。仅离线模拟，未运行单元测试和真实模型。"
+  },
+  "childVersions": {},
+  "summary": "重构后两种 Reviewer 通过离线回归，Full Agent 的 Skills、MCP 与 Memory 仍独立。两处旧文档与同轮补读的现行行为不符。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅复核当前实现并回报结果，未修改交付文件。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "67d0d1b42900e5d250d03947d753a832c69b48e812a46a254f4aca4c820883e9",
+    "snapshot": "snapshot:reviewers-after-session-refactor:67d0d1b42900e5d250d03947d753a832c69b48e812a46a254f4aca4c820883e9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核两引擎模拟结果、分页、实际白名单及文档行号。无额外实现修改。",
+    "at": "2026-12-19T12:22:21.680Z"
+  },
+  "completedAt": "2026-12-19T12:22:21.762Z"
+}

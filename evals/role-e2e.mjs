@@ -4,7 +4,8 @@ import os from "node:os";
 import { join } from "node:path";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
-import { createFauxCore, fauxAssistantMessage as answer, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxRegistry } from './faux-registry.mjs';
+import { fauxAssistantMessage as answer, fauxToolCall } from "@earendil-works/pi-ai";
 import { store } from "../pi/lib/task-store.ts";
 import subagents from "../pi/extensions/csl-subagent.ts";
 import settings from "../pi/extensions/csl-settings.ts";
@@ -15,9 +16,8 @@ const home = fs.realpathSync(fs.mkdtempSync(join(os.tmpdir(), "csl-roles-")));
 const cwd = join(home, "workspace");
 fs.mkdirSync(cwd);
 process.env.CSL_AGENT_KIT_HOME = join(home, "settings");
-const provider = createFauxCore({});
+const provider = fauxRegistry();
 const model = provider.getModel();
-provider.getAvailable = () => [model];
 const ctx = {
 	cwd,
 	model,

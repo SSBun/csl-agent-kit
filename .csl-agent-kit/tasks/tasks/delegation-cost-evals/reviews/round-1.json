@@ -1,0 +1,88 @@
+{
+  "taskId": "delegation-cost-evals",
+  "snapshot": "snapshot:delegation-cost-evals:6659705b71c94e8fe6b973a24d884ca0901d9dbe3d3eef6e9cd7fa1570b04261",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6659705b71c94e8fe6b973a24d884ca0901d9dbe3d3eef6e9cd7fa1570b04261",
+  "files": [
+    "evals/scripts/evals.js",
+    "evals/subagent/README.md",
+    "evals/subagent/delegation.mjs",
+    "evals/subagent/observe.mjs",
+    "pi/extensions/csl-subagent.ts",
+    "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+    "skills/meta/task/references/operations.md",
+    "tests/agent-hooks.test.js",
+    "tests/subagent-delegation.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Default to direct work for simple tasks while distinguishing parallel lookups from agents.",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:9; skills/meta/task/references/operations.md:20; pi/extensions/csl-subagent.ts:240",
+        "observed": "All three guidance surfaces explicitly prefer direct execution for simple work and distinguish concurrent tools from delegation. Task instructions replace unconditional concurrent branch execution with a benefit assessment. These are behavioral instructions, not runtime guarantees of model choices."
+      },
+      {
+        "requirement": "Preserve explicit delegation and mandatory independent review.",
+        "location": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md:26; skills/meta/task/references/operations.md:20; evals/subagent/delegation.mjs:40",
+        "observed": "Direct-work guidance explicitly preserves both obligations. The decision scorer independently marks omitted or wrong review and requested Explorer roles as mismatches; direct tool actions cannot satisfy those obligations."
+      },
+      {
+        "requirement": "Provide an offline delegation decision benchmark with meaningful denominators.",
+        "location": "evals/subagent/delegation.mjs:7; evals/subagent/delegation.mjs:28; tests/subagent-delegation.test.mjs:14",
+        "observed": "The 13 cases cover direct work, justified parallel investigation, mandatory review and requested delegation. Scoring excludes tools from agent counts, tracks missing cases separately, rejects duplicate and unknown decisions, binds inputs to the catalog digest and returns null for empty denominators. Parallel cases require sufficient qualified investigators and separately identify excess runs."
+      },
+      {
+        "requirement": "Collect lifecycle diagnostics and preserve failed or cancelled execution states.",
+        "location": "evals/subagent/observe.mjs:22; evals/subagent/observe.mjs:95; evals/subagent/runner.mjs:117; tests/subagent-delegation.test.mjs:59",
+        "observed": "Non-finished statuses return unchanged before event parsing. Finished traces require ordered start, user message, final answer and end, permitting only an optional explicitly non-aborted settled event afterward. Retry, abort, incomplete tools and failed exit checks prevent pending status. Diagnostics persist check names and allowlisted terminal event types rather than raw payloads. Tests contain corresponding synthetic counterexamples."
+      },
+      {
+        "requirement": "Report delegation cost signals without treating them as proof of poor decisions.",
+        "location": "evals/subagent/observe.mjs:148; evals/subagent/observe.mjs:170; evals/subagent/README.md:21; tests/subagent-delegation.test.mjs:77",
+        "observed": "Cost comparisons use successful same-case, same-round Solo pairs. The slower-and-more-token count additionally requires delegation and valid token totals. Documentation states that this is a cost signal and that synthetic checks do not establish changed real-agent behavior."
+      },
+      {
+        "requirement": "Include regression checks in the evaluation unit entry point.",
+        "location": "evals/scripts/evals.js:45; tests/subagent-delegation.test.mjs:14; tests/agent-hooks.test.js:523",
+        "observed": "The unit command includes the new delegation test file. Synthetic tests exercise scoring, lifecycle acceptance and rejection, sanitization and cost pairing. Contract injection tests assert the new guidance and preservation of explicit delegation and review. Test execution was not performed during this read-only pass."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "No separate author execution evidence was supplied. Documentation and test assertions were inspected as artifacts, not treated as proof that tests passed or that online model behavior changed.",
+    "limits": "Read-only static review of all supplied files, following every continuation in review.files, with current Git diffs used to isolate relevant changes in mixed files. No tests or online model evaluations were run. The supplied snapshot identity was used as the review reference; its aggregate fingerprint was not independently recomputed. Unrelated Agent exposure, runtime capacity and steering changes were outside the delegated focus."
+  },
+  "runId": "4d66ed6d-f829-4d3a-a891-657fd18cd509",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "evals/subagent/runner.mjs",
+      "sha256": "5f45d301cbd5de4e272fe7a0e16d960df264a9f94396b7008312286e11377cb6"
+    },
+    {
+      "file": "evals/subagent/dispatch.mjs",
+      "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+    },
+    {
+      "file": "evals/subagent/observe.md",
+      "sha256": "d35d3859c6925f42e3db85c584091669fc8bdf8e335e22a10b89c84200c2e78a"
+    },
+    {
+      "file": "evals/reviewer/cases.mjs",
+      "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+      "sha256": "d88de9e39fc745ea0c9a686a2d68b7ff3e4098835d7a93474addd7d23b65a721"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Default to direct work for simple tasks while distinguishing parallel lookups from agents. (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:9; skills/meta/task/references/operations.md:20; pi/extensions/csl-subagent.ts:240): All three guidance surfaces explicitly prefer direct execution for simple work and distinguish concurrent tools from delegation. Task instructions replace unconditional concurrent branch execution with a benefit assessment. These are behavioral instructions, not runtime guarantees of model choices.\nPreserve explicit delegation and mandatory independent review. (skills/meta/agent-hooks/references/csl-agent-kit-contract.md:26; skills/meta/task/references/operations.md:20; evals/subagent/delegation.mjs:40): Direct-work guidance explicitly preserves both obligations. The decision scorer independently marks omitted or wrong review and requested Explorer roles as mismatches; direct tool actions cannot satisfy those obligations.\nProvide an offline delegation decision benchmark with meaningful denominators. (evals/subagent/delegation.mjs:7; evals/subagent/delegation.mjs:28; tests/subagent-delegation.test.mjs:14): The 13 cases cover direct work, justified parallel investigation, mandatory review and requested delegation. Scoring excludes tools from agent counts, tracks missing cases separately, rejects duplicate and unknown decisions, binds inputs to the catalog digest and returns null for empty denominators. Parallel cases require sufficient qualified investigators and separately identify excess runs.\nCollect lifecycle diagnostics and preserve failed or cancelled execution states. (evals/subagent/observe.mjs:22; evals/subagent/observe.mjs:95; evals/subagent/runner.mjs:117; tests/subagent-delegation.test.mjs:59): Non-finished statuses return unchanged before event parsing. Finished traces require ordered start, user message, final answer and end, permitting only an optional explicitly non-aborted settled event afterward. Retry, abort, incomplete tools and failed exit checks prevent pending status. Diagnostics persist check names and allowlisted terminal event types rather than raw payloads. Tests contain corresponding synthetic counterexamples.\nReport delegation cost signals without treating them as proof of poor decisions. (evals/subagent/observe.mjs:148; evals/subagent/observe.mjs:170; evals/subagent/README.md:21; tests/subagent-delegation.test.mjs:77): Cost comparisons use successful same-case, same-round Solo pairs. The slower-and-more-token count additionally requires delegation and valid token totals. Documentation states that this is a cost signal and that synthetic checks do not establish changed real-agent behavior.\nInclude regression checks in the evaluation unit entry point. (evals/scripts/evals.js:45; tests/subagent-delegation.test.mjs:14; tests/agent-hooks.test.js:523): The unit command includes the new delegation test file. Synthetic tests exercise scoring, lifecycle acceptance and rejection, sanitization and cost pairing. Contract injection tests assert the new guidance and preservation of explicit delegation and review. Test execution was not performed during this read-only pass.",
+  "authorEvidence": "No separate author execution evidence was supplied. Documentation and test assertions were inspected as artifacts, not treated as proof that tests passed or that online model behavior changed.",
+  "limits": "Read-only static review of all supplied files, following every continuation in review.files, with current Git diffs used to isolate relevant changes in mixed files. No tests or online model evaluations were run. The supplied snapshot identity was used as the review reference; its aggregate fingerprint was not independently recomputed. Unrelated Agent exposure, runtime capacity and steering changes were outside the delegated focus."
+}

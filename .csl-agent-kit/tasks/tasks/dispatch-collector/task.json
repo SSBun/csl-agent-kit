@@ -1,0 +1,151 @@
+{
+  "schema": "task/v2",
+  "id": "dispatch-collector",
+  "title": "调度评测采集与对照报告",
+  "version": 19,
+  "updatedAt": "2026-12-20T04:15:18.268Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T04:08:56.562Z",
+  "scope": "隔离 Pi 采集入口、轨迹核查、人工判定后的自动统计",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "pipeline",
+      "description": "五模式可采集，保留缺失和失败，按同题同轮比较"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现采集与统计"
+    },
+    {
+      "id": "check",
+      "description": "离线核实报告和边界"
+    }
+  ],
+  "startedAt": "2026-12-20T04:09:03.704Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:09:26.297Z",
+      "result": "新增 observe.mjs 和 observe.md，离线导入单次 Pi 事件并汇总人工核实的模块判定。",
+      "finishedAt": "2026-12-20T04:11:58.101Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:11:58.232Z",
+      "result": "合成事件五模式导入，均待评，判定后各 1 对成功、11 缺失，串行并行分别 0 与 4ms 重叠。",
+      "finishedAt": "2026-12-20T04:12:18.534Z"
+    }
+  },
+  "results": {
+    "pipeline": "TR-1 已补交互增量。五模式合成采集中，parallel 追加指令一次，报告 n=1，差值 1，其余 0。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "collector",
+      "targetIds": [
+        "pipeline"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/observe.mjs",
+      "change": "created"
+    },
+    {
+      "id": "guide",
+      "targetIds": [
+        "pipeline"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/observe.md",
+      "change": "created"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T04:13:36.195Z",
+      "kind": "review",
+      "text": "TR-1 已确认，补充交互次数配对差值。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T04:15:17.884Z",
+      "kind": "review",
+      "text": "复核 TR-1，配对差值包含零值，复审无阻塞。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "91be2f79-17cd-4262-a658-f0224983d3d0",
+      "snapshot": "snapshot:dispatch-collector:e341f721f70c58d31239939ccc99b57391a72fb2d8fb3faebf9a7893ae8a75e6",
+      "outcome": "findings",
+      "archiveHash": "d5152470ff1887de48356539a2e9e47ab7d837afaeebd8ab9d9c9e3636bdccff"
+    },
+    {
+      "runId": "fe151e82-f7ac-4e52-9070-c60f0ee9f4d7",
+      "snapshot": "snapshot:dispatch-collector:cf26c737d4016aafbf5930b1ab5c3d0bf1f97049cc5b4e070d6fb4e6ba27dd11",
+      "outcome": "no blocking findings",
+      "archiveHash": "27fa301958195d73dc2a69fb7d2a295d5a5addc39bc67e40566d3b2d0cba2043"
+    }
+  ],
+  "summary": "轨迹导入和报告按题目轮次比较耗时、Token 和交互，未执行真实采样。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核 TR-1",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/subagent/observe.md",
+        "sha256": "d35d3859c6925f42e3db85c584091669fc8bdf8e335e22a10b89c84200c2e78a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/observe.mjs",
+        "sha256": "8d29ab60caff1324d334d8a179458d696c636d5e81e7939c15b1f978b7b6b8c7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "cf26c737d4016aafbf5930b1ab5c3d0bf1f97049cc5b4e070d6fb4e6ba27dd11",
+    "snapshot": "snapshot:dispatch-collector:cf26c737d4016aafbf5930b1ab5c3d0bf1f97049cc5b4e070d6fb4e6ba27dd11",
+    "extra": [
+      {
+        "file": "evals/subagent/dispatch.mjs",
+        "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+      },
+      {
+        "file": "evals/subagent/dispatch.md",
+        "sha256": "2b7d98e9e8718ea940a217bd584870ebbac7444146177fcf96ecb6216c735b7c"
+      },
+      {
+        "file": "evals/reviewer/cases.mjs",
+        "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "离线合成五模式核对交互增量、Token、配对分母，最终语法检查通过，无遗留代理。未运行真实模型评测或测试套件。",
+    "at": "2026-12-20T04:15:18.092Z"
+  },
+  "completedAt": "2026-12-20T04:15:18.268Z"
+}

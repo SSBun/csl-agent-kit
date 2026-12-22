@@ -1,0 +1,118 @@
+{
+  "taskId": "isolated-dispatch-runner",
+  "snapshot": "snapshot:isolated-dispatch-runner:b56c3db12a8e39c7a2ba5fc1d539b3bb808c58adb87a2acf18f8be3ea5c2413b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b56c3db12a8e39c7a2ba5fc1d539b3bb808c58adb87a2acf18f8be3ea5c2413b",
+  "files": [
+    "evals/subagent/dispatch-gate.ts",
+    "evals/subagent/observe.mjs",
+    "evals/subagent/runner.md",
+    "evals/subagent/runner.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Offline preparation and probing must not sample a model.",
+        "location": "evals/subagent/runner.mjs:38-112,157-162",
+        "observed": "Read all four review.files completely. prepare generates temporary cases and reviewed-task snapshots without calling rpc; probe calls rpc without a task, sends get_state, and closes stdin after readiness. Prompt submission requires a task at line 88. Provider startup may access services, as documented."
+      },
+      {
+        "requirement": "Model tools must remain restricted on the trusted host.",
+        "location": "evals/subagent/dispatch-gate.ts:6-50; pi/lib/subagent-workspace.ts:107-120,181-205; pi/lib/subagent-session.ts:32-77",
+        "observed": "The gate requires the isolated case directory, exact file paths, permitted roles, fixed child budgets and at most four spawn attempts. Approval replies, follow_up, directory grants and other host tools are blocked. Workspace reads route through ctx.executeTool. Installed CLI 1.10.0 excerpts in host-hooks.txt show nested calls invoking the same blocking hook before tool execution. Child sessions use fixed scoped tools and empty resource discovery."
+      },
+      {
+        "requirement": "Real collection requires one explicit --live opt-in and must not replay a claimed sample.",
+        "location": "evals/subagent/runner.mjs:169-182",
+        "observed": "Only the exact live command with three arguments ending in --live reaches prompted execution. Samples must be new, and mkdirSync claims the sample directory before temporary preparation or Pi launch. A concurrent claimant fails directory creation; interrupted and recorded samples cannot re-enter this path."
+      },
+      {
+        "requirement": "Reviewer results must bind the prepared snapshot, cover the files and match registered feedback.",
+        "location": "evals/subagent/runner.mjs:49-57,123-130; evals/subagent/dispatch-gate.ts:28-32; pi/lib/subagent-roles.ts:22-89; pi/lib/subagent-runtime.ts:1062-1092",
+        "observed": "Reviewed preparation creates an R2 task snapshot. The gate requires its identity and the full allowed file set. Review finalization checks current assessment identity, observed file hashes and complete sequential reads before registration. Collection rechecks validation; the runner requires stored feedback to match a wait result's runId and serialized output. Malformed, incomplete or stale reviews cannot qualify as successful reviewed rows."
+      },
+      {
+        "requirement": "Failures, recovery and reports must preserve the planned denominator without automatic retry.",
+        "location": "evals/subagent/runner.mjs:64-102,114-155,174-195; evals/subagent/observe.mjs:22-104,122-159",
+        "observed": "Launch, protocol, timeout and output-overflow paths terminate collection with failure metadata. Collector failure falls back to an error row; an unrecorded claimed directory remains interrupted. Temporary directories are removed in finally. Reports include every planned matrix entry, classify absent rows as missing and require bound manual verdicts before pending rows pass. Report generation does not launch Pi."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined host-pi.txt and host-hooks.txt in full, including their continuations. They report CLI 1.10.0, readiness probes without prompts and preparation of 60 cases, and provide installed CLI excerpts for flags, RPC shutdown and nested blocking hooks. These are inherited evidence, not checks executed during this review.",
+    "limits": "Read-only source review of the supplied snapshot; snapshot identity validation is delegated to the host. No tests, CLI execution or real model sampling were performed. Inspected relevant supplied callers and report consumers; runner.mjs has no working-tree diff. Live provider behavior, successful child completion and actual usage accounting were not empirically verified. No prior ledger entries were supplied."
+  },
+  "runId": "91b97c33-10c2-4d94-9891-9b63af10b41d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/isolated-dispatch-runner/evidence/host-hooks.txt",
+      "sha256": "9abdbd6d537d7289b104e1ec28e3fbe775137e9d0fc69b286a6b171ed33e48b5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/isolated-dispatch-runner/evidence/host-pi.txt",
+      "sha256": "b480bf5c1d6aeb2dda5efe87a9314f870a2878f2f3c2e68810e764fede9d97fa"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "evals/subagent/dispatch.mjs",
+      "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "evals/subagent/observe.md",
+      "sha256": "d35d3859c6925f42e3db85c584091669fc8bdf8e335e22a10b89c84200c2e78a"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "dfdc794686e3bac7e197aa202de76d93b93b0bc8248684ead93b3189e540c3bf"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "70197f0a352e6b1762a96406fcc1ea13a90aafcef062ed1b9354cc6fc259399a"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Offline preparation and probing must not sample a model. (evals/subagent/runner.mjs:38-112,157-162): Read all four review.files completely. prepare generates temporary cases and reviewed-task snapshots without calling rpc; probe calls rpc without a task, sends get_state, and closes stdin after readiness. Prompt submission requires a task at line 88. Provider startup may access services, as documented.\nModel tools must remain restricted on the trusted host. (evals/subagent/dispatch-gate.ts:6-50; pi/lib/subagent-workspace.ts:107-120,181-205; pi/lib/subagent-session.ts:32-77): The gate requires the isolated case directory, exact file paths, permitted roles, fixed child budgets and at most four spawn attempts. Approval replies, follow_up, directory grants and other host tools are blocked. Workspace reads route through ctx.executeTool. Installed CLI 1.10.0 excerpts in host-hooks.txt show nested calls invoking the same blocking hook before tool execution. Child sessions use fixed scoped tools and empty resource discovery.\nReal collection requires one explicit --live opt-in and must not replay a claimed sample. (evals/subagent/runner.mjs:169-182): Only the exact live command with three arguments ending in --live reaches prompted execution. Samples must be new, and mkdirSync claims the sample directory before temporary preparation or Pi launch. A concurrent claimant fails directory creation; interrupted and recorded samples cannot re-enter this path.\nReviewer results must bind the prepared snapshot, cover the files and match registered feedback. (evals/subagent/runner.mjs:49-57,123-130; evals/subagent/dispatch-gate.ts:28-32; pi/lib/subagent-roles.ts:22-89; pi/lib/subagent-runtime.ts:1062-1092): Reviewed preparation creates an R2 task snapshot. The gate requires its identity and the full allowed file set. Review finalization checks current assessment identity, observed file hashes and complete sequential reads before registration. Collection rechecks validation; the runner requires stored feedback to match a wait result's runId and serialized output. Malformed, incomplete or stale reviews cannot qualify as successful reviewed rows.\nFailures, recovery and reports must preserve the planned denominator without automatic retry. (evals/subagent/runner.mjs:64-102,114-155,174-195; evals/subagent/observe.mjs:22-104,122-159): Launch, protocol, timeout and output-overflow paths terminate collection with failure metadata. Collector failure falls back to an error row; an unrecorded claimed directory remains interrupted. Temporary directories are removed in finally. Reports include every planned matrix entry, classify absent rows as missing and require bound manual verdicts before pending rows pass. Report generation does not launch Pi.",
+  "authorEvidence": "Examined host-pi.txt and host-hooks.txt in full, including their continuations. They report CLI 1.10.0, readiness probes without prompts and preparation of 60 cases, and provide installed CLI excerpts for flags, RPC shutdown and nested blocking hooks. These are inherited evidence, not checks executed during this review.",
+  "limits": "Read-only source review of the supplied snapshot; snapshot identity validation is delegated to the host. No tests, CLI execution or real model sampling were performed. Inspected relevant supplied callers and report consumers; runner.mjs has no working-tree diff. Live provider behavior, successful child completion and actual usage accounting were not empirically verified. No prior ledger entries were supplied."
+}

@@ -218,7 +218,7 @@ Queued request guidance.
     assert.match(firstSections.csl_prompt_context, /deploy-production/);
     assert.match(firstSections.csl_session_context, /CSL AGENT KIT CONTRACT ACTIVE/);
     assert.match(firstSections.csl_session_context, /Use Task workflows automatically for every eligible request/);
-    assert.match(firstSections.csl_session_context, /Read Task Entry Guidance/);
+    assert.match(firstSections.csl_session_context, /Use the `task` Skill for each concrete outcome/);
     assert.match(firstSections.csl_session_context, /follow the \[shared memory protocol\]/);
     assert.doesNotMatch(firstSections.csl_session_context, /Task Target Alignment Protocol|Effective mode:/);
     assert.match(firstSections.csl_task_mode, /Effective mode: confirm/);
@@ -272,7 +272,7 @@ test("routes project SOP candidates and tool reminders through the built-in hook
   writeFileSync(join(projectSops, "verify-project.md"), `---
 name: verify-project
 description: Verify this project.
-when_to_use: Use when verifying this project.
+when_to_use: Use when verifying deployment readiness for this project.
 ---
 `);
   writeFileSync(join(projectSops, "swift-decoder.md"), `---
@@ -289,9 +289,10 @@ description: Diagnose app startup failures.
 when_to_use: Use when diagnosing Xcode macOS app launching and startup failures.
 ---
 `);
-  const core = createRequire(import.meta.url)("../skills/meta/task-core-lib/shared/lib/task-core.js");
-  core.createTask(workspace, { id: "launch", title: "修复 macOS Xcode 启动问题", kind: "task", targets: ["T1: Xcode 应用可以启动。"] });
-  core.resumeTask(workspace, "launch");
+  const { store } = createRequire(import.meta.url)("../bin/tasks/store.js");
+  store(workspace, "init");
+  store(workspace, "create", "task", "launch", { title: "Fix Xcode macOS app launching and startup failures", scope: "Xcode", targets: [{id:"start", description:"App launches"}], steps: [] });
+  store(workspace, "start", "task", "launch", {expected:1});
 
   const previous = process.env.CSL_AGENT_KIT_HOME;
   process.env.CSL_AGENT_KIT_HOME = root;
@@ -307,7 +308,7 @@ when_to_use: Use when diagnosing Xcode macOS app launching and startup failures.
   try {
     cslContextHooks(api);
     await handlers.get("session_start")({ reason: "startup" }, context);
-    const event = userTurn("verify this project");
+    const event = userTurn("verify deployment readiness for this project");
     await handlers.get("before_agent_start")(event, context);
     const { csl_prompt_context: candidates } = event.systemPromptOptions.sections;
     assert.match(candidates, /Likely SOP Candidates For This Prompt\n- verify-project:/);

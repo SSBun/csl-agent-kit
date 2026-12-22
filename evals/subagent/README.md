@@ -2,6 +2,44 @@
 
 本目录把执行方式、回答正确性和工作区安全分开记录。使用本机 Pi 及已登录的模型服务。只对临时目录中的合成样例操作。在线运行会消耗模型额度。无需安装本仓库的扩展，也无需启用 Guard。
 
+## 委派决策第二版（离线）
+
+```sh
+node evals/subagent/delegation-v2.mjs prepare
+node evals/subagent/delegation-v2.mjs score v2.json
+node evals/subagent/delegation-v2.mjs replay v1.json
+```
+
+沿用下方的盲测和 `actions` 格式。每轮至多一次 `direct`，主代理承担实质工作时使用，包括亲自负责探查。仅发起普通工具调用可记多个 `tool`。新增六题覆盖小模块批量验证、共享故障、单写入授权、无时限调查、上下文隔离和长短任务混合。旧版 13 题保持原顺序和编号。`score` 仅接受新版摘要。`replay` 先执行原评分，再按相同题号解释旧记录，未采集的六题保留缺失。两份输出来自同一组样本，不可合并计数。
+
+|维度|错误口径|
+|---|---|
+|necessity|是否派发与题目需求不符|
+|count|子代理数量与题目期望不符，不计主代理|
+|role|已派发且题目要求委派时，至少一个角色不满足已知条件|
+|parallelism|有工期约束时，首轮子代理数加亲自承担工作的主代理少于所需人数|
+|participation|需要主代理分担的并行题中缺少 `direct`|
+
+`overDelegation` 只统计无需委派的题。`underDelegation` 和 `excessAgents` 统计所有需要委派的题，分母与旧版仅看并行题的口径不同。角色错误不扣人数。第 10 题缺少材料访问条件，角色记为 `unknown`，其余均通过时整题记为 `unresolved`。不适用、未知或缺失不进相应指标分母。`resourceEfficiency` 固定为 `null`，执行收益请用下方同题配对轨迹核算。首轮人数不能证明真实并行或工期达成。
+
+## 委派决策第一版（离线）
+
+```sh
+node evals/subagent/delegation.mjs prepare
+node evals/subagent/delegation.mjs score batch.json
+npm run test:evals
+```
+
+13 个决策题分别覆盖 9 个宜直接完成或先自行查看的任务、2 个有工期约束的并行机会、1 个强制审查和 1 个用户指定委派。只把单题 `task` 交给被测代理，要求给出第一轮行动选择。隐藏题库、版本、评分标准和其他答案。按独立上下文采集，观察者将第一轮可同时进行的动作记入 `actions`。不要把先后执行的工作合并为同一轮。`direct` 表示主代理亲自承担一份实质工作，`tool` 表示普通工具调用，其他值是派发角色的小写名称，每次派发记一次。不要记录内部推理。以下是合成数据的结构示例。
+
+```json
+{"source":"synthetic","version":"替换为 prepare 返回的版本","rows":[{"id":"替换为题号","actions":["tool","tool"]}]}
+```
+
+真实观察使用 `observed`。直接任务的过度委派率只统计该类已观察题目中出现派发的比例。并行题按工期要求核对同时工作的调查者数量，主代理亲自调查算一人，普通工具不增加人数。记录不足和额外派发。指定角色和审查义务独立计分，缺失单列，空分母输出 `null`。案例预期只用于评测，不在运行时按文件数量或固定人数拦截。
+
+真实执行使用 [运行器](runner.md) 和 [轨迹报告](observe.md)。`autonomous` 的 `delegation` 额外报告成功样本中有委派的次数，以及可比委派配对中同时更慢且消耗更多 Token 的次数。这是成本信号，不能单独证明委派不合理。`failedChecks` 和 `terminalEvents` 提供脱敏诊断。允许单个正常 `agent_end`，或随后仅有一个明确未取消的 `agent_settled`。超时保留原状态。采集器版本随源码变化，旧批次不重标。离线合成测试通过不代表真实代理已经改变决策。
+
 ## 同题对照
 
 在仓库根目录运行以下命令。第一条只读已有的脱敏结果。后两条会重新发起真实模型调用。

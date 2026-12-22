@@ -1,0 +1,212 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-capability-benchmark",
+  "title": "Reviewer 授权材料与能力对照评测",
+  "version": 30,
+  "updatedAt": "2026-12-19T06:06:43.233Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T05:46:56.207Z",
+  "scope": "补充授权上下文与材料请求，基于本机合成样例比较可选能力",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "reviewer",
+      "description": "Candidate 和 Task Reviewer 可以获得明确授权的材料并在同轮请求缺失文件，审查边界保持有效"
+    },
+    {
+      "id": "benchmark",
+      "description": "评估上下文、验证工具与记忆入口的收益和局限，给出配置建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "benchmark",
+      "description": "运行合成本机模型对照与回看历史评测"
+    },
+    {
+      "id": "access",
+      "description": "接入受限授权材料与同轮请求"
+    },
+    {
+      "id": "verify",
+      "description": "核对真实调用路径与审查边界，完成独立审查"
+    }
+  ],
+  "startedAt": "2026-12-19T05:46:56.270Z",
+  "states": {
+    "benchmark": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:04:00.781Z",
+      "result": "原始模型记录与重排后的记录字段逐项比对一致。",
+      "finishedAt": "2026-12-19T06:04:00.990Z"
+    },
+    "access": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:04:01.073Z",
+      "result": "正式 Pi 扩展模拟覆盖两种 Reviewer 的授权和归档。",
+      "finishedAt": "2026-12-19T06:04:01.176Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:04:01.260Z",
+      "result": "类型、技能和对照指标复算已验证。",
+      "finishedAt": "2026-12-19T06:04:01.373Z"
+    }
+  },
+  "results": {
+    "reviewer": "access.mjs 经实际注册的 Pi 工具验证 Candidate 与 Task 两模式预载文件、越权启动拒绝、同轮审批、拒绝、已读证据变化和独立任务反馈。现有 16 个离线候选贯通。",
+    "benchmark": "本机 Qwen 2B 运行 16 个版本 x 6 配置的按需与预载评测，192 份运行记录，按需未产生有效调用，预载整例判对 2–4/16。报告结合旧 Luna 配对证据。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T06:04:00.637Z",
+      "kind": "reset",
+      "text": "首轮触及轮次预算，压缩评测记录格式并保留每条观测，重新固定材料。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:06:42.032Z",
+      "kind": "review",
+      "text": "独立复审无阻塞发现。模拟已核对两种角色、未授权启动拒绝、同轮补读、拒绝及相关证据发生变化后失效。逐条复算评测两个批次。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "report",
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/report.md",
+      "targetIds": [
+        "benchmark"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "observations",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json",
+      "targetIds": [
+        "benchmark"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "为 Reviewer 提供按授权注入短材料和同轮追加单文件读取。保留既有工具范围，真实 MCP/Memory 委派未开放。本机合成对照与现有评测支持按需扩展。",
+  "review": {
+    "grade": "R2",
+    "reason": "压缩评测材料后复审权限、内容归属及证据完整性。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json",
+        "sha256": "9b3a0a654df3f9ef65c49724f88c437aa3b98086f4aad923bd262cb4caf49290",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/report.md",
+        "sha256": "abfde4868e09e6de00d7d6aef90be5347a1a6a174cbc9f8223376a6e67a5dd9e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/reviewer/README.md",
+        "sha256": "c6b16e3960efc0c2b4655dd4a5dcf39aea6902d0901690ac7a6a16cabff0bfdd",
+        "git": "5b59ef41520e5ade564ba74d36409c27de8c2c9f226024915d857a81ab103f34"
+      },
+      {
+        "file": "evals/reviewer/access.mjs",
+        "sha256": "6daf505ee135d00165b9f50f7f19508c29de57586689f13ba84aea78fdc509a7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/reviewer/capabilities.mjs",
+        "sha256": "008e66c5b0ee476245e529948992b93fd02304b6a2193549863a45d454251e60",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "35eea2dcef4ec9aa3ec325481b97ab3be35ab9652531e6e5ed0719ea70946904",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "1476b1639e56a937b17db0f529718359989ed4a629b8ef1039fff0fa7f18622f",
+        "git": "eb11b3172240f56e8d8f3bf3a52cdbc4f0127c849a9963ce9023fb6bc340012f"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42",
+        "git": "8a17d37b45454d2fd1898f15c1c8385e5f8111a702044384b0d090ff8f9576e1"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "467b8d7bc715fbceeb4ad968979eebaf3de437364b96593f1de19b5595fc4c0e",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e",
+        "git": "57a63b1405514619e97829b748a46d460a471f88d5466b7999ca98a152b6da9d"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "b6d655b3617165f605abe93c430fe2890bcb4d7a7a040348c2f0ff244eb512a1",
+        "git": "05ca17b5a2c1449d0188e82ab71715572dcc83c22fd6a7e6ee92966c607ac78f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9",
+    "snapshot": "snapshot:reviewer-capability-benchmark:b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb",
+        "git": "630f321a63abba46b8be231e5d18a8d60415369d002789f0d4018157f3f9f9df"
+      },
+      {
+        "file": "evals/reviewer/cases.mjs",
+        "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/report.md",
+        "sha256": "3c3f580916772d7f4bc5e56d8b94268a47b64b666529244871a6923b7fdb44af"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+        "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "fc5c52ce-ae27-4350-90e5-fbbad0fafbba",
+      "snapshot": "snapshot:reviewer-capability-benchmark:b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9",
+      "outcome": "no blocking findings",
+      "archiveHash": "bc368c691e0a0956f0ecf616d93acbb5177ae8e4e128851815cd12ad40eaef35"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "当前交付快照复核。Pi 扩展两模式模拟、16 项旧候选模拟、类型检查、Task Skill 检查和 192 条 Benchmark 复算通过；未运行项目单元测试和真实 Pi 客户端。",
+    "at": "2026-12-19T06:06:42.619Z"
+  },
+  "completedAt": "2026-12-19T06:06:43.233Z"
+}

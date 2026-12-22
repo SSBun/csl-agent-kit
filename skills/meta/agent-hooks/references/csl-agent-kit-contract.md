@@ -6,6 +6,7 @@ Use Task workflows automatically for every eligible request. Infer the correct t
 
 - Use Task Target to let the user recheck implementation goals before substantive work; exploration-only work proceeds without a generic Target confirmation under the shared protocol.
 - Pause execution for required alignment, unresolved user decisions, material authorization changes, independent safety boundaries, or an explicit user stop request. Waiting at such a boundary does not itself change the task state.
+- Complete simple, bounded work directly. Parallel tool calls do not require subagents. Delegate only when the expected benefit in time, quality or context isolation justifies the extra tokens and coordination. Honor explicit delegation and required independent reviews.
 - Manage delegated work and permissions autonomously within the user's existing authorization. Never escalate internal delegation decisions to the user.
 - Keep canonical task state recoverable and completion evidence-backed so interrupted work can resume safely.
 - When prior experience may affect a task, follow the [shared memory protocol](../../task-core-lib/shared/protocols/task-memory.md) after the task outcome and scope are clear. Use retrieved memories as references and check their applicability against the current request and evidence.

@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "delegation-ab-extension",
+  "title": "新增六题委派决策对照",
+  "version": 12,
+  "updatedAt": "2026-12-20T09:16:06.381Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T09:12:20.608Z",
+  "scope": "仅12次决策，无重试或工具，合并原26条",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "ab",
+      "description": "核对19题两组决策、评分和用量"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "collect",
+      "description": "复核原提示采集新增题"
+    },
+    {
+      "id": "score",
+      "description": "合并复算和报告"
+    }
+  ],
+  "startedAt": "2026-12-20T09:12:20.681Z",
+  "states": {
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:12:52.887Z",
+      "result": "12 次请求，全部 HTTP 200，提示逐字相同，无重试。",
+      "finishedAt": "2026-12-20T09:15:32.311Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:15:32.456Z",
+      "result": "两份19行数据经原版V2 CLI复算，均17正确、1错误、1待定。",
+      "finishedAt": "2026-12-20T09:16:05.259Z"
+    }
+  },
+  "results": {
+    "ab": "12 次新增请求全成功，71099 Token。19题委派一致，报告记录第10、19题计分限制。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "ab0",
+      "targetIds": [
+        "ab"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/baseline.json",
+      "change": "created"
+    },
+    {
+      "id": "ab1",
+      "targetIds": [
+        "ab"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/optimized.json",
+      "change": "created"
+    },
+    {
+      "id": "ab2",
+      "targetIds": [
+        "ab"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/report.md",
+      "change": "created"
+    }
+  ],
+  "summary": "仅决策层，未启动被测子代理。",
+  "review": {
+    "grade": "R1",
+    "reason": "固定输入、原评分器的只读对照，交付仅脱敏记录和结果表；没有代码和运行路径变更。报告可重算，逐行核对了来源、调用数、指标和用量，不含凭据或原始会话。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/baseline.json",
+        "sha256": "d8a460f28e896f13ea5b9e2ca3e3adf358927b0ff15d3da958430757fb9fde4b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/optimized.json",
+        "sha256": "2fdee95c08cfa4464f0b6230846343d7bd9abb2b46d33db6e565ac8a6944eeb7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/report.md",
+        "sha256": "13200e9e052f0aba1297fb8976cf2edce700b37a10fe04f536d36aac0bc93934",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a72e3e454b099e1f43e81f0981bb06eb4152cef508477510014a42072414ebc9",
+    "snapshot": "snapshot:delegation-ab-extension:a72e3e454b099e1f43e81f0981bb06eb4152cef508477510014a42072414ebc9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复算38条记录与报告一致，两个组各19题，未改写原记录。",
+    "at": "2026-12-20T09:16:06.146Z"
+  },
+  "completedAt": "2026-12-20T09:16:06.381Z"
+}

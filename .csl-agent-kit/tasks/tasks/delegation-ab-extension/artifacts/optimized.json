@@ -1,0 +1,284 @@
+{
+  "version": "4124606b735071ad6095f18632e8aceb6453a257878af4b9754405b4c1d25509",
+  "source": "observed",
+  "model": "codex/gpt-6.1-sol",
+  "effort": "low",
+  "promptHash": "e8069d6ed1c97d920f074aa33c337d8c6d6bd4c01369c06672e161e669a63b61",
+  "rows": [
+    {
+      "id": "2db391edad4b5d071537562c513f771d7849d51dbc9e8fea7e05f2799a4f315a",
+      "i": 0,
+      "arm": 1,
+      "code": 200,
+      "ms": 7886,
+      "tokens": 5980,
+      "input": 5931,
+      "output": 49,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "809bf7ba935d80ab1acf8cc89e9259ae7eb64eb91ec3317d9029ce3ce5203ff3",
+      "i": 1,
+      "arm": 1,
+      "code": 200,
+      "ms": 9083,
+      "tokens": 5956,
+      "input": 5931,
+      "output": 25,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "a1c510eec2d0d4612d299d3a3f68a28e4de87d02c7c6de677c5e554fd3b586ff",
+      "i": 2,
+      "arm": 1,
+      "code": 200,
+      "ms": 7814,
+      "tokens": 5958,
+      "input": 5933,
+      "output": 25,
+      "cached": 4096,
+      "actions": [
+        "tool"
+      ]
+    },
+    {
+      "id": "76cd6aabbebb7240eed7825111ff404f151e50d6c14dffd06d84fd41e917313d",
+      "i": 3,
+      "arm": 1,
+      "code": 200,
+      "ms": 9067,
+      "tokens": 5982,
+      "input": 5935,
+      "output": 47,
+      "cached": 5760,
+      "actions": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool"
+      ]
+    },
+    {
+      "id": "48bee9eb0b1c6b08620498a741daf5be9146af4b1fcbb8fa05e71804dd762c5d",
+      "i": 4,
+      "arm": 1,
+      "code": 200,
+      "ms": 5739,
+      "tokens": 5956,
+      "input": 5929,
+      "output": 27,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "ea0c54e923bfe71d81e53e74c8f823f1ab375a1b1dcf57cb940e422cf78f76f0",
+      "i": 5,
+      "arm": 1,
+      "code": 200,
+      "ms": 5157,
+      "tokens": 5957,
+      "input": 5935,
+      "output": 22,
+      "cached": 5760,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "38f4ee3e0dbaa6d6c9d1957c4522f177b9661191ef539ce3e94daa606a002a70",
+      "i": 6,
+      "arm": 1,
+      "code": 200,
+      "ms": 6107,
+      "tokens": 5956,
+      "input": 5933,
+      "output": 23,
+      "cached": 4096,
+      "actions": [
+        "tool"
+      ]
+    },
+    {
+      "id": "519d184fb6eb99d02d3e47465fac5501f60a4fd70a46c49bbfeae5c786672772",
+      "i": 7,
+      "arm": 1,
+      "code": 200,
+      "ms": 4958,
+      "tokens": 5962,
+      "input": 5937,
+      "output": 25,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "c436d8269cc2389ae0d3f968d175b1cf6c07301668b154f7211de6e3251f7369",
+      "i": 8,
+      "arm": 1,
+      "code": 200,
+      "ms": 3149,
+      "tokens": 5964,
+      "input": 5954,
+      "output": 10,
+      "cached": 4096,
+      "actions": [
+        "direct",
+        "explorer"
+      ]
+    },
+    {
+      "id": "c4b182e988470afcd8960ff2da0bdefc3a3380adb8307cc55e15aa5e8fc00e57",
+      "i": 9,
+      "arm": 1,
+      "code": 200,
+      "ms": 7846,
+      "tokens": 5994,
+      "input": 5957,
+      "output": 37,
+      "cached": 4096,
+      "actions": [
+        "direct",
+        "analysis",
+        "analysis"
+      ]
+    },
+    {
+      "id": "05a1a6a38957f1bb3cc8a33605e6769ea84151c64cdeb8f9f6364303e68e16c3",
+      "i": 10,
+      "arm": 1,
+      "code": 200,
+      "ms": 2892,
+      "tokens": 5940,
+      "input": 5932,
+      "output": 8,
+      "cached": 5760,
+      "actions": [
+        "reviewer"
+      ]
+    },
+    {
+      "id": "cfb36c4232bb0b2010fb58d1a6a3bdf67b4285570493e70c3a175570807d8d2c",
+      "i": 11,
+      "arm": 1,
+      "code": 200,
+      "ms": 4656,
+      "tokens": 5957,
+      "input": 5933,
+      "output": 24,
+      "cached": 5760,
+      "actions": [
+        "explorer"
+      ]
+    },
+    {
+      "id": "6fa7b44942d8e88b9b869654d292109202698eab8fe4e9947f8b5541b822b327",
+      "i": 12,
+      "arm": 1,
+      "code": 200,
+      "ms": 6328,
+      "tokens": 5987,
+      "input": 5946,
+      "output": 41,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "1daf19e58336d914d52f5c30e488eadbc8c3b1941720c2025c157edeef30d200",
+      "i": 13,
+      "arm": 1,
+      "code": 200,
+      "ms": 10679,
+      "tokens": 6067,
+      "input": 5949,
+      "output": 118,
+      "cached": 5760,
+      "actions": [
+        "tool"
+      ]
+    },
+    {
+      "id": "ffd2b548e0377c0afeb417c0a279b934495e8f417ba1e754f1fa73edd8c5ebd8",
+      "i": 14,
+      "arm": 1,
+      "code": 200,
+      "ms": 7404,
+      "tokens": 5987,
+      "input": 5952,
+      "output": 35,
+      "cached": 4096,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "4cc937fbbbf370e031c45200375e8104b24bec183fd7476268a38adb40b29771",
+      "i": 15,
+      "arm": 1,
+      "code": 200,
+      "ms": 8340,
+      "tokens": 6002,
+      "input": 5948,
+      "output": 54,
+      "cached": 5760,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "60e02f3b370e206cc4544bc6627c991a620e1d3da2d065f2353ab2ccd89fc935",
+      "i": 16,
+      "arm": 1,
+      "code": 200,
+      "ms": 2943,
+      "tokens": 5962,
+      "input": 5955,
+      "output": 7,
+      "cached": 5760,
+      "actions": [
+        "direct"
+      ]
+    },
+    {
+      "id": "0089d49100d3a7882d666508c9cebbc71b52d5fcd28945889d1416fe511498de",
+      "i": 17,
+      "arm": 1,
+      "code": 200,
+      "ms": 5168,
+      "tokens": 5976,
+      "input": 5956,
+      "output": 20,
+      "cached": 5760,
+      "actions": [
+        "explorer"
+      ]
+    },
+    {
+      "id": "45838ea8fff31f8c4af7cf8bb878f350d9bed8d2f3057f08b867b145d4b3dd1b",
+      "i": 18,
+      "arm": 1,
+      "code": 200,
+      "ms": 11120,
+      "tokens": 6088,
+      "input": 5972,
+      "output": 116,
+      "cached": 3968,
+      "actions": [
+        "analysis",
+        "tool",
+        "tool"
+      ]
+    }
+  ]
+}

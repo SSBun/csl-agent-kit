@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { Value } from "typebox/value";
-import { createFauxCore, fauxAssistantMessage as answer, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxRegistry } from '../faux-registry.mjs';
+import { fauxAssistantMessage as answer, fauxToolCall } from "@earendil-works/pi-ai";
 import extension from "../../pi/extensions/csl-subagent.ts";
 import { cases } from "./cases.mjs";
 
@@ -18,9 +19,8 @@ async function stage({ task, files }) {
 	const session = randomUUID(),
 		cwd = join(root, session);
 	mkdirSync(cwd);
-	const registry = createFauxCore({}),
+	const registry = fauxRegistry(),
 		model = registry.getModel();
-	registry.getAvailable = () => [model];
 	const ctx = {
 		cwd,
 		model,

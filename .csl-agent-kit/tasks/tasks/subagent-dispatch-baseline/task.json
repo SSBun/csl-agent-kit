@@ -1,0 +1,139 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-dispatch-baseline",
+  "title": "建立可复现的子代理调度评测基线",
+  "version": 14,
+  "updatedAt": "2026-12-20T04:02:10.916Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T03:57:59.473Z",
+  "scope": "Sprint 1 快照核查、离线案例和调度对照设计",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "base",
+      "description": "区分已提交基线和本地依赖，生成隔离的中大型任务及五模式对照输入"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "snapshot",
+      "description": "核查基线差异"
+    },
+    {
+      "id": "cases",
+      "description": "准备盲测数据与执行说明"
+    }
+  ],
+  "startedAt": "2026-12-20T03:58:07.074Z",
+  "states": {
+    "snapshot": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:58:29.270Z",
+      "result": "8313cc9 的 Pi、bin 归档与本地分别通过 tsc。旧 communication 场景要求 Analysis 提问和 runId 干预，提交版不支持。",
+      "finishedAt": "2026-12-20T03:58:44.293Z"
+    },
+    "cases": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:58:44.414Z",
+      "result": "生成 12 题、60 请求。逐题比较五模式文件与业务目标一致，模块分别 1、2、4 个。",
+      "finishedAt": "2026-12-20T04:00:40.126Z"
+    }
+  },
+  "results": {
+    "base": "归档与工作区均通过入口 tsc，确认 Analysis 和消息入口差异。脚本语法通过，实际导出 60 份盲请求与 12 份评分依据，同题五种模式文件和业务文本一致。未运行测试或真实采集。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "generator",
+      "targetIds": [
+        "base"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/dispatch.mjs",
+      "change": "created"
+    },
+    {
+      "id": "guide",
+      "targetIds": [
+        "base"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/dispatch.md",
+      "change": "created"
+    }
+  ],
+  "summary": "新增离线对照矩阵和评分说明。提交版仍缺少旧通信场景依赖。",
+  "review": {
+    "grade": "R2",
+    "reason": "评测隔离和版本差异需独立核查",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/subagent/dispatch.md",
+        "sha256": "2b7d98e9e8718ea940a217bd584870ebbac7444146177fcf96ecb6216c735b7c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/dispatch.mjs",
+        "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2607a1a58716247cb78775c8d823bb17fe052f72ff52b4e68122ea534e1df2b9",
+    "snapshot": "snapshot:subagent-dispatch-baseline:2607a1a58716247cb78775c8d823bb17fe052f72ff52b4e68122ea534e1df2b9",
+    "extra": [
+      {
+        "file": "evals/reviewer/cases.mjs",
+        "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+      },
+      {
+        "file": "evals/subagent/run.mjs",
+        "sha256": "0158a810f23918d2f64fcfa415a52606588493dd9e69fbe763a2852213f92753"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T04:02:09.867Z",
+      "kind": "review",
+      "text": "独立审查未发现阻塞。历史版本及编译由主代理分别通过 git archive 和 tsc 核查，审查者未独立复现编译。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "940cff96-088a-4eae-aed3-589254b7f157",
+      "snapshot": "snapshot:subagent-dispatch-baseline:2607a1a58716247cb78775c8d823bb17fe052f72ff52b4e68122ea534e1df2b9",
+      "outcome": "no blocking findings",
+      "archiveHash": "2d18e82aadb57073ebf78cc4b52b8c05bde287dbe19d4220982c04874bdf36cf"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核生成器语法与矩阵 60 行，任务快照核验、待办清空。未运行测试套件、真实模型评测或跨会话集成。",
+    "at": "2026-12-20T04:02:10.344Z"
+  },
+  "completedAt": "2026-12-20T04:02:10.916Z"
+}

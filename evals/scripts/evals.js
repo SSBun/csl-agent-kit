@@ -43,7 +43,7 @@ async function run([command, ...args]) {
   }
   if (command === "check") return runCli(args);
   if (command === "unit" && !args.length) {
-    const child = spawnSync(process.execPath, ["--test", "tests/skill-quality.test.mjs", "tests/evals.test.mjs"], { cwd: root, stdio: "inherit" });
+    const child = spawnSync(process.execPath, ["--test", "tests/skill-quality.test.mjs", "tests/evals.test.mjs", "tests/subagent-delegation.test.mjs"], { cwd: root, stdio: "inherit" });
     if (child.error) throw child.error;
     return child.status ?? 1;
   }

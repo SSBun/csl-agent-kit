@@ -1,0 +1,92 @@
+{
+  "taskId": "reviewer-capability-benchmark",
+  "snapshot": "snapshot:reviewer-capability-benchmark:b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json",
+    ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/report.md",
+    "evals/reviewer/README.md",
+    "evals/reviewer/access.mjs",
+    "evals/reviewer/capabilities.mjs",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-candidate.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-workspace.ts",
+    "skills/meta/task/references/operations.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Both Reviewer modes receive bounded, authorized, labeled file excerpts.",
+        "location": "pi/lib/subagent-registry.ts:292-317,350-353,382-387; pi/lib/subagent-workspace.ts:83-88,181-205,305-309",
+        "observed": "The input schema limits materials to four entries with explicit kinds. Preparation rejects duplicate paths and candidate changed-file materials, reads through scoped host access, and supplies file, kind, hash and an excerpt limited to 4096 UTF-16 units with a truncation notice. Both modes invoke the same material preparation function. Counterexample checked: naming an ungranted material does not itself grant access; excerpt resolution still requires an explicit file or directory grant."
+      },
+      {
+        "requirement": "A Reviewer can request one exact workspace file, wait for the same parent's decision and continue the same run.",
+        "location": "pi/lib/subagent-parent.ts:43-91; pi/lib/subagent-runtime.ts:482-506,664-676,831-867",
+        "observed": "Requests have unique IDs, permit only one pending request, and validate workspace-relative file syntax. Wait returns the pending request and original waitingOn run ID. Reply requires an active run, matching parent session and cwd, and matching nonbusy request ID. Approval invokes that run's prepared Reviewer callback and resolves the existing tool call. Counterexamples checked: a different parent, stale request ID or simultaneous second approval is rejected; no resumed Reviewer conversation or replacement run is created."
+      },
+      {
+        "requirement": "Denial and failed approval preserve the read-only boundary, with cancellation and cleanup.",
+        "location": "pi/lib/subagent-registry.ts:55-70,319-320,354-357,388-389; pi/lib/subagent-parent.ts:49-55,62-91; pi/lib/subagent-workspace.ts:311-323; pi/lib/subagent-runtime.ts:112-138",
+        "observed": "Reviewer tool allowlists contain scoped inspection tools and request_access, without write, edit, shell, MCP or Memory tools. Denial resolves without invoking the read callback. Successful approval adds only the exact file to a run-local read set; failed or cancelled approval removes a newly added grant. Run cancellation aborts the pending mailbox request, and finish clears reviewAccess. Counterexamples checked: approval cannot request an edit through the exposed Reviewer schema, and approval of a candidate changed file is rejected in favor of candidate reading."
+      },
+      {
+        "requirement": "Supplemental content drift participates in both review modes.",
+        "location": "pi/lib/subagent-workspace.ts:189-201; pi/lib/subagent-candidate.ts:99-105; pi/lib/subagent-roles.ts:46-53; pi/lib/subagent-runtime.ts:870-878; bin/tasks/lifecycle.js:212-231",
+        "observed": "Material and approved-file reads populate the same observed hash map as ordinary workspace reads. Candidate validation verifies all observed context files; task validation verifies supplemental observations and includes them in workspaceEvidence. Result collection rechecks completed reviews. Task feedback registration and subsequent owner reporting verify workspaceEvidence, and accepted supplemental evidence is retained as review.extra for later gates. Counterexample checked: changing an approved caller after reading does not disappear from validation merely because it was outside the original snapshot."
+      },
+      {
+        "requirement": "Existing candidate coverage, task validation and separate registration remain enforced.",
+        "location": "pi/lib/subagent-candidate.ts:67-106; pi/lib/subagent-registry.ts:359-403; pi/lib/subagent-roles.ts:22-73; bin/tasks/lifecycle.js:206-239",
+        "observed": "Candidate validation still checks submitted status, dependencies, base hashes and modes, and complete candidate source/diff coverage. Candidate finalization returns feedback without task registration. Task review still requires current assessment identity, snapshot coverage and a valid report; only a non-incomplete report reaches feedback registration. Owner reporting remains a separate operation with identity, ledger and evidence checks. Counterexamples checked: incomplete candidate coverage and unread task snapshot files cannot produce a completed valid review through these finalizers."
+      },
+      {
+        "requirement": "Benchmark summaries remain scoped to local synthetic classification and disclose material limitations.",
+        "location": "evals/reviewer/capabilities.mjs:9-24,88-162; evals/reviewer/cases.mjs:121-153; evals/reviewer/README.md:28-32; .csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/report.md:5-39; .csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json",
+        "observed": "The harness uses four synthetic projects, six arms, loopback Ollama, separate per-requirement preloaded calls and explicit classification scoring. Reference and memory evidence are simulated. The report's main table matches the supplied aggregate values, including zero valid on-demand runs and the preloaded error rates. It explicitly distinguishes response contracts, four independent projects, classification from formal reports, and synthetic reference/memory from real connectors. Historical comparison figures match the two supplied earlier summaries and retain their Candidate-only and small-sample limitations."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined evals/reviewer/access.mjs as authored verification code, not as an independently executed result. It scripts both Reviewer modes through registered extension tools, denial followed by an unauthorized read attempt, approved caller reading in the same run, task feedback registration, candidate/task separation, and candidate supplemental drift. Read the complete benchmark observations and all three supplied benchmark summaries. No tests or model requests were run during this review.",
+    "limits": "One independent read-only cold-snapshot pass over every supplied file, following all read continuations, with scoped Git diff inspection. Snapshot identity b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9 is verified by the host, as specified. Findings: none. Conclusions concern the supplied change and its visible callers; shared path/evidence helper internals, host permission-hook implementation, historical raw benchmark records and unrelated subsystems were outside the supplied file scope. Benchmark aggregate arithmetic was compared with reported aggregates and scoring code, without executing a full recomputation. No runtime test results were independently reproduced."
+  },
+  "runId": "fc5c52ce-ae27-4350-90e5-fbbad0fafbba",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb",
+      "git": "630f321a63abba46b8be231e5d18a8d60415369d002789f0d4018157f3f9f9df"
+    },
+    {
+      "file": "evals/reviewer/cases.mjs",
+      "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/report.md",
+      "sha256": "3c3f580916772d7f4bc5e56d8b94268a47b64b666529244871a6923b7fdb44af"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+      "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Both Reviewer modes receive bounded, authorized, labeled file excerpts. (pi/lib/subagent-registry.ts:292-317,350-353,382-387; pi/lib/subagent-workspace.ts:83-88,181-205,305-309): The input schema limits materials to four entries with explicit kinds. Preparation rejects duplicate paths and candidate changed-file materials, reads through scoped host access, and supplies file, kind, hash and an excerpt limited to 4096 UTF-16 units with a truncation notice. Both modes invoke the same material preparation function. Counterexample checked: naming an ungranted material does not itself grant access; excerpt resolution still requires an explicit file or directory grant.\nA Reviewer can request one exact workspace file, wait for the same parent's decision and continue the same run. (pi/lib/subagent-parent.ts:43-91; pi/lib/subagent-runtime.ts:482-506,664-676,831-867): Requests have unique IDs, permit only one pending request, and validate workspace-relative file syntax. Wait returns the pending request and original waitingOn run ID. Reply requires an active run, matching parent session and cwd, and matching nonbusy request ID. Approval invokes that run's prepared Reviewer callback and resolves the existing tool call. Counterexamples checked: a different parent, stale request ID or simultaneous second approval is rejected; no resumed Reviewer conversation or replacement run is created.\nDenial and failed approval preserve the read-only boundary, with cancellation and cleanup. (pi/lib/subagent-registry.ts:55-70,319-320,354-357,388-389; pi/lib/subagent-parent.ts:49-55,62-91; pi/lib/subagent-workspace.ts:311-323; pi/lib/subagent-runtime.ts:112-138): Reviewer tool allowlists contain scoped inspection tools and request_access, without write, edit, shell, MCP or Memory tools. Denial resolves without invoking the read callback. Successful approval adds only the exact file to a run-local read set; failed or cancelled approval removes a newly added grant. Run cancellation aborts the pending mailbox request, and finish clears reviewAccess. Counterexamples checked: approval cannot request an edit through the exposed Reviewer schema, and approval of a candidate changed file is rejected in favor of candidate reading.\nSupplemental content drift participates in both review modes. (pi/lib/subagent-workspace.ts:189-201; pi/lib/subagent-candidate.ts:99-105; pi/lib/subagent-roles.ts:46-53; pi/lib/subagent-runtime.ts:870-878; bin/tasks/lifecycle.js:212-231): Material and approved-file reads populate the same observed hash map as ordinary workspace reads. Candidate validation verifies all observed context files; task validation verifies supplemental observations and includes them in workspaceEvidence. Result collection rechecks completed reviews. Task feedback registration and subsequent owner reporting verify workspaceEvidence, and accepted supplemental evidence is retained as review.extra for later gates. Counterexample checked: changing an approved caller after reading does not disappear from validation merely because it was outside the original snapshot.\nExisting candidate coverage, task validation and separate registration remain enforced. (pi/lib/subagent-candidate.ts:67-106; pi/lib/subagent-registry.ts:359-403; pi/lib/subagent-roles.ts:22-73; bin/tasks/lifecycle.js:206-239): Candidate validation still checks submitted status, dependencies, base hashes and modes, and complete candidate source/diff coverage. Candidate finalization returns feedback without task registration. Task review still requires current assessment identity, snapshot coverage and a valid report; only a non-incomplete report reaches feedback registration. Owner reporting remains a separate operation with identity, ledger and evidence checks. Counterexamples checked: incomplete candidate coverage and unread task snapshot files cannot produce a completed valid review through these finalizers.\nBenchmark summaries remain scoped to local synthetic classification and disclose material limitations. (evals/reviewer/capabilities.mjs:9-24,88-162; evals/reviewer/cases.mjs:121-153; evals/reviewer/README.md:28-32; .csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/report.md:5-39; .csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json): The harness uses four synthetic projects, six arms, loopback Ollama, separate per-requirement preloaded calls and explicit classification scoring. Reference and memory evidence are simulated. The report's main table matches the supplied aggregate values, including zero valid on-demand runs and the preloaded error rates. It explicitly distinguishes response contracts, four independent projects, classification from formal reports, and synthetic reference/memory from real connectors. Historical comparison figures match the two supplied earlier summaries and retain their Candidate-only and small-sample limitations.",
+  "authorEvidence": "Examined evals/reviewer/access.mjs as authored verification code, not as an independently executed result. It scripts both Reviewer modes through registered extension tools, denial followed by an unauthorized read attempt, approved caller reading in the same run, task feedback registration, candidate/task separation, and candidate supplemental drift. Read the complete benchmark observations and all three supplied benchmark summaries. No tests or model requests were run during this review.",
+  "limits": "One independent read-only cold-snapshot pass over every supplied file, following all read continuations, with scoped Git diff inspection. Snapshot identity b58a422e2a5925f3c5207b9a2c0174d796bea57ee3f3d1197cdc8a087f7774a9 is verified by the host, as specified. Findings: none. Conclusions concern the supplied change and its visible callers; shared path/evidence helper internals, host permission-hook implementation, historical raw benchmark records and unrelated subsystems were outside the supplied file scope. Benchmark aggregate arithmetic was compared with reported aggregates and scoring code, without executing a full recomputation. No runtime test results were independently reproduced."
+}

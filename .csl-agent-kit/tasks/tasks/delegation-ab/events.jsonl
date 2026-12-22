@@ -1,0 +1,12 @@
+{"id":"delegation-ab","version":1,"type":"task.created","at":"2026-12-20T08:42:48.368Z","change":{"status":"pending","planRevision":1}}
+{"id":"delegation-ab","version":2,"type":"task.start","at":"2026-12-20T08:43:00.664Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-ab","version":3,"type":"task.node","at":"2026-12-20T08:43:09.767Z","change":{"status":"in_progress","planRevision":1,"nodeId":"sample","nodeStatus":"in_progress"}}
+{"id":"delegation-ab","version":4,"type":"task.node","at":"2026-12-20T08:49:04.389Z","change":{"status":"in_progress","planRevision":1,"nodeId":"sample","nodeStatus":"completed"}}
+{"id":"delegation-ab","version":5,"type":"task.node","at":"2026-12-20T08:49:04.508Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"in_progress"}}
+{"id":"delegation-ab","version":6,"type":"task.node","at":"2026-12-20T08:49:04.631Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"completed"}}
+{"id":"delegation-ab","version":7,"type":"task.describe","at":"2026-12-20T08:49:04.748Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-ab","version":8,"type":"task.result","at":"2026-12-20T08:49:04.871Z","change":{"status":"in_progress","planRevision":1,"targetId":"ab"}}
+{"id":"delegation-ab","version":9,"type":"task.note","at":"2026-12-20T08:49:04.994Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-ab","version":10,"type":"task.assess","at":"2026-12-20T08:49:05.128Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-ab","version":11,"type":"task.verify","at":"2026-12-20T08:49:13.275Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-ab","version":12,"type":"task.complete","at":"2026-12-20T08:49:13.430Z","change":{"status":"completed","planRevision":1}}

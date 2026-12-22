@@ -1,0 +1,268 @@
+本机 Pi 1.10.0 嵌套调用与阻断路径，原始行号和摘要。
+b480bf5c1d6aeb2dda5efe87a9314f870a2878f2f3c2e68810e764fede9d97fa  .csl-agent-kit/tasks/tasks/isolated-dispatch-runner/evidence/host-pi.txt
+5f45d301cbd5de4e272fe7a0e16d960df264a9f94396b7008312286e11377cb6  evals/subagent/runner.mjs
+51bdbf98a5ed0889788f561ae581252237f2fe4c74efbb939ba42ef23727e66d  evals/subagent/observe.mjs
+fb8e91653830c9f93739f408d6b7abe30923c9e80ec9e16c8ea881c238333800  evals/subagent/runner.md
+bcdc0295084d9424722d2b69b0671e5ef2aceff11abb32b61d942c8c49dc187d  evals/subagent/dispatch-gate.ts
+a0468f1cd0ac56c235df4b88d57771c24b44f0088aca2b4c5c1ba7ec1a30496f  core/agent-session.js
+394         this.agent.beforeToolCall = (context) => this._beforeToolCall(context);
+395         this.agent.afterToolCall = (context) => this._afterToolCall(context);
+396     }
+397     /** `tool_call` handlers. `parentToolCallId` is set for calls another tool made. */
+398     async _beforeToolCall({ toolCall, args }, parentToolCallId) {
+399         const runner = this._extensionRunner;
+400         if (!runner.hasHandlers("tool_call")) {
+401             return undefined;
+402         }
+403         try {
+404             return await runner.emitToolCall({
+405                 type: "tool_call",
+406                 toolName: toolCall.name,
+407                 toolCallId: toolCall.id,
+408                 ...(parentToolCallId ? { parentToolCallId } : {}),
+409                 input: args,
+410             });
+411         }
+412         catch (err) {
+413             if (err instanceof Error) {
+414                 throw err;
+415             }
+416             throw new Error(`Extension failed, blocking execution: ${String(err)}`);
+417         }
+418     }
+419     /** `tool_result` handlers and image normalization. `parentToolCallId` is set for calls another tool made. */
+420     async _afterToolCall({ toolCall, args, result, isError }, parentToolCallId) {
+421         const runner = this._extensionRunner;
+422         const hookResult = runner.hasHandlers("tool_result")
+423             ? await runner.emitToolResult({
+459     async _executeNestedToolCall(parentToolCallId, name, args, options) {
+460         this._nestedToolCalls ??= new NestedToolCallRunner({
+461             getTools: () => this._getCallableTools(),
+462             isSequential: () => this.agent.toolExecution === "sequential",
+463             runToolCall: (toolCall, parentId, signal, onUpdate) => {
+464                 const assistantMessage = this._findLastAssistantMessage();
+465                 if (!assistantMessage) {
+466                     return Promise.resolve({
+467                         toolCall,
+468                         result: { content: [{ type: "text", text: "No assistant message issued this call" }], details: {} },
+469                         isError: true,
+470                     });
+471                 }
+472                 return runToolCall(toolCall, {
+473                     tools: this._getCallableTools(),
+474                     assistantMessage,
+475                     context: { messages: this.agent.state.messages, tools: this.agent.state.tools },
+476                     beforeToolCall: (context) => this._beforeToolCall(context, parentId),
+477                     afterToolCall: (context) => this._afterToolCall(context, parentId),
+478                     signal,
+479                     onUpdate,
+480                 });
+481             },
+482             emit: async (event) => {
+483                 await this._extensionRunner.emit(event);
+484                 this._emit(event);
+485             },
+486         });
+487         return this._nestedToolCalls.execute(parentToolCallId, name, args, options);
+488     }
+3006             executeTool: (callerId, name, args, options) => this._executeNestedToolCall(callerId, name, args, options),
+62a69500b63b1967e350305aa5f6762345ceb397fe5c5e7f6e6ca6c8fc16c034  core/nested-tool-calls.js
+98     async execute(callerId, name, args, options = {}) {
+99         let scope = this.scopes.get(callerId);
+100         if (!scope) {
+101             scope = { recorder: new NestedCallRecorder(), nextId: 1, holdsQueue: false };
+102             this.scopes.set(callerId, scope);
+103         }
+104         const toolCall = {
+105             type: "toolCall",
+106             id: `${callerId}/${scope.nextId++}`,
+107             name,
+108             arguments: (args ?? {}),
+109         };
+110         const record = scope.recorder.start(toolCall);
+111         await this.host.emit({
+112             type: "tool_execution_start",
+113             toolCallId: toolCall.id,
+114             toolName: name,
+115             args: toolCall.arguments,
+116             parentToolCallId: callerId,
+117         });
+118         const exclusive = !scope.holdsQueue &&
+119             (this.host.isSequential() ||
+120                 this.host.getTools().find((tool) => tool.name === name)?.executionMode === "sequential");
+121         let release;
+122         if (exclusive) {
+123             const previous = this.queueTail;
+124             this.queueTail = new Promise((resolve) => {
+125                 release = resolve;
+126             });
+127             await previous;
+128         }
+129         this.scopes.set(toolCall.id, {
+130             recorder: scope.recorder,
+131             nextId: 1,
+132             holdsQueue: scope.holdsQueue || exclusive,
+133         });
+134         let outcome;
+135         try {
+136             outcome = await this.host.runToolCall(toolCall, callerId, options.signal, async (partialResult) => {
+137                 options.onUpdate?.(partialResult);
+138                 await this.host.emit({
+139                     type: "tool_execution_update",
+140                     toolCallId: toolCall.id,
+141                     toolName: name,
+142                     args: toolCall.arguments,
+143                     partialResult,
+144                     parentToolCallId: callerId,
+145                 });
+146             });
+147         }
+148         finally {
+149             this.scopes.delete(toolCall.id);
+150             release?.();
+151         }
+152         scope.recorder.finish(record, outcome.isError, textOf(outcome.result));
+153         // Nested results are not persisted, so their usage is only counted through the recorder.
+154         if (outcome.result.usage)
+155             scope.recorder.addUsage(outcome.result.usage);
+156         await this.host.emit({
+157             type: "tool_execution_end",
+158             toolCallId: toolCall.id,
+159             toolName: name,
+160             result: outcome.result,
+161             isError: outcome.isError,
+162             ...(outcome.durationMs === undefined ? {} : { durationMs: outcome.durationMs }),
+163             parentToolCallId: callerId,
+164         });
+165         return outcome;
+166     }
+167     /** Remove and return the record of the nested calls a model-issued call made. */
+168     takeRecord(toolCallId) {
+169         const scope = this.scopes.get(toolCallId);
+170         this.scopes.delete(toolCallId);
+171         if (!scope)
+172             return undefined;
+173         return { calls: scope.recorder.snapshot(), usage: scope.recorder.totalUsage };
+174     }
+175     clear() {
+176         this.scopes.clear();
+177     }
+178 }
+179 //# sourceMappingURL=nested-tool-calls.js.map
+814277a2f35bb22bb950a5b73a61958936f790a2d6c2ad51cf94b6f73252649b  core/extensions/runner.js
+709:     * `tools` and `executeTool()`. `signal` is the default signal of nested calls.
+710-     */
+711-    createToolContext(toolCallId, signal) {
+712-        const runner = this;
+713-        // createContext() returns a fresh object, so adding properties does not affect other contexts.
+714-        return Object.defineProperties(this.createContext(), {
+715-            tools: {
+716-                get() {
+--
+721:            executeTool: {
+722-                value: async (name, args, options = {}) => {
+723-                    runner.assertActive();
+724-                    if (!runner.executeToolFn) {
+725-                        return {
+726-                            toolCall: { type: "toolCall", id: `${toolCallId}/0`, name, arguments: {} },
+727-                            result: {
+728-                                content: [{ type: "text", text: "Nested tool calls are not available in this context" }],
+972     async emitToolCall(event) {
+973         const ctx = this.createContext();
+974         let result;
+975         for (const { handlers } of snapshotEventHandlers(this.extensions, "tool_call")) {
+976             for (const handler of handlers) {
+977                 const handlerResult = await handler(event, ctx);
+978                 if (handlerResult) {
+979                     result = handlerResult;
+980                     if (result.block) {
+981                         return result;
+982                     }
+983                 }
+984             }
+985         }
+986         return result;
+987     }
+988     async emitUserBash(event) {
+989         const ctx = this.createContext();
+990         for (const { ext, handlers } of snapshotEventHandlers(this.extensions, "user_bash")) {
+991             for (const handler of handlers) {
+992                 try {
+993                     const handlerResult = await handler(event, ctx);
+994                     if (handlerResult === undefined)
+995                         continue;
+996                     if (!isUserBashEventResult(handlerResult)) {
+997                         throw new Error("Invalid user_bash handler result: return undefined for local execution or exactly one valid { operations } or { result } object");
+998                     }
+999                     return handlerResult;
+1000                 }
+1001                 catch (err) {
+1002                     const message = err instanceof Error ? err.message : String(err);
+1003                     const stack = err instanceof Error ? err.stack : undefined;
+1004                     this.emitError({
+1005                         extensionPath: ext.path,
+1006                         event: "user_bash",
+804c6b15e67f265cb1fe5f09b4e0c7a3fd502e3e5f086ae0378ca6864436b75e  ../../pi-agent-core/dist/agent-loop.js
+494         };
+495     }
+496     try {
+497         const preparedToolCall = prepareToolCallArguments(tool, toolCall);
+498         const validatedArgs = validateToolArguments(tool, preparedToolCall);
+499         if (config.beforeToolCall) {
+500             const beforeResult = await config.beforeToolCall({
+501                 assistantMessage,
+502                 toolCall,
+503                 args: validatedArgs,
+504                 context: currentContext,
+505             }, signal);
+506             if (signal?.aborted) {
+507                 return {
+508                     kind: "immediate",
+509                     result: createErrorToolResult("Operation aborted"),
+510                     isError: true,
+511                 };
+512             }
+513             if (beforeResult?.block) {
+514                 const result = createErrorToolResult(beforeResult.reason || "Tool execution was blocked");
+515                 if (beforeResult.terminate === true) {
+516                     result.terminate = true;
+517                 }
+518                 return {
+519                     kind: "immediate",
+520                     result,
+521                     isError: true,
+522                 };
+523             }
+524         }
+525         return {
+526             kind: "prepared",
+551  * validation, `beforeToolCall`, execution, and `afterToolCall`. Emits no events and adds no
+552  * messages. Tools that call other tools use this so the hooks (for example permission checks)
+553  * apply to those calls too.
+554  *
+555  * Never rejects for tool failures: an aborted `signal`, unknown tools, validation errors, blocked
+556  * calls, and thrown errors come back as `isError: true`. An aborted `signal` is checked first,
+557  * before the hooks run.
+558  */
+559 export async function runToolCall(toolCall, options) {
+560     const { assistantMessage, context, signal } = options;
+561     const preparation = await prepareToolCall(context, assistantMessage, toolCall, options, signal, options.tools);
+562     if (preparation.kind === "immediate") {
+563         return { toolCall, result: preparation.result, isError: preparation.isError };
+564     }
+565     const executed = await executePreparedToolCall(preparation, signal, options.onUpdate ?? (() => { }));
+566     return finalizeExecutedToolCall(context, assistantMessage, preparation, executed, options, signal);
+567 }
+568 async function executePreparedToolCall(prepared, signal, onUpdate) {
+569     const updateEvents = [];
+570     let acceptingUpdates = true;
+571     const startedAt = performance.now();
+572     const elapsed = () => Math.round(performance.now() - startedAt);
+573     try {
+574         const result = await prepared.tool.execute(prepared.toolCall.id, prepared.args, signal, (partialResult) => {
+575             if (!acceptingUpdates)
+576                 return;
+577             updateEvents.push(Promise.resolve(onUpdate(partialResult)));
+578         });
+579         const durationMs = elapsed();
+580         acceptingUpdates = false;

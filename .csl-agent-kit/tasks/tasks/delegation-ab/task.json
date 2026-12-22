@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "delegation-ab",
+  "title": "调度指导改动前后决策对照",
+  "version": 12,
+  "updatedAt": "2026-12-20T08:49:13.430Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T08:42:48.368Z",
+  "scope": "26 次单轮决策，无工具、无重试",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "ab",
+      "description": "逐题报告正确率、资源和委派偏差"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "sample",
+      "description": "核对输入并采集两组决策"
+    },
+    {
+      "id": "score",
+      "description": "复算并报告"
+    }
+  ],
+  "startedAt": "2026-12-20T08:43:00.664Z",
+  "states": {
+    "sample": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:43:09.767Z",
+      "result": "26 次 HTTP 200，26 个不同样本，无重试，无工具。",
+      "finishedAt": "2026-12-20T08:49:04.389Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:49:04.508Z",
+      "result": "既有评分器和独立逐题复算一致。记录第10题限制。",
+      "finishedAt": "2026-12-20T08:49:04.631Z"
+    }
+  },
+  "results": {
+    "ab": "26 个独立样本逐题匹配，无缺失。两组动作相同，12/13。旧 75494 Token，新 77549。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "report",
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/delegation-ab/artifacts/report.md",
+      "targetIds": [
+        "ab"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "未观察到委派选择变化。第10题角色判定存疑，原分保留。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅生成既定实测结果表，边界清楚；不改变运行路径或评分规则；报告可校正且无敏感信息；原评分器和独立求和核对全部样本及限制。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/delegation-ab/artifacts/report.md",
+        "sha256": "b391ce42c39ab64bfa1927573f38b79d68bf8e02124dfd5dae371df73a72d6cd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "32c4f0d2539e4f0808d7bde47c0971daf942663c81d908ce3e767660a51418a9",
+    "snapshot": "snapshot:delegation-ab:32c4f0d2539e4f0808d7bde47c0971daf942663c81d908ce3e767660a51418a9"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "报告13行，核对26个请求和两组输入输出、缓存、时延及评分，无缺失。",
+    "at": "2026-12-20T08:49:13.275Z"
+  },
+  "completedAt": "2026-12-20T08:49:13.430Z"
+}

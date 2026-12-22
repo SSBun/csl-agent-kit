@@ -25,6 +25,12 @@ node evals/reviewer/suite.mjs score batch.json
 
 `preview` 只执行仓库内置可信合成代码，在临时目录通过公开 API 重现每个版本的两个业务行为，并校验与预设标签一致。它还注入合成漏报、误报、超时、重复、过期和缺失结果。`offline.mjs` 通过注册的 `csl_subagent_spawn` 让模拟 Worker 提交私有候选，再由新的模拟 Reviewer 顺序读完候选，验证工具和分页。两个入口都没有测量真实模型能力。
 
+## Reviewer 能力对照
+
+`node --experimental-strip-types evals/reviewer/access.mjs` 用模拟模型经过正式 Pi 工具入口，检查 Candidate 和 Task Reviewer 的材料预载、同轮文件审批及证据失效。
+
+`node evals/reviewer/capabilities.mjs preview` 核对六种能力组合的合成输入。`local <新目录>` 在本机 Ollama 的 `qwen3.5:2b` 上测简化按需协议。`preloaded <新目录>` 逐条判断预载材料能否支持两项行为。两种模式均只调用回环地址并使用合成代码，产出记录、命中、误报、用量和耗时。永久的工具接口、完整 QA 报告与真实 MCP 或 Memory 查询均在此试验范围之外。
+
 ## 独立采集与标注
 
 `prepare` 输出 `digest` 和 `requests`。采集端只把单条 `input.task` 和 `input.files` 交给独立审查者。文件映射可作为隔离候选，也可构造独立的任务快照。禁止让审查者访问本目录、摘要、其他版本、评分记录和 `oracle`。真实模型采集须另行授权。不同模型、模式、重复轮次各保存一个批次，使用同一摘要按 ID 配对。`source` 记录模型、思考等级、代码版本、审查模式和轮次。不要保存私密推理或凭据。

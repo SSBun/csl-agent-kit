@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "dispatch-live-pilot",
+  "title": "真实模型中型案例五模式试跑",
+  "version": 12,
+  "updatedAt": "2026-12-20T08:11:11.481Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T08:04:04.671Z",
+  "scope": "一个双模块七文件案例，五种模式各一次，禁止自动重试或扩展",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "pilot",
+      "description": "实测五组，核对答案与资源使用，记录故障与限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "sample",
+      "description": "依次运行五种模式"
+    },
+    {
+      "id": "review",
+      "description": "核查证据与对照报告"
+    }
+  ],
+  "startedAt": "2026-12-20T08:04:12.677Z",
+  "states": {
+    "sample": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:04:29.499Z",
+      "result": "五个授权样本均已采集，各执行一次。均有最终回答，五份轨迹均 incomplete，无重跑。",
+      "finishedAt": "2026-12-20T08:10:12.243Z"
+    },
+    "review": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:10:12.376Z",
+      "result": "核对五份回答及其摘要，均正确识别两个缺陷。正式统计 5 incomplete、55 未授权未运行，零有效配对。",
+      "finishedAt": "2026-12-20T08:11:10.505Z"
+    }
+  },
+  "results": {
+    "pilot": "已执行五个不同模式各一次，模型、环境、案例相同。核对 5 份摘要、5 份答案、总量 417044 Token、282635ms。报告保留全部 incomplete，无成功配对，未推断性能优势。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "report",
+      "targetIds": [
+        "pilot"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/dispatch-live-pilot/artifacts/pilot.md",
+      "change": "created"
+    },
+    {
+      "id": "data",
+      "targetIds": [
+        "pilot"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/dispatch-live-pilot/evidence/pilot.json",
+      "change": "created"
+    }
+  ],
+  "summary": "已按授权完成五组试跑，正式轨迹均未通过。仅保存脱敏结果及核查说明，未重试。",
+  "review": {
+    "grade": "R1",
+    "reason": "交付仅为试跑观测表和脱敏数据，范围为固定五项，不改评分器、运行时或授权；仅汇报已发生的观测，不触发后续执行，影响局限于本地记录；原始行、摘要、配对分母和合计已逐项直接比对，未确认的失败原因单列。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/dispatch-live-pilot/artifacts/pilot.md",
+        "sha256": "3e84c59242341a4fb7cc7e9d7a005ff88955c22a416d79960d78f3be9c160d87",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/dispatch-live-pilot/evidence/pilot.json",
+        "sha256": "311c678d1d003bc0e88da7e838e6bf5bad66588fe2c7c417a2f0a51c4bb6cead",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2b04b2e028301a6610b088555e25901689245b26493c3bc0abdf1a6647da599d",
+    "snapshot": "snapshot:dispatch-live-pilot:2b04b2e028301a6610b088555e25901689245b26493c3bc0abdf1a6647da599d"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "交付数据五行均 incomplete，五种模式有效配对均零。未运行项目测试，不保留原始事件。",
+    "at": "2026-12-20T08:11:11.277Z"
+  },
+  "completedAt": "2026-12-20T08:11:11.481Z"
+}

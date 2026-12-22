@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "delegation-dimensions",
+  "title": "委派分项评分与中等难度盲题",
+  "version": 12,
+  "updatedAt": "2026-12-20T08:55:02.193Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T08:53:19.635Z",
+  "scope": "离线评分、案例与历史对照",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "v2",
+      "description": "分离角色、人数和参与，保留旧评分，新增六题并验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现独立版本和文档"
+    },
+    {
+      "id": "check",
+      "description": "离线复核旧样本和分项边界"
+    }
+  ],
+  "startedAt": "2026-12-20T08:53:19.721Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:53:27.011Z",
+      "result": "独立第二版评分入口及六道盲题、指标文档。",
+      "finishedAt": "2026-12-20T08:54:38.602Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:54:38.752Z",
+      "result": "复算两组各13行观察，12正确、1待定、6缺失。合成动作分离角色、人数和主代理，错版与重复输入被拒绝。",
+      "finishedAt": "2026-12-20T08:55:01.243Z"
+    }
+  },
+  "results": {
+    "v2": "19个不同盲题仅含id/task；旧版摘要f821bc23不变，第二版4124606b。两组历史实测复算第10题角色未知，人数与参与通过。六道新增仅离线合成核对，资源收益保留空。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "v0",
+      "targetIds": [
+        "v2"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/delegation-v2.mjs",
+      "change": "created"
+    },
+    {
+      "id": "v1",
+      "targetIds": [
+        "v2"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/README.md",
+      "change": "modified"
+    }
+  ],
+  "summary": "新增独立离线分项评分与六道边界题。无新增在线样本，未运行单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "旧版原样保留，独立离线入口按明确的首轮动作做简单分类，未知角色单列。只输出标准输出，未改变旧入口或其他消费者，无写入与外部调用，误差可离线复算。已核对两组全部原记录、6道新增合成动作、无效输入和盲题格式。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/subagent/README.md",
+        "sha256": "9c4d493377a0a61143233926048dc5ecd338858482ccfdcaf7dbc9d3ec382c6a",
+        "git": "ecfe9a60133b352f547c1197d356385c79900ef64b0b695cd328392db5a1ea15"
+      },
+      {
+        "file": "evals/subagent/delegation-v2.mjs",
+        "sha256": "9f40c0b56b736c5cbf6562f5b0ce6ca0db4d396c31fc76ca7c4e2c7a0b8a73cf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "df17385fff5feb1def135a6e6e35d0b818a7376c89b7b6b88952dd5cb71d80c2",
+    "snapshot": "snapshot:delegation-dimensions:df17385fff5feb1def135a6e6e35d0b818a7376c89b7b6b88952dd5cb71d80c2"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "独立入口语法、文档差异、历史复算和分项边界核对完成。新题无真实样本，不推导执行收益。",
+    "at": "2026-12-20T08:55:01.999Z"
+  },
+  "completedAt": "2026-12-20T08:55:02.193Z"
+}

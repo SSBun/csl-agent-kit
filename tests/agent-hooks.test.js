@@ -540,16 +540,20 @@ test("inner CSL Agent Kit contract injects on supported session starts", { concu
       assert.match(prompt.content, /Use Task workflows automatically for every eligible request/);
       assert.match(prompt.content, /users should not need to know Skill names or internal lifecycle mechanics/);
       assert.match(prompt.content, /Use Task Target to let the user recheck implementation goals before substantive work; exploration-only work proceeds without a generic Target confirmation/);
-      assert.match(prompt.content, /## Task-Family Routing/);
-      assert.match(prompt.content, /Use `task-plan` when the current outcome is an implementation-ready plan/);
-      assert.match(prompt.content, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);
-      assert.match(prompt.content, /Complexity, step count, or file count alone does not make a Queue/);
+      assert.match(prompt.content, /## Unified Task workflow/);
+      assert.match(prompt.content, /Use the `task` Skill for each concrete outcome/);
+      assert.match(prompt.content, /Keep planning-only requests read-only/);
+      assert.match(prompt.content, /Model independently acceptable work as ordinary child tasks/);
+      assert.match(prompt.content, /Complete simple, bounded work directly/);
+      assert.match(prompt.content, /Parallel tool calls do not require subagents/);
+      assert.match(prompt.content, /Honor explicit delegation and required independent reviews/);
+      assert.doesNotMatch(prompt.content, /Use `task-(?:plan|queue)`/);
       assert.match(prompt.content, /follow the \[shared memory protocol\]/);
-      assert.match(prompt.content, /Read Task Entry Guidance/);
-      assert.match(prompt.content, /Read Task Engineering Guidance/);
-      assert.match(prompt.content, /Read Task Completion Guidance/);
+      assert.match(prompt.content, /## Operating Sequence/);
+      assert.match(prompt.content, /### Execution Evidence/);
+      assert.match(prompt.content, /Follow the Task Skill's structured lifecycle and evidence commands/);
       assert.doesNotMatch(prompt.content, /Task Target Alignment Protocol/);
-      assert.doesNotMatch(prompt.content, /task_focus/);
+      assert.match(prompt.content, /Use `csl-agent-kit tasks` and `task_focus`/);
       assert.doesNotMatch(prompt.content, /\$(?:task|task-plan|task-queue|task-context|task-lessons)/);
       prompts.set(host, prompt.content);
     }
