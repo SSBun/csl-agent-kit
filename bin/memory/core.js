@@ -407,7 +407,7 @@ function maintenance(input) {
   } finally { store.close(); }
 }
 
-function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false, beforeCommit } = {}) {
+function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false, initializeIndex = false, beforeCommit } = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
   if (operation === 'maintenance') return maintenance(input);
   if (operation === 'plan') {
@@ -427,7 +427,7 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
     },
     sync: (store,scope,input) => {
       fields(input,['scope']);
-      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync),automaticSync) ?? {ok:true,data:null};
+      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync,initializeIndex),automaticSync) ?? {ok:true,data:null};
     },
     reindex: (store,scope,input) => {
       fields(input,['scope']);

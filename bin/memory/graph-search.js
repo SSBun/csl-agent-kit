@@ -1,6 +1,6 @@
 'use strict';
 const { text, MemoryError } = require('./store');
-const { eligible, tokens } = require('./retrieval');
+const { eligible, tokens, rank } = require('./retrieval');
 const { normalize, instant } = require('./graph');
 const { predicates } = require('./formation/graph-contract');
 const local = require('./providers/local');
@@ -75,7 +75,71 @@ function validate(input) {
     (x) => x !== undefined,
   );
 }
+// Global knowledge has no project entity namespace. Derive its graph from
+// current structured facts, applicability labels and shared evidence only.
+function userGraph(store, input, context, base) {
+  const filter = "m.scope='user' AND m.project_id IS NULL";
+  const where = eligible(input, filter, context);
+  const rows = store.query(`SELECT m.id,m.revision,a.metadata,
+    (SELECT json_group_array(s.evidence) FROM memory_support s
+     JOIN memory_evidence e ON e.id=s.evidence AND e.owner='user'
+     WHERE s.knowledge=m.id AND s.revision=m.revision) AS evidence
+    FROM memories m LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE ${where}`);
+  const queries = [input.query,...(input.queries || [])].filter(Boolean)
+    .map(q => ` ${tokens(q).join(' ')} `);
+  const seeds = new Set(base.items.filter(r=>r.scope.kind==='user').slice(0,5).map(r=>r.id));
+  const nodes = new Map(), direct = new Set();
+  for (const row of rows) {
+    const meta = JSON.parse(row.metadata || '{}');
+    function link(kind, value) {
+      const label = tokens(value).join(' ');
+      if (!label) return;
+      if (label.length>1 && queries.some(q=>q.includes(` ${label} `))) direct.add(row.id);
+      const key = `${kind}:${label}`;
+      if (!nodes.has(key)) nodes.set(key,new Set());
+      nodes.get(key).add(row.id);
+    }
+    if (meta.subject && meta.key && meta.value) {
+      link('subject',meta.subject);
+      link('property',meta.key);
+      link(`value:${meta.key}`,meta.value);
+    }
+    for (const [dimension,labels] of Object.entries(meta.appliesTo || {})) {
+      if (dimension!=='harnesses') for (const label of labels) link(dimension,label);
+    }
+    for (const id of JSON.parse(row.evidence)) {
+      const key = `evidence:${id}`;
+      if (!nodes.has(key)) nodes.set(key,new Set());
+      nodes.get(key).add(row.id);
+    }
+  }
+  const related = new Set(direct);
+  for (const ids of nodes.values()) {
+    // Avoid expanding a generic label into the entire user library.
+    if (ids.size<2 || ids.size>20) continue;
+    if ([...ids].some(id=>seeds.has(id) || direct.has(id))) {
+      for (const id of ids) related.add(id);
+    }
+  }
+  if (!related.size) return base;
+  // Reuse the ordinary result projection, feedback, evidence and scope checks.
+  const found = rank(store,input,[],filter,context,undefined,[...related].slice(0,200));
+  const hits = new Map(base.items.map((item,i)=>[item.id,{...item,score:1/(61+i)}]));
+  for (const item of found.items) {
+    const prior = hits.get(item.id);
+    const hit = prior || {...item,reason:'graph',score:0};
+    hit.channels = [...(prior?.channels || (prior ? [prior.reason] : [])),'graph'];
+    hit.score += (direct.has(item.id) ? 1 : 0.5)/61;
+    hits.set(item.id,hit);
+  }
+  return {...base,items:[...hits.values()].sort((a,b)=>b.score-a.score),
+    truncated:base.truncated || related.size>200 || found.truncated};
+}
 function searchGraph(store, scope, input, context, base, restricted) {
+  if (store.graph && !restricted && !input.edgeId && input.search==='hybrid' &&
+      (scope.kind==='user' || input.includeUser!==false)) {
+    base = userGraph(store,input,context,base);
+  }
   if (!store.graph || scope.kind !== 'project')
     return restricted ? { items: [], truncated: false } : base;
   const project = text(scope.projectId),

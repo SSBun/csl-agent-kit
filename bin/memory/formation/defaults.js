@@ -59,11 +59,14 @@ function index(root, id) {
   } finally {
     db.close();
   }
-  const scope = { kind: 'project', projectId: id };
-  const file = require('../providers/local').fileFor(scope);
-  // Keep previously selected model indexes intact. Sync detects fingerprint changes.
-  if (!fs.existsSync(file))
-    runMemory('reindex', { scope }, { workspace: root });
-  runMemory('sync', { scope }, { workspace: root });
+  if (!weights.selected() || !weights.installed()) return;
+  // Repair each scope independently, including records predating vector support.
+  const errors = [];
+  for (const scope of [{ kind: 'project', projectId: id }, { kind: 'user' }]) {
+    try {
+      runMemory('sync', { scope }, { workspace: root, initializeIndex: true });
+    } catch (error) { errors.push(error); }
+  }
+  if (errors.length) throw new AggregateError(errors, 'Memory index synchronization failed');
 }
 module.exports = { prepare, index };

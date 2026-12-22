@@ -59,7 +59,7 @@ function documents(rows,timeout){
 function rebuild(store,scope,filter){
   return exclusive(scope,()=>build(store,scope,filter));
 }
-function build(store,scope,filter){
+function build(store,scope,filter,empty=false){
   if(store.version!==2)fail('INIT_REQUIRED');
   const file=fileFor(scope),temp=file+'.'+randomUUID();
   fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});
@@ -70,7 +70,7 @@ function build(store,scope,filter){
     db.exec('CREATE TABLE vectors(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, embedding BLOB NOT NULL); CREATE TABLE manifest(version INTEGER,model TEXT,dimensions INTEGER,scope TEXT); BEGIN');
     const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?)');
     let last=0;
-    for(;;){
+    while(!empty){
       const rows=store.query(`SELECT m.rowid AS pos,m.id,m.revision,m.content,m.applicability FROM memories m WHERE (${filter}) AND m.status='active' AND m.rowid>${last} ORDER BY m.rowid LIMIT 16`);
       if(!rows.length)break;
       const batch=documents(rows,120000);
@@ -85,14 +85,22 @@ function build(store,scope,filter){
     return {ok:true,data:{scope,model,count,dimensions,bytes:fs.statSync(file).size}};
   }finally{db?.close();fs.rmSync(temp,{force:true});}
 }
-function sync(store,scope,filter,automatic=false){
-  if(!fs.existsSync(fileFor(scope))){
+function sync(store,scope,filter,automatic=false,initialize=false){
+  const weights=require('./llama-install');
+  // Never opt a missing scope into a custom endpoint or trigger a download.
+  const canCreate=()=> (automatic || initialize) && weights.selected() && weights.installed();
+  if(!fs.existsSync(fileFor(scope)) && !canCreate()){
     if(automatic)return;
     fail('INDEX_MISSING');
   }
   if(store.version!==2)fail('INIT_REQUIRED');
   return exclusive(scope,file=>{
-    if(!fs.existsSync(file))fail('INDEX_MISSING');
+    if(!fs.existsSync(file)){
+      if(!canCreate())fail('INDEX_MISSING');
+      // Publish only the schema under the scope lock. The regular sync below
+      // retains its write-time batch limit and revision checks.
+      build(store,scope,filter,true);
+    }
     const db=database(file,false);
     try{
       const meta=db.prepare('SELECT * FROM manifest').get();

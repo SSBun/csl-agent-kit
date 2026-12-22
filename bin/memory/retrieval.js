@@ -156,14 +156,18 @@ function eligible(input,filter,context){
     AND coalesce(json_extract(a.metadata,'$.validUntil'),'Z')>${now}`;
 }
 const resultKeys=new WeakMap();
-function rank(store, input, queries, filter, context, vectors) {
+function rank(store, input, queries, filter, context, vectors, graphIds) {
   const found = new Map();
   let truncated = false;
   const where=eligible(input,filter,context);
-  const stages=vectors ? (vectors.length?[{index:0,stage:0}]:[]) : passes(queries,context);
+  const stages=graphIds ? [{index:0,stage:0}]
+    : vectors ? (vectors.length?[{index:0,stage:0}]:[]) : passes(queries,context);
   for (const {query,index,stage,expression,tags,expanded} of stages) {
     // The metadata pass also finds knowledge whose tags are absent from its prose.
-    const source = vectors ? `SELECT m.rowid AS mid,-json_extract(v.value,'$.score') AS score
+    // Shared evidence can connect records without an attributes row.
+    const source = graphIds ? `SELECT m.rowid AS mid,0 AS score FROM memories m
+      LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE m.id IN (${graphIds.map(text).join(',')})`
+      : vectors ? `SELECT m.rowid AS mid,-json_extract(v.value,'$.score') AS score
       FROM json_each(${text(JSON.stringify(vectors))}) v JOIN memories m ON m.id=json_extract(v.value,'$.id')
       LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE m.revision=json_extract(v.value,'$.revision')`
       : tags ? `SELECT m.rowid AS mid,0 AS score FROM memory_attributes a JOIN memories m ON m.id=a.memory_id WHERE (${tags})`
