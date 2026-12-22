@@ -51,7 +51,8 @@ function bind(pi,host,start=wake,onStatus) {
       if (!s.enabled || s.epoch!==epoch) { close(); return; }
       start(db,p,host);
       const pending=db.prepare("SELECT count(*) AS n FROM jobs WHERE state IN ('pending','running')").get().n;
-      const failed=db.prepare("SELECT count(*) AS n FROM jobs WHERE state='failed'").get().n;
+      // The Memory panel offers Retry saving for approved writes that failed or were interrupted.
+      const failed=db.prepare("SELECT count(*) AS n FROM changes WHERE state='approved'").get().n;
       status(ctx,current.error || s.error ? 'Mem ⚠' : require('../panel-status').memoryLabel(pending,0,failed));
     } catch { status(ctx,'Mem ⚠'); }
   }
