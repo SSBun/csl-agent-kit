@@ -13,6 +13,48 @@ function fixture(t) {
   return { call, root: call("init").root };
 }
 
+test("short cross-process contention waits without replaying the action", async t => {
+  const { root } = fixture(t);
+  const { locked } = require("../bin/tasks/files.js");
+  const child = require("node:child_process").spawn(process.execPath, ["-e", `
+    require(process.argv[1]).locked(process.argv[2], false, () => {
+      require('node:fs').writeSync(1, 'ready');
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60);
+    });`, require.resolve("../bin/tasks/files.js"), root]);
+  const done = require("node:events").once(child, "exit");
+  await require("node:events").once(child.stdout, "data");
+  let calls = 0;
+  assert.equal(locked(root, false, () => ++calls), 1);
+  assert.equal((await done)[0], 0);
+  assert.throws(() => locked(root, false, () => { calls++; throw Object.assign(new Error("action"), { code: "EEXIST" }); }), /action/);
+  assert.equal(calls, 2);
+  fs.writeFileSync(path.join(root, ".lock"), "occupied");
+  assert.throws(() => locked(root, false, () => calls++, true), /Task store is busy/);
+  assert.equal(fs.readFileSync(path.join(root, ".lock"), "utf8"), "occupied");
+  assert.equal(calls, 2);
+  assert.ok(!fs.readdirSync(root).some(name => name.startsWith(".owner-")));
+});
+
+test("eight concurrent clients publish and list distinct tasks without losing records", async t => {
+  const { call, root } = fixture(t);
+  const execute = require("node:util").promisify(require("node:child_process").execFile);
+  const program = `
+    const [modulePath, dir, client] = process.argv.slice(1);
+    const { store } = require(modulePath);
+    for (let i = 0; i < 8; i++) {
+      store(dir, 'create', 'task', 'probe-' + client + '-' + i, {
+        title: 'Probe', scope: 'Concurrency', targets: [{ id: 'one', description: 'Publish' }], steps: []
+      });
+      store(dir, 'list', 'task');
+    }`;
+  const clients = Array.from({ length: 8 }, (_, i) => execute(process.execPath,
+    ["-e", program, require.resolve("../bin/tasks/store.js"), path.resolve(root, "../.."), String(i)]));
+  for (const result of await Promise.allSettled(clients)) if (result.status === "rejected") throw result.reason;
+  const rows = call("list", "task");
+  assert.equal(rows.length, 64);
+  assert.equal(new Set(rows.map(row => row.id)).size, 64);
+});
+
 test("import project Markdown without moving native tasks or requiring topics", t => {
   const { call, root } = fixture(t);
   const workspace = path.resolve(root, '../..');

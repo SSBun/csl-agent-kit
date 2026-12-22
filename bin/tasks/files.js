@@ -307,12 +307,28 @@ function recoverLock(root, lock) {
     throw new Error("Task store is busy");
   } finally { fs.closeSync(fd); fs.unlinkSync(guard); }
 }
-function locked(root, recover, action) {
+const lockWait = new Int32Array(new SharedArrayBuffer(4));
+function locked(root, recover, action, interactive = false) {
   const lock = path.join(root, ".lock");
   if (recover) recoverLock(root, lock);
   const candidate = path.join(root, `.owner-${randomUUID()}`);
   replace(candidate, encode({ pid: process.pid, host: require("node:os").hostname(), nonce: randomUUID() }));
-  try { fs.linkSync(candidate, lock); } finally { fs.unlinkSync(candidate); }
+  // Retry only exclusive acquisition. Never replay an action or remove another owner's lock.
+  try {
+    // Limit synchronous stalls on the Pi UI thread. CLI writers can wait through a burst.
+    const deadline = performance.now() + (interactive ? 250 : 10000);
+    let delay = 2;
+    for (;;) {
+      try { fs.linkSync(candidate, lock); break; }
+      catch (error) {
+        if (error.code !== "EEXIST") throw error;
+        const remaining = deadline - performance.now();
+        if (remaining <= 0) throw new Error("Task store is busy", { cause: error });
+        Atomics.wait(lockWait, 0, 0, Math.min(delay, remaining));
+        delay = Math.min(delay * 2, 25);
+      }
+    }
+  } finally { fs.unlinkSync(candidate); }
   try {
     const pending = path.join(root, ".pending.json");
     if (stat(pending)) {

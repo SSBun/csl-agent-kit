@@ -349,7 +349,7 @@ function change(root, kind, key, operation, input) {
   const event = operation === "node" ? { nodeId: input.nodeId, nodeStatus: input.status } : { targetId: input.targetId };
   return commit(root, kind, current, `task.${operation}`, prior, undefined, undefined, event);
 }
-function store(workspace, operation, kind, key, input) {
+function store(workspace, operation, kind, key, input, interactive = false) {
   const root = open(workspace, operation === "init", operation === "list");
   if (!root) return [];
   if (operation === "init") return { schema: "task-storage/v2", root };
@@ -408,6 +408,6 @@ function store(workspace, operation, kind, key, input) {
       return operation === "record" ? fullRecord(root, result) : result;
     }
     return change(root, kind, key, operation, input);
-  });
+  }, interactive);
 }
 module.exports = { store, load, detail, keys };
