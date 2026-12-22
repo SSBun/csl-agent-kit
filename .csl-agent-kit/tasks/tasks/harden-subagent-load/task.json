@@ -1,0 +1,231 @@
+{
+  "schema": "task/v2",
+  "id": "harden-subagent-load",
+  "title": "逐项修复子代理压力测试与集成问题",
+  "version": 42,
+  "updatedAt": "2026-12-19T06:02:00.071Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T05:41:32.045Z",
+  "scope": "结果保留、锁、审查、面板与 hooks、压力回归、容量和指标、Worker 交付",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "all",
+      "description": "逐项修复并复跑 Pi 套件和压力场景"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "delivery",
+      "description": "保护未领取结果"
+    },
+    {
+      "id": "lock",
+      "description": "处理任务锁竞争"
+    },
+    {
+      "id": "report",
+      "description": "对齐报告及 Worker 交付"
+    },
+    {
+      "id": "panel",
+      "description": "迁移面板与 Hooks 测试"
+    },
+    {
+      "id": "stress",
+      "description": "固化压力回归"
+    },
+    {
+      "id": "capacity",
+      "description": "配置容量"
+    },
+    {
+      "id": "metrics",
+      "description": "增加指标并验证"
+    }
+  ],
+  "startedAt": "2026-12-19T05:41:38.681Z",
+  "states": {
+    "delivery": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:52:55.294Z",
+      "result": "复验两个宿主模式结果保护。",
+      "finishedAt": "2026-12-19T05:53:22.073Z"
+    },
+    "lock": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:53:22.216Z",
+      "result": "8 进程 64 条唯一记录全部写入，13 项通过。CLI 等待上限 10 秒，Pi 250ms。",
+      "finishedAt": "2026-12-19T05:54:40.801Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:54:41.075Z",
+      "result": "子代理专项 32/32，包含报告与 Worker 草稿编号。",
+      "finishedAt": "2026-12-19T05:54:42.868Z"
+    },
+    "panel": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:54:43.004Z",
+      "result": "Pi 全套面板、Hooks 回归通过。",
+      "finishedAt": "2026-12-19T05:54:48.394Z"
+    },
+    "stress": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:54:48.565Z",
+      "result": "10×32 压力用例已复跑通过。",
+      "finishedAt": "2026-12-19T05:54:59.864Z"
+    },
+    "capacity": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:55:00.038Z",
+      "result": "缩容及上限 16/128 仿真通过。",
+      "finishedAt": "2026-12-19T05:55:00.925Z"
+    },
+    "metrics": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:55:01.072Z",
+      "result": "检查 metrics:true 及默认数组兼容；类型检查通过。",
+      "finishedAt": "2026-12-19T05:55:01.358Z"
+    }
+  },
+  "results": {
+    "all": "Pi 83/83，独跑子代理 32/32，任务存储 13/13。8 个进程写入 64 条并逐次读取，10×32 有界负载、宿主和无宿主待领取、缩容、编号、审查通过。Node ES2023 lib 类型检查通过。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T05:52:54.928Z",
+      "kind": "reset",
+      "text": "额外 8 进程竞争暴露短超时，且审查期间并行编辑导致快照变化，重新验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:01:36.709Z",
+      "kind": "review",
+      "text": "核对 14 文件快照，确认只重试加锁、回收条件及容量默认值，与复跑结果一致。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "summary": "CLI 最长等待 10 秒，Pi 250ms。只重试加锁。修复交付与草稿编号，迁移测试，增加容量和指标。模拟模型，未重启原会话。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨进程锁、会话恢复和容量边界",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59",
+        "git": "355e417c65ae487742e3615ecde3b238d9849aad59e243e938b9150b7f51729b"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "81c4a35ddebdb39d47aef39a75720fcd1266074dedca2e123d8aad581d95864d",
+        "git": "412629a464698917ea0550cebedce91ac65d0ea3a8c5b556b3ec47650a68ea12"
+      },
+      {
+        "file": "docs/guide.md",
+        "sha256": "102713c0d8835b8df6d6e2295407b72990362e02c158d08ea274230c7f7298ac",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "35eea2dcef4ec9aa3ec325481b97ab3be35ab9652531e6e5ed0719ea70946904",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "62b5ff9ebbcdf9ad2c8a09936978ca19525cfba185128c16a7b988810c697bee",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "467b8d7bc715fbceeb4ad968979eebaf3de437364b96593f1de19b5595fc4c0e",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d",
+        "git": "0c0680a7c23e33662f77f5f4e194ef298433f2d5b2b6f23ae7dd56fa02d9f965"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26",
+        "git": "3a512b5b80d43c3d528e58892bb1b41bdb8918fec55918e80c1dbe4875c8edd2"
+      },
+      {
+        "file": "tests/pi-context-hooks.test.mjs",
+        "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3",
+        "git": "260014c04052fb0ef25472d7a88e78d53bc375309f57187009bdc82ddfe346df"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs",
+        "sha256": "69022c5ba44e073d5d51b458bc01d1ab89e3061f2446fdddecc15a4f2d06d7ec",
+        "git": "fb4d71e3fec7b98fe38ec0b9a47e32270420b7f70685cbf0b9d877afdda84972"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "ed4cac593f7a949d1a429e64bf665e6d05c338369f176ac89485bb1aba36382e",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "44c04d52f799af358d2fc4280ee0db9a61f5d34e4364e3c4f1bfde24f390f834",
+        "git": "dc6f1b0185874058ea32d363862e76fe6c0291ade627e3b8cc61cf47caba15b3"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "69d44633a83c59091ccc361b82683f55ac43fbefb0deb3e2ff524a150d1e0c58",
+        "git": "5fd4c3f5a60eee1bda5fdda99cfb7a07d283d17ec2d2098d8a4ad306d4fea399"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+    "snapshot": "snapshot:harden-subagent-load:170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-overlay.ts",
+        "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "fdb4476fd304c611ca20afccb4355421eb164d40dfaef957c97dc62e719aa87e"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "57111b7c-7d3d-4b16-884a-6755f52b5760",
+      "snapshot": "snapshot:harden-subagent-load:170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+      "outcome": "no blocking findings",
+      "archiveHash": "e28de7b40555996e9ebdf170f58cbf3cff7d5cd26f94f03d31d5c98d53ddeaa9"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "独立审查后复跑 Pi 83/83，任务存储 13/13，Node ES2023 类型检查及 diff --check 通过。",
+    "at": "2026-12-19T06:01:59.652Z"
+  },
+  "completedAt": "2026-12-19T06:02:00.071Z"
+}

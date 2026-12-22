@@ -1,0 +1,97 @@
+{
+  "taskId": "subagent-session-worker",
+  "snapshot": "snapshot:subagent-session-worker:e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2",
+  "files": [
+    "docs/guide.md",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-session.ts",
+    "tests/fixtures/worker-session.mjs",
+    "tests/pi-subagent-worker.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Worker AgentSession is opt-in, Core remains the default, and Worker budgets continue to use Explorer settings.",
+        "location": "pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:260; pi/lib/csl-settings.ts:130",
+        "observed": "Engine selection reads subagent.worker.engine independently for each Worker run, defaults to core, and rejects unknown engines. Worker retains profile explorer, so execution limits resolve through Explorer settings. Preparation and execution failures terminate the selected path without switching engines."
+      },
+      {
+        "requirement": "Session tools preserve scoped draft implementations and exclude ambient workspace resources.",
+        "location": "pi/lib/subagent-session.ts:30; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963",
+        "observed": "The session receives the prepared tools through baseToolsOverride, an explicit active list and an allowlist. Construction checks the resulting tool names. The inspected SDK constructs definitions from those overrides rather than built-ins. The resource loader supplies empty extensions, skills, prompts and project instruction files; session storage is in memory."
+      },
+      {
+        "requirement": "Draft permissions remain exact, and approval cannot widen write scope beyond an existing read grant.",
+        "location": "pi/lib/subagent-worker.ts:33; pi/lib/subagent-overlay.ts:125; pi/lib/subagent-parent.ts:62; pi/lib/subagent-runtime.ts:488",
+        "observed": "Worker write requests require membership in the original read list. Replies require the matching active run, parent session, workspace and request ID. Grant consumption checks draft lifetime and existing scope. Creation checks the create list; edits check grants, revisions and unique replacements. Failed scope or budget checks occur before draft mutation."
+      },
+      {
+        "requirement": "Revocation, cancellation and failures discard drafts and invalidate pending approvals.",
+        "location": "pi/lib/subagent-runtime.ts:114; pi/lib/subagent-runtime.ts:122; pi/lib/subagent-runtime.ts:772; pi/lib/subagent-overlay.ts:42; pi/lib/subagent-parent.ts:49",
+        "observed": "Revocation aborts the run. The draft combines run and lifetime signals, clears entries on abort, and checks lifetime before subsequent operations. Pending parent requests are removed on abort; later replies fail. Only an unaborted completed run captures a diff. Other terminal paths discard the draft, and execution disposes the AgentSession in finally."
+      },
+      {
+        "requirement": "Completed candidates are frozen, survive restoration without live grants, and require separate application.",
+        "location": "pi/lib/subagent-runtime.ts:629; pi/lib/subagent-runtime.ts:233; pi/lib/subagent-changes.ts:7; pi/lib/subagent-runtime.ts:780",
+        "observed": "Completion submits a cloned, digested candidate before clearing transient changes. Candidate retrieval returns clones and checks revision and digest. Snapshots retain the ChangeBook, while nonresumable Workers create no conversation identity or restored grants. Physical application is a separate operation requiring a persistent owner."
+      },
+      {
+        "requirement": "The supplied pilot covers the scoped Worker session behavior claimed for P3.",
+        "location": "tests/fixtures/worker-session.mjs:9; tests/pi-subagent-worker.test.mjs:22; .csl-agent-kit/tasks/tasks/subagent-session-worker/evidence/sdk.log:1",
+        "observed": "The fixture asserts the exact session tool set, approval and denial behavior, blocked creation, frozen candidate restoration, revocation, stale reply rejection, disposal and unchanged physical files. The recorded log reports successful standalone runs on SDK 1.4.0 and 1.10.0 with matching recorded source hashes. These are inherited observations; no tests were executed during this review."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined sdk.log after tracing implementation paths. It records PASS { closed: 3, hostReads: 1 } for SDK 1.4.0 and 1.10.0 and identical hashes for four implementation/fixture files. The log supports the faux-provider pilot only; its commands and hashes were not independently rerun.",
+    "limits": "One read-only pass over the supplied snapshot identifier e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2. Read all six review.files from the beginning to EOF, inspected relevant granted dependencies and SDK paths, and examined available diffs. Findings: none. No edits or tests were performed. Real-provider validation and rollout remain explicitly deferred. Snapshot identity is host-supplied; no independent whole-snapshot fingerprint computation was available."
+  },
+  "runId": "e094fd56-e2e0-4c77-bb12-fec68b3df2e3",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-worker/evidence/sdk.log",
+      "sha256": "65d500b8deadb23ce651ecce1967d47ad920814486538f06e931194e985e0acc"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Worker AgentSession is opt-in, Core remains the default, and Worker budgets continue to use Explorer settings. (pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:260; pi/lib/csl-settings.ts:130): Engine selection reads subagent.worker.engine independently for each Worker run, defaults to core, and rejects unknown engines. Worker retains profile explorer, so execution limits resolve through Explorer settings. Preparation and execution failures terminate the selected path without switching engines.\nSession tools preserve scoped draft implementations and exclude ambient workspace resources. (pi/lib/subagent-session.ts:30; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963): The session receives the prepared tools through baseToolsOverride, an explicit active list and an allowlist. Construction checks the resulting tool names. The inspected SDK constructs definitions from those overrides rather than built-ins. The resource loader supplies empty extensions, skills, prompts and project instruction files; session storage is in memory.\nDraft permissions remain exact, and approval cannot widen write scope beyond an existing read grant. (pi/lib/subagent-worker.ts:33; pi/lib/subagent-overlay.ts:125; pi/lib/subagent-parent.ts:62; pi/lib/subagent-runtime.ts:488): Worker write requests require membership in the original read list. Replies require the matching active run, parent session, workspace and request ID. Grant consumption checks draft lifetime and existing scope. Creation checks the create list; edits check grants, revisions and unique replacements. Failed scope or budget checks occur before draft mutation.\nRevocation, cancellation and failures discard drafts and invalidate pending approvals. (pi/lib/subagent-runtime.ts:114; pi/lib/subagent-runtime.ts:122; pi/lib/subagent-runtime.ts:772; pi/lib/subagent-overlay.ts:42; pi/lib/subagent-parent.ts:49): Revocation aborts the run. The draft combines run and lifetime signals, clears entries on abort, and checks lifetime before subsequent operations. Pending parent requests are removed on abort; later replies fail. Only an unaborted completed run captures a diff. Other terminal paths discard the draft, and execution disposes the AgentSession in finally.\nCompleted candidates are frozen, survive restoration without live grants, and require separate application. (pi/lib/subagent-runtime.ts:629; pi/lib/subagent-runtime.ts:233; pi/lib/subagent-changes.ts:7; pi/lib/subagent-runtime.ts:780): Completion submits a cloned, digested candidate before clearing transient changes. Candidate retrieval returns clones and checks revision and digest. Snapshots retain the ChangeBook, while nonresumable Workers create no conversation identity or restored grants. Physical application is a separate operation requiring a persistent owner.\nThe supplied pilot covers the scoped Worker session behavior claimed for P3. (tests/fixtures/worker-session.mjs:9; tests/pi-subagent-worker.test.mjs:22; .csl-agent-kit/tasks/tasks/subagent-session-worker/evidence/sdk.log:1): The fixture asserts the exact session tool set, approval and denial behavior, blocked creation, frozen candidate restoration, revocation, stale reply rejection, disposal and unchanged physical files. The recorded log reports successful standalone runs on SDK 1.4.0 and 1.10.0 with matching recorded source hashes. These are inherited observations; no tests were executed during this review.",
+  "authorEvidence": "Examined sdk.log after tracing implementation paths. It records PASS { closed: 3, hostReads: 1 } for SDK 1.4.0 and 1.10.0 and identical hashes for four implementation/fixture files. The log supports the faux-provider pilot only; its commands and hashes were not independently rerun.",
+  "limits": "One read-only pass over the supplied snapshot identifier e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2. Read all six review.files from the beginning to EOF, inspected relevant granted dependencies and SDK paths, and examined available diffs. Findings: none. No edits or tests were performed. Real-provider validation and rollout remain explicitly deferred. Snapshot identity is host-supplied; no independent whole-snapshot fingerprint computation was available."
+}

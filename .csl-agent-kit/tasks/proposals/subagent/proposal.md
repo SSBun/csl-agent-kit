@@ -8,13 +8,28 @@ Pi 原生子代理的运行、权限、会话归属和结果。
 
 ## Decisions
 
-优先使用 Pi Agent Core 与宿主模型注册表。独立审查必须另行确认权限和证据链。
+所有角色使用受限的 Pi AgentSession。旧资源中关于引擎选型和迁移开关的条款已失效。S1–S11 的授权、交付、草稿和审查约束继续有效。独立审查必须另行确认权限和证据链。
 
-## Dependencies
+## 历史设计的适用范围
 
-
-
-## Normative Resources
+架构 S3、S5 中的 `csl_review_config`、`csl_review_spawn` 和 `launch.model` 流程已废止。当前统一调用 `csl_subagent_spawn`，指定 `role: reviewer`，设置 `input.mode` 为 `task` 或 `candidate`。宿主自动解析模型和推理强度。调用方不传模型。任务审查仍需快照、完整读取、证据复核和主代理验收。历史资源与当前执行接口冲突时，以本提案和使用指南为准。
 
 - {"label":"架构设计","target":"tasks/topics/subagent/resources/architecture.md","purpose":"运行契约与权限","kind":"normative","sha256":"fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968"}
 - {"label":"实施路线图","target":"tasks/topics/subagent/resources/roadmap.md","purpose":"阶段与验收","kind":"normative","sha256":"d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a"}
+
+## 统一会话执行架构
+
+每次运行由会话工厂按角色、能力范围和预算创建。CSL 保留调度、排队、父子通信、授权、草稿、审查快照、结果投递、存档、指标和面板。主会话负责用户授权及任务生命周期。子会话只接收委派目标和所需材料，不默认复制父会话历史或凭据。默认并发 16，可配 1–64。所有层级共用预算，递归委派默认关闭。
+
+### 角色与权限
+
+- Analysis 使用内存会话，仅接收显式附件，禁用工具、扩展、项目指令、模板和 Skills。模型与推理强度沿用已解析配置。
+- Explorer 只启用受限只读工具与父代理通信。Worker 只操作私有草稿，由宿主固化候选，应用仍经父代理批准。
+- Reviewer 使用全新独立只读上下文，禁用作者历史、记忆和委派。完整读取、快照复核、报告登记和主代理验收不可省略。
+- Agent 仅使用明确委派的宿主工具和 Skills，可按请求关闭规则或项目记忆。宿主执行权限检查，子会话不自行加载扩展。
+
+### 运行与恢复
+
+每次派发创建独立的内存会话。模型由父会话的 Pi ModelRegistry 提供。CSL 在发送前核对实际工具与授权范围，执行结束后释放会话。初始化失败不切换执行路径，也不自动重放请求。
+
+Analysis 和 Explorer 续聊时载入已保存的消息，并重新检查角色、模型和读取权限。旧配置和存档中的引擎标记不参与派发。Worker、Reviewer 和 Agent 每次使用新上下文。

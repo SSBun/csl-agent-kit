@@ -1,18 +1,18 @@
+import { builtinRole, type AgentType } from "./subagent-definitions.ts";
 import { taskReport } from "./subagent-review-report.ts";
 import { readFileSync } from "node:fs";
 import { store, verifyReview } from "./task-store.ts";
 import { evidence as workspace, type workspaceTools } from "./subagent-workspace.ts";
 
-export type Role = "explorer" | "reviewer";
+export type Role = AgentType;
 export type Review = { taskId: string; snapshot: string; model: string };
-export function rolePrompt(role: Role) {
-	if (role !== "explorer" && role !== "reviewer") throw new Error("Unknown CSL role");
-	const source = readFileSync(new URL(`../agents/${role}.md`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
-	const communication = role === "explorer" ? ", notify_parent, ask_parent, request_access" : "";
-	const header = `---\nname: ${role}\ntools: read, search, ls, find, git_status, git_diff${communication}\n---\n`;
-	if (!source.startsWith(header) || !source.slice(header.length).trim()) throw new Error("Invalid or unauthorized agent profile");
-	const prompt = source.slice(header.length);
-	if (role === "explorer") return prompt;
+export function rolePrompt(role: Role, mode: "task" | "candidate" = "task") {
+	const { instructions } = builtinRole(role);
+	if (role !== "reviewer") return instructions;
+	const sections = /^## Task review\n([\s\S]+?)\n## Candidate review\n([\s\S]+)$/.exec(instructions);
+	if (!sections?.[1].trim() || !sections[2].trim()) throw new Error("Invalid reviewer instructions");
+	if (mode === "candidate") return sections[2].trim();
+	const prompt = sections[1].trim();
 	const workflow = readFileSync(new URL("../../skills/meta/task-review/references/review_workflow.md", import.meta.url), "utf8");
 	const fixed = workflow.match(/## Fixed Reviewer Prompt[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
 	if (!fixed) throw new Error("Missing fixed reviewer prompt");

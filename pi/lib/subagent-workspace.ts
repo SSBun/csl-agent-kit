@@ -70,6 +70,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 	const root = await realpath(ctx.cwd);
 	const session = ctx.sessionManager.getSessionId();
 	const explicit = new Set(files);
+	const approvedReads = new Set<string>();
 	const observed = new Map<string, Observation>();
 	const inspected = new Set<string>();
 	const covered = new Map<string, { line: number; column: number; hash: Hash }>();
@@ -79,10 +80,10 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 		return `${s.dev}:${s.ino}:${s.size}:${s.mtimeNs}:${s.ctimeNs}`;
 	}
 	const within = (name: string) => directories.some(dir => dir === "." || dir === name || name.startsWith(dir + "/"));
-	function resolve(name: string, directory = false) {
+	function resolve(name: string, directory = false, requestedRead = false) {
 		signal.throwIfAborted();
 		if (ctx.sessionManager.getSessionId() !== session || !ctx.tools.some(tool => tool.name === "read") ||
-			(!within(name) && (directory || !explicit.has(name)))) throw new Error("Outside authorized scope");
+			(!within(name) && (directory || (!explicit.has(name) && !(requestedRead && approvedReads.has(name)))))) throw new Error("Outside authorized scope");
 		return evidence.resolveEntry(root, name, directory);
 	}
 	// Candidate paths have already passed currentFile and baseline checks.
@@ -185,15 +186,16 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 			const end = start - 1 + pageSize;
 			return { rows: lines.slice(start - 1, end), next: end < lines.length ? end + 1 : undefined };
 		}
-		const path = resolve(file);
+		const path = resolve(file, false, !diskOnly);
 		const before = review ? await version(path) : undefined;
 		const { value, truncation } = await host("read", { path, offset: start, limit: pageSize });
 		remember("read", file);
 		if (truncation?.firstLineExceedsLimit) throw new Error("Line exceeds Pi read limit");
 		if (before) {
 			if (versions.has(file) && versions.get(file) !== before) throw new Error("File changed during analysis");
-			const sha256 = observed.get(file)?.sha256 ?? evidence.digestFile(resolve(file));
-			if (before !== await version(resolve(file))) throw new Error("File changed during analysis");
+			const current = resolve(file, false, !diskOnly);
+			const sha256 = observed.get(file)?.sha256 ?? evidence.digestFile(current);
+			if (before !== await version(current)) throw new Error("File changed during analysis");
 			versions.set(file, before);
 			if (!observed.has(file)) observed.set(file, { file, sha256 });
 		}
@@ -302,9 +304,23 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 	}
 	async function excerpt(file: string) {
 		const { rows, next } = await page(file, 1);
-		resolve(file);
+		resolve(file, false, true);
 		const body = rows.join("\n");
 		return body.slice(0, outputLimit) + (next || body.length > outputLimit ? "\n[Excerpt truncated]" : "");
+	}
+	async function approveFile(file: string, approval: AbortSignal) {
+		if (!review) throw new Error("Review access unavailable");
+		approval.throwIfAborted();
+		const wasGranted = approvedReads.has(file);
+		approvedReads.add(file);
+		try {
+			const text = await excerpt(file);
+			approval.throwIfAborted();
+			return text;
+		} catch (error) {
+			if (!wasGranted) approvedReads.delete(file);
+			throw error;
+		}
 	}
 	async function reauthorize(onlyExcerpts = false) {
 		for (const entry of reads ?? []) {
@@ -343,5 +359,5 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 		}
 		return { content, sha256, mode: current.mode & 0o7777 };
 	}
-	return { tools, inspected, observed, checkDirectories, resolve, reauthorize, excerpt, baseline };
+	return { tools, inspected, observed, checkDirectories, resolve, reauthorize, excerpt, approveFile, baseline };
 }

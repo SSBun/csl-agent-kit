@@ -1,0 +1,86 @@
+{
+  "taskId": "subagent-session-explorer",
+  "snapshot": "snapshot:subagent-session-explorer:e4cf2cf6498fa45aaa19dc982edf65ebe071b42b88df9f62a5ffbb244ec3deb4",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e4cf2cf6498fa45aaa19dc982edf65ebe071b42b88df9f62a5ffbb244ec3deb4",
+  "files": [
+    "docs/guide.md",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-session.ts",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Explorer Session preserves scoped tool implementations and excludes workspace resource discovery.",
+        "location": "pi/lib/subagent-session.ts:28; pi/lib/subagent-workspace.ts:83; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963",
+        "observed": "The adapter supplies the actual scoped tools through baseToolsOverride, pins active and allowed names, and verifies the resulting registry. The SDK uses those overrides instead of built-ins. Workspace calls check scope, parent identity, read availability and cancellation before host access. The resource loader returns no extensions, skills, prompts or agent files. A same-name built-in read bypass is blocked by the override."
+      },
+      {
+        "requirement": "Parent communication remains scoped, single-use and cancellable.",
+        "location": "pi/lib/subagent-registry.ts:247; pi/lib/subagent-runtime.ts:488; pi/lib/subagent-parent.ts:43",
+        "observed": "Explorer receives the existing ParentChannel tools. Replies require the owning parent and workspace. For callers A and B, A marks an access reply busy synchronously before awaiting the host read, so B cannot consume the same request. Cancellation clears the pending request, and the post-read abort check prevents a late excerpt from being delivered. Extra-file excerpts do not expand Explorer's tool grants."
+      },
+      {
+        "requirement": "Restore preserves engine identity and rechecks Explorer access without replaying execution.",
+        "location": "pi/lib/subagent-runtime.ts:261; pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:249; pi/lib/subagent-workspace.ts:325",
+        "observed": "Restore validates the saved engine and converts unfinished runs to interrupted without starting them. Continuations use the saved engine; missing legacy values select Core. Restored Explorer preparation reauthorizes recorded operations before constructing the Session or sending history. Changing the setting between creation and continuation therefore does not switch an existing identity."
+      },
+      {
+        "requirement": "Cancellation, preparation errors and terminal paths clean up without engine fallback.",
+        "location": "pi/lib/subagent-runtime.ts:165; pi/lib/subagent-runtime.ts:721; pi/lib/subagent-runtime.ts:735; pi/lib/subagent-session.ts:67",
+        "observed": "Execution connects cancellation to Agent.abort and disposes the Session in finally. Preparation checks cancellation after asynchronous work and disposes a constructed Session when the parent changed or cancellation occurred. Registry validation failures also dispose. Errors terminate or reject the run; no fallback-to-Core retry exists. Aborted runs suppress output."
+      },
+      {
+        "requirement": "Core remains the default engine and Analysis remains isolated.",
+        "location": "pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:217; pi/lib/subagent-session.ts:30; tests/pi-subagent.test.mjs:398",
+        "observed": "Only the built-in Analysis and Explorer IDs consult their engine settings, with Core as the fallback. Core still calls Agent.prompt directly. Analysis prepares zero tools, and the Session adapter enforces its empty capability. Separate conversation histories and empty resource discovery prevent Explorer tools or project resources from entering Analysis. This verifies engine defaults; the broader diff separately changes scheduler capacity defaults."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Read explorer.mjs and sdk.log to EOF separately from source inspection. The script asserts scoped host reads, denied out-of-scope reads, parent replies, restored engine pinning, cancellation and disposal. The log records matching runtime/session hashes and successful results for SDK versions 1.4.0 and 1.10.0, plus Analysis isolation and recovery observations. These are inherited observations, not checks executed during this review.",
+    "limits": "Read-only pass over all four review.files from beginning to EOF, relevant granted dependencies, SDK entry points and available Git diffs for the supplied snapshot. No tests or edits performed. Snapshot identity was supplied by the host; content hashes and the separate host installation were not independently recomputed. Real providers, virtual-model routing, other roles and a general persistent-store locking audit remain outside this delegated migration review."
+  },
+  "runId": "bdf17946-77a7-450a-97ea-7346a4522108",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "b3c5d68434fcc00c37324c7a7a4214b7e207993a1d6719fd2cf289c944559266"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-explorer/evidence/explorer.mjs",
+      "sha256": "3a8afcfe4d50ffc05770828cf284797a8f634d690b7b43c2424018b4426007f9"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-explorer/evidence/sdk.log",
+      "sha256": "08073b5c111e765e7d1dbc54a3a006391c80cb019c72b10e262c48fc0f7e3ad2"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Explorer Session preserves scoped tool implementations and excludes workspace resource discovery. (pi/lib/subagent-session.ts:28; pi/lib/subagent-workspace.ts:83; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963): The adapter supplies the actual scoped tools through baseToolsOverride, pins active and allowed names, and verifies the resulting registry. The SDK uses those overrides instead of built-ins. Workspace calls check scope, parent identity, read availability and cancellation before host access. The resource loader returns no extensions, skills, prompts or agent files. A same-name built-in read bypass is blocked by the override.\nParent communication remains scoped, single-use and cancellable. (pi/lib/subagent-registry.ts:247; pi/lib/subagent-runtime.ts:488; pi/lib/subagent-parent.ts:43): Explorer receives the existing ParentChannel tools. Replies require the owning parent and workspace. For callers A and B, A marks an access reply busy synchronously before awaiting the host read, so B cannot consume the same request. Cancellation clears the pending request, and the post-read abort check prevents a late excerpt from being delivered. Extra-file excerpts do not expand Explorer's tool grants.\nRestore preserves engine identity and rechecks Explorer access without replaying execution. (pi/lib/subagent-runtime.ts:261; pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:249; pi/lib/subagent-workspace.ts:325): Restore validates the saved engine and converts unfinished runs to interrupted without starting them. Continuations use the saved engine; missing legacy values select Core. Restored Explorer preparation reauthorizes recorded operations before constructing the Session or sending history. Changing the setting between creation and continuation therefore does not switch an existing identity.\nCancellation, preparation errors and terminal paths clean up without engine fallback. (pi/lib/subagent-runtime.ts:165; pi/lib/subagent-runtime.ts:721; pi/lib/subagent-runtime.ts:735; pi/lib/subagent-session.ts:67): Execution connects cancellation to Agent.abort and disposes the Session in finally. Preparation checks cancellation after asynchronous work and disposes a constructed Session when the parent changed or cancellation occurred. Registry validation failures also dispose. Errors terminate or reject the run; no fallback-to-Core retry exists. Aborted runs suppress output.\nCore remains the default engine and Analysis remains isolated. (pi/lib/subagent-runtime.ts:595; pi/lib/subagent-registry.ts:217; pi/lib/subagent-session.ts:30; tests/pi-subagent.test.mjs:398): Only the built-in Analysis and Explorer IDs consult their engine settings, with Core as the fallback. Core still calls Agent.prompt directly. Analysis prepares zero tools, and the Session adapter enforces its empty capability. Separate conversation histories and empty resource discovery prevent Explorer tools or project resources from entering Analysis. This verifies engine defaults; the broader diff separately changes scheduler capacity defaults.",
+  "authorEvidence": "Read explorer.mjs and sdk.log to EOF separately from source inspection. The script asserts scoped host reads, denied out-of-scope reads, parent replies, restored engine pinning, cancellation and disposal. The log records matching runtime/session hashes and successful results for SDK versions 1.4.0 and 1.10.0, plus Analysis isolation and recovery observations. These are inherited observations, not checks executed during this review.",
+  "limits": "Read-only pass over all four review.files from beginning to EOF, relevant granted dependencies, SDK entry points and available Git diffs for the supplied snapshot. No tests or edits performed. Snapshot identity was supplied by the host; content hashes and the separate host installation were not independently recomputed. Real providers, virtual-model routing, other roles and a general persistent-store locking audit remain outside this delegated migration review."
+}

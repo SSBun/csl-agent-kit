@@ -1,0 +1,161 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-foundation",
+  "title": "同步统一 Pi AgentSession 架构并落地首个受限执行路径",
+  "version": 15,
+  "updatedAt": "2026-12-19T07:54:23.488Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T07:41:52.033Z",
+  "scope": "更新提案，建立会话工厂并接入 Analysis 首阶段，保留现有角色与回退",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "first",
+      "description": "P5 收录统一架构和验收路线，Analysis 有可运行的受限 Pi Session 实现"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "同步 P5 设计与迁移边界"
+    },
+    {
+      "id": "engine",
+      "description": "建立受限会话并接入分析入口"
+    },
+    {
+      "id": "verify",
+      "description": "核验接口、隔离与生命周期"
+    }
+  ],
+  "startedAt": "2026-12-19T07:41:58.722Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-19T07:42:17.837Z",
+      "result": "提案 subagent v2 正文读回一致，保留两个资源和原 S1–S11 约束。",
+      "finishedAt": "2026-12-19T07:44:05.419Z"
+    },
+    "engine": {
+      "status": "completed",
+      "startedAt": "2026-12-19T07:44:05.658Z",
+      "result": "受限 Analysis 内存会话路径接入，身份固定引擎，默认 Core，文档已更新。",
+      "finishedAt": "2026-12-19T07:47:00.468Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T07:47:00.690Z",
+      "result": "1.4.0 和 1.10.0 两次模拟 SDK 运行均完成续聊、恢复、超时后继续、预算与释放。类型和语法检查通过。",
+      "finishedAt": "2026-12-19T07:48:42.282Z"
+    }
+  },
+  "results": {
+    "first": "P5 v2 正文、资源和任务关联已核对。两个版本分别执行 7 次，6 次 Session 均释放，1 次 Core。无项目标记、无工具、单条系统消息。未运行单元套件或真实模型。"
+  },
+  "childVersions": {},
+  "summary": "统一会话架构已同步至提案，内置 Analysis 试点按设置启用，默认仍为 core。未迁移其他角色。",
+  "review": {
+    "grade": "R2",
+    "reason": "SDK 生命周期、权限及会话恢复",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+        "sha256": "fc319be8b797959c0991a8f883eadf26f214e778e2679e5808bcb2e50d434fcf",
+        "git": "2b25e2d0a9649e16ecd85f86a1b264c089c6a985a2d57193df3b14301c2a458b"
+      },
+      {
+        "file": "docs/guide.md",
+        "sha256": "e4162e39b58e10f7503be779c8183d802efc6bf108b852f77945eae4782df148",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "df4d1ba47cda5ae4dabeefa0bf5fb13efe66c98bff5c506a31f3bec3104f98aa",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "3d9eb7c9f790822baaf0ba39dc8e8601b04927049f824c7e1bc73b19529fb661",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "099458235e5d4ce5dcdd62ac501317f32024660d1614312c1c2c7b56e84eefd1",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "63dfdd5e1434d5be5c2c6757b946fbb33c2b5e6a80f0b391554d7f71bd093778",
+    "snapshot": "snapshot:subagent-session-foundation:63dfdd5e1434d5be5c2c6757b946fbb33c2b5e6a80f0b391554d7f71bd093778",
+    "extra": [
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-agent-core/dist/agent.js",
+        "sha256": "f45ae001e2b14fced8ae151f0a00303b5fbdb5fc4b25418d45de6a5546f48a8c"
+      },
+      {
+        "file": "pi/lib/subagent-compaction.ts",
+        "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+      },
+      {
+        "file": "pi/lib/subagent-materials.ts",
+        "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "b3c5d68434fcc00c37324c7a7a4214b7e207993a1d6719fd2cf289c944559266"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+        "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-foundation/evidence/probe.mjs",
+        "sha256": "2a4f3b62aadb4f700af3acb6a8e8a70cd67709ae52b42d0c2aba20a12cb74fc8"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-foundation/evidence/sdk.log",
+        "sha256": "b06ac076e6fb7d28d2c12041062c44099817a869e3059512ee93443c72dc2149"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T07:54:23.035Z",
+      "kind": "review",
+      "text": "复核挂钩顺序与 SDK 探针日志。无阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "d86fad3c-5d09-4379-82b9-944b4435f4a3",
+      "snapshot": "snapshot:subagent-session-foundation:63dfdd5e1434d5be5c2c6757b946fbb33c2b5e6a80f0b391554d7f71bd093778",
+      "outcome": "no blocking findings",
+      "archiveHash": "0c57ac183203740ab6c60eeb75bff31b73e4fb1c477b398779eed1cf472034c6"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复查提案版本与双 SDK 证据，TypeScript、回归文件语法和 diff 检查通过。",
+    "at": "2026-12-19T07:54:23.276Z"
+  },
+  "completedAt": "2026-12-19T07:54:23.488Z"
+}

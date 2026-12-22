@@ -64,11 +64,103 @@ Review 在有独立审查要求、报告或开放问题时显示。先看仍开�
 
 初次安装或更新扩展后执行 `/reload`；这不会下载新版扩展，也不能保证旧模块缓存全部刷新。
 
-### 只读子代理
+### 子代理与委派权限
 
 加载 Pi 扩展后，可让主代理调用 `csl_subagent_spawn`，例如传入 `{"task":"梳理可用命令","files":["package.json"]}`。用 `csl_subagent_list` 查看当前会话的运行，向 `csl_subagent_wait` 或 `csl_subagent_cancel` 传入 `{"runId":"返回的编号"}`。取消等待不会取消执行。取消执行后用 wait 确认终态。
 
 普通角色默认使用当前模型，Reviewer 按审查配置选择模型。每次派发都可能产生额外费用。只传入获准发送给该模型的材料。默认分析通过 Pi 的 read 附加文本，最多 8 个文件，每个 48 KiB，总计 96 KiB。默认分析没有工具。主会话的扩展请求钩子不会自动继承。
+
+Pi 的五个内置角色和派生角色统一使用内存中的 AgentSession。Analysis 不注册工具，Explorer 使用 CSL 的只读工具，Worker 只编辑私有草稿，Reviewer 使用全新只读上下文。Agent 接收本次明确委派的能力。子会话不会自行发现项目资源或重启扩展。Pi 可能在提示中加入工作目录与模型信息。CSL 负责调度、存档、上下文压缩、预算和交付。
+
+每次运行都需要 Pi ModelRegistry。旧设置和角色文件中的 `engine` 不再选择执行方式，可以删除。续聊时，旧存档的消息也会载入新的受限会话。会话初始化失败时停止派发，不会重放请求。Worker 沿用 Explorer 的预算。
+
+#### 使用 Markdown 定义角色
+
+内置、用户和项目角色都由 YAML 文件头与 Markdown 指令正文组成。正文写角色的专长和交付要求。新增角色无需编写 TypeScript。
+
+| 来源 | 位置 | 加载方式 |
+| --- | --- | --- |
+| 内置 | [analysis](../pi/agents/analysis.md)、[explorer](../pi/agents/explorer.md)、[worker](../pi/agents/worker.md)、[reviewer](../pi/agents/reviewer.md)、[agent](../pi/agents/agent.md) | 随包提供。修改后重新加载扩展。 |
+| 用户 | `~/.csl-agent-kit/agents/<name>.md` | 跨项目复用。设置 `CSL_AGENT_KIT_HOME` 时使用该目录下的 `agents`。 |
+| 项目 | `<workspace>/.csl-agent-kit/agents/<name>.md` | 绑定当前工作区和文件内容，需用户核准。 |
+
+例如，将以下内容保存为用户角色 `release-check.md`，即可用 `{"role":"release-check","task":"核对发布前遗漏","files":["package.json"]}` 派发。它继承 Agent 的执行方式，只使用受限读取和项目记忆。无需开放 Shell。
+
+```markdown
+---
+name: release-check
+description: 核对发布准备情况并列出证据缺口
+extends: agent
+model: inherit
+thinking: inherit
+tools: [read, memory_list, memory_read]
+capabilities:
+  memory: true
+  rules: true
+  skills: false
+  hostTools: false
+maxTurns: 8
+timeoutMs: 120000
+---
+核对授权文件和项目中已有的发布经验。逐条列出已核实的条件和仍需验证的风险。
+引用文件位置和证据来源，不发布、不改动文件。
+```
+
+**字段约定**
+
+- `name`、`description`、非空正文必填。文件名必须等于名称加 `.md`。名称以小写英文字母开头，只含小写字母、数字和连字符，最长 64 个字符。文件最大 32 KiB，不支持符号链接或多处硬链接。内置名称保留，项目不能覆盖用户同名角色。
+- 自定义角色必须用 `extends` 指向五个内置角色之一。内置文件省略该字段。自定义角色始终新建会话，不能声明 `resumable: true`。原有四种基础预设继续可用。具体派发参数继承基础角色，例如 Worker 仍需 `input.permissions`。继承 Agent 时省略 `input` 等同于 `{"tools":[]}`。
+- `tools` 是角色原生工具名称数组。省略时继承，`[]` 表示全部关闭。不能添加基础角色没有的工具。Reviewer 需要 `read`，内置文件用 `## Task review` 和 `## Candidate review` 分隔两套指令。运行时另行附加证据和报告协议。
+- 只有 `agent` 及其派生角色使用 `capabilities`。`memory`、`rules` 为布尔值。`skills` 和 `hostTools` 可为布尔值或名称列表。`true` 仅表示允许在上层授权内使用。开放插件时需在 `tools` 中保留 `host_call`，在 `capabilities.hostTools` 中允许具体名称，并由本次 `input.tools` 选择。Skill 同样需要 `input.skills` 选择。角色文件不能代替用户授权或批准。
+- `maxTurns`、`maxTokens`、`timeoutMs` 为正整数。派生角色的限制与基础预算、派发预算取最小值。`model` 使用 `provider/model`，`thinking` 使用宿主支持的等级。项目角色的模型和推理强度只能省略或写 `inherit`。
+
+**发现与信任**
+
+用 `csl_subagent_roles` 查看可用角色及 `issues`。用户和项目角色在派发时重新读取。已排队角色的文件发生变化会阻止该次运行。项目角色未核准时会在 `issues` 中列出 `digest`。用户检查文件后，可在用户数据目录的 `trusted-agents/<digest>` 文件中写入该摘要本身。仅用户可执行此授权，代理不得自行写入。修改项目角色或切换工作区后需要重新核准。
+
+#### 子代理能力设置
+
+在 `/csl-settings` → `Subagent` 中选择角色。角色工具可逐项关闭。进入 `agent` 还能查看 Pi 宿主的工具目录，用 Enter 切换工具，配置项目记忆、Agent Rules 和允许使用的 Skills。`Scoped` 表示使用受限实现。`Model only`、`Parent only` 和 `Inactive` 不能直接委派。权限检查与审批始终生效。
+
+以下用户设置仅允许 Agent 请求 `sop_search` 和宿主插件 `project_lookup`，只允许加载 `agent-memory`，并关闭 Explorer 的两个 Git 工具。
+
+```json
+{
+  "subagent": {
+    "agent": {
+      "memory": true,
+      "exposure": {
+        "hostTools": ["sop_search", "project_lookup"],
+        "skills": ["agent-memory"],
+        "rules": false
+      }
+    },
+    "explorer": { "exposure": { "disabledTools": ["git_diff", "git_status"] } }
+  }
+}
+```
+
+- `hostTools` 是可委派工具的精确名称列表。空数组全部关闭。未设置时延用原有的编码、SOP、MCP 和记忆工具范围。首次在目录中切换工具会固定当前选择。`mcp:<方法>` 可直接填入列表，不能委派整个 MCP 网关。新插件需显式加入列表。
+- `skills` 可取 `true`、`false` 或名称列表，`rules` 控制是否附加宿主规则文本。两项默认开启。宿主工具 Hooks 仍然执行。已进入上下文的材料无法撤回。
+- `disabledTools` 按名称关闭该角色原有的工具。预设继承基础角色限制。单次派发用顶层 `excludeTools` 进一步移除角色工具，续聊沿用该限制。Reviewer 的 `read` 是完成审查的必要条件。Analysis 保持无工具。Worker 的写入限于草稿。
+- 通过 `csl_subagent_roles` 查看可申请的宿主工具与 Skills。只有 `agent` 能请求额外工具。`input.tools` 和 `input.skills` 只选择本次所需项，`input.rules: false` 可省略规则文本。派发无法打开用户已关闭的能力。新授权下次派发才生效，调用前重新核验已撤销的权限。关闭单个工具不会禁止其他已授权工具提供同类功能。
+
+#### Agent 完整委派
+
+`agent` 仅支持 AgentSession。每次新建独立上下文，不续聊，不继承父会话历史、审批或任务所有权。用 `files` 和 `directories` 授权只读探索。`input.tools` 列出额外的宿主工具，空数组表示不委派额外工具。下面的请求只读指定文件，并允许查询 SOP。
+
+```json
+{"role":"agent","task":"读取项目命令并查找适用流程","files":["package.json"],"input":{"tools":["sop_search"],"skills":[]}}
+```
+
+- Agent 默认可用 `memory_list` 按关键词检索当前项目经验，再用 `memory_read` 回读本次命中的记录与来源。适合复查遗漏和收尾核验。记忆仅供参考，需用当前证据核实。检索使用本地 FTS5，不加载向量模型，不含用户级记忆，不写入或初始化数据库。工具结果会进入本次子会话的模型上下文。独立 Reviewer 不获得这些工具。
+- 敏感任务可设 `input.memory: false`，也可在用户设置中设 `subagent.agent.memory: false` 或使用 `CSL_MEMORY_ENABLED=0` 关闭原生记忆工具。这些开关不限制另行授权的 Shell 或宿主工具。
+- `input.skills` 只能指定宿主已开放的 Skill 名称。主会话经 `read` 读取选中的入口。宿主可提供 Agent Rules，工具调用经 `ctx.executeTool` 触发宿主检查和工具 Hooks。其他会话启动脚本不重复运行。
+- `host_call` 接收 `name` 和 `args`。可请求用户开放且 Pi 允许嵌套调用的宿主工具，包括后续安装的插件。MCP 连接由宿主管理。没有对应工具时不能委派。原生项目记忆读取不依赖这些宿主工具。
+- **宿主写入会直接改变真实文件**。`edit`、`write`、`bash` 和 `mcp__` 工具每次调用都需用户在宿主确认具体参数。要隔离写入，请选择 Worker。无界面时拒绝需要确认的操作。取消不会撤回已产生的外部效果。
+- `sop_search` 在明确委派后可直接调用。用户设置 `subagent.agent.tools` 可预先允许指定的 `mcp:<具体方法>` 或记忆工具，覆盖该工具的所有参数。仅列入允许自动调用的操作。其他调用仍需逐次确认。子代理工具、审批管理、嵌套委派均不开放。Agent 默认最多 30 轮，使用共享调度队列。
+
+#### 专业角色
 
 按需探索可传入 `{"role":"explorer","task":"追踪设置入口和调用方","directories":["pi/extensions","pi/lib"],"files":["package.json"],"maxTokens":60000}`。`directories` 递归授权，只有明确授权整个工作区时才用 `.`。Explorer 和任务审查模式的 Reviewer 没有上述附件数量或大小限制。它们可用 `ls`、`find`、`search`、`read`、`git_status` 和 `git_diff`。Git 查看针对单个已存在的授权文件，默认查看工作区差异，`staged=true` 查看暂存差异。读取遵循 Pi 的权限检查和单行上限。目录优先使用宿主已开放的 `ls`，没有该工具时使用受限的 `csl_workspace_access`。后者也负责 Git 操作，每次请求都经过宿主检查。禁止符号链接、越界、写入、任意 Shell 和再次委派。
 
@@ -125,7 +217,11 @@ Explorer 用 `notify_parent` 报告进度，用 `ask_parent` 提问，用 `reque
 
 在 Pi 终端输入 `/subagents` 可查看当前会话的运行列表。选择活动项或排队项可确认取消，选择终态项可查看完整编号和截断信息。列表可手动刷新。编辑器上方实时显示轮次、工具调用和 Token 用量。费用按保留记录中 SDK 提供的正数美元估算汇总，零值或缺失显示不可用，部分可用时标注 `partial`。每个终态仅通知仍打开的所属交互会话一次，关闭时不发送通知。无界面模式也可使用 list 和 wait。
 
-每个会话最多 4 个并发，准备材料也占名额。满员后按提交顺序排队，取得名额时才准备材料并启动超时计时。最多保留 32 条内存记录，优先淘汰最早提交且已被领取或确认送达的终态记录。没有可淘汰记录时拒绝新请求，可先通过 wait 领取已结束的结果。排队时取消不会读取材料。返回 `limit_reached` 时不要将前缀当成完整结论。`truncation` 记录原因和保留、省略的 UTF-16 单元数。最终文本最多保留 65536 个单元，模型提前停止时省略量为 `null`。`maxTurns` 默认 10，Reviewer 默认 30。角色模式上限 300，默认分析上限 30。`timeoutMs` 默认 300000，Reviewer 默认值和各模式上限均为 600000。可选 `maxTokens` 按供应商返回的累计用量在轮次边界检查，含缓存用量，可能超过设定值。超时依赖供应商响应取消。切换会话或重载前请取回所需结果。
+每个会话默认允许 16 个并发，准备材料也占名额。在 `~/.csl-agent-kit/settings.json` 的 `subagent` 对象中设置 `concurrency`（1–64 的整数）和 `maxRecords`（并发数至 128），新建会话运行时生效。默认保留 32 条记录，并发超过 32 时自动增至并发数。若旧配置仅设置了 4–15 条记录，则按该记录数限制默认并发。降低上限后仍可领取旧记录。Worker 的 `candidateId` 是草稿预留编号，只有宿主返回的 `changeSet` 能确认提交。
+
+向 `csl_subagent_list` 传入 `{"metrics":true}` 可查看 `runs` 和 `metrics`。省略参数时仍返回数组。`running` 包含准备和取消中的任务，`queued` 和 `oldestQueuedMs` 表示队列长度与最长等待时间。`unclaimed` 统计尚未领取或确认送达的终态记录。`averageQueueMs` 计算已启动任务的平均等待时间，`completedPerMinute` 按本次运行时存续时间计算每分钟成功数。`reclaimed` 和 `rejected` 统计因容量回收的记录数和拒绝的请求数。累计值随运行时重建清零。
+
+满员后按提交顺序排队，取得名额时才准备材料并启动超时计时。达到记录上限时，优先淘汰最早提交且已被领取或确认送达的终态记录。没有可淘汰记录时拒绝新请求，可先通过 wait 领取已结束的结果。排队时取消不会读取材料。返回 `limit_reached` 时不要将前缀当成完整结论。`truncation` 记录原因和保留、省略的 UTF-16 单元数。最终文本最多保留 65536 个单元，模型提前停止时省略量为 `null`。`maxTurns` 默认 10，Reviewer 默认 30。角色模式上限 300，默认分析上限 30。`timeoutMs` 默认 300000，Reviewer 默认值和各模式上限均为 600000。可选 `maxTokens` 按供应商返回的累计用量在轮次边界检查，含缓存用量，可能超过设定值。超时依赖供应商响应取消。切换会话或重载前请取回所需结果。
 
 ### 审查设置与确认偏好
 

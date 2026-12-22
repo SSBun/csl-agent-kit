@@ -1,0 +1,250 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-rollout",
+  "title": "完成 P5 统一会话系统与切换验证",
+  "version": 15,
+  "updatedAt": "2026-12-19T09:42:06.416Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T09:22:02.356Z",
+  "scope": "Reviewer、完整委派 Agent、兼容性与默认引擎验收",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "system",
+      "description": "独立审查与宿主委派可用，验证全角色隔离、压缩、恢复和负载后决定切换"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "reviewer",
+      "description": "迁移 Reviewer 并核验报告"
+    },
+    {
+      "id": "agent",
+      "description": "实现按授权委派的 Agent"
+    },
+    {
+      "id": "rollout",
+      "description": "验证全角色与切换条件"
+    }
+  ],
+  "startedAt": "2026-12-19T09:22:10.108Z",
+  "states": {
+    "reviewer": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:22:10.281Z",
+      "result": "模拟 SDK 验证候选漂移、缺失读取、畸形、有效登记及快照漂移。",
+      "finishedAt": "2026-12-19T09:23:51.313Z"
+    },
+    "agent": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:23:51.402Z",
+      "result": "Agent 入口、独立预算、临时上下文、宿主调用、权限拒绝、跨会话清理及 MCP stdio 生命周期通过验证。",
+      "finishedAt": "2026-12-19T09:33:05.031Z"
+    },
+    "rollout": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:33:05.126Z",
+      "result": "两个 SDK 均通过旧存档、两轮压缩、授权、五档并发及 MCP 验证。真实模型五角色通过。切换内置默认，保留 Core 兼容分支。",
+      "finishedAt": "2026-12-19T09:36:45.029Z"
+    }
+  },
+  "results": {
+    "system": "evidence/matrix.log：SDK 1.4.0 和 1.10.0 各 234 次并发执行、恢复与压缩、Reviewer 登记和漂移、宿主 stdio MCP 启停及工具 Hooks。live-low.log 与 matrix.log：两版真实模型均完成五角色。endurance.log 及 no-cache.log：各 300 秒，模拟提供方按会话缓存导致堆增长，关闭模拟缓存组末段约 35 MB，RSS 有波动。未运行单元测试或套件。"
+  },
+  "childVersions": {},
+  "summary": "默认 Pi Session，保留旧身份及显式 Core。Agent 按需借用宿主工具，未新建子扩展连接。未修改用户设置或安装。",
+  "review": {
+    "grade": "R2",
+    "reason": "切换默认引擎与宿主委派权限",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "93185038b27ade13d5fa1b7ab09e8c43a99d7c18f0a381298cd04587a7ee7959",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "79535aea1e7123357bd834137153f46a3c96a51be44c6503ed18763cad59d5b0",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "aef1e76cf59001ef8e0966ec1c12ac89f7533150ab0b464e1d452c83063a7ddd",
+        "git": "8cc85eb9882b4dae7f8d555cb629b04804f2b62f4eef5ad5e26fd1f634afc0e4"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "9a3471538f637606b509d38938e9c4af4f138aa687c5be9cad8ab83a9b5cd583",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "f21cddd4725fc80f8b81160594c4538598de703ff02b33093bc42e10772eff68",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs",
+        "sha256": "8a1b78c6dcf77be20ceb1ef33fe9240c02169a0726223e31989c54b74c9a9187",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "7c246d85b605e03fd5e67aee5b64825faca2f2a30b6e127e64718d2f1ab80b26",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1e482b52de0f87b721c749f27e76423bb20e9e0f645aeb09407c4b6b9bd8c7e7",
+    "snapshot": "snapshot:subagent-session-rollout:1e482b52de0f87b721c749f27e76423bb20e9e0f645aeb09407c4b6b9bd8c7e7",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+        "sha256": "fc319be8b797959c0991a8f883eadf26f214e778e2679e5808bcb2e50d434fcf"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/matrix.log",
+        "sha256": "4ad68e021d8ffef293f781e364fde71adf6f888893bc26dec16d2d9a84a8d938"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live-low.log",
+        "sha256": "4fccafd03cdb178b6ed4354f0fda5a4def28e3f5011a18de65a514209889721e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/endurance.log",
+        "sha256": "df11851af6ab31af4205bb2a2f584f80304a9fa2b181f09ae289dde505bacbae"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/no-cache.log",
+        "sha256": "7bf6d249ce327791b5671fd86079064967c63714f7d30b2ada039ca6c8ed2a9b"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/load.mjs",
+        "sha256": "c72af5f245abd514822dab8d913a0c533d4a533ffc28a3a53bf09c7e36590543"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/nested-tool-calls.js",
+        "sha256": "62a69500b63b1967e350305aa5f6762345ceb397fe5c5e7f6e6ca6c8fc16c034"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-compaction.ts",
+        "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs",
+        "sha256": "66d3ac91e981cb369a4540d3966abf41261a6eb69a404e3a511cd382edbb756d"
+      },
+      {
+        "file": "pi/extensions/csl-context-hooks.ts",
+        "sha256": "7ef4e5dda7b14ce1b725e2a92528c3650e8b03c66d59d6d8841789f8d17ce0a8"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/verify.sh",
+        "sha256": "d215d354d06080b009d5e571a8ede1fba51cba5491b402db1f99e9f7edf674d0"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "1476b1639e56a937b17db0f529718359989ed4a629b8ef1039fff0fa7f18622f"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/reviewer.mjs",
+        "sha256": "b0e8ed389632864d8962f8d794f3a96c951abf1a73c54331f7f6121378f9b0dd"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/archive.mjs",
+        "sha256": "c4005ee5c9a7b9b2f9bc75a6c3581dfd617966fb2c01abf6cba252bf58385c2e"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+        "sha256": "d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live.mjs",
+        "sha256": "62e3bf7b5d5a6cb3857b51199a1e0fe27b5dbaaa1a7926c2d38a34b7605d757e"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "81c4a35ddebdb39d47aef39a75720fcd1266074dedca2e123d8aad581d95864d"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T09:42:05.150Z",
+      "kind": "review",
+      "text": "复核权限交集、Reviewer 完整性、存档及受控运行记录。独立审查未发现阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b5508d82-3b0e-41f5-81e4-1f3a8a5f1216",
+      "snapshot": "snapshot:subagent-session-rollout:1e482b52de0f87b721c749f27e76423bb20e9e0f645aeb09407c4b6b9bd8c7e7",
+      "outcome": "no blocking findings",
+      "archiveHash": "c566791901d0293ad6c6852703877d01208629912aa16b7f607287d598fffc20"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "再查三个入口 TypeScript、脚本语法和变更空白。两版 SDK 验证及真实模型结果已留档。Core 保留作旧身份和显式回退路径。",
+    "at": "2026-12-19T09:42:05.841Z"
+  },
+  "completedAt": "2026-12-19T09:42:06.416Z"
+}

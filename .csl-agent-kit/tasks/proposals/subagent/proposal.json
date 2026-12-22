@@ -1,8 +1,8 @@
 {
   "schema": "proposal/v2",
   "id": "subagent",
-  "version": 1,
-  "updatedAt": "2026-12-16T07:05:46.267Z",
+  "version": 4,
+  "updatedAt": "2026-12-19T12:34:24.040Z",
   "status": "draft",
   "createdAt": "2026-12-16T07:05:46.267Z",
   "tags": [
@@ -30,5 +30,6 @@
     "snapshot": "0540dfece36b1a16d596b1876bde6e0c49d7d1738f49ac19a9e0e47cadde83ec"
   },
   "title": "Subagent 子代理系统",
-  "bodyHash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1"
+  "bodyHash": "39cb2e04106d28f85a3f8f047edfb3ef8e670032d3e40131da1512a3e9b3e191",
+  "summary": "子代理统一使用受限 Pi AgentSession，CSL 管理授权、调度、恢复和交付。"
 }

@@ -1,0 +1,105 @@
+{
+  "taskId": "subagent-session-foundation",
+  "snapshot": "snapshot:subagent-session-foundation:63dfdd5e1434d5be5c2c6757b946fbb33c2b5e6a80f0b391554d7f71bd093778",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "63dfdd5e1434d5be5c2c6757b946fbb33c2b5e6a80f0b391554d7f71bd093778",
+  "files": [
+    ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+    "docs/guide.md",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-session.ts",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Analysis AgentSession is opt-in; Core remains the default and existing identities retain their engine.",
+        "location": "pi/lib/subagent-runtime.ts:595,653,271; docs/guide.md:77",
+        "observed": "Only the built-in analysis role selects the session engine. Missing settings and legacy engine fields resolve to Core; continuations use the saved engine. Invalid engine values fail explicitly. The supplied probe records continuation and restoration remaining on Session after the setting changes to Core."
+      },
+      {
+        "requirement": "Analysis exposes no tools and performs no project resource discovery.",
+        "location": "pi/lib/subagent-session.ts:27; pi/lib/subagent-registry.ts:217; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963",
+        "observed": "Analysis preparation returns no tools. The factory supplies an empty fixed resource loader, empty base-tool override, empty activation list and empty allowlist, then checks all tool inventories. SDK construction consumes those overrides rather than constructing default tools. Template expansion is disabled. Working-directory and model metadata remain possible and are disclosed in the guide."
+      },
+      {
+        "requirement": "Explicit attachments retain host permission checks, including on continuation.",
+        "location": "pi/lib/subagent-materials.ts:9; pi/lib/subagent-registry.ts:223; pi/lib/subagent-runtime.ts:436,672",
+        "observed": "Analysis accepts at most eight files and no directories. Materials reject invalid paths and symbolic links, enforce size limits and consume the parent's executeTool read result. Continuations prepare materials again; denied, truncated or non-text reads stop preparation before execution."
+      },
+      {
+        "requirement": "Preserve resolved model configuration and CSL context, accounting and turn callbacks.",
+        "location": "pi/lib/subagent-runtime.ts:690; pi/lib/subagent-session.ts:7; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:521,1345; node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js:128,265",
+        "observed": "The existing Agent retains its selected model, thinking level, registry-backed stream function and CSL callbacks. SDK finishTurn explicitly calls the previous callback and honors its end decision. SDK context wrappers call the previous transform. Counterchecked the apparent projection-overwrite risk: prepareRequest runs before streamAssistantResponse applies transformContext, so CSL's compacted projection reaches the stream boundary."
+      },
+      {
+        "requirement": "Cancellation, budgets, failure and cleanup retain CSL lifecycle semantics without engine replay.",
+        "location": "pi/lib/subagent-runtime.ts:114,165,710,720,738,899; pi/lib/subagent-session.ts:58; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:1011,3091",
+        "observed": "Cancellation aborts the Agent; the registry stream wrapper also checks the run signal before requesting a response. CSL charges assistant usage and ends exhausted turns. Cancelled runs suppress output and history commits. Constructed sessions are disposed after execution or interrupted preparation. Native retry and compaction are disabled; the SDK retry path checks enabled before retrying. No fallback engine replay appears in the execution path."
+      },
+      {
+        "requirement": "Continuation, recovery and result collection remain owned by CSL.",
+        "location": "pi/lib/subagent-runtime.ts:261,410,420,569,847; pi/lib/subagent-session.ts:46",
+        "observed": "Recovered active runs become interrupted without execution; continuation requires an explicit message and matching owner, workspace and model. Runs serialize by identity. Each Session receives an in-memory copy of that identity's retained history. Close removes the identity and cancels pending runs, while retained results remain collectible. Failed automatic delivery is preserved for wait rather than automatically resent."
+      },
+      {
+        "requirement": "Proposal and user documentation distinguish the pilot from deferred migration and rollout.",
+        "location": ".csl-agent-kit/tasks/proposals/subagent/proposal.md:11,28,35; docs/guide.md:77; tests/pi-subagent.test.mjs:348",
+        "observed": "The proposal establishes AgentSession as the target while retaining Core during migration. It explicitly stages other roles and requires broader validation before switching defaults. The guide accurately describes the current opt-in setting, identity pinning, memory session, metadata exposure and absence of engine fallback. The pilot test covers isolation, continuation, restoration, budget termination and disposal."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined evidence/probe.mjs and evidence/sdk.log after tracing implementation paths. The supplied log identifies SDK 1.4.0 and 1.10.0, records source hashes, and reports isolated requests, pinned continuation/restoration, Core selection for a new identity, budget termination, timeout, subsequent recovery and six Session disposals. These are inherited observations, not checks executed during this review. The probe does not exercise Session compaction or real providers.",
+    "limits": "Read-only pass over the supplied snapshot: all five review.files were read sequentially to EOF, their available diffs inspected, and relevant granted dependencies and SDK paths traced. Additional agent-loop.js access was requested and granted to establish callback ordering. No edits, tests or probe executions were performed. Snapshot hash verification is owned by the host. Real providers, other-role migration, long-duration behavior and rollout validation remain explicitly deferred; this report makes no claims about them."
+  },
+  "runId": "d86fad3c-5d09-4379-82b9-944b4435f4a3",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-agent-core/dist/agent.js",
+      "sha256": "f45ae001e2b14fced8ae151f0a00303b5fbdb5fc4b25418d45de6a5546f48a8c"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "b3c5d68434fcc00c37324c7a7a4214b7e207993a1d6719fd2cf289c944559266"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+      "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-foundation/evidence/probe.mjs",
+      "sha256": "2a4f3b62aadb4f700af3acb6a8e8a70cd67709ae52b42d0c2aba20a12cb74fc8"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-foundation/evidence/sdk.log",
+      "sha256": "b06ac076e6fb7d28d2c12041062c44099817a869e3059512ee93443c72dc2149"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Analysis AgentSession is opt-in; Core remains the default and existing identities retain their engine. (pi/lib/subagent-runtime.ts:595,653,271; docs/guide.md:77): Only the built-in analysis role selects the session engine. Missing settings and legacy engine fields resolve to Core; continuations use the saved engine. Invalid engine values fail explicitly. The supplied probe records continuation and restoration remaining on Session after the setting changes to Core.\nAnalysis exposes no tools and performs no project resource discovery. (pi/lib/subagent-session.ts:27; pi/lib/subagent-registry.ts:217; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:2963): Analysis preparation returns no tools. The factory supplies an empty fixed resource loader, empty base-tool override, empty activation list and empty allowlist, then checks all tool inventories. SDK construction consumes those overrides rather than constructing default tools. Template expansion is disabled. Working-directory and model metadata remain possible and are disclosed in the guide.\nExplicit attachments retain host permission checks, including on continuation. (pi/lib/subagent-materials.ts:9; pi/lib/subagent-registry.ts:223; pi/lib/subagent-runtime.ts:436,672): Analysis accepts at most eight files and no directories. Materials reject invalid paths and symbolic links, enforce size limits and consume the parent's executeTool read result. Continuations prepare materials again; denied, truncated or non-text reads stop preparation before execution.\nPreserve resolved model configuration and CSL context, accounting and turn callbacks. (pi/lib/subagent-runtime.ts:690; pi/lib/subagent-session.ts:7; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:521,1345; node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js:128,265): The existing Agent retains its selected model, thinking level, registry-backed stream function and CSL callbacks. SDK finishTurn explicitly calls the previous callback and honors its end decision. SDK context wrappers call the previous transform. Counterchecked the apparent projection-overwrite risk: prepareRequest runs before streamAssistantResponse applies transformContext, so CSL's compacted projection reaches the stream boundary.\nCancellation, budgets, failure and cleanup retain CSL lifecycle semantics without engine replay. (pi/lib/subagent-runtime.ts:114,165,710,720,738,899; pi/lib/subagent-session.ts:58; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:1011,3091): Cancellation aborts the Agent; the registry stream wrapper also checks the run signal before requesting a response. CSL charges assistant usage and ends exhausted turns. Cancelled runs suppress output and history commits. Constructed sessions are disposed after execution or interrupted preparation. Native retry and compaction are disabled; the SDK retry path checks enabled before retrying. No fallback engine replay appears in the execution path.\nContinuation, recovery and result collection remain owned by CSL. (pi/lib/subagent-runtime.ts:261,410,420,569,847; pi/lib/subagent-session.ts:46): Recovered active runs become interrupted without execution; continuation requires an explicit message and matching owner, workspace and model. Runs serialize by identity. Each Session receives an in-memory copy of that identity's retained history. Close removes the identity and cancels pending runs, while retained results remain collectible. Failed automatic delivery is preserved for wait rather than automatically resent.\nProposal and user documentation distinguish the pilot from deferred migration and rollout. (.csl-agent-kit/tasks/proposals/subagent/proposal.md:11,28,35; docs/guide.md:77; tests/pi-subagent.test.mjs:348): The proposal establishes AgentSession as the target while retaining Core during migration. It explicitly stages other roles and requires broader validation before switching defaults. The guide accurately describes the current opt-in setting, identity pinning, memory session, metadata exposure and absence of engine fallback. The pilot test covers isolation, continuation, restoration, budget termination and disposal.",
+  "authorEvidence": "Examined evidence/probe.mjs and evidence/sdk.log after tracing implementation paths. The supplied log identifies SDK 1.4.0 and 1.10.0, records source hashes, and reports isolated requests, pinned continuation/restoration, Core selection for a new identity, budget termination, timeout, subsequent recovery and six Session disposals. These are inherited observations, not checks executed during this review. The probe does not exercise Session compaction or real providers.",
+  "limits": "Read-only pass over the supplied snapshot: all five review.files were read sequentially to EOF, their available diffs inspected, and relevant granted dependencies and SDK paths traced. Additional agent-loop.js access was requested and granted to establish callback ordering. No edits, tests or probe executions were performed. Snapshot hash verification is owned by the host. Real providers, other-role migration, long-duration behavior and rollout validation remain explicitly deferred; this report makes no claims about them."
+}

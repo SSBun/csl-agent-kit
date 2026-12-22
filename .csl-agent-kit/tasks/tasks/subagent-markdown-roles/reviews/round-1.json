@@ -1,0 +1,105 @@
+{
+  "taskId": "subagent-markdown-roles",
+  "snapshot": "snapshot:subagent-markdown-roles:d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f",
+  "files": [
+    "docs/guide.md",
+    "pi/agents/agent.md",
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/agents/reviewer.md",
+    "pi/agents/worker.md",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/subagent-candidate.ts",
+    "pi/lib/subagent-definitions.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-materials.ts",
+    "pi/lib/subagent-presets.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-worker.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "五个内置角色与用户、项目预设共用 Markdown 定义",
+        "location": "pi/lib/subagent-definitions.ts:18；pi/lib/subagent-definitions.ts:57；pi/lib/subagent-presets.ts:52；pi/agents/",
+        "observed": "已从头完整读取全部 17 个指定文件及其续页。五个内置角色通过 builtinRole 调用 parseRole，用户和项目预设也调用同一解析器。检查了未知字段、非法基础角色、缺失正文和越界预算等反例：均有拒绝条件。内置定义缓存并冻结，用户及项目定义按需重读。"
+      },
+      {
+        "requirement": "支持派生 Agent，并保持基础能力上限",
+        "location": "pi/lib/subagent-registry.ts:147；pi/lib/subagent-registry.ts:251；pi/lib/subagent-registry.ts:442",
+        "observed": "派生 Agent 省略 input 时补为 tools 空数组，随后使用 Agent 的输入结构、计划和运行方式。boundDelegation 同时检查内置及派生定义的 hostTools、skills、memory 和 rules；准备后的原生工具再经过基础工具集及预设工具集过滤。尝试通过 input.tools 请求预设禁止的宿主工具会在准备前抛错，不能仅靠本次请求扩权。"
+      },
+      {
+        "requirement": "保留旧预设及 Reviewer 的强制只读、完整审查约束",
+        "location": "pi/lib/subagent-registry.ts:120；pi/lib/subagent-registry.ts:177；pi/lib/subagent-registry.ts:358；pi/lib/subagent-roles.ts:22",
+        "observed": "原有 analysis、explorer、worker、reviewer 基类仍注册。旧 candidate_read 预设有专门兼容分支，候选专读权限不会转化为读取未变更文件的权限。Reviewer 的模式由输入决定，工具能力被限制为 candidate 或 workspace，且必须新建运行。任务报告要求读完指定文件并核对快照，候选报告检查连续阅读覆盖及依赖状态；未完整阅读或发生漂移会导致失败。"
+      },
+      {
+        "requirement": "项目预设审批绑定工作区及内容，排队后不能沿用已失效的信任",
+        "location": "pi/lib/subagent-presets.ts:11；pi/lib/subagent-presets.ts:22；pi/lib/subagent-registry.ts:191",
+        "observed": "项目摘要包含工作区真实路径、名称和全文，只有对应 trusted-agents 文件内容匹配时才加载；角色文件及信任文件经过普通文件、链接和大小检查。准备前后重新读取预设并比较来源及摘要。修改项目正文、删除信任标记或改变同名角色来源，均不能让排队运行继续使用原定义。用户同名角色优先，内置名称保留。"
+      },
+      {
+        "requirement": "用户限制与单次排除在实际工具消费点生效，撤销后不能继续调用",
+        "location": "pi/lib/subagent-exposure.ts:50；pi/lib/subagent-delegation.ts:26；pi/lib/subagent-memory.ts:22；pi/lib/subagent-runtime.ts:692",
+        "observed": "运行时在准备完成后应用用户 disabledTools 与 excludeTools，并在每次工具调用时重新核对用户关闭项。宿主桥接检查明确委派名单、当前 exposure、父会话身份和宿主可调用状态；需确认的调用在确认后再次检查，随后才执行 ctx.executeTool。原生记忆在调用时复核用户开关及项目身份。Reviewer 排除 read 会被拒绝。已进入上下文的 Rules 或 Skill 文本无法撤回，文档明确说明了这一限制。"
+      },
+      {
+        "requirement": "Markdown 配置由真实入口及运行时消费，错误和恢复路径保持明确",
+        "location": "pi/extensions/csl-subagent.ts:213；pi/lib/subagent-runtime.ts:589；pi/lib/subagent-runtime.ts:673；pi/lib/subagent-session.ts:35",
+        "observed": "已追踪 roles 与 spawn 的公开工具入口至注册表和调度器。描述、提示词、模型、思考等级、工具、预算及引擎均存在实际消费点；派生预算与基础预算、本次预算取最小值。用户引擎设置优先，Agent 固定使用 session。受限会话不发现项目扩展或 Skills，禁用原生自动重试，并校验实际工具名单。准备失败返回错误，运行失败不会切换引擎重试；取消清理计时器和草稿，恢复将未结束运行标记 interrupted 而不自动重放。"
+      },
+      {
+        "requirement": "文档描述与交付的角色定义及运行行为一致",
+        "location": "docs/guide.md:71；docs/guide.md:121；pi/lib/settings-overlay.ts:168",
+        "observed": "已核对 Markdown 示例、来源目录、名称及大小约束、派生 Agent 默认输入、项目核准、能力交集、预算和引擎优先级。示例中的 release-check 能使用现有解析及派发路径。设置界面的工具列表读取 roleTools，预算读取同一内置定义。未发现会阻断此次角色定义功能使用的文档差异。"
+      }
+    ],
+    "risks": [
+      "此次仅执行只读静态检查，未运行测试，也未连接真实 Pi 模型或交互审批界面；实际宿主版本下的 AgentSession 行为及交互效果未作动态验证。",
+      "快照身份采用本次派发提供的 snapshot:subagent-markdown-roles:d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f。工具支持文件读取及单文件 Git 检查，本轮未独立重算该聚合指纹。",
+      "项目核准机制依赖用户数据目录的可信性；代码以摘要文件作为授权凭据，不识别写入该凭据的操作主体。文档要求仅由用户核准，并使用可信本机私有目录。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自检记录、测试日志或证据引用；未将文档中的行为说明当作已执行验证。上述观察来自本轮源码、角色文件、相关调用方及部分 Git 差异检查。",
+    "limits": "实际模式为一次只读独立审查。完整读取指定的 17 个文件，并补查公开扩展入口、工具限制、受限会话和原生记忆实现；未修改文件、运行测试或改变任务状态。检查重点为本次 Markdown 角色统一、兼容性、授权与运行时消费，未扩展为整个仓库或底层宿主的安全审计。未发现有可行触发路径及可观察后果的阻断缺陷；本报告不构成完成授权。"
+  },
+  "runId": "cbb65f04-5499-40d1-be2b-bee8b93ece6d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6"
+    },
+    {
+      "file": "pi/lib/subagent-memory.ts",
+      "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "此次仅执行只读静态检查，未运行测试，也未连接真实 Pi 模型或交互审批界面；实际宿主版本下的 AgentSession 行为及交互效果未作动态验证。",
+    "快照身份采用本次派发提供的 snapshot:subagent-markdown-roles:d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f。工具支持文件读取及单文件 Git 检查，本轮未独立重算该聚合指纹。",
+    "项目核准机制依赖用户数据目录的可信性；代码以摘要文件作为授权凭据，不识别写入该凭据的操作主体。文档要求仅由用户核准，并使用可信本机私有目录。"
+  ],
+  "previous": [],
+  "checks": "五个内置角色与用户、项目预设共用 Markdown 定义 (pi/lib/subagent-definitions.ts:18；pi/lib/subagent-definitions.ts:57；pi/lib/subagent-presets.ts:52；pi/agents/): 已从头完整读取全部 17 个指定文件及其续页。五个内置角色通过 builtinRole 调用 parseRole，用户和项目预设也调用同一解析器。检查了未知字段、非法基础角色、缺失正文和越界预算等反例：均有拒绝条件。内置定义缓存并冻结，用户及项目定义按需重读。\n支持派生 Agent，并保持基础能力上限 (pi/lib/subagent-registry.ts:147；pi/lib/subagent-registry.ts:251；pi/lib/subagent-registry.ts:442): 派生 Agent 省略 input 时补为 tools 空数组，随后使用 Agent 的输入结构、计划和运行方式。boundDelegation 同时检查内置及派生定义的 hostTools、skills、memory 和 rules；准备后的原生工具再经过基础工具集及预设工具集过滤。尝试通过 input.tools 请求预设禁止的宿主工具会在准备前抛错，不能仅靠本次请求扩权。\n保留旧预设及 Reviewer 的强制只读、完整审查约束 (pi/lib/subagent-registry.ts:120；pi/lib/subagent-registry.ts:177；pi/lib/subagent-registry.ts:358；pi/lib/subagent-roles.ts:22): 原有 analysis、explorer、worker、reviewer 基类仍注册。旧 candidate_read 预设有专门兼容分支，候选专读权限不会转化为读取未变更文件的权限。Reviewer 的模式由输入决定，工具能力被限制为 candidate 或 workspace，且必须新建运行。任务报告要求读完指定文件并核对快照，候选报告检查连续阅读覆盖及依赖状态；未完整阅读或发生漂移会导致失败。\n项目预设审批绑定工作区及内容，排队后不能沿用已失效的信任 (pi/lib/subagent-presets.ts:11；pi/lib/subagent-presets.ts:22；pi/lib/subagent-registry.ts:191): 项目摘要包含工作区真实路径、名称和全文，只有对应 trusted-agents 文件内容匹配时才加载；角色文件及信任文件经过普通文件、链接和大小检查。准备前后重新读取预设并比较来源及摘要。修改项目正文、删除信任标记或改变同名角色来源，均不能让排队运行继续使用原定义。用户同名角色优先，内置名称保留。\n用户限制与单次排除在实际工具消费点生效，撤销后不能继续调用 (pi/lib/subagent-exposure.ts:50；pi/lib/subagent-delegation.ts:26；pi/lib/subagent-memory.ts:22；pi/lib/subagent-runtime.ts:692): 运行时在准备完成后应用用户 disabledTools 与 excludeTools，并在每次工具调用时重新核对用户关闭项。宿主桥接检查明确委派名单、当前 exposure、父会话身份和宿主可调用状态；需确认的调用在确认后再次检查，随后才执行 ctx.executeTool。原生记忆在调用时复核用户开关及项目身份。Reviewer 排除 read 会被拒绝。已进入上下文的 Rules 或 Skill 文本无法撤回，文档明确说明了这一限制。\nMarkdown 配置由真实入口及运行时消费，错误和恢复路径保持明确 (pi/extensions/csl-subagent.ts:213；pi/lib/subagent-runtime.ts:589；pi/lib/subagent-runtime.ts:673；pi/lib/subagent-session.ts:35): 已追踪 roles 与 spawn 的公开工具入口至注册表和调度器。描述、提示词、模型、思考等级、工具、预算及引擎均存在实际消费点；派生预算与基础预算、本次预算取最小值。用户引擎设置优先，Agent 固定使用 session。受限会话不发现项目扩展或 Skills，禁用原生自动重试，并校验实际工具名单。准备失败返回错误，运行失败不会切换引擎重试；取消清理计时器和草稿，恢复将未结束运行标记 interrupted 而不自动重放。\n文档描述与交付的角色定义及运行行为一致 (docs/guide.md:71；docs/guide.md:121；pi/lib/settings-overlay.ts:168): 已核对 Markdown 示例、来源目录、名称及大小约束、派生 Agent 默认输入、项目核准、能力交集、预算和引擎优先级。示例中的 release-check 能使用现有解析及派发路径。设置界面的工具列表读取 roleTools，预算读取同一内置定义。未发现会阻断此次角色定义功能使用的文档差异。",
+  "authorEvidence": "未提供独立作者自检记录、测试日志或证据引用；未将文档中的行为说明当作已执行验证。上述观察来自本轮源码、角色文件、相关调用方及部分 Git 差异检查。",
+  "limits": "实际模式为一次只读独立审查。完整读取指定的 17 个文件，并补查公开扩展入口、工具限制、受限会话和原生记忆实现；未修改文件、运行测试或改变任务状态。检查重点为本次 Markdown 角色统一、兼容性、授权与运行时消费，未扩展为整个仓库或底层宿主的安全审计。未发现有可行触发路径及可观察后果的阻断缺陷；本报告不构成完成授权。"
+}

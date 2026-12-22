@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { builtinRole, THINKING_LEVELS, type AgentType } from "./subagent-definitions.ts";
 import { createRequire } from "node:module";
 
 export type TaskMode = "confirm" | "solo" | "inherit";
@@ -25,7 +26,7 @@ const taskModes = require(taskModesPath) as {
 };
 export const { resolveTaskMode, saveTaskMode } = taskModes;
 
-export const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
+export { THINKING_LEVELS };
 export type ThinkingLevel = (typeof THINKING_LEVELS)[number];
 export interface ReviewSettings {
 	model?: string;
@@ -93,7 +94,7 @@ export function saveReviewSettings(settings: ReviewSettings, path = settingsPath
 	writeDocument(path, document);
 }
 
-export type Profile = "analysis" | "explorer" | "reviewer";
+export type Profile = "analysis" | "explorer" | "reviewer" | "agent";
 export type Limits = { maxTurns: number; timeoutMs: number; maxTokens: number };
 export const guardDefaults = require("../../bin/guards/model-settings.js") as {
 	loadDefaults(): import("./guard-model.ts").GuardModelSettings | null;
@@ -109,19 +110,33 @@ function section(document: Record<string, unknown>, key: string) {
 	return value;
 }
 
-export function overrides(profile: Profile | "guard", document = readDocument(settingsPath())) {
+export function overrides(profile: Profile | "worker" | "guard", document = readDocument(settingsPath())) {
 	return profile === "guard" ? section(document, "guard") : section(section(document, "subagent"), profile);
 }
 
-export function limits(profile: Profile, values = overrides(profile)): Limits {
-	const reviewer = profile === "reviewer";
+export const maxSubagentRecords = 128;
+export function subagentCapacity(document = readDocument(settingsPath())) {
+	const values = section(document, "subagent");
+	// Respect smaller record budgets from configurations that predate the new default.
+	const fallback = typeof values.maxRecords === "number" && values.maxRecords >= 4 ? Math.min(16, values.maxRecords) : 16;
+	const concurrency = values.concurrency === undefined ? fallback : values.concurrency;
+	if (typeof concurrency !== "number" || !Number.isSafeInteger(concurrency) || concurrency < 1 || concurrency > 64)
+		throw new Error("subagent.concurrency must be 1–64");
+	const records = values.maxRecords === undefined ? Math.max(32, concurrency) : values.maxRecords;
+	if (typeof records !== "number" || !Number.isSafeInteger(records) || records < concurrency || records > maxSubagentRecords)
+		throw new Error(`subagent.maxRecords must be ${concurrency}–${maxSubagentRecords}`);
+	return { concurrency, maxRecords: records };
+}
+
+export function limits(profile: Profile, values = overrides(profile), base: AgentType = profile): Limits {
+	const defaults = builtinRole(base);
 	function get(key: keyof Limits, fallback: number, max: number) {
 		const n = values[key] === undefined ? fallback : values[key];
 		if (typeof n !== "number" || !Number.isSafeInteger(n) || n < 1 || n > max) throw new Error(`${profile}.${key} must be 1–${max}`);
 		return n;
 	}
-	return { maxTurns: get("maxTurns", reviewer ? 30 : 10, profile === "analysis" ? 30 : 300),
-		timeoutMs: get("timeoutMs", reviewer ? 600000 : 300000, 600000), maxTokens: get("maxTokens", Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) };
+	return { maxTurns: get("maxTurns", defaults.maxTurns, profile === "analysis" ? 30 : 300),
+		timeoutMs: get("timeoutMs", defaults.timeoutMs, 600000), maxTokens: get("maxTokens", defaults.maxTokens ?? Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) };
 }
 
 export const PANEL_STATUS_EVENT = "csl:panel:status-text";
@@ -147,7 +162,7 @@ export function savePanelStatus(enabled: boolean) {
 	writeDocument(path, document);
 }
 
-export function setOverride(profile: Profile | "guard", key: string, value?: unknown) {
+export function setOverride(profile: Profile | "worker" | "guard", key: string, value?: unknown) {
 	const path = settingsPath();
 	const document = readDocument(path);
 	const next = { ...overrides(profile, document) };
@@ -157,7 +172,7 @@ export function setOverride(profile: Profile | "guard", key: string, value?: unk
 		if (value !== undefined) guardDefaults.policy(next);
 		document.guard = next;
 	} else {
-		if (value !== undefined) limits(profile, next);
+		if (value !== undefined && profile !== "worker") limits(profile, next);
 		document.subagent = { ...section(document, "subagent"), [profile]: next };
 	}
 	writeDocument(path, document);

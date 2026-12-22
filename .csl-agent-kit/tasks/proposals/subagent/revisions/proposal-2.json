@@ -1,0 +1,36 @@
+{
+  "schema": "proposal/v2",
+  "id": "subagent",
+  "version": 2,
+  "updatedAt": "2026-12-19T07:42:40.787Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.267Z",
+  "tags": [
+    "subagent"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "架构设计",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "实施路线图",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md"
+    }
+  ],
+  "sourceTopic": {
+    "id": "subagent",
+    "hash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+    "history": [],
+    "snapshot": "0540dfece36b1a16d596b1876bde6e0c49d7d1738f49ac19a9e0e47cadde83ec"
+  },
+  "title": "Subagent 子代理系统",
+  "bodyHash": "fc319be8b797959c0991a8f883eadf26f214e778e2679e5808bcb2e50d434fcf",
+  "summary": "统一 Pi AgentSession 执行引擎，按角色裁剪能力，分阶段迁移并保留 CSL 授权与交付机制。",
+  "body": "## Scope\n\nPi 原生子代理的运行、权限、会话归属和结果。\n\n## Spec Context\n\n以架构设计的 S1–S11 和路线图各阶段验收条件为准。S11 规定 P5 写入与协作的阶段边界。Worker 仅提议修改，应用由主代理经 Pi 工具复核执行。P4.3.4 负责上下文压缩，P4.3.3 按存档键协调单写入者、只读快照及清理，S10 规定工作上下文和原始历史分离，S9 规定归档、恢复、统计与确认清理，S8 规定本机恢复与中断处理，S7 管理未领取结果的合并投递、主会话唤醒和 P4.1.2 Explorer 主动通信，文件摘录需主代理批准并经宿主核验，S6 规定普通身份续聊与关闭，独立审查不可续聊，S4 包括后台排队、取消、费用、进度、通知及截断追溯。P1 默认分析保持无工具。Explorer 和 Reviewer 仅可在主代理明确授权的工作区文件和目录内按需只读探索，保留宿主权限检查，单次输出及运行预算受限。补充证据与必审快照分开追踪并复核。Reviewer 需要当前任务快照、独立上下文和完整报告，审查状态由主代理核定。\n\n## Decisions\n\n目标架构统一使用 Pi AgentSession。迁移期间保留 Agent Core 作为基准与显式回退。以下新版执行设计优先于原资源中有关引擎选型的条款，原 S1–S11 的授权、交付、草稿和审查约束继续有效。独立审查必须另行确认权限和证据链。\n\n## Dependencies\n\n\n\n## Normative Resources\n\n- {\"label\":\"架构设计\",\"target\":\"tasks/topics/subagent/resources/architecture.md\",\"purpose\":\"运行契约与权限\",\"kind\":\"normative\",\"sha256\":\"fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968\"}\n- {\"label\":\"实施路线图\",\"target\":\"tasks/topics/subagent/resources/roadmap.md\",\"purpose\":\"阶段与验收\",\"kind\":\"normative\",\"sha256\":\"d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a\"}\n\n## 统一会话执行架构\n\n每次运行由会话工厂按角色、能力范围和预算创建。CSL 保留调度、排队、父子通信、授权、草稿、审查快照、结果投递、存档、指标和面板。主会话负责用户授权及任务生命周期。子会话只接收委派目标和所需材料，不默认复制父会话历史或凭据。默认并发 16，可配 1–64。所有层级共用预算，递归委派默认关闭。\n\n### 角色与权限\n\n- Analysis 使用内存会话，仅接收显式附件，禁用工具、扩展、项目指令、模板和 Skills。模型与推理强度沿用已解析配置。\n- Explorer 只启用受限只读工具与父代理通信。Worker 只操作私有草稿，由宿主固化候选，应用仍经父代理批准。\n- Reviewer 使用全新独立只读上下文，禁用作者历史、记忆和委派。完整读取、快照复核、报告登记和主代理验收不可省略。\n- 新增 Agent 角色时按授权加载编码工具、Skills、规则、Hooks、SOP、Memory 和 MCP。工具注册与激活分别核验，权限取父级授权与角色能力的交集。禁止通过 Shell 或扩展绕过限制。共享资源须隔离状态，外部操作沿用原审批。\n\n### 实施顺序与验收\n\n1. 会话工厂与 Analysis 试点。显式开关选择新路径，默认保留原路径。验证工具和上下文隔离、模型接线、取消、预算、清理、续聊与恢复。在完整验证前不切换默认值。失败后不自动重放。\n2. 迁移 Explorer，核验只读范围、通信、重新授权及取消传播。\n3. 迁移 Worker，核验草稿隔离、候选编号、并发冲突与撤销。\n4. 迁移 Reviewer，核验独立性、证据覆盖、快照漂移和登记失败处理。\n5. 增加完整 Agent。验证扩展按需加载、审批、连接回收、委派深度、槽位死锁与跨会话污染。启用扩展时先发出关闭事件，再释放会话。\n6. 仅在真实模型、存档兼容、自动压缩、长时内存、权限及 1/4/16/32/64 并发回归通过后切换默认并评估删除旧引擎。回退只影响后续运行，不重新执行已提交操作。\n\n### 选型依据\n\n本地 Pi SDK 1.10.0 模拟模型共 90 批、2106 个实例。16 并发整批初始化中位数为裸 Core 0.64 ms、极简会话 21.07 ms、受控完整会话 126.62 ms。极简会话拒绝文件工具，仍有模型和工作目录上下文。SDK 1.4.0 与 1.10.0 的提示开销不同。以上未覆盖真实网络、MCP 或长时稳定性。详见任务 compare-pi-session-engines。\n"
+}

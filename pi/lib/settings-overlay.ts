@@ -3,15 +3,17 @@ import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import { exposure, hostAllowed, toolCatalog, type Exposure, type ExposureRole } from "./subagent-exposure.ts";
+import { roleTools } from "./subagent-registry.ts";
 import { guardCatalogue } from "./guard-model.ts";
 import { retention } from "./subagent-inventory.ts";
 import { panelText } from "./panel-text.ts";
 import { panelLanguage, savePanelLanguage, PANEL_STATUS_EVENT, showPanelStatus, savePanelStatus, guardDefaults, limits, loadReviewSettings, overrides, resolveTaskMode, saveReviewSettings, saveTaskMode,
-	setOverride, THINKING_LEVELS, validateResolvedReview, type Profile, type TaskMode, type ThinkingLevel } from "./csl-settings.ts";
+	setOverride, subagentCapacity, THINKING_LEVELS, validateResolvedReview, type TaskMode, type ThinkingLevel } from "./csl-settings.ts";
 
 const require = createRequire(import.meta.url);
 const tabs = ["General", "Task", "Guard", "Subagent", "Review", "Memory"];
-const profiles = ["analysis", "explorer", "reviewer"] as const;
+const profiles = ["analysis", "explorer", "reviewer", "agent", "worker"] as const;
 const events = ["target_settled", "target_error", "timer"];
 const eventName = (event: string) => ({ target_settled: "Target settled", target_error: "Target error", timer: "Timer" }[event] ?? event);
 const eventLabels = events.map(eventName);
@@ -28,7 +30,7 @@ const modelName = (model?: { provider: string; id: string }) => model ? `${model
 export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: () => void) {
 	return ctx.ui.custom<void>((tui, theme, keys, done) => {
 		let tab = 0, page = 1;
-		let profile: Profile | undefined;
+		let profile: ExposureRole | undefined;
 		const positions = tabs.map(() => 0);
 		let detailIndex = 0;
 		let rows: Row[] = [];
@@ -163,23 +165,62 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				add(eventName(event), enabled ? "Enabled" : "Disabled", policy, "Space toggles this event for new Guards. An empty set means observe only.", () => setOverride("guard", "dispatchHooks", enabled ? selected.filter(e => e !== event) : [...selected, event]));
 			}
 		}
+		function permissions(role: ExposureRole) {
+			let policy: Exposure;
+			try { policy = exposure(role); }
+			catch (e) {
+				add("Exposure", "Invalid", "Error", `${message(e)} · R restores defaults.`, undefined, () => setOverride(role, "exposure"));
+				return;
+			}
+			const change = (patch: Exposure) => setOverride(role, "exposure", { ...exposure(role), ...patch });
+			const toggle = (list: string[], name: string) => list.includes(name) ? list.filter(n => n !== name) : [...list, name];
+			for (const name of roleTools(role)) {
+				const fixed = role === "reviewer" && name === "read";
+				const disabled = policy.disabledTools ?? [];
+				add(name, disabled.includes(name) ? "Off" : "On", "Role tool", fixed ? "Required for independent review." : "Toggle this role tool. Existing grants still apply.",
+					fixed && !disabled.includes(name) ? undefined : () => change({ disabledTools: toggle(disabled, name) }));
+			}
+			if (role !== "agent") return;
+			const memory = overrides(role).memory !== false;
+			add("Project memory", memory ? "On" : "Off", "Agent", "Allow native recall in registered projects. Environment opt-out still applies.", () => setOverride(role, "memory", !memory));
+			add("Agent Rules", policy.rules === false ? "Off" : "On", "Agent", "Include host rules for new runs. Host permission checks always apply.", () => change({ rules: policy.rules === false }));
+			add("Skills", Array.isArray(policy.skills) ? `${policy.skills.length} selected` : policy.skills === false ? "Off" : "On", "Agent", "Enter all, none or comma-separated Skill names. A run must request each Skill.",
+				() => edit("Skills", Array.isArray(policy.skills) ? policy.skills.join(",") : policy.skills === false ? "none" : "all", v => change({ skills: v === "all" ? true : v === "none" ? false : v.split(",").map(n => n.trim()).filter(Boolean) })));
+			const catalog = toolCatalog(pi);
+			const selected = policy.hostTools ?? catalog.filter(t => t.status === "Available" && hostAllowed(t.name, {})).map(t => t.name);
+			add("Host tools", policy.hostTools ? `${selected.length} selected` : "Compatibility", "Agent", "Edit exact names, including mcp:<method>. Empty disables all. R restores compatibility. Selecting a tool pins the current list.",
+				() => edit("Host tools", selected.join(","), v => {
+					const names = [...new Set(v.split(",").map(n => n.trim()).filter(Boolean))];
+					if (names.some(n => !hostAllowed(n, { hostTools: names }))) throw new Error("Invalid or reserved tool name");
+					change({ hostTools: names });
+				}), () => change({ hostTools: undefined }));
+			for (const { name, status } of catalog) {
+				if (status !== "Available") add(name, status, "Host", "Unavailable for direct delegation. Scoped tools use role grants.");
+				else add(name, selected.includes(name) ? "On" : "Off", "Host", "Toggle eligibility. Each run must request the tool. Approval rules still apply.", () => change({ hostTools: toggle(selected, name) }));
+			}
+		}
 		function agents() {
 			if (!profile) {
 				for (const role of profiles) {
 					let summary: string;
 					try {
-						const { maxTurns, timeoutMs } = limits(role);
+						const { maxTurns, timeoutMs } = limits(role === "worker" ? "explorer" : role, undefined, role);
 						summary = `${maxTurns} ${t("turns")} · ${timeoutMs / 1000} ${t("s")}`;
 					} catch { summary = "Invalid limits · open to repair"; }
 					add(role, summary, "Profile", "Edit new runs only. Resumed agents keep their original limits.", () => { profile = role; detailIndex = 0; });
 				}
 				add("Retention", `${retention()} ${t("days")}`, "Local", "1–36500 days. Changes cleanup previews only. No automatic deletion.", () => edit("Retention days", String(retention()), v => retention(number(v))), () => retention(30));
 				add("Automatic cleanup", "Disabled", "Fixed", "Cleanup requires a separate preview and confirmation.");
-				add("Concurrent runs", "4", "System limit", "Additional runs wait for admission.");
-				add("Run records", "32", "System limit", "Collect outstanding results to free capacity.");
+				const capacity = subagentCapacity();
+				add("Concurrent runs", String(capacity.concurrency), "System limit", "Additional runs wait for admission.");
+				add("Run records", String(capacity.maxRecords), "System limit", "Collect outstanding results to free capacity.");
 				return;
 			}
 			const role = profile;
+			if (role === "worker") {
+				add("Workspace", "Draft only", "Fixed", "Worker uses Explorer limits and exact draft grants.");
+				return permissions(role);
+			}
 			const raw = overrides(role);
 			const reviewer = role === "reviewer";
 			const config = reviewer ? loadReviewSettings() : {};
@@ -199,7 +240,8 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				const value = key === "maxTokens" && !(key in raw) ? "" : String(values[key] / (key === "timeoutMs" ? 1000 : 1));
 				add(label, value || "Unlimited", key in raw ? "User" : "Default", help, () => edit(`${label} · ${help}`, value, v => setOverride(role, key, number(v) * (key === "timeoutMs" ? 1000 : 1))), () => setOverride(role, key));
 			}
-			add("Workspace", role === "analysis" ? "No tools" : "Read-only · explicit grants", "Fixed", "Permissions are granted per request.");
+			add("Workspace", role === "analysis" ? "No tools" : role === "agent" ? "Explicit delegation" : "Read-only · explicit grants", "Fixed", "Permissions are granted per request.");
+			permissions(role);
 		}
 		let probe: AbortController | undefined;
 		let embedding: { mode: string; state: string } | undefined;

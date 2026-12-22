@@ -1,0 +1,91 @@
+{
+  "taskId": "delegated-call-prompts",
+  "snapshot": "snapshot:delegated-call-prompts:1a1f99a9d01e388280246e17f46cb8cf35ce238b6f19685061121f83d7a9f99f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "1a1f99a9d01e388280246e17f46cb8cf35ce238b6f19685061121f83d7a9f99f",
+  "files": [
+    "pi/lib/subagent-delegation.ts",
+    "tests/fixtures/agent-session.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "所有已委派工具均取消桥接层逐次确认弹窗",
+        "location": "pi/lib/subagent-delegation.ts:59-83",
+        "observed": "所有 request.tools 通过同一个 host_call.execute 入口调用 ctx.executeTool，没有按工具类型分支调用 ui.confirm。MCP 仅转换宿主名称和参数，普通工具与 MCP 工具均经过相同执行路径。连续调用同一写工具也没有一次性批准状态或再次确认逻辑。"
+      },
+      {
+        "requirement": "保留显式委派名单和工具边界",
+        "location": "pi/lib/subagent-delegation.ts:27-39,69-76; pi/lib/subagent-registry.ts:168-171,251-262; pi/lib/subagent-exposure.ts:13-24",
+        "observed": "准备阶段验证每个请求工具，执行阶段首先检查 request.tools.includes(name)，再检查 exposure、宿主可调用性及工具是否仍存在。尝试调用未委派的 MCP 方法会在宿主执行前被拒绝；递归子代理工具、保留工具和角色能力之外的工具也有明确拦截。submit 对请求进行 structuredClone，避免调用方随后修改原请求扩大名单。"
+      },
+      {
+        "requirement": "动态策略撤销继续生效",
+        "location": "pi/lib/subagent-delegation.ts:32-35,73-78; pi/lib/subagent-exposure.ts:19-36; pi/lib/csl-settings.ts:overrides",
+        "observed": "每次宿主调用前后均重新调用 checkGrant，exposure 经 overrides 重新读取设置文件，未使用准备阶段缓存的策略。关闭 host_call、移除具体工具或使宿主工具不再可调用，都会阻止后续调用。调用已开始后撤销策略不会回滚宿主副作用，但返回结果会被后置检查阻止；代码没有承诺事务回滚。"
+      },
+      {
+        "requirement": "会话归属、取消及清理保持有效",
+        "location": "pi/lib/subagent-delegation.ts:24-35,71-78; pi/extensions/csl-subagent.ts:148-156; pi/lib/subagent-runtime.ts:120-149,769-832,1095-1110",
+        "observed": "委派桥记录父会话 ID 和 cwd，每次调用前后检查归属；合并工具调用取消信号与运行取消信号，并传给宿主。会话关闭会删除资源并停止运行，取消后的结果不会作为正常工具结果返回。运行执行的 finally 解除订阅、释放受限会话并移除取消监听。"
+      },
+      {
+        "requirement": "受限会话实际使用所检查的委派工具实现",
+        "location": "pi/lib/subagent-runtime.ts:786-825; pi/lib/subagent-session.ts:createRestrictedSession",
+        "observed": "准备后的工具先经过能力与动态禁用过滤，再安装到 Agent。受限会话使用 baseToolsOverride 保留这些实现，并将初始活动工具和允许工具限定为同一名单；构建后核对实际工具集合。仓库内资源加载器不加载额外扩展，retry.enabled 为 false，未发现另一条仓库内逐次确认路径。"
+      },
+      {
+        "requirement": "宿主失败或拒绝不作为成功返回，也不由桥接层自动重试",
+        "location": "pi/lib/subagent-delegation.ts:64,76-80",
+        "observed": "宿主返回 isError 时抛出明确的失败或拒绝错误，并提示重试前检查状态；宿主直接抛出的异常也会向上传播。该函数只有一次 executeTool 调用，没有自动重试循环。成功时仅返回宿主 content，不透传 details。模型随后主动再次发起调用仍可能发生，但不属于桥接层自动重试。"
+      },
+      {
+        "requirement": "关联 fixture 与取消弹窗后的行为一致",
+        "location": "tests/fixtures/agent-session.mjs:28-85; tests/pi-subagent.test.mjs:513-516",
+        "observed": "fixture 的 confirm 记录调用并始终拒绝，随后仍断言 MCP、连续两次 write 和 sop_search 实际到达宿主，且 approvals.length 为零；同时断言未委派方法不执行、动态撤销阻止调用，以及会话关闭后不继承旧资源。测试入口确实调用该 fixture。以上为静态核对，未执行测试。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自检记录或测试运行结果。关联 fixture 和测试断言作为交付代码静态核对，未视为已通过的执行证据。",
+    "limits": "本次为独立只读静态审查，已完整读取三个 review.files 文件及四个额外授权文件，并检查三个 review.files 的 Git diff；另读取获准提供的 subagent-session.ts 和 csl-settings.ts 相关摘录。未运行测试、未修改文件。结论限于所提供快照的仓库桥接层；外部 Pi SDK 的确认、拒绝和取消内部实现不在范围内。工具未提供独立计算快照指纹的能力，因此快照身份沿用宿主提供的标识，未独立复算。"
+  },
+  "runId": "8f9e0631-3383-41cd-8149-d2f265d67c31",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "699cabaa42951d23e45087e0ebd18f49f15567295e49d9aa7be38327f9ad39d8"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "4e0c06a8e7b5011347b00fe018e6fb78787996f29590fd40c022afc103aa5fec"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "所有已委派工具均取消桥接层逐次确认弹窗 (pi/lib/subagent-delegation.ts:59-83): 所有 request.tools 通过同一个 host_call.execute 入口调用 ctx.executeTool，没有按工具类型分支调用 ui.confirm。MCP 仅转换宿主名称和参数，普通工具与 MCP 工具均经过相同执行路径。连续调用同一写工具也没有一次性批准状态或再次确认逻辑。\n保留显式委派名单和工具边界 (pi/lib/subagent-delegation.ts:27-39,69-76; pi/lib/subagent-registry.ts:168-171,251-262; pi/lib/subagent-exposure.ts:13-24): 准备阶段验证每个请求工具，执行阶段首先检查 request.tools.includes(name)，再检查 exposure、宿主可调用性及工具是否仍存在。尝试调用未委派的 MCP 方法会在宿主执行前被拒绝；递归子代理工具、保留工具和角色能力之外的工具也有明确拦截。submit 对请求进行 structuredClone，避免调用方随后修改原请求扩大名单。\n动态策略撤销继续生效 (pi/lib/subagent-delegation.ts:32-35,73-78; pi/lib/subagent-exposure.ts:19-36; pi/lib/csl-settings.ts:overrides): 每次宿主调用前后均重新调用 checkGrant，exposure 经 overrides 重新读取设置文件，未使用准备阶段缓存的策略。关闭 host_call、移除具体工具或使宿主工具不再可调用，都会阻止后续调用。调用已开始后撤销策略不会回滚宿主副作用，但返回结果会被后置检查阻止；代码没有承诺事务回滚。\n会话归属、取消及清理保持有效 (pi/lib/subagent-delegation.ts:24-35,71-78; pi/extensions/csl-subagent.ts:148-156; pi/lib/subagent-runtime.ts:120-149,769-832,1095-1110): 委派桥记录父会话 ID 和 cwd，每次调用前后检查归属；合并工具调用取消信号与运行取消信号，并传给宿主。会话关闭会删除资源并停止运行，取消后的结果不会作为正常工具结果返回。运行执行的 finally 解除订阅、释放受限会话并移除取消监听。\n受限会话实际使用所检查的委派工具实现 (pi/lib/subagent-runtime.ts:786-825; pi/lib/subagent-session.ts:createRestrictedSession): 准备后的工具先经过能力与动态禁用过滤，再安装到 Agent。受限会话使用 baseToolsOverride 保留这些实现，并将初始活动工具和允许工具限定为同一名单；构建后核对实际工具集合。仓库内资源加载器不加载额外扩展，retry.enabled 为 false，未发现另一条仓库内逐次确认路径。\n宿主失败或拒绝不作为成功返回，也不由桥接层自动重试 (pi/lib/subagent-delegation.ts:64,76-80): 宿主返回 isError 时抛出明确的失败或拒绝错误，并提示重试前检查状态；宿主直接抛出的异常也会向上传播。该函数只有一次 executeTool 调用，没有自动重试循环。成功时仅返回宿主 content，不透传 details。模型随后主动再次发起调用仍可能发生，但不属于桥接层自动重试。\n关联 fixture 与取消弹窗后的行为一致 (tests/fixtures/agent-session.mjs:28-85; tests/pi-subagent.test.mjs:513-516): fixture 的 confirm 记录调用并始终拒绝，随后仍断言 MCP、连续两次 write 和 sop_search 实际到达宿主，且 approvals.length 为零；同时断言未委派方法不执行、动态撤销阻止调用，以及会话关闭后不继承旧资源。测试入口确实调用该 fixture。以上为静态核对，未执行测试。",
+  "authorEvidence": "未提供独立作者自检记录或测试运行结果。关联 fixture 和测试断言作为交付代码静态核对，未视为已通过的执行证据。",
+  "limits": "本次为独立只读静态审查，已完整读取三个 review.files 文件及四个额外授权文件，并检查三个 review.files 的 Git diff；另读取获准提供的 subagent-session.ts 和 csl-settings.ts 相关摘录。未运行测试、未修改文件。结论限于所提供快照的仓库桥接层；外部 Pi SDK 的确认、拒绝和取消内部实现不在范围内。工具未提供独立计算快照指纹的能力，因此快照身份沿用宿主提供的标识，未独立复算。"
+}

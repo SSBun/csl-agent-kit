@@ -15,8 +15,9 @@ try {
 
 async function setup(observer, host) {
   const { SessionRuns } = await import("../pi/lib/subagent-runtime.ts");
-  const { createFauxCore, fauxAssistantMessage } = await import("@earendil-works/pi-ai");
-  const provider = createFauxCore({});
+  const { fauxAssistantMessage } = await import("@earendil-works/pi-ai");
+  const { fauxRegistry } = await import('../evals/faux-registry.mjs');
+  const provider = fauxRegistry();
   const runs = new SessionRuns(observer, host);
   const ctx = { cwd: process.cwd(), model: provider.getModel(), modelRegistry: provider };
   return { runs, ctx, provider, fauxAssistantMessage };
@@ -61,14 +62,22 @@ test("role tools read only on demand, track pagination and invalidate changed ev
 
 test("report identity comes from the owner and incomplete output cannot clear review", { skip }, async () => {
   const { reviewReport } = await import("../pi/lib/subagent-roles.ts");
-  const scope = { taskId: "example", files: ["a"], snapshot: "original", check() {}, ledger: null };
+  const registrations = [];
+  const scope = { taskId: "example", files: ["a"], snapshot: "original", check() { return []; }, register(report) { registrations.push(report); }, ledger: null };
   const feedback = JSON.stringify({ snapshot: "forged", outcome: "no blocking findings", findings: [], previous: [], risks: [], checks: "a:1", authorEvidence: "none", limits: "only a" });
   const inspected = new Set(["a"]);
   assert.throws(() => reviewReport(scope, new Set(), "id", feedback), /Incomplete/);
-  assert.throws(() => reviewReport(scope, inspected, "id", "{}"), /Incomplete/);
+  assert.throws(() => reviewReport(scope, inspected, "id", "{}"), /Invalid reviewer report/);
+  const { snapshot, checks, ...base } = JSON.parse(feedback);
+  const structured = { ...base, evidence: [{ requirement: "identity", location: "a:1", observed: "read" }] };
+  assert.throws(() => reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, snapshot })), /Invalid reviewer report/);
+  reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, outcome: "incomplete" }));
+  assert.equal(registrations.length, 0);
+  reviewReport(scope, inspected, "id", JSON.stringify(structured));
   assert.equal(JSON.parse(reviewReport(scope, inspected, "id", feedback)).snapshot, "original");
   scope.check = () => { throw new Error("drift"); };
   assert.throws(() => reviewReport(scope, inspected, "id", feedback), /drift/);
+  assert.deepEqual(registrations.map(report => report.snapshot), ["original", "original"]);
 });
 
 test("Explorer questions interrupt waits and replies are scoped to a pending request", { skip }, async () => {
@@ -138,7 +147,7 @@ test("parent receipts isolate batches, preserve findings and allow late acknowle
   assert.equal(await answer, "yes");
 });
 
-test("each analysis has fresh context, no tools and an independent run handle", { skip }, async () => {
+test("each analysis has fresh context, parent communication only and an independent run handle", { skip }, async () => {
   const { runs, ctx, provider, fauxAssistantMessage } = await setup();
   const requests = [];
   provider.setResponses([1, 2].map(() => (context, options) => {
@@ -151,8 +160,8 @@ test("each analysis has fresh context, no tools and an independent run handle", 
   assert.equal(new Set(ids).size, 2);
   assert.deepEqual(new Set(requests.map(r => r.id)), new Set(ids));
   for (const { context } of requests) {
-    assert.deepEqual(context.messages.map(m => m.role), ["system", "user"]);
-    assert.equal(context.tools?.length ?? 0, 0);
+    assert.deepEqual(context.messages.map(m => m.role), ["system", "system", "user"]);
+    assert.deepEqual(context.messages.flatMap(message => message.toolsAdded ?? []).map(tool => tool.name).sort(), ["ask_parent", "notify_parent"]);
   }
   assert.equal(runs.cancel(ids[0]).status, "completed");
   runs.shutdown();
@@ -249,7 +258,8 @@ test("continuations serialize by identity, retain prior answers and close indepe
   assert.equal((await runs.wait(first.runId)).output, "first-answer");
 });
 
-test("preparation reserves capacity, honors read denial and isolates cancellation", { skip }, async () => {
+test("preparation reserves capacity, honors read denial and isolates cancellation", { skip }, async t => {
+  isolatedSettings(t)({ concurrency: 4 });
   const { runs, ctx } = await setup();
   let release;
   const gate = new Promise(resolve => { release = resolve; });
@@ -378,6 +388,368 @@ test('group waits reserve results, expose budgets and release other runs after a
   release();
   assert.deepEqual((await all).results.map(r => r.output), ['later', 'first']);
   assert.deepEqual(runs.attention().needsAttention, []);
+  assert.ok(runs.metrics().deliveryP95Ms >= 0);
+});
+
+test('stalled run alerts interrupt waits and pending questions expire on restart', { skip }, async t => {
+  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  const { ctx, provider, fauxAssistantMessage } = await setup();
+  ctx.sessionManager = { getSessionId: () => 'parent' };
+  let data, release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const store = { load: () => structuredClone(data), save(value) { data = structuredClone(value); }, check() {} };
+  const runs = new SessionRuns(undefined, undefined, store);
+  t.after(() => { release(); runs.shutdown(); });
+  provider.setResponses([async () => { await gate; return fauxAssistantMessage([fauxToolCall('ask_parent', { message: 'Which module?' })], { stopReason: 'toolUse' }); }]);
+  const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect', panelTaskId: 'demo' });
+  const waiting = runs.waitGroup([runId], 'all');
+  runs.checkHealth(Date.now() + 150000);
+  assert.equal((await waiting).status, 'attention');
+  release();
+  const question = await runs.wait(runId);
+  assert.equal(question.status, 'waiting_for_reply');
+  assert.equal(runs.inspect(runId).history.at(-1).kind, 'question');
+  runs.shutdown();
+  const restored = new SessionRuns(undefined, undefined, store);
+  t.after(() => restored.shutdown());
+  assert.equal(restored.inspect(runId).status, 'interrupted');
+  assert.equal(restored.inspect(runId).waitingForReply, false);
+  assert.equal(restored.inspect(runId).history.at(-1).kind, 'question');
+  await assert.rejects(restored.reply(ctx, runId, { requestId: question.request.requestId, decision: 'answer', message: 'no replay' }));
+  assert.equal(restored.attention('demo').needsAttention[0].reason, 'interrupted');
+  await restored.wait(runId);
+  restored.reconcile(runId);
+  assert.deepEqual(restored.attention().needsAttention, []);
+});
+
+test('deadline cancels a pending question and classifies the failure', { skip }, async t => {
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup();
+  t.after(() => runs.shutdown());
+  provider.setResponses([fauxAssistantMessage([fauxToolCall('ask_parent', { message: 'Need help' })], { stopReason: 'toolUse' })]);
+  const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect', timeoutMs: 250 });
+  assert.equal((await runs.wait(runId)).status, 'waiting_for_reply');
+  await t.waitFor(() => assert.equal(runs.inspect(runId).failure, 'deadline'), { timeout: 3000 });
+  assert.equal((await runs.wait(runId)).status, 'timed_out');
+  assert.equal(runs.inspect(runId).request, undefined);
+});
+
+test('queued work emits a single alert, then starts normally when capacity returns', { skip }, async t => {
+  isolatedSettings(t)({ concurrency: 1 });
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  t.after(() => { release(); runs.shutdown(); });
+  provider.setResponses([async () => { await gate; return fauxAssistantMessage('a'); }, fauxAssistantMessage('b')]);
+  const a = await runs.spawn(ctx, 'off', { task: 'busy' });
+  const b = await runs.spawn(ctx, 'off', { task: 'queued' });
+  assert.equal(b.status, 'queued');
+  runs.checkHealth(Date.now() + 125000);
+  runs.checkHealth(Date.now() + 126000);
+  assert.equal(runs.inspect(b.runId).updates.length, 1);
+  assert.match(runs.inspect(b.runId).updates[0].message, /Queue delay/);
+  release();
+  await t.waitFor(() => assert.ok(runs.inspect(b.runId).finishedAt));
+  const group = await runs.waitGroup([a.runId, b.runId], 'all');
+  assert.deepEqual(group.results.map(item => item.output), ['a', 'b']);
+});
+
+test('other run question interrupts an active wait and survives failed sends', { skip }, async t => {
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  let sends = 0, release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup(undefined, { idle: () => true, send() { sends++; throw new Error('offline'); } });
+  ctx.sessionManager = { getSessionId: () => 'parent' };
+  t.after(() => { release(); runs.shutdown(); });
+  provider.setResponses([async () => { await gate; return fauxAssistantMessage('a'); },
+    fauxAssistantMessage([fauxToolCall('ask_parent', { message: 'Need help' })], { stopReason: 'toolUse' }), fauxAssistantMessage('b')]);
+  const a = await runs.spawn(ctx, 'off', { task: 'busy' });
+  const b = await runs.spawn(ctx, 'off', { task: 'question' });
+  await t.waitFor(() => assert.equal(runs.inspect(b.runId).requestDelivery, 'failed'), { timeout: 3000 });
+  assert.equal(sends, 2);
+  const question = await runs.wait(a.runId);
+  assert.equal(question.runId, b.runId);
+  assert.equal(question.waitingOn, a.runId);
+  await runs.reply(ctx, b.runId, { requestId: question.request.requestId, decision: 'answer', message: 'continue' });
+  release();
+  const group = await runs.waitGroup([a.runId, b.runId], 'all');
+  assert.deepEqual(group.results.map(item => item.output), ['a', 'b']);
+  assert.ok(runs.metrics().parentReplyP95Ms >= 0);
+});
+
+function isolatedSettings(t) {
+  const prior = process.env.CSL_AGENT_KIT_HOME;
+  const home = mkdtempSync(join(tmpdir(), 'subagent-capacity-'));
+  process.env.CSL_AGENT_KIT_HOME = home;
+  t.after(() => {
+    if (prior === undefined) delete process.env.CSL_AGENT_KIT_HOME;
+    else process.env.CSL_AGENT_KIT_HOME = prior;
+    rmSync(home, { recursive: true, force: true });
+  });
+  return subagent => writeFileSync(join(home, 'settings.json'), JSON.stringify({ subagent }));
+}
+
+async function pilotContext(t) {
+  const configure = isolatedSettings(t);
+  const cwd = process.env.CSL_AGENT_KIT_HOME;
+  writeFileSync(join(cwd, 'AGENTS.md'), 'private-workspace-marker');
+  const { AgentSession, ModelRuntime, ModelRegistry } = await import('@earendil-works/pi-coding-agent');
+  const { fauxProvider, fauxAssistantMessage } = await import('@earendil-works/pi-ai');
+  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const provider = fauxProvider();
+  const runtime = await ModelRuntime.create({ authPath: join(cwd, 'auth.json'), modelsPath: null, allowModelNetwork: false, refreshOnCreate: false });
+  runtime.registerNativeProvider(provider.provider);
+  await runtime.setRuntimeApiKey('faux', 'local-only');
+  const ctx = { cwd, model: provider.getModel(), modelRegistry: new ModelRegistry(runtime) };
+  return { configure, ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession };
+}
+
+test('Full Agent recalls only current project hits and verifies their sources', { skip }, async () => {
+  const { memoryProbe } = await import('./fixtures/agent-memory-session.mjs');
+  await memoryProbe();
+});
+
+test('Agent delegation checks exact grants and isolates parent resources without per-call prompts', { skip }, async () => {
+  const { delegatedSession } = await import('./fixtures/agent-session.mjs');
+  await delegatedSession();
+});
+
+test('merged and revised drafts retain task ownership after restart', { skip }, async t => {
+  const { ctx, provider, fauxAssistantMessage, SessionRuns } = await pilotContext(t);
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  ctx.sessionManager = { getSessionId: () => 'parent' };
+  ctx.tools = [{ name: 'read' }];
+  let data;
+  const store = { load: () => structuredClone(data), save(value) { data = structuredClone(value); }, check() {} };
+  const runs = new SessionRuns(undefined, undefined, store);
+  t.after(() => runs.shutdown());
+  provider.setResponses([fauxAssistantMessage([fauxToolCall('write', { file: 'new', content: 'candidate' })], { stopReason: 'toolUse' }), fauxAssistantMessage('done')]);
+  const job = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', panelTaskId: 'example', input: { permissions: { create: ['new'] } } });
+  const source = (await runs.wait(job.runId)).changeSet;
+  const merged = await runs.merge(ctx, source, new AbortController().signal);
+  runs.updateChanges('reject', source);
+  assert.equal(runs.attention('example').needsAttention[0].candidateId, merged.id);
+  runs.updateChanges('revise', source, merged);
+  runs.shutdown();
+  const restored = new SessionRuns(undefined, undefined, store);
+  t.after(() => restored.shutdown());
+  assert.deepEqual(restored.attention('example').needsAttention.map(item => item.candidateId), [source.id]);
+  assert.deepEqual(restored.attention('other').needsAttention, []);
+});
+
+test('Reviewer defaults to a fresh Pi session and rejects candidate drift', { skip }, async t => {
+  const { ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession } = await pilotContext(t);
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  const dispose = t.mock.method(AgentSession.prototype, 'dispose');
+  ctx.modelRegistry.getAvailable = () => [ctx.model];
+  ctx.tools = [{ name: 'read' }];
+  ctx.sessionManager = { getSessionId: () => 'parent' };
+  const tool = (name, args) => fauxAssistantMessage([fauxToolCall(name, args)], { stopReason: 'toolUse' });
+  const runs = new SessionRuns();
+  t.after(() => runs.shutdown());
+  provider.setResponses([tool('write', { file: 'new', content: 'candidate' }), fauxAssistantMessage('private-author-marker')]);
+  const writer = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', input: { permissions: { create: ['new'] } } });
+  const { id, revision, digest } = (await runs.wait(writer.runId)).changeSet;
+  const input = { mode: 'candidate', ref: { id, revision, digest } };
+  let prompt, reviewTools;
+  ctx.executeTool = async name => {
+    assert.equal(name, 'read');
+    return { result: { content: [{ type: 'text', text: 'private-workspace-marker' }] } };
+  };
+  provider.setResponses([c => {
+    reviewTools = c.messages.flatMap(m => m.toolsAdded ?? []).map(t => t.name).sort();
+    return tool('read', { file: 'AGENTS.md' });
+  }, c => { prompt = JSON.stringify(c.messages); return tool('read', { file: 'new' }); }, fauxAssistantMessage('inspected')]);
+  const review = await runs.spawn(ctx, 'off', { role: 'reviewer', task: 'inspect', input });
+  assert.equal(review.agentId, undefined);
+  assert.equal((await runs.wait(review.runId)).status, 'completed');
+  assert.deepEqual(reviewTools, ['find', 'git_diff', 'git_status', 'ls', 'read', 'search']);
+  assert.match(prompt, /private-workspace-marker/);
+  assert.doesNotMatch(prompt, /private-author-marker|request_write_access/);
+  assert.equal(dispose.mock.callCount(), 2);
+  assert.deepEqual(runs.attention().needsAttention.map(item => item.reason).sort(), ['candidate', 'review_feedback']);
+  runs.reconcile(review.runId);
+  assert.deepEqual(runs.attention().needsAttention.map(item => item.reason), ['candidate']);
+  runs.updateChanges('reject', input.ref);
+  assert.equal((await runs.wait(review.runId)).status, 'failed');
+  assert.equal(runs.attention().needsAttention[0].reason, 'failed');
+});
+
+test('Explorer session uses scoped tools even for Pi built-in names', { skip }, async t => {
+  const { ctx, provider, fauxAssistantMessage, SessionRuns } = await pilotContext(t);
+  const { fauxToolCall } = await import('@earendil-works/pi-ai');
+  writeFileSync(join(ctx.cwd, 'allowed'), 'disk-marker');
+  ctx.tools = [{ name: 'read' }];
+  ctx.sessionManager = { getSessionId: () => 'parent' };
+  const calls = [];
+  ctx.executeTool = async (name, args) => {
+    calls.push([name, args.path]);
+    return { result: { content: [{ type: 'text', text: 'host-marker' }] } };
+  };
+  const requests = [];
+  const tool = (name, args) => fauxAssistantMessage([fauxToolCall(name, args)], { stopReason: 'toolUse' });
+  provider.setResponses([tool('read', { file: 'allowed' }), tool('read', { file: 'AGENTS.md' }),
+    tool('ask_parent', { message: 'Which module?' }), fauxAssistantMessage('done')].map(response => context => {
+    requests.push(structuredClone(context.messages));
+    return response;
+  }));
+  const runs = new SessionRuns();
+  t.after(() => runs.shutdown());
+  const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect', role: 'explorer', files: ['allowed'], timeoutMs: 5000 });
+  const question = await runs.wait(runId);
+  assert.equal(question.status, 'waiting_for_reply');
+  await runs.reply(ctx, runId, { requestId: question.request.requestId, decision: 'answer', message: 'parent-marker' });
+  assert.equal((await runs.wait(runId)).output, 'done');
+  assert.deepEqual(requests[0].flatMap(m => m.toolsAdded ?? []).map(tool => tool.name).sort(),
+    ['ask_parent', 'find', 'git_diff', 'git_status', 'ls', 'notify_parent', 'read', 'request_access', 'search']);
+  assert.match(JSON.stringify(requests[1]), /host-marker/);
+  assert.match(JSON.stringify(requests[2]), /Scoped operation failed/);
+  assert.match(JSON.stringify(requests[3]), /parent-marker/);
+  assert.doesNotMatch(JSON.stringify(requests), /disk-marker|private-workspace-marker/);
+  assert.ok(calls.length && calls.every(([name, path]) => name === 'read' && path.endsWith('/allowed')));
+});
+
+test('Analysis always uses a session, including legacy settings and history', { skip }, async t => {
+  const { configure, ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession } = await pilotContext(t);
+  const requests = [];
+  provider.setResponses(['one-marker', 'two', 'three', 'fresh', 'limited'].map(text => context => {
+    requests.push(context.messages);
+    return fauxAssistantMessage(text);
+  }));
+  const dispose = t.mock.method(AgentSession.prototype, 'dispose');
+  let saved;
+  const store = { load: () => structuredClone(saved), current: () => structuredClone(saved), check() {}, save(data) { saved = structuredClone(data); } };
+  let runs = new SessionRuns(undefined, undefined, store);
+  t.after(() => runs.shutdown());
+  const first = await runs.spawn(ctx, 'off', { task: 'first' });
+  assert.equal((await runs.wait(first.runId)).output, 'one-marker');
+  configure({ analysis: { engine: 'core' } });
+  const follow = async () => runs.wait((await runs.send(ctx, first.agentId, 'continue')).runId);
+  assert.equal((await follow()).output, 'two');
+  runs.shutdown();
+  saved.conversations[0].engine = 'core';
+  runs = new SessionRuns(undefined, undefined, store);
+  assert.equal((await follow()).output, 'three');
+  assert.match(JSON.stringify(requests[2]), /one-marker/);
+  assert.equal((await runs.wait((await runs.spawn(ctx, 'off', { task: 'new' })).runId)).output, 'fresh');
+  assert.equal(dispose.mock.callCount(), 4);
+  const limited = await runs.spawn(ctx, 'off', { task: 'budget', maxTokens: 1 });
+  assert.equal((await runs.wait(limited.runId)).status, 'limit_reached');
+  assert.equal(dispose.mock.callCount(), 5);
+  assert.doesNotMatch(JSON.stringify(requests[4]), /one-marker/);
+  for (const messages of requests) {
+    assert.equal(messages.filter(message => message.role === 'system' && !message.toolsAdded?.length).length, 1);
+    assert.deepEqual(messages.flatMap(message => message.toolsAdded ?? []).map(tool => tool.name).sort(), ['ask_parent', 'notify_parent']);
+    assert.doesNotMatch(JSON.stringify(messages), /private-workspace-marker/);
+  }
+});
+
+test('capacity settings validate limits, bound dispatch and preserve unclaimed runs after shrinking', { skip }, async t => {
+  const configure = isolatedSettings(t);
+  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const { subagentCapacity } = await import('../pi/lib/csl-settings.ts');
+  assert.deepEqual(subagentCapacity({}), { concurrency: 16, maxRecords: 32 });
+  assert.deepEqual(subagentCapacity({ subagent: { concurrency: 64 } }), { concurrency: 64, maxRecords: 64 });
+  assert.deepEqual(subagentCapacity({ subagent: { maxRecords: 8 } }), { concurrency: 8, maxRecords: 8 });
+  for (const invalid of [{ concurrency: 0 }, { concurrency: 65 }, { concurrency: 64, maxRecords: 63 }, { concurrency: 1.5 }, { maxRecords: 3 }, { maxRecords: 129 }]) {
+    configure(invalid);
+    assert.throws(() => new SessionRuns(), /subagent\./);
+  }
+  configure({ concurrency: 2, maxRecords: 33 });
+  const { ctx, provider, fauxAssistantMessage } = await setup();
+  let saved, release;
+  const store = { load: () => structuredClone(saved), check() {}, save(data) { saved = structuredClone(data); } };
+  const runs = new SessionRuns(undefined, undefined, store);
+  const gate = new Promise(resolve => { release = resolve; });
+  let active = 0, peak = 0;
+  provider.setResponses(Array.from({ length: 34 }, () => async () => {
+    peak = Math.max(peak, ++active);
+    await gate;
+    await new Promise(resolve => setImmediate(resolve));
+    active--;
+    return fauxAssistantMessage('ok');
+  }));
+  const jobs = await Promise.all(Array.from({ length: 33 }, () => runs.spawn(ctx, 'off', { task: 'load' })));
+  release();
+  assert.equal(jobs.filter(j => j.status === 'queued').length, 31);
+  await t.waitFor(() => assert.ok(runs.list().every(j => j.finishedAt)), { interval: 5, timeout: 5000 });
+  assert.equal(peak, 2);
+  runs.shutdown();
+  configure({ concurrency: 1, maxRecords: 1 });
+  const restored = new SessionRuns(undefined, undefined, store);
+  t.after(() => restored.shutdown());
+  await assert.rejects(restored.spawn(ctx, 'off', { task: 'full' }), /records full/);
+  for (const job of jobs) assert.equal((await restored.wait(job.runId)).output, 'ok');
+  await assert.rejects(restored.spawn(ctx, 'off', { task: 'bad', files: ['../file'] }), /relative/);
+  const next = await restored.spawn(ctx, 'off', { task: 'new' });
+  assert.equal((await restored.wait(next.runId)).output, 'ok');
+  assert.equal(restored.list().length, 1);
+});
+
+test('ten full bursts preserve IDs, bounded concurrency, output routing and queued cancellation', { skip }, async t => {
+  isolatedSettings(t);
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup();
+  t.after(() => runs.shutdown());
+  const ids = new Set();
+  let active = 0, peak = 0, completed = 0, cancelled = 0;
+  for (let round = 0; round < 10; round++) {
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    provider.setResponses(Array.from({ length: 32 }, () => async context => {
+      peak = Math.max(peak, ++active);
+      await gate;
+      await new Promise(resolve => setImmediate(resolve));
+      active--;
+      return fauxAssistantMessage(JSON.stringify(context.messages).match(/MARK-\d+-\d+/)[0]);
+    }));
+    const jobs = await Promise.all(Array.from({ length: 32 }, (_, i) => runs.spawn(ctx, 'off', { task: `MARK-${round}-${i}` })));
+    try {
+      assert.equal(jobs.filter(job => job.status === 'queued').length, 16);
+      assert.equal(runs.metrics().running, 16);
+      assert.equal(runs.metrics().queued, 16);
+      await assert.rejects(runs.spawn(ctx, 'off', { task: 'overflow' }), /queue full/);
+      if (round % 2) for (const i of [16, 19, 25, 31]) runs.cancel(jobs[i].runId);
+    } finally { release(); }
+    const results = await Promise.all(jobs.map(job => runs.wait(job.runId)));
+    results.forEach((result, i) => {
+      ids.add(result.runId);
+      if (round % 2 && [16, 19, 25, 31].includes(i)) {
+        assert.equal(result.status, 'cancelled');
+        assert.equal(result.startedAt, undefined);
+        cancelled++;
+      } else {
+        assert.equal(result.status, 'completed');
+        assert.equal(result.output, `MARK-${round}-${i}`);
+        completed++;
+      }
+      runs.close(jobs[i].agentId);
+    });
+  }
+  assert.deepEqual([ids.size, peak, active, completed, cancelled, runs.sessions().length], [320, 16, 0, 300, 20, 0]);
+  const m = runs.metrics();
+  assert.deepEqual([m.started, m.completed, m.reclaimed, m.rejected, m.unclaimed, m.running, m.queued], [300, 300, 288, 10, 0, 0, 0]);
+  assert.ok(m.averageQueueMs >= 0 && m.completedPerMinute > 0);
+});
+
+for (const hosted of [true, false]) test(`unclaimed terminal records survive backpressure (host=${hosted})`, { skip }, async t => {
+  isolatedSettings(t);
+  const { runs, ctx, provider, fauxAssistantMessage } = await setup(undefined, hosted ? { idle: () => false, send: () => assert.fail('busy parent') } : undefined);
+  t.after(() => runs.shutdown());
+  provider.setResponses(Array.from({ length: 33 }, (_, i) => fauxAssistantMessage(`answer-${i}`)));
+  const jobs = [];
+  for (let i = 0; i < 32; i++) {
+    const job = await runs.spawn(ctx, 'off', { task: `item ${i}` });
+    jobs.push(job);
+    await t.waitFor(() => assert.ok(runs.list().at(-1).finishedAt), { interval: 2, timeout: 5000 });
+  }
+  assert.equal(runs.metrics().unclaimed, 32);
+  await assert.rejects(runs.spawn(ctx, 'off', { task: 'overflow' }), /records full/);
+  assert.equal(runs.metrics().rejected, 1);
+  for (const [i, job] of jobs.entries()) assert.equal((await runs.wait(job.runId)).output, `answer-${i}`);
+  const extra = await runs.spawn(ctx, 'off', { task: 'recovery' });
+  assert.equal((await runs.wait(extra.runId)).output, 'answer-32');
+  assert.equal((await runs.wait(extra.runId)).output, 'answer-32');
 });
 
 test("terminal events are unique and partial output remains identifiable", { skip }, async () => {

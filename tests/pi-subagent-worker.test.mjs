@@ -7,9 +7,10 @@ let skip = false;
 try { import.meta.resolve('@earendil-works/pi-coding-agent'); } catch { skip = 'Optional Pi SDK unavailable'; }
 async function fixture(t) {
   const {SessionRuns} = await import('../pi/lib/subagent-runtime.ts');
-  const {createFauxCore, fauxAssistantMessage: answer, fauxToolCall} = await import('@earendil-works/pi-ai');
+  const {fauxRegistry} = await import('../evals/faux-registry.mjs');
+  const {fauxAssistantMessage: answer, fauxToolCall} = await import('@earendil-works/pi-ai');
   const cwd = fs.mkdtempSync(join(tmpdir(),'worker-'));
-  const runs = new SessionRuns(), provider = createFauxCore({});
+  const runs = new SessionRuns(), provider = fauxRegistry();
   t.after(()=>{runs.shutdown();fs.rmSync(cwd,{recursive:true,force:true});});
   fs.writeFileSync(join(cwd,'sample'),'old');
   const ctx = {cwd,tools:[{name:'read'}],sessionManager:{getSessionId:()=> 'parent'},model:provider.getModel(),modelRegistry:provider,
@@ -19,16 +20,24 @@ async function fixture(t) {
   return {runs,ctx,provider,answer,tool,spawn};
 }
 
+test('Worker session isolates edits, restores frozen candidates and revokes active drafts', {skip}, async ()=>{
+  const {workerPilot} = await import('./fixtures/worker-session.mjs');
+  await workerPilot();
+});
+
 test('worker edit approval, scope and cumulative budget', {skip}, async t=>{
   const {runs,ctx,provider,answer,tool,spawn}=await fixture(t);
   const edit=tool('edit',{file:'sample',revision:0,oldText:'old',newText:'new'});
-  provider.setResponses([edit,tool('request_write_access',{file:'sample',reason:'needed'}),edit,
+  let prompt;
+  provider.setResponses([context=>{prompt=JSON.stringify(context.messages);return edit;},tool('request_write_access',{file:'sample',reason:'needed'}),edit,
     tool('write',{file:'extra',content:'x'}),answer('done')]);
   const {runId}=await spawn({read:['sample'],create:['extra'],maxBytes:6});
   const q=await runs.wait(runId);
   assert.equal(q.request.kind,'edit');assert.equal(runs.draft(runId).files.length,0);
   await runs.reply(ctx,runId,{requestId:q.request.requestId,decision:'approve'});
-  assert.equal((await runs.wait(runId)).status,'completed');
+  const final=await runs.wait(runId);
+  assert.equal(final.status,'completed');
+  assert.ok(prompt.includes('candidateId') && prompt.includes(final.changeSet.id));
   const {files}=runs.draft(runId);assert.equal(files.length,1);assert.equal(files[0].proposed.content,'new');
   assert.equal(fs.readFileSync(join(ctx.cwd,'sample'),'utf8'),'old');
 });

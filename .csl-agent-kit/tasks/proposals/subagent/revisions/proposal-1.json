@@ -1,0 +1,35 @@
+{
+  "schema": "proposal/v2",
+  "id": "subagent",
+  "version": 1,
+  "updatedAt": "2026-12-16T07:05:46.267Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.267Z",
+  "tags": [
+    "subagent"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "架构设计",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "实施路线图",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md"
+    }
+  ],
+  "sourceTopic": {
+    "id": "subagent",
+    "hash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+    "history": [],
+    "snapshot": "0540dfece36b1a16d596b1876bde6e0c49d7d1738f49ac19a9e0e47cadde83ec"
+  },
+  "title": "Subagent 子代理系统",
+  "bodyHash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+  "body": "## Scope\n\nPi 原生子代理的运行、权限、会话归属和结果。\n\n## Spec Context\n\n以架构设计的 S1–S11 和路线图各阶段验收条件为准。S11 规定 P5 写入与协作的阶段边界。Worker 仅提议修改，应用由主代理经 Pi 工具复核执行。P4.3.4 负责上下文压缩，P4.3.3 按存档键协调单写入者、只读快照及清理，S10 规定工作上下文和原始历史分离，S9 规定归档、恢复、统计与确认清理，S8 规定本机恢复与中断处理，S7 管理未领取结果的合并投递、主会话唤醒和 P4.1.2 Explorer 主动通信，文件摘录需主代理批准并经宿主核验，S6 规定普通身份续聊与关闭，独立审查不可续聊，S4 包括后台排队、取消、费用、进度、通知及截断追溯。P1 默认分析保持无工具。Explorer 和 Reviewer 仅可在主代理明确授权的工作区文件和目录内按需只读探索，保留宿主权限检查，单次输出及运行预算受限。补充证据与必审快照分开追踪并复核。Reviewer 需要当前任务快照、独立上下文和完整报告，审查状态由主代理核定。\n\n## Decisions\n\n优先使用 Pi Agent Core 与宿主模型注册表。独立审查必须另行确认权限和证据链。\n\n## Dependencies\n\n\n\n## Normative Resources\n\n- {\"label\":\"架构设计\",\"target\":\"tasks/topics/subagent/resources/architecture.md\",\"purpose\":\"运行契约与权限\",\"kind\":\"normative\",\"sha256\":\"fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968\"}\n- {\"label\":\"实施路线图\",\"target\":\"tasks/topics/subagent/resources/roadmap.md\",\"purpose\":\"阶段与验收\",\"kind\":\"normative\",\"sha256\":\"d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a\"}\n"
+}

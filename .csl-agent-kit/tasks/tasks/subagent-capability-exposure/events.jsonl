@@ -1,0 +1,13 @@
+{"id":"subagent-capability-exposure","version":1,"type":"task.created","at":"2026-12-19T10:13:25.626Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-capability-exposure","version":2,"type":"task.start","at":"2026-12-19T10:13:34.798Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-capability-exposure","version":3,"type":"task.node","at":"2026-12-19T10:13:34.926Z","change":{"status":"in_progress","planRevision":1,"nodeId":"policy","nodeStatus":"in_progress"}}
+{"id":"subagent-capability-exposure","version":4,"type":"task.node","at":"2026-12-19T10:20:18.945Z","change":{"status":"in_progress","planRevision":1,"nodeId":"policy","nodeStatus":"completed"}}
+{"id":"subagent-capability-exposure","version":5,"type":"task.node","at":"2026-12-19T10:20:19.145Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"subagent-capability-exposure","version":6,"type":"task.node","at":"2026-12-19T10:20:58.219Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"subagent-capability-exposure","version":7,"type":"task.result","at":"2026-12-19T10:20:58.395Z","change":{"status":"in_progress","planRevision":1,"targetId":"policy"}}
+{"id":"subagent-capability-exposure","version":8,"type":"task.note","at":"2026-12-19T10:20:58.511Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-capability-exposure","version":9,"type":"task.assess","at":"2026-12-19T10:20:58.590Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-capability-exposure","version":10,"type":"task.feedback","at":"2026-12-19T10:23:27.648Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-capability-exposure","version":11,"type":"task.report","at":"2026-12-19T10:23:39.932Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-capability-exposure","version":12,"type":"task.verify","at":"2026-12-19T10:23:40.276Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-capability-exposure","version":13,"type":"task.complete","at":"2026-12-19T10:23:40.688Z","change":{"status":"completed","planRevision":1}}

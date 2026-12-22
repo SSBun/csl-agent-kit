@@ -1,0 +1,138 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-explorer",
+  "title": "P5 统一会话第二阶段：Explorer 迁移",
+  "version": 13,
+  "updatedAt": "2026-12-19T09:11:04.472Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T09:04:04.509Z",
+  "scope": "可选 Explorer Pi Session、只读授权和父子通信，保持默认 Core",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "pilot",
+      "description": "受限 Explorer 会话支持授权探索、父子通信、续聊和取消"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "engine",
+      "description": "复用会话工厂，绑定精确工具集合"
+    },
+    {
+      "id": "verify",
+      "description": "核验授权、父子通信、历史及清理"
+    }
+  ],
+  "startedAt": "2026-12-19T09:04:11.745Z",
+  "states": {
+    "engine": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:04:35.506Z",
+      "result": "复用受限工厂，保留 CSL 授权实现。",
+      "finishedAt": "2026-12-19T09:08:30.029Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:08:30.105Z",
+      "result": "两版 SDK 探针核验九个工具、宿主结果、拒绝越界、回复、恢复、取消与释放。",
+      "finishedAt": "2026-12-19T09:08:30.178Z"
+    }
+  },
+  "results": {
+    "pilot": "evidence/explorer.mjs 与 sdk.log，SDK 1.4.0 与 1.10.0。类型、语法和 diff 检查通过。未运行单元套件或真实服务。"
+  },
+  "childVersions": {},
+  "summary": "内置 Explorer 试点可选，默认 Core。",
+  "review": {
+    "grade": "R2",
+    "reason": "工具授权与会话生命周期",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "f3c956ffaeace4935ea32ace10157f3a095cac524dfa68150fd5496dfa33b03c",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "68635fa95e12c8e208b379adb7b9d9fab28f8d2b07550ddf67cf5b7490249883",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "1a194df98d866e7c4942bb7591d15ad21af2c62703cf18ec5e05c0ce66281ba4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "e8cb5357113055dd25d8fdcce25990ec580eec995b59a2a9a871b13957283687",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e4cf2cf6498fa45aaa19dc982edf65ebe071b42b88df9f62a5ffbb244ec3deb4",
+    "snapshot": "snapshot:subagent-session-explorer:e4cf2cf6498fa45aaa19dc982edf65ebe071b42b88df9f62a5ffbb244ec3deb4",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "b3c5d68434fcc00c37324c7a7a4214b7e207993a1d6719fd2cf289c944559266"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-explorer/evidence/explorer.mjs",
+        "sha256": "3a8afcfe4d50ffc05770828cf284797a8f634d690b7b43c2424018b4426007f9"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-explorer/evidence/sdk.log",
+        "sha256": "08073b5c111e765e7d1dbc54a3a006391c80cb019c72b10e262c48fc0f7e3ad2"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T09:11:04.090Z",
+      "kind": "review",
+      "text": "独立审查无阻塞问题，复核宿主授权读取与会话恢复。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "bdf17946-77a7-450a-97ea-7346a4522108",
+      "snapshot": "snapshot:subagent-session-explorer:e4cf2cf6498fa45aaa19dc982edf65ebe071b42b88df9f62a5ffbb244ec3deb4",
+      "outcome": "no blocking findings",
+      "archiveHash": "49d0df4bcbf7643056431dc06cdbd8546b614eb4a8c56208b9d4d6bc275ca507"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "双版本探针、类型检查、语法与 diff 复核通过。",
+    "at": "2026-12-19T09:11:04.280Z"
+  },
+  "completedAt": "2026-12-19T09:11:04.472Z"
+}

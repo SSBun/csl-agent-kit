@@ -1,0 +1,103 @@
+{
+  "taskId": "subagent-memory-access",
+  "snapshot": "snapshot:subagent-memory-access:e11d07fb63432bb011a2e315de16d141510cb5b9565d69f55ffe46cc5fed2a4b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e11d07fb63432bb011a2e315de16d141510cb5b9565d69f55ffe46cc5fed2a4b",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-memory.ts",
+    "pi/lib/subagent-registry.ts",
+    "tests/fixtures/agent-memory-session.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Native memory is project-only and read-only, without initialization or vector inference.",
+        "location": "pi/lib/subagent-memory.ts:28-48; bin/memory/core.js:305-347,442-473; bin/memory/projects.js:72-97; bin/memory/store.js:46-108",
+        "observed": "The native tools accept only a query or run-local ID, force includeUser:false and search:'fts5', and validate every returned item's project scope. A copied marker is blocked by the registered-root check. Only inspect, retrieve and get are invoked; these open the store read-only, skip registration and initialization, and close it in finally. Missing project setup omits the tools; unavailable storage fails without creating it."
+      },
+      {
+        "requirement": "Full Agent gets native recall without Task ownership; other built-in roles remain isolated.",
+        "location": "pi/extensions/csl-subagent.ts:220-235; pi/lib/subagent-registry.ts:325-437; pi/lib/subagent-delegation.ts:26-36; pi/lib/subagent-runtime.ts:651-702; pi/lib/subagent-session.ts:35-80",
+        "observed": "The Agent preparation path calls delegate and adds projectMemory independently of Task review or ownership. Agent is non-resumable and starts with empty history. Reviewer preparation does not call delegate, and its capability excludes memory tools. Restricted sessions use an empty resource loader and verify the exact supplied tool set. Panel task identity is display metadata rather than a memory permission."
+      },
+      {
+        "requirement": "Opt-out, scope changes and cancellation prevent further native memory results.",
+        "location": "pi/lib/subagent-delegation.ts:35; pi/lib/subagent-memory.ts:23-36,53-59; pi/lib/csl-settings.ts:46-58,112-114; pi/lib/subagent-runtime.ts:165-216",
+        "observed": "input.memory:false omits native tools. Environment and user-setting opt-outs are checked at construction and again around calls. Session ID, cwd, project root and project ID are revalidated before results return. Cancellation propagates instead of being replaced with the generic unavailable error. Tool failures return no memory payload, and session cleanup disposes the restricted session without automatic retry."
+      },
+      {
+        "requirement": "Reads require a current run-local hit and reject stale records while allowing recovery by searching again.",
+        "location": "pi/lib/subagent-memory.ts:9-16,61-85; bin/memory/graph-search.js:313-363; bin/memory/retrieval.js:366-393",
+        "observed": "Unknown IDs are rejected. Reads rerun the original scoped query and compare the observed version. Ordinary records require a safe integer revision and a matching final get result. Edges compare a fingerprint covering the source-bearing retrieved result, including labels and supporting references. A changed edge is rejected; listing again replaces its recorded version. Truncated edges are explicitly rejected rather than returned as complete evidence."
+      },
+      {
+        "requirement": "Edge reads return sources for listed relationship hits.",
+        "location": "pi/lib/subagent-memory.ts:44-45,67,76-80; bin/memory/graph-search.js:97-123,333-336",
+        "observed": "Retrieval requests sources, listing removes them only from the displayed response, and edge reads return the revalidated source-bearing item directly. The old core.get edge branch still lacks includeSources, but the native edge read path now bypasses it. Graph retrieval projects source URIs and digests."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 resolved for native Agent memory: pi/lib/subagent-memory.ts:78-80 returns the source-bearing retrieval item instead of calling the source-omitting core.get edge branch. The supplied separate observation of four edges with source URIs is corroborating author evidence, not a check performed in this pass.",
+      "TR-2 resolved: pi/lib/subagent-memory.ts:12-15,66,77 fingerprints the full edge result and rejects changed labels or supporting references. A fresh list establishes the replacement fingerprint. The supplied probe checks this guard with a simulated rename; the actual graph projection includes live labels at bin/memory/graph-search.js:179-185,322-323."
+    ],
+    "authorEvidence": "Examined tests/fixtures/agent-memory-session.mjs and evidence/sdk.log. The fixture uses a real temporary ordinary memory store for project recall, sources, stale revisions, copied-marker rejection, role isolation and environment opt-out. It substitutes retrieve results for the edge rename scenario. sdk.log records successful probe summaries under versions 1.4.0 and 1.10.0. The separately supplied four-edge source-URI observation was not reproduced here.",
+    "limits": "Read-only re-review of the supplied snapshot: all seven review.files were read from the beginning through EOF, with targeted supporting reads. No edits or tests were performed. Findings: none. Conclusions are based on static entry-point and state-path inspection; runtime evidence is inherited, and the supplied snapshot fingerprint was not independently recomputed."
+  },
+  "runId": "4039a99c-aadd-4fb0-b2f0-5fb0794f6c3d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/core.js",
+      "sha256": "c7f34760fa5c7783c3da78ac4fb3532bd971c7bf1c9e591af45cb2236aee6746"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-memory-access/evidence/sdk.log",
+      "sha256": "d796c9218ec88bd766f6db01bde64a6fa671cb912fac221eb4327a3862ccd70d"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 resolved for native Agent memory: pi/lib/subagent-memory.ts:78-80 returns the source-bearing retrieval item instead of calling the source-omitting core.get edge branch. The supplied separate observation of four edges with source URIs is corroborating author evidence, not a check performed in this pass.",
+    "TR-2 resolved: pi/lib/subagent-memory.ts:12-15,66,77 fingerprints the full edge result and rejects changed labels or supporting references. A fresh list establishes the replacement fingerprint. The supplied probe checks this guard with a simulated rename; the actual graph projection includes live labels at bin/memory/graph-search.js:179-185,322-323."
+  ],
+  "checks": "Native memory is project-only and read-only, without initialization or vector inference. (pi/lib/subagent-memory.ts:28-48; bin/memory/core.js:305-347,442-473; bin/memory/projects.js:72-97; bin/memory/store.js:46-108): The native tools accept only a query or run-local ID, force includeUser:false and search:'fts5', and validate every returned item's project scope. A copied marker is blocked by the registered-root check. Only inspect, retrieve and get are invoked; these open the store read-only, skip registration and initialization, and close it in finally. Missing project setup omits the tools; unavailable storage fails without creating it.\nFull Agent gets native recall without Task ownership; other built-in roles remain isolated. (pi/extensions/csl-subagent.ts:220-235; pi/lib/subagent-registry.ts:325-437; pi/lib/subagent-delegation.ts:26-36; pi/lib/subagent-runtime.ts:651-702; pi/lib/subagent-session.ts:35-80): The Agent preparation path calls delegate and adds projectMemory independently of Task review or ownership. Agent is non-resumable and starts with empty history. Reviewer preparation does not call delegate, and its capability excludes memory tools. Restricted sessions use an empty resource loader and verify the exact supplied tool set. Panel task identity is display metadata rather than a memory permission.\nOpt-out, scope changes and cancellation prevent further native memory results. (pi/lib/subagent-delegation.ts:35; pi/lib/subagent-memory.ts:23-36,53-59; pi/lib/csl-settings.ts:46-58,112-114; pi/lib/subagent-runtime.ts:165-216): input.memory:false omits native tools. Environment and user-setting opt-outs are checked at construction and again around calls. Session ID, cwd, project root and project ID are revalidated before results return. Cancellation propagates instead of being replaced with the generic unavailable error. Tool failures return no memory payload, and session cleanup disposes the restricted session without automatic retry.\nReads require a current run-local hit and reject stale records while allowing recovery by searching again. (pi/lib/subagent-memory.ts:9-16,61-85; bin/memory/graph-search.js:313-363; bin/memory/retrieval.js:366-393): Unknown IDs are rejected. Reads rerun the original scoped query and compare the observed version. Ordinary records require a safe integer revision and a matching final get result. Edges compare a fingerprint covering the source-bearing retrieved result, including labels and supporting references. A changed edge is rejected; listing again replaces its recorded version. Truncated edges are explicitly rejected rather than returned as complete evidence.\nEdge reads return sources for listed relationship hits. (pi/lib/subagent-memory.ts:44-45,67,76-80; bin/memory/graph-search.js:97-123,333-336): Retrieval requests sources, listing removes them only from the displayed response, and edge reads return the revalidated source-bearing item directly. The old core.get edge branch still lacks includeSources, but the native edge read path now bypasses it. Graph retrieval projects source URIs and digests.",
+  "authorEvidence": "Examined tests/fixtures/agent-memory-session.mjs and evidence/sdk.log. The fixture uses a real temporary ordinary memory store for project recall, sources, stale revisions, copied-marker rejection, role isolation and environment opt-out. It substitutes retrieve results for the edge rename scenario. sdk.log records successful probe summaries under versions 1.4.0 and 1.10.0. The separately supplied four-edge source-URI observation was not reproduced here.",
+  "limits": "Read-only re-review of the supplied snapshot: all seven review.files were read from the beginning through EOF, with targeted supporting reads. No edits or tests were performed. Findings: none. Conclusions are based on static entry-point and state-path inspection; runtime evidence is inherited, and the supplied snapshot fingerprint was not independently recomputed."
+}

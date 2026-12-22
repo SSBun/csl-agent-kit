@@ -1,0 +1,23 @@
+analysis completed 1 0 4370 undefined
+agent completed 2 1 9790 undefined
+explorer completed 2 1 10019 undefined
+worker completed 6 5 30939 undefined
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PEAR_4381/. Input:
+
+'Unable to read `sample`: the scoped read failed because of authorization, range, or file type.'
+
+    at file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:13:44
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Unable to read `sample`: the scoped read failed because of authorization, range, or file type.',
+  expected: /PEAR_4381/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

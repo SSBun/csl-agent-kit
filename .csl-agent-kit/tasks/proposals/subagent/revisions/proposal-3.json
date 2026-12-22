@@ -1,0 +1,36 @@
+{
+  "schema": "proposal/v2",
+  "id": "subagent",
+  "version": 3,
+  "updatedAt": "2026-12-19T12:28:05.759Z",
+  "status": "draft",
+  "createdAt": "2026-12-16T07:05:46.267Z",
+  "tags": [
+    "subagent"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "resource-1",
+      "label": "架构设计",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md"
+    },
+    {
+      "id": "resource-2",
+      "label": "实施路线图",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md"
+    }
+  ],
+  "sourceTopic": {
+    "id": "subagent",
+    "hash": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+    "history": [],
+    "snapshot": "0540dfece36b1a16d596b1876bde6e0c49d7d1738f49ac19a9e0e47cadde83ec"
+  },
+  "title": "Subagent 子代理系统",
+  "bodyHash": "953486d463f3ea0edee81b456139f246fd364712c3cf9ad84fefa5071f42c3e9",
+  "summary": "子代理统一使用受限 Pi AgentSession，CSL 管理授权、调度、恢复和交付。",
+  "body": "## Scope\n\nPi 原生子代理的运行、权限、会话归属和结果。\n\n## Spec Context\n\n以架构设计的 S1–S11 和路线图各阶段验收条件为准。S11 规定 P5 写入与协作的阶段边界。Worker 仅提议修改，应用由主代理经 Pi 工具复核执行。P4.3.4 负责上下文压缩，P4.3.3 按存档键协调单写入者、只读快照及清理，S10 规定工作上下文和原始历史分离，S9 规定归档、恢复、统计与确认清理，S8 规定本机恢复与中断处理，S7 管理未领取结果的合并投递、主会话唤醒和 P4.1.2 Explorer 主动通信，文件摘录需主代理批准并经宿主核验，S6 规定普通身份续聊与关闭，独立审查不可续聊，S4 包括后台排队、取消、费用、进度、通知及截断追溯。P1 默认分析保持无工具。Explorer 和 Reviewer 仅可在主代理明确授权的工作区文件和目录内按需只读探索，保留宿主权限检查，单次输出及运行预算受限。补充证据与必审快照分开追踪并复核。Reviewer 需要当前任务快照、独立上下文和完整报告，审查状态由主代理核定。\n\n## Decisions\n\n所有角色使用受限的 Pi AgentSession。旧资源中关于引擎选型和迁移开关的条款已失效。S1–S11 的授权、交付、草稿和审查约束继续有效。独立审查必须另行确认权限和证据链。\n\n## Normative Resources\n\n- {\"label\":\"架构设计\",\"target\":\"tasks/topics/subagent/resources/architecture.md\",\"purpose\":\"运行契约与权限\",\"kind\":\"normative\",\"sha256\":\"fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968\"}\n- {\"label\":\"实施路线图\",\"target\":\"tasks/topics/subagent/resources/roadmap.md\",\"purpose\":\"阶段与验收\",\"kind\":\"normative\",\"sha256\":\"d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a\"}\n\n## 统一会话执行架构\n\n每次运行由会话工厂按角色、能力范围和预算创建。CSL 保留调度、排队、父子通信、授权、草稿、审查快照、结果投递、存档、指标和面板。主会话负责用户授权及任务生命周期。子会话只接收委派目标和所需材料，不默认复制父会话历史或凭据。默认并发 16，可配 1–64。所有层级共用预算，递归委派默认关闭。\n\n### 角色与权限\n\n- Analysis 使用内存会话，仅接收显式附件，禁用工具、扩展、项目指令、模板和 Skills。模型与推理强度沿用已解析配置。\n- Explorer 只启用受限只读工具与父代理通信。Worker 只操作私有草稿，由宿主固化候选，应用仍经父代理批准。\n- Reviewer 使用全新独立只读上下文，禁用作者历史、记忆和委派。完整读取、快照复核、报告登记和主代理验收不可省略。\n- Agent 仅使用明确委派的宿主工具和 Skills，可按请求关闭规则或项目记忆。宿主执行权限检查，子会话不自行加载扩展。\n\n### 运行与恢复\n\n每次派发创建独立的内存会话。模型由父会话的 Pi ModelRegistry 提供。CSL 在发送前核对实际工具与授权范围，执行结束后释放会话。初始化失败不切换执行路径，也不自动重放请求。\n\nAnalysis 和 Explorer 续聊时载入已保存的消息，并重新检查角色、模型和读取权限。旧配置和存档中的引擎标记不参与派发。Worker、Reviewer 和 Agent 每次使用新上下文。\n"
+}

@@ -1,0 +1,126 @@
+{
+  "taskId": "subagent-memory-access",
+  "snapshot": "snapshot:subagent-memory-access:32b63f26dbf00ff3cce7f62f410393f8b228d1b3d6f67bbae581515c5eebf249",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "32b63f26dbf00ff3cce7f62f410393f8b228d1b3d6f67bbae581515c5eebf249",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-memory.ts",
+    "pi/lib/subagent-registry.ts",
+    "tests/fixtures/agent-memory-session.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "memory_read returns content and sources for records returned by memory_list.",
+        "location": "pi/lib/subagent-memory.ts:68; bin/memory/core.js:276; bin/memory/graph-search.js:336",
+        "trigger": "In a project with relationship memory, memory_list returns an edge:* hit. Calling memory_read for that ID routes through core.get to searchGraph without includeSources.",
+        "impact": "Medium: the read succeeds but omits source URIs and digests. The caller receives evidence IDs and a source count without the promised sources, preventing source verification through the native tools. Ordinary mem_* reads do return sources.",
+        "fix": "Make the edge read path request and return sources, with the existing scope and output-size checks preserved."
+      },
+      {
+        "id": "TR-2",
+        "requirement": "Run-local hits must reject changed records before memory_read returns them.",
+        "location": "pi/lib/subagent-memory.ts:58; pi/lib/subagent-memory.ts:67; bin/memory/graph-search.js:313; bin/memory/graph.js:196",
+        "trigger": "List an edge:* hit, then apply a supported entity rename with current supporting evidence using runMemory('entity', ...). Read the original hit while its query still matches the unchanged fact text.",
+        "impact": "Medium: relationship items have no top-level revision, so both revision comparisons evaluate undefined against undefined. The read accepts changed source or target labels without a fresh list. Scope and current eligibility checks still apply, but they do not establish that the returned relationship matches the observed hit.",
+        "fix": "Track a stable version or fingerprint for relationship hits that covers their observable content and supporting references, and compare it during revalidation and the final read. Do not treat missing revisions as sufficient freshness evidence."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Native memory is available only to Full Agent.",
+        "location": "pi/lib/subagent-registry.ts:60; pi/lib/subagent-registry.ts:412; pi/lib/subagent-session.ts:35",
+        "observed": "Only Agent preparation calls delegate, which constructs projectMemory tools. Other built-in capabilities exclude memory_list and memory_read; restricted session construction enforces its role's tool allowlist. All seven review.files were read fully in continuation order."
+      },
+      {
+        "requirement": "Access stays within the current user's store and registered current project.",
+        "location": "pi/lib/subagent-memory.ts:24; pi/lib/subagent-memory.ts:34; bin/memory/projects.js:91; bin/memory/store.js:46",
+        "observed": "The store resolves from the user data root. Retrieval explicitly excludes user memories, validates every item's project scope, and requires the initial project root among registered locations. Copied markers alone fail that location check. Session, cwd and project identity are rechecked before returning results."
+      },
+      {
+        "requirement": "Native retrieval is read-only and uses local FTS5.",
+        "location": "pi/lib/subagent-memory.ts:36; bin/memory/core.js:442; bin/memory/store.js:50; bin/memory/retrieval.js:328; bin/memory/graph-search.js:225",
+        "observed": "The adapter invokes only inspect, retrieve and get, which open the store read-only. Missing stores are not initialized; schema-v1 compatibility uses a temporary metadata table. Explicit fts5 bypasses vector inference in both ordinary and relationship search."
+      },
+      {
+        "requirement": "Reads require run-local hits and reject stale revisions.",
+        "location": "pi/lib/subagent-memory.ts:23; pi/lib/subagent-memory.ts:65; bin/memory/graph-search.js:313",
+        "observed": "Each preparation creates a fresh hit map. Unknown IDs fail, and ordinary memory reads re-run the original query and compare revisions before and after get. Relationship results lack the revision used by these guards, producing TR-2."
+      },
+      {
+        "requirement": "Disable options and cancellation revoke native access while separately authorized host tools remain distinct.",
+        "location": "pi/lib/subagent-delegation.ts:35; pi/lib/subagent-delegation.ts:63; pi/lib/subagent-memory.ts:15; pi/lib/subagent-runtime.ts:908",
+        "observed": "input.memory=false omits native tools. Environment and user-setting switches are checked during construction and each result path. Aborted runs fail checks, shutdown cancels active runs, and errors return a generic unavailable message without automatic retry. The host bridge separately validates named tools and applies its confirmation policy."
+      },
+      {
+        "requirement": "Source evidence is available for returned hits.",
+        "location": "bin/memory/core.js:273; bin/memory/graph-search.js:336; tests/fixtures/agent-memory-session.mjs:38",
+        "observed": "Ordinary get returns the complete record including sources. Relationship get omits includeSources, producing TR-1. The supplied fixture verifies sources only for an ordinary memory record."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "sdk.log reports successful standalone memoryProbe runs for SDK versions 1.4.0 and 1.10.0. The fixture covers ordinary project recall, source return, user exclusion, copied-marker rejection, changed ordinary revisions, fresh-session isolation and opt-out. It does not exercise relationship hits. These are inherited observations; no tests were run during this review.",
+    "limits": "Read-only review of the supplied snapshot and relevant dependency paths; no edits, tests or task-state changes. The memory adapter was reread at the end and remained unchanged in the returned text. Git reports it as untracked, so its contents were inspected directly. Review was limited to native memory access and its integration, without assessing the full delegation contract or task ownership."
+  },
+  "runId": "ad8c8917-64f9-4cc3-a19b-3ac799bde933",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/core.js",
+      "sha256": "c7f34760fa5c7783c3da78ac4fb3532bd971c7bf1c9e591af45cb2236aee6746"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-memory-access/evidence/sdk.log",
+      "sha256": "fc7122534f035d67007ca471e495c0294a1037705b1ab8087bc3f8f630723e1a"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: memory_read returns content and sources for records returned by memory_list. at pi/lib/subagent-memory.ts:68; bin/memory/core.js:276; bin/memory/graph-search.js:336. In a project with relationship memory, memory_list returns an edge:* hit. Calling memory_read for that ID routes through core.get to searchGraph without includeSources. → Medium: the read succeeds but omits source URIs and digests. The caller receives evidence IDs and a source count without the promised sources, preventing source verification through the native tools. Ordinary mem_* reads do return sources.. Make the edge read path request and return sources, with the existing scope and output-size checks preserved.",
+    "TR-2: Run-local hits must reject changed records before memory_read returns them. at pi/lib/subagent-memory.ts:58; pi/lib/subagent-memory.ts:67; bin/memory/graph-search.js:313; bin/memory/graph.js:196. List an edge:* hit, then apply a supported entity rename with current supporting evidence using runMemory('entity', ...). Read the original hit while its query still matches the unchanged fact text. → Medium: relationship items have no top-level revision, so both revision comparisons evaluate undefined against undefined. The read accepts changed source or target labels without a fresh list. Scope and current eligibility checks still apply, but they do not establish that the returned relationship matches the observed hit.. Track a stable version or fingerprint for relationship hits that covers their observable content and supporting references, and compare it during revalidation and the final read. Do not treat missing revisions as sufficient freshness evidence."
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Native memory is available only to Full Agent. (pi/lib/subagent-registry.ts:60; pi/lib/subagent-registry.ts:412; pi/lib/subagent-session.ts:35): Only Agent preparation calls delegate, which constructs projectMemory tools. Other built-in capabilities exclude memory_list and memory_read; restricted session construction enforces its role's tool allowlist. All seven review.files were read fully in continuation order.\nAccess stays within the current user's store and registered current project. (pi/lib/subagent-memory.ts:24; pi/lib/subagent-memory.ts:34; bin/memory/projects.js:91; bin/memory/store.js:46): The store resolves from the user data root. Retrieval explicitly excludes user memories, validates every item's project scope, and requires the initial project root among registered locations. Copied markers alone fail that location check. Session, cwd and project identity are rechecked before returning results.\nNative retrieval is read-only and uses local FTS5. (pi/lib/subagent-memory.ts:36; bin/memory/core.js:442; bin/memory/store.js:50; bin/memory/retrieval.js:328; bin/memory/graph-search.js:225): The adapter invokes only inspect, retrieve and get, which open the store read-only. Missing stores are not initialized; schema-v1 compatibility uses a temporary metadata table. Explicit fts5 bypasses vector inference in both ordinary and relationship search.\nReads require run-local hits and reject stale revisions. (pi/lib/subagent-memory.ts:23; pi/lib/subagent-memory.ts:65; bin/memory/graph-search.js:313): Each preparation creates a fresh hit map. Unknown IDs fail, and ordinary memory reads re-run the original query and compare revisions before and after get. Relationship results lack the revision used by these guards, producing TR-2.\nDisable options and cancellation revoke native access while separately authorized host tools remain distinct. (pi/lib/subagent-delegation.ts:35; pi/lib/subagent-delegation.ts:63; pi/lib/subagent-memory.ts:15; pi/lib/subagent-runtime.ts:908): input.memory=false omits native tools. Environment and user-setting switches are checked during construction and each result path. Aborted runs fail checks, shutdown cancels active runs, and errors return a generic unavailable message without automatic retry. The host bridge separately validates named tools and applies its confirmation policy.\nSource evidence is available for returned hits. (bin/memory/core.js:273; bin/memory/graph-search.js:336; tests/fixtures/agent-memory-session.mjs:38): Ordinary get returns the complete record including sources. Relationship get omits includeSources, producing TR-1. The supplied fixture verifies sources only for an ordinary memory record.",
+  "authorEvidence": "sdk.log reports successful standalone memoryProbe runs for SDK versions 1.4.0 and 1.10.0. The fixture covers ordinary project recall, source return, user exclusion, copied-marker rejection, changed ordinary revisions, fresh-session isolation and opt-out. It does not exercise relationship hits. These are inherited observations; no tests were run during this review.",
+  "limits": "Read-only review of the supplied snapshot and relevant dependency paths; no edits, tests or task-state changes. The memory adapter was reread at the end and remained unchanged in the returned text. Git reports it as untracked, so its contents were inspected directly. Review was limited to native memory access and its integration, without assessing the full delegation contract or task ownership."
+}

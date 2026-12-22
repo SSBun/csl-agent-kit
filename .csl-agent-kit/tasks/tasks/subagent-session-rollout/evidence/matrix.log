@@ -1,0 +1,156 @@
+1.4.0
+9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02  pi/lib/csl-settings.ts
+73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5  pi/lib/subagent-session.ts
+9a3471538f637606b509d38938e9c4af4f138aa687c5be9cad8ab83a9b5cd583  pi/lib/subagent-delegation.ts
+f21cddd4725fc80f8b81160594c4538598de703ff02b33093bc42e10772eff68  pi/lib/subagent-registry.ts
+fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e  pi/lib/subagent-runtime.ts
+79535aea1e7123357bd834137153f46a3c96a51be44c6503ed18763cad59d5b0  pi/extensions/csl-subagent.ts
+(node:60181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+legacy and session persisted, default session
+candidate isolation + drift OK
+missing read, malformed, registration, snapshot drift OK
+compaction + restart OK
+{
+  n: 1,
+  started: 2,
+  closed: 5,
+  elapsed: 28,
+  heap: 37998456,
+  rss: 171376640
+}
+{
+  n: 4,
+  started: 10,
+  closed: 13,
+  elapsed: 55,
+  heap: 38369328,
+  rss: 171737088
+}
+{
+  n: 16,
+  started: 42,
+  closed: 45,
+  elapsed: 72,
+  heap: 38494808,
+  rss: 172113920
+}
+{
+  n: 32,
+  started: 106,
+  closed: 109,
+  elapsed: 103,
+  heap: 38611808,
+  rss: 172490752
+}
+{
+  n: 64,
+  started: 234,
+  closed: 237,
+  elapsed: 164,
+  heap: 38884488,
+  rss: 174014464
+}
+PASS 234 237 165
+host tools [ 'mcp__demo__echo', 'probe' ]
+completed [ 'probe', 'mcp__demo__echo' ] 1
+start
+initialize
+tools/list
+tools/call
+stop
+ [ 'probe', 'mcp__demo__echo', 'shutdown' ]
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+worker { closed: 3, hostReads: 1 } agent { calls: 4, approvals: 2 }
+1.10.0
+9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02  pi/lib/csl-settings.ts
+73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5  pi/lib/subagent-session.ts
+9a3471538f637606b509d38938e9c4af4f138aa687c5be9cad8ab83a9b5cd583  pi/lib/subagent-delegation.ts
+f21cddd4725fc80f8b81160594c4538598de703ff02b33093bc42e10772eff68  pi/lib/subagent-registry.ts
+fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e  pi/lib/subagent-runtime.ts
+79535aea1e7123357bd834137153f46a3c96a51be44c6503ed18763cad59d5b0  pi/extensions/csl-subagent.ts
+(node:61033) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+legacy and session persisted, default session
+candidate isolation + drift OK
+missing read, malformed, registration, snapshot drift OK
+compaction + restart OK
+{
+  n: 1,
+  started: 2,
+  closed: 5,
+  elapsed: 11,
+  heap: 39318776,
+  rss: 175783936
+}
+{
+  n: 4,
+  started: 10,
+  closed: 13,
+  elapsed: 43,
+  heap: 39785488,
+  rss: 176242688
+}
+{
+  n: 16,
+  started: 42,
+  closed: 45,
+  elapsed: 66,
+  heap: 39921184,
+  rss: 176504832
+}
+{
+  n: 32,
+  started: 106,
+  closed: 109,
+  elapsed: 94,
+  heap: 40045328,
+  rss: 177356800
+}
+{
+  n: 64,
+  started: 234,
+  closed: 237,
+  elapsed: 171,
+  heap: 40332264,
+  rss: 178913280
+}
+PASS 234 237 171
+host tools [ 'mcp__demo__echo', 'probe' ]
+completed [ 'probe', 'mcp__demo__echo' ] 1
+start
+initialize
+tools/list
+tools/call
+stop
+ [ 'probe', 'mcp__demo__echo', 'shutdown' ]
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+worker { closed: 3, hostReads: 1 } agent { calls: 4, approvals: 2 }
+analysis completed 1 0 4412 undefined
+explorer completed 2 1 10069 undefined
+agent completed 2 1 9839 undefined
+worker completed 4 3 20383 undefined
+reviewer completed 2 1 10428 undefined
+PASS magpie codex/gpt-6.1-sol

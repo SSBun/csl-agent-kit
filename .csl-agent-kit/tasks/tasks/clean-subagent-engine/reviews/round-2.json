@@ -1,0 +1,112 @@
+{
+  "taskId": "clean-subagent-engine",
+  "snapshot": "snapshot:clean-subagent-engine:888151ba4a077b1363f0af50b216a930249aa360d89e4b82470e0b072f50c5fd",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "888151ba4a077b1363f0af50b216a930249aa360d89e4b82470e0b072f50c5fd",
+  "files": [
+    ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+    "docs/guide.md",
+    "evals/faux-registry.mjs",
+    "evals/reviewer/access.mjs",
+    "evals/reviewer/offline.mjs",
+    "evals/role-e2e.mjs",
+    "pi/agents/agent.md",
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/agents/reviewer.md",
+    "pi/agents/worker.md",
+    "pi/lib/subagent-definitions.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-session.ts",
+    "tests/fixtures/worker-session.mjs",
+    "tests/pi-subagent-worker.test.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：受信任 TypeScript 角色 audience 可通过统一入口受限派发并续聊。",
+        "location": "evals/role-e2e.mjs:43；pi/extensions/csl-subagent.ts:243；pi/lib/subagent-runtime.ts:594；pi/lib/subagent-runtime.ts:729；pi/lib/subagent-session.ts:32",
+        "observed": "已追踪 audience 注册、正式 spawn 入口、注册表解析、会话创建及 send_message 续聊。当前 runtime 使用 analysis profile 创建受限会话，不再用 audience ID 查询内置会话类型。准备结果先经过 attachments 能力检查，随后会话工厂再次按 analysis 校验工具，因此 audience 不能携带工具。resumable 保留 agentId，续聊复用原 input、预算和历史，并重新检查父会话、模型及角色配置。反证检查：Markdown 派生角色仍强制新建上下文，与受信任 TypeScript 注册角色的生命周期分别处理。离线脚本第 101–108 行包含正式入口派发和续聊断言；本次仅核对源码，未执行脚本。"
+      },
+      {
+        "requirement": "TR-2：明确当前提案替代历史 S3/S5 旧审查协议，同时保持历史只读。",
+        "location": ".csl-agent-kit/tasks/proposals/subagent/proposal.md:11；.csl-agent-kit/tasks/proposals/subagent/proposal.md:15；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:24；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49；docs/guide.md:173",
+        "observed": "提案明确废止 csl_review_config、csl_review_spawn 和 launch.model，指定统一入口、role=reviewer、两种 input.mode、自动解析模型及文档冲突时的适用顺序，并保留快照、完整读取、证据复核和主代理验收要求。反证检查：历史架构正文仍包含旧协议，但已被当前提案明确限定适用范围；历史架构的工作区差异及暂存差异均为空。"
+      },
+      {
+        "requirement": "所有角色及旧存档续聊采用单一 AgentSession 执行路径，初始化失败不回退、不重放。",
+        "location": "pi/lib/subagent-definitions.ts:36；pi/lib/subagent-runtime.ts:272；pi/lib/subagent-runtime.ts:678；pi/lib/subagent-runtime.ts:729；pi/lib/subagent-runtime.ts:747；pi/lib/subagent-session.ts:40",
+        "observed": "完整读取 runtime 后确认，准备完成后的唯一执行路径为 createRestrictedSession → session.prompt；旧角色 engine 字段被解析后删除，恢复时旧存档标记归一为 session。会话使用内存 SessionManager、固定 ResourceLoader、明确工具覆盖和工具名称白名单，关闭原生自动重试及压缩。立即准备失败会结束运行并向调用者返回错误，排队准备失败会留下 failed 运行记录，两者均无备用引擎或重放分支。正常、异常及取消路径经 execute 的 finally 释放会话；创建后发现取消或父会话变化时也显式释放。"
+      },
+      {
+        "requirement": "续聊串行化、排队及取消不因异步会话初始化破坏运行归属。",
+        "location": "pi/lib/subagent-runtime.ts:423；pi/lib/subagent-runtime.ts:572；pi/lib/subagent-runtime.ts:617；pi/lib/subagent-runtime.ts:671；pi/lib/subagent-runtime.ts:730",
+        "observed": "追踪同一身份的调用者 A、B：A 在首次 await plan.prepare 前已登记运行和身份，并同步执行 begin 预留名额；B 在 A 的准备或会话创建 await 期间提交 follow_up 时，会观察到活动前序并排队。drain 仅启动该身份首个待处理运行，前序终态后才允许后续运行读取历史。steer 在准备期间写入 additional，启动执行前合并；执行期间交给 Agent。反例尝试受到同步预留、pending 首项检查、取消信号和创建后的归属复核阻挡，未发现可行的同身份并行执行路径。"
+      },
+      {
+        "requirement": "统一会话保留权限交集、运行中撤销检查及宿主批准边界。",
+        "location": "pi/lib/subagent-registry.ts:172；pi/lib/subagent-runtime.ts:690；pi/lib/subagent-exposure.ts:50；pi/lib/subagent-delegation.ts:70；pi/lib/subagent-workspace.ts:311",
+        "observed": "工具准备后执行 capability 检查、角色限制和单次排除，AgentSession 再核对实际工具集合。原生工具调用前重读 disabledTools。委派宿主工具必须同时满足本次 request.tools、当前 exposure、宿主可调用性及会话身份；需要确认的调用在 await 用户确认后重新校验授权，再通过 ctx.executeTool 执行。Reviewer 额外文件批准仅写入本次 workspaceTools 的 approvedReads，批准读取失败会撤回新授权。反证检查：已经进入上下文的文本不能撤回，文档已披露；取消也不会被解释为撤回既有外部效果。"
+      }
+    ],
+    "risks": [
+      "[Verification Gap] 本次是只读静态复审，没有执行测试或离线评估，也没有提供与当前快照绑定的作者测试运行结果。已检查的断言不能作为测试通过证据；实际 Pi SDK 构造、模型预检及释放行为的动态互操作性仍未经本次运行验证。",
+      "[Evidence Gap] 已读取全部指定文件，并通过 Git 检查关键差异和历史文件状态；现有工具未独立重算整份快照指纹。报告对应本次工具实际返回的工作区内容，快照身份及最终漂移核验仍由宿主完成。"
+    ],
+    "previous": [
+      "TR-1：已解决原报告中的自定义角色 ID 导致会话初始化失败问题。pi/lib/subagent-runtime.ts:598–600、729 现在按能力/profile 选择受限会话类型；audience 的 analysis/attachments 映射成立，正式派发和续聊调用链完整。动态执行验证限制另列于 risks。",
+      "TR-2：已解决规范入口冲突。当前提案第 15 行明确列出 S3/S5 旧协议的废止及替代关系，保留继续有效的审查约束；历史架构正文未修改。"
+    ],
+    "authorEvidence": "未提供独立的作者自检报告、命令输出或测试通过记录。已在追踪实现后检查所列 tests、fixtures 和 evals 的源码断言；它们是验证方案，未作为本次实际执行结果。",
+    "limits": "实际模式为一次只读复审。已从首行按续读顺序完整读取用户指定的 22 个文件，并获准补读 subagent-workspace.ts 和 csl-settings.ts 的相关实现；未修改历史或其他文件，未运行测试，未改变任务状态。检查集中于 TR-1、TR-2、统一会话执行及相关权限和异步边界，没有扩展为存档锁、数据库迁移、候选应用或第三方 SDK 内部实现的全面审计。Findings：无。建议：无单列建议。"
+  },
+  "runId": "a538408e-1df3-4bb4-98cc-7b2b09a87c11",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "af84c77ec8bcc3df14c94d9134d56048f5a574ef8169d3e532e0c7e82bbb344c"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-delegation.ts",
+      "sha256": "ef3c1cd83b33d6c87df03ee15aaedadbb9207c317d61faf99a29bb4bb9fb63c8"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968",
+      "git": "5c69b034257bdfa3ad43672d971dfb3c10974f9fa3442d461f39d17f28b8b50a"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "4e0c06a8e7b5011347b00fe018e6fb78787996f29590fd40c022afc103aa5fec"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "[Verification Gap] 本次是只读静态复审，没有执行测试或离线评估，也没有提供与当前快照绑定的作者测试运行结果。已检查的断言不能作为测试通过证据；实际 Pi SDK 构造、模型预检及释放行为的动态互操作性仍未经本次运行验证。",
+    "[Evidence Gap] 已读取全部指定文件，并通过 Git 检查关键差异和历史文件状态；现有工具未独立重算整份快照指纹。报告对应本次工具实际返回的工作区内容，快照身份及最终漂移核验仍由宿主完成。"
+  ],
+  "previous": [
+    "TR-1：已解决原报告中的自定义角色 ID 导致会话初始化失败问题。pi/lib/subagent-runtime.ts:598–600、729 现在按能力/profile 选择受限会话类型；audience 的 analysis/attachments 映射成立，正式派发和续聊调用链完整。动态执行验证限制另列于 risks。",
+    "TR-2：已解决规范入口冲突。当前提案第 15 行明确列出 S3/S5 旧协议的废止及替代关系，保留继续有效的审查约束；历史架构正文未修改。"
+  ],
+  "checks": "TR-1：受信任 TypeScript 角色 audience 可通过统一入口受限派发并续聊。 (evals/role-e2e.mjs:43；pi/extensions/csl-subagent.ts:243；pi/lib/subagent-runtime.ts:594；pi/lib/subagent-runtime.ts:729；pi/lib/subagent-session.ts:32): 已追踪 audience 注册、正式 spawn 入口、注册表解析、会话创建及 send_message 续聊。当前 runtime 使用 analysis profile 创建受限会话，不再用 audience ID 查询内置会话类型。准备结果先经过 attachments 能力检查，随后会话工厂再次按 analysis 校验工具，因此 audience 不能携带工具。resumable 保留 agentId，续聊复用原 input、预算和历史，并重新检查父会话、模型及角色配置。反证检查：Markdown 派生角色仍强制新建上下文，与受信任 TypeScript 注册角色的生命周期分别处理。离线脚本第 101–108 行包含正式入口派发和续聊断言；本次仅核对源码，未执行脚本。\nTR-2：明确当前提案替代历史 S3/S5 旧审查协议，同时保持历史只读。 (.csl-agent-kit/tasks/proposals/subagent/proposal.md:11；.csl-agent-kit/tasks/proposals/subagent/proposal.md:15；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:24；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49；docs/guide.md:173): 提案明确废止 csl_review_config、csl_review_spawn 和 launch.model，指定统一入口、role=reviewer、两种 input.mode、自动解析模型及文档冲突时的适用顺序，并保留快照、完整读取、证据复核和主代理验收要求。反证检查：历史架构正文仍包含旧协议，但已被当前提案明确限定适用范围；历史架构的工作区差异及暂存差异均为空。\n所有角色及旧存档续聊采用单一 AgentSession 执行路径，初始化失败不回退、不重放。 (pi/lib/subagent-definitions.ts:36；pi/lib/subagent-runtime.ts:272；pi/lib/subagent-runtime.ts:678；pi/lib/subagent-runtime.ts:729；pi/lib/subagent-runtime.ts:747；pi/lib/subagent-session.ts:40): 完整读取 runtime 后确认，准备完成后的唯一执行路径为 createRestrictedSession → session.prompt；旧角色 engine 字段被解析后删除，恢复时旧存档标记归一为 session。会话使用内存 SessionManager、固定 ResourceLoader、明确工具覆盖和工具名称白名单，关闭原生自动重试及压缩。立即准备失败会结束运行并向调用者返回错误，排队准备失败会留下 failed 运行记录，两者均无备用引擎或重放分支。正常、异常及取消路径经 execute 的 finally 释放会话；创建后发现取消或父会话变化时也显式释放。\n续聊串行化、排队及取消不因异步会话初始化破坏运行归属。 (pi/lib/subagent-runtime.ts:423；pi/lib/subagent-runtime.ts:572；pi/lib/subagent-runtime.ts:617；pi/lib/subagent-runtime.ts:671；pi/lib/subagent-runtime.ts:730): 追踪同一身份的调用者 A、B：A 在首次 await plan.prepare 前已登记运行和身份，并同步执行 begin 预留名额；B 在 A 的准备或会话创建 await 期间提交 follow_up 时，会观察到活动前序并排队。drain 仅启动该身份首个待处理运行，前序终态后才允许后续运行读取历史。steer 在准备期间写入 additional，启动执行前合并；执行期间交给 Agent。反例尝试受到同步预留、pending 首项检查、取消信号和创建后的归属复核阻挡，未发现可行的同身份并行执行路径。\n统一会话保留权限交集、运行中撤销检查及宿主批准边界。 (pi/lib/subagent-registry.ts:172；pi/lib/subagent-runtime.ts:690；pi/lib/subagent-exposure.ts:50；pi/lib/subagent-delegation.ts:70；pi/lib/subagent-workspace.ts:311): 工具准备后执行 capability 检查、角色限制和单次排除，AgentSession 再核对实际工具集合。原生工具调用前重读 disabledTools。委派宿主工具必须同时满足本次 request.tools、当前 exposure、宿主可调用性及会话身份；需要确认的调用在 await 用户确认后重新校验授权，再通过 ctx.executeTool 执行。Reviewer 额外文件批准仅写入本次 workspaceTools 的 approvedReads，批准读取失败会撤回新授权。反证检查：已经进入上下文的文本不能撤回，文档已披露；取消也不会被解释为撤回既有外部效果。",
+  "authorEvidence": "未提供独立的作者自检报告、命令输出或测试通过记录。已在追踪实现后检查所列 tests、fixtures 和 evals 的源码断言；它们是验证方案，未作为本次实际执行结果。",
+  "limits": "实际模式为一次只读复审。已从首行按续读顺序完整读取用户指定的 22 个文件，并获准补读 subagent-workspace.ts 和 csl-settings.ts 的相关实现；未修改历史或其他文件，未运行测试，未改变任务状态。检查集中于 TR-1、TR-2、统一会话执行及相关权限和异步边界，没有扩展为存档锁、数据库迁移、候选应用或第三方 SDK 内部实现的全面审计。Findings：无。建议：无单列建议。"
+}

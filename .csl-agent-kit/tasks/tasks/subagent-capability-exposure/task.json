@@ -1,0 +1,191 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-capability-exposure",
+  "title": "统一子代理能力和宿主工具暴露控制",
+  "version": 13,
+  "updatedAt": "2026-12-19T10:23:40.688Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T10:13:25.626Z",
+  "scope": "用户按角色配置可选能力和宿主工具，派发只收窄，保留角色固有权限",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "policy",
+      "description": "用户可见宿主工具目录、按角色控制可见性，未授权工具无法调用"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "policy",
+      "description": "统一能力配置与运行时工具过滤"
+    },
+    {
+      "id": "verify",
+      "description": "核验按角色和单次控制、动态撤权及兼容性"
+    }
+  ],
+  "startedAt": "2026-12-19T10:13:34.798Z",
+  "states": {
+    "policy": {
+      "status": "completed",
+      "startedAt": "2026-12-19T10:13:34.926Z",
+      "result": "角色工具开关、动态宿主工具目录、规则及技能策略，单次排除与调用时撤权检查已接入。",
+      "finishedAt": "2026-12-19T10:20:18.945Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T10:20:19.145Z",
+      "result": "两版 SDK 的临时设置面板、动态插件、确认中撤权及专业角色边界验证通过。",
+      "finishedAt": "2026-12-19T10:20:58.219Z"
+    }
+  },
+  "results": {
+    "policy": "evidence/sdk.log、settings.mjs 和 verify.sh：真实面板组件与模拟宿主验证名称列表、工具拒绝、权限收窄、撤权、记忆与工作区隔离。TS 与 diff 检查通过。"
+  },
+  "childVersions": {},
+  "summary": "用户通过 Subagent 设置管理 Full Agent 可委派的宿主工具、记忆、Skills、规则和专业角色原生工具。保留 Pi 禁委派工具、角色内建上限与审批。未改用户设置，未运行单元套件。",
+  "review": {
+    "grade": "R2",
+    "reason": "用户权限配置与执行入口",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "1c53209687b4c6f73c59fc60cc266f554807324da1570d9223168c473a2d803e",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "8d3cd0fcc96cee4c3c48fbc7ca92ed5f9cc3f2416f06c3693b16a5dd5d5d7d02",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "2f62cea11d59427cb7ce65ab17c2e1fd4b7473ade6a812e28aca00885d05ee78",
+        "git": "8cc85eb9882b4dae7f8d555cb629b04804f2b62f4eef5ad5e26fd1f634afc0e4"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "37e54b552d3cb352ebd402c8545805e7afe33b111d4808888750fa1b691d77f0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "f741f656bc48ab5d5e111c11cb59367555b6d6aaf3ac3911063d375bacf01545",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "b7cfa2c84391ec19b0605e73b6ef5e1408a9d2e06a635e3938c53c2a336e2be7",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs",
+        "sha256": "98c66789e9548bd0f8bad539d598cb044b2dbfee2d7b372d1ae914fd43ddeb2d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c",
+    "snapshot": "snapshot:subagent-capability-exposure:c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-memory.ts",
+        "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/nested-tool-calls.js",
+        "sha256": "62a69500b63b1967e350305aa5f6762345ceb397fe5c5e7f6e6ca6c8fc16c034"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/sdk.log",
+        "sha256": "efc4e47b5b337be17760e230c8a4a27d57023f04d26e7a7f74317c765d56d2bb"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/settings.mjs",
+        "sha256": "50d6e40b87b427694c22a2c936518453c01d093b678438f44fcea52fe1a03e3c"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/verify.sh",
+        "sha256": "9d1ee465f0647f20bfa6e00c7e50e35c371720975dd85081911eb51121db8291"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts",
+        "sha256": "c5038d9410cfb13f5be391f46f13de338bc46ab4c9a7d064f7b962c0dc4a807c"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs",
+        "sha256": "66d3ac91e981cb369a4540d3966abf41261a6eb69a404e3a511cd382edbb756d"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T10:23:39.932Z",
+      "kind": "review",
+      "text": "独立审查无阻塞项，复核了目录、设置、授权交集及确认中的撤销。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "437d2d22-8080-46fd-8015-71f8ef5c923d",
+      "snapshot": "snapshot:subagent-capability-exposure:c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c",
+      "outcome": "no blocking findings",
+      "archiveHash": "ece777ebc522ffc34b1a5719f36e13d7076299491074b51c2b7be77e2d9e3441"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "两版 SDK 面板与运行时探针通过，复查 TS、语法和 diff；未跑单元套件。",
+    "at": "2026-12-19T10:23:40.276Z"
+  },
+  "completedAt": "2026-12-19T10:23:40.688Z"
+}

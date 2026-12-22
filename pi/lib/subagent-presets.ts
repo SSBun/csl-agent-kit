@@ -1,18 +1,12 @@
 import { createHash } from "node:crypto";
 import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { parse } from "yaml";
-import { settingsPath, THINKING_LEVELS, type ThinkingLevel } from "./csl-settings.ts";
+import { settingsPath } from "./csl-settings.ts";
+import { parseRole, type RoleDefinition } from "./subagent-definitions.ts";
+export { agentTypes, type AgentType } from "./subagent-definitions.ts";
 
-export const agentTypes = ["analysis", "explorer", "worker", "reviewer"] as const;
-export type AgentType = typeof agentTypes[number];
-export type Preset = {
-	name: string; description: string; extends: AgentType; instructions: string;
-	source: "user" | "project"; digest: string; tools?: string[];
-	model?: string; thinking?: ThinkingLevel; maxTokens?: number; maxTurns?: number; timeoutMs?: number;
-};
+export type Preset = RoleDefinition & { source: "user" | "project"; digest: string };
 const id = /^[a-z][a-z0-9-]{0,63}$/;
-const keys = new Set(["name", "description", "extends", "tools", "model", "thinking", "maxTokens", "maxTurns", "timeoutMs"]);
 
 function readRegular(path: string) {
 	if (realpathSync(path) !== path || !lstatSync(path).isFile()) throw new Error("Expected a regular role file without links");
@@ -22,28 +16,6 @@ function readRegular(path: string) {
 		if (!stat.isFile() || stat.nlink !== 1 || stat.size > 32768) throw new Error("Role file must be private to one path and at most 32 KiB");
 		return readFileSync(fd, "utf8");
 	} finally { closeSync(fd); }
-}
-
-function parsePreset(name: string, source: Preset["source"], digest: string, text: string): Preset {
-	const parts = /^---\n([\s\S]+?)\n---\n([\s\S]+)$/.exec(text.replaceAll("\r\n", "\n"));
-	if (!parts || !parts[2].trim()) throw new Error("Expected YAML front matter and instructions");
-	let data;
-	try { data = parse(parts[1], { maxAliasCount: 0, schema: "core", logLevel: "error" }); }
-	catch { throw new Error("Invalid role YAML"); }
-	if (!data || typeof data !== "object" || Object.keys(data).some(k => !keys.has(k)) || data.name !== name ||
-		!agentTypes.includes(data.extends) || typeof data.description !== "string" || !data.description.trim() || data.description.length > 300)
-		throw new Error("Invalid role name, description, base type or field");
-	if (data.tools !== undefined && (!Array.isArray(data.tools) || !data.tools.every((t: unknown) => typeof t === "string") || new Set(data.tools).size !== data.tools.length))
-		throw new Error("Invalid tool list");
-	for (const [key, max] of Object.entries({ maxTurns: data.extends === "analysis" ? 30 : 300, timeoutMs: 600000, maxTokens: Number.MAX_SAFE_INTEGER })) {
-		if (data[key] !== undefined && (!Number.isSafeInteger(data[key]) || data[key] < 1 || data[key] > max)) throw new Error(`Invalid ${key}`);
-	}
-	if (data.model === "inherit") delete data.model;
-	if (data.thinking === "inherit") delete data.thinking;
-	if (source === "project" && (data.model !== undefined || data.thinking !== undefined)) throw new Error("Project roles must inherit model and thinking");
-	if (data.model !== undefined && (typeof data.model !== "string" || !/^[^\s/]+\/\S+$/.test(data.model))) throw new Error("Invalid provider/model");
-	if (data.thinking !== undefined && !THINKING_LEVELS.includes(data.thinking)) throw new Error("Invalid thinking level");
-	return { ...data, instructions: parts[2].trim(), source, digest };
 }
 
 // Resolve on demand so a changed project definition never inherits earlier trust.
@@ -77,7 +49,7 @@ export function presets(cwd: string, reserved: Set<string>, only?: string) {
 					try { trusted = readRegular(join(home, "trusted-agents", digest)).trim() === digest; } catch { /* Closed by default. */ }
 					if (!trusted) { issues.push({ name, source, digest, error: "Project role not trusted" }); continue; }
 				}
-				roles.set(name, parsePreset(name, source, digest, text));
+				roles.set(name, { ...parseRole(name, source, text), source, digest });
 			} catch (e) {
 				if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
 				issues.push({ name, source, error: (e as NodeJS.ErrnoException).code ? "Cannot read role" : (e as Error).message });

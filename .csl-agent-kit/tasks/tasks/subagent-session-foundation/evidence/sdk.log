@@ -1,0 +1,36 @@
+1.4.0
+3d9eb7c9f790822baaf0ba39dc8e8601b04927049f824c7e1bc73b19529fb661  pi/lib/subagent-session.ts
+df4d1ba47cda5ae4dabeefa0bf5fb13efe66c98bff5c506a31f3bec3104f98aa  pi/lib/subagent-runtime.ts
+auth false
+request Alpha false false [ 'system', 'user' ] 0
+completed 1 Alpha undefined 1
+request Beta false true [ 'system', 'user', 'assistant', 'user' ] 0
+completed 1 Beta undefined 2
+request Gamma false true [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] 0
+completed 1 Gamma undefined 3
+request Core false false [ 'system', 'user' ] 0
+completed 1 Core undefined 3
+request Limit false false [ 'system', 'user' ] 0
+limit_reached 1 Limit Token budget reached 4
+timed_out 1 undefined Execution deadline exceeded 5
+request Recovery false false [ 'system', 'user' ] 0
+completed 1 Recovery undefined 6
+closed 6 unclaimed 0
+1.10.0
+3d9eb7c9f790822baaf0ba39dc8e8601b04927049f824c7e1bc73b19529fb661  pi/lib/subagent-session.ts
+df4d1ba47cda5ae4dabeefa0bf5fb13efe66c98bff5c506a31f3bec3104f98aa  pi/lib/subagent-runtime.ts
+auth false
+request Alpha false false [ 'system', 'user' ] 0
+completed 1 Alpha undefined 1
+request Beta false true [ 'system', 'user', 'assistant', 'user' ] 0
+completed 1 Beta undefined 2
+request Gamma false true [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] 0
+completed 1 Gamma undefined 3
+request Core false false [ 'system', 'user' ] 0
+completed 1 Core undefined 3
+request Limit false false [ 'system', 'user' ] 0
+limit_reached 1 Limit Token budget reached 4
+timed_out 1 undefined Execution deadline exceeded 5
+request Recovery false false [ 'system', 'user' ] 0
+completed 1 Recovery undefined 6
+closed 6 unclaimed 0

@@ -1,0 +1,194 @@
+compaction + restart OK
+{
+  n: 1,
+  started: 2,
+  closed: 5,
+  elapsed: 7,
+  heap: 37984768,
+  rss: 171884544
+}
+{
+  n: 4,
+  started: 10,
+  closed: 13,
+  elapsed: 19,
+  heap: 38347384,
+  rss: 172179456
+}
+{
+  n: 16,
+  started: 42,
+  closed: 45,
+  elapsed: 33,
+  heap: 38439624,
+  rss: 172277760
+}
+{
+  n: 32,
+  started: 106,
+  closed: 109,
+  elapsed: 50,
+  heap: 38487104,
+  rss: 172441600
+}
+{
+  n: 64,
+  started: 234,
+  closed: 237,
+  elapsed: 83,
+  heap: 38626216,
+  rss: 174194688
+}
+{
+  n: 16,
+  started: 10146,
+  closed: 10149,
+  elapsed: 15093,
+  heap: 34691024,
+  rss: 164020224
+}
+{
+  n: 32,
+  started: 20102,
+  closed: 20105,
+  elapsed: 30118,
+  heap: 34771632,
+  rss: 158171136
+}
+{
+  n: 4,
+  started: 30206,
+  closed: 30209,
+  elapsed: 45171,
+  heap: 34837800,
+  rss: 158957568
+}
+{
+  n: 64,
+  started: 40014,
+  closed: 40017,
+  elapsed: 60212,
+  heap: 34919752,
+  rss: 154828800
+}
+{
+  n: 64,
+  started: 49842,
+  closed: 49845,
+  elapsed: 75370,
+  heap: 34959488,
+  rss: 158597120
+}
+{
+  n: 64,
+  started: 59670,
+  closed: 59673,
+  elapsed: 90492,
+  heap: 34978712,
+  rss: 153419776
+}
+{
+  n: 64,
+  started: 69498,
+  closed: 69501,
+  elapsed: 105629,
+  heap: 34394208,
+  rss: 162709504
+}
+{
+  n: 4,
+  started: 79346,
+  closed: 79349,
+  elapsed: 120710,
+  heap: 34910480,
+  rss: 136019968
+}
+{
+  n: 4,
+  started: 89174,
+  closed: 89177,
+  elapsed: 135722,
+  heap: 34700136,
+  rss: 141262848
+}
+{
+  n: 32,
+  started: 98726,
+  closed: 98729,
+  elapsed: 150754,
+  heap: 34963000,
+  rss: 141344768
+}
+{
+  n: 1,
+  started: 108814,
+  closed: 108817,
+  elapsed: 165790,
+  heap: 34874688,
+  rss: 140263424
+}
+{
+  n: 32,
+  started: 115106,
+  closed: 115109,
+  elapsed: 181339,
+  heap: 34925312,
+  rss: 129581056
+}
+{
+  n: 64,
+  started: 123318,
+  closed: 123321,
+  elapsed: 196428,
+  heap: 34999168,
+  rss: 180928512
+}
+{
+  n: 64,
+  started: 133146,
+  closed: 133149,
+  elapsed: 211577,
+  heap: 35053976,
+  rss: 211140608
+}
+{
+  n: 64,
+  started: 142974,
+  closed: 142977,
+  elapsed: 226722,
+  heap: 35047896,
+  rss: 229392384
+}
+{
+  n: 32,
+  started: 153014,
+  closed: 153017,
+  elapsed: 241877,
+  heap: 35025040,
+  rss: 266518528
+}
+{
+  n: 64,
+  started: 163566,
+  closed: 163569,
+  elapsed: 257113,
+  heap: 35031048,
+  rss: 266797056
+}
+{
+  n: 1,
+  started: 173866,
+  closed: 173869,
+  elapsed: 272190,
+  heap: 34972272,
+  rss: 247906304
+}
+{
+  n: 64,
+  started: 183690,
+  closed: 183693,
+  elapsed: 287307,
+  heap: 35088256,
+  rss: 226181120
+}
+PASS 192198 192201 300042

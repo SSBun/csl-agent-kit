@@ -1,0 +1,13 @@
+{"id":"subagent-session-worker","version":1,"type":"task.created","at":"2026-12-19T09:15:51.261Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-session-worker","version":2,"type":"task.start","at":"2026-12-19T09:15:58.505Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-session-worker","version":3,"type":"task.node","at":"2026-12-19T09:15:58.641Z","change":{"status":"in_progress","planRevision":1,"nodeId":"engine","nodeStatus":"in_progress"}}
+{"id":"subagent-session-worker","version":4,"type":"task.node","at":"2026-12-19T09:17:47.854Z","change":{"status":"in_progress","planRevision":1,"nodeId":"engine","nodeStatus":"completed"}}
+{"id":"subagent-session-worker","version":5,"type":"task.node","at":"2026-12-19T09:17:47.936Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"subagent-session-worker","version":6,"type":"task.node","at":"2026-12-19T09:17:48.012Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"subagent-session-worker","version":7,"type":"task.result","at":"2026-12-19T09:17:48.089Z","change":{"status":"in_progress","planRevision":1,"targetId":"pilot"}}
+{"id":"subagent-session-worker","version":8,"type":"task.note","at":"2026-12-19T09:17:48.167Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-session-worker","version":9,"type":"task.assess","at":"2026-12-19T09:17:48.240Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-worker","version":10,"type":"task.feedback","at":"2026-12-19T09:20:02.831Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-worker","version":11,"type":"task.report","at":"2026-12-19T09:20:09.611Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-worker","version":12,"type":"task.verify","at":"2026-12-19T09:20:09.855Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-worker","version":13,"type":"task.complete","at":"2026-12-19T09:20:10.096Z","change":{"status":"completed","planRevision":1}}

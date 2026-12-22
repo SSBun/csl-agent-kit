@@ -1,0 +1,132 @@
+{
+  "schema": "task/v2",
+  "id": "stress-subagent-runtime",
+  "title": "子代理多场景与并发压力验证",
+  "version": 22,
+  "updatedAt": "2026-12-18T08:48:36.442Z",
+  "status": "completed",
+  "createdAt": "2026-12-18T08:44:48.928Z",
+  "scope": "自动化套件、真实并发与异常恢复，不改产品代码",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "coverage",
+      "description": "记录自动化、真实并发和恢复场景结果与限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [
+    {
+      "provider": "pi",
+      "executionId": "bbb2208a-6c5f-4d6c-96b2-4454f599de3d",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "56828998-eede-497f-8dea-1f2f204ac8c8",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "04548aae-bc43-420f-9c54-0215e8962f61",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "bc63473e-3ebb-42a0-baa7-6a881c934afd",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "4ddc07d5-d06d-4ad4-a000-81d09641274b",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "7ecd0ff8-d3e7-43bc-8b0d-74da9bf62fde",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "de53f3c6-27a2-46f1-8c6c-0c43924cd860",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "31e8855e-7dd1-4723-a0e5-4da9e9be7bd4",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "8cb98052-d5ab-4ff9-a7ce-a3e4960182db",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "b67ac340-2004-48e9-ac42-d3a8b9ee448c",
+      "nodeId": "live",
+      "planRevision": 1
+    },
+    {
+      "provider": "pi",
+      "executionId": "faeba846-e3c7-4863-a30a-62ccb960072e",
+      "nodeId": "live",
+      "planRevision": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "suite",
+      "description": "运行自动化及并发压力验证"
+    },
+    {
+      "id": "live",
+      "description": "检查真实并发、交付与异常恢复"
+    }
+  ],
+  "startedAt": "2026-12-18T08:44:54.764Z",
+  "states": {
+    "suite": {
+      "status": "completed",
+      "startedAt": "2026-12-18T08:45:13.077Z",
+      "result": "Pi 66/79，子代理 27/28。模拟 10×32，300 完成、20 主动取消，10 次满队列拒绝，0 串错。",
+      "finishedAt": "2026-12-18T08:46:12.248Z"
+    },
+    "live": {
+      "status": "completed",
+      "startedAt": "2026-12-18T08:46:12.444Z",
+      "result": "真实宿主 11 次，9 完成，1 排队取消，1 超时。候选已丢弃，8 个会话关闭。",
+      "finishedAt": "2026-12-18T08:48:36.044Z"
+    }
+  },
+  "results": {
+    "coverage": "Pi 66/79，子代理独跑 27/28，空报告错误匹配失败。模拟 320 个任务无串错。32 条未领取时有宿主拒绝新任务且保留全部，无宿主淘汰 1 条。真实 4 并发 4 排队，续聊、Worker、候选 Reviewer 正常。"
+  },
+  "childVersions": {},
+  "summary": "测试完成，未改产品。未覆盖长时间真实模型满载或 Nacre 原会话。另有面板 10、Hooks 2 项失败，任务锁曾短暂冲突。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅测试和反馈，无交付文件改动。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "4ba9c8fc0f4a8b6f3b99145b66d48c5a5fc6baac3898c6c637874ccbb226e52a",
+    "snapshot": "snapshot:stress-subagent-runtime:4ba9c8fc0f4a8b6f3b99145b66d48c5a5fc6baac3898c6c637874ccbb226e52a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复跑子代理套件确认 1 项失败，单独验证报告拒绝及队列回收。11 次运行已收取，未应用候选。",
+    "at": "2026-12-18T08:48:36.367Z"
+  },
+  "completedAt": "2026-12-18T08:48:36.442Z"
+}
