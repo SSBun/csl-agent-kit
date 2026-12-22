@@ -473,4 +473,20 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
   } finally { store.close(); }
 }
 
-module.exports = { runMemory };
+// Explicit corrections may address an expired or flagged active record.
+function reviewTarget(workspace, requested, targetId) {
+  const store = openStore({readOnly:true});
+  try {
+    const scope = resolveScope({scope:requested}, workspace, store, true);
+    const filter = predicate(scope, 'm');
+    const where = `(${filter}) AND m.status='active' AND m.id=${text(string(targetId,'id',100))}`;
+    return store.query(`SELECT m.id,m.revision,m.content,m.applicability,
+      (SELECT group_concat(DISTINCT f.kind) FROM memory_feedback f WHERE f.memory_id=m.id
+        AND f.revision=m.revision AND f.kind IN ('incorrect','outdated')) AS feedback,
+      json_extract(a.metadata,'$.subject') AS subject,json_extract(a.metadata,'$.key') AS key,
+      json_extract(a.metadata,'$.value') AS value FROM memories m
+      LEFT JOIN memory_attributes a ON a.memory_id=m.id WHERE ${where};`)[0];
+  } finally { store.close(); }
+}
+
+module.exports = { runMemory, reviewTarget };

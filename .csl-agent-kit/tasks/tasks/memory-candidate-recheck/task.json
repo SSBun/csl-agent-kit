@@ -1,0 +1,267 @@
+{
+  "schema": "task/v2",
+  "id": "memory-candidate-recheck",
+  "title": "记忆候选自动检索与二次判断",
+  "version": 19,
+  "updatedAt": "2026-12-21T03:19:04.792Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T03:08:53.193Z",
+  "scope": "后台记忆生成、作用域检索和写入前复核",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "生成候选后由程序逐条检索相关已有记忆，由记忆代理复核再进入原写入校验，失败不绕过"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "review-stage",
+      "description": "接入候选检索和复核"
+    },
+    {
+      "id": "verify-stage",
+      "description": "验证范围、决策和失败路径"
+    }
+  ],
+  "startedAt": "2026-12-21T03:09:16.903Z",
+  "states": {
+    "review-stage": {
+      "status": "completed",
+      "startedAt": "2026-12-21T03:09:32.975Z",
+      "result": "后台按作用域加载可用记录，检索后交给无工具会话复核，再走原提案和审批路径。",
+      "finishedAt": "2026-12-21T03:13:48.475Z"
+    },
+    "verify-stage": {
+      "status": "completed",
+      "startedAt": "2026-12-21T03:13:48.734Z",
+      "result": "只读检索实库项目和用户样本，首位命中且未跨范围。检查失败分支、写入前校验、语法和差异。",
+      "finishedAt": "2026-12-21T03:13:49.140Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 显式目标按作用域、active、版本单查并提供反馈，实库项目和全局样本首位均为指定目标且未跨范围。TR-2 新写入暂存前强制检查复核版本并纳入哈希，旧提案不迁移。已重查语法、差异和写入路径，未跑测试或真实模型。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "path": "bin/memory/core.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "path": "bin/memory/formation/agent.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "path": "bin/memory/formation/graph-contract.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "path": "bin/memory/formation/worker.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "path": "bin/memory/formation/recheck.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-5",
+      "path": "evals/memory/fixture-review.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-6",
+      "path": "evals/memory/contract-boundaries.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-7",
+      "path": "evals/memory/embedding-formation.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-8",
+      "path": "evals/memory/graph-runner.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-9",
+      "path": "evals/memory/isolated-agent.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-21T03:15:52.807Z",
+      "kind": "review",
+      "text": "TR-1 已核对 eligible 会排除明确纠错目标，修正显式目标读取。TR-2 确认旧暂存提案没有原始 payload，当前目标明确为新生成候选，不授权迁移或阻止旧审批。保留原兼容路径，为新候选增加复核版本记录以区分。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-21T03:19:03.917Z",
+      "kind": "review",
+      "text": "独立复核无阻断项，核对 TR-1 单查显式目标和版本、TR-2 新批次暂存守卫和旧审批兼容。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "31bd0762-b448-4322-bd1a-0115af10e4e5",
+      "snapshot": "snapshot:memory-candidate-recheck:78931892e6ad79eaa0ba12c6364acff3e3203e6f457d27ea7db288875ff070d7",
+      "outcome": "findings",
+      "archiveHash": "bef6705be788f628076d5fda0b18c6d3a69ea506caf679da0f5aff628a1a52f7"
+    },
+    {
+      "runId": "70459889-c6df-4590-ac48-bf87482866d3",
+      "snapshot": "snapshot:memory-candidate-recheck:d0a1f642bc4d765e1a94ecd325373466edc423cee6fb2c71ea4d1b8dcf2e6b4b",
+      "outcome": "no blocking findings",
+      "archiveHash": "5d64e09b394d2da4024c08ba560377920fa9d186e0f4ca901aa584a96f47065a"
+    }
+  ],
+  "summary": "新生成的可写候选必须先检索和复核。显式修正能读取被标记的目标。保留升级前已暂存的提案和幂等回执，不重新生成旧候选。",
+  "review": {
+    "reason": "复核新候选及纠错处理，兼容原暂存提案",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "d67f552ce31096f51f72d663835284372adbed58fda4e4ecbe2a8d5d3b863e19",
+        "git": "ee6b70da0222f554c646598155d45cb1af2d46c9f504f4baff34f598d3b8dd40"
+      },
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767",
+        "git": "788706f58da2abacd3a188df0eed04a1b41bb44b2ab9b73a0a02dc19e1f2592b"
+      },
+      {
+        "file": "bin/memory/formation/graph-contract.js",
+        "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28",
+        "git": "7c1444c5782c7eb78bc42ff81d2c1e24137134b8c25264a93f852b284da7a022"
+      },
+      {
+        "file": "bin/memory/formation/recheck.js",
+        "sha256": "9c1a513f68e17809dac585276dadb81dca9b5ae415b899bcf70880880fcc5d47",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "08a02f628f7f1dd043762ab9ca09e5abe16a86e71548d580fb694eccda3f3f7f",
+        "git": "4cc90a72885d6a774ffaa83a2d189410cef97bf68a028edda2d8173f8c3c7b0e"
+      },
+      {
+        "file": "evals/memory/contract-boundaries.js",
+        "sha256": "c0c04d0ae8033807d67fea8fd422b776e0317ba0a21fcc219dcfd670653db29f",
+        "git": "4f39d623aa790ffc4fd3f6537a8297ddab6d1bd769ce7dfa781cc0ef5018b5e4"
+      },
+      {
+        "file": "evals/memory/embedding-formation.js",
+        "sha256": "7985a314a7d4443cace7adfc2e89aff633f7cc61948a273e881c97517b6e6ad5",
+        "git": "2071878c04a4e4d0830b3fe3c2568f0495b812b10d5999d8a20929ec777062e6"
+      },
+      {
+        "file": "evals/memory/fixture-review.js",
+        "sha256": "4a4b2f1eed2a54f0ee9e2c0a7b673b92ef393e62b88357723c17bc3cc5e3900d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/memory/graph-runner.js",
+        "sha256": "24ba7ac7101033d74c511ed528f58852487ee4fc285122274ea07931115e39f8",
+        "git": "092fd772797654186583b6fd3e4399a5f432339eb47b347934df3d99e584223a"
+      },
+      {
+        "file": "evals/memory/isolated-agent.js",
+        "sha256": "6182a595ee0c0e65a85bc70c2738c4720cfb787ce98fba24d60b938b55e14dc4",
+        "git": "b20e71ba458fea92ee3ca6dafb8aaebd3b002199789e5e374fc2d6b6da4f172f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d0a1f642bc4d765e1a94ecd325373466edc423cee6fb2c71ea4d1b8dcf2e6b4b",
+    "snapshot": "snapshot:memory-candidate-recheck:d0a1f642bc4d765e1a94ecd325373466edc423cee6fb2c71ea4d1b8dcf2e6b4b",
+    "extra": [
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318",
+        "git": "a05493ce3201e236c4b8a9619fa5e043a53cba54d953d77bd45e82a803072194"
+      },
+      {
+        "file": "bin/memory/knowledge.js",
+        "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "bin/memory/graph.js",
+        "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "10 个文件语法检查与 git diff --check 通过。项目及全局实库样本分别首位命中且未跨范围。复核入口、版本控制、失败及审批分支已静态核对。未运行测试或真实模型。",
+    "at": "2026-12-21T03:19:04.376Z"
+  },
+  "completedAt": "2026-12-21T03:19:04.792Z"
+}

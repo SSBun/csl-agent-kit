@@ -1,0 +1,115 @@
+{
+  "taskId": "memory-review-hybrid",
+  "snapshot": "snapshot:memory-review-hybrid:a1cd85d4876972c5144dcd2ab521187ae48da713dcde907cca09748900085e83",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "a1cd85d4876972c5144dcd2ab521187ae48da713dcde907cca09748900085e83",
+  "files": [
+    "bin/memory/core.js",
+    "bin/memory/formation/recheck.js",
+    "bin/memory/formation/worker.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "第三阶段位于候选生成后、二次复核前，并使用标准混合检索。",
+        "location": "bin/memory/formation/worker.js:74；bin/memory/formation/recheck.js:34；bin/memory/core.js:305",
+        "observed": "实际路径为 extractor → proposals → recheck.retrieve → reviewer → reconcile → proposals → stage。recheck 调用标准 runMemory('retrieve')，显式设置 search:'hybrid'、includeUser:false，并携带候选所属 scope。反例检查：agent.js:61 的 FTS5 设置属于首次提取的工具路径；第三阶段独立调用标准混合检索，不受该设置影响。"
+      },
+      {
+        "requirement": "混合检索结合 FTS5、向量及知识图谱，为 Memory Agent 提供相关信息。",
+        "location": "bin/memory/retrieval.js:256；bin/memory/retrieval.js:328；bin/memory/core.js:328；bin/memory/graph-search.js:187",
+        "observed": "标准 search 将词法结果与向量结果进行 RRF 融合；core.finish 随后调用 searchGraph，加入关系全文匹配、关系向量和最多两跳图遍历结果，再统一排序和预算裁剪。recheck 保留 channels、reason 及关系上下文传给 reviewer。反例检查：关系向量不可用时会降级并标记 fallback，仍保留可用的关系全文与图遍历结果；源码未保证每次查询都命中全部通道。"
+      },
+      {
+        "requirement": "用户库缺失向量索引时回退 FTS5。",
+        "location": "bin/memory/providers/local.js:146；bin/memory/retrieval.js:328；bin/memory/retrieval.js:366",
+        "observed": "nearestMany 按已授权记录的 scope 分组；存在记录但索引文件缺失时抛出 INDEX_MISSING。search 捕获该错误，返回 lexical() 结果并保留错误码；pack 将 search 标记为 fts5、fallback 标记为 INDEX_MISSING。反例检查：没有任何可检索记录时直接返回空向量结果，不会虚报索引缺失。"
+      },
+      {
+        "requirement": "由 Memory Agent 决定候选处置，同时保护修改目标。",
+        "location": "bin/memory/formation/agent.js:79；bin/memory/formation/recheck.js:91；bin/memory/knowledge.js:129；bin/memory/core.js:209",
+        "observed": "复核使用独立会话，禁用工具，并仅接收 reviews。reconcile 要求每个候选按顺序返回合法决定；拒绝将图边、截断结果、没有整数修订号的结果作为修改目标，也禁止已有目标或关系候选重新选目标。显式目标另行按 scope、active 状态和 expectedRevision 检查；最终写入再次校验修订号。反例检查：模型选择越界 match 或过期目标会失败，无法直接消费为写入权限。"
+      },
+      {
+        "requirement": "检索和写入保持候选范围，复核不扩大自动写入权限。",
+        "location": "bin/memory/formation/recheck.js:40；bin/memory/projects.js:resolveScope；bin/memory/formation/decisions.js:13；bin/memory/formation/decisions.js:108",
+        "observed": "检索关闭 includeUser，并再次过滤结果的 scope.kind/projectId；目标读取同样使用候选范围。apply 校验写入范围与 proposal 一致，项目 ID 必须匹配当前项目。自动写入限于既定 create/reinforce 条件；revise、supersede 和需要审批的关系变更仍受批准状态约束。反例检查：Memory Agent 返回 revise 不会使该变更自动获得批准。"
+      },
+      {
+        "requirement": "停用、失败、重试和恢复路径不得绕过新批次复核或留下部分关系写入。",
+        "location": "bin/memory/formation/queue.js:active/toggle；bin/memory/formation/worker.js:22；bin/memory/formation/worker.js:103；bin/memory/formation/worker.js:128；bin/memory/formation/decisions.js:101；bin/memory/graph.js:387；bin/memory/store.js:transaction",
+        "observed": "停用更换 epoch 并暂停任务；stage 和 apply 前通过事务内 active/owner 检查消费有效租约。检索或复核异常进入重试/失败路径，不进入 stage；新批次写入必须具有 review.version=1。已暂存任务恢复时复用原提案和幂等键，符合代码明确保留既有批次行为的约束。关系提交通过 beforeCommit 在知识事务提交前执行，异常回滚；批准后的索引失败不撤销已提交回执。反例检查：复核期间停用后，即使模型返回结果，旧 epoch 也无法暂存或写入。"
+      },
+      {
+        "requirement": "只读审查完整指定内容，并依赖宿主进行快照校验。",
+        "location": "pi/lib/subagent-roles.ts:22；pi/lib/subagent-roles.ts:64；review.files 指定的三个文件及用户列出的其余六个文件",
+        "observed": "已从开头读取全部九个指定文件并顺序读取续页，另读取获准的直接依赖，检查 core.js、worker.js、recheck.js 的工作区差异。reviewScope 调用 verifyReview，check 核对必读文件观察哈希并验证额外访问。未运行测试、实库查询或修改操作；未自行实现哈希校验。"
+      }
+    ],
+    "risks": [
+      "[Evidence Gap] 用户提供了实库出现 relationship(fts5,graph)、rrf(fts5,vector) 及用户库 INDEX_MISSING 回退的结论，但未附原始查询输入、输出和运行版本。本轮仅独立核对支持这些行为的源码路径，未复现实库结果；这不阻塞本轮限定的只读源码检查。"
+    ],
+    "previous": [],
+    "authorEvidence": "作者侧证据仅为用户消息中的实库观察摘要和宿主快照校验说明。源码路径与该摘要相符，但摘要缺少原始运行记录，未将其视为本轮独立执行结果。ledger.entries 为空，nextFinding 为 1，无既有 TR-ID。",
+    "limits": "本轮为独立只读源码审查，针对所供快照的第三阶段混合检索、复核目标安全及直接相关失败恢复路径；未发现有可行触发路径和可观察后果的阻断缺陷。未运行测试或实库查询。读取范围包含九个指定文件，以及获准的 projects.js、providers/local.js、formation/queue.js、graph.js、store.js。最终快照漂移校验由宿主执行，本报告不声称已自行完成该校验。"
+  },
+  "runId": "3af2c992-7f55-455a-b1af-e5725ff0dc0b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/local.js",
+      "sha256": "b0c94fdb5812b198ce99d03226f40c261a375ac4d635fca814a685d17ef0e8f2"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "[Evidence Gap] 用户提供了实库出现 relationship(fts5,graph)、rrf(fts5,vector) 及用户库 INDEX_MISSING 回退的结论，但未附原始查询输入、输出和运行版本。本轮仅独立核对支持这些行为的源码路径，未复现实库结果；这不阻塞本轮限定的只读源码检查。"
+  ],
+  "previous": [],
+  "checks": "第三阶段位于候选生成后、二次复核前，并使用标准混合检索。 (bin/memory/formation/worker.js:74；bin/memory/formation/recheck.js:34；bin/memory/core.js:305): 实际路径为 extractor → proposals → recheck.retrieve → reviewer → reconcile → proposals → stage。recheck 调用标准 runMemory('retrieve')，显式设置 search:'hybrid'、includeUser:false，并携带候选所属 scope。反例检查：agent.js:61 的 FTS5 设置属于首次提取的工具路径；第三阶段独立调用标准混合检索，不受该设置影响。\n混合检索结合 FTS5、向量及知识图谱，为 Memory Agent 提供相关信息。 (bin/memory/retrieval.js:256；bin/memory/retrieval.js:328；bin/memory/core.js:328；bin/memory/graph-search.js:187): 标准 search 将词法结果与向量结果进行 RRF 融合；core.finish 随后调用 searchGraph，加入关系全文匹配、关系向量和最多两跳图遍历结果，再统一排序和预算裁剪。recheck 保留 channels、reason 及关系上下文传给 reviewer。反例检查：关系向量不可用时会降级并标记 fallback，仍保留可用的关系全文与图遍历结果；源码未保证每次查询都命中全部通道。\n用户库缺失向量索引时回退 FTS5。 (bin/memory/providers/local.js:146；bin/memory/retrieval.js:328；bin/memory/retrieval.js:366): nearestMany 按已授权记录的 scope 分组；存在记录但索引文件缺失时抛出 INDEX_MISSING。search 捕获该错误，返回 lexical() 结果并保留错误码；pack 将 search 标记为 fts5、fallback 标记为 INDEX_MISSING。反例检查：没有任何可检索记录时直接返回空向量结果，不会虚报索引缺失。\n由 Memory Agent 决定候选处置，同时保护修改目标。 (bin/memory/formation/agent.js:79；bin/memory/formation/recheck.js:91；bin/memory/knowledge.js:129；bin/memory/core.js:209): 复核使用独立会话，禁用工具，并仅接收 reviews。reconcile 要求每个候选按顺序返回合法决定；拒绝将图边、截断结果、没有整数修订号的结果作为修改目标，也禁止已有目标或关系候选重新选目标。显式目标另行按 scope、active 状态和 expectedRevision 检查；最终写入再次校验修订号。反例检查：模型选择越界 match 或过期目标会失败，无法直接消费为写入权限。\n检索和写入保持候选范围，复核不扩大自动写入权限。 (bin/memory/formation/recheck.js:40；bin/memory/projects.js:resolveScope；bin/memory/formation/decisions.js:13；bin/memory/formation/decisions.js:108): 检索关闭 includeUser，并再次过滤结果的 scope.kind/projectId；目标读取同样使用候选范围。apply 校验写入范围与 proposal 一致，项目 ID 必须匹配当前项目。自动写入限于既定 create/reinforce 条件；revise、supersede 和需要审批的关系变更仍受批准状态约束。反例检查：Memory Agent 返回 revise 不会使该变更自动获得批准。\n停用、失败、重试和恢复路径不得绕过新批次复核或留下部分关系写入。 (bin/memory/formation/queue.js:active/toggle；bin/memory/formation/worker.js:22；bin/memory/formation/worker.js:103；bin/memory/formation/worker.js:128；bin/memory/formation/decisions.js:101；bin/memory/graph.js:387；bin/memory/store.js:transaction): 停用更换 epoch 并暂停任务；stage 和 apply 前通过事务内 active/owner 检查消费有效租约。检索或复核异常进入重试/失败路径，不进入 stage；新批次写入必须具有 review.version=1。已暂存任务恢复时复用原提案和幂等键，符合代码明确保留既有批次行为的约束。关系提交通过 beforeCommit 在知识事务提交前执行，异常回滚；批准后的索引失败不撤销已提交回执。反例检查：复核期间停用后，即使模型返回结果，旧 epoch 也无法暂存或写入。\n只读审查完整指定内容，并依赖宿主进行快照校验。 (pi/lib/subagent-roles.ts:22；pi/lib/subagent-roles.ts:64；review.files 指定的三个文件及用户列出的其余六个文件): 已从开头读取全部九个指定文件并顺序读取续页，另读取获准的直接依赖，检查 core.js、worker.js、recheck.js 的工作区差异。reviewScope 调用 verifyReview，check 核对必读文件观察哈希并验证额外访问。未运行测试、实库查询或修改操作；未自行实现哈希校验。",
+  "authorEvidence": "作者侧证据仅为用户消息中的实库观察摘要和宿主快照校验说明。源码路径与该摘要相符，但摘要缺少原始运行记录，未将其视为本轮独立执行结果。ledger.entries 为空，nextFinding 为 1，无既有 TR-ID。",
+  "limits": "本轮为独立只读源码审查，针对所供快照的第三阶段混合检索、复核目标安全及直接相关失败恢复路径；未发现有可行触发路径和可观察后果的阻断缺陷。未运行测试或实库查询。读取范围包含九个指定文件，以及获准的 projects.js、providers/local.js、formation/queue.js、graph.js、store.js。最终快照漂移校验由宿主执行，本报告不声称已自行完成该校验。"
+}

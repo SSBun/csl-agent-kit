@@ -26,6 +26,7 @@ async function main(){
     },100);
     const started=performance.now();
     await worker.processOne({db,p,epoch,owner,host:{agentDir:root},signal:new AbortController().signal,
+      reviewer:require('./fixture-review'),
       extractor:async()=>({reason:'Sample',candidates:[{duration:'durable',scope:'project',entry:'a1',quote,reason:'Avoid repeated work',event:'completion',assessment:{reusable:true,durable:true,useful:true,verified:true},candidate:{content:quote,metadata:{kind:'experience'}}}]})});
     const elapsedMs=Math.round(performance.now()-started);
     const answer=op('retrieve',{query:'aggregation',includeUser:false});

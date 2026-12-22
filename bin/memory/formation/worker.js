@@ -4,6 +4,7 @@ const {setTimeout: delay} = require('node:timers/promises');
 const {atomic,state,active,fail,hash,project,open} = require('./queue.js');
 const {extract,modelConfig} = require('./agent.js');
 const {checkWorkspace,proposals,stage,apply} = require('./decisions.js');
+const recheck = require('./recheck');
 
 const {traceAttempt,recordRecovery} = require('./diagnostics.js');
 const LEASE = 30000;
@@ -26,7 +27,7 @@ function owned(db,epoch,owner,fn) {
   });
 }
 function code(e) { return /^[A-Z][A-Z_0-9]{1,64}$/.test(e?.code) ? e.code : 'FORMATION_FAILED'; }
-async function processOne({db,p,epoch,owner,host,signal,extractor=extract}) {
+async function processOne({db,p,epoch,owner,host,signal,extractor=extract,reviewer=extract}) {
   const lock = fn=>owned(db,epoch,owner,fn);
   const job = lock(()=>{
     const next = db.prepare("SELECT * FROM jobs WHERE state='pending' ORDER BY rowid LIMIT 1").get();
@@ -65,18 +66,49 @@ async function processOne({db,p,epoch,owner,host,signal,extractor=extract}) {
       lock(()=>db.prepare('UPDATE jobs SET model=? WHERE id=?').run(name,job.id));
       job.model=name;
       const deadline = AbortSignal.any([signal,AbortSignal.timeout(300000)]);
-      const output = await new Promise((resolve,reject)=>{
+      const {output,changes} = await new Promise((resolve,reject)=>{
         const timeout=()=>reject(Object.assign(Error('Extraction stopped'),{code:'EXTRACTION_STOPPED'}));
         deadline.addEventListener('abort',timeout,{once:true});
-        Promise.resolve().then(()=>extractor({p,host,model,entries,signal:deadline,onPhase:trace.mark}))
-          .then(resolve,reject).finally(()=>deadline.removeEventListener('abort',timeout));
+        const config = {p,host,model,signal:deadline,onPhase:trace.mark};
+        Promise.resolve().then(async ()=>{
+          const draft = await extractor({...config,entries});
+          deadline.throwIfAborted();
+          trace.mark('candidates',{count:Array.isArray(draft?.candidates)?draft.candidates.length:null});
+          const initial = proposals(p,job,entries,draft,trace);
+          trace.clear();
+          trace.mark('retrieve');
+          const reviews = await recheck.retrieve(p,draft,initial,deadline);
+          deadline.throwIfAborted();
+          for (const {index,search,fallback,matches} of reviews) {
+            trace.mark('retrieved',{index,search,fallback,count:matches.length});
+          }
+          if (!reviews.length) return {output:draft,changes:initial};
+          trace.mark('recheck',{count:reviews.length});
+          deadline.throwIfAborted();
+          lock(()=>checkWorkspace(p));
+          const response = await reviewer({...config,reviews});
+          deadline.throwIfAborted();
+          const {output,skipped} = recheck.reconcile(draft,reviews,response);
+          const changes = proposals(p,job,entries,output,trace).map((change,index)=>{
+            if (skipped.has(index)) return recheck.skipChange(change);
+            if (output.candidates[index]===draft.candidates[index] && change.id!==initial[index].id) {
+              fail('REVISION_CONFLICT','Proposal changed during memory review');
+            }
+            return recheck.reviewedChange(change,response.decisions.find(d=>d.index===index));
+          });
+          return {output,changes};
+        }).then(resolve,reject).finally(()=>deadline.removeEventListener('abort',timeout));
       });
       deadline.throwIfAborted();
       lock(()=>{
-        trace.mark('candidates',{count:Array.isArray(output?.candidates)?output.candidates.length:null});
-        const changes=proposals(p,job,entries,output,trace);
+        checkWorkspace(p);
         trace.clear();
         trace.mark('stage',{states:changes.map(change=>change.state)});
+        // Only new batches pass here. Existing staged jobs retain their original
+        // proposal IDs for approval and idempotent receipt recovery.
+        if (changes.some(c=>c.proposal.write && c.proposal.review?.version!==1)) {
+          fail('INVALID_RESPONSE','Unreviewed memory write');
+        }
         stage(db,job,output,changes);
       });
     } else trace.mark('resume_staged');

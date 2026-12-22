@@ -70,27 +70,32 @@ function options(sdk, runtime, model, p, agentDir, onToolFailure, contract=contr
     settingsManager:sdk.SettingsManager.inMemory({compaction:{enabled:false},retry:{enabled:false}})};
 }
 
-async function extract({p,host,model,entries,signal,onUsage,onContract,onResponse,onPhase}) {
+async function extract({p,host,model,entries,signal,onUsage,onContract,onResponse,onPhase,reviews}) {
   const sdk = await import(pathToFileURL(host.sdkEntry).href);
   if (sdk.VERSION !== host.version || !sdk.ModelRuntime || !sdk.createExtensionRuntime) fail('SDK_MISMATCH','Incompatible Pi SDK');
   const runtime = await sdk.ModelRuntime.create({authPath:path.join(host.agentDir,'auth.json'),modelsPath:path.join(host.agentDir,'models.json'),allowModelNetwork:false,signal});
   const actual = runtime.getModel(model.provider,model.id);
   if (runtime.getError() || !actual) fail('MODEL_NOT_FOUND','Configured model is unavailable');
   let failed = false;
-  const contract=contractFor(p);
+  const contract=reviews ? require('./recheck').contract : contractFor(p);
   const config = options(sdk,runtime,actual,p,host.agentDir,()=>{ failed=true; },contract);
+  if (reviews) {
+    config.tools = [];
+    config.customTools = [];
+    config.resourceLoader.getSystemPrompt = ()=>contract.prompt;
+  }
   const {session,modelFallbackMessage} = await sdk.createAgentSession(config);
   const abort = ()=>{ void session.abort().catch(()=>{}); };
   try {
     signal.throwIfAborted();
     if (modelFallbackMessage || session.model?.id!==model.id || session.model?.provider!==model.provider) fail('MODEL_MISMATCH','Refusing model fallback');
     const names = session.getActiveToolNames();
-    if (names.length!==2 || config.tools.some(name=>!names.includes(name)) || session.sessionFile) fail('ISOLATION_FAILED','Unexpected tools or persistent session');
+    if (names.length!==config.tools.length || config.tools.some(name=>!names.includes(name)) || session.sessionFile) fail('ISOLATION_FAILED','Unexpected tools or persistent session');
     signal.addEventListener('abort',abort,{once:true});
     session.subscribe(e=>{ if (e.type==='tool_execution_end' && e.isError) failed=true; });
     contract?.attach(session.agent,actual.api,onContract);
     onPhase?.('prompt');
-    await session.prompt(JSON.stringify({entries}));
+    await session.prompt(JSON.stringify(reviews ? {reviews} : {entries}));
     signal.throwIfAborted();
     if (onUsage) onUsage(session.messages.filter(m=>m.role==='assistant').map(m=>m.usage));
     const last = session.messages.at(-1);

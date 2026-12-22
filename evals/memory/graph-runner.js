@@ -48,6 +48,7 @@ async function project(root, work) {
         owner,
         host,
         signal: AbortSignal.timeout(120000),
+        reviewer: extractor ? require('./fixture-review') : agent.extract,
         extractor:
           extractor ||
           ((args) =>

@@ -85,6 +85,7 @@ async function main() {
             path.join(os.homedir(), '.pi/agent'),
         },
         signal: AbortSignal.timeout(5000),
+        reviewer: require('./fixture-review'),
         extractor: async () => normalize(raw),
       });
       const { error } = env.db.prepare('SELECT error FROM jobs').get();

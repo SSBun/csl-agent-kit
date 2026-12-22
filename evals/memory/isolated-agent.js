@@ -33,6 +33,14 @@ const answer={reason:'Reusable findings',candidates:[
 const entry=(id,role,text)=>({type:'message',id,message:{role,stopReason:'stop',content:[{type:'thinking',thinking:'HIDDEN_CHAIN'},{type:'text',text}]}});
 const history=[entry('old','user','OLD_HISTORY')];
 const turn=[entry('u1','user','I prefer short reports.'),entry('t1','toolResult','TOOL_CONTENT'),entry('a1','assistant','Bound candidates before aggregation.')];
+const wireAnswer={...answer,version:'formation_v3',candidates:answer.candidates.map(c=>({
+  ...c,supporting:[],target:null,facts:[],
+  assessment:{...c.assessment,costlyToRecover:true,transient:false,sensitive:false},
+  candidate:{...c.candidate,applicability:null,metadata:{...c.candidate.metadata,summary:c.candidate.content,subject:null,key:null,value:null,appliesTo:null}}
+}))};
+// Direct preferences auto-save. Exercise approval with a user-scoped decision.
+wireAnswer.candidates[1].event='decision';
+wireAnswer.candidates[1].candidate.metadata.kind='decision';
 const requests=[];
 let release;
 const blocked=new Promise(resolve=>{release=resolve;});
@@ -41,7 +49,8 @@ const server=http.createServer(async(req,res)=>{
   requests.push(JSON.parse(body));
   await blocked;
   res.writeHead(200,{'Content-Type':'text/event-stream'});
-  const chunks=requests.length===1 ? [[{role:'assistant',tool_calls:[{index:0,id:'call_fixture',type:'function',function:{name:'memory_list',arguments:JSON.stringify({query:'aggregation'})}}]},null],[{},'tool_calls']] : [[{role:'assistant',content:JSON.stringify(answer)},null],[{},'stop']];
+  const reply=requests.length===3 ? require('./fixture-review')({reviews:[{index:0},{index:1}]}) : wireAnswer;
+  const chunks=requests.length===1 ? [[{role:'assistant',tool_calls:[{index:0,id:'call_fixture',type:'function',function:{name:'memory_list',arguments:JSON.stringify({query:'aggregation'})}}]},null],[{},'tool_calls']] : [[{role:'assistant',content:JSON.stringify(reply)},null],[{},'stop']];
   for(const [delta,finish_reason] of chunks) {
     res.write(`data: ${JSON.stringify({id:'sample',model:'fixture',object:'chat.completion.chunk',created:1,choices:[{index:0,delta,finish_reason}]})}\n\n`);
   }
@@ -76,7 +85,7 @@ async function recovery(db,p,epoch,host,recorded) {
   const owner='restart';
   assert.equal(worker.claim(db,epoch,owner),true);
   assert.equal(worker.claim(db,epoch,'rival'),false);
-  const next=extractor=>worker.processOne({db,p,epoch,owner,host,signal:new AbortController().signal,extractor});
+  const next=extractor=>worker.processOne({db,p,epoch,owner,host,signal:new AbortController().signal,extractor,reviewer:require('./fixture-review')});
   await next(()=>{throw Error('unexpected extraction');});
   assert.deepEqual(JSON.parse(db.prepare("SELECT result FROM changes WHERE state='applied' AND json_extract(proposal,'$.scope.kind')='project'").get().result),recorded);
   await next(()=>{throw Object.assign(Error(),{code:'MODEL_FAILED'});});
@@ -93,7 +102,7 @@ async function recovery(db,p,epoch,host,recorded) {
   const refuse=[entry('decline','user','I prefer concise format.')];
   q.baseline(db,epoch,'review',[]);
   q.capture(db,epoch,'review',session,refuse);
-  await next(()=>({reason:'Potential preference',candidates:[{...answer.candidates[1],entry:'decline',quote:'concise format',candidate:{content:'Use concise format.',metadata:{kind:'preference'}}}]}));
+  await next(()=>({reason:'Potential preference',candidates:[{...answer.candidates[1],entry:'decline',quote:'concise format',event:'decision',candidate:{content:'Use concise format.',metadata:{kind:'decision'}}}]}));
   const change=command('agent','status').review.find(c=>c.state==='waiting');
   assert.equal(command('agent','reject',change.id).state,'rejected');
   assert.equal(command('retrieve','--query','concise','--scope','user').items.length,0);
@@ -119,6 +128,7 @@ async function run() {
     const {proposals}=require('../../bin/memory/formation/decisions');
     const evaluate=candidates=>proposals(p,{id:'mixed',session:'validation'},[q.visible(turn[0]),q.visible(turn[2])],{reason:'Check independent decisions',candidates});
     const [fact,preference]=answer.candidates;
+    assert.equal(evaluate([preference])[0].state,'ready');
     const cited={...fact,supporting:[{entry:'u1',quote:'short reports'}]};
     const mixed=evaluate([{...fact,duration:'temporary'},cited,{...preference,duration:'unresolved'},{...fact,duration:undefined},{...fact,assessment:{...assessment,durable:false}}]);
     assert.deepEqual(mixed.map(x=>x.state),['skipped','ready','skipped','skipped','skipped']);
@@ -161,7 +171,8 @@ async function run() {
     command('agent','approve',waiting.id);
     assert.equal(command('retrieve','--query','reports','--scope','user').items.length,1);
     const recorded=audit.changes.find(c=>c.state==='applied').result;
-    assert.equal(requests.length,2);
+    assert.equal(requests.length,3);
+    assert.equal(requests[2].tools?.length ?? 0,0);
     assert.ok(requests[1].messages.some(message=>message.role==='tool' && JSON.stringify(message).includes('items')));
     db.exec("UPDATE service SET owner='fixture-fence',heartbeat=0");
     await wait(1250);

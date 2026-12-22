@@ -95,12 +95,12 @@ const schema = obj({
 const prompt = `
 Use formation_v3 only. Include every field. Use sourceType and targetType only for explicit literal object classes from the sentence, never roles, to distinguish namesakes. Otherwise set them to null. Only propose replace for a default database or model with explicit environment. Use null for unknown values, [] for empty arrays. Use true or false only for known qualifiers. All three identity strings or all null. Keep exact component names distinct from their parent. For each explicit durable directed project relationship, use the full verbatim statement for candidate.content and quote, and a verbatim complete sentence containing both literal endpoint names for fact. Preserve reasons and exceptions. No facts on user memories or saved-record edits. If evidence or endpoints are unclear, keep supported knowledge without a relationship. Never infer from negation, assistant guesses, withdrawals or temporary requests.
 Use a truthful built-in predicate first. Express sourceRole and targetRole on their respective endpoints, plus purpose, environment, condition, default, optional, version, instrument or language. For a default database use USES with targetRole database and default true. customPredicate MUST be null whenever this captures the essential relationship. Only if essential action semantics would be lost or distorted, add an UPPER_SNAKE_CASE verb implying the base predicate, using ASSOCIATED_WITH if needed. Do not encode qualifier values or names in verbs. Use unknown and null dates absent explicit time. Copy exact ISO instants including timezone for explicit dates, use uncertain for imprecise times. For an explicit switch submit a new decision, target null, replace with the verified numeric edge id from memory_list, retaining both old and new targets and effective timestamp in the quote. Otherwise replace is null. Never guess an id.`;
-function attach(agent, api, observe) {
+function attach(agent, api, observe, name = 'formation_v3', responseSchema = schema) {
   const prior = agent.onPayload;
   if (!['openai-responses', 'openai-completions'].includes(api)) return 'local';
   agent.onPayload = async (payload, model) => {
     const body = (await prior?.call(agent, payload, model)) ?? payload;
-    const format = { name: 'formation_v3', strict: true, schema };
+    const format = { name, strict: true, schema: responseSchema };
     const result =
       api === 'openai-responses'
         ? {

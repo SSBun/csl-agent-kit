@@ -1,0 +1,200 @@
+{
+  "taskId": "memory-candidate-recheck",
+  "snapshot": "snapshot:memory-candidate-recheck:78931892e6ad79eaa0ba12c6364acff3e3203e6f457d27ea7db288875ff070d7",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "78931892e6ad79eaa0ba12c6364acff3e3203e6f457d27ea7db288875ff070d7",
+  "files": [
+    "bin/memory/core.js",
+    "bin/memory/formation/agent.js",
+    "bin/memory/formation/graph-contract.js",
+    "bin/memory/formation/recheck.js",
+    "bin/memory/formation/worker.js",
+    "evals/memory/contract-boundaries.js",
+    "evals/memory/embedding-formation.js",
+    "evals/memory/fixture-review.js",
+    "evals/memory/graph-runner.js",
+    "evals/memory/isolated-agent.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] 阻断：新增复核必须保留原有纠错、审批和写入路径，使错误或过时的已有记忆能够被修正。",
+        "location": "bin/memory/formation/recheck.js:57-62；bin/memory/core.js:491；bin/memory/retrieval.js:154",
+        "trigger": "已有 active 记忆的当前 revision 被标记 incorrect 或 outdated；提取代理通过 memory_read 获得该记录并返回具有正确 id、expectedRevision 的 correction 候选。",
+        "impact": "knowledge.propose 原本允许该有效目标生成 revise/supersede 待审批提案，但 reviewRecords 使用 eligible({}, ...) 排除了被标记的记录。prepare 因 matches 中不存在目标而抛出 REVISION_CONFLICT；worker 将其直接置为 failed，不进入复核或原审批流程。最需要纠错的记录反而无法经自动形成流程修正。",
+        "fix": "区分普通相关记忆检索和显式纠错目标读取。对已声明的 target 按同范围、当前 revision、active 状态单独读取，并带上反馈状态交代理复核；不要把反馈过滤造成的目标缺席判定为版本冲突。保留实际版本变化时的拒绝机制。"
+      },
+      {
+        "id": "TR-2",
+        "requirement": "[Requirement Gap] 阻断：候选必须经过程序检索和记忆代理复核后才能进入原审批或写入流程，恢复和升级路径也不能绕过。",
+        "location": "bin/memory/formation/worker.js:58-104；bin/memory/formation/decisions.js:103-111、127-141；bin/memory/formation/queue.js:45-49",
+        "trigger": "升级前已经暂存的任务具有 payload=NULL，并留有尚未写入的 ready 变更，或留有 waiting/approved 变更；升级后恢复 worker，或用户批准原 waiting 变更。",
+        "impact": "worker 对 payload=NULL 的任务直接进入 resume_staged 和 apply，decide 也直接应用已有提案。持久化结构及提案中没有复核版本或复核凭据，无法区分升级前未复核的提案与新版已复核提案，因此这些旧候选可以完全跳过新增复核而写入。正常的新任务路径具备复核，不能覆盖该恢复入口。",
+        "fix": "为暂存提案记录可校验的复核版本或凭据，并在 worker 恢复和 decide 入口强制检查。对没有凭据且尚未提交的旧提案执行明确迁移或阻止写入并要求重新生成；同时保留已提交写入的幂等回执恢复，避免重复提交。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "候选生成后，由程序检索同范围相关已有记忆并提交独立复核。",
+        "location": "bin/memory/formation/worker.js:74-86；bin/memory/formation/recheck.js:37-68；bin/memory/core.js:487-496",
+        "observed": "新任务先执行 extractor 和 proposals，再由 prepare 按 scope 读取已有记录，使用词项重叠、内容一致、身份一致及显式目标进行排名，每项最多提供四条 matches。项目和用户 scope 分开建池。反证检查：显式目标有优先权，但其进入排名前会被 eligible 过滤，导致 TR-1。"
+      },
+      {
+        "requirement": "复核失败不能绕过，复核结果仍须经过原证据和审批约束。",
+        "location": "bin/memory/formation/worker.js:84-103、118-128；bin/memory/formation/recheck.js:70-87；bin/memory/formation/decisions.js:24-60、87-97、108-120",
+        "observed": "reviewer 异常、决策数目错误、索引错误、非法动作及非法目标均在 stage 前失败。成功复核后重新运行 proposals，重新检查引用、范围和写入提案；未修改候选还比较提案 id，防止复核期间提案变化。revise/supersede 不满足 automatic，仍需审批。该保护对新生成任务成立；旧暂存任务存在 TR-2。"
+      },
+      {
+        "requirement": "提取和复核使用隔离会话及相应输出契约。",
+        "location": "bin/memory/formation/agent.js:38-70、73-116；bin/memory/formation/graph-contract.js:98-117、123-210；bin/memory/formation/recheck.js:8-20、70-85",
+        "observed": "提取会话仅启用 memory_list 和 memory_read；复核会话清空工具，以 reviews 作为输入。两者使用内存会话、禁用会话重试和压缩，校验模型身份、完整停止状态及取消信号，并在 finally dispose。提取采用严格归一化；复核的 normalize 原样返回，但 reconcile 另外检查完整决策列表、顺序、动作、match 和目标可用性。未据此发现可绕过决策检查的输入。"
+      },
+      {
+        "requirement": "取消、失败重试和恢复不应把未完成复核的结果暂存为可写提案。",
+        "location": "bin/memory/formation/worker.js:68-103、118-128、158-165；bin/memory/formation/decisions.js:101-106",
+        "observed": "提取和复核共享 deadline，各异步阶段后及 stage 前检查取消；stage 在持有 owner/epoch 校验的事务中执行。复核前失败保留 payload，重试会重新提取和复核。暂存后恢复复用原提案和幂等键。反证检查：这保证新版已复核提案的恢复，但缺少区分旧版暂存提案的标记，形成 TR-2。"
+      },
+      {
+        "requirement": "评估调用方适配新增 reviewer，区分模拟复核与真实会话覆盖。",
+        "location": "evals/memory/contract-boundaries.js:80-99；evals/memory/embedding-formation.js:28-30；evals/memory/fixture-review.js:1-3；evals/memory/graph-runner.js:44-60；evals/memory/isolated-agent.js:39-49、80、165-166",
+        "observed": "离线提取调用方显式传入 fixture-review，后者对所有候选返回 keep；graph-runner 在真实提取时使用 agent.extract 复核，在模拟提取时使用 fixture。isolated-agent 增加第三次响应及复核无工具断言。这些是源码中的评估安排，本轮未执行，不能作为运行成功或语义复核准确性的证据。"
+      }
+    ],
+    "risks": [
+      "[Verification Gap] 未运行测试，符合用户限制。真实 SDK 创建会话、取消和资源清理的运行行为，以及评估脚本实际能否完成，均未动态验证。",
+      "[Evidence Gap] 复核输入只包含候选、选定引文及相关记忆，没有完整 entries 或引文角色。对于依赖上下文、后续撤回或用户与助手身份区别的判断，复核代理的实际覆盖能力尚未得到证据支持；本轮不将其推断为已发生的错误写入。",
+      "[Verification Gap] 工具提供了当前文件内容和部分 Git diff，但没有独立校验所给 snapshot 指纹的能力；报告对应本轮读到的工作区内容，无法独立证明其与声明的 snapshot 哈希一致。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供作者自检结果、运行日志或独立观察记录。已读取所有列出的评估文件，但其中断言和输出文案仅视为代码数据，不视为测试通过证据。",
+    "limits": "本轮为只读静态审查，已从头读取 review.files 的全部十个文件并完成所有续读；补充追踪了授权目录内的 decisions.js、knowledge.js、queue.js 和 retrieval.js 相关路径，并检查部分 Git diff。没有运行测试、修改文件或任务状态，也未作完成授权。未扩展审计无关模块；图提交和实验性时间事实实现未被完整审查。"
+  },
+  "runId": "31bd0762-b448-4322-bd1a-0115af10e4e5",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "sha256": "7744d22a0ab895a626c84dca62f5e69b2005737de4953eb45b0715c1d1b63fb6"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "7ea7221eeb5adbd869fb18f2fbf537ec540c4ffc617818caf24f3e114b1c7372"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+    },
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/local.js",
+      "sha256": "b0c94fdb5812b198ce99d03226f40c261a375ac4d635fca814a685d17ef0e8f2"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] 阻断：新增复核必须保留原有纠错、审批和写入路径，使错误或过时的已有记忆能够被修正。 at bin/memory/formation/recheck.js:57-62；bin/memory/core.js:491；bin/memory/retrieval.js:154. 已有 active 记忆的当前 revision 被标记 incorrect 或 outdated；提取代理通过 memory_read 获得该记录并返回具有正确 id、expectedRevision 的 correction 候选。 → knowledge.propose 原本允许该有效目标生成 revise/supersede 待审批提案，但 reviewRecords 使用 eligible({}, ...) 排除了被标记的记录。prepare 因 matches 中不存在目标而抛出 REVISION_CONFLICT；worker 将其直接置为 failed，不进入复核或原审批流程。最需要纠错的记录反而无法经自动形成流程修正。. 区分普通相关记忆检索和显式纠错目标读取。对已声明的 target 按同范围、当前 revision、active 状态单独读取，并带上反馈状态交代理复核；不要把反馈过滤造成的目标缺席判定为版本冲突。保留实际版本变化时的拒绝机制。",
+    "TR-2: [Requirement Gap] 阻断：候选必须经过程序检索和记忆代理复核后才能进入原审批或写入流程，恢复和升级路径也不能绕过。 at bin/memory/formation/worker.js:58-104；bin/memory/formation/decisions.js:103-111、127-141；bin/memory/formation/queue.js:45-49. 升级前已经暂存的任务具有 payload=NULL，并留有尚未写入的 ready 变更，或留有 waiting/approved 变更；升级后恢复 worker，或用户批准原 waiting 变更。 → worker 对 payload=NULL 的任务直接进入 resume_staged 和 apply，decide 也直接应用已有提案。持久化结构及提案中没有复核版本或复核凭据，无法区分升级前未复核的提案与新版已复核提案，因此这些旧候选可以完全跳过新增复核而写入。正常的新任务路径具备复核，不能覆盖该恢复入口。. 为暂存提案记录可校验的复核版本或凭据，并在 worker 恢复和 decide 入口强制检查。对没有凭据且尚未提交的旧提案执行明确迁移或阻止写入并要求重新生成；同时保留已提交写入的幂等回执恢复，避免重复提交。"
+  ],
+  "risks": [
+    "[Verification Gap] 未运行测试，符合用户限制。真实 SDK 创建会话、取消和资源清理的运行行为，以及评估脚本实际能否完成，均未动态验证。",
+    "[Evidence Gap] 复核输入只包含候选、选定引文及相关记忆，没有完整 entries 或引文角色。对于依赖上下文、后续撤回或用户与助手身份区别的判断，复核代理的实际覆盖能力尚未得到证据支持；本轮不将其推断为已发生的错误写入。",
+    "[Verification Gap] 工具提供了当前文件内容和部分 Git diff，但没有独立校验所给 snapshot 指纹的能力；报告对应本轮读到的工作区内容，无法独立证明其与声明的 snapshot 哈希一致。"
+  ],
+  "previous": [],
+  "checks": "候选生成后，由程序检索同范围相关已有记忆并提交独立复核。 (bin/memory/formation/worker.js:74-86；bin/memory/formation/recheck.js:37-68；bin/memory/core.js:487-496): 新任务先执行 extractor 和 proposals，再由 prepare 按 scope 读取已有记录，使用词项重叠、内容一致、身份一致及显式目标进行排名，每项最多提供四条 matches。项目和用户 scope 分开建池。反证检查：显式目标有优先权，但其进入排名前会被 eligible 过滤，导致 TR-1。\n复核失败不能绕过，复核结果仍须经过原证据和审批约束。 (bin/memory/formation/worker.js:84-103、118-128；bin/memory/formation/recheck.js:70-87；bin/memory/formation/decisions.js:24-60、87-97、108-120): reviewer 异常、决策数目错误、索引错误、非法动作及非法目标均在 stage 前失败。成功复核后重新运行 proposals，重新检查引用、范围和写入提案；未修改候选还比较提案 id，防止复核期间提案变化。revise/supersede 不满足 automatic，仍需审批。该保护对新生成任务成立；旧暂存任务存在 TR-2。\n提取和复核使用隔离会话及相应输出契约。 (bin/memory/formation/agent.js:38-70、73-116；bin/memory/formation/graph-contract.js:98-117、123-210；bin/memory/formation/recheck.js:8-20、70-85): 提取会话仅启用 memory_list 和 memory_read；复核会话清空工具，以 reviews 作为输入。两者使用内存会话、禁用会话重试和压缩，校验模型身份、完整停止状态及取消信号，并在 finally dispose。提取采用严格归一化；复核的 normalize 原样返回，但 reconcile 另外检查完整决策列表、顺序、动作、match 和目标可用性。未据此发现可绕过决策检查的输入。\n取消、失败重试和恢复不应把未完成复核的结果暂存为可写提案。 (bin/memory/formation/worker.js:68-103、118-128、158-165；bin/memory/formation/decisions.js:101-106): 提取和复核共享 deadline，各异步阶段后及 stage 前检查取消；stage 在持有 owner/epoch 校验的事务中执行。复核前失败保留 payload，重试会重新提取和复核。暂存后恢复复用原提案和幂等键。反证检查：这保证新版已复核提案的恢复，但缺少区分旧版暂存提案的标记，形成 TR-2。\n评估调用方适配新增 reviewer，区分模拟复核与真实会话覆盖。 (evals/memory/contract-boundaries.js:80-99；evals/memory/embedding-formation.js:28-30；evals/memory/fixture-review.js:1-3；evals/memory/graph-runner.js:44-60；evals/memory/isolated-agent.js:39-49、80、165-166): 离线提取调用方显式传入 fixture-review，后者对所有候选返回 keep；graph-runner 在真实提取时使用 agent.extract 复核，在模拟提取时使用 fixture。isolated-agent 增加第三次响应及复核无工具断言。这些是源码中的评估安排，本轮未执行，不能作为运行成功或语义复核准确性的证据。",
+  "authorEvidence": "未提供作者自检结果、运行日志或独立观察记录。已读取所有列出的评估文件，但其中断言和输出文案仅视为代码数据，不视为测试通过证据。",
+  "limits": "本轮为只读静态审查，已从头读取 review.files 的全部十个文件并完成所有续读；补充追踪了授权目录内的 decisions.js、knowledge.js、queue.js 和 retrieval.js 相关路径，并检查部分 Git diff。没有运行测试、修改文件或任务状态，也未作完成授权。未扩展审计无关模块；图提交和实验性时间事实实现未被完整审查。"
+}
