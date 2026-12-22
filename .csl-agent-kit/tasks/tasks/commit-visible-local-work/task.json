@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "commit-visible-local-work",
+  "title": "按功能提交仓库全部本地改动",
+  "version": 11,
+  "updatedAt": "2026-12-22T11:07:15.340Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T11:03:38.235Z",
+  "scope": "全部 Git 可见工作，排除密钥和被忽略文件，不推送",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对提交内容并确认工作区及暂存区最终状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inventory",
+      "description": "逐文件检查敏感信息和提交分组"
+    },
+    {
+      "id": "commit",
+      "description": "按组提交和核对 Git 树"
+    }
+  ],
+  "startedAt": "2026-12-22T11:03:38.402Z",
+  "states": {
+    "inventory": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:03:58.505Z",
+      "result": "2170 项原始路径，暂存区为空。检查权限凭据特征和缩略图，七组预览覆盖全部路径，源码语法检查及技能门禁无失败。",
+      "finishedAt": "2026-12-22T11:06:50.640Z"
+    },
+    "commit": {
+      "status": "completed",
+      "startedAt": "2026-12-22T11:06:50.881Z",
+      "result": "fc004ce、e2820e6、2c22c00、8f7ac14、98ca698、221bbba、bff5b5d 七组提交与各自预览逐字节一致。",
+      "finishedAt": "2026-12-22T11:07:14.502Z"
+    }
+  },
+  "results": {
+    "t1": "对照 2dfb0f0 核对 2170 项原始清单和 SHA-256 均一致。工作区和索引无差异，仅余本次操作记录待随核验归档。"
+  },
+  "childVersions": {},
+  "summary": "按七个关注点提交所有原始改动，未推送。保留历史证据原有空白。技能检查有三项上下文预算警告。未执行测试，旧 Reviewer 审批评测仍需另行核对。",
+  "required": false,
+  "review": {
+    "reason": "仅本地分组提交，未修改工作文件、发布或改写历史。变更可追溯，逐组比较了提交树和精确补丁，工作文件摘要一致。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "877a3aaec54eb5ce9edf844d054820e554a91ba3a398fe6a70aa44583cf9c66b",
+    "snapshot": "snapshot:commit-visible-local-work:877a3aaec54eb5ce9edf844d054820e554a91ba3a398fe6a70aa44583cf9c66b"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "七组提交树和父提交均核对，原始路径差集为空，git diff 与 git diff --cached 均为空。",
+    "at": "2026-12-22T11:07:15.184Z"
+  },
+  "completedAt": "2026-12-22T11:07:15.340Z"
+}
