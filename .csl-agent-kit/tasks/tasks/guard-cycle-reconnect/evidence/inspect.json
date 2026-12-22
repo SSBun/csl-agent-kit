@@ -1,0 +1,55 @@
+{
+  "source": "现场只读 inspect，移除内容与凭据，按原始 JSON 的 UTF-8 字节数计量。修改后的 attach 使用同一份数据离线调用。",
+  "snapshotBytes": 71675,
+  "eventSizes": [
+    3464,
+    3819,
+    5177,
+    5454,
+    6791,
+    7071,
+    8179,
+    8353,
+    8200,
+    8287
+  ],
+  "seq": 10,
+  "withReplayBytes": 136504,
+  "limit": 131072,
+  "afterBytes": 71820,
+  "status": "need_attention",
+  "goalMode": "single",
+  "events": [
+    "Guard started evaluating the goal.",
+    "The worker reported a batch result for a single goal. Guard will reassess.",
+    "Guard started evaluating the goal.",
+    "The worker reported a batch result for a single goal. Guard will reassess.",
+    "Guard started evaluating the goal.",
+    "The worker reported a batch result for a single goal. Guard will reassess.",
+    "Guard started evaluating the goal.",
+    "The worker reported a batch result for a single goal. Guard will reassess.",
+    "Guard started evaluating the goal.",
+    "The worker reported a batch result for a single goal. Guard will reassess.",
+    "Guard started evaluating the goal.",
+    "Supervision blocked. The cited excerpt is missing from the current target history."
+  ],
+  "wake": null,
+  "deliveries": [
+    [
+      "settled",
+      1
+    ],
+    [
+      "settled",
+      2
+    ],
+    [
+      "settled",
+      3
+    ],
+    [
+      "settled",
+      4
+    ]
+  ]
+}

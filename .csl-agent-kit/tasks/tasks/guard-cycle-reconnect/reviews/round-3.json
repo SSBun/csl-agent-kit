@@ -1,0 +1,124 @@
+{
+  "taskId": "guard-cycle-reconnect",
+  "snapshot": "snapshot:guard-cycle-reconnect:0916e18f839d542b21fe8880b9b142040f835fb9ac34e805e4e5aaf714b4ca11",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "0916e18f839d542b21fe8880b9b142040f835fb9ac34e805e4e5aaf714b4ca11",
+  "files": [
+    "bin/guards/client.js",
+    "bin/guards/daemon.js",
+    "bin/guards/runtime.js",
+    "pi/lib/guard-chat.ts",
+    "pi/lib/guard-cycles.ts",
+    "pi/lib/guard-overlay.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Valid individual newline-delimited IPC frames must not cause reconnects when delivered together.",
+        "location": "bin/guards/runtime.js:129-145",
+        "observed": "The receiver checks the first newline offset, consumes that frame, and repeats before checking the remaining partial frame. The prior counterexample of a valid 125 KiB response followed by a valid 8 KiB event therefore no longer trips an aggregate limit. Sender and receiver agree that the 128 KiB limit includes the newline: an offset of MAX_FRAME-1 is accepted, while an offset of MAX_FRAME is rejected. An unterminated buffer reaching MAX_FRAME is rejected because adding its required newline would exceed the wire limit."
+      },
+      {
+        "requirement": "Attach responses must avoid duplicated replay causing oversized responses and repeated reconnects.",
+        "location": "bin/guards/client.js:333-360; bin/guards/daemon.js:81-90; bin/guards/daemon.js:522-536",
+        "observed": "History viewers request an out-of-range cursor, making the daemon return a snapshot without replay events. The daemon trims snapshot events and then history to reserve envelope space, and independently drops replay events when the attach response exceeds its budget. Authoritative snapshot fields are retained. Counterevidence: if those authoritative fields alone exceed the budget, snapshot creation explicitly fails; these guards do not promise support for arbitrarily large authoritative state."
+      },
+      {
+        "requirement": "Connection recovery must avoid replaying input and discard stale connection results.",
+        "location": "bin/guards/client.js:91-99; bin/guards/client.js:194-224; bin/guards/client.js:312-387; pi/lib/guard-chat.ts:173-247",
+        "observed": "Disconnect schedules another attach without submitting chat. Stream checks reject old connection callbacks and attach results, and the overlay additionally checks its connection identity. Detach aborts interpretation, clears reconnect and ping timers, and closes peers. Generation changes outside a confirmed restart terminate automatic attachment and require reopening."
+      },
+      {
+        "requirement": "Retained automatic deliveries must appear as separate execution blocks with state, timing and available results.",
+        "location": "pi/lib/guard-cycles.ts:14-52; pi/lib/guard-chat.ts:250-256; pi/lib/guard-chat.ts:584-587; pi/lib/guard-overlay.ts:222-258; bin/guards/bridge.js:538-547",
+        "observed": "Metadata updates load the local retained ledger, filter automatic deliveries for the Guard and current supervision start, and pass them to the Execution tab. Each delivery renders a separate block with state, reason, timing, instruction or result, and an available unit report. Details expose additional instruction and report text. Ledger read failures produce an unavailable-history message. Settlement writes the result and settled timestamp consumed by these blocks. Counterevidence: this view intentionally excludes deliveries predating the current supervision start and cannot display records already pruned from the ledger."
+      },
+      {
+        "requirement": "The screenshot's need_attention state must be distinguished from transport reconnect failure.",
+        "location": "bin/guards/goal.js:37-40; bin/guards/core.js:158-163; bin/guards/core.js:201-204; bin/guards/core.js:8-14; pi/lib/guard-chat.ts:482-496",
+        "observed": "A batch-complete decision for a single goal schedules reassessment. A citation absent from supplied public history raises GOAL_EVIDENCE; the Core records that evaluation error as blocked, which maps to need_attention. The overlay separately prioritizes a connection notice when reconnecting. These paths support the supplied measurements' distinction between a supervision evidence blocker and an oversized attach response; they do not establish that the historical citation itself was valid."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 — resolved in the inspected source. Category: reconnect reliability. bin/guards/runtime.js:139-145 now validates each newline-delimited frame individually and bounds the remaining unterminated frame. The previously documented coalesced-response/event trigger no longer causes rejection."
+    ],
+    "authorEvidence": "Examined .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json separately from source checks. It reports a 71,675-byte snapshot, a 136,504-byte response with replay against a 131,072-byte limit, and a 71,820-byte response after the attach change. It also records four settled deliveries and the missing-excerpt blocker. These are inherited sanitized measurements; no measurement or offline invocation was rerun.",
+    "limits": "Read-only source review of all eight supplied files from beginning to end, with scoped Git diffs and relevant bridge, Core and goal-evaluation callers inspected. Findings: none. No tests, live actions, file edits or task-state changes were performed. Snapshot identity verification belongs to the host, as instructed. Terminal rendering and socket behavior were assessed statically rather than exercised."
+  },
+  "runId": "ac572be5-9cf6-4595-8b33-50d2d4318916",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-plan-view.ts",
+      "sha256": "24af6e0737bc649fa7496ef8c25b10d9b1c8df4a0d6f27fd86ad7a5ded80119e"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json",
+      "sha256": "01a88cca2cafce29aa3fa3129fe555c099bce2827608274315ef5a40cff4f196"
+    },
+    {
+      "file": "bin/guards/bridge.js",
+      "sha256": "cb87fefefdf205ec9756a927fece5bc4b71dc6037b76dd7bbfa6136d40544f1f"
+    },
+    {
+      "file": "bin/guards/combined-dispatches.js",
+      "sha256": "ac37778b742d1b8648eecf609bd9a8fefddc953617b733c2b0901f8043b944b3"
+    },
+    {
+      "file": "bin/guards/combined-request.js",
+      "sha256": "62c1c29e16c7ca47da2f6fced870b1a21242f1f95014dd1d5e8e7dfec3e0f11a"
+    },
+    {
+      "file": "bin/guards/core.js",
+      "sha256": "b26cba727f2906944865d3996dd89570e3c6cdc7728db3de9e871853d5a31d5a"
+    },
+    {
+      "file": "bin/guards/deployment-client.js",
+      "sha256": "22e846a3d2a5e097f0dc93f1369fe998763eeed926b73a199923869a817e971d"
+    },
+    {
+      "file": "bin/guards/deployment.js",
+      "sha256": "1bbb23e4c0862cbf511aabdce5f2f7c05494b69fb24fa83dc09471a6447f128a"
+    },
+    {
+      "file": "bin/guards/goal.js",
+      "sha256": "6152ddf7b25cceea5005d1101debb42bdf6a55836ae18f007121c1df392c13e7"
+    },
+    {
+      "file": "bin/guards/intent.js",
+      "sha256": "7c8b1c9863600d3dec1b3f248154ffff9aa1120cf6c1663ecd0a4a9c4ba45e59"
+    },
+    {
+      "file": "bin/guards/lifecycle.js",
+      "sha256": "ec99150fe0e76d671c74f88ea354d50eabfb52301ac0263c1e91dd7ecc99e5df"
+    },
+    {
+      "file": "bin/guards/messages.js",
+      "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0"
+    },
+    {
+      "file": "bin/guards/model-settings.js",
+      "sha256": "cc839dacb4828e6efff7ba8cb6304dab6871b200b3274a602c41449dc896cd5a"
+    },
+    {
+      "file": "bin/guards/navigation.js",
+      "sha256": "e52a35170d6cf9025829d19129cb93e6571e787723732483e12bc847273486ac"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 — resolved in the inspected source. Category: reconnect reliability. bin/guards/runtime.js:139-145 now validates each newline-delimited frame individually and bounds the remaining unterminated frame. The previously documented coalesced-response/event trigger no longer causes rejection."
+  ],
+  "checks": "Valid individual newline-delimited IPC frames must not cause reconnects when delivered together. (bin/guards/runtime.js:129-145): The receiver checks the first newline offset, consumes that frame, and repeats before checking the remaining partial frame. The prior counterexample of a valid 125 KiB response followed by a valid 8 KiB event therefore no longer trips an aggregate limit. Sender and receiver agree that the 128 KiB limit includes the newline: an offset of MAX_FRAME-1 is accepted, while an offset of MAX_FRAME is rejected. An unterminated buffer reaching MAX_FRAME is rejected because adding its required newline would exceed the wire limit.\nAttach responses must avoid duplicated replay causing oversized responses and repeated reconnects. (bin/guards/client.js:333-360; bin/guards/daemon.js:81-90; bin/guards/daemon.js:522-536): History viewers request an out-of-range cursor, making the daemon return a snapshot without replay events. The daemon trims snapshot events and then history to reserve envelope space, and independently drops replay events when the attach response exceeds its budget. Authoritative snapshot fields are retained. Counterevidence: if those authoritative fields alone exceed the budget, snapshot creation explicitly fails; these guards do not promise support for arbitrarily large authoritative state.\nConnection recovery must avoid replaying input and discard stale connection results. (bin/guards/client.js:91-99; bin/guards/client.js:194-224; bin/guards/client.js:312-387; pi/lib/guard-chat.ts:173-247): Disconnect schedules another attach without submitting chat. Stream checks reject old connection callbacks and attach results, and the overlay additionally checks its connection identity. Detach aborts interpretation, clears reconnect and ping timers, and closes peers. Generation changes outside a confirmed restart terminate automatic attachment and require reopening.\nRetained automatic deliveries must appear as separate execution blocks with state, timing and available results. (pi/lib/guard-cycles.ts:14-52; pi/lib/guard-chat.ts:250-256; pi/lib/guard-chat.ts:584-587; pi/lib/guard-overlay.ts:222-258; bin/guards/bridge.js:538-547): Metadata updates load the local retained ledger, filter automatic deliveries for the Guard and current supervision start, and pass them to the Execution tab. Each delivery renders a separate block with state, reason, timing, instruction or result, and an available unit report. Details expose additional instruction and report text. Ledger read failures produce an unavailable-history message. Settlement writes the result and settled timestamp consumed by these blocks. Counterevidence: this view intentionally excludes deliveries predating the current supervision start and cannot display records already pruned from the ledger.\nThe screenshot's need_attention state must be distinguished from transport reconnect failure. (bin/guards/goal.js:37-40; bin/guards/core.js:158-163; bin/guards/core.js:201-204; bin/guards/core.js:8-14; pi/lib/guard-chat.ts:482-496): A batch-complete decision for a single goal schedules reassessment. A citation absent from supplied public history raises GOAL_EVIDENCE; the Core records that evaluation error as blocked, which maps to need_attention. The overlay separately prioritizes a connection notice when reconnecting. These paths support the supplied measurements' distinction between a supervision evidence blocker and an oversized attach response; they do not establish that the historical citation itself was valid.",
+  "authorEvidence": "Examined .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json separately from source checks. It reports a 71,675-byte snapshot, a 136,504-byte response with replay against a 131,072-byte limit, and a 71,820-byte response after the attach change. It also records four settled deliveries and the missing-excerpt blocker. These are inherited sanitized measurements; no measurement or offline invocation was rerun.",
+  "limits": "Read-only source review of all eight supplied files from beginning to end, with scoped Git diffs and relevant bridge, Core and goal-evaluation callers inspected. Findings: none. No tests, live actions, file edits or task-state changes were performed. Snapshot identity verification belongs to the host, as instructed. Terminal rendering and socket behavior were assessed statically rather than exercised."
+}

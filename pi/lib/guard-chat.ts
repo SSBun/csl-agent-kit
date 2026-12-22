@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { getSelectListTheme, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
 import { Editor, getKeybindings, type AutocompleteItem, type KeybindingsManager, type OverlayHandle, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
 
+import { guardCycles, type GuardCycles } from "./guard-cycles.ts";
 import type { GuardDisplay } from "./guard-state.ts";
 import { guardBadge, guardProgress, guardSignal, statusLine, type GuardSignal, type GuardCriterion } from "./guard-presentation.ts";
 import { guardOverlayOptions, GuardOverlay, type GuardOverlayContent } from "./guard-overlay.ts";
@@ -59,6 +60,7 @@ type Snapshot = {
 	batch?: string | null;
 	reportedUnits?: number | null;
 	execution?: {
+		startedAt?: number;
 		criteria?: GuardCriterion[]; sleeping?: boolean; wakeAt?: number | null; timerAt?: number | null;
 		retryReason?: string | null; detail?: string; events?: { id: string; at: number; message: string }[];
 	};
@@ -78,6 +80,7 @@ type ChatAttachment = { change(): void; close(): void; chooseModel(): Promise<vo
 export class GuardChatSession {
 	readonly activity = new Map<number, { at: number; text: string }>();
 	state: ViewerState = { ...idleState };
+	cycles?: GuardCycles;
 	metadata: Snapshot = {};
 	viewer?: Viewer;
 	draft = "";
@@ -246,6 +249,9 @@ export class GuardChatSession {
 
 	updateMetadata({ events, ...metadata }: Snapshot): void {
 		this.metadata = { ...this.metadata, ...metadata };
+		if (this.guardId && metadata.execution?.startedAt) {
+			this.cycles = guardCycles(this.targetId, this.guardId, metadata.execution.startedAt);
+		} else if ("execution" in metadata) this.cycles = undefined;
 		for (const event of events || []) this.recordActivity(event);
 		this.attachment?.change();
 	}
@@ -577,6 +583,7 @@ export class GuardChat {
 		const mode = this.viewer && !writable ? controller ? "Lifecycle controls available" : "Read-only" : "";
 		return {
 			name: line(metadata.name || "Guard", 100), ...heading, status: badge.label, signal: badge.color,
+			cycles: this.session.cycles,
 			progress: guardProgress(metadata.completionCriteria, metadata.execution?.criteria, metadata.reportedUnits),
 			goal: line(metadata.goal, 4000).trim(),
 			batch: metadata.batch ? line(metadata.batch, 160) : undefined,

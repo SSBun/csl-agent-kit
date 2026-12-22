@@ -1,0 +1,259 @@
+{
+  "schema": "task/v2",
+  "id": "guard-cycle-reconnect",
+  "title": "Guard 重连诊断和逐轮执行展示",
+  "version": 31,
+  "updatedAt": "2026-12-19T06:04:58.229Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T05:44:47.181Z",
+  "scope": "检查重连与监督停滞，完善执行面板",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明停滞原因并分块展示轮次"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "追踪恢复与轮次记录"
+    },
+    {
+      "id": "ui",
+      "description": "实现并检查执行显示和重连处理"
+    }
+  ],
+  "startedAt": "2026-12-19T05:44:52.322Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:58:26.041Z",
+      "result": "复核现场 inspect 数据，136504 字节超过上限，独立的证据阻断未安排唤醒",
+      "finishedAt": "2026-12-19T05:58:26.169Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-19T05:58:26.323Z",
+      "result": "重新检查改动及离线测量，响应71820字节，四轮均有摘要和详情",
+      "finishedAt": "2026-12-19T05:58:26.535Z"
+    }
+  },
+  "results": {
+    "t1": "现场 need_attention，单次目标批次复核后证据匹配失败。原响应至少136504字节，离线 attach 返回71820字节。四轮摘要与详情42/100列无超宽，Pi 1.10.0 类型检查0诊断。TR-1 已按换行逐帧检查，每帧含换行最多131072字节，未结束帧达到上限即拒绝。语法和差异检查通过。未重启或恢复在线任务，未跑测试套件。"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T05:58:06.565Z",
+      "kind": "reset",
+      "text": "独立复核依赖的无关文件被并行修改，重新验证并限定复核范围",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:01:48.748Z",
+      "kind": "review",
+      "text": "确认 TR-1，接收端在分行之前限制了合并缓冲区，需按帧检查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:04:57.384Z",
+      "kind": "review",
+      "text": "TR-1 逐帧含换行大小限制已核实，独立复核无阻断问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b082809e-4284-4d4c-a1ca-2e521af63bbf",
+      "snapshot": "snapshot:guard-cycle-reconnect:eced917be4c9130f826ff349033720225565aa0167ce59d60e29680779cda9dd",
+      "outcome": "no blocking findings",
+      "archiveHash": "333d6d7cacc817ca2706e47aed3399f81e5c7387b0de2476e1ffcb8104d8cf36"
+    },
+    {
+      "runId": "e214aaa8-2e09-4817-8b4e-7a696134816c",
+      "snapshot": "snapshot:guard-cycle-reconnect:0bb6b4533ec16be1459717dac76e2921b4ab21b6d466e23155c7d0632161ae54",
+      "outcome": "findings",
+      "archiveHash": "a4a2a0f68c2a07a26f336f7994346d63e1c09967c4cf9c6f226270da5dd74cb2"
+    },
+    {
+      "runId": "ac572be5-9cf6-4595-8b33-50d2d4318916",
+      "snapshot": "snapshot:guard-cycle-reconnect:0916e18f839d542b21fe8880b9b142040f835fb9ac34e805e4e5aaf714b4ca11",
+      "outcome": "no blocking findings",
+      "archiveHash": "3ace85014d11d3e89b23821bdb4066d2e32e6d49f1ccbb0d5f7f5a4053ac45a0"
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/guards/client.js",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/guards/daemon.js",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-chat.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-cycles.ts",
+      "change": "created"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/guards/runtime.js",
+      "change": "modified"
+    }
+  ],
+  "summary": "面板省略重复回放，后台控制响应大小，接收端逐帧检查。执行页展示当前监督保留的自动投递，Ctrl+D 切换详情。保留证据阻断。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核 TR-1 接收端逐帧限制及连接和执行页",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/guards/client.js",
+        "sha256": "3746a5ecaa6e7d45e7176c91a615136b04ffb09448f61528c5224e9147361711",
+        "git": "a6003982bf31da21d510f146aa99faef880f6424908099717f0ed23437d35d4b"
+      },
+      {
+        "file": "bin/guards/daemon.js",
+        "sha256": "8835cc8936f15d585a0edae4d41676e6054f5c8d85c657e2d1564b5020e6891a",
+        "git": "4c0bf4da060bf475c879d2a0209e9c66ddebacb78df161b5c034b545d83dbe1a"
+      },
+      {
+        "file": "bin/guards/runtime.js",
+        "sha256": "3b99eeaf894b1344b303884d6a3c20b964ff9a7d5acfe9bb196456fb903880d3",
+        "git": "9189de5cf3443ad5bfde935f5757a07fbcc0f7997df612b3b4a3b7f9d5f215a2"
+      },
+      {
+        "file": "pi/lib/guard-chat.ts",
+        "sha256": "be3660cf1907a22955ceaf384a280972c0c41cd8a6b6c99ba2f6b577c0c7f2eb",
+        "git": "690a83c656efd856910671ec116a132afb218c66c86a32463a0aede2a30e4b26"
+      },
+      {
+        "file": "pi/lib/guard-cycles.ts",
+        "sha256": "44c477f6602d3d171f43df111ab01487dd366d21714a507492bcd3514949dd6e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-overlay.ts",
+        "sha256": "80c494608774cac59f43491c7edaa80e23bd6593628ad3cbeba7307ae66e6162",
+        "git": "53570d2368597459412757ff44e08c3aea5b3a8f305fda0fc206523b71d14838"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0916e18f839d542b21fe8880b9b142040f835fb9ac34e805e4e5aaf714b4ca11",
+    "snapshot": "snapshot:guard-cycle-reconnect:0916e18f839d542b21fe8880b9b142040f835fb9ac34e805e4e5aaf714b4ca11",
+    "extra": [
+      {
+        "file": "pi/lib/task-plan-view.ts",
+        "sha256": "24af6e0737bc649fa7496ef8c25b10d9b1c8df4a0d6f27fd86ad7a5ded80119e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json",
+        "sha256": "01a88cca2cafce29aa3fa3129fe555c099bce2827608274315ef5a40cff4f196"
+      },
+      {
+        "file": "bin/guards/bridge.js",
+        "sha256": "cb87fefefdf205ec9756a927fece5bc4b71dc6037b76dd7bbfa6136d40544f1f"
+      },
+      {
+        "file": "bin/guards/combined-dispatches.js",
+        "sha256": "ac37778b742d1b8648eecf609bd9a8fefddc953617b733c2b0901f8043b944b3"
+      },
+      {
+        "file": "bin/guards/combined-request.js",
+        "sha256": "62c1c29e16c7ca47da2f6fced870b1a21242f1f95014dd1d5e8e7dfec3e0f11a"
+      },
+      {
+        "file": "bin/guards/core.js",
+        "sha256": "b26cba727f2906944865d3996dd89570e3c6cdc7728db3de9e871853d5a31d5a"
+      },
+      {
+        "file": "bin/guards/deployment-client.js",
+        "sha256": "22e846a3d2a5e097f0dc93f1369fe998763eeed926b73a199923869a817e971d"
+      },
+      {
+        "file": "bin/guards/deployment.js",
+        "sha256": "1bbb23e4c0862cbf511aabdce5f2f7c05494b69fb24fa83dc09471a6447f128a"
+      },
+      {
+        "file": "bin/guards/goal.js",
+        "sha256": "6152ddf7b25cceea5005d1101debb42bdf6a55836ae18f007121c1df392c13e7"
+      },
+      {
+        "file": "bin/guards/intent.js",
+        "sha256": "7c8b1c9863600d3dec1b3f248154ffff9aa1120cf6c1663ecd0a4a9c4ba45e59"
+      },
+      {
+        "file": "bin/guards/lifecycle.js",
+        "sha256": "ec99150fe0e76d671c74f88ea354d50eabfb52301ac0263c1e91dd7ecc99e5df"
+      },
+      {
+        "file": "bin/guards/messages.js",
+        "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0"
+      },
+      {
+        "file": "bin/guards/model-settings.js",
+        "sha256": "cc839dacb4828e6efff7ba8cb6304dab6871b200b3274a602c41449dc896cd5a"
+      },
+      {
+        "file": "bin/guards/navigation.js",
+        "sha256": "e52a35170d6cf9025829d19129cb93e6571e787723732483e12bc847273486ac"
+      },
+      {
+        "file": "bin/guards/schedule.js",
+        "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复查语法及差异通过。现场4轮、离线连接71820字节，Pi 1.10.0 类型检查通过，未运行测试套件或重启实例。",
+    "at": "2026-12-19T06:04:57.929Z"
+  },
+  "completedAt": "2026-12-19T06:04:58.229Z"
+}

@@ -136,9 +136,10 @@ function receive(socket, onMessage) {
   let pending = Buffer.alloc(0);
   socket.on("data", chunk => {
     pending = Buffer.concat([pending, chunk]);
-    if (pending.length > MAX_FRAME) { socket.destroy(new Error("Guard IPC frame too large")); return; }
     for (;;) {
       const end = pending.indexOf(10);
+      // The wire limit includes the newline. One read can contain several frames.
+      if ((end < 0 ? pending.length : end) >= MAX_FRAME) { socket.destroy(new Error("Guard IPC frame too large")); return; }
       if (end < 0) break;
       const line = pending.subarray(0, end); pending = pending.subarray(end + 1);
       try { onMessage(JSON.parse(line.toString("utf8"))); } catch { socket.destroy(); return; }

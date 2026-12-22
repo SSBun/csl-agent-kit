@@ -334,7 +334,9 @@ async function main(targetId = process.argv[2], guardId = process.argv[3], optio
       peer?.close();
       peer = r.connect(r.credentials(config), message => { if (version === stream) event(message); });
       waitingForAttach = true;
-      const response = await peer.request("attach", { after: cursor, block });
+      // History viewers consume the snapshot only. An out-of-range cursor also
+      // requests a snapshot without duplicate replay on older daemons.
+      const response = await peer.request("attach", { after: options.history ? Number.MAX_SAFE_INTEGER : cursor, block });
       waitingForAttach = false;
       if (closed || version !== stream) return false;
       writable = response.writable; controlToken = response.controlToken; naturalDispatch = response.supportsDispatch === true;
