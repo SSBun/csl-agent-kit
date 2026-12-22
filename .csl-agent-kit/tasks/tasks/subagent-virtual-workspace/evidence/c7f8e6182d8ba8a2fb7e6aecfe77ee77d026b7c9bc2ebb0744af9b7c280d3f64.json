@@ -1,0 +1,47 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-virtual-workspace",
+  "files": [
+    {
+      "path": "pi/lib/subagent-overlay.ts",
+      "sha256": "753b97a6c8d673c34e7a006596af4409cc7cca768fe90a57a32896c251e0cb04",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-workspace.ts",
+      "sha256": "bf2d48a8d04f38ad06a6ac5790f28fb87892bf4a7eaa31fd920aea77956f5dbf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-overlay.test.mjs",
+      "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/run-pi-tests.js",
+      "sha256": "d268f561583163cb9ee3af484716fe55f0f840ab0eb836ce91026b6ae48ec86f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fbd26467e361109ada16aa14f008a1800c149c16"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fbd26467e361109ada16aa14f008a1800c149c16",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

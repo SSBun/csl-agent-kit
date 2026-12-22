@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "brighten-guard-preview-message-icons",
+  "files": [
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "48974fe35a06148526b9b6ba084c044f708a32609f69be48b17dc74c5dfccf00",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-messages.ts",
+      "sha256": "019c37edbc871cfbf2e3c2943f194c421bf378acae732ff3fd22431e5b4e4afd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

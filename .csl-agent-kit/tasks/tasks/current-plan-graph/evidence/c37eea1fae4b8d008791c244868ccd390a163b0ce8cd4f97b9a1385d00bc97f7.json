@@ -1,0 +1,55 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "current-plan-graph",
+  "files": [
+    {
+      "path": "bin/tasks/model.js",
+      "sha256": "cd57385f0cc00ce2d67f00c28eea84a4c18d1f07518531f0868c1ada1e8a787a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "e2aa7c3e9d3e1d890f6821304e841a3d3cd4cc1fb4526b99944ab95bf8ee6969",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/current-plan.ts",
+      "sha256": "7f96aeeec6e509287fc00774c30903d07acab18b6b67fc8bd67d046510761da7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/task-browser.ts",
+      "sha256": "f9a506071f371f11c975c0e177758ba40ff1e183ec3cc3a7383a818af19aa796",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "40154cdb13c22d525ed67704296527e223b12c9ec323f8482cc377b3a13023aa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

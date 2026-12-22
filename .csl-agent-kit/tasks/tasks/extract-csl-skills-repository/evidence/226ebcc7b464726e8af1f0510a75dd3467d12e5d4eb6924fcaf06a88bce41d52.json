@@ -1,0 +1,266 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "extract-csl-skills-repository",
+  "files": [
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha256": "5591f2570b9b31adc19e0e538b2069184ba5e8e00eb5cfe38f853045be8a4543",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "96f6665910749068bcb7f1d22c9c4ee603cfd070"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "96f6665910749068bcb7f1d22c9c4ee603cfd070",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".gitmodules",
+      "sha256": "78d0ddd9ea428954808204d7c5b0ac923ffa8e970899497876e6cc96336b381e",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a71c8ca22c8f4b1b9340d0a98dca4efbb57df331",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "a0f5f61874dbc49462940333ee3676d5e0b9b0925cd6c6f92b27aad29e17618d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7f3515f50665868a899c68244df4e6ec091955bc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7f3515f50665868a899c68244df4e6ec091955bc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/check-skill-tree.js",
+      "sha256": "356dc20a8de91dd8cff2e9366bc10887c6ca926cd2ae0ed9c4cc35149f899d52",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/csl-agent-kit.js",
+      "sha256": "45f94180cddafdaaaa223ed72f52c1697d22e476cec43e537b26f49817715016",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "ab1b2cf50a12332e232d4fa3aaa351eab52b7739"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "ab1b2cf50a12332e232d4fa3aaa351eab52b7739",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "25d42a22f9b05e675a4e4f57fb48f061c5c61ef3db0e18897f9a52320eb1a7bf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/de/README.md",
+      "sha256": "23ccb2f8702625cacfa105503fadd5f3f381e52bc39c63705709d020107a8692",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e6545fe3ebb4de1537957e41419373c4e070d4e6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e6545fe3ebb4de1537957e41419373c4e070d4e6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/es/README.md",
+      "sha256": "ca3b35741ab5808051df2e07c1920bf926bf9401e7ddd32d4715e7dff583aea3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a47efff67d3f51daf8520f26d442931a0620ffcb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a47efff67d3f51daf8520f26d442931a0620ffcb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/fr/README.md",
+      "sha256": "9f02f9a558219cfd8b39d177385aa9e1c149980f7b9ff3f5ef6acf06e97f3e8c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4207537d02255f225d7f4bee4eae77c007104288"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4207537d02255f225d7f4bee4eae77c007104288",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ja/README.md",
+      "sha256": "5b68771069d8e74f527d040ef6c51c5e3c9b7bf03894735d189e1044f0c2029e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dbd66f74b0f2127ed2d13460be20b50a36fb96e5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dbd66f74b0f2127ed2d13460be20b50a36fb96e5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ko/README.md",
+      "sha256": "750416a45cd4beabbf2751217d6614186bf54c73dd653f40e8a449ef6b7a171f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ccd5a8b351ea949c0fd7f893fbd6b95b8a160824"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ccd5a8b351ea949c0fd7f893fbd6b95b8a160824",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/pt-BR/README.md",
+      "sha256": "1a1b17840b16fde5b1291ec4455570c14d16428869e16976bb86e691c516e42f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3eb87056aece8ac4cf250cb2b5d888f474afb9fb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3eb87056aece8ac4cf250cb2b5d888f474afb9fb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ru/README.md",
+      "sha256": "fdf3dc818b4e91900bffa3976b79a3f3ad6ccc6e5cc10876fcd503ba1ec893ab",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "49409c9f519020ef88d559e23b27a9d76231b139"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "49409c9f519020ef88d559e23b27a9d76231b139",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-CN/README.md",
+      "sha256": "e3310cae5c5440fbd12082b4e9b103ee0eae420c44fc9fe20904d3377aa7e783",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9a9d2a89bd27bba9bca959f404f8eb7f3e762ca8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9a9d2a89bd27bba9bca959f404f8eb7f3e762ca8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-TW/README.md",
+      "sha256": "7935a68ee37e8d6244affd793b262dcb0e904b80f3d8fcc5455a1a1967537153",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "88fc56ea9d53b1c561c9c2afb201cb0e1d4851f6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "88fc56ea9d53b1c561c9c2afb201cb0e1d4851f6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "8f740f409eb8bb6dcaef9829f018f8328df9f15361218d81171bd334da4ffa4f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e3a332988a71082d4b2ffa1a37bdb264a624766d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e3a332988a71082d4b2ffa1a37bdb264a624766d",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "recursive-sop-discovery",
+  "files": [
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "007a9e5bea71849b4d55441f2f5b0563e1f2212fe25463511c9b2b716ae031e5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3cb9766ea49ba01ce0a82a7da750c00ca489323e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3cb9766ea49ba01ce0a82a7da750c00ca489323e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+      "sha256": "7cd90bffc269d92bec00c1ad5012dd95981afc19b3cea0a7f00f5686537e3112",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "f0029de247c71b7372cb074b7f5dafa19931fa8e"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "f0029de247c71b7372cb074b7f5dafa19931fa8e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-summaries.sh",
+      "sha256": "93e5c826193c82b055ac0c28046b3728e048a98cfcfb3fb89d5a3e178e0a3913",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "9f0badfbdeaed9b806fd5cfabff1168dd3853fb5"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "9f0badfbdeaed9b806fd5cfabff1168dd3853fb5",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "implement-p3-subagents",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "7ad89128669afaec76f50cd1929efee0566ef4214ea720d84d0ee6a5bee18cd6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "4eb9ca9eaa85f04b762cf18c295db2c494b78188d7c9b8185900830b27a8ed15",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "8694831759aab4d74542d322e71b3f6b1ac0cbf4979689e890e375caa1f03961",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "d37e9aa73b5c29de5493542e868752a1a73418c5e620602eed25239c467f41b7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

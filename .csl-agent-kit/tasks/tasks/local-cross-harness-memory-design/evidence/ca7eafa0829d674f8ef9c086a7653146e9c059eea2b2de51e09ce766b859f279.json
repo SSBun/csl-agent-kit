@@ -1,0 +1,128 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "local-cross-harness-memory-design",
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "dc5900cddfb1f4edf36771ceaedf17803f5fc9a69890a36fde060ad94251cd9c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "83c3b034dde8d321a8e013c0b1d30e62ee75158c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "83c3b034dde8d321a8e013c0b1d30e62ee75158c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/local-cross-harness-memory-design/evidence/cli-check.cjs",
+      "sha256": "524c1eaadae4a8ab08cd171eb52e066b184b86627259af0c7622818c82cb0c03",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/local-cross-harness-memory-design/evidence/cli-observations.json",
+      "sha256": "c4c41ae09dc036b290572827c0f960fc02bb47cbec68e1149b244692fd8604c2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/local-cross-harness-memory-design/evidence/package-preview.json",
+      "sha256": "990fb4ec168a7ab468e343974e68dcde69aa048d160ce39d6cc9c3f4a64b10c9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/local-cross-harness-memory-design/evidence/verification-summary.json",
+      "sha256": "68374efbcd852da7121780832b863ed3c15a3a6f9239a59262984d2811fd5834",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/csl-agent-kit.js",
+      "sha256": "8f07fb81c4df6708d52d4b766a965474134db7f776569f5f647f63a6e40f00bc",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "95ca7bba752f10b49ae8b052f1a783d1fb2b8da1"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "95ca7bba752f10b49ae8b052f1a783d1fb2b8da1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "62033dfe5d75d18ee3ec99aab7468766fa6238613d07c79c012ffb84332c7dd8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "1a87c29e58bcb5436232dc31a7f9860d146c7df5752bdb7d1528dc1e94cb7274",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/projects.js",
+      "sha256": "228f1bc1e6ee86b9f28ec8ac4be5bdb582093c07e5524de4a06ce3795559ea8b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/schema.sql",
+      "sha256": "9faedbe26f52765ac49a41334ea4ec3d062b0d2dfc56e6e1bfb06fcf6f901051",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/store.js",
+      "sha256": "cd9fceb6e7660c7e6ac4bd2e7a6f50427a5970ca8bcde1cee029f70e81f6d8e1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "447d6d0aab1542f7ce337f7acde58cc68b9547855105bb21bfe71bcb724ded6e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "62075ce07247839d1c36375e6d2c1733ce876935e184454b001bf1fc8b36c9b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

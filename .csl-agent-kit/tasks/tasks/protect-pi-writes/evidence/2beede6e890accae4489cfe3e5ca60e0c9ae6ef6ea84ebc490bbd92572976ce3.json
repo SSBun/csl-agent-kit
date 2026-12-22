@@ -1,0 +1,22 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "protect-pi-writes",
+  "files": [
+    {
+      "path": "pi/extensions/csl-file-protection.ts",
+      "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-file-protection.test.mjs",
+      "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

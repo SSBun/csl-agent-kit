@@ -1,0 +1,133 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "implement-pi-reviewer",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "bd8b1ded14a1a5067884cc4e325057b7cf49fd9ea1d9b8fb41ea21afc1c148ca",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/agents/explorer.md",
+      "sha256": "43baa5bd51ba032999fd7db632067e3132cd4a48ee827ef501d3356e9b9aba2c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/agents/reviewer.md",
+      "sha256": "7cb34bc3b50c01e9c4ac1e1ebaaf33a437d9aba1b6dce135791a1ff3c1ff5c22",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-settings.ts",
+      "sha256": "b8fbad71b28614be15f2b96b2ff9c91a8e396921245f59bd0c48e8ec765a3944",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c005012ebe9759940861df008fa2187c0347c69d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c005012ebe9759940861df008fa2187c0347c69d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "7f57f6d6b3ec8fcf6fbe16c0c2b3ca55acdbef48f28b6fce345240b16f4ab003",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/csl-settings.ts",
+      "sha256": "de788b895418e73987d698774c9cf5b4bf1294cde891602026c794bdf5237bd1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ed131b70d2a328d769dbfa29e0ff2176939a1e06"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ed131b70d2a328d769dbfa29e0ff2176939a1e06",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/subagent-roles.ts",
+      "sha256": "b20f7cc5e3daf80ebfbf028d1bd02a4a11cd624f1dd243c1c95eed508dc5bddc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "912bc556f5d21df915c3e2943f5346114bc8f080cc87607f4e5a13c6ca0ceaab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "sha256": "a4d7367ffe7218f883f2439437ed0443515c4fb8019c2ace7346e9dc9743f650",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/references/review-loop.md",
+      "sha256": "c3a9361e0bfbfbfb58d3f86f9587362095ac4cdf840990c636b0150501b90743",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "86cb7a39891007d99c7a452864fe9fbf31a6783089a00371b1c308509a9239c1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

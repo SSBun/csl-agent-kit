@@ -1,0 +1,22 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-p5-spec",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "ce3c78e3b593370a98ebcbc57337563bf5b059dfb3a65111c0c9932ff2417608",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+      "sha256": "e47a9aac6a55b46b63a34a5c52923a1ed5f60ab6dff53ac874fcd73b5f345024",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

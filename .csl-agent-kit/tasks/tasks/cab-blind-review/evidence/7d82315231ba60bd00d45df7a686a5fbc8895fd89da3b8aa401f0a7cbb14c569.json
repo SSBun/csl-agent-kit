@@ -1,0 +1,78 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "cab-blind-review",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/blind.mjs",
+      "sha256": "e9e725e15652611c8be91e8df446a578d9cfcd7ad35f95db62e4b9c1aa0f2bd1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/frozen.sha256",
+      "sha256": "85c4a5d5c6d9cba6d3a369d646c5c974341f4d2fa72497756deddbcef14b201f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/launch.sha256",
+      "sha256": "11aa6b1d518e5095679dbee4e55643c7f87ec105c95867024e0f1b6c267fbd67",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/packet.json",
+      "sha256": "856e8d5053818f04c014e567b0a7d95a1af25e61a87185664d41eaae5d1e6a92",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/report.md",
+      "sha256": "7f37f7a21333636fba50f965a1c7183ee6962ad58139c3b0aea3e16017396ce0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/reproduce.mjs",
+      "sha256": "29d24e1c9d638a0f00390ce826c33959dfd38f0789c2f9bc6c0b97bc389b4859",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/reproduction.log",
+      "sha256": "1116c30e1787d3b4e352257d96f8bcabcdbbb0dc09ed72c97d4add484090a19b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/review.json",
+      "sha256": "7544e0c2c86dc3b66a7c9ea1ceb1a52db515541c36239b6fd768bc9624cee0ff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/cab-blind-review/evidence/rubric.md",
+      "sha256": "8046fe4269ef1771dcc6aed65f925c0e8a95a0fe2c1ff0adf614b07c5358fc15",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

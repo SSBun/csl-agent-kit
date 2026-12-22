@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "sdkVersion": "1.8.0",
+  "extensionErrors": [],
+  "actions": [
+    "create",
+    "list",
+    "inspect",
+    "open",
+    "pause",
+    "resume",
+    "stop",
+    "restart",
+    "delete",
+    "schedule",
+    "configure"
+  ],
+  "quality": {
+    "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard",
+    "name": "agent-guard",
+    "status": "pass",
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "context": {
+        "estimatedInitialLoadTokens": 925,
+        "initialTokenLimit": 1000,
+        "skillLines": 41
+      },
+      "routing": {
+        "configured": false,
+        "cases": 23,
+        "misfires": 0
+      }
+    }
+  },
+  "modelCalls": 0,
+  "testsRun": false
+}

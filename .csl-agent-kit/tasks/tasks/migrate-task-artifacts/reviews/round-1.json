@@ -1,0 +1,97 @@
+{
+  "taskId": "migrate-task-artifacts",
+  "snapshot": "snapshot:migrate-task-artifacts:dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a",
+  "files": [
+    ".csl-agent-kit/migrations/task-artifacts-20261217/.gitignore",
+    ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py",
+    ".csl-agent-kit/migrations/task-artifacts-20261217/state.json",
+    ".csl-agent-kit/tasks/tasks/flash-budget/artifacts/report.md",
+    ".csl-agent-kit/tasks/tasks/hard-review/artifacts/report.md",
+    ".csl-agent-kit/tasks/tasks/role-registry/artifacts/report.md",
+    ".csl-agent-kit/tasks/tasks/task-contract-dedup/artifacts/authority-map.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "现有可读文档归 artifacts，技术材料归 evidence，无新增写作要求",
+        "location": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:17-44；四份指定目标 Markdown",
+        "observed": "已从头完整读取 review.files 七个文件。分类代码将阅读文档复制到任务 artifacts，将其他辅助材料复制到 evidence，并保留审查记录和摘要命名快照。逐份读取 hard-review、flash-budget、role-registry、task-contract-dedup 的原件与目标，样本正文保持，变化集中于链接和执行目录。contract-before.md 在清单第 5388 行归为辅助材料，目标 evidence 中存在；未将技术基线当作新成果文档。未发现有证据支持的阻断缺陷。"
+      },
+      {
+        "requirement": "原件、历史快照和任务身份保留",
+        "location": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:26-34,78-96；manifest.jsonl:5388-5394",
+        "observed": "归属检查要求结构化任务 ID 匹配且为 historical/completed，旧版任务须有原记录和索引引用。执行路径只读取原件并创建备份、暂存及新增目标，没有删除或覆写原件的操作。历史审查和摘要命名 JSON 的目标为原路径；task-contract-dedup 的清单样本同时显示基线复制、快照原位保留、review 原位保留。反例检查：新增目标已有文件时，预检查及 os.link 均阻止覆盖。摘要、权限和身份的全量实际一致性未由本次抽样独立复算。"
+      },
+      {
+        "requirement": "搬迁后的代表性链接和命令目录仍指向相应材料",
+        "location": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:46-64,97；hard-review/artifacts/report.md:9,23,27,37；flash-budget/artifacts/report.md:7,26-32；task-contract-dedup/artifacts/authority-map.md:3",
+        "observed": "链接转换先解析原位置，再通过迁移映射计算目标相对路径。抽查 hard-review 的 protocol.md 映射至同级 artifacts，extra 目录及所引样本存在于 evidence；flash-budget 的跨任务 rubric 指向 flash-multipass/artifacts/rubric.md，该目标存在，报告中的 JSON 与评分文件归 evidence；authority-map 的基线引用改为 ../evidence/contract-before.md。原报告的本目录执行说明同步改为 evidence 目录。反证边界：脚本未承诺修复历史坏链接，state.json 明列 16 个原先无法解析的链接，因此未将这些既有问题判为本次引入的缺陷。"
+      },
+      {
+        "requirement": "迁移结果可被现有任务附件入口发现和读取",
+        "location": "pi/lib/current-plan.ts:73-88；pi/lib/task-artifacts.ts:6-31；pi/lib/proposal-resource.ts:12-31,33-65",
+        "observed": "任务详情通过 taskArtifacts 扫描 tasks/<id>/artifacts 的直接 Markdown 文件，再交给 resourceAction 预览和打开，与本次阅读文档目标布局一致。列表阶段只枚举名称与检查文件，不读取正文或创建存储。反例检查：符号链接目录、符号链接文件和非普通文件会被排除；预览与打开再次检查文件，resourceAction 同时限制工作区路径。未执行 UI 或运行时测试。"
+      },
+      {
+        "requirement": "在外层锁约束下执行，并保留失败后的可核查恢复依据",
+        "location": "bin/tasks/files.js:310-325；.csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:73-99；state.json:1",
+        "observed": "按用户提供的外层 locked 执行约束分析：调用者 A 原子创建 .lock 后，另一进程 B 无法成功创建同名锁；同步 action 返回后才释放锁。迁移脚本先完成备份与暂存，再逐项发布，全部校验后才独占创建 state.json。目标发布中途失败可能留下部分新增副本，但原件保留；重复 apply 会因已存在备份或目标而停止，不会静默覆盖。state.json 给出停止写入并核对清单、摘要和权限后撤销新增副本的人工恢复条件，没有宣称自动回滚或可直接重跑。脚本作为本次本地记录，未按发布工具要求提出额外缺陷。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已读取 state.json 的作者自检声明：359 个任务、5067 个新增目标、16 份调整文档、16 个历史未解析链接，以及源、备份、目标内容和权限已核对的结果；另抽查 manifest.jsonl 的分类、目标及摘要记录。这些是继承的作者证据，本次没有独立复算全量摘要、权限或备份，也没有把历史实验报告中的测试声明当作本次迁移验证。",
+    "limits": "本次为一次只读独立静态审查，完整覆盖指定七个文件，并抽查四份报告原件、目标、代表性清单条目、目标目录及相关消费代码和锁边界。未运行测试、迁移脚本或其他写入操作，未修改任务状态。全量文件一致性和备份逐条复算由主进程负责；快照 dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a 的身份与漂移验证由宿主负责。本结论仅针对约定的静态代码和代表性样本范围，不构成全量迁移校验或完成授权。"
+  },
+  "runId": "06ebdeb5-ff80-4235-b91a-93d548208c5b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "f7b7eb602f103de41661dad22eeccb7cea73b47f8d52276d344d5993c5349d3a"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "1725632b82d8cd031a5182eaadad52eebb64baffe99e430a85c271f63f02d968"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/role-registry/evidence/report.md",
+      "sha256": "489961c4894c721d3a7d360f217b5a02de55818d9ed93e4135838067a0420bd7"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+      "sha256": "78fbc65f62ab0d8a8ec292104516555f6de2efba6d6498cd2f155fe7d5023db3"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+      "sha256": "6882a638f0bf06c91b155a5ceca4751f35f2358efe3b7ff173cca0e13c91b9b7"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/task-contract-dedup/evidence/authority-map.md",
+      "sha256": "c81c7161c29de358290ea0e566a0437fcd13637aade52520ff41be5a7c1ccd96"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/task-artifacts-20261217/manifest.jsonl",
+      "sha256": "51001e2ac064507d99bdb64f113fd10e01a7fd5f1ff5b4ddfa4c5104cf341211"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "现有可读文档归 artifacts，技术材料归 evidence，无新增写作要求 (.csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:17-44；四份指定目标 Markdown): 已从头完整读取 review.files 七个文件。分类代码将阅读文档复制到任务 artifacts，将其他辅助材料复制到 evidence，并保留审查记录和摘要命名快照。逐份读取 hard-review、flash-budget、role-registry、task-contract-dedup 的原件与目标，样本正文保持，变化集中于链接和执行目录。contract-before.md 在清单第 5388 行归为辅助材料，目标 evidence 中存在；未将技术基线当作新成果文档。未发现有证据支持的阻断缺陷。\n原件、历史快照和任务身份保留 (.csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:26-34,78-96；manifest.jsonl:5388-5394): 归属检查要求结构化任务 ID 匹配且为 historical/completed，旧版任务须有原记录和索引引用。执行路径只读取原件并创建备份、暂存及新增目标，没有删除或覆写原件的操作。历史审查和摘要命名 JSON 的目标为原路径；task-contract-dedup 的清单样本同时显示基线复制、快照原位保留、review 原位保留。反例检查：新增目标已有文件时，预检查及 os.link 均阻止覆盖。摘要、权限和身份的全量实际一致性未由本次抽样独立复算。\n搬迁后的代表性链接和命令目录仍指向相应材料 (.csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:46-64,97；hard-review/artifacts/report.md:9,23,27,37；flash-budget/artifacts/report.md:7,26-32；task-contract-dedup/artifacts/authority-map.md:3): 链接转换先解析原位置，再通过迁移映射计算目标相对路径。抽查 hard-review 的 protocol.md 映射至同级 artifacts，extra 目录及所引样本存在于 evidence；flash-budget 的跨任务 rubric 指向 flash-multipass/artifacts/rubric.md，该目标存在，报告中的 JSON 与评分文件归 evidence；authority-map 的基线引用改为 ../evidence/contract-before.md。原报告的本目录执行说明同步改为 evidence 目录。反证边界：脚本未承诺修复历史坏链接，state.json 明列 16 个原先无法解析的链接，因此未将这些既有问题判为本次引入的缺陷。\n迁移结果可被现有任务附件入口发现和读取 (pi/lib/current-plan.ts:73-88；pi/lib/task-artifacts.ts:6-31；pi/lib/proposal-resource.ts:12-31,33-65): 任务详情通过 taskArtifacts 扫描 tasks/<id>/artifacts 的直接 Markdown 文件，再交给 resourceAction 预览和打开，与本次阅读文档目标布局一致。列表阶段只枚举名称与检查文件，不读取正文或创建存储。反例检查：符号链接目录、符号链接文件和非普通文件会被排除；预览与打开再次检查文件，resourceAction 同时限制工作区路径。未执行 UI 或运行时测试。\n在外层锁约束下执行，并保留失败后的可核查恢复依据 (bin/tasks/files.js:310-325；.csl-agent-kit/migrations/task-artifacts-20261217/migrate.py:73-99；state.json:1): 按用户提供的外层 locked 执行约束分析：调用者 A 原子创建 .lock 后，另一进程 B 无法成功创建同名锁；同步 action 返回后才释放锁。迁移脚本先完成备份与暂存，再逐项发布，全部校验后才独占创建 state.json。目标发布中途失败可能留下部分新增副本，但原件保留；重复 apply 会因已存在备份或目标而停止，不会静默覆盖。state.json 给出停止写入并核对清单、摘要和权限后撤销新增副本的人工恢复条件，没有宣称自动回滚或可直接重跑。脚本作为本次本地记录，未按发布工具要求提出额外缺陷。",
+  "authorEvidence": "已读取 state.json 的作者自检声明：359 个任务、5067 个新增目标、16 份调整文档、16 个历史未解析链接，以及源、备份、目标内容和权限已核对的结果；另抽查 manifest.jsonl 的分类、目标及摘要记录。这些是继承的作者证据，本次没有独立复算全量摘要、权限或备份，也没有把历史实验报告中的测试声明当作本次迁移验证。",
+  "limits": "本次为一次只读独立静态审查，完整覆盖指定七个文件，并抽查四份报告原件、目标、代表性清单条目、目标目录及相关消费代码和锁边界。未运行测试、迁移脚本或其他写入操作，未修改任务状态。全量文件一致性和备份逐条复算由主进程负责；快照 dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a 的身份与漂移验证由宿主负责。本结论仅针对约定的静态代码和代表性样本范围，不构成全量迁移校验或完成授权。"
+}

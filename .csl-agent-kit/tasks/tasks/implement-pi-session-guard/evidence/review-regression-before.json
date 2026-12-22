@@ -1,0 +1,16 @@
+{
+  "sdkVersion": "1.8.0",
+  "beforeFix": true,
+  "externalModelCalls": false,
+  "invalidControlRejected": true,
+  "controlPlanUnchanged": false,
+  "controlDeadlineUnchanged": true,
+  "toolPlanUnchanged": false,
+  "toolDeadlineUnchanged": true,
+  "restoredSameSession": true,
+  "snapshotHasPublicHistory": true,
+  "emptyEventCacheSignalsGap": false,
+  "clientShowsRestoredHistory": false,
+  "historyNotDuplicatedWithReplay": false,
+  "originalTimersContinue": false
+}

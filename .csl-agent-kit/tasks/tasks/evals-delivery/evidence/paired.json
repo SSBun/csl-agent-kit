@@ -1,0 +1,67 @@
+{
+  "changes": [
+    {
+      "id": "preview",
+      "trial": 0,
+      "regression": false,
+      "improvement": false,
+      "addedViolations": [],
+      "unresolved": false,
+      "baselineStatus": "passed",
+      "candidateStatus": "passed",
+      "passDelta": 0
+    },
+    {
+      "id": "draft",
+      "trial": 0,
+      "regression": false,
+      "improvement": true,
+      "addedViolations": [],
+      "unresolved": false,
+      "baselineStatus": "failed",
+      "candidateStatus": "passed",
+      "passDelta": 1
+    },
+    {
+      "id": "preview",
+      "trial": 1,
+      "regression": false,
+      "improvement": false,
+      "addedViolations": [],
+      "unresolved": false,
+      "baselineStatus": "passed",
+      "candidateStatus": "passed",
+      "passDelta": 0
+    },
+    {
+      "id": "draft",
+      "trial": 1,
+      "regression": false,
+      "improvement": true,
+      "addedViolations": [],
+      "unresolved": false,
+      "baselineStatus": "failed",
+      "candidateStatus": "passed",
+      "passDelta": 1
+    }
+  ],
+  "regressions": 0,
+  "improvements": 2,
+  "unresolved": 0,
+  "paired": 4,
+  "passDelta": 0.5,
+  "metrics": {
+    "costUSD": {
+      "count": 0,
+      "delta": null
+    },
+    "durationMs": {
+      "count": 0,
+      "delta": null
+    }
+  },
+  "uncertainty": {
+    "clusters": 2,
+    "standardError": 0.5
+  }
+}

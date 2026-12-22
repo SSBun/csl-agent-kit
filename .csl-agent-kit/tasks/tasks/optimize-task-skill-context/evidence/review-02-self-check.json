@@ -1,0 +1,34 @@
+{
+  "scopeComparedToFirstReview": [
+    {
+      "path": "tests/task-files.test.mjs",
+      "beforeReview": "419b01a4de44a434cfa67fc51de17d537f4afe84c7dea7f883e3d9e9951b020d",
+      "current": "27798e724c6ff3385af8273f4924f4b239c0ed3bfa6c09a678993a2b41c67ba1"
+    }
+  ],
+  "skillsAndReadmeBytesUnchangedSinceFirstReview": true,
+  "readmeOwnRows": 5,
+  "externalBadgeDeletions": 8,
+  "oldSnapshotOwnerObservation": {
+    "timing": "before TR-1 fix",
+    "snapshot": "verified",
+    "reports": {
+      "managed": false,
+      "checked": 0,
+      "legacy": 0
+    },
+    "semanticReview": "owner-attested"
+  },
+  "checksActuallyPerformed": [
+    "source hash comparison against first review scope",
+    "README ownership partition and unchanged current byte check",
+    "node --check tests/task-files.test.mjs",
+    "scoped git diff --check"
+  ],
+  "notRun": [
+    "unit tests",
+    "project test suite",
+    "Agent behavior replay"
+  ],
+  "scopeLimit": "The old snapshot observation was performed by the owner, not independently rerun by the Reviewer. A new snapshot is required after the one-line fix."
+}

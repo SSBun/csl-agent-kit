@@ -1,0 +1,142 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-temporal-corrections",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "7238f724fe633348aa9a74a0f9209ac4dedcdb9c884204728cf07eb67d841d12",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "324bebf9b2b61ff7454bbfd6af81cf8f604c5cdcd1bba0d4acc9bc9b4b814323",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "49b768e348394a3a5398d2a7ad23854d70d17ea03504805571870e8b13273ae8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "ce1b6ee560585f5723d15d3a3f124c36309528ad1bba307cb87e76d35f90676c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/isolated-agent.js",
+      "sha256": "7e2bb6eafd5b4966090c46fc8603cf5e1f2657e3bf145dfbeaff8dc0ed1c6673",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/robust-cases.js",
+      "sha256": "89f38b4d375c18a7083de4f8d784feeec4269e2b1a407efac5ce9d68a99753b7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round5-decisions.txt",
+      "sha256": "4cbaed445e75775e6a1c0905541a7ae56d600ed9937b0986013b13998509b92c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round5-prompt.txt",
+      "sha256": "a5af218aa874fd1c6b0a23e475e84456f2180ab6e7803edce5fe07931742a4a1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/score-round5.js",
+      "sha256": "0c4f5d9eb4dda15412afc46a5b3a44bc4e3c0233765b3ae21f86ebeaf75a073d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-cases.js",
+      "sha256": "5f38c6dac004573c53d829ca7f3bb43c0b802cf47082fd7a37c179f8d8561fbd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-holdout-design.json",
+      "sha256": "149211a84ebe46b95c6b5e5c113f3bd2ad539512f4a4f8d1c55b50e9a83ff0ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-holdout-lock.json",
+      "sha256": "eff2941cddbebea98406d70d1f31c0b343a6a71e05758b6c213586ab804dde89",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-holdout.json",
+      "sha256": "700e8aef952d77f62cb42f630db167ad98c2bf6db723b7bcea5ae12c1bb60a70",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-regression-design.json",
+      "sha256": "b9655022ebc949fb5ebbf62f68df41b0984f368c56d67c8766460743ff03128d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-regression-lock.json",
+      "sha256": "f9f5c405ae334983e33074edb0246659b6a9b1e6df5890d75776aaa158647a1f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-regression.json",
+      "sha256": "b41ec82b656f7c8559670f67c66b91bb581ec9d66fbf0fc2f62edb11a6411719",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal.js",
+      "sha256": "d2da418d2776b76f2691e807efc5a7731f8c1798c7dda8819387a68c2e645a5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

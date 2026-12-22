@@ -1,0 +1,69 @@
+{
+  "newSupervision": {
+    "sdk": "1.8.0",
+    "model": "deterministic-localhost",
+    "configurationSaved": {
+      "goal": "核对合成清单 B",
+      "responsibilities": [
+        "只观察新的执行结果"
+      ],
+      "completionCriteria": [
+        "看到 B 的合成回执"
+      ]
+    },
+    "configurationArmedTimer": false,
+    "completedRestartKeptStateAndSession": true,
+    "sameGuardSameTargetSameSession": true,
+    "confirmedStartAfterClosingOverlay": true,
+    "completedStatusShowsSlashStart": true,
+    "completionOnlyFilledEditor": true,
+    "ordinaryQuestionArmedTimer": false,
+    "readOnlyRejected": true,
+    "genuineUserHoldRejected": true,
+    "stoppedTargetRejected": true,
+    "pendingDeliveryRejected": true,
+    "unknownDeliveryRejected": true,
+    "oldLedgerPreserved": true,
+    "progressReset": true,
+    "oldHistoryAndResultExcludedFromAutomaticEvidence": true,
+    "prematureCompletionRejected": true,
+    "completedAfterNewTargetResult": true
+  },
+  "firstActivationAndEditor": {
+    "sdkVersion": "1.8.0",
+    "emptyPlaceholderOnlyVisual": true,
+    "nativeSlashAndPrefixMenu": true,
+    "arrowsAndTabSelect": true,
+    "enterSelectDoesNotSubmit": true,
+    "escapeDismissesMenuOnly": true,
+    "parametersOnlyVisual": true,
+    "scheduleWithRealArgs": true,
+    "explicitStartStillWorks": true,
+    "firstStartHiddenAfterActivation": true,
+    "narrowWindowCompletion": true,
+    "ordinaryChatPreserved": true,
+    "mainDraftPreserved": true,
+    "readOnlyOffersOnlySafeCommands": true,
+    "syntheticModelOnly": true,
+    "projectTestsRun": false
+  },
+  "manualDispatch": {
+    "sdk": "1.8.0",
+    "naturalConversationUsesAgentTool": true,
+    "restatesCurrentRequirementAfterReadingRealCheckpoint": true,
+    "originalAndRestatementReachedTarget": true,
+    "deniesRestatementFromPreviousUserText": true,
+    "busyTargetRestatementRejected": true,
+    "nativeOverlayManualReceipt": true,
+    "multilineExactlyPreserved": true,
+    "oneDispatchPerDirectInput": true,
+    "oldInputAndRewrittenTextRejected": true,
+    "detachedWriterRejected": true,
+    "busyTargetRejected": true,
+    "ordinaryChatDoesNotDispatch": true,
+    "externalViewerNaturalDispatch": true,
+    "legacyViewerHasNoDispatchTool": true,
+    "supervisionRemainsPaused": true,
+    "localMockOnly": true
+  }
+}

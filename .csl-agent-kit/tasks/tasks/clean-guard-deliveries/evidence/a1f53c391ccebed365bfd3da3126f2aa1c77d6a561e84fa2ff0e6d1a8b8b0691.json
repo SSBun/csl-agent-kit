@@ -1,0 +1,82 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "clean-guard-deliveries",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/clean-guard-deliveries/evidence/clean-smoke.json",
+      "sha256": "2144ae809c40aaf7b4d39b8ceefb0d81853927e09a0cd4dc6ffbbbaadbf7a6b0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "5eb949818fc6f3209d134449dc2251de9a9fb7464327241a15d1cb0541e443ab",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "2febdf2b1ec05711a1da43e04928ad83fc814202688803d236e7cf8ccad1cda9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dc6823d084965a48adc039becbc3444a318823c4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dc6823d084965a48adc039becbc3444a318823c4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "fdc5c31bacd1440e5f656796573eab22b82cae6b0f53efe95690a5e66aa93f1c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a53c39133dd60510f462349a06b1e16f6ad5825"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a53c39133dd60510f462349a06b1e16f6ad5825",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "ebab96f9de69239cb486c252f78649a79c56ff2c234767372b00c35b0b112b8e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "sdkVersion": "1.8.0",
+  "extensionLoadErrors": [],
+  "commands": [
+    "task-focus",
+    "tasks",
+    "guard"
+  ],
+  "widgetKeys": [
+    "csl-panel"
+  ],
+  "taskBeforeGuard": true,
+  "guardVisible": true,
+  "focusedTaskRetainedAfterGuardRefresh": true,
+  "fiveSupervisionTools": true,
+  "widths": {
+    "1": true,
+    "2": true,
+    "10": true,
+    "40": true,
+    "80": true
+  },
+  "guardWithoutTasks": true,
+  "fullscreenMouseDispatch": true,
+  "mouseOpensRexClient": true,
+  "pauseCommand": true,
+  "configureCommand": true,
+  "shutdownStopsGuard": true,
+  "noModelPrompt": true
+}

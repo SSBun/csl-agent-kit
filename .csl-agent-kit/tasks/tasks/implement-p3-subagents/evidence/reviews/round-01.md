@@ -1,0 +1,14 @@
+# Review round 01
+
+- Schema: task-review-report/v1
+- Task: implement-p3-subagents
+- Round: 01
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/implement-p3-subagents/evidence/34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff.json#34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff
+- Task fingerprint: 762dc6a449a210f277801d34ed926b7ccc6d65b95ba38e1a1b2a64a756aca44a
+- Outcome: incomplete
+- Mode: independent subagent
+- Run: 46e2c872-3539-44e0-90e6-2e2c4b080f23
+
+## Reviewer feedback
+
+{"taskId":"implement-p3-subagents","snapshot":"snapshot:.csl-agent-kit/tasks/artifacts/implement-p3-subagents/evidence/34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff.json#34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"762dc6a449a210f277801d34ed926b7ccc6d65b95ba38e1a1b2a64a756aca44a","files":["docs/guide.md","pi/extensions/csl-subagent.ts","pi/lib/subagent-runtime.ts","tests/pi-subagent.test.mjs"],"runId":"46e2c872-3539-44e0-90e6-2e2c4b080f23","mode":"independent subagent","workspaceEvidence":[{"file":".csl-agent-kit/tasks/topics/subagent/resources/architecture.md","sha256":"89bf3c4619dd928d800f4fee9ba36226d47b03e953fe4f44b40502e0cb9e237e"},{"file":".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md","sha256":"36bbeb5691c739d2999388bc94d1f89229ed9e67b99d5e9ce7ff691bd8f990f9"},{"file":"pi/lib/subagent-roles.ts","sha256":"35d077ec875c779d6c392c2f77685ba7b82f7a0fca2762945787b692617ebad4"},{"file":"pi/lib/subagent-workspace.ts","sha256":"ddfe7dbb6bbcfafdb9e2cfdf4eef42289e6791c50212ae52f8798ce739885ed9"}],"outcome":"incomplete","findings":[],"risks":["影响 Target：会话隔离与完成通知。pi/extensions/csl-subagent.ts:39–60 仅注册 session_shutdown 清理；通知依赖创建 SessionRuns 时捕获的 ctx 及其 sessionManager 当前编号。未提供 Pi 1.4.0、1.10.0 在切换会话、重载及关闭时的事件契约或对应观察证据，无法确认旧运行必被取消、旧组件被清除且通知始终归属正确。此项阻塞该生命周期边界的验证，需主会话补充 SDK 调用链或相应模拟证据。","影响 Target：当前快照身份。已完整读取所列八个文件，但授权工具未返回文件摘要，也未读取受管快照清单；无法独立核对当前内容与指定 snapshot/fingerprint 是否一致。此项阻塞对指定快照的最终核验，需主会话核对八个文件身份及审查期间是否漂移。"],"previous":[],"checks":"仅做只读检查，未执行测试。按顺序完整分页读取 review.files 的 docs/guide.md、pi/extensions/csl-subagent.ts、pi/lib/subagent-runtime.ts、tests/pi-subagent.test.mjs，并完整读取额外授权的 architecture.md、roadmap.md、subagent-roles.ts、subagent-workspace.ts。追踪 spawn→容量预留→FIFO drain→材料准备→独立 Agent→finish→通知，以及取消排队、取消运行和 wait 中断路径：排队取消直接终结，不启动材料读取；执行取消通过各自 AbortController，退出后释放名额；finish 的终态保护阻止重复通知。检查 Git：runtime、extension 的工作区 diff 均返回 No changes，测试文件为未跟踪，guide 存在工作区修改。未发现已证实的并发或单项取消阻塞问题。","authorEvidence":"仅继承委托文本中的作者陈述：Pi 1.4.0、1.10.0 strict tsc 通过；模拟四运行三排队、取消及依次补位、八项八通知、length 前缀与未知尾长；两版 P2 模拟二十轮审查及证据漂移拒绝。未提供这些检查的原始日志、脚本和版本绑定记录，本次未重跑。已读取测试源码；其中包含准备阶段容量、取消隔离及终态事件唯一性用例，但源码本身不证明测试已通过。","limits":"实际模式为独立只读审查，首次检查，无历史 TR 项。覆盖所列完整文件及允许的 Git 查询；未执行测试、真实供应商调用或终端目测，未修改任何文件或任务状态。无额外目录授权，未检查外部 SDK 的会话生命周期实现。Findings：none；因会话生命周期和快照身份的必要证据缺口，本次结果不完整。"}

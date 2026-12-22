@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "show-guard-message-timestamps",
+  "files": [
+    {
+      "path": "bin/guards/messages.js",
+      "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6e70e4e0efa40f13f1912d248a79b8387630da4e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6e70e4e0efa40f13f1912d248a79b8387630da4e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-messages.ts",
+      "sha256": "e473dd625fb096e6f9127e71223f551094e7585ccf7ca1b2d1de2215c4ce5404",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b82c39d74c92954479a9ace770946fa157174dc9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b82c39d74c92954479a9ace770946fa157174dc9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-overlay.ts",
+      "sha256": "7b0a7fd59cbe2273b857f2ae7343f9e0fda1d787c18b558ea142b639a191f27b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "afe411c759dce15ccdf77641365ac2361a4bcddc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "afe411c759dce15ccdf77641365ac2361a4bcddc",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

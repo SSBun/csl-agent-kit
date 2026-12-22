@@ -1,0 +1,55 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-archive-restore",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "5c716730cf3c0cef8828b76a7613c9815f2e7833aa39e726fccf52d093c7c888",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "81d1f2b944c7e191e5f5a78569b5f86b2788c3d11f3b34aafdc4c8c075b86af4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "2e6900c5da2d4750bde5c087d6eaabd025b7a39c68d6d5caa35e07f61d6937f2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-store.ts",
+      "sha256": "7b3e1b9e3de33cfac4fb282f19ba332c7db14ac16556d8aa3bcd13aca189699b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "61f6877e47257e64458e30949e7d9a7081c338c7d9d3e49298af2a24f178345b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

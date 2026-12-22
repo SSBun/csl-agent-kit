@@ -1,0 +1,22 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "workspace-widget-preview",
+  "files": [
+    {
+      "path": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "c09d71694a3d46851fa6d959b9b200013e15da2ddb69d4a2e2178e557ee76ae5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "0bce307a393c66e657237e502194382b995c697e49310d9965012c7e61b4b2f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

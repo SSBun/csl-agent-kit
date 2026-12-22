@@ -1,0 +1,237 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-measured-improvements",
+  "files": [
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "bdd4603d609ca479f266bfc829afe2054df7459186446c212af58d5e77935f51",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "d39cef04ce6a4b5e61edeceb86e4d47f7e49f7835ebc55fb2fdf035de43f3b7a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/projects.js",
+      "sha256": "d81750ef99f9716102ef616762be50f760859ee6f430b5103fde2f5de129c5ff",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ee1030f40bac173f5c91e04344c44510983660f3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ee1030f40bac173f5c91e04344c44510983660f3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/retrieval.js",
+      "sha256": "3dea9c1c5811c4038f78bb661411b4fb6548ebd0da4b8f3668bbd475ea84055a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a4036081ae8f4f67c7bbaab0ac646b66376d6a0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a4036081ae8f4f67c7bbaab0ac646b66376d6a0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/store.js",
+      "sha256": "09f4ca692d5b9a2475ef7e77ff8ffad9175f7b4e07e39cb42a76753cb550261f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8ea0095b26943a37f4d14cb970510758b5ea6330"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8ea0095b26943a37f4d14cb970510758b5ea6330",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "2510b0e6b46552e6d4367518ac96909414d742f3b4107e5af29ae2e2bf0bf371",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/after.json",
+      "sha256": "2153399cede94d332fbbbfd0e87d50f59a227e5c34778521ec627ae66264ff13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/baseline.json",
+      "sha256": "695c4e1cfbca983626ca043e24226c145ca90b6ae91d4932b2270c7b438bfe3c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/compare.js",
+      "sha256": "b457b735738b13fce7bad6a7e8de877a00b90d1eba43d8b622509cd501c62e48",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/concurrency-after.json",
+      "sha256": "e41fb8a32d26fff60042ed6301392f16e88fa7a0cdef15b23cef63f9d2201b45",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/concurrency-before.json",
+      "sha256": "14e33a12379303c33e4333a3cb098966a3119b6402205ff6f04824d993c03a25",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/concurrency.js",
+      "sha256": "5a69b08ae191f9d049678ea5fbfbbede879e191a755eb545228f815dc1736154",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lifecycle.js",
+      "sha256": "c29a91b3f72236ce315d8747d0c40127447caffd9817467a7cf3f4ec2edbdd97",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/run.js",
+      "sha256": "b8c6929e690319a494a5691dd9a3759819a554fdadc5e9bed4245b236206e73b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/scale-after.json",
+      "sha256": "91d1e52b088c6610c21d8895624029052b9a891140b5ea77cbc2f1d52426b373",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/scale-before.json",
+      "sha256": "531b833861a94a34ad6dbe870c8c293815d67cbdd7239fdb57f6944ff71e5be0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/scale.js",
+      "sha256": "803be4e96fca6d63ad55a1afc7f207b9cc5350e5e285b64688df91a3f10451ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "6c4aff53c45c0cf34dd4bf38c6ac526d8d1bd0e7eb4a7d002c7ce7eca0c842ae",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "18173413b4e163ec468349b0ccb7f2fa7a4efce627d4ada9b488c007b22fec1a",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-memory.md",
+      "sha256": "8b3ff97465e22cfb07ef5558ff162feafeca5dd6eef3cd48c20b7a251859671f",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

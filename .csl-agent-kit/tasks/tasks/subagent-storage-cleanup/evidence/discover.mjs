@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {tmpdir} from 'node:os';
+const dir=fs.mkdtempSync(tmpdir()+'/csl-discover-');
+process.env.CSL_AGENT_KIT_HOME=dir+'/home';process.env.PI_CODING_AGENT_DIR=dir+'/agent';
+const path=process.env.PI_MODULES+'/@earendil-works/pi-coding-agent';
+const sdk=await import(path+'/dist/index.js');
+const pkg=fs.readFileSync('package.json');
+const {pi,files}=JSON.parse(pkg);console.log(JSON.parse(fs.readFileSync(path+'/package.json')).version,createHash('sha256').update(pkg).digest('hex'),pi.extensions,files.includes('pi/'));
+const settingsManager=sdk.SettingsManager.inMemory({packages:[process.cwd()]});
+const loader=new sdk.DefaultResourceLoader({cwd:dir,agentDir:dir+'/agent',settingsManager,noSkills:true,noPromptTemplates:true,noThemes:true});
+await loader.reload();const loaded=loader.getExtensions();console.log('errors',loaded.errors.map(e=>e.error));
+for(const ext of loaded.extensions)for(const name of ext.commands.keys())if(name.startsWith('subagent'))console.log(ext.path,name,typeof ext.commands.get(name).handler);

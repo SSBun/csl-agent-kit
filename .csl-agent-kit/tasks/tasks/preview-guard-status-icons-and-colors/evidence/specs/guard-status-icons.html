@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Guards 状态 · 图标与配色预览</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      --mono: "SF Mono", Menlo, Consolas, monospace;
+      --edge: #2c3848;
+      --muted: #a5b2c4;
+      --accent: #7dd3fc;
+      color: #edf3fa;
+      background: #10141b;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    main { max-width: 1192px; margin: auto; padding: 38px clamp(16px, 4vw, 48px) 40px; }
+    .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    h1 { font-size: clamp(25px, 4vw, 38px); letter-spacing: -.035em; }
+    .intro p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .switch { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--edge); border-radius: 8px; background: #151d28; }
+    .switch button { min-width: 52px; padding: 6px 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 13px; }
+    .switch button[aria-pressed="true"] { background: #244055; color: #d9f3ff; }
+    .samples {
+      --terminal: #0c1118;
+      --terminal-text: #ecf1f7;
+      --terminal-muted: #a7b4c7;
+      --terminal-accent: #7dd3fc;
+      --terminal-edge: #2b3e51;
+    }
+    .samples[data-theme="light"] {
+      --terminal: #f8fafc;
+      --terminal-text: #172237;
+      --terminal-muted: #475569;
+      --terminal-accent: #075985;
+      --terminal-edge: #c3d2e3;
+    }
+    .readout, .badge { --tone: var(--dark); }
+    .samples[data-theme="light"] :is(.readout, .badge) { --tone: var(--light); }
+    .display { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; padding: 0; }
+    .sample-frame { min-width: 0; border: 1px solid var(--edge); border-radius: 9px; overflow: hidden; background: #161e2a; }
+    .sample-frame h2 { padding: 8px 13px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .terminal { min-height: 84px; padding: 12px 14px; background: var(--terminal); color: var(--terminal-text); font: 13px/1.7 var(--mono); }
+    .terminal-heading { color: var(--terminal-accent); font-weight: 700; }
+    .faint { color: var(--terminal-muted); }
+    .panel-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+    .panel-identity { overflow-wrap: anywhere; }
+    .readout { color: var(--tone); white-space: nowrap; font-weight: 700; }
+    .glyph { display: inline-block; width: 1.5ch; text-align: center; font-family: var(--mono); }
+    .chat-frame { border: 1px solid var(--terminal-edge); padding: 4px 9px; }
+    .chat-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .sample-label { margin-top: 20px; margin-bottom: 9px; font-size: 14px; font-weight: 650; }
+    .registry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .state { min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 3px 9px; text-align: left; align-items: baseline; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 7px; background: #161e2a; }
+    .state:hover { border-color: #56718b; }
+    .state[aria-pressed="true"] { border-color: #6ab1d7; background: #1b2c3b; }
+    .state-heading { min-width: 0; }
+    .badge { display: inline-flex; gap: 4px; align-items: baseline; max-width: 100%; padding: 3px 6px; border-radius: 4px; background: var(--terminal); color: var(--tone); font: 650 12px/1.25 var(--mono); }
+    .badge .glyph { flex: none; }
+    .code { color: var(--muted); font: 11px/1.4 var(--mono); }
+    .desc { grid-column: 1 / -1; color: #bbc7d6; padding-left: 3px; font-size: 12px; line-height: 1.55; }
+    @media (max-width: 780px) {
+      .display { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .terminal { min-height: 0; }
+    }
+    @media (max-width: 570px) {
+      main { padding-top: 22px; }
+      .intro { margin-bottom: 14px; }
+      .registry { grid-template-columns: minmax(0, 1fr); }
+      .terminal { padding-inline: 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div>
+      <h1>Guards 状态图标</h1>
+      <p>选择状态，查看它在面板和聊天浮窗中的显示。</p>
+    </div>
+    <div class="switch" role="group" aria-label="终端底色">
+      <button type="button" data-theme="dark" aria-pressed="true">深色</button>
+      <button type="button" data-theme="light" aria-pressed="false">浅色</button>
+    </div>
+  </header>
+  <div class="samples" id="samples" data-theme="dark">
+    <div class="display" aria-live="polite">
+      <section class="sample-frame" aria-labelledby="panel-title">
+        <h2 id="panel-title">Guards 面板</h2>
+        <div class="terminal" lang="en">
+          <div><span class="terminal-heading">🛡 Guards</span><span class="faint"> · Click a Guard to chat</span></div>
+          <div class="panel-row"><span class="panel-identity"><span class="faint">└─</span> Release Guard <span class="faint">(Session Guard) ·</span></span><span class="readout"></span></div>
+        </div>
+      </section>
+      <section class="sample-frame" aria-labelledby="chat-title">
+        <h2 id="chat-title">聊天浮窗标题</h2>
+        <div class="terminal" lang="en">
+          <div class="chat-frame">
+            <div class="chat-heading"><span class="terminal-heading">🛡 Release Guard</span><span class="faint" aria-hidden="true">×</span></div>
+            <div><span class="readout"></span><span class="faint"> · <span id="viewer-mode" lang="zh-CN">可对话</span></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section aria-labelledby="registry-title">
+      <h2 class="sample-label" id="registry-title">12 个会话状态与 Idle 空状态</h2>
+      <div class="registry" id="registry"></div>
+    </section>
+  </div>
+</main>
+<template id="row">
+  <button type="button" class="state" aria-pressed="false">
+    <span class="state-heading"><span class="badge" lang="en"><span class="glyph" aria-hidden="true"></span><span class="label"></span></span></span>
+    <code class="code"></code>
+    <span class="desc"></span>
+  </button>
+</template>
+<script>
+  const states = [
+    { id: 'idle', icon: '○', label: 'Idle', dark: '#94a3b8', light: '#475569', desc: '当前会话没有 Guard 实例。静态显示，点击底栏可创建 Guard。', viewer: '未部署' },
+    { id: 'starting', icon: '◌', label: 'Starting', dark: '#8bbaff', light: '#1e4c95', desc: '正在初始化进程、模型和会话。', viewer: '连接中' },
+    { id: 'configuring', icon: '◇', label: 'Setting up', dark: '#b9a9f4', light: '#5b3e98', desc: '正在配置监督，等待显式启动。' },
+    { id: 'sleeping', icon: '◷', label: 'Sleeping', dark: '#78dfac', light: '#166534', desc: '自动监督已开启，等待下次定时检查。' },
+    { id: 'watching', icon: '◎', label: 'Watching', dark: '#68ded9', light: '#0d655f', desc: '自动监督已开启，由事件或手动检查唤醒。' },
+    { id: 'waiting_user', icon: '?', label: 'Waiting for user', dark: '#facc69', light: '#854d0e', desc: '目标正在等待用户输入或确认。' },
+    { id: 'thinking', icon: '⋯', label: 'Thinking', dark: '#e0a9ff', light: '#7c3296', desc: 'Guard 模型正在处理一轮聊天或检查。' },
+    { id: 'tool_running', icon: '⚙', label: 'Running tool', dark: '#ffac77', light: '#974115', desc: 'Guard 正在执行工具。' },
+    { id: 'paused', icon: '‖', label: 'Paused', dark: '#b1bdd2', light: '#475779', desc: '自动监督暂停，仍可打开聊天。' },
+    { id: 'completed', icon: '✓', label: 'Completed', dark: '#b8e788', light: '#486916', desc: '本轮监督完成，可以在原聊天配置下一轮。' },
+    { id: 'needs_attention', icon: '!', label: 'Needs attention', dark: '#fda4af', light: '#9f1239', desc: '自动监督已停止，需要查看报告或错误。' },
+    { id: 'disconnected', icon: '↯', label: 'Disconnected', dark: '#ff8c86', light: '#9c332b', desc: '目标连接中断，或面板暂无当前运行状态。', viewer: '只读 / 未连接' },
+    { id: 'stopped', icon: '■', label: 'Stopped', dark: '#cdb39e', light: '#68523e', desc: '执行进程已停止或未能启动。', viewer: '仅控制' },
+  ];
+  const samples = document.getElementById('samples');
+  const registry = document.getElementById('registry');
+  const template = document.getElementById('row');
+  const readouts = document.querySelectorAll('.readout');
+  const themes = document.querySelectorAll('.switch button');
+  const viewer = document.getElementById('viewer-mode');
+
+  function applyColors(el, state) {
+    el.style.setProperty('--dark', state.dark);
+    el.style.setProperty('--light', state.light);
+  }
+
+  function select(state) {
+    for (const row of registry.children) row.setAttribute('aria-pressed', String(row.dataset.state === state.id));
+    for (const readout of readouts) {
+      const icon = document.createElement('span');
+      icon.className = 'glyph';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = state.icon;
+      applyColors(readout, state);
+      readout.replaceChildren(icon, ` ${state.label}`);
+    }
+    viewer.textContent = state.viewer || '可对话';
+  }
+
+  for (const state of states) {
+    const row = template.content.firstElementChild.cloneNode(true);
+    row.dataset.state = state.id;
+    applyColors(row, state);
+    row.querySelector('.glyph').textContent = state.icon;
+    row.querySelector('.label').textContent = state.label;
+    row.querySelector('.code').textContent = state.id;
+    row.querySelector('.desc').textContent = state.desc;
+    row.addEventListener('click', () => select(state));
+    registry.append(row);
+  }
+  for (const button of themes) {
+    button.addEventListener('click', () => {
+      samples.dataset.theme = button.dataset.theme;
+      for (const item of themes) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+  select(states.find(state => state.id === 'waiting_user'));
+</script>
+</body>
+</html>

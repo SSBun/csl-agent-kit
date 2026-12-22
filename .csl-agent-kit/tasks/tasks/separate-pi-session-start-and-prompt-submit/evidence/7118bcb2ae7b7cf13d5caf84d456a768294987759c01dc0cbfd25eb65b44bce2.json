@@ -1,0 +1,109 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "separate-pi-session-start-and-prompt-submit",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "56610f3e59d2a8bf74f4b94306598f81f092b30eec451b87107583def23b9d01",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "372b0b3d11aa11237030185f2ee6ac9884d495ba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "3089792c8a3d94e422b39843904a05879559ce172e3fbce1818560f7a217256c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de486886d73e9ac13eaca271d9711e58d336c22f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de486886d73e9ac13eaca271d9711e58d336c22f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "e30f9574c4934134a3651c531e8f17963b43b807602dc13b900226bc5f354f5f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2c9d48c6b1f8f00dd7318710322ee329b39886b3"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "aad43ce9b5e1dcd156a82a804145458c044cd4ecfc3c81140597f7ca14d937dd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e38c90a2277c13b5e44598717796b29f95beb52"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/session-start-protocols.json",
+      "sha256": "333ea43917fadd88da128efdc16578f841d4f3a666435b641a63e9c6b02e12b2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a25da59cb03e0d00a47ab48ab539d0393956fc68"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "sha256": "c2dcb4bf314777ac9ba0ee8e3b0020acabe91d6f3af1b0b247182536f520ecae",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "6286402eca334afafde301a5e7d012fd7ad14178"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-context-hooks.test.mjs",
+      "sha256": "b57b274c2aeb045221bdc7ee2ce974324fe6cedee0c95a475509e74e82b7e464",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

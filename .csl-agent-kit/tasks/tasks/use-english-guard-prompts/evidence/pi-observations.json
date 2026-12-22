@@ -1,0 +1,74 @@
+{
+  "run": {
+    "sdk": "1.8.0",
+    "model": "deterministic-local",
+    "defaultTwo": true,
+    "customizedThree": true,
+    "disabledContinuesAtFour": true,
+    "progressResetsStreak": true,
+    "duplicateAndManualNotCounted": true,
+    "blockedAndCompleteStillStop": true,
+    "targetWaitDoesNotInvokeModel": true,
+    "unknownDeliveryBlocksResume": true,
+    "currentWriterOnly": true,
+    "detachedWriterRejected": true,
+    "invalidLimitRejected": true,
+    "savedAcrossRestart": true,
+    "stateAndOtherGuardPreserved": true,
+    "statusAndUpdateVisible": true,
+    "englishSetupChatAndAutomaticWake": true,
+    "englishTools": true,
+    "contextAndInputPreserved": true,
+    "newCycleAndCompletedPrompt": true,
+    "historyHidesInternalMarker": true
+  },
+  "reuse": {
+    "sdk": "1.8.0",
+    "model": "deterministic-localhost",
+    "configurationSaved": {
+      "goal": "核对合成清单 B",
+      "responsibilities": [
+        "只观察新的执行结果"
+      ],
+      "completionCriteria": [
+        "看到 B 的合成回执"
+      ]
+    },
+    "configurationArmedTimer": false,
+    "completedRestartKeptStateAndSession": true,
+    "sameGuardSameTargetSameSession": true,
+    "confirmedStartAfterClosingOverlay": true,
+    "completedStatusShowsSlashStart": true,
+    "completionOnlyFilledEditor": true,
+    "ordinaryQuestionArmedTimer": false,
+    "readOnlyRejected": true,
+    "genuineUserHoldRejected": true,
+    "stoppedTargetRejected": true,
+    "pendingDeliveryRejected": true,
+    "unknownDeliveryRejected": true,
+    "oldLedgerPreserved": true,
+    "progressReset": true,
+    "oldHistoryAndResultExcludedFromAutomaticEvidence": true,
+    "prematureCompletionRejected": true,
+    "completedAfterNewTargetResult": true
+  },
+  "dispatch": {
+    "sdk": "1.8.0",
+    "naturalConversationUsesAgentTool": true,
+    "restatesCurrentRequirementAfterReadingRealCheckpoint": true,
+    "originalAndRestatementReachedTarget": true,
+    "deniesRestatementFromPreviousUserText": true,
+    "busyTargetRestatementRejected": true,
+    "nativeOverlayManualReceipt": true,
+    "multilineExactlyPreserved": true,
+    "oneDispatchPerDirectInput": true,
+    "oldInputAndRewrittenTextRejected": true,
+    "detachedWriterRejected": true,
+    "busyTargetRejected": true,
+    "ordinaryChatDoesNotDispatch": true,
+    "externalViewerNaturalDispatch": true,
+    "legacyViewerHasNoDispatchTool": true,
+    "supervisionRemainsPaused": true,
+    "localMockOnly": true
+  }
+}

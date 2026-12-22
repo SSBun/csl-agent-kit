@@ -1,0 +1,176 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-task-artifacts",
+  "title": "迁移当前工作区任务产物到方案 A",
+  "version": 18,
+  "updatedAt": "2026-12-17T07:37:14.523Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T07:21:16.611Z",
+  "scope": "任务附件清点、可恢复迁移及读取验证，保留历史引用",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "move",
+      "description": "任务内可读文档和辅助材料，保留证据、核对迁移结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "plan",
+      "description": "盘点、检查引用并预览"
+    },
+    {
+      "id": "move",
+      "description": "备份、发布、验证、清理可安全移除的源"
+    }
+  ],
+  "startedAt": "2026-12-17T07:21:16.682Z",
+  "states": {
+    "plan": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:21:16.803Z",
+      "result": "旧树 5594 个文件，9 项仅旧版索引，历史清单和快照固定路径。采用保留原件的一次性迁移。",
+      "finishedAt": "2026-12-17T07:29:06.464Z"
+    },
+    "move": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:29:06.587Z",
+      "result": "持锁发布 5067 份，源、备份、目标 5611 项核验通过。",
+      "finishedAt": "2026-12-17T07:32:33.667Z"
+    }
+  },
+  "results": {
+    "move": "逐项验证清单 51001e2ac064507d99bdb64f113fd10e01a7fd5f1ff5b4ddfa4c5104cf341211，5611 条源及备份和目标，145 个有效相对链接，16 处原有未解析，16 份阅读副本修正链接或目录。任务浏览器读取 38 项 55 份，另 2 份仅旧版任务可直接打开。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "state",
+      "kind": "file",
+      "path": ".csl-agent-kit/migrations/task-artifacts-20261217/state.json",
+      "targetIds": [
+        "move"
+      ]
+    }
+  ],
+  "summary": "方案 A 一次性迁移，历史原件不删除、不双写，9 个仅旧版任务未做格式转换。",
+  "notes": [
+    {
+      "at": "2026-12-17T07:34:56.799Z",
+      "kind": "pause",
+      "text": "独立审查授权材料不足，补充路径并刷新同目录描述修订后的快照。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:37:13.063Z",
+      "kind": "review",
+      "text": "复核独立审查样本和历史保护边界，清单摘要与宿主一致，未发现阻断问题。",
+      "planRevision": 1
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "批量迁移，核对集合清单摘要、一次性执行逻辑及代表性输出，全量内容另逐项核验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/migrations/task-artifacts-20261217/.gitignore",
+        "sha256": "deeda158c8a78ad272836837ba2e3670e9784cceaf796bae0fed7d4175f03ebd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py",
+        "sha256": "99e002f2f910c5c24efdb5db38f531a9fa416c3fa04f6c69b9b9a808c90b9d57",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-artifacts-20261217/state.json",
+        "sha256": "6265e59af49c39c615d009175b6e8d34f6888007cd5618ae015dafea10c3d08c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-budget/artifacts/report.md",
+        "sha256": "30d804432424a5db0040cfe3c703b016a5607e8eaf8974d3aa560f6b5a238fcf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/hard-review/artifacts/report.md",
+        "sha256": "1c709c898f2173e63b554c6e40f6acb5c85778c46962bdd975cae24125f0ab46",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/role-registry/artifacts/report.md",
+        "sha256": "489961c4894c721d3a7d360f217b5a02de55818d9ed93e4135838067a0420bd7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/task-contract-dedup/artifacts/authority-map.md",
+        "sha256": "3177b65c709105bae6b45c3b2731b05998719b29aaa516b680e42a2a6e1b59e9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a",
+    "snapshot": "snapshot:migrate-task-artifacts:dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a",
+    "extra": [
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "f7b7eb602f103de41661dad22eeccb7cea73b47f8d52276d344d5993c5349d3a"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1725632b82d8cd031a5182eaadad52eebb64baffe99e430a85c271f63f02d968"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/role-registry/evidence/report.md",
+        "sha256": "489961c4894c721d3a7d360f217b5a02de55818d9ed93e4135838067a0420bd7"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+        "sha256": "78fbc65f62ab0d8a8ec292104516555f6de2efba6d6498cd2f155fe7d5023db3"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+        "sha256": "6882a638f0bf06c91b155a5ceca4751f35f2358efe3b7ff173cca0e13c91b9b7"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/task-contract-dedup/evidence/authority-map.md",
+        "sha256": "c81c7161c29de358290ea0e566a0437fcd13637aade52520ff41be5a7c1ccd96"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-artifacts-20261217/manifest.jsonl",
+        "sha256": "51001e2ac064507d99bdb64f113fd10e01a7fd5f1ff5b4ddfa4c5104cf341211"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "06ebdeb5-ff80-4235-b91a-93d548208c5b",
+      "snapshot": "snapshot:migrate-task-artifacts:dedb08774f21c2b48bfcf70d5bf43ef2fb473b06e8c3f45e6eeafb344e959f0a",
+      "outcome": "no blocking findings",
+      "archiveHash": "1be43646916e078b550af6da630418353fee514599f9e650150655e7c472b22f"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "审查后全量 verify 复核 5611 项及 145 个相对链接，原件保留，浏览入口实测 38 项 55 份，旧版两份仅可直接打开。未运行单测或交互 TUI。",
+    "at": "2026-12-17T07:37:13.760Z"
+  },
+  "completedAt": "2026-12-17T07:37:14.523Z"
+}

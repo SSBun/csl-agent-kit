@@ -1,0 +1,22 @@
+{
+  "pluginVersion": "0.89.1",
+  "sourceHashes": {
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/core.js": "7bc75f0ceb7e8e1bd6fe602962a26f3474e0f0089cc12cf669fc1939e03660b7",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/daemon.js": "c4ee1578ef019c48d3e3dc0b32492ef3314a54089a74593c0129792bb1c314a7",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/goal.js": "70c40894a50f21d9a7df9235eebd493449c46707f6de5b2a5369a0e815dddef1",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/runtime.js": "4eeaa33db90178af40f9b33cdc8aaa6477651a0f2c92e29c7a71b10d96a64860",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/bridge.js": "12434e6dade2a1971e72c8b1ad8841cf6c202027bc87c539f2c95263d677104f",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts": "d9f2cb136afa5ab7adc8a515497b16e42ae2e8bca9dce60295ad5f16e3a050c0",
+    "/Users/caishilin/.pi/agent/npm/node_modules/pi-subagents/package.json": "6df5a7b35bc937e7c31313e2001f8253f55fefe901fa06714f5719bc2e982060",
+    "/Users/caishilin/.pi/agent/npm/node_modules/pi-subagents/src/runs/shared/child-session.js": "9bdd77e48456bac70341129d90c655012e0d781d7f7720c78128938aee842432",
+    "/Users/caishilin/.pi/agent/npm/node_modules/pi-subagents/src/runs/foreground/execution.js": "f712e0f7b52d05147107e19c034739bc9fc68aad5790fb37e51d14a0ef21376c",
+    "/Users/caishilin/.pi/agent/npm/node_modules/pi-subagents/src/intercom/native-supervisor-channel.js": "99b782a14ea70f88e4285f8eb925886d67a4570d9d1e887eb1086ddddc614f68"
+  },
+  "conclusions": [
+    "Guard是独立SupervisorAgent服务，并不通过pi-subagents执行器运行。",
+    "Guard交互使用持久AgentSession；自动目标评估使用completeSimple，Core持有调度与投递资格判定。",
+    "Guard经Unix socket JSON RPC通信，并保存目标状态与投递账本；默认本地子Agent监督通道使用请求/回复文件。",
+    "普通子Agent执行完成释放会话；Guard每轮评估后仍保留服务及交互会话，停止/owner失效时清理。"
+  ],
+  "verification": "静态源码追踪；未部署或运行实例，未运行测试。"
+}

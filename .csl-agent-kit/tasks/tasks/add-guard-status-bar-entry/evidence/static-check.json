@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/guard-status.ts",
+    "pi/GUARDS.md",
+    "bin/guards/bridge.js",
+    "bin/guards/deployment.js",
+    "bin/guards/deployment-client.js",
+    "bin/guards/navigation.js",
+    "bin/guards/client.js"
+  ],
+  "baselineFiles": 5,
+  "javascriptSyntax": "passed",
+  "strictTypecheckAgainstPi": "1.8.0",
+  "localMarkdownLinks": 1,
+  "jsonExamples": 0,
+  "guardShortcutsRemoved": true,
+  "testsRun": false
+}

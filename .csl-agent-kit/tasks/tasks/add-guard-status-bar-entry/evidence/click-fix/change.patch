@@ -1,0 +1,69 @@
+--- a/bin/guards/navigation.js
++++ b/bin/guards/navigation.js
+@@ -11,9 +11,16 @@
+   const { stdout } = await exec("rex", ["--timeout", "5s", ...args], { timeout: 7000, maxBuffer: 128 * 1024 });
+   return stdout.trim() ? JSON.parse(stdout) : null;
+ }
+-async function back(block) {
+-  if (!BLOCK.test(block || "")) r.fail("NO_TARGET_TERMINAL", "No verified Rex target terminal is available");
+-  await exec("rex", ["--timeout", "5s", "focus", "-s", block, block], { timeout: 7000 });
++async function back(block, sourceBlock = block) {
++  if (!BLOCK.test(block || "") || !BLOCK.test(sourceBlock || "")) r.fail("NO_TARGET_TERMINAL", "No verified Rex target terminal is available");
++  const target = await rex(["block", "inspect", block, "-s", sourceBlock, "--json"]);
++  const source = block === sourceBlock ? target : await rex(["block", "inspect", sourceBlock, "-s", sourceBlock, "--json"]);
++  await exec("rex", ["--timeout", "5s", "focus", "-s", sourceBlock, block], { timeout: 7000 });
++  const client = source?.block?.owner;
++  if (!/^client:[a-f0-9-]{36}$/.test(client || "")) return;
++  if (!/^session:[a-f0-9-]{36}$/.test(target?.session_id || "") || !/^window:[a-f0-9-]{36}$/.test(target?.block?.window_id || "")) r.fail("NAVIGATION_UNKNOWN", "Rex did not identify the viewer's session and window");
++  // Server focus does not select the visible tab in the owning Rex app.
++  await exec("rex", ["--timeout", "5s", "-C", client, "do", "session.select", "--args", JSON.stringify({ session_id: target.session_id, window_id: target.block.window_id })], { timeout: 7000 });
+ }
+ async function open(bridge, guardId) {
+   if (bridge.opening.has(guardId)) return bridge.opening.get(guardId);
+@@ -29,13 +36,16 @@
+     const viewer = bridge.viewers.get(guardId);
+     const block = snapshot.viewerBlock || (viewer?.generation === config.generation ? viewer.block : null) || (cached?.generation === config.generation && Date.now() - cached.created < 5000 ? cached.block : null);
+     if (BLOCK.test(block || "")) {
+-      try { await rex(["block", "inspect", block, "--json"]); await back(block); return { blockId: block, reused: true }; }
++      let exists = false;
++      try { await rex(["block", "inspect", block, "-s", config.targetBlock, "--json"]); exists = true; }
+       catch { bridge.clientBlocks.delete(guardId); }
++      if (exists) { await back(block, config.targetBlock); return { blockId: block, reused: true }; }
+     }
+     const created = await rex(["window", "new", `Guard ${r.clean(config.name, 80)}`, "-s", config.targetBlock, "-c", config.cwd, "--shell=none", "--env", `CSL_AGENT_KIT_HOME=${path.dirname(r.root())}`, "--json", "--", process.execPath, path.join(__dirname, "client.js"), bridge.targetId, guardId]);
+     const createdBlock = created?.block_ids?.[0];
+     if (!BLOCK.test(createdBlock || "")) r.fail("NAVIGATION_UNKNOWN", "Rex did not return a terminal ID; inspect the new tab before retrying");
+     bridge.clientBlocks.set(guardId, { block: createdBlock, generation: config.generation, created: Date.now() });
++    await back(createdBlock, config.targetBlock);
+     return { blockId: createdBlock, reused: false };
+   })();
+   bridge.opening.set(guardId, operation);
+@@ -50,13 +60,16 @@
+     const cached = bridge.deploymentBlock;
+     const block = deployment.viewerBlock || (cached && Date.now() - cached.created < 5000 ? cached.block : null);
+     if (BLOCK.test(block || "")) {
+-      try { await rex(["block", "inspect", block, "-s", bridge.adapter.targetBlock, "--json"]); await back(block); return { blockId: block, reused: true }; }
++      let exists = false;
++      try { await rex(["block", "inspect", block, "-s", bridge.adapter.targetBlock, "--json"]); exists = true; }
+       catch { bridge.deploymentBlock = null; }
++      if (exists) { await back(block, bridge.adapter.targetBlock); return { blockId: block, reused: true }; }
+     }
+     const created = await rex(["window", "new", "Guard · idle", "-s", bridge.adapter.targetBlock, "-c", bridge.adapter.cwd, "--shell=none", "--env", `CSL_AGENT_KIT_HOME=${path.dirname(r.root())}`, "--json", "--", process.execPath, path.join(__dirname, "deployment-client.js"), bridge.targetId]);
+     const createdBlock = created?.block_ids?.[0];
+     if (!BLOCK.test(createdBlock || "")) r.fail("NAVIGATION_UNKNOWN", "Rex did not return a deployment terminal ID; inspect before retrying");
+     bridge.deploymentBlock = { block: createdBlock, created: Date.now() };
++    await back(createdBlock, bridge.adapter.targetBlock);
+     return { blockId: createdBlock, reused: false };
+   })();
+   bridge.opening.set(key, operation);
+--- a/pi/GUARDS.md
++++ b/pi/GUARDS.md
+@@ -28,7 +28,7 @@
+ 
+ ## 状态栏入口与会话内部署
+ 
+-底部状态行始终显示 Guard 入口。尚未创建时显示 `🛡 Guard · idle`，不会创建监督进程或自动调用模型。fullscreen 模式可直接点击图标；regular 模式使用 `/guard` 打开相同入口。Guard 不再注册快捷键。
++底部状态行始终显示 Guard 入口。尚未创建时显示 `🛡 Guard · idle`，不会创建监督进程或自动调用模型。fullscreen 模式可直接点击图标；regular 模式使用 `/guard` 打开相同入口。Guard 不再注册快捷键。打开或复用窗口后，会在所属 Rex 客户端中显式切到该页签；客户端需允许 Rex 的远程控制。若客户端拒绝切换，会报告错误并保留已创建窗口，不重复新建，也不会自动修改 Rex 权限。
+ 
+ 首次打开会进入未部署的配置窗口：
+ 

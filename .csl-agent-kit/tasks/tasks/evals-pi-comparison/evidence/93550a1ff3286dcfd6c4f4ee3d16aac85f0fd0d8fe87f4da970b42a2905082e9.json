@@ -1,0 +1,70 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-pi-comparison",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/analyze.mjs",
+      "sha256": "54b9a8730b3590fe4bf5ab6fde70faae50e7ec459d2f858245ac90e9108ec438",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/assessment.md",
+      "sha256": "5d150cc8b51b6e9d36ca9544780e442629b30e01e459f4358479ea80967ab000",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/audit.json",
+      "sha256": "d6fb3bac3c014fa363eef1215707e8c015525bf9682051e13e89453d569910be",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/audit.mjs",
+      "sha256": "4881fa1597dbfd0834bbdf1c3303e9a6389afc1633e44a884e8a717f106c8ff9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/digests.sha256",
+      "sha256": "fbfc3f874c91a205e3cb7bd9cc063133eeb4e0c3da9cd4286e5a2a03a08cd779",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/live.log",
+      "sha256": "df159672938a921886cf14f18240ecad1f30c8f2c74f08bf13c22b9a37dc91e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/run.mjs",
+      "sha256": "cdfe463e653703825bd19408f8744fa9148bca61f6c965106841f03189b24a8f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pi-comparison/evidence/usage.json",
+      "sha256": "de688e76b8a3d49cfbe7272fc57a488cceccf205d19789ecdbd80c386ab2e1bd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

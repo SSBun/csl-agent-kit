@@ -1,0 +1,82 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "guard-status-lines",
+  "files": [
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "a1ef33bdf9b0b860559fc845b09328077892514e59101a7a03a9cbd627409246",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8b02dd23a3eb6704187d65d97efa5a88a1cfe26f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8b02dd23a3eb6704187d65d97efa5a88a1cfe26f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "5c199439e5681b16b2e516482f81e22bfb08ddee23fda91b96df784d3042f71d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdcc1b90897a9c46291dbb05d4b0c7ed1673987c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdcc1b90897a9c46291dbb05d4b0c7ed1673987c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "15c9f65f626a9f799eb3395f9cd4fbe66f1249412379c45a1742e8782145e858",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9df29a74db0558c979dc89363e11a16bfd8f72ab"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9df29a74db0558c979dc89363e11a16bfd8f72ab",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-messages.ts",
+      "sha256": "0c9f8d568d810af89d433353e4617acb03dd57b3f8a6bfed8e16652f1fad6735",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b82c39d74c92954479a9ace770946fa157174dc9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b82c39d74c92954479a9ace770946fa157174dc9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-presentation.ts",
+      "sha256": "388fa3e051f1e8e3278e8fde1a7dd55c37218d39e4a41f59123f9b06e2959724",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

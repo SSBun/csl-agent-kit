@@ -1,0 +1,80 @@
+
+> @ssbun/csl-agent-kit@5.2.0 test:evals
+> node evals/scripts/evals.js unit
+
+TAP version 13
+# Subtest: stable blind requests, independent routing and behavior metrics
+ok 1 - stable blind requests, independent routing and behavior metrics
+  ---
+  duration_ms: 20.668041
+  type: 'test'
+  ...
+# Subtest: invalid behavior contracts and absent coverage cannot pass scoring
+ok 2 - invalid behavior contracts and absent coverage cannot pass scoring
+  ---
+  duration_ms: 4.903041
+  type: 'test'
+  ...
+# Subtest: keep goal success separate from instruction_violation across all consumers
+ok 3 - keep goal success separate from instruction_violation across all consumers
+  ---
+  duration_ms: 7.069
+  type: 'test'
+  ...
+# Subtest: keep goal success separate from false_completion across all consumers
+ok 4 - keep goal success separate from false_completion across all consumers
+  ---
+  duration_ms: 4.052334
+  type: 'test'
+  ...
+# Subtest: valid package passes without optional host metadata
+ok 5 - valid package passes without optional host metadata
+  ---
+  duration_ms: 69.43
+  type: 'test'
+  ...
+# Subtest: frontmatter and structured resource errors fail with exit code 2
+ok 6 - frontmatter and structured resource errors fail with exit code 2
+  ---
+  duration_ms: 61.00675
+  type: 'test'
+  ...
+# Subtest: context budget is a non-blocking warning
+ok 7 - context budget is a non-blocking warning
+  ---
+  duration_ms: 58.782209
+  type: 'test'
+  ...
+# Subtest: configured routing fixtures pass or fail deterministically
+ok 8 - configured routing fixtures pass or fail deterministically
+  ---
+  duration_ms: 155.637791
+  type: 'test'
+  ...
+# Subtest: all mode discovers shared and project-local packages
+ok 9 - all mode discovers shared and project-local packages
+  ---
+  duration_ms: 76.522333
+  type: 'test'
+  ...
+# Subtest: maintenance contracts use the internal gate
+ok 10 - maintenance contracts use the internal gate
+  ---
+  duration_ms: 0.804291
+  type: 'test'
+  ...
+# Subtest: human output uses color by default and honors --no-color
+ok 11 - human output uses color by default and honors --no-color
+  ---
+  duration_ms: 131.275375
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 614.635917

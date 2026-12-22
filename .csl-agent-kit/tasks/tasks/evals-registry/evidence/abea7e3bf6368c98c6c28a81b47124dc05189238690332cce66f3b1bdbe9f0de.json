@@ -1,0 +1,55 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-registry",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-registry/evidence/checks.log",
+      "sha256": "604216953e66030f325fa1217323447ae0929ba588c65aa2f47f51f995b20d59",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-registry/evidence/inspect.cjs",
+      "sha256": "9742720f858e639211f8751939b1b308d8fced73e560bf6b7b3a5ed8b17efd4a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/README.md",
+      "sha256": "4ede38af1d72bf76edf803af5e58eb1db7586c0c62a5dbe9937edcdb5c1ebc10",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/scripts/evals.js",
+      "sha256": "34df4df76c6932e3477e9f8486563fb3763ae107bfa43abd1877bbcfdba70d7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/suites.js",
+      "sha256": "f562bdd1b0ec78a48e42f68c8e24ee181f2b302712d5eb44965daa4e5dc2aa80",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

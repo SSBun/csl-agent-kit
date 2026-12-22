@@ -1,0 +1,147 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-guard-message-rendering",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-message-rendering/evidence/before.json",
+      "sha256": "34801d1689857104c3d32bc8f9f6dc6eefa00ca73ed793e664f7b18390339b1d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-message-rendering/evidence/observations.json",
+      "sha256": "2005af4f3cf7a44f5211bd74c7b4588b344bea3056721b2154de070898f2f987",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-message-rendering/evidence/observe-live.mjs",
+      "sha256": "938e6eedc65cdd36e7e69703f31b2be4def488ec230084804d990505f3afe871",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-message-rendering/evidence/real-message-blocks.ansi",
+      "sha256": "0460a3d61177befb9d4f6d87deedcad13e5afec356473c1445754becf5b9838a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-message-rendering/evidence/tsconfig.json",
+      "sha256": "ca1b4aeb9f84095a693283a742eb4bd7cc692c995353318eed10a4ad2b257722",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "ec55f608e7ae5ee317417124240cc6f46cd3a0bda2b0c954a3cf28c6476885a1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dc6823d084965a48adc039becbc3444a318823c4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dc6823d084965a48adc039becbc3444a318823c4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "f5c15f8248366de51f1e5963d90c1a974d2a12acc6c691d56e736d62ff159a78",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d1a346c8b70372d0078665223e424e1932acbff0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d1a346c8b70372d0078665223e424e1932acbff0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/messages.js",
+      "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "5ffc359e25b66b1919945aa2fd795befd22e680a7f772c7d2012c384e5c70a34",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "5d8c7ba69ef2e8fa50755759d54bf3dbda08544f24b344f93965b5fecf1a32ed",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-messages.ts",
+      "sha256": "74cd731e4748d8ce410eaa2fcb513312af2196aa49fe3be4faeee5b2f547d664",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/guard-preview-messages.ts",
+      "sha256": "c58d1b93a9f45542acd1bab315bc3f6ddaf3ef8310b90e4e7df4fd48294fa2fa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7fb636b4c421d87cc62b665417931a6a2b4022f3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7fb636b4c421d87cc62b665417931a6a2b4022f3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

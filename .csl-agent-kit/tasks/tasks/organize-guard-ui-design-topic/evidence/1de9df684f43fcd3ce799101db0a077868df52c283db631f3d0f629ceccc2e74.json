@@ -1,0 +1,39 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "organize-guard-ui-design-topic",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics.md",
+      "sha256": "0da61536d280bdd21e9287039e346b18a9a5d314f0c0e44ff5a327c86dea47b1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c46b765557c9047b0bf89a670c266c317516b56e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c46b765557c9047b0bf89a670c266c317516b56e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/guard-ui-design.md",
+      "sha256": "3b0421205f67f212b58c93c7a9404d74f0810886ed7b1fb2af1dcd9fe683df19",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/guard-ui-design/revisions/dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589.md",
+      "sha256": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

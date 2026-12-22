@@ -1,0 +1,16 @@
+{
+  "finding": "TR-2",
+  "original": "可仅在内存中构造输入",
+  "incorrect": "Input may be built only in memory.",
+  "corrected": "For programmatic calls, you can also build the input entirely in memory.",
+  "onlySentenceChanged": true,
+  "beforeSha256": "07339a018060710e0431ad96e404185ad832dfd7e86f5432d1eaa8c88fffee42",
+  "afterSha256": "3c1e8f2eaa9d33535b55aa55e4a2ca77b62cff06d1357460e20eb3f88df85db7",
+  "meaning": "程序调用可选内存构造；不排除已支持的--input JSON文件路径。",
+  "caller": {
+    "file": "bin/memory/cli.js",
+    "sha256": "2bb9d971fa3de0f58053b44a7c75daad282c5d89f5f769c7b44c0bf10b668b2e",
+    "observation": "upgrade accepts --input and passes parsed input as prepared to migration.upgrade"
+  },
+  "runtimeOrDataActions": false
+}

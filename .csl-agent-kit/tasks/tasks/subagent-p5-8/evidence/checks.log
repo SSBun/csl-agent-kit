@@ -1,0 +1,12 @@
+1.4.0
+npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules --allowImportingTsExtensions pi/extensions/csl-subagent.ts pi/lib/subagent-*.ts
+exit 0
+1.10.0
+npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules --allowImportingTsExtensions pi/extensions/csl-subagent.ts pi/lib/subagent-*.ts
+exit 0
+independent shasum -a 256 -c from manifest
+pi/extensions/csl-subagent.ts: OK
+pi/lib/subagent-physical.ts: OK
+pi/lib/subagent-runtime.ts: OK
+tests/pi-subagent-apply.test.mjs: OK
+{"snapshot":"verified","reports":{"managed":false,"checked":0,"legacy":0},"semanticReview":"owner-attested"}

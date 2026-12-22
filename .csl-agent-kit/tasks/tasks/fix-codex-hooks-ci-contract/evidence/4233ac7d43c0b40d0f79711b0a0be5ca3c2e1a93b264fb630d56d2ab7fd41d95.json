@@ -1,0 +1,74 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-codex-hooks-ci-contract",
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "ffe5f1ed5026cd536bc9d03314a6bb374822fd94a97dffaacd84b7ffda2101cd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d6735d9a111c723e9252e3f1c48ac50b89d402cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d6735d9a111c723e9252e3f1c48ac50b89d402cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "hooks/codex-lifecycle.json",
+      "sha256": "badbb8e8f3a9868446cd02958be6422c373ea1137bc9b37a2f593aab33b900b9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7ee358cec250e994b895327cb1af586dd2f3d2ca"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7ee358cec250e994b895327cb1af586dd2f3d2ca",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "hooks/hooks.json",
+      "sha256": "63a7524ab4ddd21978b34c258c7a7bf19b88888f94a35cfd8037ffabe5a8e5a0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7d53b8cd359aac742e8ccb1e4d9f97b3108b4693"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7d53b8cd359aac742e8ccb1e4d9f97b3108b4693",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/cli-install-output.test.js",
+      "sha256": "736831bf9678fc77f5137f68c4c327de7f79120831c87de9d3c8e3f4fed1184a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "15e312e6ca8451e0faecf9d470bcd6a839c272c1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "15e312e6ca8451e0faecf9d470bcd6a839c272c1",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

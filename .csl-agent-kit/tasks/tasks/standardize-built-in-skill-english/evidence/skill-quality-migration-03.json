@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "status": "warning",
+  "summary": {
+    "pass": 0,
+    "warning": 1,
+    "failure": 0
+  },
+  "packages": [
+    {
+      "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-migration",
+      "name": "agent-migration",
+      "status": "warning",
+      "failures": [],
+      "warnings": [
+        {
+          "code": "context-budget",
+          "message": "Estimated initial-load tokens exceed the 1000-token budget: 2338."
+        }
+      ],
+      "stats": {
+        "context": {
+          "estimatedInitialLoadTokens": 2338,
+          "initialTokenLimit": 1000,
+          "skillLines": 72
+        },
+        "routing": {
+          "configured": false,
+          "cases": 22,
+          "misfires": 0
+        }
+      }
+    }
+  ]
+}

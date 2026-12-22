@@ -1,0 +1,24 @@
+{
+  "typeCheck": {
+    "sdkVersion": "1.8.0",
+    "typescriptVersion": "5.9.3",
+    "strict": true,
+    "files": [
+      "pi/extensions/csl-panel.ts",
+      "pi/extensions/csl-guard.ts",
+      "pi/extensions/csl-task-overlay.ts",
+      "pi/lib/panel.ts"
+    ],
+    "diagnostics": 0
+  },
+  "syntaxChecked": [
+    "bin/guards/bridge.js",
+    "bin/guards/client.js",
+    "bin/guards/daemon.js",
+    "bin/guards/navigation.js",
+    "bin/guards/runtime.js",
+    "bin/guards/schedule.js",
+    "tests/pi-task-overlay.test.mjs"
+  ],
+  "unitOrSuiteTestsRun": false
+}

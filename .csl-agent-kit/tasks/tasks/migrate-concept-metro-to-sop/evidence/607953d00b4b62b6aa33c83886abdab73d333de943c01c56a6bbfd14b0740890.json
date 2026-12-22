@@ -1,0 +1,14 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "migrate-concept-metro-to-sop",
+  "files": [
+    {
+      "path": "skills/meta/agent-sops/sops/concept-metro.md",
+      "sha256": "d3289801e4019dad3a4307d23e3bf94f7fb46bc81fb8e7620f0e5eb7ce721874",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

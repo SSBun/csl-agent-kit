@@ -1,0 +1,367 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "add-guard-status-bar-entry",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before-manifest.json",
+      "sha256": "dc3dc4ede4c52f8070734b9cb23d9b6369020b4a946d262491c41d5e6bcb5d11",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before/bin/guards/bridge.js",
+      "sha256": "cb5488ada650413a797f4cbbb42f5fe4f5e52704947e3a097073129ee21cd125",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before/bin/guards/client.js",
+      "sha256": "acd7605319a817e52d7c90405f0d12ff58436783198031db308f0a6e82cb7437",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before/bin/guards/navigation.js",
+      "sha256": "78acc844aa1f0c499240bf58eda1baed68251f48421c8259158c835eea99be8c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before/pi/GUARDS.md",
+      "sha256": "ea330ce618a9d632d7dd8f84452209e0a8fa92236a4af53dc8759a9e54437724",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/before/pi/extensions/csl-guard.ts",
+      "sha256": "6e48abab375a687bf719be08803266acc417d9ed732164daf5918b6d87edce53",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/change.patch",
+      "sha256": "a6d4e82b74180f8492185ec0acd7dbdcf516eb49fa737a2436a06b6c0e7c2c30",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/before/bin/guards/navigation.js",
+      "sha256": "264982454c10fbb2be4b94b194922c4d478b0888552f7969d2b9ba03fd5e4ccf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/before/pi/GUARDS.md",
+      "sha256": "95bce33650d957be518eefbb006900863d774cc10ae4ed5e5f9e6d0a0b8b0861",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/before/pi/extensions/csl-guard.ts",
+      "sha256": "d54314dc36084639369686400e6c1ff51828373be5e4f7913e1b82ddd4062dd6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/before/pi/lib/guard-status.ts",
+      "sha256": "0ad2259e2739fe97e7571b3dbb84b769f196246aa22e62c50b10ebc50ebafa8d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/change.patch",
+      "sha256": "d749d1313ffa581feae84b598b19fa5d141b43abe979cb7dd3dbd7d398cae73c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/gui-result.json",
+      "sha256": "11dec918c40f9a3733a08915e9443451156080193658bacb66c2e20ec48c2f87",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/native-host-result.json",
+      "sha256": "787687f7cd09615c249f0365f2502b446252fdf24ab84d3f8f7d6796be061a33",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/native-host.mjs",
+      "sha256": "4d95c6495e7650625027b217c794dd48c6193e10596ae0baf65a0795c943e857",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/native-rex-host.mjs",
+      "sha256": "7d7df5173ce68d006ab5cfe323fdc9ce74fc84dadc17d0022d83874cbe4c2cc9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/probe-before.png",
+      "sha256": "d1f022fcf6b3b351d2ac67c99aaa1356a9939f5e320a5b683d81d42dede670f6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/probe-settled.png",
+      "sha256": "2c6f1d132086fd8b33e88439cef7a93a9cce219fd089b2297b1aeb1f2b73e0f3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/rex-after-click.png",
+      "sha256": "8799aa7d332c53e1bb90145a901bcda4a5893a49771ba54884967b922d64e037",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/rex-entry-regression.cjs",
+      "sha256": "104f27f4af3ed1bff1322b8146b76f4fcc9a865e4d19a9a53c3b25c532a91c0a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/rex-entry-result.json",
+      "sha256": "789992d706dba4fa363dcb8aec274fadf2569c52c1728f53a1d8ccac5a3f2ad5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/rex-selected-atomic.png",
+      "sha256": "011ba6c4882def099c36f68fcc89b3c25590a0ddde3d65faa02036c3a24bae6d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/scope-proof.json",
+      "sha256": "c46e3ef2e03a9825786f5af0cb901794403f2df9feb5f6a1ab37547d7959d017",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/self-check.md",
+      "sha256": "b2940abd7f58b64a61ad01445f7968bb399ef039adedf139c3f11ff6602bb277",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/verification-result.json",
+      "sha256": "53457aaf6b33482b630140dae007149b25cde7420e571c38e138e881b241ab2a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/click-fix/verification.cjs",
+      "sha256": "eb29370d55a2d8b325cf44d031df95aae08215d302d9670cfc0b8fdfdac433ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/entry-smoke-result.json",
+      "sha256": "f070085c1aee7539c70d9098de548a0c7711bdbf11fc897d5bf76c11f481f07b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/entry-smoke.cjs",
+      "sha256": "18cdcc6a7ebac5c068ceba53d1b3243c7134b8c8c45b33a25f23ef81fdc3e19b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/footer-smoke-result.json",
+      "sha256": "eb99f678686e1a8bd6d2eb71075bb60f85b95e7de3bb068ad861ec4f7108c444",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/footer-smoke.mjs",
+      "sha256": "4e346bd68612f364f5d50b92c92ce9ca04b3d75e1d6d49bfea1f5fd7d1717c0f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/rex-entry-result.json",
+      "sha256": "789992d706dba4fa363dcb8aec274fadf2569c52c1728f53a1d8ccac5a3f2ad5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/rex-entry.cjs",
+      "sha256": "967c59e5f28d789d8747d6ad8621542b60ec09942f8dbb0782608f90d2f353f8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/self-check.md",
+      "sha256": "ce4488f15a9a8c3d8d5ca74104c95a5dc6b599f2eca8ba651737cefe615bc6e3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/static-check.cjs",
+      "sha256": "c281dc596b348b5ff71c0a62f6fd8b0eb5bf49956d6ce92749e561bc7aadcc91",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/static-check.json",
+      "sha256": "984d1cd525f4388b53d47fff011befcb2843554f42ea0920dee8488f30673ceb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/evidence/typecheck.json",
+      "sha256": "9b63e8f0a16d2c96f575c375e6152d32d9125fa15cadfd4ab2233686edf20859",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "e2ae9d816f7fd75d80731033ffdadbb67c5295c9b490a7d17e55dc34b62d061f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "dd2726ea1ad4fdf0e2c36682fb2383160560be66639a0cc094738d396b85dfae",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/deployment-client.js",
+      "sha256": "22e846a3d2a5e097f0dc93f1369fe998763eeed926b73a199923869a817e971d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/deployment.js",
+      "sha256": "22757c0cfb01dd8ba06730fb5b8332478f5289be89e7a4fd097cbd69604cc5e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/navigation.js",
+      "sha256": "8bb7ba441b31d722dba0097d1fe160e2425e0b5726d990d38b16874fbe7fa371",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "13955474c79de96bb8c99ccef3e96e976e425cce0cf873695e201f5ee504c3d1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "099e176496231cbce3da6017be958734151676cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "099e176496231cbce3da6017be958734151676cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "d54314dc36084639369686400e6c1ff51828373be5e4f7913e1b82ddd4062dd6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/guard-status.ts",
+      "sha256": "0ad2259e2739fe97e7571b3dbb84b769f196246aa22e62c50b10ebc50ebafa8d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

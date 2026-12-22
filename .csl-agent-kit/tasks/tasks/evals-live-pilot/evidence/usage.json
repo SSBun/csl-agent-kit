@@ -1,0 +1,29 @@
+{
+  "unique": 10,
+  "totals": {
+    "input": 1556,
+    "output": 972,
+    "cacheRead": 34560,
+    "cacheWrite": 0,
+    "costUSD": 0.06515200000000002,
+    "durationMs": 55854,
+    "modelCalls": 10,
+    "toolCalls": 0
+  },
+  "ms": [
+    3906,
+    4250,
+    4990,
+    5085,
+    5100,
+    5145,
+    5347,
+    6058,
+    7458,
+    8515
+  ],
+  "medianMs": 5122.5,
+  "partialMissing": 6,
+  "fullMissing": 0,
+  "prefixMatches": true
+}

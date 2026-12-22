@@ -1,0 +1,36 @@
+1.4.0
+106:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+112:        this.session.dispose();
+136:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+286:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+297:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+299:            reason: "quit",
+302:        this.session.dispose();
+3001:        await emitSessionShutdownEvent(oldRunner, { type: "session_shutdown", reason: "reload" });
+before [ [ 'cancelling', 'pending' ], [ 'running', 'waiting' ] ]
+replacement resume
+switch { cancelled: false }
+new id matches true old wait cancelled old send calls 0 replacement custom messages 0
+1.10.0
+125:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+131:        this.session.dispose();
+155:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+314:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+331:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+333:            reason: "quit",
+336:        this.session.dispose();
+3168:        await emitSessionShutdownEvent(oldRunner, { type: "session_shutdown", reason: "reload" });
+before [ [ 'cancelling', 'pending' ], [ 'running', 'waiting' ] ]
+replacement resume
+switch { cancelled: false }
+new id matches true old wait cancelled old send calls 0 replacement custom messages 0
+1.4.0
+before [ [ 'cancelled', 'pending' ], [ 'running', 'waiting' ] ]
+replacement resume
+switch { cancelled: false }
+new id matches true old wait cancelled old send calls 0 replacement custom messages 0
+1.10.0
+before [ [ 'cancelled', 'pending' ], [ 'running', 'waiting' ] ]
+replacement resume
+switch { cancelled: false }
+new id matches true old wait cancelled old send calls 0 replacement custom messages 0

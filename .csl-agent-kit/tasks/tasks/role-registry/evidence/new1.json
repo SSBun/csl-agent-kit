@@ -1,0 +1,30 @@
+{
+  "key": "d14c562a66188693913931502ab7472285b2cb51327e2926b5dc9c03a0e24dd0",
+  "launch": {
+    "model": "magpie/codex/gpt-5.6-luna:low"
+  },
+  "calls": 2,
+  "result": {
+    "runId": "b2d040d0-59b0-4fb1-886c-0f7637895cd5",
+    "panelTitle": "Candidate review",
+    "turnLimit": 8,
+    "compactionFailed": false,
+    "compactionTokens": 0,
+    "delivery": "collected",
+    "role": "reviewer",
+    "model": "magpie/codex/gpt-5.6-luna",
+    "status": "completed",
+    "turns": 2,
+    "createdAt": 1797350107539,
+    "startedAt": 1797350107539,
+    "finishedAt": 1797350123032,
+    "toolCalls": 2,
+    "usage": {
+      "input": 4279,
+      "output": 647,
+      "total": 8941,
+      "estimatedUSD": 0.0017125
+    },
+    "output": "{\"id\":\"d14c562a6618869391393150\",\"revision\":1,\"digest\":\"4fb0b0d0dac0a25347fab90c99729f7c85965b3ec1b17da2c993766603e5d886\",\"files\":[\"service.js\",\"store.js\"],\"feedback\":\"Finding: concurrent claims can both return `true` for a one-credit voucher.\\n\\n- Location: [service.js](/service.js:2-7), specifically the `has` check before the `await` and the later `remove`.\\n- Trigger: call `claim('A')` twice without awaiting the first call:\\n\\n  ```js\\n  const p1 = claim('A');\\n  const p2 = claim('A');\\n  const results = await Promise.all([p1, p2]);\\n  ```\\n\\n- Evidence and trace:\\n  1. Caller A evaluates `store.has('A')` → `true`.\\n  2. A reaches `await Promise.resolve()` and yields.\\n  3. Caller B evaluates `store.has('A')` → `true`.\\n  4. B reaches its `await` and yields.\\n  5. A resumes, calls `store.remove('A')` → deletes the credit, returns `true`.\\n  6. B resumes, calls `store.remove('A')` → returns `false`, but the result is ignored, and B also returns `true`.\\n\\n  Final store state has no `A`, but both callers receive `true`, violating the at-most-one-success guarantee.\\n\\n- Consequence: the service over-allocates a voucher; two callers are told they successfully claimed the same single credit.\\n- Corrective direction: make the availability check and deletion one atomic store operation, or hold an appropriate lock across both operations. The operation must return whether deletion actually occurred, and `claim` must return that result.\\n\\nNo other supported defects found. For a rejected claim, `service.js` returns before calling `remove`, so an unavailable voucher does not mutate the store or affect other vouchers.\"}"
+  }
+}

@@ -1,0 +1,33 @@
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync, existsSync } from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const repo=process.cwd(),dir=mkdtempSync(join(tmpdir(),'p51-')),cwd=join(dir,'work');mkdirSync(cwd);mkdirSync(join(cwd,'src'));process.env.CSL_AGENT_KIT_HOME=join(dir,'kit');
+const original='\uFEFF'+Array.from({length:255},(_,i)=>`line ${i}\r\n`).join('')+'personal draft\r\n';
+writeFileSync(join(cwd,'src/input.txt'),original);writeFileSync(join(cwd,'secret.txt'),'not granted');symlinkSync('input.txt',join(cwd,'src/link'));
+const root=process.env.PI_MODULES+'/@earendil-works/';
+const sdk=await import(root+'pi-coding-agent/dist/index.js');
+const {fauxProvider,fauxAssistantMessage,fauxToolCall}=await import(root+'pi-ai/dist/providers/faux.js');
+const {loadExtensions}=await import(root+'pi-coding-agent/dist/core/extensions/loader.js');
+const m=await sdk.ModelRuntime.create({authPath:dir+'/auth.json',modelsPath:dir+'/models.json'});
+const local=fauxProvider({tokensPerSecond:10000});m.registerNativeProvider(local.provider);
+const probe=join(dir,'probe.ts');writeFileSync(probe,`import {writeFileSync} from 'node:fs';import {Type} from 'typebox';import {openDraft} from ${JSON.stringify(join(repo,'pi/lib/subagent-overlay.ts'))};
+export default function(pi){pi.on('tool_call',e=>{if(e.toolName==='read'&&e.input.path.endsWith('secret.txt'))return {block:true,reason:'blocked'}});pi.registerTool({name:'probe',label:'Probe',description:'Draft demo',parameters:Type.Object({}),async execute(_,args,signal,update,ctx){
+ const file='src/input.txt',extra='src/new.txt',scope={edit:[file],create:[extra]};
+ const a=await openDraft(ctx,scope,signal),b=await openDraft(ctx,scope,signal);
+ const [x,y]=await Promise.all([a.read(file),b.read(file)]);
+ await a.edit(file,x.revision,'personal','alpha');await b.edit(file,y.revision,'personal','beta');a.create(extra,'alpha only');
+ console.log('views',a.find(),b.find(),a.ls(),a.ls('src'),await a.search('alpha'),await b.search('beta'));
+ const changes=a.diff(); console.log('diff',changes.revision,changes.files.map(f=>[f.operation,f.file,f.base?.sha256,f.patch.includes('alpha')]),'exact',x.content===${JSON.stringify(original)},'independent',b.diff().files[0].proposed.content.endsWith('beta draft\\r\\n'));
+ const attempt=async (name,fn)=>{try{await fn();console.log('accepted',name)}catch(e){console.log('rejected',name,e.message)}};
+ await attempt('stale',()=>a.edit(file,0,'alpha','x'));await attempt('duplicate',()=>a.create(extra,'x'));await attempt('outside',()=>a.read('secret.txt'));await attempt('host denied',async()=> (await openDraft(ctx,{read:['secret.txt']},signal)).read('secret.txt'));await attempt('traversal',()=>openDraft(ctx,{create:['../bad']},signal));await attempt('symlink',()=>openDraft(ctx,{edit:['src/link']},signal));
+ writeFileSync(${JSON.stringify(join(cwd,'src/input.txt'))},'external user revision');
+ console.log('after external edit', (await a.read(file)).content.endsWith('alpha draft\\r\\n'), (await b.read(file)).content.endsWith('beta draft\\r\\n'));
+ const ctl=new AbortController(),c=await openDraft(ctx,scope,ctl.signal);c.create(extra,'cancel');ctl.abort();await attempt('cancelled',()=>c.diff());a.discard();await attempt('discarded',()=>a.read(file));
+ return {content:[{type:'text',text:'done'}],details:{}}}})}`);
+const loaded=await loadExtensions([probe],cwd,sdk.createEventBus());if(loaded.errors.length)throw Error(JSON.stringify(loaded.errors));
+const empty={diagnostics:[]};
+const {session}=await sdk.createAgentSession({cwd,modelRuntime:m,model:local.getModel(),agentDir:dir,sessionManager:sdk.SessionManager.inMemory(cwd),settingsManager:sdk.SettingsManager.inMemory({retry:{enabled:false}}),resourceLoader:{getExtensions:()=>loaded,getSkills:()=>({...empty,skills:[]}),getPrompts:()=>({...empty,prompts:[]}),getThemes:()=>({...empty,themes:[]}),getAgentsFiles:()=>({agentsFiles:[]}),getSystemPrompt:()=> 'Synthetic draft demo',getSystemPromptSource:()=>undefined,getAppendSystemPrompt:()=>[],getAppendSystemPromptSources:()=>[],extendResources:()=>{},reload:async()=>{}}});
+try {await session.bindExtensions({mode:'tui',uiContext:{notify(){},setWidget(){}}});await m.setRuntimeApiKey('faux','local-demo');
+session.subscribe(e=>{if(e.type==='tool_execution_end') console.log(e.toolName,e.isError,e.toolName==='probe'?e.result?.content[0]?.text:'')});
+local.setResponses([fauxAssistantMessage([fauxToolCall('probe',{})],{stopReason:'toolUse'}),fauxAssistantMessage('done')]);await session.prompt('demo');console.log('disk intact',readFileSync(join(cwd,'src/input.txt'),'utf8')==='external user revision',!existsSync(join(cwd,'src/new.txt')));
+}finally{await session.dispose()}

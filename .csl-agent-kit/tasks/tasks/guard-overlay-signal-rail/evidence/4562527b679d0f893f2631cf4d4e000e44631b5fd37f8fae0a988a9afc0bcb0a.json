@@ -1,0 +1,89 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "guard-overlay-signal-rail",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/guard-overlay-signal-rail/evidence/observations.json",
+      "sha256": "88f0a19fac987c0bdd25c20575f2041dd86e841d3ea4fa14dd16c31e2836bd6b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/guard-overlay-signal-rail/evidence/observe-live.mjs",
+      "sha256": "010f9531bc53c59fd23efb27c5fdd20e6b2cd9ca9411800f78a2dd402cbc7408",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/guard-overlay-signal-rail/evidence/tsconfig.json",
+      "sha256": "ca1b4aeb9f84095a693283a742eb4bd7cc692c995353318eed10a4ad2b257722",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "3afcf3925f786190bd00802204d5dbffd22907e9ae187b49b6528f30b275a6f4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "1e22e0aa32e3e10f9c41f3c5b91a4aa105ca87d2e7e835dbce851213b4bca462",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "22e100607fb4ca8f42db5030e3af2dd5b8c18ca96bc122cf2f1c745b749c47d0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-model.ts",
+      "sha256": "d530da8e3814a334b27a49963eb8dac362e513f07269e74573f25ce8eb782e88",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

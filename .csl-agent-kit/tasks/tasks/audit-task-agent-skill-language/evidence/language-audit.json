@@ -1,0 +1,2429 @@
+{
+  "scope": "当前仓库的 Task/Agent 命名家族，加项目级评测 Skill 与 Task 共享层；不含归档/删除技能或仓库外安装副本。",
+  "taskSkills": 8,
+  "agentSkills": 6,
+  "projectEvalSkills": 1,
+  "files": [
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "69d7c50bf9fce4664bdadb932ac95b30f530405648fdca9a85fc84f99b47b05b",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-guard/evals/trigger_cases.json",
+      "sha256": "21ae46e7354acb0ee3274c7b83645e5ea5652e9e7df2e7614be568264c871ae6",
+      "role": "评测数据",
+      "hanLines": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "474cd17a004129c02f9edea348ec2cc714f74dec3b4d8eb758244c7e1ca38c5e",
+      "role": "参考文档",
+      "hanLines": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        26,
+        28,
+        30,
+        34,
+        35,
+        36,
+        38,
+        39,
+        41,
+        46,
+        51,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "af3f4d60d45fd762ded2ef48773db2d39ea9baba46fd68c2be1437b936234545",
+      "role": "主文件",
+      "hanLines": [
+        8,
+        24
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/agents/openai.yaml",
+      "sha256": "83e89410dbf25c541521cf6d34f5224ddf8fb824c5254dc5e0cb14357a1002e5",
+      "role": "Agent 元数据",
+      "hanLines": [
+        3
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/evals/semantic_config.json",
+      "sha256": "9ff2a1bbd7beeca1eb69774658d91721c886c22797de3182a8e6fd7225b8768a",
+      "role": "评测数据",
+      "hanLines": [
+        18,
+        19,
+        30,
+        31,
+        32,
+        45
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/evals/trigger_cases.json",
+      "sha256": "8c7de3650ae18e76a73dccf86650475132d0f0eacfcbb6d9c2af0645960b4c2e",
+      "role": "评测数据",
+      "hanLines": [
+        7,
+        8,
+        10
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/agent-memory.md",
+      "sha256": "edaf214fc1dca2a28c74a298f38b3091648347460c8bd072f5c2a9404d13b646",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/agent-rules.md",
+      "sha256": "c410df61b6c0a02c10e6bc5d35a1c1214de2cc02549f04bfb2289eecdd644251",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+      "sha256": "17611a88c06b56aadbb31e9c4f3e64378caf014e600dad07730e65ad4de34e89",
+      "role": "Hook 定义",
+      "hanLines": [
+        5
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/csl-agent-kit-contract.md",
+      "sha256": "4ba027e94f882807447bc5fff1579486a5a19eab0afac2546452ec653962eb4f",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-after-tool.md",
+      "sha256": "f966b0b56706f632c17a34db54d22ce66be18ed0800f1841c721cefbe5b5d899",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-before-tool.md",
+      "sha256": "e2fe426461aa33390e0e834d806ecc974f9449be3e861b7ca55bda4e08f9b817",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-interrupt.md",
+      "sha256": "802f1df7fa3a6ddeab7b6ce57109e40b0e85dcdbb6257c667755ba183f22d77c",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-prompt-submit.md",
+      "sha256": "7b2b6c50837b4642e5ecdecd1d6124a8640a8ef5bee285fcf2e4ad619856b59a",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-end.md",
+      "sha256": "1cec1440b8806389d8d77c96207b603097a7e3f591a3c14f7ad8ce65ae6dae2d",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-start.md",
+      "sha256": "f0260e3e10aac523b91d5ba14255a4d85f91aa17b717ef17e2f354fdb0bda3c4",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-stop.md",
+      "sha256": "375e6f51c21383626bfc925bd94c4778dae64db512f8000224dbedff77182798",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/memory-maintenance.md",
+      "sha256": "2f9dd329847dee15c409285b1be6854ac1010e01a82bf2588d474d24f60f9c71",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/refresh-tab-title.md",
+      "sha256": "2555f11bd2c99add968a6e94786424fc776544d33a89a5889a3ea7bfd2b783d2",
+      "role": "Hook 定义",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/codex-protocol.json",
+      "sha256": "7a675a17b5975ea3ab7937a43bf0cb8c2dd7181022cdadf91f33ccea66910b02",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "85671b1e2a5bf6b66f7dbadd973fb64f5b1694b343f33547b5cfbd03bba5d5cf",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/session-start-protocols.json",
+      "sha256": "55ce88baf3c4628c59a8abaff122fc7c4d9da76fadb84cde9fb81c69cc1961b3",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/agent-hooks.js",
+      "sha256": "eec46b6271adac4de2d8e3f1e37f3b2db29e1784465a06abc78f2342ce821671",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/check-code-review-commit.js",
+      "sha256": "901271113fe3a7e7e693769efa4207b54294cb5a04a4f5d999ae941a6aebb3eb",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/itermate-codex-status.js",
+      "sha256": "01fb96df8b56c180b9ab1561aeacc850c1a78cfe57a025f08d8d892564301c93",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/lib/cli.js",
+      "sha256": "a7d805beccd2c714519ef2c5a4ebf39d600847e7da230330960ca85888504863",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/lib/native-hook.js",
+      "sha256": "f0152b40bd6b8cb15de81d6a773237b70fe5fd2e62db07b927275bb06354a6f7",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/lib/rule.js",
+      "sha256": "58ce3d81f86457c2438aa9334ba1fadb48f5084b36691446da46b669daa6d310",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+      "sha256": "9b49a80b04f164ce455b335bc117447007f34a467e6d7943ff0add7ee6020f72",
+      "role": "脚本或运行库",
+      "hanLines": [
+        157,
+        169,
+        176,
+        182,
+        188,
+        193,
+        213,
+        219,
+        223
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/lib/store.js",
+      "sha256": "d29cecb6ab2896eca40c02d42a24866a1233e251c00891ce9b29e8aaa03b2f63",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/memory-enqueue.js",
+      "sha256": "6c0f72531f1633c63c56156f4dce509d934b32528847bf889f935a8b4dcb0763",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+      "sha256": "2007d3b748405263e3dc0b131efb24aac645f8c3ce97ddadb1b7f37af2fc6eee",
+      "role": "脚本或运行库",
+      "hanLines": [
+        17,
+        22,
+        26
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-agent-rules.js",
+      "sha256": "f515a6d396dc8992d31334eee516d82f699fc0304a5149b4436ad4ab3885f086",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "sha256": "ee93c0faf3b5004d89f5c334abf7013cf0e82f270d27f72a178fe6a5a9d35c56",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/refresh-tab-title.js",
+      "sha256": "33034a2c6bd865303dabe23d643bdf89586a5fd9ce82ed73f5d069717ca44701",
+      "role": "脚本或运行库",
+      "hanLines": [
+        35,
+        36,
+        37,
+        38,
+        121,
+        123,
+        124,
+        125,
+        126,
+        131,
+        143,
+        173,
+        178,
+        496,
+        498,
+        503,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        518,
+        519,
+        520,
+        521,
+        522,
+        526,
+        527,
+        550,
+        552,
+        553,
+        557,
+        559,
+        560,
+        563,
+        570,
+        571,
+        572,
+        573
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/validate-rules.js",
+      "sha256": "0728d8177b9fdff17125dc7450e4765878b31c505d1e5db44e412739ec4dd289",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "26f610de82807932b321acfa30e86d7d38c97636ba980af1ceb35ba964f6619f",
+      "role": "主文件",
+      "hanLines": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        75,
+        77,
+        79,
+        82,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-memory/references/recording-prompt.md",
+      "sha256": "f00e6b4fd83b265cf7edfe39ba6db223b7a67557a2a5b16d58912351c5e5c6ec",
+      "role": "参考文档",
+      "hanLines": [
+        72
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/SKILL.md",
+      "sha256": "b7365ca5ae187a243e11cc49e71f92d50e9c8fd1836401e8592ed3e9695d400e",
+      "role": "主文件",
+      "hanLines": [
+        3,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        23,
+        24,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/evals/migration_cases.json",
+      "sha256": "85520405d123b479c5f1a0e675f2958385c6f98f90dd1dcaa64f2a4b4826899c",
+      "role": "评测数据",
+      "hanLines": [
+        11,
+        16,
+        21,
+        26,
+        31,
+        36,
+        41,
+        46,
+        51,
+        56,
+        61,
+        66,
+        71,
+        76,
+        81,
+        86,
+        91
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/evals/trigger_cases.json",
+      "sha256": "a666bd1ca2132e2500f11cf94de78fc9d4586547e295c83656cc9608960313d2",
+      "role": "评测数据",
+      "hanLines": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/memory-migration.md",
+      "sha256": "5c1022f9af12c8b7cde06a9d8ba41fe1b81fbf05a021060de480b0ed4ad48da3",
+      "role": "参考文档",
+      "hanLines": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        18,
+        19,
+        20,
+        23,
+        25,
+        28,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/storage.md",
+      "sha256": "eaf3f9bebbcf83492f347cd4955ad5d49606c4822285a6de03e0dec6a3c861ca",
+      "role": "参考文档",
+      "hanLines": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        44,
+        45,
+        46,
+        47
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/task-storage-migration.md",
+      "sha256": "68c670e446d2ed4cbca2f230458bec441a5d04a2a88c0ee83e0478f037d49943",
+      "role": "参考文档",
+      "hanLines": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        31,
+        33
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-rules/SKILL.md",
+      "sha256": "827cdf6e9ca09d140ca79b91d5ed1f5ddf5d67d87d861ec31571c27fa2070dd0",
+      "role": "主文件",
+      "hanLines": [
+        12
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-rules/agent-rules.md",
+      "sha256": "b947b84753ef07d656213c496c12f6d8f9b203be7dbc056ba152aa3b98bca5d2",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "3af4d97f4a09008a988404bd6b4c27caae97ab0ddc446ba6be9da611a039878d",
+      "role": "主文件",
+      "hanLines": [
+        12,
+        56
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/asd-ste100/NOTICE.md",
+      "sha256": "1aeb29e1ee2b1a90d4e5b20c6741611812fc50de4adaefb7beb9daffbe860381",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/asd-ste100/dictionary.json",
+      "sha256": "66c29b08dae98434a458ff195307f6a6e640692de437d7d7f2db9317dd85dd59",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/asd-ste100/writing-rules.md",
+      "sha256": "ff7d1394e36a0754eabf35ecfc433f7fe831c0696be4b7ff5ed408b20cf67671",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/code-style/swift-style.md",
+      "sha256": "e17ed9dc7618c4355094625a1cc388de19fe7dded08851cc9a5a2402636130a7",
+      "role": "参考文档",
+      "hanLines": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15,
+        23,
+        25,
+        33,
+        34,
+        45,
+        47,
+        56,
+        62,
+        64,
+        76,
+        77,
+        95,
+        97,
+        109,
+        110,
+        112,
+        114,
+        116,
+        118,
+        119,
+        120,
+        121
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/process-sop-example.md",
+      "sha256": "7e427362156edb1fac69c3c52d9da983ef5d27b85f7f9576401cb6736b1d2db4",
+      "role": "参考文档",
+      "hanLines": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        23,
+        25,
+        27,
+        28,
+        29,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        70,
+        71,
+        72,
+        73
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/rule-sop-example.md",
+      "sha256": "f48eb93fd63dc9d11d5e44c1b4d91dea9b245631560eb0936eda2cbfa488841c",
+      "role": "参考文档",
+      "hanLines": [
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        26,
+        28,
+        30,
+        31,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        43,
+        45,
+        46,
+        47,
+        49,
+        51,
+        52,
+        53,
+        55,
+        57,
+        58,
+        59,
+        61,
+        63,
+        64,
+        65,
+        67,
+        69,
+        71,
+        72,
+        73,
+        74,
+        76,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+      "sha256": "806ccd876baaa01589134776b469157ce1e000e491a565793a3b3f16c450358a",
+      "role": "脚本或运行库",
+      "hanLines": [
+        101
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-summaries.sh",
+      "sha256": "93223966be2d78a4213ebe98309cdbf970b0b8b062f03b378bd62d0ede29758c",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+      "sha256": "bffd2fcb10dd7643170ebfc22103d7164c9654f98b49783156e40d1b6463a126",
+      "role": "内置 SOP",
+      "hanLines": [
+        125,
+        126,
+        127,
+        152
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/code-style.md",
+      "sha256": "08f6d868938830148e5c84ebd4f7a4383029e672fa37d43da4c409130ecefb0d",
+      "role": "内置 SOP",
+      "hanLines": [
+        15,
+        17,
+        19,
+        21,
+        23,
+        24,
+        26,
+        28,
+        29,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        42,
+        44,
+        45,
+        46,
+        48,
+        50,
+        51,
+        52,
+        54,
+        56,
+        57,
+        58,
+        60,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        80
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/concept-metro.md",
+      "sha256": "d3289801e4019dad3a4307d23e3bf94f7fb46bc81fb8e7620f0e5eb7ce721874",
+      "role": "内置 SOP",
+      "hanLines": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task/SKILL.md",
+      "sha256": "0e5fadecb68ceb2fa4e9b8c995ae73a51de357484a3a649b652dd9b6bd318c2c",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task/agents/openai.yaml",
+      "sha256": "400b9206e843fe68d3b18636fa5ae340c8f2145af395f50cf8603ac85c523c95",
+      "role": "Agent 元数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task/evals/semantic_config.json",
+      "sha256": "3bedf736d26cff355ca58cbee705371c0b5b6343411011db8ce4e57bba0c492e",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task/evals/trigger_cases.json",
+      "sha256": "52339b8e2414982cbba30d0a6c54684e00b81a694863de125f63a7077aa5e2f7",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/SKILL.md",
+      "sha256": "c5f33a1eaab542f5d082b8f85da7831816121b4b1337bafb8b3a27f48c63a662",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/agents/openai.yaml",
+      "sha256": "aea6040585387359ccc2e6a0bcdc6c10f87491b67078744e8645f7b9b7798f70",
+      "role": "Agent 元数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/review_gate_cases.json",
+      "sha256": "45ad87c61b439935d49949fcb3c8a2ef0177d9267e12df18f01f25937bf59e71",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/review_stall_cases.json",
+      "sha256": "bbc503eacadb521464570fd02b3418a8da014c3bf9a3e4401b7b68164e24650e",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/self_assessment_cases.json",
+      "sha256": "ca4ac9244dd6c95c1893d7dfaca6908514338df6f2767b1ac8f55428a44da2ac",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/semantic_config.json",
+      "sha256": "ff23d2018de1cd1780ec2c37030fc3550bd6df1411f01c14126b36eb9ef56c1e",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/task_ownership_cases.json",
+      "sha256": "bd6dcb704eeae73d553eb6755c653112c387412e31c74f7cbf4f10ab08244094",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/evals/trigger_cases.json",
+      "sha256": "b56fd6d293d69835963af2e18bf7148f7636372321c25c0bfe5272a283776001",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/artifacts.md",
+      "sha256": "3c57de6bf17ec1db924c073d5097c46187469027ef089dd15101003a54dae03f",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/finalize.md",
+      "sha256": "094ecc9bed180f360165d0aad2e1bf0ffcdeca7ae272f920b175adaa203227d5",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/pause-resume.md",
+      "sha256": "087a54173748d8713d3b901e6938760d2cf5275d7d648d4e273c65b5b35911d1",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/record-contract.md",
+      "sha256": "ddda41cec9b756a111715efe0b62a9f30b0da4822d667b2f13303f57798c874a",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/review-loop.md",
+      "sha256": "3cdadd72e25d0b31ed41ef36436f23f3edfa4250963f0cb8ec49183dbf011e64",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/self-assessment.md",
+      "sha256": "746bfeb54c3dde65d7b8a74c620d4bd390894467c72905db00da0132d7c021d2",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-grill/SKILL.md",
+      "sha256": "47fdc38beacb580de912eaf6a81857ae9d657368767e5f179af5614e09a223dc",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/SKILL.md",
+      "sha256": "7bd895095b341e0f8a22db7454d8eee5e5300b8cccb11720c759495ac5aad498",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/evals/confirmation_cases.json",
+      "sha256": "f220fa4b9da601534020d4458a70bd8fdc2273bfc45da2a8a9d6db6191f513a9",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/evals/trigger_cases.json",
+      "sha256": "e88a96150ed1dd63ff46d26e4a0668c29f6bce8ca546fd43d290ed8789ba593e",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/references/configuration.md",
+      "sha256": "8dbdce624f6f2a0e7fa16c22ec98c44241ca3977d342a99d4287280d409ec955",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/SKILL.md",
+      "sha256": "1d932367e11865647ffa445fcb6a23b452623311c11cb3879e1789f01d6acc88",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/agents/openai.yaml",
+      "sha256": "834832274f2b99f14ddb069b180aebb4e885cd2e9ee3e9142b20319352db3e73",
+      "role": "Agent 元数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/evals/semantic_config.json",
+      "sha256": "f6ac372b91ea47025cb1ac8b2783c6bd77c5c875714b2d28cfd35dc09883c85f",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/evals/trigger_cases.json",
+      "sha256": "934e8e1ca9e24dcca11877f85a0e56192224633da51fbde86637711e40a7da90",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/SKILL.md",
+      "sha256": "fac7efb850921bfd3e8c3736486a53f6e2a53cc3556f44af38a0f5558c750fa6",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/agents/openai.yaml",
+      "sha256": "b6aa8ea00c0a0b8ca0a8c229ef656df76894b79a68a1c45dc6a2abe528479da7",
+      "role": "Agent 元数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/evals/semantic_config.json",
+      "sha256": "6dd5e6d758011c264d4ea1795cfcd648cf6f1204499f545305e4636e3f667746",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/evals/trigger_cases.json",
+      "sha256": "159bf6ebe9cb521c5cae798e002ef70c6aa2d3484e5f33a8742346b701dc22c4",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/SKILL.md",
+      "sha256": "79fbcc875fbc8b8f9583203c91612ee0deb4150042e8e3112acf4491f6781b92",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/evals/contract_cases.json",
+      "sha256": "6bf9d07b37e2520d5bfdc16ccf127e4cfc64f74e6b6efa8ad38845ebdfed6300",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/evals/semantic_config.json",
+      "sha256": "77c891385abd185d3ef10fb7177d8da35170df53bf7cecbec30ff24b0a2a548e",
+      "role": "评测数据",
+      "hanLines": [
+        14,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        52,
+        53,
+        66,
+        67,
+        78,
+        79,
+        91,
+        92
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/evals/trigger_cases.json",
+      "sha256": "29778c373f5eede5a5c8082a9927d528dff897e17811ff601a09e161abc75019",
+      "role": "评测数据",
+      "hanLines": [
+        9,
+        13,
+        14,
+        15
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/code_review_checklist.md",
+      "sha256": "20e07f60639186736858983f504544483f6ead76b8f4bde257eb242c6b072024",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/coding_standards.md",
+      "sha256": "ccd3c4881e24db61acd9255bd52adc23404c2e7ead5b9e0f174d14a8479bcdb7",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/common_antipatterns.md",
+      "sha256": "5e3c91a17a00b36bb13d02d44b162db38360302e81c77a0148210baad15cc5ff",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "c8cae4ae4ad2f6be5d0b77534facc2b45ade987a8ce26faaed2dc9ef8c34dfdc",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-topic/SKILL.md",
+      "sha256": "76bb50602bff099369311366adf5549738ecc225705939c2eeb61880dfc1ecb6",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-topic/evals/trigger_cases.json",
+      "sha256": "48af853d4d4858cf153d5fc3fffa1747e204a0cb54c2405ecb64d60bd10df3fc",
+      "role": "评测数据",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-topic/references/topic-contract.md",
+      "sha256": "9b5f26a74baba929cb09563bb9274c18a2d6fb2fb7f9097cfa6655e6e3732be9",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "evals/skills/task-target-alignment-eval/SKILL.md",
+      "sha256": "d3156295bcfde483d243cb8a5197aae5813d5f356a85cf7fe4035f5005e86b67",
+      "role": "主文件",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "sha256": "a71cdeef11093d5ebda74ac8e62957d8f139faa8a67be1a4e9cba2a6c1542a43",
+      "role": "脚本或运行库",
+      "hanLines": [
+        756
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-evidence.js",
+      "sha256": "7980b2c3cfbdd1f83255be952e52f78d6d0ca6c393686da8aa1c86a0a680c1c9",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "sha256": "bd896d94c39aec016a812da4e2f77b80a00b4d78825e33e1043c21e9a16c3c51",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-reports.js",
+      "sha256": "4b212442e347184c859228caa2e87b23db3663bf4f1086337dff4cacc174259b",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "sha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/topic-cli.js",
+      "sha256": "34604461e38e1bcd80ffdaef01abbd5cfd3cc860924506426ff54c79d1cc2019",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "sha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e",
+      "role": "脚本或运行库",
+      "hanLines": [
+        376,
+        731
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-alignment-evaluation.md",
+      "sha256": "f0cecc8bf244d497dfa5556419a8c1c80ace3af99b34c9dca7b10aba394c24e3",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "sha256": "1227a031c2344344215fe6c0be6bcc98270727cec30d27054668210579ba74a7",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-state-transitions.md",
+      "sha256": "2c8f71fc8b935933f41b8703cb10aed85d3d09c2ab16cead3fac68c1b6047b75",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+      "sha256": "48b8598ebd41f1ae88099651ccdf0bab7c7507f5625f84a9ab59e25f80b83be7",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+      "sha256": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc",
+      "role": "参考文档",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "sha256": "04fd73e1c03df9f8a73b62140dce481b26729ee70e557619d6134ca5257f4bf3",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js",
+      "sha256": "be70bb90fa3110198ff47d5ae309a59d7ad6b38296a3101e9b7049a76ed093d3",
+      "role": "脚本或运行库",
+      "hanLines": [
+        115
+      ],
+      "otherScriptLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/scripts/task-mode.js",
+      "sha256": "f7fa87d6af7b783e66e188d90b9db1569087192765a8188657508177cd89ca3a",
+      "role": "脚本或运行库",
+      "hanLines": [],
+      "otherScriptLines": []
+    }
+  ],
+  "skippedBinaryAssets": [
+    "skills/meta/agent-sops/references/asd-ste100/assets/page-73-image-170.jpeg"
+  ],
+  "packages": [
+    {
+      "package": "skills/meta/agent-guard",
+      "files": 3,
+      "mainHanLines": [],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-guard/evals/trigger_cases.json",
+          "role": "评测数据",
+          "hanLines": [
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            26,
+            27,
+            28
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-guard/references/tool-contract.md",
+          "role": "参考文档",
+          "hanLines": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            26,
+            28,
+            30,
+            34,
+            35,
+            36,
+            38,
+            39,
+            41,
+            46,
+            51,
+            55,
+            57,
+            59,
+            61,
+            63,
+            65,
+            67,
+            69,
+            71,
+            73,
+            75,
+            77,
+            79
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/agent-hooks",
+      "files": 34,
+      "mainHanLines": [
+        8,
+        24
+      ],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-hooks/SKILL.md",
+          "role": "主文件",
+          "hanLines": [
+            8,
+            24
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/agents/openai.yaml",
+          "role": "Agent 元数据",
+          "hanLines": [
+            3
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/evals/semantic_config.json",
+          "role": "评测数据",
+          "hanLines": [
+            18,
+            19,
+            30,
+            31,
+            32,
+            45
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/evals/trigger_cases.json",
+          "role": "评测数据",
+          "hanLines": [
+            7,
+            8,
+            10
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+          "role": "Hook 定义",
+          "hanLines": [
+            5
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+          "role": "脚本或运行库",
+          "hanLines": [
+            157,
+            169,
+            176,
+            182,
+            188,
+            193,
+            213,
+            219,
+            223
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+          "role": "脚本或运行库",
+          "hanLines": [
+            17,
+            22,
+            26
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-hooks/scripts/refresh-tab-title.js",
+          "role": "脚本或运行库",
+          "hanLines": [
+            35,
+            36,
+            37,
+            38,
+            121,
+            123,
+            124,
+            125,
+            126,
+            131,
+            143,
+            173,
+            178,
+            496,
+            498,
+            503,
+            509,
+            510,
+            511,
+            512,
+            513,
+            514,
+            515,
+            518,
+            519,
+            520,
+            521,
+            522,
+            526,
+            527,
+            550,
+            552,
+            553,
+            557,
+            559,
+            560,
+            563,
+            570,
+            571,
+            572,
+            573
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/agent-memory",
+      "files": 2,
+      "mainHanLines": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        75,
+        77,
+        79,
+        82,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101
+      ],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-memory/SKILL.md",
+          "role": "主文件",
+          "hanLines": [
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            41,
+            43,
+            45,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            56,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            67,
+            69,
+            70,
+            71,
+            72,
+            73,
+            75,
+            77,
+            79,
+            82,
+            85,
+            87,
+            89,
+            91,
+            93,
+            95,
+            97,
+            99,
+            101
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-memory/references/recording-prompt.md",
+          "role": "参考文档",
+          "hanLines": [
+            72
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/agent-migration",
+      "files": 6,
+      "mainHanLines": [
+        3,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        23,
+        24,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55
+      ],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-migration/SKILL.md",
+          "role": "主文件",
+          "hanLines": [
+            3,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            23,
+            24,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            47,
+            49,
+            51,
+            53,
+            55
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-migration/evals/migration_cases.json",
+          "role": "评测数据",
+          "hanLines": [
+            11,
+            16,
+            21,
+            26,
+            31,
+            36,
+            41,
+            46,
+            51,
+            56,
+            61,
+            66,
+            71,
+            76,
+            81,
+            86,
+            91
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-migration/evals/trigger_cases.json",
+          "role": "评测数据",
+          "hanLines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            27,
+            28,
+            29
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-migration/references/memory-migration.md",
+          "role": "参考文档",
+          "hanLines": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            18,
+            19,
+            20,
+            23,
+            25,
+            28,
+            31,
+            33,
+            35,
+            37,
+            39,
+            41,
+            43
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-migration/references/storage.md",
+          "role": "参考文档",
+          "hanLines": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            44,
+            45,
+            46,
+            47
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-migration/references/task-storage-migration.md",
+          "role": "参考文档",
+          "hanLines": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            29,
+            31,
+            33
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/agent-rules",
+      "files": 2,
+      "mainHanLines": [
+        12
+      ],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-rules/SKILL.md",
+          "role": "主文件",
+          "hanLines": [
+            12
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/agent-sops",
+      "files": 12,
+      "mainHanLines": [
+        12,
+        56
+      ],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/agent-sops/SKILL.md",
+          "role": "主文件",
+          "hanLines": [
+            12,
+            56
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/references/code-style/swift-style.md",
+          "role": "参考文档",
+          "hanLines": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            13,
+            14,
+            15,
+            23,
+            25,
+            33,
+            34,
+            45,
+            47,
+            56,
+            62,
+            64,
+            76,
+            77,
+            95,
+            97,
+            109,
+            110,
+            112,
+            114,
+            116,
+            118,
+            119,
+            120,
+            121
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/references/process-sop-example.md",
+          "role": "参考文档",
+          "hanLines": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            23,
+            25,
+            27,
+            28,
+            29,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            42,
+            43,
+            44,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            54,
+            55,
+            56,
+            58,
+            60,
+            62,
+            63,
+            64,
+            65,
+            66,
+            68,
+            70,
+            71,
+            72,
+            73
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/references/rule-sop-example.md",
+          "role": "参考文档",
+          "hanLines": [
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            26,
+            28,
+            30,
+            31,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            43,
+            45,
+            46,
+            47,
+            49,
+            51,
+            52,
+            53,
+            55,
+            57,
+            58,
+            59,
+            61,
+            63,
+            64,
+            65,
+            67,
+            69,
+            71,
+            72,
+            73,
+            74,
+            76,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+          "role": "脚本或运行库",
+          "hanLines": [
+            101
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+          "role": "内置 SOP",
+          "hanLines": [
+            125,
+            126,
+            127,
+            152
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/sops/code-style.md",
+          "role": "内置 SOP",
+          "hanLines": [
+            15,
+            17,
+            19,
+            21,
+            23,
+            24,
+            26,
+            28,
+            29,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            42,
+            44,
+            45,
+            46,
+            48,
+            50,
+            51,
+            52,
+            54,
+            56,
+            57,
+            58,
+            60,
+            62,
+            64,
+            65,
+            66,
+            67,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            78,
+            80
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/agent-sops/sops/concept-metro.md",
+          "role": "内置 SOP",
+          "hanLines": [
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            35,
+            37,
+            39,
+            41,
+            43,
+            45,
+            47,
+            48,
+            49,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            62,
+            64,
+            66,
+            68,
+            70,
+            72,
+            73,
+            74,
+            75,
+            77,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/task",
+      "files": 4,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-execute",
+      "files": 14,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-grill",
+      "files": 1,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-mode",
+      "files": 4,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-plan",
+      "files": 4,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-queue",
+      "files": 4,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "skills/meta/task-review",
+      "files": 8,
+      "mainHanLines": [],
+      "nonEnglishFiles": [
+        {
+          "path": "skills/meta/task-review/evals/semantic_config.json",
+          "role": "评测数据",
+          "hanLines": [
+            14,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            52,
+            53,
+            66,
+            67,
+            78,
+            79,
+            91,
+            92
+          ],
+          "otherScriptLines": []
+        },
+        {
+          "path": "skills/meta/task-review/evals/trigger_cases.json",
+          "role": "评测数据",
+          "hanLines": [
+            9,
+            13,
+            14,
+            15
+          ],
+          "otherScriptLines": []
+        }
+      ]
+    },
+    {
+      "package": "skills/meta/task-topic",
+      "files": 3,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    },
+    {
+      "package": "evals/skills/task-target-alignment-eval",
+      "files": 1,
+      "mainHanLines": [],
+      "nonEnglishFiles": []
+    }
+  ],
+  "observations": [
+    {
+      "subject": "Task 家族",
+      "result": "八个 Skill 的主文件、包内运行参考及四份 Agent 元数据均为英文；task-review 的两份评测数据含中文输入/关键词。"
+    },
+    {
+      "subject": "Task 共享协议及项目评测 Skill",
+      "result": "五份共享协议和项目级 task-target-alignment-eval 主文件为英文。"
+    },
+    {
+      "subject": "agent-memory",
+      "result": "主文件正文以中文为主；recording-prompt.md 第72行仍为中文操作规范。"
+    },
+    {
+      "subject": "agent-migration",
+      "result": "主文件 description/正文及三份参考文档为中文。"
+    },
+    {
+      "subject": "agent-hooks",
+      "result": "主文件第8、24行有中文规范；openai.yaml short_description 和提交保护 Hook description 含中文。"
+    },
+    {
+      "subject": "agent-rules",
+      "result": "主文件第12行存储/迁移规范仍为中文；内置 agent-rules.md 为英文。"
+    },
+    {
+      "subject": "agent-sops",
+      "result": "主文件第12行有中文规范，第58行是中文匹配词示例；Code Style/Concept Metro/Swift 风格正文为中文；STE100 SOP 含中文链接规则；两份 SOP 范本主体为中文。"
+    },
+    {
+      "subject": "agent-guard",
+      "result": "主文件为英文；强制读取的 references/tool-contract.md 为中文，除示例外也有完整中文运行指令。"
+    },
+    {
+      "subject": "跨 Skill 引用",
+      "result": "task-topic、task-review 和 task-execute 的 Record Contract 均引用中文 agent-migration/references/storage.md，不能据包内英文宣称完整依赖链纯英文。"
+    },
+    {
+      "subject": "示例和产品输出",
+      "result": "各 Skill evals 中文属于评测输入/预期/关键词；refresh-tab-title 的系统要求为英文、标题示例和输出为中文；read-agent-memory/runtime 脚本中文为错误诊断文案。"
+    }
+  ],
+  "checks": "文件清单、Unicode 字符扫描和上下文阅读；未执行测试或模型回放，未修改被检查文件。"
+}

@@ -1,0 +1,36 @@
+(node:12125) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C 3733afc23dfb ok 4 15567
+C d43b6052a81e ok 5 16750
+C 4661f613dd4f ok 6 18016
+C 4e75dc46fcaf ok 4 18091
+D c33ae30ba1fd structured 4 19773
+D e4c15e4097ac structured 4 21413
+C 8ca27adc0fc6 ok 5 13000
+D 632362c5a022 structured 4 17720
+C 435bd289f255 ok 5 13076
+C 1afa149ce3e5 ok 4 15846
+D 44716da7fdd8 structured 4 21717
+D c923b36b9158 structured 6 27562
+D 4e75dc46fcaf structured 4 20076
+C 8ba90c757903 ok 5 18071
+D 85bbf9d02573 structured 5 20361
+D 5acee8654a7d structured 5 21245
+D 4665995cf0c8 structured 7 27555
+D 4661f613dd4f structured 4 24278
+D 8ba90c757903 structured 4 19959
+C 4665995cf0c8 ok 6 14931
+D 435bd289f255 structured 7 26152
+D 1afa149ce3e5 structured 4 23971
+C 5acee8654a7d ok 4 15800
+C 632362c5a022 ok 5 12730
+C c33ae30ba1fd ok 4 21500
+D d43b6052a81e structured 4 22940
+D 8ca27adc0fc6 structured 4 22026
+C 44716da7fdd8 ok 4 17009
+C 85bbf9d02573 ok 4 22992
+C c923b36b9158 ok 4 14329
+C e4c15e4097ac ok 4 16178
+D 3733afc23dfb structured 4 18770

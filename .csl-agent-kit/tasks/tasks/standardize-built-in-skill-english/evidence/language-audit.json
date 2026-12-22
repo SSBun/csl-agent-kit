@@ -1,0 +1,692 @@
+{
+  "builtInSkillCount": 31,
+  "operatingTextFiles": [
+    {
+      "path": "skills/dev/align/SKILL.md",
+      "sha256": "d174b9565a086e7fac2d92c4fd9773f17634ca1fc73da55ae115a0ff579a1046",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/align/references/align-method.md",
+      "sha256": "68ec827982500943f41377e411cfd6a5df4c061c967bafbdf378137e60204ece",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/beautiful-mermaid/SKILL.md",
+      "sha256": "016adbecd1e728f3f189b97118bcdf941f71269e58ceda583d9976cbd9f1318a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/brainstorming/SKILL.md",
+      "sha256": "7ecf42b900d12bc4b9605659dc0d9e26aadd7aac549dea5fdb09089a94672f5a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/bug-fix/SKILL.md",
+      "sha256": "cd4d64b437c052f51f8de445494594ee7e2ead783f31b9f13c4d1af8435eab70",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/code-inline-review/SKILL.md",
+      "sha256": "c13a026e3d8e2a5598aad5a4f9a3533bf78af217f8df394392c25d1e4e22ce40",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/code-inline-review/references/comment-format.md",
+      "sha256": "876221250e21f2f3d00f0b8463cbc69021a5847ca612d1eb6a450959a6858100",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/commit-guard/SKILL.md",
+      "sha256": "318afeb560c9fce5ae71dab028908a849674d12f8776b09926da2c94eb30bd97",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/commit-guard/references/commit-guard.md",
+      "sha256": "706a7098b1856a88dbc45a4f23a6879cb8a88437029022ceea46c0c6e5b99c79",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/eli5/SKILL.md",
+      "sha256": "0f474b7374f4d3da9760c4597534381566a0f6eedceb3354f676b5aa0d539d6d",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/git-conflict/SKILL.md",
+      "sha256": "56b68205286c14722534c3e8c200bfdf737ab557e7caed99815c459aa122aef4",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/project-index/SKILL.md",
+      "sha256": "961d8a81ac727ed24ce2e8fcb9b13e565366c2429aea9033a87b78b6f8889680",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/SKILL.md",
+      "sha256": "a0a1aa539eaf8f8a4c3713a639e43684dd2ef9e662122524e3f4b39983e47f03",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/references/repo-map-android-example.md",
+      "sha256": "18a7662221f1fc89f8a7731b2b393d0f1b244e235391414802c9edd2f982e0d6",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/references/repo-map-apple-example.md",
+      "sha256": "1ef55853580f9fae3992c3e2366c47a0b66acaabcf9e2b03ec6301c15e064ff7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/references/repo-map-backend-example.md",
+      "sha256": "9d3552bc42da7ab891ced1d61de1a12a6e78c3e87012954f7932933c40f547c9",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/references/repo-map-web-example.md",
+      "sha256": "16ead8973b1fa2980c4001af1e6370e0adbaa3ca12f1e874c95920b64418d39c",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/repo-map/references/repo-map-workflow.md",
+      "sha256": "feda8386699f062f2fb882ad7944c8920254bf475b49e4b1d8796b652566bc2c",
+      "hanLines": []
+    },
+    {
+      "path": "skills/dev/tldr/SKILL.md",
+      "sha256": "3082fcd92bebff2aa6b2a868c1eb48199c16aecf62fbb9a1868bd679ae5605a5",
+      "hanLines": [
+        20,
+        21
+      ]
+    },
+    {
+      "path": "skills/domain/create-app-icon/SKILL.md",
+      "sha256": "0a274f573474bd08f8e74bf151993e114fa67269c83419ca10d3d84b7161421a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/create-app-icon/references/chrome-extension-icons.md",
+      "sha256": "2463a75a75c2172fef56b4333a1d92f6bbdf41e36b7783dafc4d2562704e5aeb",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/create-app-icon/references/icon-styles.md",
+      "sha256": "0f29f5c987c46dc496e836424edafe69b93ed4c6889affadb1e8d24de5837744",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/figma-describe/SKILL.md",
+      "sha256": "4e20ac4e68724406077823916a243eca40ca1999c0c07c3f3dd20d2dd8ce406e",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/figma-describe/references/tree-output-format.md",
+      "sha256": "b9974386c7be2d88a66749995a6e20dc1b7c7e57c0e547f4257e594c830302a4",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/venom-cli/SKILL.md",
+      "sha256": "187efa88cd0523f860b76b39a48bb6a3002cfa0cb0c1559e928840dfe2d3b289",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/yunxiao/SKILL.md",
+      "sha256": "04655d0766b55ef3eefebaa2aacd3599216f375cb49e452580de15887e2e2c4a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/yunxiao/references/approval-workflow.md",
+      "sha256": "eb5378fb517a95140fdb51d479a726e5b7a3145702f00fcf7612cdcc0af4f197",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/yunxiao/references/daemon-workflow.md",
+      "sha256": "aacca3df8266f8dcf2a23f2c68479d47b17676634eb64fa5016abe349060cfad",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/yunxiao/references/manifest-schema.md",
+      "sha256": "79ff7b5fffa120f75a5bc6c4681995b55d7cd2f7a897fd1eaf4217306244d9c6",
+      "hanLines": []
+    },
+    {
+      "path": "skills/domain/yunxiao/references/task-creation.md",
+      "sha256": "687c2a8654d185af96d1afb32ecc0930297772b9a3931043c9398908b5dbc051",
+      "hanLines": [
+        26,
+        27,
+        38,
+        114,
+        117,
+        119,
+        121
+      ]
+    },
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "1cf07f196aedacf97b62eee6aeceeea167d4a03be63d471481d6e5daa2ec9162",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "87234a994f130110b5e8f418211596d312967c35449e38aa304da98cc881663a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "5b8c208648e23968de5f38056e69a36db20ff4c589bff925daecf6d91d29e8f9",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/agents/openai.yaml",
+      "sha256": "8a9d68ae5266b67a669aa3980c5185576e71c9bc2c1d6142c5113dfc637c50e4",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/agent-memory.md",
+      "sha256": "edaf214fc1dca2a28c74a298f38b3091648347460c8bd072f5c2a9404d13b646",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/agent-rules.md",
+      "sha256": "c410df61b6c0a02c10e6bc5d35a1c1214de2cc02549f04bfb2289eecdd644251",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+      "sha256": "1a71bc92e799ac6d35726bc9a95e4a3dc01bae0b52bd8c00c83768a06278897c",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/csl-agent-kit-contract.md",
+      "sha256": "4ba027e94f882807447bc5fff1579486a5a19eab0afac2546452ec653962eb4f",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-after-tool.md",
+      "sha256": "f966b0b56706f632c17a34db54d22ce66be18ed0800f1841c721cefbe5b5d899",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-before-tool.md",
+      "sha256": "e2fe426461aa33390e0e834d806ecc974f9449be3e861b7ca55bda4e08f9b817",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-interrupt.md",
+      "sha256": "802f1df7fa3a6ddeab7b6ce57109e40b0e85dcdbb6257c667755ba183f22d77c",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-prompt-submit.md",
+      "sha256": "7b2b6c50837b4642e5ecdecd1d6124a8640a8ef5bee285fcf2e4ad619856b59a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-end.md",
+      "sha256": "1cec1440b8806389d8d77c96207b603097a7e3f591a3c14f7ad8ce65ae6dae2d",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-start.md",
+      "sha256": "f0260e3e10aac523b91d5ba14255a4d85f91aa17b717ef17e2f354fdb0bda3c4",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/itermate-codex-stop.md",
+      "sha256": "375e6f51c21383626bfc925bd94c4778dae64db512f8000224dbedff77182798",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/memory-maintenance.md",
+      "sha256": "2f9dd329847dee15c409285b1be6854ac1010e01a82bf2588d474d24f60f9c71",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/refresh-tab-title.md",
+      "sha256": "2555f11bd2c99add968a6e94786424fc776544d33a89a5889a3ea7bfd2b783d2",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "85671b1e2a5bf6b66f7dbadd973fb64f5b1694b343f33547b5cfbd03bba5d5cf",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "db87059988836434cd1df975a7ae9fba90bc33e8746cbdc6a3c4cbb3b17a9739",
+      "hanLines": [
+        91,
+        92
+      ]
+    },
+    {
+      "path": "skills/meta/agent-memory/references/recording-prompt.md",
+      "sha256": "c3b459bcb8c17c3753051ccf7256ba9ab1b0d864eb0518ea094dd04eca1029c0",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/SKILL.md",
+      "sha256": "39b95fe0c475bf65568f1dc2061a895914da356859279a7f0016ed5fee900a9b",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/memory-migration.md",
+      "sha256": "3c1e8f2eaa9d33535b55aa55e4a2ca77b62cff06d1357460e20eb3f88df85db7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/storage.md",
+      "sha256": "f6860f9087b9da669f2a0630cff99bfa05e0d84cd46d175274e3b7bc53c8e79e",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-migration/references/task-storage-migration.md",
+      "sha256": "041f3daff1a8048002a0e3a37a3f78c00179bd948a3f3d7c7f706d0f6752d855",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-rules/SKILL.md",
+      "sha256": "2e67f6f7c270641b987a7a506b7139b43d58f2b5d34d22eff1d11e0d3a9d3350",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-rules/agent-rules.md",
+      "sha256": "b947b84753ef07d656213c496c12f6d8f9b203be7dbc056ba152aa3b98bca5d2",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "e4a06706efb17f9403c2f95f2a48abbd1395449fe8208afe324ffadd38756834",
+      "hanLines": [
+        56
+      ]
+    },
+    {
+      "path": "skills/meta/agent-sops/references/code-style/swift-style.md",
+      "sha256": "91bf3e189c0b7907af1c86aa85e81a68d17a5ffd21d93caf5dfe7c4256ec53d0",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/process-sop-example.md",
+      "sha256": "68e3ff92f1ed88e67c7f9c4ee8159c2c71295705e1159e76a7364989b12fd2d8",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/references/rule-sop-example.md",
+      "sha256": "183a6dc117a4bac10ab179fb1eb72e58084e791ef53f8f837854d9f4ba453b7e",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+      "sha256": "613a6ae5cb4fbeed70435d5b824f2c4d383145bf86310ea7fe5e1d9e02ce0e12",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/code-style.md",
+      "sha256": "8eae45adbc60051e81694aacf4986bc0934dcb56d3427691d2c9fe4e97a1b10e",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/concept-metro.md",
+      "sha256": "6d38b21f0a82e55c477e0a8160c9131bebf50a5a0be448190403cf21665c13a4",
+      "hanLines": [
+        45,
+        60,
+        70,
+        76
+      ]
+    },
+    {
+      "path": "skills/meta/archive/SKILL.md",
+      "sha256": "faf5e4560147e44332a0b28419b9d9d1817f233483fd5c3ab4d46c9057e9f288",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/skill-quality/SKILL.md",
+      "sha256": "c49c248da4cd02082289c3800ee163a355c09c29cf19c853ebb91370c67f0ecd",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task/SKILL.md",
+      "sha256": "0e5fadecb68ceb2fa4e9b8c995ae73a51de357484a3a649b652dd9b6bd318c2c",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task/agents/openai.yaml",
+      "sha256": "400b9206e843fe68d3b18636fa5ae340c8f2145af395f50cf8603ac85c523c95",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-alignment-evaluation.md",
+      "sha256": "f0cecc8bf244d497dfa5556419a8c1c80ace3af99b34c9dca7b10aba394c24e3",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "sha256": "1227a031c2344344215fe6c0be6bcc98270727cec30d27054668210579ba74a7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-state-transitions.md",
+      "sha256": "2c8f71fc8b935933f41b8703cb10aed85d3d09c2ab16cead3fac68c1b6047b75",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+      "sha256": "48b8598ebd41f1ae88099651ccdf0bab7c7507f5625f84a9ab59e25f80b83be7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+      "sha256": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/SKILL.md",
+      "sha256": "c5f33a1eaab542f5d082b8f85da7831816121b4b1337bafb8b3a27f48c63a662",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/agents/openai.yaml",
+      "sha256": "aea6040585387359ccc2e6a0bcdc6c10f87491b67078744e8645f7b9b7798f70",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/artifacts.md",
+      "sha256": "3c57de6bf17ec1db924c073d5097c46187469027ef089dd15101003a54dae03f",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/finalize.md",
+      "sha256": "094ecc9bed180f360165d0aad2e1bf0ffcdeca7ae272f920b175adaa203227d5",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/pause-resume.md",
+      "sha256": "087a54173748d8713d3b901e6938760d2cf5275d7d648d4e273c65b5b35911d1",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/record-contract.md",
+      "sha256": "ddda41cec9b756a111715efe0b62a9f30b0da4822d667b2f13303f57798c874a",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/review-loop.md",
+      "sha256": "3cdadd72e25d0b31ed41ef36436f23f3edfa4250963f0cb8ec49183dbf011e64",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-execute/references/self-assessment.md",
+      "sha256": "746bfeb54c3dde65d7b8a74c620d4bd390894467c72905db00da0132d7c021d2",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-grill/SKILL.md",
+      "sha256": "47fdc38beacb580de912eaf6a81857ae9d657368767e5f179af5614e09a223dc",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/SKILL.md",
+      "sha256": "7bd895095b341e0f8a22db7454d8eee5e5300b8cccb11720c759495ac5aad498",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-mode/references/configuration.md",
+      "sha256": "8dbdce624f6f2a0e7fa16c22ec98c44241ca3977d342a99d4287280d409ec955",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/SKILL.md",
+      "sha256": "1d932367e11865647ffa445fcb6a23b452623311c11cb3879e1789f01d6acc88",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-plan/agents/openai.yaml",
+      "sha256": "834832274f2b99f14ddb069b180aebb4e885cd2e9ee3e9142b20319352db3e73",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/SKILL.md",
+      "sha256": "fac7efb850921bfd3e8c3736486a53f6e2a53cc3556f44af38a0f5558c750fa6",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-queue/agents/openai.yaml",
+      "sha256": "b6aa8ea00c0a0b8ca0a8c229ef656df76894b79a68a1c45dc6a2abe528479da7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-review/SKILL.md",
+      "sha256": "e4524da332895ad97ac613ed5fc6914275b55d4d71879f05cc43a08b0ae52d7f",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/code_review_checklist.md",
+      "sha256": "20e07f60639186736858983f504544483f6ead76b8f4bde257eb242c6b072024",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/coding_standards.md",
+      "sha256": "ccd3c4881e24db61acd9255bd52adc23404c2e7ead5b9e0f174d14a8479bcdb7",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/common_antipatterns.md",
+      "sha256": "5e3c91a17a00b36bb13d02d44b162db38360302e81c77a0148210baad15cc5ff",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-topic/SKILL.md",
+      "sha256": "76bb50602bff099369311366adf5549738ecc225705939c2eeb61880dfc1ecb6",
+      "hanLines": []
+    },
+    {
+      "path": "skills/meta/task-topic/references/topic-contract.md",
+      "sha256": "9b5f26a74baba929cb09563bb9274c18a2d6fb2fb7f9097cfa6655e6e3732be9",
+      "hanLines": []
+    }
+  ],
+  "nonEnglishOperatingProse": [],
+  "literalExceptions": [
+    {
+      "file": "skills/dev/tldr/SKILL.md",
+      "lines": [
+        20,
+        21
+      ],
+      "reason": "中文用户输入的匹配词"
+    },
+    {
+      "file": "skills/domain/yunxiao/references/task-creation.md",
+      "lines": [
+        26,
+        27,
+        38,
+        114,
+        117,
+        119,
+        121
+      ],
+      "reason": "已观察到的业务请求/响应原文和固定枚举"
+    },
+    {
+      "file": "skills/meta/agent-memory/SKILL.md",
+      "lines": [
+        91,
+        92
+      ],
+      "reason": "Memory 固定 title/summary 数据值"
+    },
+    {
+      "file": "skills/meta/agent-sops/SKILL.md",
+      "lines": [
+        56
+      ],
+      "reason": "候选匹配的真实停用词"
+    },
+    {
+      "file": "skills/meta/agent-sops/sops/concept-metro.md",
+      "lines": [
+        45,
+        60,
+        70,
+        76
+      ],
+      "reason": "原有四个中文展示标题"
+    }
+  ],
+  "productionScripts": [
+    {
+      "file": "skills/dev/code-inline-review/scripts/preview-clean.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/dev/commit-guard/scripts/check-commit.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/dev/project-index/scripts/project-index.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/domain/create-app-icon/scripts/remove-green-background.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "skills/domain/yunxiao/scripts/yunxiao.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/agent-hooks.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/check-code-review-commit.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/itermate-codex-status.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/cli.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/native-hook.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/rule.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/store.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/memory-enqueue.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+      "unchanged": false
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-agent-rules.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/refresh-tab-title.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/validate-rules.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-sops/scripts/sop-candidates.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/agent-sops/scripts/sop-summaries.sh",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/archive/scripts/archive-session.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/skill-quality/scripts/check.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-evidence.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-reports.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/topic-cli.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js",
+      "unchanged": true
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/task-mode.js",
+      "unchanged": true
+    }
+  ],
+  "notes": [
+    "评测输入、原文引用、固定值和用户可见生成文本保留其语言。",
+    "第三方 ASD 原文与词典未改写。",
+    "未执行测试、模型回放或业务示例。"
+  ],
+  "promptTemplates": [
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+      "changedTextOnly": true,
+      "syntaxPassed": true,
+      "executed": false
+    }
+  ]
+}

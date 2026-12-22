@@ -1,0 +1,25 @@
+same process reader true other key writable true
+before [
+  {
+    id: 'one',
+    status: 'archived',
+    role: 'analysis',
+    createdAt: undefined,
+    lastActivity: 1793381552001,
+    tokens: 0,
+    partial: false,
+    bytes: 146
+  }
+]
+after [
+  {
+    id: 'one',
+    status: 'archived',
+    role: 'analysis',
+    createdAt: undefined,
+    lastActivity: 1793381552001,
+    tokens: 0,
+    partial: false,
+    bytes: 146
+  }
+]

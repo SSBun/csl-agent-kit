@@ -1,0 +1,16 @@
+{
+  "sdk": "1.9.0",
+  "checks": [
+    "Overlay reports a pending request before Guard daemon receives chat",
+    "Guard daemon has no receipt while the overlay model is interpreting",
+    "Escape closes the model HTTP response before the server finishes",
+    "Guard daemon stays active and never receives the aborted input",
+    "Aborted intent did not start a daemon model turn",
+    "Reopening after the abort shows no record of the viewer-owned input",
+    "A daemon-owned turn keeps running after closing the same overlay",
+    "Reopening displays the reply that finished with the overlay closed"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "reproduced"
+}

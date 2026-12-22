@@ -1,0 +1,50 @@
+1.4.0
+tsc 5.9.3 strict OK
+create [] []
+initial
+reader [ 'read-only' ] [ 'completed' ]
+blocked spawn
+blocked send_message
+blocked cancel
+blocked wait
+blocked close
+latest
+reload released before exit true
+crash [ 'local' ] [ 'completed', 'completed' ]
+reader [ 'read-only' ] [ 'completed', 'completed', 'running' ]
+blocked spawn
+blocked send_message
+blocked cancel
+blocked wait
+blocked close
+recover [ 'local' ] [ 'completed', 'completed', 'interrupted' ]
+latest visible true
+recovered
+1.10.0
+tsc 5.9.3 strict OK
+create [] []
+initial
+reader [ 'read-only' ] [ 'completed' ]
+blocked spawn
+blocked send_message
+blocked cancel
+blocked wait
+blocked close
+latest
+reload released before exit true
+crash [ 'local' ] [ 'completed', 'completed' ]
+reader [ 'read-only' ] [ 'completed', 'completed', 'running' ]
+blocked spawn
+blocked send_message
+blocked cancel
+blocked wait
+blocked close
+recover [ 'local' ] [ 'completed', 'completed', 'interrupted' ]
+latest visible true
+recovered
+same process reader true other key writable true
+cross-process cleanup { deleted: 0, bytes: 0, skipped: 1 }
+busy after preview { deleted: 0, bytes: 0, skipped: 1 } preserved true
+after release { deleted: 1, bytes: 549, skipped: 0 } preserved false
+corruption rejected
+released after failed load true

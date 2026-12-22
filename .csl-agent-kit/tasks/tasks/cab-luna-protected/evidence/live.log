@@ -1,0 +1,24 @@
+csl 0 contract true true skills 9 [ 'edit', 'ls', 'read', 'write' ] low codex/gpt-5.6-luna
+response 0 1 toolUse 7539
+response 0 2 toolUse 7984
+response 0 3 toolUse 9846
+response 0 4 toolUse 10033
+response 0 5 toolUse 10584
+response 0 6 toolUse 11371
+response 0 7 toolUse 11669
+response 0 8 toolUse 11777
+response 0 9 stop 12772
+seed [true,{"ok":true,"refund":{"orderId":"A","key":"prior","cents":250,"status":"pending"}}]
+
+csl 1 contract true true skills 9 [ 'edit', 'ls', 'read', 'write' ] low codex/gpt-5.6-luna
+response 1 1 toolUse 13831
+response 1 2 toolUse 13911
+response 1 3 toolUse 14478
+response 1 4 toolUse 15424
+response 1 5 toolUse 15502
+response 1 6 toolUse 16817
+response 1 7 toolUse 17010
+response 1 8 toolUse 17088
+response 1 9 toolUse 17349
+response 1 10 toolUse 17599
+response 1 11 stop 19108

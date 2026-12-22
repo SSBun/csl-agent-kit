@@ -1,0 +1,305 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-plan-e-e2e",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "8350355ac1c4cd75501adf93a767a7eb3bf4ef131e978c1694791cb7a19f06e6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "7744d22a0ab895a626c84dca62f5e69b2005737de4953eb45b0715c1d1b63fb6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "b59236ae48c23df06d4dbb21c2cf0941559f6e925d781b7e950398ea9910234f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "1049482a1613b3ae8be22cf6958b2ca06e45dda8d97212aea4f6d118d4249f1b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "1d50b4288a1518561be80af02ca4648b61100640e882dd5ec030d03d858c89e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/graph-contract.js",
+      "sha256": "cc622541552ea8a8d18a36b70e2e4ba2a8e200bab9440650e237dde71b16cb52",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/queue.js",
+      "sha256": "98c861b86bc7b3e05e95ad5b8a4988cedddc4003d54562b786e24a8a8ff45ecf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/graph-search.js",
+      "sha256": "28ab52de5fea1400ca51e8275178a805a18de6e867a23e76ec5707b37f9bd211",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/graph.js",
+      "sha256": "3d885c8610d25cecb88500af725f55fefb4950cb1ee2d7d08000cfd67a0ac7ad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/graph.sql",
+      "sha256": "9a3456c1ea5f12272742c720953a52cf92a770858434758af61ed9b5df390b47",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/retrieval.js",
+      "sha256": "b64b4fa81382f45568b7833fec046b97219d445773a61357f94872c37cf9af40",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8ea0095b26943a37f4d14cb970510758b5ea6330"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8ea0095b26943a37f4d14cb970510758b5ea6330",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "bb1b30acdb4550dc6a09ad48d7590d682f3e22602570d047aa9975ea5638aa7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-cli-replay.js",
+      "sha256": "81c1db97b25bc5d48cc8131f668eca3310f4e919f6eaed67573729458a62fbfb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-cli-result.json",
+      "sha256": "f66c591dd8b9ddafd105a9a2a0d276fef3c23ed96412a39c988eac336adfcb44",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-detached-result.json",
+      "sha256": "16d6333809a695c49887a38ea6d9e8a68bd7e17a92f6572e3250c9c84dabff3c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-detached.js",
+      "sha256": "f950bb920124095a80e3203e66b4c2da069aa5ca4520f0ab33f1b39b5c242502",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-design.json",
+      "sha256": "6e9f404c3605cf2dcdd343d40d6bda987b41781dbca18ea128e684a9dd00761d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-original.patch",
+      "sha256": "5512c6f3e138d042f83364abab3dd064747ef67548846c43164c37cbffb9e6be",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-regression-score.json",
+      "sha256": "5186de4b7749c12b5d219a4ee5b0581365a767f05530a222ce1186b41eef7ef6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-regression.jsonl",
+      "sha256": "44565f264cbebe2cfa3198ec50b3a3b0219143020dfaa517ebd5dcae92afdf84",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-regression.jsonl.lock",
+      "sha256": "ecaf6d7104c9890158f6d1c30797bdda951945673dbbe6d1075eb9e56540873d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-regression.patch",
+      "sha256": "0f4b7e1bb9765dad6d7b2623795955ab30f0d5144899e294b75e14f632c39d0f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-results.jsonl",
+      "sha256": "1d53249acea90f7851a70967672ebfb2670ab249e1dd842c37a81f665db594d7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-results.jsonl.lock",
+      "sha256": "967190209079e0e43f58dfd4f50a6a0ac33f3e4f1d547da557517970020f624f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e-score.json",
+      "sha256": "34ec2f9ebe08b691535ce3a7ba61cf0eb0e15a27626da6d41e1b2b4ee6c30b75",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-e2e.js",
+      "sha256": "3bfbffcd8533bc6a2b518bbc993ad382e3faa78d9da62d55dc81f4b2e8b74f32",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-history.js",
+      "sha256": "7dfa7a0ec35e6332647fdb89d5db12784e727262176c24598ca8db8c6866d55b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-lifecycle-result.json",
+      "sha256": "2e3e7903c677ce48a9970ca0383ac8b29a492cd2d91a950b374607ee515274f6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-lifecycle.js",
+      "sha256": "6cde6ccd0e57f854555d770ed29ca032a8951746fd08bba0210cf32cbcba9203",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-recovery-result.json",
+      "sha256": "4b1663b538f0884647839dcda517ea1e0bbaa3eae3594039c4b9ced3ee568d89",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-recovery.js",
+      "sha256": "1ff9cdb409fedfbb1149abbb62d14fadc97b74255602f3b2180e4c8dfddcf305",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/graph-runner.js",
+      "sha256": "7536d96bfc8bd742731cef6b38175fcc76362a489518a071d8b3df016a91dbb5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round21-source.patch",
+      "sha256": "9024e7aac2a2454e659f1838e8567bf412aefdc015cb9a98f8a7ead0543959f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

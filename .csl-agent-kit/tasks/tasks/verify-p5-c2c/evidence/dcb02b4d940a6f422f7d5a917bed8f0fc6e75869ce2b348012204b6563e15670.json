@@ -1,0 +1,38 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "verify-p5-c2c",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-p5-c2c/evidence/live.mjs",
+      "sha256": "11cabf83beb0e4d2a3a09e3fbbe31e48cc3258fc85eb7f5bf2a8d508f2358275",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-p5-c2c/evidence/reviews.json",
+      "sha256": "4bec004a3be3f06d4119589cabc206ecd3284931c1985ebd4dbf98c4a56b6f0e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-p5-c2c/evidence/run1.log",
+      "sha256": "84e631319e6957061b4796365b792a7f24529cfb39325e4757ff7615148d25c2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-p5-c2c/evidence/source.sha256",
+      "sha256": "c75422fb18678bdb760c2166836836fedcefd3e81f506f2a7aa03822193f0d47",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

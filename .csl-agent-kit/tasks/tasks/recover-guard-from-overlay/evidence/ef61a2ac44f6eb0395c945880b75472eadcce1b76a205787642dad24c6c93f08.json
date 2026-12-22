@@ -1,0 +1,99 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "recover-guard-from-overlay",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/recover-guard-from-overlay/evidence/overlay-smoke.json",
+      "sha256": "fa464bac47fe258a65283702d317fbf1167882eae0535c2b2f6646b8160d1eb7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "ddfe3b535894c4ca1c4976f3bb0a25dcebca10f863e3db11b41fb723269dc709",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cd6a8f75c0216f9d2c96d3ee8480b96aedcf80ac"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cd6a8f75c0216f9d2c96d3ee8480b96aedcf80ac",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "ae79e170b7e0ad56fae3cc4d0246ad710e692ccb6a19580afa85cbc19c4b7d54",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "bf308fdbff82cb0e1b98d3c30c36efff23ac34141d46976d181802ae55079b11",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "494d16173ef9aedfde2e8a1f595f34c828095660"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "494d16173ef9aedfde2e8a1f595f34c828095660",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "1e22e0aa32e3e10f9c41f3c5b91a4aa105ca87d2e7e835dbce851213b4bca462",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "6af2ce499d15dc500d463a7066593ce707efde984407bcb22a735f042f964722",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -21,8 +21,10 @@ This contract covers Kit-owned persistent Task, Topic, archive, SOP, Rules, Hook
 | Data | Project path relative to the workspace | User path relative to the user root |
 | --- | --- | --- |
 | Task index | `.csl-agent-kit/tasks/tasks.md` | No additional user-level Task copy |
-| Canonical Task records | `.csl-agent-kit/tasks/tasks/<id>.md` | Same restriction |
-| Task artifacts and review evidence | `.csl-agent-kit/tasks/artifacts/<id>/` | Same restriction |
+| Structured Task records | `.csl-agent-kit/tasks/tasks/<id>/task.json` | Same restriction |
+| Task-owned Markdown, when produced | `.csl-agent-kit/tasks/tasks/<id>/artifacts/` (flat) | Same restriction |
+| Supporting files, when produced | `.csl-agent-kit/tasks/tasks/<id>/evidence/` | Same restriction |
+| Historical Task data | Preserve existing `.csl-agent-kit/tasks/tasks/<id>.md` and `.csl-agent-kit/tasks/artifacts/<id>/` references in place | Same restriction |
 | Conversation archives | `.csl-agent-kit/tasks/conversations/` | Same restriction |
 | Topic index and records | `.csl-agent-kit/tasks/topics.md`, `.csl-agent-kit/tasks/topics/` | No additional user-level Topic copy |
 | Topic association recovery state | `.csl-agent-kit/tasks/topic-transactions/` | Same restriction |

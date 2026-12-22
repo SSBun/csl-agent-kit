@@ -1,0 +1,158 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-optional-predicate",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "8bf7508f58d43d30fec65bdd7f37f23c22a80fe1370294e5857da6a1618b64f7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "87de61d784282929d3d956674635f4f9ad5baae4c027febb734d470e926d26ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-controls.json",
+      "sha256": "6a35bd9e43cc3f13bd21e96850e5fdb35e565645a762c5b60d2af57b24ad458f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-design.json",
+      "sha256": "9e83e585a6dc11530db647898f6f45264718f2eacb7ebc08b0ef8760c6b5a538",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-dev.jsonl",
+      "sha256": "56235cbd0cc6086933a21bbce25168a540abc42b74d4426d784891dd4c445164",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-final.jsonl",
+      "sha256": "20eb55b97dbb0815c2d4079a0dcb944eaa4b97ee62ead427186ccb5f285c6009",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-lock.json",
+      "sha256": "75e762c81312df016800cf0c68d55a9a10d55717fc9f63d9bc6d07eede7acbf9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-mask-score.json",
+      "sha256": "8e23be26ae165e1dacbb6e91ec7cfc205b117fb1c8f7b0dbdaee194c5d0d4940",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-mask.js",
+      "sha256": "1eca23655a901694a1d359041f00778291786eceff94ee09d13f666ead83ef0d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-mask.jsonl",
+      "sha256": "906769956b7c7840358072dda2173e80c0fc21ae82df1fb00e08e2b1049f3950",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-regression.jsonl",
+      "sha256": "8772aac6779b0955a8fa3fcc0f7ff16ee1a25323e783e557e30b296b340390d1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-scale-raw.json",
+      "sha256": "be019192b74288cfb69ccbc820d0576e4025dced51f30a8f151c09eae03a6ad8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-scale-score.json",
+      "sha256": "a31c391e262eb937215bb7cf896597678dfa31e4e5e5882fb1440fdadd3c5b25",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-scale.js",
+      "sha256": "5c4c19b4dd446cf61a2d58030d68968fd2221f6c4a889a98bd9955d2e7ef1aa7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-score.json",
+      "sha256": "5e709fca3daedbf9efaadebd86e75b6202a2fb886135ac31005e30e0ab9fb84b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-vector-raw.json",
+      "sha256": "e0cf5845c54cf23dca9f381890416e045e55a56f32f7e18b69f431791b99bc45",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-vector-score.json",
+      "sha256": "49da6a7dba9851db18bf894fd9c76dcdb35eadec098fb644663ac7862ff85e7e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional-vector.js",
+      "sha256": "e256be7e5261e37cf118e03a4ced331443f4d4a4648002e9d230f7c7762aac96",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/optional.js",
+      "sha256": "279322ab6090a4d61cb211ace224424cf83a423fcb5b2bd518ecc8936896e453",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

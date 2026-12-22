@@ -1,0 +1,91 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "migrate-project-sop-directory",
+  "files": [
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "dfed4b24509fb36fad3587526deacff4addebbae3d264c8a31b09ce6d05396aa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b2ab9335b96fc50e586a45d674050bd56f0f02c9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b2ab9335b96fc50e586a45d674050bd56f0f02c9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+      "sha256": "806ccd876baaa01589134776b469157ce1e000e491a565793a3b3f16c450358a",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "08836953373ca1d95c813a7ec3b9629ec42f687a"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "08836953373ca1d95c813a7ec3b9629ec42f687a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/scripts/sop-summaries.sh",
+      "sha256": "93223966be2d78a4213ebe98309cdbf970b0b8b062f03b378bd62d0ede29758c",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "0eeda45ff6edcba6fdc82401cf4daf619d61ba85"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "0eeda45ff6edcba6fdc82401cf4daf619d61ba85",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/cli-install-output.test.js",
+      "sha256": "cc4c442e9e30ae4c7d3c551815379a6c219bee9b1421cc747d8208fd90bdf851",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "15e312e6ca8451e0faecf9d470bcd6a839c272c1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "15e312e6ca8451e0faecf9d470bcd6a839c272c1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/pi-context-hooks.test.mjs",
+      "sha256": "47d68a1c40d1bf3f3585f54a0280570a14a94d81daf99d948d3ac2b560435417",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b60ad45cdb86e6efc312ea54b43f2c8eb9479ffb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b60ad45cdb86e6efc312ea54b43f2c8eb9479ffb",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

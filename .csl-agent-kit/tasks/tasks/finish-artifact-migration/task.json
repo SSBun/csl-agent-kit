@@ -1,0 +1,150 @@
+{
+  "schema": "task/v2",
+  "id": "finish-artifact-migration",
+  "title": "补齐全部历史附件的任务内位置",
+  "version": 14,
+  "updatedAt": "2026-12-17T08:34:15.936Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T08:26:39.518Z",
+  "scope": "当前项目旧附件及快照，保全历史引用，核验可清理范围",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "all",
+      "description": "全部附件到达新结构并核验完整性"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "copy",
+      "description": "核查权属与冲突，补齐历史审查和快照"
+    },
+    {
+      "id": "check",
+      "description": "核对完整映射、旧引用和清理边界"
+    }
+  ],
+  "startedAt": "2026-12-17T08:26:39.589Z",
+  "states": {
+    "copy": {
+      "status": "completed",
+      "startedAt": "2026-12-17T08:26:39.695Z",
+      "result": "273 个任务新增 540 个无冲突归档，持锁备份并发布。",
+      "finishedAt": "2026-12-17T08:28:27.539Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T08:28:28.063Z",
+      "result": "全量 5608 条目标和备份完整，旧路径仍承担历史引用功能，不能整体清理。",
+      "finishedAt": "2026-12-17T08:28:28.606Z"
+    }
+  },
+  "results": {
+    "all": "全量清单 8b6cd26bf652197d232a20cac9b8a0b34d20795bdab89af34a809db682130525。旧树 5591 份附件均进入新结构。另含原任务内 17 份。保留路径绑定历史原件、未触碰系统元数据。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "state",
+      "kind": "file",
+      "path": ".csl-agent-kit/migrations/task-attachments-20261217/state.json",
+      "targetIds": [
+        "all"
+      ]
+    }
+  ],
+  "summary": "本次补齐 199 份历史审查与 341 份快照。原件保留，不双写。",
+  "review": {
+    "grade": "R2",
+    "reason": "批量历史数据迁移，快照包含集合摘要和执行校验代码。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/migrations/task-attachments-20261217/.gitignore",
+        "sha256": "deeda158c8a78ad272836837ba2e3670e9784cceaf796bae0fed7d4175f03ebd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-attachments-20261217/state.json",
+        "sha256": "3060cc2a19043c3933805aa1d13808dec29f36c394d1f36a1a3bea1a1256a3b7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py",
+        "sha256": "aef07fdb0b30f59357165f66742f1a6160b010153a6feb1bc1bcaa4dc9143c9d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d5037beda551ffbd6f23732cb57c61af4656488699d997e4b56f8b6c2faf80a1",
+    "snapshot": "snapshot:finish-artifact-migration:d5037beda551ffbd6f23732cb57c61af4656488699d997e4b56f8b6c2faf80a1",
+    "extra": [
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "f7b7eb602f103de41661dad22eeccb7cea73b47f8d52276d344d5993c5349d3a"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py.log",
+        "sha256": "50ed18026dc2372be544cbd5e595810f2fed09596dfb3fc256881868f2f5dbfc"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py",
+        "sha256": "99e002f2f910c5c24efdb5db38f531a9fa416c3fa04f6c69b9b9a808c90b9d57"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/task-attachments-20261217/manifest.jsonl",
+        "sha256": "8b6cd26bf652197d232a20cac9b8a0b34d20795bdab89af34a809db682130525"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/activate-iso-memory-prompt/evidence/e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04.json",
+        "sha256": "e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/activate-iso-memory-prompt/evidence/e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04.json",
+        "sha256": "e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/add-guard-status-bar-entry/evidence/reviews/round-01.md",
+        "sha256": "215743ba3f05b2d7719d9eb4f92d355656d5b2c1d2e6f4d049ff15d1b0898ec1"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/reviews/round-01.md",
+        "sha256": "215743ba3f05b2d7719d9eb4f92d355656d5b2c1d2e6f4d049ff15d1b0898ec1"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T08:34:14.763Z",
+      "kind": "review",
+      "text": "已核实独立审查样本、持锁执行及全量摘要记录，无阻断发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "964ac714-01eb-43b0-8dfd-22af4c985ff0",
+      "snapshot": "snapshot:finish-artifact-migration:d5037beda551ffbd6f23732cb57c61af4656488699d997e4b56f8b6c2faf80a1",
+      "outcome": "no blocking findings",
+      "archiveHash": "59a7b8d61fc32edc876fe92a3df0921d82607f5978861bedc029ed39119e1713"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "审查后核验 5608 份目标、来源和备份。旧树 5591 份全覆盖，文档预览 57 份。保留历史引用原件。未运行单测。",
+    "at": "2026-12-17T08:34:15.353Z"
+  },
+  "completedAt": "2026-12-17T08:34:15.936Z"
+}

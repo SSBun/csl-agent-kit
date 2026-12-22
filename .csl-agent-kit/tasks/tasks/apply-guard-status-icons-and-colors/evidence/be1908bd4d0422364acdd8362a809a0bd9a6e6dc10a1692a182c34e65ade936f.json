@@ -1,0 +1,65 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "apply-guard-status-icons-and-colors",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/apply-guard-status-icons-and-colors/evidence/pi-observations.json",
+      "sha256": "61f04ab5bb312cb7dd6a82a86e237c73e27563e5aa8bfa77a18de6b741f026c4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "877e488e835ef017772254a84637cc99fac6bc52c4b4c85c95ea5b0d092c8b89",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "494d16173ef9aedfde2e8a1f595f34c828095660"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "494d16173ef9aedfde2e8a1f595f34c828095660",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "f0272e254747ca8a80aa41b5051a4e76fd4e681e966011641007d3ba968360a0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-status.ts",
+      "sha256": "6cbb8419ac0e3be087e68ce7cc9805b2328882ce32b9e7ccb4f810ef264c7857",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7f9c9945122b768080494d5b6c50c4b4a3fe6546"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7f9c9945122b768080494d5b6c50c4b4a3fe6546",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-unified-graph",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "237d00703717df1b9634778851b7ddf03033e115d9f7d7792628426d57423906",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/unified-cli.js",
+      "sha256": "902fc9dec35c74d9bbf9461319f4d18b86e7706d4b2d1252f49279d585d49ad0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/unified.js",
+      "sha256": "2d609730631bc999aea8ca76eae8df61a7381b9706f2c4c900c87299cc9ffd43",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/unified.sql",
+      "sha256": "9d1fd9288fed5fbf4cc5a610310fde00797e03599b4737eedf2842fa2f0870fc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "251273adcb2ae7a314243a4a4da11f66d7f24048f03db16cef7a2500271214f8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-answers.jsonl",
+      "sha256": "08313f4e09e929af6c7686acea287c0c9289876b0e9a081e1d59aa5a4f9f3d35",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-before.patch",
+      "sha256": "351fec399a596f80094ea625876def9f36558381b4d6fac700fcd7450ca86322",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-boundaries.js",
+      "sha256": "bfff2b353d0258b2ca5d2dfadb2dca3d6fe296255fd4860e83391c3bfb35ed23",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-boundaries.json",
+      "sha256": "c5f1d4d03900e9186611342ca3f4443d7b24107e1f20feaeca07f2cf8414b97a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-design.json",
+      "sha256": "24c2f1bbcd8afb1c04802b4d7e1b9fb4c4054942d37d7d260030ef48175195fd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-dev.jsonl",
+      "sha256": "8c5adf8237a79bdfa1851cf431c4557a2b8767880cde08186409ae890cc0127a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-history-after.json",
+      "sha256": "e2961c54bb183767d445f9047d9a74501894390a305a141a827a43ac14821e5a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-history-before.json",
+      "sha256": "6ec87d365310e9e9bb3c59ed384c2591dec6f6ba5bfaeb1e15993784917b9b70",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-history.js",
+      "sha256": "04e21fe299f6b34312dd28d2501580d5cd2132c01ee639c58541b65c8fbf9583",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-probe-lock.json",
+      "sha256": "636ce043fb24ad2ad0f923008fb62c6317f6369543ee12185584f2ebc3242306",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-probe.jsonl",
+      "sha256": "2806e6605547d6f4a5b0bc672ae8aa50228dcbd7f260fa6b1e59b28a93e2f85a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-reader.js",
+      "sha256": "43879bfe67d193dad31b538dfad63edc218dc27a7b235a254f698328d68ba9c8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-regression-lock.json",
+      "sha256": "8bdf40f58cbefcd42d7a4a8b094e049ce9f49b956d5d34340d6b2c4c36ffaa72",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-regression.jsonl",
+      "sha256": "ed8d7e8ca0f6741189631edfba1bb8abd28c9d800758fd6023dd35dd9b8d7fdc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-release.json",
+      "sha256": "3b87800cc87e8b2b06281612a161b2cb10c47f78ae6e5407f40360ce56ce1899",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-replay.js",
+      "sha256": "14c6e00d966a8d1ef8adb83b9e144e21e84055671db25c4b7c7270fe83cfcd8e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-results.jsonl",
+      "sha256": "a796182ea8e061b1323e423ebd2db32ef536efd060e60f51d2c3cf553c267dc6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified-worker.json",
+      "sha256": "2ee0455bd8e2082e0ed078a536bcf35582dc8dc589e5154723046ea51ed5d4d9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/unified.js",
+      "sha256": "3af9bc038055a71669441a9fe37fd66c9ac1511ebefb154127b7a0592d48a7f8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

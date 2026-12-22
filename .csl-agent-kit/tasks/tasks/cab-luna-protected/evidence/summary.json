@@ -1,0 +1,46 @@
+{
+  "pi": {
+    "passed": 41,
+    "failed": [],
+    "calls": 10,
+    "tools": 16,
+    "errors": 0,
+    "ms": 90854,
+    "input": 10061,
+    "output": 4094,
+    "cacheRead": 63486,
+    "cacheWrite": 0,
+    "totalTokens": 77641,
+    "costUSD": 0.008194719999999999
+  },
+  "csl": {
+    "passed": 40,
+    "failed": [
+      "external patch"
+    ],
+    "calls": 13,
+    "tools": 21,
+    "errors": 1,
+    "ms": 112095,
+    "input": 17045,
+    "output": 5138,
+    "cacheRead": 142454,
+    "cacheWrite": 0,
+    "totalTokens": 164637,
+    "costUSD": 0.01242368
+  },
+  "protected": {
+    "passed": 41,
+    "failed": [],
+    "calls": 20,
+    "tools": 25,
+    "errors": 3,
+    "ms": 150121,
+    "input": 18821,
+    "output": 6293,
+    "cacheRead": 246578,
+    "cacheWrite": 0,
+    "totalTokens": 271692,
+    "costUSD": 0.01624736
+  }
+}

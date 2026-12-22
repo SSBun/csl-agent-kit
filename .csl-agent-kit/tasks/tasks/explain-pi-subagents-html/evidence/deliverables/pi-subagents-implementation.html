@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="基于 pi-subagents 0.89.1 源码，面向开发者解释工具入口、子会话、权限、并发、后台执行和结果回传。独立双栏离线教程。">
+<title>Pi 子 Agent 插件实现原理 · 开发者源码导读</title>
+<style>
+:root{--bg:#0a0a0b;--fg:#fff;--primary:#5e6ad2;--accent:#f2c94c;--success:#27ae60;--danger:#eb5757;--info:#2d9cdb;--muted:rgba(255,255,255,.62);--body:rgba(255,255,255,.83);--line:rgba(255,255,255,.10);--surface:rgba(255,255,255,.03);--hover:rgba(255,255,255,.06);--radius:8px;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 -apple-system,"SF Pro Text",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--fg)}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:4px}button{color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;transition:opacity .15s}button:hover{background:var(--hover)}button[aria-pressed=true]{color:var(--fg);border-color:var(--primary);background:rgba(94,106,210,.15)}code,kbd{font-family:var(--mono);font-size:.86em}p code,li code,td code{color:var(--fg);background:var(--hover);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}h1,h2,h3{color:var(--fg);font-weight:600;line-height:1.4;letter-spacing:-.02em}h1{font-size:24px;margin:16px 0}h2{font-size:20px;margin:0 0 20px}h3{font-size:16px;margin:24px 0 8px}p{margin:12px 0 16px}strong{font-weight:600;color:var(--fg)}ul,ol{padding-left:24px}li{margin:8px 0}::selection{background:rgba(94,106,210,.45);color:#fff}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:absolute;left:16px;top:-70px;z-index:100;background:var(--bg);padding:12px}.skip:focus{top:8px}.top{height:64px;position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);border-bottom:1px solid var(--line)}.top-inner{max-width:1280px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--fg);font-weight:500;white-space:nowrap}.mark{font-family:var(--mono);color:var(--primary);font-size:20px}.top-actions{display:flex;gap:16px;align-items:center;font-size:12px}.top-actions a{text-decoration:none;color:var(--muted)}.version{font-family:var(--mono);border-left:1px solid var(--line);padding-left:16px;color:var(--muted)}.progress{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:var(--primary)}.layout{max-width:1280px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}.article{min-width:0}.eyebrow{font:12px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}.hero .lead{font-size:16px;max-width:700px}.meta{display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:20px 0 24px}.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);margin-right:8px}.thesis{border-left:2px solid var(--primary);background:var(--surface);padding:16px 20px;margin:24px 0}.thesis p{margin:0}.toc{margin:32px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius)}.toc-title{font-size:12px;color:var(--muted);margin-bottom:12px}.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.toc a{font-size:13px;text-decoration:none;display:flex;gap:12px;align-items:baseline;padding:4px 0}.toc a span{font-family:var(--mono);color:var(--muted);font-size:11px}.toc a[aria-current=true]{color:var(--fg)}.toc a[aria-current=true] span{color:var(--primary)}section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:88px}.section-kicker{display:flex;gap:12px;align-items:center;margin-bottom:12px;color:var(--muted);font-size:12px}.section-kicker .num{color:var(--primary);font-family:var(--mono)}.term-link{text-decoration:none;border-bottom:1px dotted rgba(94,106,210,.8);color:var(--fg);padding-bottom:1px}.term-link:hover{border-bottom-style:solid}.cite{font:11px var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap;vertical-align:super;margin-left:4px}.cite:hover{color:var(--primary)}.note{font-size:13px;line-height:1.75;color:var(--muted);border-left:2px solid var(--line);padding-left:16px;margin:20px 0}.note.warn{border-color:var(--accent)}.code-block{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:20px 0;background:var(--surface)}.code-label{border-bottom:1px solid var(--line);padding:8px 12px;color:var(--muted);font:11px/1.5 var(--mono);display:flex;justify-content:space-between;gap:12px}.code-label span:last-child{white-space:nowrap}pre{font:12px/1.8 var(--mono);margin:0;padding:16px;overflow-x:auto;color:rgba(255,255,255,.86);tab-size:2}pre code{font-size:inherit}.kw{color:#5e6ad2}.str{color:#27ae60}.comment{color:rgba(255,255,255,.5)}.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:var(--radius)}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.75;min-width:480px}th,td{text-align:left;padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--surface);font-weight:500;color:var(--fg)}tr:last-child td{border-bottom:0}td:first-child{color:var(--fg);width:22%}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:24px 0;gap:8px}.flow li{margin:0;padding:16px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);position:relative;font-size:12px}.flow b{font:11px var(--mono);color:var(--primary);display:block;margin-bottom:8px}.flow strong{display:block;font-size:13px}.flow small{display:block;font-size:11px;color:var(--muted);margin-top:8px}.equation{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font:12px/1.8 var(--mono);overflow-wrap:anywhere;color:var(--fg);margin:20px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.split>div{padding:16px;border:1px solid var(--line);border-radius:var(--radius)}.split h3{margin:0 0 8px;font-size:14px}.split p{margin:0;font-size:13px}.stages{padding:20px;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0}.stage-buttons{display:flex;flex-wrap:wrap;gap:8px}.stage-buttons button{font-size:12px;padding:8px 12px}.stage-copy{margin-top:20px;font-size:14px;min-height:96px}.stage-copy strong{display:block;font-size:16px;margin-bottom:8px}.stage-caption{font-size:11px;color:var(--muted);margin:16px 0 0}.code-path{font:12px/1.9 var(--mono);padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);white-space:pre-wrap;overflow-wrap:anywhere}.boundary-list{padding-left:20px}.boundary-list li{padding-left:4px}.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.summary-grid>div{border-top:2px solid var(--primary);padding:12px 0}.summary-grid strong{display:block;font-size:14px}.summary-grid p{margin:8px 0;font-size:13px;color:var(--muted)}.source-list{list-style:none;padding:0;margin:20px 0}.source-list li{padding:16px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere;scroll-margin-top:88px}.source-list .sid{font:11px var(--mono);color:var(--primary);display:block;margin-bottom:4px}.source-list code{background:none;padding:0;font-size:12px}.source-list small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.sources-note{font-size:12px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding-top:24px;margin-top:32px;font-size:12px;color:var(--muted)}.rail{position:sticky;top:88px;max-height:calc(100vh - 112px);border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;min-height:200px}.rail-head{flex-shrink:0}.rail-label{font:11px var(--mono);color:var(--primary);letter-spacing:.05em}.rail h2{font-size:16px;margin:8px 0}.rail .instruction{font-size:12px;color:var(--muted);margin:0 0 16px}.rail-context{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:12px;min-height:20px}.rail-context .dot{width:5px;height:5px;border-radius:50%;background:var(--primary);flex:none}.rail input[type=search]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--fg);font-size:12px;padding:8px 12px;line-height:1.5}.rail input::placeholder{color:var(--muted)}.rail-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;font-size:11px;color:var(--muted)}.rail-options label{display:flex;align-items:center;gap:8px;cursor:pointer}.rail-options input{accent-color:var(--primary)}.rail-terms{overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}.term-card{padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:8px}.term-card h3{font:500 13px/1.6 var(--mono);margin:0 0 4px;color:var(--fg)}.term-card .cn{font-size:12px;color:var(--muted);margin-bottom:8px}.term-card p{font-size:13px;line-height:1.85;margin:0}.term-card .distinction{font-size:12px;color:var(--muted);margin-top:8px}.term-card.is-pinned{border-top-color:var(--primary);background:var(--surface);padding:16px 12px;border-radius:var(--radius);margin-bottom:8px}.empty{font-size:13px;padding:16px 0;color:var(--muted)}.mobile-terms{display:none}.nojs{font-size:12px;color:var(--muted)}
+@media(min-width:1500px){.layout{gap:48px}}@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 260px;gap:24px}.rail{padding-left:20px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.top-inner{padding:0 16px}.top-actions>a{display:none}.version{font-size:10px;border:0;padding:0}.layout{display:block;padding:32px 16px 48px}.rail{position:static;max-height:none;border-left:0;border-top:1px solid var(--line);margin-top:48px;padding:24px 0 0}.rail-terms{overflow:visible;max-height:none}.toc-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}.mobile-terms{display:inline;font-size:12px}.meta{gap:8px 16px}section{margin-top:32px}.code-label{font-size:10px}.code-label span:first-child{overflow-wrap:anywhere}.stage-copy{min-height:140px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:white;color:#222;font-size:11pt;line-height:1.65}.top,.toc,.stages,.rail-head input,.rail-options,.mobile-terms{display:none!important}.layout{display:block;max-width:none;padding:0}.rail{position:static;max-height:none;border:0;padding:0;margin-top:32px;break-before:page}.rail-terms{overflow:visible}.term-card[hidden]{display:block!important}h1,h2,h3,strong,p code,li code,td code{color:#111}.code-block,.equation,.code-path{background:#f7f7f7;color:#111;border-color:#ccc}pre{color:#111;white-space:pre-wrap;overflow-wrap:anywhere}.code-label,.note,.meta,.sources-note,.source-list small,.footer,.term-card .cn,.term-card .distinction{color:#555}.term-card{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0}section{border-color:#ddd}a{text-decoration:none}.cite{color:#555}.rail .instruction{color:#555}.rail-context{display:none}.term-card h3,.rail h2{color:#111}.nojs{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><div class="brand"><span class="mark" aria-hidden="true">[↳]</span><span>工程笔记 / 子 Agent</span></div><div class="top-actions"><a href="#sources">源码索引</a><a href="#glossary" class="mobile-terms">技术词典</a><span class="version">pi-subagents · 0.89.1</span></div></div><div class="progress" id="read-progress" aria-hidden="true"></div></header>
+<div class="layout">
+<main class="article" id="main">
+<header class="hero">
+<div class="eyebrow">源码导读 · 软件开发者</div>
+<h1>Pi 子 Agent 插件的实现路径</h1>
+<p class="lead">从一次 <code>subagent</code> 工具调用出发，读懂角色配置如何变成独立子会话，以及插件如何管理工具权限、并发、后台任务和结果。</p>
+<div class="meta"><span><span class="status-dot"></span>已核对本机安装源码</span><span>版本 0.89.1</span><span>核查日期 2026-12-12</span><span>建议阅读 25 分钟</span></div>
+<div class="thesis"><p><strong>核心机制</strong>：插件把委派请求解析为执行计划，再通过 Pi SDK 创建子 <a href="#g-session" class="term-link" data-term="session">AgentSession</a>。当前版本的本地前台子会话运行在父 Pi 进程内；后台执行由独立 runner 进程承载。<a class="cite" href="#s02">[S02]</a><a class="cite" href="#s10">[S10]</a></p></div>
+<nav class="toc" aria-label="章节目录"><div class="toc-title">阅读路径 · 正文术语可点击，右栏提供对应解释</div><div class="toc-grid">
+<a href="#boundary"><span>01</span>先区分三个执行层次</a><a href="#entry"><span>02</span>请求如何进入插件</a>
+<a href="#definition"><span>03</span>角色定义与上下文</a><a href="#plan"><span>04</span>生成可执行的启动计划</a>
+<a href="#session"><span>05</span>SDK 如何创建子会话</a><a href="#events"><span>06</span>事件、取消与完成判定</a>
+<a href="#background"><span>07</span>后台任务如何脱离父轮次</a><a href="#workflow"><span>08</span>工作流与并发调度</a>
+<a href="#results"><span>09</span>输出、验收与持久化</a><a href="#implementation"><span>10</span>自己实现时如何拆模块</a>
+<a href="#debugging"><span>11</span>沿调用链排查故障</a><a href="#sources"><span>12</span>源码阅读索引与边界</a>
+</div></nav>
+</header>
+
+<section id="boundary" data-title="01 · 三个执行层次">
+<div class="section-kicker"><span class="num">01 / 架构边界</span><span>先明确“谁在执行”</span></div>
+<h2>会话、宿主进程与工作流脚本</h2>
+<p>“子 Agent”首先是一个可单独配置的模型执行单元：它有自己的任务、消息历史、模型选择和工具集合。插件必须为这个单元创建运行环境。<a href="#g-process" class="term-link" data-term="process">进程</a>是承载环境的一种方式；当前默认前台路径直接在父进程内创建 SDK 会话。<a class="cite" href="#s02">[S02]</a></p>
+<div class="table-wrap"><table><thead><tr><th>执行对象</th><th>当前本地实现</th><th>隔离与共享</th></tr></thead><tbody>
+<tr><td>前台子 Agent</td><td>父 Pi 进程内的独立 <code>AgentSession</code></td><td>消息、模型和工具计划分别配置；仍共享进程级资源。</td></tr>
+<tr><td>后台子 Agent</td><td>启动 runner 进程，由 runner 创建子会话</td><td>拥有独立进程生命周期；仍可能使用相同工作目录和凭证来源。</td></tr>
+<tr><td>工作流脚本</td><td>Node 下为权限受限子进程，内部使用 Worker／VM；Bun 分支直接使用 Worker</td><td>负责调度子任务。脚本环境与模型子会话是两个不同的执行边界。</td></tr>
+</tbody></table></div>
+<p><a href="#g-isolation" class="term-link" data-term="isolation">隔离</a>需要逐层判断。独立消息历史解决上下文污染；工具白名单约束模型可调用的能力；进程分离改变生命周期与内存边界；<a href="#g-worktree" class="term-link" data-term="worktree">Git worktree</a>分开工作目录。这些机制各有作用，不能相互替代。<a class="cite" href="#s03">[S03]</a><a class="cite" href="#s11">[S11]</a></p>
+<div class="summary-grid"><div><strong>模型层</strong><p>模型接收消息并产生文本或工具调用。</p></div><div><strong>会话层</strong><p>AgentSession 管理模型循环、工具和事件。</p></div><div><strong>编排层</strong><p>插件负责启动、调度、监控和收集结果。</p></div></div>
+<p class="note">本教程追踪本地 Pi SDK 主路径。源码还包含远程放置、外部 CLI adapter、监督通道等分支；这些分支的进程结构与能力边界需要分别阅读。</p>
+</section>
+
+<section id="entry" data-title="02 · 工具入口">
+<div class="section-kicker"><span class="num">02 / 请求入口</span><span>把模型输出变成受校验的调用</span></div>
+<h2>扩展注册工具，执行器处理委派</h2>
+<p>根入口 <code>index.js</code>根据环境选择扩展：常规宿主加载主扩展，特定桥接模式加载桥接入口；<code>PI_SUBAGENT_CHILD === "1"</code>时不会再次注册常规主扩展。它还比较已加载版本和磁盘安装版本，不一致时要求重启 Pi。<a class="cite" href="#s01">[S01]</a></p>
+<p>主扩展定义名为 <code>subagent</code> 的工具，并通过固定注册逻辑交给 Pi。工具的 <a href="#g-schema" class="term-link" data-term="schema">Schema</a>描述模型可以提供的参数；<code>execute</code>随后把 <code>options</code>归一化，再交给执行器。<a class="cite" href="#s04">[S04]</a><a class="cite" href="#s05">[S05]</a></p>
+<div class="code-block"><div class="code-label"><span>src/extension/index.js · 核心调用节选</span><span>JavaScript</span></div><pre><code><span class="kw">async</span> execute(id, params, signal, onUpdate, ctx) {
+  <span class="kw">return</span> finalizeToolResult(
+    <span class="kw">await</span> executeSubagentCollapsed(
+      id,
+      flattenSubagentToolOptions(params, disabledFeatures),
+      signal ?? <span class="kw">new</span> AbortController().signal,
+      onUpdate,
+      ctx
+    )
+  );
+}</code></pre></div>
+<ol class="flow" aria-label="请求处理链"><li><b>01</b><strong>工具参数</strong><small>模型提供结构化数据</small></li><li><b>02</b><strong>归一化</strong><small>检查类型、冲突与旧字段</small></li><li><b>03</b><strong>执行器</strong><small>选择单任务／工作流路径</small></li><li><b>04</b><strong>执行结果</strong><small>正文、details 与错误状态</small></li></ol>
+<p>入口校验发生在真正启动前。例如，同一字段在顶层与 <code>options</code>中给出不同值会被拒绝；旧的公开 <code>workflowScript</code>字段也会被拒绝。当前接口使用 <code>workflow: true</code>读取同一回复中的工作流代码块，或使用脚本路径；<code>options.script</code>可承载脚本文本。<a class="cite" href="#s05">[S05]</a></p>
+<div class="code-block"><div class="code-label"><span>一个单子任务请求 · 展示公开参数，不在本页面执行</span><span>JSON</span></div><pre><code>{
+  "agent": "reviewer",
+  "task": "阅读指定文件，报告有源码证据的缺陷；不要修改文件。",
+  "async": false,
+  "options": {
+    "context": "fresh",
+    "timeoutMs": 120000
+  }
+}</code></pre></div>
+<p class="note">参数能通过 Schema，只能说明输入形状合法。执行器还需检查角色是否存在、模型能否解析、当前目录是否可用，以及实际工具是否满足启动计划。</p>
+</section>
+
+<section id="definition" data-title="03 · 角色与上下文">
+<div class="section-kicker"><span class="num">03 / 资源解析</span><span>Agent 是配置，Skill 是可注入的知识资源</span></div>
+<h2>把角色定义解析成运行配置</h2>
+<p>插件从内置、包、用户和受信任项目的来源发现角色定义，再合并适用的配置覆盖。源码用 <code>builtin → package → user → project → runtime</code>表达来源优先级；实际结果还受作用域、项目信任、禁用项和包命名空间影响。不能只看到一个同名文件就断定它会被使用。<a class="cite" href="#s06">[S06]</a></p>
+<p>角色文件由 <a href="#g-frontmatter" class="term-link" data-term="frontmatter">YAML frontmatter</a>和提示词正文组成。配置描述工具、思考强度、系统提示词模式和上下文继承；正文描述角色职责。内置 <code>reviewer</code>的真实配置包含：<a class="cite" href="#s07">[S07]</a></p>
+<div class="code-block"><div class="code-label"><span>agents/reviewer.md · frontmatter 节选</span><span>YAML</span></div><pre><code>name: reviewer
+tools: read, grep, find, ls, watchdog_diff, contact_supervisor
+acceptanceRole: read-only
+thinking: high
+systemPromptMode: replace
+inheritProjectContext: true
+inheritSkills: false</code></pre></div>
+<p>这里的只读意图有两种载体：提示词要求不修改文件，工具集合也没有常规 <code>write</code>、<code>edit</code>或 <code>bash</code>。工具约束比“请勿修改”更接近实际执行边界。其有效性仍需结合宿主工具、额外扩展和能力上限核对。</p>
+<h3>三类上下文要分别处理</h3>
+<div class="table-wrap"><table><thead><tr><th>上下文</th><th>控制什么</th><th>实现注意点</th></tr></thead><tbody>
+<tr><td>消息历史</td><td><code>fresh</code>、<code>fork</code>与继续已有会话</td><td>fresh 避免复制父消息历史；fork 基于父分支创建上下文。<code>profile</code>表示按角色声明选择策略。</td></tr>
+<tr><td>项目／全局资料</td><td><code>inheritProjectContext</code>、<code>inheritGlobalContext</code></td><td>与消息历史策略独立。fresh 子会话仍可能加载项目上下文。</td></tr>
+<tr><td>Skills 与系统提示词</td><td>显式 skills、继承选项、replace／append</td><td>有效提示词依次组装角色正文、显式技能、记忆和 refinement overlay；宿主上下文再由资源与运行时边界处理。</td></tr>
+</tbody></table></div>
+<p><a href="#g-fork" class="term-link" data-term="fork">fresh／fork</a>不是权限等级。需要独立审查时，应明确指定消息历史策略，并核对项目资料、Skills、工具和扩展的实际继承。未显式指定策略时，插件会结合全局与角色默认值解析。<a class="cite" href="#s05">[S05]</a><a class="cite" href="#s08">[S08]</a></p>
+</section>
+
+<section id="plan" data-title="04 · 启动计划与权限">
+<div class="section-kicker"><span class="num">04 / 启动契约</span><span>先确定能力，再启动模型循环</span></div>
+<h2>将配置收敛为可执行的能力集合</h2>
+<p><code>buildInProcessChildLaunch()</code>把角色和请求转换为子会话输入：工作目录、模型、存储策略、提示词、工具、必需扩展、上下文继承和运行时 Hooks。工具解析集中在 <code>resolvePiLaunchToolPlan()</code>，供前台路径和后台 runner 共同使用。<a class="cite" href="#s03">[S03]</a><a class="cite" href="#s09">[S09]</a></p>
+<p><a href="#g-allowlist" class="term-link" data-term="allowlist">tools 白名单</a>是完整集合。子角色写出 <code>tools: read, ls</code>，含义是只请求这些工具；<code>+read</code>、<code>-bash</code>这类修改默认集合的语法在此处会被拒绝。插件还会加入适用的内部协调能力，并核对必需工具是否真正注册和可调用。<a class="cite" href="#s09">[S09]</a></p>
+<div class="equation">能力上限合并：allowedTools 取交集；allowedAgents 取交集；denyExtensions 取逻辑或。</div>
+<p><a href="#g-ceiling" class="term-link" data-term="ceiling">Capability ceiling</a>用于限制下层可获得的最大能力。多个约束来源只能进一步收窄范围。工具计划还需要处理工具选择、排除项、MCP 工具解析和必需扩展之间的关系，因此不能把上面的集合公式当成完整的工具解析算法。<a class="cite" href="#s12">[S12]</a></p>
+<h3>暴露、授权与注册是不同问题</h3>
+<p>一个 <a href="#g-mcp" class="term-link" data-term="mcp">MCP</a> 工具可能已在父会话存在，但子会话的服务配置、扩展和暴露方式不同。当前实现会核对选定的内置 MCP 工具在子会话内是否既处于 active 集合，又具备 direct 暴露；缺失会拒绝启动或报告明确诊断。<a class="cite" href="#s02">[S02]</a></p>
+<p><code>permissions</code>另提供工具级 <code>allow / ask / deny</code>策略，通过子会话的 <code>tool_call</code>事件执行。当前实现明确拒绝 <code>permissions.bash</code>，把 shell 策略留给 <code>pi-guard</code>；内部协调工具也有专门例外。写出 <code>permissions</code>不代表所有工具都经过相同审批。<a class="cite" href="#s13">[S13]</a></p>
+<p class="note warn"><strong>工程边界</strong>：这些约束面向 Agent 工具调用。前台子会话仍在宿主进程内；已加载扩展是可执行代码。严格的文件系统或进程安全隔离需要额外的操作系统机制。</p>
+</section>
+
+<section id="session" data-title="05 · SDK 子会话">
+<div class="section-kicker"><span class="num">05 / 会话工厂</span><span>真正启动子 Agent 的位置</span></div>
+<h2>通过 SDK 创建与绑定 AgentSession</h2>
+<p>前台执行器最终调用 <code>childSessionFactory().create(launch)</code>。默认本地工厂加载宿主 Pi SDK，创建 <a href="#g-loader" class="term-link" data-term="loader">DefaultResourceLoader</a>，再选择新的、内存中的或已有的 <a href="#g-sessionmanager" class="term-link" data-term="sessionmanager">SessionManager</a>。<a class="cite" href="#s02">[S02]</a></p>
+<div class="code-block"><div class="code-label"><span>src/runs/shared/child-session.js · SDK 调用节选</span><span>JavaScript</span></div><pre><code><span class="kw">const</span> { session } = <span class="kw">await</span> pi.createAgentSession({
+  cwd: launch.cwd,
+  agentDir,
+  modelRuntime,
+  ...(resolvedModel?.model ? { model: resolvedModel.model } : {}),
+  ...(resolvedModel?.thinkingLevel
+    ? { thinkingLevel: resolvedModel.thinkingLevel } : {}),
+  ...(launch.tools ? { tools: launch.tools } : {}),
+  ...(launch.excludeTools?.length
+    ? { excludeTools: launch.excludeTools } : {}),
+  resourceLoader: loader,
+  sessionManager,
+  settingsManager,
+  sessionStartEvent: { type: <span class="str">"session_start"</span>, reason: <span class="str">"startup"</span> }
+});</code></pre></div>
+<ol>
+<li><strong>加载资源</strong>：解析明确要求的扩展、工具与上下文。前台子会话不加载环境中的全部扩展；后台路径是否加载 ambient 扩展还取决于工具计划。</li>
+<li><strong>解析模型</strong>：选择 Provider／模型与思考强度，处理适用的父 Provider 注册。插件同时记录请求模型和实际模型，便于排查解析差异。</li>
+<li><strong>创建会话</strong>：将工具计划、资源加载器、SessionManager 和 SettingsManager 交给 SDK。</li>
+<li><strong>绑定扩展</strong>：调用 <code>session.bindExtensions()</code>，收集必需扩展在加载或启动阶段的错误；必需项失败不能静默忽略。</li>
+<li><strong>等待就绪</strong>：若选择了内置 MCP 工具，还需等待对应启动流程并核对工具可用性，然后才返回可运行的子会话。</li>
+</ol>
+<h3>同进程启动为何还要串行化？</h3>
+<p>部分扩展在加载时读取 <code>process.env</code>。多个子会话若同时临时设置环境变量，会互相看到错误配置。工厂用一个 Promise 链串行化“设置环境 → 加载扩展 → session_start”的启动区间，再按启动选项恢复环境。模型运行阶段仍可并发。<a class="cite" href="#s02">[S02]</a></p>
+<p>源码还针对扩展工厂缓存进行重置，避免同进程内多个子会话共享不应共享的模块状态。这里使用了宿主加载器的内部字段；实现包含不可用时的诊断。这是插件与宿主版本耦合的重要位置。</p>
+</section>
+
+<section id="events" data-title="06 · 事件与生命周期">
+<div class="section-kicker"><span class="num">06 / 生命周期</span><span>启动成功后，还要正确判定何时结束</span></div>
+<h2>订阅事件、执行任务、收敛结果、释放资源</h2>
+<p>会话工厂返回 <code>prompt</code>、<code>subscribe</code>、<code>steer</code>、<code>followUp</code>、<code>abort</code>和 <code>dispose</code>等方法。前台执行器先订阅事件，再发送 <code>Task: …</code>。模型响应与工具执行的事件驱动进度更新、输出累积和结果判断。<a class="cite" href="#s14">[S14]</a></p>
+<div class="code-block"><div class="code-label"><span>src/runs/foreground/execution.js · 主调用节选</span><span>JavaScript</span></div><pre><code><span class="kw">const</span> created = <span class="kw">await</span> childSessions.create(input);
+unsubscribe = created.subscribe(event =&gt; processEvent(event));
+<span class="kw">await</span> created.prompt(`Task: ${task}`);
+settle(undefined);</code></pre></div>
+<p>上面省略了真正占据大量代码的部分：取消与超时、排队消息、结构化输出、工具执行中途退出、压缩与重试。<code>message_end</code>、<code>agent_end</code>和 <code>agent_settled</code>提供的信息不同。最后一条文本到达时，压缩、重试或队列仍可能尚未结束。<a class="cite" href="#s14">[S14]</a></p>
+<div class="stages" aria-label="概念生命周期导览"><div class="stage-buttons" role="group" aria-label="选择生命周期阶段">
+<button type="button" data-stage="0" aria-pressed="true">1 计划</button><button type="button" data-stage="1" aria-pressed="false">2 创建</button><button type="button" data-stage="2" aria-pressed="false">3 运行</button><button type="button" data-stage="3" aria-pressed="false">4 收敛</button><button type="button" data-stage="4" aria-pressed="false">5 释放</button>
+</div><div class="stage-copy" id="stage-copy" aria-live="polite"><strong>计划：先拒绝无效启动</strong>解析角色、模型、目录、工具和约束。验证失败时应返回可定位的错误，避免留下半启动的子任务。</div><p class="stage-caption">此图是阅读用的概念分层，不是插件完整的内部状态枚举；按钮不会启动模型或工作流。</p></div>
+<p><a href="#g-abort" class="term-link" data-term="abort">AbortSignal</a>把外部取消传递到执行器。执行器会请求子会话中止，停止相关计时与监听，最终进入清理路径。取消是协作式控制：它不承诺外部工具已经停止，也不撤销此前的文件或远端副作用。</p>
+<p>释放阶段不只是丢弃 JavaScript 引用。工厂先触发扩展 <code>session_shutdown</code>，让计时器、监听器和服务有机会退出，再 <code>dispose()</code>并清理会话资源；重复释放通过保存的清理 Promise 收敛。<a class="cite" href="#s02">[S02]</a></p>
+</section>
+
+<section id="background" data-title="07 · 后台 runner">
+<div class="section-kicker"><span class="num">07 / 后台执行</span><span>从一个工具调用变成可持续管理的运行</span></div>
+<h2>独立 runner 承载子会话，状态记录连接父子两端</h2>
+<p>后台路径准备配置文件、运行目录和进程启动参数，再调用 <code>spawn()</code>启动 runner。实现支持不同宿主启动方式，并根据平台设置后台进程选项；适用路径会调用 <code>unref()</code>，让父进程不必仅为这个句柄保持事件循环。<a class="cite" href="#s10">[S10]</a></p>
+<div class="code-block"><div class="code-label"><span>src/runs/background/async-execution.js · 启动节选</span><span>JavaScript</span></div><pre><code><span class="kw">const</span> proc = spawn(spawnCommand, spawnArgs, {
+  cwd,
+  ...backgroundProcessOptions(),
+  stdio: [<span class="str">"ignore"</span>, stdoutFd ?? <span class="str">"ignore"</span>, stderrFd ?? <span class="str">"ignore"</span>],
+  env: runnerEnv
+});</code></pre></div>
+<p>runner 内部仍通过共享的 <code>buildInProcessChildLaunch()</code>和子会话工厂创建 AgentSession。共同的启动计划减少了前后台在工具、模型、继承和扩展解析上的差异；进程生命周期与结果交付由后台层负责。<a class="cite" href="#s10">[S10]</a></p>
+<div class="split"><div><h3>工具调用返回</h3><p>父 Agent 得到运行标识与启动回执，之后可以查询、等待、指导或停止后台运行。</p></div><div><h3>后台任务完成</h3><p>runner 写出状态与结果，插件通过监视和交付逻辑把完成信息带回父会话。</p></div></div>
+<p><a href="#g-pid" class="term-link" data-term="pid">PID</a>只标识当前进程号，可能被系统复用。源码还处理 runner 自报身份、进程实例和 launcher 包装层，避免把“包装进程退出”误判为“真实 runner 已结束”，或向错误进程发信号。<a class="cite" href="#s10">[S10]</a></p>
+<p class="note warn">异步运行的启动成功、进程退出、结果落盘和父会话收到结果是不同事件。健壮的实现需要记录并协调这些阶段，不能只依赖一个 Promise 或一个 PID。</p>
+</section>
+
+<section id="workflow" data-title="08 · 工作流与并发">
+<div class="section-kicker"><span class="num">08 / 编排执行</span><span>让调度逻辑可检查、可限制、可追踪</span></div>
+<h2>脚本描述依赖，宿主掌握实际启动权</h2>
+<p>工作流使用 <code>runs.run(key, params)</code>启动单个任务，使用 <code>runs.all(items)</code>表达一组可并发任务。稳定的 <a href="#g-key" class="term-link" data-term="key">key</a>把子任务与进度、结果、指导和恢复操作关联起来。<code>runs.all</code>返回按输入顺序排列的数组。<a class="cite" href="#s15">[S15]</a></p>
+<div class="code-block"><div class="code-label"><span>工作流脚本示例 · 在插件提供的脚本环境中使用</span><span>JavaScript</span></div><pre><code><span class="kw">const</span> [api, ui] = <span class="kw">await</span> runs.all([
+  { key: <span class="str">"api-review"</span>, agent: <span class="str">"reviewer"</span>,
+    task: <span class="str">"检查指定 API 文件，报告有证据的缺陷。"</span> },
+  { key: <span class="str">"ui-review"</span>, agent: <span class="str">"reviewer"</span>,
+    task: <span class="str">"检查指定 UI 文件，报告有证据的缺陷。"</span> }
+]);
+<span class="kw">return</span> { api: api.output, ui: ui.output };</code></pre></div>
+<p>这个例子没有把结果再交给一个模型，也没有执行测试或修改文件。实际任务中要明确传入文件范围与验收标准；角色是否只读，要以当前解析后的工具计划为准。</p>
+<h3>并发限制位于真正启动的边界</h3>
+<p><a href="#g-semaphore" class="term-link" data-term="semaphore">Semaphore</a>限制同一次工作流内实际获得启动许可的子任务数量。代码在执行前 <code>acquire()</code>，完成或异常后的 <code>finally</code>中 <code>release()</code>。因此，用户脚本写出的并发 Promise 数量可以多于同时运行的子任务数量。<a class="cite" href="#s16">[S16]</a></p>
+<p>源码中的 <code>DEFAULT_GLOBAL_CONCURRENCY_LIMIT</code>为 <code>20</code>，这里的 global 指同一运行内跨步骤共享的上限，不是整台机器所有插件实例的统一限额。启动总数预算、递归深度和并发上限也分别约束不同维度。</p>
+<h3>工作流脚本如何调用宿主能力？</h3>
+<p>脚本侧的 <code>runs.*</code>请求通过消息传输交给宿主，宿主验证参数并执行，再返回 JSON 可表达的结果。这是 <a href="#g-rpc" class="term-link" data-term="rpc">RPC</a>式边界。工作流先经过 Acorn 语法树检查，动态任务数量仍由运行时约束。静态检查不能证明整个脚本的运行行为。<a class="cite" href="#s15">[S15]</a></p>
+<p>Node 路径创建带权限参数的子进程，再运行 Worker／VM 中的脚本。源码还限制模块导入和跨边界值。Bun 路径没有相同的 Node 权限模型，直接使用 Worker；插件代码明确提示不要把该分支描述成相同的进程隔离。<a class="cite" href="#s11">[S11]</a></p>
+<p class="note">稳定 key 帮助追踪和恢复，不自动赋予业务操作<a href="#g-idempotence" class="term-link" data-term="idempotence">幂等性</a>。对子任务重试前，仍需核对文件、提交和远端请求等副作用是否已经发生。</p>
+</section>
+
+<section id="results" data-title="09 · 结果与持久化">
+<div class="section-kicker"><span class="num">09 / 结果契约</span><span>同时保留模型输出与运行事实</span></div>
+<h2>结果不应只是一段文本</h2>
+<p>插件需要区分输出正文、错误、模型、用量、运行状态和验收记录。前台执行代码积累 usage 和进度，提取最终输出，记录模型解析与工具诊断，并把适用的 acceptance 和 artifact 信息写入结果。工作流再把子结果映射成可传输的对象。<a class="cite" href="#s14">[S14]</a><a class="cite" href="#s15">[S15]</a></p>
+<div class="table-wrap"><table><thead><tr><th>信息层</th><th>回答的问题</th><th>使用方式</th></tr></thead><tbody>
+<tr><td>输出正文</td><td>子 Agent 给出了什么？</td><td>供父模型、用户或后续步骤阅读。</td></tr>
+<tr><td>执行元数据</td><td>用了什么模型？多少工具调用？为何失败？</td><td>诊断、计费估算和运行追踪。</td></tr>
+<tr><td>验收记录</td><td>声明的结果是否满足检查条件？</td><td>区分完成声明与可核对证据。</td></tr>
+<tr><td>持久化工件</td><td>如何事后重建关键过程？</td><td>保存输出、事件、对话投影与元数据。</td></tr>
+</tbody></table></div>
+<p><a href="#g-structured" class="term-link" data-term="structured">Structured output</a>可以把输出转换为受 Schema 校验的数据。当前前台路径在满足特定正常结束条件、却没有调用结构化输出工具时，会再提供一次跟进提示；这不等于任意失败都自动无限重试。<a class="cite" href="#s14">[S14]</a></p>
+<p><a href="#g-acceptance" class="term-link" data-term="acceptance">Acceptance</a>是另一层结果判定。模型完成、执行状态成功、JSON 合法和业务要求满足，分别需要证据。对代码修改，应检查实际文件和约定验证结果；对只读审查，应核对权限与结论依据。</p>
+<div class="code-block"><div class="code-label"><span>启用对应 artifact 选项时的命名模式</span><span>文件工件</span></div><pre><code>&lt;runId&gt;_&lt;agent&gt;[_index]_input.md
+&lt;runId&gt;_&lt;agent&gt;[_index]_output.md
+&lt;runId&gt;_&lt;agent&gt;[_index].jsonl
+&lt;runId&gt;_&lt;agent&gt;[_index]_transcript.jsonl
+&lt;runId&gt;_&lt;agent&gt;[_index]_meta.json</code></pre></div>
+<p><a href="#g-jsonl" class="term-link" data-term="jsonl">JSONL</a>适合逐条记录事件；<a href="#g-artifact" class="term-link" data-term="artifact">Artifact</a>提供可持久查看的输出与证据。具体生成哪些文件由配置和执行路径决定。当前前台输入工件会脱敏任务文本，指向实时 Prompt Audit；不能假设磁盘 transcript 保存了全部原始提示词。<a class="cite" href="#s17">[S17]</a><a class="cite" href="#s14">[S14]</a></p>
+</section>
+
+<section id="implementation" data-title="10 · 实现拆分">
+<div class="section-kicker"><span class="num">10 / 设计落地</span><span>从这份实现中提炼模块职责</span></div>
+<h2>先做通一条完整委派链路</h2>
+<p>若要实现一个规模更小的子 Agent 插件，可以先按下表划分职责，再依次实现启动失败、运行失败和清理路径。下表是基于已读源码的设计归纳，代码块是流程伪代码。</p>
+<div class="table-wrap"><table><thead><tr><th>组件</th><th>拥有的职责</th><th>关键契约</th></tr></thead><tbody>
+<tr><td>工具适配器</td><td>参数 Schema、输出呈现、取消信号入口</td><td>非法请求在启动前被拒绝。</td></tr>
+<tr><td>定义解析器</td><td>角色发现、作用域、优先级与配置覆盖</td><td>返回唯一、可解释来源的有效角色。</td></tr>
+<tr><td>启动计划器</td><td>模型、目录、上下文、工具、扩展</td><td>请求的能力与实际可用能力可核对。</td></tr>
+<tr><td>会话工厂</td><td>创建、绑定、就绪检查与资源释放</td><td>半启动失败也有清理路径。</td></tr>
+<tr><td>执行监督器</td><td>订阅事件、超时、取消、队列与完成判定</td><td>每次逻辑运行只有一个权威终态。</td></tr>
+<tr><td>结果存储</td><td>结构化结果、事件与持久化引用</td><td>状态与正文可关联，诊断信息不覆盖原始错误。</td></tr>
+</tbody></table></div>
+<div class="code-block"><div class="code-label"><span>教学伪代码 · 省略 SDK 参数与实现细节</span><span>逻辑流程</span></div><pre><code><span class="kw">async function</span> delegate(request, signal) {
+  <span class="kw">const</span> agent = resolveAgent(validateRequest(request));
+  <span class="kw">const</span> launch = buildLaunch(agent, request);
+  <span class="kw">let</span> child, unsubscribe;
+  <span class="kw">try</span> {
+    child = <span class="kw">await</span> factory.create(launch);
+    unsubscribe = child.subscribe(collectEvent);
+    connectCancellation(signal, child);
+    <span class="kw">await</span> child.prompt(request.task);
+    <span class="kw">return await</span> collectAndVerifyResult(child);
+  } <span class="kw">catch</span> (error) {
+    <span class="kw">return</span> failedResult(error);
+  } <span class="kw">finally</span> {
+    unsubscribe?.();
+    <span class="kw">await</span> child?.dispose();
+  }
+}</code></pre></div>
+<p>第一个可交付版本应具备：明确的启动输入、独立子会话、可靠工具限制、可取消执行、可识别失败和必达清理。然后再增加并发、后台 runner、恢复和监督通道。只拼接一个角色提示词，无法覆盖这些运行职责。</p>
+<ul class="boundary-list"><li><strong>资源所有权</strong>：谁创建计时器、监听器和文件句柄，谁负责释放；失败路径与成功路径采用同一清理约定。</li><li><strong>结果所有权</strong>：进度回调服务于观察，不能因为 UI 更新抛异常就把成功执行改判为业务失败。工作流源码对此有明确防护。<a class="cite" href="#s15">[S15]</a></li><li><strong>副作用所有权</strong>：模型工具会改变共享工作区。并发写入需要文件范围约定或显式目录隔离；取消和重试必须考虑已经发生的修改。</li><li><strong>协议所有权</strong>：公开参数、内部启动数据和跨进程消息分别校验。不要让调用者自行填写内部授权或来源证明。</li></ul>
+</section>
+
+<section id="debugging" data-title="11 · 排障顺序">
+<div class="section-kicker"><span class="num">11 / 故障定位</span><span>沿最早失败的边界检查</span></div>
+<h2>把“不能用”拆成可观察的问题</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>优先检查</th><th>对应源码</th></tr></thead><tbody>
+<tr><td>磁盘有包，模型没有 subagent 工具</td><td>宿主包配置、扩展加载错误、工具注册／选择、禁用功能。安装存在不证明当前会话已加载。</td><td>S01、S04</td></tr>
+<tr><td>更新后行为仍像旧版本</td><td>磁盘版本与已加载模块版本。根入口明确说明 Node 模块缓存可能要求重启，/reload 不保证替换所有模块。</td><td>S01、S02</td></tr>
+<tr><td>Unknown agent</td><td>有效 cwd、作用域、项目信任、角色禁用及发现目录。执行器可返回实际查询过的目录和可用角色。</td><td>S06</td></tr>
+<tr><td>角色存在，但启动失败</td><td>模型／Provider、目录、完整工具白名单、必需扩展与 MCP 就绪状态。</td><td>S02、S03、S09</td></tr>
+<tr><td>有最后一句文本，却不结束</td><td>工具是否仍执行、排队消息、压缩／重试、结构化输出与收敛状态；核对超时，而非只看正文。</td><td>S14</td></tr>
+<tr><td>后台显示 running，实际进程可能已退出</td><td>runner 实例身份、进程终态证据、状态／输出文件与包装层关系。</td><td>S10</td></tr>
+<tr><td>承诺只读，却仍能修改文件</td><td>实际活动工具、shell 或外部工具能力、加载扩展与能力上限。提示词和角色名不足以证明约束。</td><td>S02、S09、S12、S13</td></tr>
+</tbody></table></div>
+<p>排障时分别保留四类事实：<strong>磁盘代码版本、当前进程加载版本、解析后的启动计划、实际执行事件</strong>。源码证明机制存在；成功的模块导入证明该次加载可行；真实运行记录才说明对应任务发生了什么。</p>
+<div class="thesis"><p><strong>读完后应能回答</strong>：请求由谁校验？子会话在哪里创建？谁决定工具和上下文？何时算完成？取消后谁收尾？哪些结果能在重启后核对？这六个问题构成子 Agent 插件的核心实现骨架。</p></div>
+</section>
+
+<section id="sources" data-title="12 · 源码索引">
+<div class="section-kicker"><span class="num">12 / 源码依据</span><span>先读边界，再读策略分支</span></div>
+<h2>本次核查的文件与定位</h2>
+<p class="sources-note">以下路径相对于本机安装包根目录 <code>~/.pi/agent/npm/node_modules/pi-subagents/</code>。定位针对 <strong>0.89.1</strong>；其他版本需重新核对。上游仓库：<a href="https://github.com/nicobailon/pi-subagents" target="_blank" rel="noopener noreferrer">nicobailon/pi-subagents</a>。</p>
+<ol class="source-list">
+<li id="s01"><span class="sid">S01 · 扩展装载</span><code>index.js</code><small>第 1–16 行：主／子模式入口与安装版本一致性检查。</small></li>
+<li id="s02"><span class="sid">S02 · 子会话工厂</span><code>src/runs/shared/child-session.js</code><small>第 9–17 行：同进程说明；第 119–158 行：释放、加载串行化与缓存；第 400–668 行：资源、SessionManager、createAgentSession、绑定、MCP 就绪与控制方法。</small></li>
+<li id="s03"><span class="sid">S03 · 启动输入</span><code>src/runs/shared/child-launch.js</code><small>第 79–258 行：buildInProcessChildLaunch，组合工具计划、运行时配置、资源与会话输入。</small></li>
+<li id="s04"><span class="sid">S04 · 工具适配与分派</span><code>src/extension/index.js</code><small>第 698–733 行：subagent 定义与执行入口。另见 src/runs/foreground/subagent-executor.js 第 7855–7934 行：公开调用校验与工作流解析。</small></li>
+<li id="s05"><span class="sid">S05 · 公开参数</span><code>src/extension/subagent-options.js</code><small>第 14–69 行：options 归一化、类型转换和冲突检查。另见 public-execution.js：公开执行边界；schemas.js 第 217–219 行：fresh／fork／profile 语义。</small></li>
+<li id="s06"><span class="sid">S06 · 角色发现</span><code>src/agents/agents.js</code><small>第 31–69 行：默认继承与优先级；第 2423–2479 行：来源与信任；第 2777 行起：discoverAgents。来源合并逻辑另见 agent-selection.js。</small></li>
+<li id="s07"><span class="sid">S07 · 只读角色实例</span><code>agents/reviewer.md</code><small>第 1–11 行：内置 reviewer 配置。正文规定审查边界与输出要求。</small></li>
+<li id="s08"><span class="sid">S08 · 提示词组成</span><code>src/runs/shared/effective-system-prompt.js</code><small>第 8–26 行：角色正文 → Skills → 记忆 → refinement overlay。</small></li>
+<li id="s09"><span class="sid">S09 · 工具计划</span><code>src/runs/shared/child-tool-plan.js</code><small>第 108–121 行：完整白名单与修饰符拒绝；第 189–363 行：上限、MCP、必需工具与扩展解析。</small></li>
+<li id="s10"><span class="sid">S10 · 后台执行</span><code>src/runs/background/async-execution.js</code><small>第 305–331 行：runner 进程身份；第 535–724 行：启动、终态与 unref。另见 runner-child-launch.js 与 runner-child-sessions.js：共享子会话启动边界。</small></li>
+<li id="s11"><span class="sid">S11 · 工作流脚本隔离</span><code>src/workflows/workflow-script-worker.js</code><small>第 9–81 行：Node 权限子进程、IPC 与 Bun Worker 分支。workflow-script-worker.cjs 第 1–34 行说明 Worker／VM 与跨 realm 边界。</small></li>
+<li id="s12"><span class="sid">S12 · 能力上限</span><code>src/runs/shared/capability-ceiling.js</code><small>第 109–139 行：能力上限交集及继承解析；其余代码负责注册、验证与序列化。</small></li>
+<li id="s13"><span class="sid">S13 · 权限决策</span><code>src/runs/shared/permissions.js</code><small>第 14–64 行：allow／ask／deny、合并、bash 与协调工具例外。实际门控见 subagent-prompt-runtime.js 第 555 行起。</small></li>
+<li id="s14"><span class="sid">S14 · 前台监督与结果</span><code>src/runs/foreground/execution.js</code><small>第 253 行起：单次执行；第 954–1136 行：关键事件处理；第 1414–1472 行：创建、订阅、prompt、结构化跟进；第 1791–1878 行：上下文、提示词与工件。</small></li>
+<li id="s15"><span class="sid">S15 · 工作流运行时</span><code>src/workflows/scripted-workflow.js</code><small>第 996 行起：静态验证；第 1205–1319 行：运行、并发器与追踪；第 1893–1911 行：启动许可获取与释放。RPC 实现在同文件与 workflow-script-worker.cjs 中。</small></li>
+<li id="s16"><span class="sid">S16 · 并发原语</span><code>src/runs/shared/parallel-utils.js</code><small>第 23–57 行：默认并发值与 Semaphore；后续 mapConcurrent 展示 try／finally 释放许可。</small></li>
+<li id="s17"><span class="sid">S17 · 工件命名与写入</span><code>src/shared/artifacts.js</code><small>第 189–228 行：工件路径、输出和 metadata 写入。是否生成与脱敏方式应结合 S14 的执行条件阅读。</small></li>
+</ol>
+<h3>阅读范围与证据限制</h3>
+<p class="sources-note">本页为本机安装源码的静态导读，未启动模型、后台 runner、工作流或 worktree，也未运行插件测试套件。文章中的调用节选保留核心结构，教学伪代码已单独标记。关于远程放置、外部 CLI adapter、调度恢复与监督协议，仅指出相关边界，未作完整实现审计。</p>
+</section>
+<footer class="footer">单文件离线文档 · 左侧实现导读 / 右侧技术词典 · 无外部字体、脚本或样式依赖<br>视觉基于 StyleKit Linear Style：暗色、细边框、克制配色；源码内容以本机 0.89.1 为准。</footer>
+</main>
+
+<aside class="rail" id="glossary" aria-labelledby="glossary-title">
+<div class="rail-head"><div class="rail-label">TECHNICAL NOTES</div><h2 id="glossary-title">技术词典</h2><p class="instruction">随正文章节显示。点击正文的点线术语，可定位对应解释。</p><div class="rail-context"><span class="dot" aria-hidden="true"></span><span id="context-label">01 · 三个执行层次</span></div><label class="sr-only" for="term-search">搜索术语</label><input type="search" id="term-search" aria-label="搜索技术术语" placeholder="搜索：会话、RPC、并发…" autocomplete="off"><div class="rail-options"><label><input type="checkbox" id="show-all">显示全部术语</label><span id="term-count" aria-live="polite">25 项术语</span></div></div>
+<div class="rail-terms" id="rail-terms">
+<article class="term-card" id="g-session" data-terms="boundary session events implementation" data-name="AgentSession 会话 模型循环"><h3>AgentSession</h3><div class="cn">模型执行会话</div><p>Pi SDK 中组织消息历史、模型调用、工具执行和事件的对象。插件为子 Agent 创建独立会话，并调用它的 prompt、subscribe、abort 和 dispose。</p><p class="distinction">独立会话不自动提供独立进程、工作目录或操作系统权限。</p></article>
+<article class="term-card" id="g-process" data-terms="boundary background workflow" data-name="Process 进程 runner"><h3>Process / runner</h3><div class="cn">操作系统进程 / 执行宿主</div><p>进程拥有独立地址空间与生命周期。runner 是承载后台执行逻辑的程序；一个 runner 内仍可通过 SDK 创建模型会话。</p><p class="distinction">进程分离不会自动隔离共享文件、环境凭证或远端副作用。</p></article>
+<article class="term-card" id="g-isolation" data-terms="boundary plan debugging" data-name="Isolation 隔离 权限"><h3>Isolation</h3><div class="cn">隔离的多个维度</div><p>分别检查消息、工具、进程、目录和系统权限边界。每一层限制的对象不同，应以实际配置与运行行为判断。</p><p class="distinction">本地前台子会话与父会话共享进程，严格系统沙箱需要额外机制。</p></article>
+<article class="term-card" id="g-worktree" data-terms="boundary implementation" data-name="Git worktree 工作树 目录"><h3>Git worktree</h3><div class="cn">同一 Git 仓库的另一工作目录</div><p>让任务在不同目录和分支上编辑文件，减少工作区冲突。它仍属于相同仓库体系，需要处理分支、冲突与结果集成。</p><p class="distinction">它不限制进程能够访问的其他文件，也不自动合并并发修改。</p></article>
+<article class="term-card" id="g-schema" data-terms="entry results implementation" data-name="Schema TypeBox JSON 参数 类型"><h3>Schema / TypeBox</h3><div class="cn">可验证的数据结构契约</div><p>Schema 描述字段、类型及约束。插件用 TypeBox 构建工具参数，并在归一化时转换、校验 options，返回可定位的字段错误。</p><p class="distinction">结构合法不代表业务语义正确或请求已经获授权。</p></article>
+<article class="term-card" id="g-frontmatter" data-terms="definition" data-name="Frontmatter YAML 角色 配置"><h3>YAML frontmatter</h3><div class="cn">Markdown 文件头部的结构化配置</div><p>由两行三短横线包围，承载角色名、工具和继承策略；后面的 Markdown 正文作为角色提示词。加载器把两部分解析成有效角色配置。</p></article>
+<article class="term-card" id="g-fork" data-terms="definition debugging" data-name="Fresh fork context 上下文 历史"><h3>fresh / fork / profile</h3><div class="cn">消息历史策略</div><p>fresh 使用新的消息历史；fork 基于父会话分支构造子上下文；profile 按角色声明的默认策略解析。具体历史裁剪与继续已有会话另有规则。</p><p class="distinction">fresh 仍可能加载项目资料或显式 Skills，需单独核对继承选项。</p></article>
+<article class="term-card" id="g-loader" data-terms="definition session debugging" data-name="DefaultResourceLoader 资源 加载器 扩展"><h3>ResourceLoader</h3><div class="cn">资源加载与装配边界</div><p>决定当前会话实际加载哪些扩展、Skills、上下文文件与提示词资源。插件创建自己的加载器，控制 ambient 资源与明确要求的扩展。</p><p class="distinction">已加载扩展可注册工具或事件处理器，所以资源选择也是能力边界的一部分。</p></article>
+<article class="term-card" id="g-allowlist" data-terms="plan debugging" data-name="Allowlist tools 白名单 工具"><h3>Tool allowlist</h3><div class="cn">完整工具白名单</div><p>明确列出子会话请求获得的工具。插件再结合排除项、能力上限、MCP 解析和内部协调要求生成实际工具计划。</p><p class="distinction">若允许 shell 或具备任意执行能力的工具，“没有 write 工具”仍不足以证明只读。</p></article>
+<article class="term-card" id="g-ceiling" data-terms="plan implementation" data-name="Capability ceiling 能力 上限 继承"><h3>Capability ceiling</h3><div class="cn">可获得能力的最大集合</div><p>父级或扩展注册的上限向下传递。allowedTools、allowedAgents 采用交集；任一来源禁止扩展时，合并结果也禁止扩展。</p><p class="distinction">上限是最大许可范围；实际启动工具还可能被角色选择与可用性继续收窄。</p></article>
+<article class="term-card" id="g-mcp" data-terms="plan session debugging" data-name="MCP Model Context Protocol 工具 服务"><h3>MCP</h3><div class="cn">Model Context Protocol</div><p>服务向宿主提供工具与资源的协议。子会话需要自己的服务／扩展装配与工具暴露，不能假设父会话可用就意味着子会话可用。</p><p class="distinction">工具“已注册”“已激活”“向模型直接暴露”和“实际可调用”是不同状态。</p></article>
+<article class="term-card" id="g-sessionmanager" data-terms="session definition" data-name="SessionManager 会话 存储 分支"><h3>SessionManager</h3><div class="cn">会话历史与存储管理</div><p>负责会话文件、消息记录和分支等存储状态。插件可打开已有文件、在指定目录创建会话，或创建内存会话。</p><p class="distinction">它管理历史，不替代 AgentSession 的模型循环和工具执行。</p></article>
+<article class="term-card" id="g-provider" data-terms="session debugging" data-name="Provider ModelRuntime 模型 供应方"><h3>Provider / ModelRuntime</h3><div class="cn">模型接入与模型运行时</div><p>Provider 提供模型配置或原生接入能力；ModelRuntime 组织模型发现与解析。插件按子会话需求继承或注册 Provider，再确认实际模型。</p><p class="distinction">请求中的模型名、解析后的模型和实际调用的模型应分别核对。</p></article>
+<article class="term-card" id="g-abort" data-terms="events implementation" data-name="AbortSignal AbortController 取消 超时"><h3>AbortSignal</h3><div class="cn">协作式取消信号</div><p>由 AbortController 发出，消费者监听后主动停止或中断工作。插件用它连接父调用取消、启动等待与子会话中止。</p><p class="distinction">发出取消不等于所有外部动作立即停止，也不回滚已发生的副作用。</p></article>
+<article class="term-card" id="g-event" data-terms="events results" data-name="Event stream 事件 流 订阅"><h3>Event stream</h3><div class="cn">运行事件流</div><p>把消息增量、工具开始／结束、压缩、重试和收敛等状态变化报告给执行器。监督器据此更新进度并判断结果。</p><p class="distinction">某条事件描述局部阶段；最终完成需要结合队列和生命周期判定。</p></article>
+<article class="term-card" id="g-pid" data-terms="background debugging" data-name="PID 进程 标识 实例"><h3>PID / process identity</h3><div class="cn">进程号与运行实例身份</div><p>PID 可被操作系统复用；launcher 还可能包裹真正的 runner。插件需要附加运行实例与进程树证据，避免把错误进程视为任务宿主。</p></article>
+<article class="term-card" id="g-semaphore" data-terms="workflow implementation" data-name="Semaphore 信号量 并发 限流"><h3>Semaphore</h3><div class="cn">限制并发使用量的许可池</div><p>执行前获取一个许可，执行后释放；无许可时排队等待。当前插件用 Promise 实现，不阻塞 JavaScript 线程。</p><p class="distinction">并发数量限制与总启动次数、每次任务超时、递归深度分别控制不同资源。</p></article>
+<article class="term-card" id="g-rpc" data-terms="workflow background" data-name="RPC IPC 消息 通信"><h3>RPC / IPC</h3><div class="cn">远程调用语义 / 进程间通信机制</div><p>脚本发送方法、参数与调用标识，宿主执行后发送对应结果。RPC 描述调用模式；IPC 或 Worker 消息是具体承载方式。</p><p class="distinction">跨边界数据需要校验和序列化，不能直接传递普通函数、文件句柄等运行对象。</p></article>
+<article class="term-card" id="g-worker" data-terms="boundary workflow" data-name="Worker VM realm 线程 上下文"><h3>Worker / VM realm</h3><div class="cn">脚本执行线程与 JavaScript 上下文</div><p>Worker 提供独立执行线程；VM realm 有自己的全局对象与内建对象。工作流把可用 API 限制为受控入口，再通过消息交给宿主执行。</p><p class="distinction">仅使用 VM 不应被描述为操作系统沙箱；Node 与 Bun 分支的额外机制不同。</p></article>
+<article class="term-card" id="g-key" data-terms="workflow results" data-name="Stable key key 任务 标识"><h3>Stable key</h3><div class="cn">稳定的逻辑任务标识</div><p>把“api-review”等逻辑步骤与实际运行、结果、状态和指导操作关联起来。它可保持步骤含义稳定，而运行实例标识用于区分具体执行。</p><p class="distinction">稳定标识帮助追踪，不单独保证重复执行没有副作用。</p></article>
+<article class="term-card" id="g-idempotence" data-terms="workflow implementation" data-name="Idempotence 幂等 重试 副作用"><h3>Idempotence</h3><div class="cn">重复执行的效果约束</div><p>相同操作重复执行，其可观察效果应符合约定。对创建提交、发起远端请求等动作，需要业务标识和结果核对来控制重复。</p><p class="distinction">任务重试、复用 key 或恢复会话，都不自动赋予业务操作幂等性。</p></article>
+<article class="term-card" id="g-structured" data-terms="results entry" data-name="Structured output JSON 结构化 输出"><h3>Structured output</h3><div class="cn">按 Schema 返回的数据</div><p>要求模型经指定输出工具提供可验证结构，使宿主能可靠读取字段。它解决数据形状问题，便于程序处理与后续步骤组合。</p><p class="distinction">JSON 合法并不证明其中的事实、代码或业务结论正确。</p></article>
+<article class="term-card" id="g-acceptance" data-terms="results implementation" data-name="Acceptance 验收 证据 条件"><h3>Acceptance</h3><div class="cn">结果条件及其验证记录</div><p>把任务完成声明与检查结果、证据状态关联。插件会按适用配置构造与评估验收信息，保留到结果或元数据中。</p><p class="distinction">不能用模型的一句“完成”替代文件、工具结果或其他独立可核对的证据。</p></article>
+<article class="term-card" id="g-jsonl" data-terms="results debugging" data-name="JSONL NDJSON 日志 事件"><h3>JSONL</h3><div class="cn">每行一个 JSON 对象</div><p>适合追加记录事件或会话投影，可逐条读取而无需加载整个数组。排障时仍需处理不完整末行、截断和不同事件字段。</p></article>
+<article class="term-card" id="g-artifact" data-terms="results debugging sources" data-name="Artifact 工件 元数据 持久化"><h3>Artifact</h3><div class="cn">持久化的执行产物或证据</div><p>输出文件、事件日志、对话投影和元数据都可作为工件。配置决定生成范围，部分内容会脱敏；工件不必等于完整原始上下文。</p><p class="distinction">文件存在只证明该文件可读取；它的来源、版本和对应运行仍需核对。</p></article>
+</div><p id="no-terms" class="empty" hidden>没有匹配的术语。可尝试英文名称，或清空搜索。</p><noscript><p class="nojs">JavaScript 未启用：下方保留完整词典；章节联动和搜索不可用。</p></noscript>
+</aside>
+</div>
+<script>
+(() => {
+  'use strict';
+  const sections = [...document.querySelectorAll('main section')];
+  const cards = [...document.querySelectorAll('.term-card')];
+  const search = document.getElementById('term-search');
+  const showAll = document.getElementById('show-all');
+  const contextLabel = document.getElementById('context-label');
+  const count = document.getElementById('term-count');
+  const railTerms = document.getElementById('rail-terms');
+  const empty = document.getElementById('no-terms');
+  const progress = document.getElementById('read-progress');
+  let active = 'boundary';
+  let pinned = null;
+  let scheduled = false;
+  const normalize = text => text.trim().toLocaleLowerCase();
+  function renderTerms() {
+    const query = normalize(search.value);
+    let visible = 0;
+    for (const card of cards) {
+      const belongs = card.dataset.terms.split(' ').includes(active);
+      const matches = !query || normalize(card.textContent + ' ' + card.dataset.name).includes(query);
+      const isPinned = card.id === 'g-' + pinned;
+      const display = matches && (Boolean(query) || showAll.checked || belongs || isPinned);
+      card.hidden = !display;
+      card.classList.toggle('is-pinned', isPinned);
+      if (display) visible++;
+    }
+    const pinnedCard = pinned ? document.getElementById('g-' + pinned) : null;
+    contextLabel.textContent = query ? '术语检索' : showAll.checked ? '全部术语' : pinnedCard ? `已定位 · ${pinnedCard.querySelector('h3').textContent}` : document.getElementById(active).dataset.title;
+    count.textContent = `${visible} / ${cards.length} 项`;
+    empty.hidden = visible !== 0;
+  }
+  function setSection(id) {
+    if (active === id) return;
+    active = id;
+    const viewingGlossary = window.innerWidth <= 760 && document.getElementById('glossary').getBoundingClientRect().top <= 120;
+    if (!viewingGlossary) pinned = null;
+    const section = document.getElementById(id);
+    contextLabel.textContent = section.dataset.title;
+    for (const link of document.querySelectorAll('.toc a')) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    renderTerms();
+  }
+  function updateScroll() {
+    scheduled = false;
+    let current = sections[0];
+    for (const section of sections) if (section.getBoundingClientRect().top <= 180) current = section;
+    setSection(current.id);
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${range > 0 ? Math.min(100, Math.max(0, window.scrollY / range * 100)) : 0}%`;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); }
+  }, {passive: true});
+  window.addEventListener('resize', updateScroll);
+  search.addEventListener('input', () => { pinned = null; renderTerms(); });
+  showAll.addEventListener('change', () => { pinned = null; renderTerms(); });
+  document.addEventListener('click', event => {
+    const term = event.target.closest('[data-term]');
+    if (!term) return;
+    const card = document.getElementById('g-' + term.dataset.term);
+    if (!card) return;
+    event.preventDefault();
+    pinned = term.dataset.term;
+    search.value = '';
+    renderTerms();
+    if (window.innerWidth > 760) {
+      const top = card.offsetTop - railTerms.offsetTop;
+      railTerms.scrollTop = Math.max(0, top - 8);
+    } else {
+      card.scrollIntoView({behavior: 'instant', block: 'start'});
+    }
+    card.setAttribute('tabindex', '-1');
+    card.focus({preventScroll: true});
+  });
+  const stages = [
+    ['计划：先拒绝无效启动', '解析角色、模型、目录、工具和约束。验证失败时应返回可定位的错误，避免留下半启动的子任务。'],
+    ['创建：装配真实可用的运行环境', '加载资源，选择 SessionManager，通过 SDK 创建会话并绑定扩展。必需扩展和选定 MCP 工具就绪后，再交给执行器。'],
+    ['运行：事件连接监督器与模型循环', '先订阅事件，再发送任务；持续记录消息、工具、压缩和重试。取消信号通过子会话接口传递，不代表已经回滚副作用。'],
+    ['收敛：结合状态判定结果', '最后一句文本到达后仍要处理队列、结构化输出与验收。监督器区分执行结束、错误和证据状态，再形成可回传的结果。'],
+    ['释放：执行扩展关闭与会话清理', '解除监听与计时，触发 session_shutdown，释放会话资源。清理既覆盖正常返回，也覆盖绑定、运行和取消过程中的失败。']
+  ];
+  for (const button of document.querySelectorAll('[data-stage]')) button.addEventListener('click', () => {
+    for (const other of document.querySelectorAll('[data-stage]')) other.setAttribute('aria-pressed', String(other === button));
+    const [title, text] = stages[Number(button.dataset.stage)];
+    const output = document.getElementById('stage-copy');
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    output.replaceChildren(heading, document.createTextNode(text));
+  });
+  document.querySelector('.toc a').setAttribute('aria-current', 'true');
+  renderTerms();
+  updateScroll();
+})();
+</script>
+</body>
+</html>

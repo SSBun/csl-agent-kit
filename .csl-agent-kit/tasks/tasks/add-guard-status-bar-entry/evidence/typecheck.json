@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "typeRoots": [
+      "/Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@types"
+    ],
+    "baseUrl": "/Users/caishilin/Desktop/personal/csl-agent-kit",
+    "paths": {
+      "@earendil-works/pi-coding-agent": [
+        "/Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/index.d.ts"
+      ],
+      "@earendil-works/pi-tui": [
+        "/Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-tui/dist/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts",
+    "/Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-status.ts"
+  ]
+}

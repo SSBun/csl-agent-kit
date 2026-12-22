@@ -1,0 +1,55 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-storage-cleanup",
+  "files": [
+    {
+      "path": "docs/subagent-storage.md",
+      "sha256": "c37fcf1fb013da20801f0e240eae705246efaaa8140f57d7a3ab464df1d79fc0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent-storage.ts",
+      "sha256": "6de256f87277b9a3ce11474538cda2206307ca653f14f19a797dea1c001e72b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-inventory.ts",
+      "sha256": "54df15ccedb5a9de008bbab60e932f6114821663d5990ad1a88a33f27b8ccfa5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent-storage.test.mjs",
+      "sha256": "1270f8a92121b6ac584eb475632022eedfabed5734477d847637b2856b357402",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/run-pi-tests.js",
+      "sha256": "b497cc6447be862909bf85b7b570bd4e6d39ad3f6a4878dfc7dd26e08c85e37e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fbd26467e361109ada16aa14f008a1800c149c16"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fbd26467e361109ada16aa14f008a1800c149c16",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

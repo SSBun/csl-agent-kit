@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "target": "cursor",
+      "ok": true,
+      "changes": [
+        {
+          "action": "symlink",
+          "target": "/Users/caishilin/.cursor/plugins/local/csl",
+          "source": "/Users/caishilin/Desktop/personal/csl-agent-kit",
+          "dryRun": true
+        }
+      ]
+    },
+    {
+      "target": "codex-plugin",
+      "ok": true,
+      "changes": [
+        {
+          "action": "command",
+          "command": "codex plugin remove csl-agent-kit@csl-agent-market --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin remove csl@CSL --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin remove csl@csl --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin marketplace remove csl-agent-market --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin marketplace remove CSL --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin marketplace remove csl --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin marketplace add /Users/caishilin/Desktop/personal/csl-agent-kit --json",
+          "dryRun": true
+        },
+        {
+          "action": "command",
+          "command": "codex plugin add csl-agent-kit@csl-agent-market --json",
+          "dryRun": true
+        }
+      ]
+    },
+    {
+      "target": "pi",
+      "ok": true,
+      "changes": [
+        {
+          "action": "command",
+          "command": "pi install /Users/caishilin/Desktop/personal/csl-agent-kit",
+          "dryRun": true
+        },
+        {
+          "action": "unchanged",
+          "target": "/Users/caishilin/.pi/agent/agents/pi-agent.md",
+          "source": "/Users/caishilin/Desktop/personal/csl-agent-kit/references/agents/pi-agent.md",
+          "dryRun": true
+        }
+      ]
+    }
+  ]
+}

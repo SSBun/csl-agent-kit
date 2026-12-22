@@ -1,0 +1,192 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "isolate-memory-formation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "0c6021ef69a1e483ec657227805666f63c9bb5dcfaaaf6191a7037d751365717",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "1158a9e2b2b88c725d4d1fbc74d79641c68ac1dd29757a60cb4cebcb84f95977",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "edd363d8b65619b52a2c3553c7aec35136d403458bbac068f5c1d910cf011285",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/bridge.js",
+      "sha256": "f0abb9b7220b749e175206487243ac5039a9a4c4e6388f9a752c8406b2ec85e6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/control.js",
+      "sha256": "b75a6b748f6b6a2e1736b0a34119308c110be1600d9ea275a013e07cb3efb89a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "b64934d7c2c060259b6401528abfbcbafd3461f32f69a76abc8f4e6634149036",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/queue.js",
+      "sha256": "9e3d393045822e1e4c2062cd473732db89774fe6816781e64dc6aeaae54e1a0e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/worker.js",
+      "sha256": "9da729bf6fe5d04a4054c07fdaab0a4d68bfc95a38f6eb34dc986ef0fb2914d4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ee1030f40bac173f5c91e04344c44510983660f3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ee1030f40bac173f5c91e04344c44510983660f3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "5ec2cb2ecce00fda8401db531b29d8f20d8944967143b940ccb7937e868a296a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/formation-after.json",
+      "sha256": "c7bfec8729b89176fb95b499c9db8da30c3b28b50d8030b4fc0e305544766b45",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/isolated-after.json",
+      "sha256": "3f9ba10fe3d5d4ca7344acdc0e985ccaf944a77e40b8d3381e283a128da31f40",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/isolated-agent.js",
+      "sha256": "16e80a0738600adff782e3897eaaa3f31f368f0557d77b19af8ca1930f9d16a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-memory.ts",
+      "sha256": "f851556ae4388517f42ce227cace98846259221f60e45f54d09156c4dc51fd2c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "fdb6cde90bf5355f4f334422aec65cc1aec1ae2cf18946e5de179b0043986696",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "7b99abccb46e2ef8e864d5f329d1578bc5aa34b599263fe7cd96bc7e5383890d",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md",
+      "sha256": "c4d33563f1854ec3ef9772f60f614380582232b1ccd36aa995ac4bb3129e51b2",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-memory.md",
+      "sha256": "ce78a937f7e309abddc1c15ccea638a9e1667130b17d645d64560af71c2cf0a7",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}
