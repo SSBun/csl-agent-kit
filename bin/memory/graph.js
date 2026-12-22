@@ -422,4 +422,4 @@ function commit(p, proposal, key, receipt, approved) {
     );
   };
 }
-module.exports = { prepare, commit, instant, normalize, label };
+module.exports = { prepare, commit, instant, normalize, label, put };

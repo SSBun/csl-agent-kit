@@ -96,6 +96,7 @@ async function recovery(db,p,epoch,host,recorded) {
   await next(()=>({reason:'Correct fact',candidates:[{...answer.candidates[0],entry:'second',quote:'second branch',event:'correction',target:{id:recorded.id,expectedRevision:recorded.revision,action:'revise'},candidate:{content:'Updated aggregation rule.',metadata:{kind:'experience'}}}]}));
   const correction=command('agent','show',jobs[1].id).changes[0];
   assert.equal(correction.state,'waiting');
+  assert.equal(correction.proposal.write.operation,'update');
   assert.equal(correction.proposal.before.content,answer.candidates[0].candidate.content);
   command('agent','approve',correction.id);
   assert.equal(command('get','--id',recorded.id).memory.revision,recorded.revision+1);

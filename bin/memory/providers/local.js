@@ -53,8 +53,10 @@ function exclusive(scope,work){
     return work(file);
   }finally{lock.close();}
 }
+const document = r=>[r.content,r.applicability].filter(Boolean).join('\n');
+const digest = (r,model)=>hash(['document-v1',model,document(r)]);
 function documents(rows,timeout){
-  return infer('documents',undefined,rows.map(r=>[r.content,r.applicability].filter(Boolean).join('\n')),timeout);
+  return infer('documents',undefined,rows.map(document),timeout);
 }
 function rebuild(store,scope,filter){
   return exclusive(scope,()=>build(store,scope,filter));
@@ -67,8 +69,8 @@ function build(store,scope,filter,empty=false){
   let db,count=0,model;
   try {
     db=database(temp,false);
-    db.exec('CREATE TABLE vectors(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, embedding BLOB NOT NULL); CREATE TABLE manifest(version INTEGER,model TEXT,dimensions INTEGER,scope TEXT); BEGIN');
-    const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?)');
+    db.exec('CREATE TABLE vectors(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, embedding BLOB NOT NULL, input_digest TEXT); CREATE TABLE manifest(version INTEGER,model TEXT,dimensions INTEGER,scope TEXT); BEGIN');
+    const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?,?)');
     let last=0;
     while(!empty){
       const rows=store.query(`SELECT m.rowid AS pos,m.id,m.revision,m.content,m.applicability FROM memories m WHERE (${filter}) AND m.status='active' AND m.rowid>${last} ORDER BY m.rowid LIMIT 16`);
@@ -76,7 +78,7 @@ function build(store,scope,filter,empty=false){
       const batch=documents(rows,120000);
       if(model&&model!==batch.model)fail('MODEL_CHANGED');
       model=batch.model;
-      rows.forEach((r,i)=>insert.run(r.id,r.revision,Buffer.from(batch.values[i].buffer)));
+      rows.forEach((r,i)=>insert.run(r.id,r.revision,Buffer.from(batch.values[i].buffer),digest(r,model)));
       count+=rows.length;last=rows.at(-1).pos;
     }
     db.prepare('INSERT INTO manifest VALUES(1,?,?,?)').run(model||'',dimensions,path.basename(file));
@@ -108,21 +110,32 @@ function sync(store,scope,filter,automatic=false,initialize=false){
       const active=`(${filter}) AND m.status='active'`;
       const current=new Map(store.query(`SELECT m.id,m.revision FROM memories m WHERE ${active} ORDER BY m.rowid`)
         .map(r=>[r.id,r.revision]));
-      const obsolete=[];
-      for(const row of db.prepare('SELECT id,revision FROM vectors').iterate()){
-        if(current.get(row.id)===row.revision)current.delete(row.id);
-        else obsolete.push(row.id);
+      if(!db.prepare('PRAGMA table_info(vectors)').all().some(c=>c.name==='input_digest')) db.exec('ALTER TABLE vectors ADD COLUMN input_digest TEXT');
+      const obsolete=[], reusable=[];
+      for(const row of db.prepare('SELECT id,revision,input_digest FROM vectors').iterate()){
+        if(current.get(row.id)===row.revision){current.delete(row.id);continue;}
+        if(current.has(row.id) && meta.model && row.input_digest){
+          const latest=store.query(`SELECT m.content,m.applicability,m.revision FROM memories m WHERE ${active} AND m.id=${text(row.id)}`)[0];
+          if(latest && row.input_digest===digest(latest,meta.model)){
+            reusable.push([latest.revision,row.id]);
+            current.delete(row.id);
+            continue;
+          }
+        }
+        obsolete.push(row.id);
       }
       // Retire old revisions even if the embedding service is offline.
-      if(obsolete.length){
+      if(obsolete.length || reusable.length){
         db.exec('BEGIN IMMEDIATE');
+        const reuse=db.prepare('UPDATE vectors SET revision=? WHERE id=?');
+        for(const row of reusable)reuse.run(...row);
         const remove=db.prepare('DELETE FROM vectors WHERE id=?');
         for(const id of obsolete)remove.run(id);
         db.exec('COMMIT');
       }
       const pending=[...current.keys()];
       let updated=0;
-      const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?)');
+      const insert=db.prepare('INSERT INTO vectors VALUES(?,?,?,?)');
       for(let i=0;i<pending.length;i+=16){
         const ids=pending.slice(i,i+16).map(id=>text(id)).join(',');
         const where=`${active} AND m.id IN (${ids})`;
@@ -138,13 +151,13 @@ function sync(store,scope,filter,automatic=false,initialize=false){
         }
         rows.forEach((row,j)=>{
           if(latest.get(row.id)!==row.revision)return;
-          insert.run(row.id,row.revision,Buffer.from(batch.values[j].buffer));
+          insert.run(row.id,row.revision,Buffer.from(batch.values[j].buffer),digest(row,meta.model));
           updated++;
         });
         db.exec('COMMIT');
         if(automatic)break; // Bound write latency after a long outage.
       }
-      return {ok:true,data:{scope,model:meta.model,updated,removed:obsolete.length,skipped:pending.length-updated}};
+      return {ok:true,data:{scope,model:meta.model,updated,reused:reusable.length,removed:obsolete.length,skipped:pending.length-updated}};
     }finally{db.close();}
   });
 }

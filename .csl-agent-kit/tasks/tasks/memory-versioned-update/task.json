@@ -1,0 +1,367 @@
+{
+  "schema": "task/v2",
+  "id": "memory-versioned-update",
+  "title": "版本化记忆 UPDATE 与回归测试",
+  "version": 17,
+  "updatedAt": "2026-12-22T08:27:33.383Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T08:08:38.756Z",
+  "scope": "实现同一知识的版本更新、证据和图支持差异、向量复用和持久化恢复，隔离测试",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保留 ID 与历史，按版本校验更新，原子维护引用和索引任务，支持无变化及重放"
+    },
+    {
+      "id": "t2",
+      "description": "运行隔离测试验证更新、图关系、索引与失败路径"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "write",
+      "description": "实现版本和图支持更新"
+    },
+    {
+      "id": "index",
+      "description": "实现向量复用和持久化同步"
+    },
+    {
+      "id": "tests",
+      "description": "新增并运行隔离测试和相关回归"
+    }
+  ],
+  "startedAt": "2026-12-22T08:09:13.905Z",
+  "states": {
+    "write": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:09:33.240Z",
+      "result": "显式 update 复用现有事务、回执和快照，校验身份和来源，按新版本声明重建支持。",
+      "finishedAt": "2026-12-22T08:12:29.593Z"
+    },
+    "index": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:12:30.142Z",
+      "result": "新增事务内按知识合并的持久化索引任务、按同步水位确认、向量输入摘要与复用。",
+      "finishedAt": "2026-12-22T08:15:55.353Z"
+    },
+    "tests": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:15:56.342Z",
+      "result": "5/5 隔离测试和 graph-lifecycle、contract-boundaries、isolated-agent 回归通过。更新过时的 formation_v3 测试响应，验证新纠错审批入口。",
+      "finishedAt": "2026-12-22T08:24:13.802Z"
+    }
+  },
+  "results": {
+    "t1": "memory update 与新审批纠错使用版本化写入，保留旧接口。项目支持按当前声明重建，历史支持和反馈保留。事务触发器持久化同步事件，同步按水位确认，输入摘要未变时复用向量。已通过隔离 CLI 并发、图更新和离线恢复。",
+    "t2": "node --test tests/memory-update.test.js 5/5，node evals/memory/graph-lifecycle.js、contract-boundaries.js、isolated-agent.js 分别退出 0。只用隔离数据库与模拟服务，不测试真实模型语义。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "path": "bin/memory/cli.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "path": "bin/memory/core.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "path": "bin/memory/store.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "path": "bin/memory/graph.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "path": "bin/memory/formation/decisions.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "path": "bin/memory/providers/local.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-6",
+      "path": "evals/memory/isolated-agent.js",
+      "kind": "file",
+      "targetIds": [
+        "t2"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-7",
+      "path": "bin/memory/update-links.js",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-8",
+      "path": "bin/memory/index-outbox.sql",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-9",
+      "path": "docs/memory-update.md",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-10",
+      "path": "tests/memory-update.test.js",
+      "kind": "file",
+      "targetIds": [
+        "t2"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "增加单条 memory update、历史和审批保护、按版本维护图关系及索引恢复，附中文说明和隔离测试。保留旧 revise。模型语义仍由调用方判定。",
+  "review": {
+    "reason": "跨存储版本、图支持和事务恢复",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/cli.js",
+        "sha256": "a544921851ac6c85637eac510c10d700732e58bd2c2c7554a4e330d68a2b8f73",
+        "git": "cc483ab05e910277cdc50ea8fc01b585afca1f301b9103968039229e39c4eb56"
+      },
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "7a5ef274735357e3bca5aad3a7e0d0f0845155a8093a1361dd35a6e50fdfd7c4",
+        "git": "ee6b70da0222f554c646598155d45cb1af2d46c9f504f4baff34f598d3b8dd40"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "6401758232c2e6a00024094c0521178b6b0ed36f6f30ebd1fc71698e43b99862",
+        "git": "a05493ce3201e236c4b8a9619fa5e043a53cba54d953d77bd45e82a803072194"
+      },
+      {
+        "file": "bin/memory/graph.js",
+        "sha256": "44c839e88c67c5d7294d8ae0a3f733efb374cacf5e60031b3fc60cd0b3385111",
+        "git": "b77da4da9aff3646f4b64fe160e77b421b8943f96c12e35b6e0e3b9b7fba5594"
+      },
+      {
+        "file": "bin/memory/index-outbox.sql",
+        "sha256": "cbef97a441b8020beb98cc0368a0b54c75a8386e6ee7d5814b5b478caaea7aae",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/local.js",
+        "sha256": "a704cebe81e8c142ad65ed1a34083e64322d78a5aac2f0a0c39793e5d0f4a0ab",
+        "git": "f985adb2b67c18c611e65ef92f5b47fecbc36ca5b3895e5bf0e8cfb69289c815"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "d3d22ed2b8241448504a1044b1ce2d8656a911cc8314f7801a3a024ac4ffa00c",
+        "git": "2f5cf587389bbcb4e90ca72b3e507ed005343d35a2ddad62c24e30b1e9036275"
+      },
+      {
+        "file": "bin/memory/update-links.js",
+        "sha256": "c0d174308c732562b9714ca4bddd8b8f78c4796c180f3dd9a12b7124bacb86c7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/memory-update.md",
+        "sha256": "35bb6d514c73c7a09f2b1f95d1056072743dc29d9803888d013002c72098f101",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/memory/isolated-agent.js",
+        "sha256": "afcb54f72d7374cac59779970307a9ebf9910fdf80e4acb7078d4f99705a4320",
+        "git": "b20e71ba458fea92ee3ca6dafb8aaebd3b002199789e5e374fc2d6b6da4f172f"
+      },
+      {
+        "file": "tests/memory-update.test.js",
+        "sha256": "c58ca0deb306e599210f3af91174034e32dad597f2aab7d9bbd980d6a6b6d77e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "49e68801974df3ea40aee1ebcbd1054fa1922017021e1200a137cce8f04ec5b2",
+    "snapshot": "snapshot:memory-versioned-update:49e68801974df3ea40aee1ebcbd1054fa1922017021e1200a137cce8f04ec5b2",
+    "extra": [
+      {
+        "file": "bin/memory/graph.sql",
+        "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+      },
+      {
+        "file": "bin/memory/schema.sql",
+        "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+      },
+      {
+        "file": "bin/memory/graph-search.js",
+        "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767"
+      },
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92"
+      },
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/memory/formation/defaults.js",
+        "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+      },
+      {
+        "file": "bin/memory/formation/diagnostics.js",
+        "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+      },
+      {
+        "file": "bin/memory/formation/graph-contract.js",
+        "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "bin/memory/formation/recheck.js",
+        "sha256": "682f7aed130b5e9d68b07e5ee5efe4cc0403ce22df9a19adf9dc00e4bb40caab"
+      },
+      {
+        "file": "bin/memory/formation/sync-index.js",
+        "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "304d4e3ff0dadf22bd8feaadb147b9f2cb8acec3423cbf8d875b128b3e40d40a"
+      },
+      {
+        "file": "bin/memory/knowledge.js",
+        "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+      },
+      {
+        "file": "bin/memory/panel-status.js",
+        "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+      },
+      {
+        "file": "bin/memory/providers/README.md",
+        "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+      },
+      {
+        "file": "bin/memory/providers/example.ts",
+        "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+      },
+      {
+        "file": "bin/memory/providers/index.d.ts",
+        "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+      },
+      {
+        "file": "bin/memory/providers/index.js",
+        "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+      },
+      {
+        "file": "bin/memory/providers/launch.py",
+        "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+      },
+      {
+        "file": "bin/memory/providers/lifecycle.js",
+        "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+      },
+      {
+        "file": "bin/memory/providers/llama-install.js",
+        "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+      },
+      {
+        "file": "bin/memory/providers/llama-service.js",
+        "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+      },
+      {
+        "file": "bin/memory/providers/qwen_local.py",
+        "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-22T08:27:16.604Z",
+      "kind": "review",
+      "text": "独立审查无阻断问题，已核对事务、审批兼容、支持关联和水位确认分支。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "126819fb-b72c-4d5f-95e9-cf833adcec5b",
+      "snapshot": "snapshot:memory-versioned-update:49e68801974df3ea40aee1ebcbd1054fa1922017021e1200a137cce8f04ec5b2",
+      "outcome": "no blocking findings",
+      "archiveHash": "9a243b6d043fbaa1e8bb7033afb04bcc15352c081c028250bff781919aabd302"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "独立检查后再次运行 5/5 新测试、graph-lifecycle、contract-boundaries、isolated-agent 全部退出 0，git diff --check 通过。使用临时数据库和模拟服务，未运行无关全仓测试或真实模型；合同边界脚本报告仅本地校验不能识别颠倒关系方向。",
+    "at": "2026-12-22T08:27:32.346Z"
+  },
+  "completedAt": "2026-12-22T08:27:33.383Z"
+}

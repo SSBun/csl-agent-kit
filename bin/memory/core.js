@@ -108,15 +108,15 @@ function write(store, operation, scope, input, id, statements, data) {
   const scopeKey = scope.kind === "user" ? "user" : scope.projectId;
   const hash = createHash("sha256").update(JSON.stringify(canonical({ operation, ...input, scope }))).digest("hex");
   const previous = `scope_key=${text(scopeKey)} AND key=${text(key)}`;
-  return store.transaction(`
+  const prefix = `
     CREATE TEMP TABLE outcome(payload TEXT NOT NULL);
     INSERT INTO outcome SELECT CASE WHEN request_hash=${text(hash)} THEN
       CASE WHEN json_type(response,'$.replayRevision') IS NULL THEN response
         ELSE json_set(json_remove(response,'$.replayRevision'),'$.data.memory',json((SELECT snapshot FROM memory_revisions r
           WHERE r.memory_id=memory_requests.memory_id AND r.revision=json_extract(response,'$.replayRevision')))) END
       ELSE ${errorResult("IDEMPOTENCY_CONFLICT", "该幂等键已经用于其他请求。")} END
-      FROM memory_requests WHERE ${previous};
-    ${statements}
+      FROM memory_requests WHERE ${previous};`;
+  const finish = `
     ${success(data)}
     INSERT INTO memory_requests(scope_key,key,request_hash,memory_id,response)
       SELECT ${text(scopeKey)},${text(key)},${text(hash)},COALESCE(json_extract(payload,'$.data.memory.id'),${text(id)}),
@@ -126,8 +126,13 @@ function write(store, operation, scope, input, id, statements, data) {
           json_set(json_remove(payload,'$.data.memory'),'$.replayRevision',json_extract(payload,'$.data.memory.revision')) END FROM outcome
       WHERE json_extract(payload,'$.ok')=1
       ON CONFLICT(scope_key,key) DO NOTHING;
-    SELECT payload FROM outcome;
-  `);
+    SELECT payload FROM outcome;`;
+  if (typeof statements!=='function') return store.transaction(prefix+statements+finish);
+  return store.transaction(db=>{
+    db.exec(prefix);
+    if (!db.prepare('SELECT 1 FROM outcome').get()) statements(db);
+    db.exec(finish);
+  });
 }
 
 function attributes(input) {
@@ -206,8 +211,8 @@ function remember(store, scope, input) {
     'memory',json((SELECT ${record()} FROM memories m WHERE m.id=COALESCE((SELECT id FROM duplicate),${text(id)}))))`);
 }
 
-function revise(store, scope, input) {
-  fields(input, ['scope','id','expectedRevision','content','applicability','basis','sources','status','idempotencyKey','metadata']);
+function revise(store, scope, input, explicit=false) {
+  fields(input, ['scope','id','expectedRevision','content','applicability','basis','sources','status','idempotencyKey','metadata',...(explicit?['relationships']:[])]);
   const metadata=attributes(input);
   const id = string(input.id, "id", 100);
   const revision = integer(input.expectedRevision, "expectedRevision", 1, 2147483646);
@@ -217,15 +222,36 @@ function revise(store, scope, input) {
   const status = input.status === undefined ? (input.basis === "inferred" ? "candidate" : "active") : input.status;
   if (!statuses.includes(status) || (input.basis === "inferred" && status === "active")) fail("推断不能直接激活，或 status 无效。");
   const sourceJson = JSON.stringify(canonical(sources(input.sources)));
-  return write(store, "revise", scope, input, id, `
+  const statements = `
     ${requireMemory(scope, id, revision)}
     ${input.metadata === undefined ? '' : `INSERT OR REPLACE INTO memory_attributes(memory_id,metadata) SELECT ${text(id)},${metadata} WHERE ${gate};`}
     UPDATE memories SET content=${text(content)},search_text=${text(searchText(content, applicability))},
       applicability=${text(applicability)},basis=${text(input.basis)},sources=${text(sourceJson)},
       status=${text(status)},revision=revision+1,updated_at=${text(new Date().toISOString())}
       WHERE id=${text(id)} AND ${gate};
-    ${snapshot(id)}
-  `, `json_object('memory',json((SELECT ${record()} FROM memories m WHERE m.id=${text(id)})))`);
+    ${snapshot(id)}`;
+  const result = `(SELECT ${record()} FROM memories m WHERE m.id=${text(id)})`;
+  if (!explicit) return write(store,'revise',scope,input,id,statements,`json_object('memory',json(${result}))`);
+  return write(store,'update',scope,input,id,db=>{
+    db.exec(requireMemory(scope,id,revision));
+    if (db.prepare('SELECT 1 FROM outcome').get()) return;
+    const current = JSON.parse(db.prepare(`SELECT ${result} AS value`).get().value);
+    const desiredMeta = input.metadata===undefined ? current.metadata : JSON.parse(db.prepare(`SELECT ${metadata} AS value`).get().value);
+    for (const key of ['subject','key','kind']) {
+      if (current.metadata[key]!==undefined && current.metadata[key]!==desiredMeta[key]) fail('Changing knowledge identity requires replacement');
+    }
+    if (current.status!=='active' || status!=='active' || input.basis==='inferred') fail('Update requires active knowledge');
+    const graph = require('./update-links').plan(db,store.graph,scope,current,input);
+    const sourceSet = list=>JSON.stringify(list.map(s=>JSON.stringify(canonical(s))).sort());
+    if (current.content===content && current.applicability===applicability && current.basis===input.basis &&
+        JSON.stringify(canonical(current.metadata))===JSON.stringify(canonical(desiredMeta)) &&
+        sourceSet(current.sources)===sourceSet(input.sources) && !graph.changed) {
+      db.exec(success(`json_object('outcome','unchanged','memory',json(${result}))`));
+      return;
+    }
+    db.exec(statements);
+    graph.apply();
+  },`json_object('outcome','updated','memory',json(${result}))`);
 }
 
 function forget(store, scope, input) {
@@ -375,6 +401,7 @@ function inspect(store,scope,input) {
     data.stats=store.query(`SELECT count(*) AS records,coalesce(sum(length(CAST(m.content AS BLOB))),0) AS contentBytes,
       coalesce(sum(m.revision),0) AS revisions,coalesce(sum(m.status='active'),0) AS active,
       coalesce(sum(m.status='candidate'),0) AS candidates FROM memories m WHERE (${filter});`)[0] || {records:0,contentBytes:0,revisions:0,active:0,candidates:0};
+    data.pendingIndexUpdates=store.outbox ? store.query(`SELECT count(*) AS n FROM memory_index_outbox WHERE scope_key=${text(scope.projectId ?? 'user')}`)[0].n : 0;
     data.feedbackByVersion=store.query(`SELECT f.kind,f.revision=m.revision AS current,count(*) AS total
       FROM memory_feedback f JOIN memories m ON f.memory_id=m.id WHERE (${filter}) GROUP BY f.kind,current ORDER BY f.kind,current;`);
   }
@@ -407,6 +434,25 @@ function maintenance(input) {
   } finally { store.close(); }
 }
 
+// A successful full-scope reconciliation covers only work visible before it began.
+// Newer events (including another revision of the same ID) keep a higher sequence.
+function syncDerived(store,scope,automatic=false,initialize=false,rebuild=false) {
+  const key = scope.projectId ?? 'user';
+  const watermark = store.outbox && store.query(`SELECT max(sequence) AS n FROM memory_index_outbox WHERE scope_key=${text(key)}`)[0].n;
+  const provider = require('./providers/local');
+  const filter = predicate(scope,'m');
+  const vectors = rebuild ? provider.rebuild(store,scope,filter) : provider.sync(store,scope,filter,automatic,initialize);
+  const result = require('./graph-search').syncFacts(store,scope,vectors,automatic,rebuild);
+  if (watermark && result?.ok && result.data && !result.data.skipped) {
+    const db = new (require('node:sqlite').DatabaseSync)(store.file);
+    try {
+      db.exec('PRAGMA busy_timeout=500');
+      db.prepare('DELETE FROM memory_index_outbox WHERE scope_key=? AND sequence<=?').run(key,watermark);
+    } finally { db.close(); }
+  }
+  return result;
+}
+
 function runMemory(operation, input, { workspace = process.cwd(), onIndexPending, deferIndex, automaticSync = false, initializeIndex = false, beforeCommit } = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) fail("请求必须是 JSON 对象。");
   if (operation === 'maintenance') return maintenance(input);
@@ -419,19 +465,19 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
     if(questions.length){questions.forEach(matchQuery);data.questions=questions;}
     return {ok:true,data};
   }
-  if (['remember','revise','feedback','forget','entity'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
-  const operations = { remember, retrieve, get, revise, forget, feedback, inspect,
+  if (['remember','revise','update','feedback','forget','entity'].includes(operation) && knowledge.sensitive(input)) fail('Remove sensitive data before storing a memory');
+  const operations = { remember, retrieve, get, revise, update:(store,scope,input)=>revise(store,scope,input,true), forget, feedback, inspect,
     entity:(store,scope,input)=>{
       fields(input,['scope','action','entityId','name','knowledgeId','revision','evidenceId','dryRun']);
       return require('./graph').label(store,scope,input);
     },
     sync: (store,scope,input) => {
       fields(input,['scope']);
-      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').sync(store,scope,predicate(scope,'m'),automaticSync,initializeIndex),automaticSync) ?? {ok:true,data:null};
+      return syncDerived(store,scope,automaticSync,initializeIndex) ?? {ok:true,data:null};
     },
     reindex: (store,scope,input) => {
       fields(input,['scope']);
-      return require('./graph-search').syncFacts(store,scope,require('./providers/local.js').rebuild(store,scope,predicate(scope,'m')),false,true);
+      return syncDerived(store,scope,false,false,true);
     },
     propose: (store,scope,input) => knowledge.propose(store,scope,input,{predicate,attributes,sources,canonical,string,fields}) };
   if (operation !== 'init' && !Object.hasOwn(operations,operation)) throw new MemoryError("UNKNOWN_COMMAND", "未知记忆命令。");
@@ -449,7 +495,7 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
     }
     const scope = resolveScope(input, workspace, store, readOnly);
     const result = operations[operation](store, scope, input);
-    if (result.ok && !readOnly && ['remember','revise','forget'].includes(operation)) {
+    if (result.ok && !readOnly && ['remember','revise','update','forget'].includes(operation)) {
       // The primary receipt is durable. A derived-index failure must not change
       // that receipt or turn a successful mutation into a failed write.
       let pending;
@@ -458,8 +504,7 @@ function runMemory(operation, input, { workspace = process.cwd(), onIndexPending
           deferIndex(scope);
           return result;
         }
-        const sync = require('./providers/local.js').sync(store,scope,predicate(scope,'m'),true);
-        require('./graph-search').syncFacts(store,scope,sync,true);
+        const sync = syncDerived(store,scope,true);
         if (sync?.data.skipped) pending = 'INDEX_STALE';
       } catch (error) {
         pending = error instanceof MemoryError ? error.code : 'INDEX_UNAVAILABLE';

@@ -88,6 +88,19 @@ function proposals(p, job, entries, output, trace) {
       proposal.write = verdict.write;
       const ref = verdict.related[0];
       if (ref) proposal.before = runMemory('get',{scope,id:ref.id,revision:ref.revision},{workspace:p.root}).data.memory;
+      if (proposal.write.operation==='revise' && process.env.CSL_TEMPORAL_FORMATION!=='1') {
+        const {before,write} = proposal;
+        const links = require('../update-links').retained(scope,before,write.input);
+        const changedIdentity = ['kind','subject','key'].some(k=>before.metadata?.[k]!==undefined && before.metadata[k]!==write.input.metadata?.[k]);
+        if (!links || changedIdentity) {
+          delete proposal.write;
+          proposal.action='conflict';
+          proposal.disposition=changedIdentity?'knowledge-identity-changed':'explicit-relationship-update-required';
+          return {id:hash(proposal),state:'conflict',proposal};
+        }
+        write.operation='update';
+        write.input.relationships=links;
+      }
       if (scope.kind==='user') proposal.event=item.event;
       state = automatic(proposal) ? 'ready' : 'waiting';
     } else if (verdict.action==='conflict') state='conflict';
@@ -110,7 +123,7 @@ function apply(db,p,row,deferIndex) {
   if (hash(proposal)!==row.id || !proposal.write) fail('PROPOSAL_CHANGED','Proposal identity mismatch');
   if (row.state!=='approved' && (row.state!=='ready' || !automatic(proposal))) fail('APPROVAL_REQUIRED','Explicit approval is required');
   const {operation,input} = proposal.write;
-  if (!['remember','revise'].includes(operation) || hash(input.scope)!==hash(proposal.scope) ||
+  if (!['remember','revise','update'].includes(operation) || hash(input.scope)!==hash(proposal.scope) ||
       (input.scope.kind==='project' && input.scope.projectId!==p.projectId)) fail('SCOPE_MISMATCH','Invalid proposal scope');
   checkWorkspace(p);
   const key=`formation-${row.id}`, receipt={};

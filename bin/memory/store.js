@@ -105,15 +105,21 @@ function openStore({ readOnly = false, beforeCommit } = {}) {
       query('BEGIN IMMEDIATE;\n'+fs.readFileSync(path.join(__dirname,'graph.sql'),'utf8')+'\nCOMMIT;');
       graph=true;
     }
+    let outbox=!!query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_index_outbox'")[0];
+    if (!readOnly && !outbox) {
+      query(fs.readFileSync(path.join(__dirname,'index-outbox.sql'),'utf8'));
+      outbox=true;
+    }
     if (readOnly && db) db.exec('PRAGMA query_only=ON;');
     return {
-      close, query, graph, native:db, file, version: version === 1 && readOnly ? 1 : 2,
+      close, query, graph, outbox, native:db, file, version: version === 1 && readOnly ? 1 : 2,
       transaction(sql) {
-        if (beforeCommit && !db) throw new MemoryError('NATIVE_REQUIRED','Atomic facts require native SQLite');
+        if ((beforeCommit || typeof sql==='function') && !db) throw new MemoryError('NATIVE_REQUIRED','Atomic updates require native SQLite');
         if (!db) return JSON.parse(query(`BEGIN IMMEDIATE;\n${sql}\nCOMMIT;`)[0].payload);
         try {
           query('BEGIN IMMEDIATE;');
-          query(sql);
+          if (typeof sql==='function') sql(db);
+          else query(sql);
           const payload = JSON.parse(query('SELECT payload FROM outcome;')[0].payload);
           if (beforeCommit && payload.ok) beforeCommit(db,payload.data.memory);
           query('COMMIT;');

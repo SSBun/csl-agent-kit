@@ -19,7 +19,7 @@ const help = `用法：
   csl-agent-kit memory retrieve --query <查询> [--search fts5|vector|hybrid|rerank] [--scope user|project] --json
   csl-agent-kit memory get --id <ID> [--scope user|project] --json
 
-命令：init、plan、propose、remember、retrieve、entity、sync、reindex、get、revise、forget、feedback、inspect、maintenance
+命令：init、plan、propose、remember、retrieve、entity、sync、reindex、get、revise、update、forget、feedback、inspect、maintenance
 
 选项：
   --input-file <文件|->     从文件或标准输入读取 JSON 请求（最多 1 MiB）
