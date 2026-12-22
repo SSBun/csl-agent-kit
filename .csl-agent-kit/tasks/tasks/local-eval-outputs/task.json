@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "local-eval-outputs",
+  "title": "区分本地评测输出和正式证据并更新忽略规则",
+  "version": 12,
+  "updatedAt": "2026-12-22T10:58:01.603Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T10:53:51.676Z",
+  "scope": "保留本地数据及引用，按归属整理可独立提交的内容，保留不确定项",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "只忽略已辨明的本地运行输出且正式证据仍可见"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inventory",
+      "description": "核对生成来源和证据引用"
+    },
+    {
+      "id": "ignore",
+      "description": "更新忽略规则并比对文件内容和可见性"
+    }
+  ],
+  "startedAt": "2026-12-22T10:53:51.794Z",
+  "states": {
+    "inventory": {
+      "status": "completed",
+      "startedAt": "2026-12-22T10:54:20.215Z",
+      "result": "11 个评测任务共核对 1454 项输出，保留 231 个引用或摘要命中项。原路径为评分程序依赖，改用原地忽略。",
+      "finishedAt": "2026-12-22T10:55:42.526Z"
+    },
+    "ignore": {
+      "status": "completed",
+      "startedAt": "2026-12-22T10:55:42.915Z",
+      "result": "评分表另引用 79 项，已排除。大小写两种设置核对新增忽略集合完全相同。",
+      "finishedAt": "2026-12-22T10:58:00.502Z"
+    }
+  },
+  "results": {
+    "t1": "原地忽略 1119 个逐次 JSON 和 25 个运行日志，合计 5452421 字节。1454 项候选中保留 310 项。逐文件校验原有工作内容未变，其他差异和暂存区不变。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "rules",
+      "targetIds": [
+        "t1"
+      ],
+      "path": ".gitignore",
+      "kind": "file",
+      "change": "modified"
+    }
+  ],
+  "summary": "更新本地评测目录与历史任务忽略规则，保留原路径支持本地复算。新克隆需重新获取原始输出才能复算。未提交无关工作。",
+  "required": false,
+  "review": {
+    "reason": "只变更 Git 可见性，未改写或删除数据，规则可撤销。双模式逐项差集及内容摘要确认结果，无授权变更或独立审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".gitignore",
+        "sha256": "cb18866494e1aaff7012adf1c9f2a06f1da5ce9307f9124a0de4c0ac341de720",
+        "git": "c9e2f88e0051d53b1d8ab192ccc8c29385990284f7f9b8d9c35a2d0f5bc85f66"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d79eecb19cdaf7e93706246eefc4a5d8236a1e37efb73b1146e492ae6d961628",
+    "snapshot": "snapshot:local-eval-outputs:d79eecb19cdaf7e93706246eefc4a5d8236a1e37efb73b1146e492ae6d961628"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "git diff --check 通过。两种大小写配置均只忽略预期的 1144 个原文件，已核对原工作区摘要。未运行测试。",
+    "at": "2026-12-22T10:58:01.351Z"
+  },
+  "completedAt": "2026-12-22T10:58:01.603Z"
+}
