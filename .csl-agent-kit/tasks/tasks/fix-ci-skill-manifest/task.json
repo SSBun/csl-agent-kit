@@ -2,9 +2,9 @@
   "schema": "task/v2",
   "id": "fix-ci-skill-manifest",
   "title": "修复并推送 CI 失败的技能清单与 task-review 测试",
-  "version": 26,
-  "updatedAt": "2026-12-23T04:33:00.203Z",
-  "status": "in_progress",
+  "version": 36,
+  "updatedAt": "2026-12-23T04:38:57.682Z",
+  "status": "completed",
   "createdAt": "2026-12-23T04:24:08.679Z",
   "scope": "修复 csl-agent-kit main 分支 CI 失败：补全 package.json pi.skills 与 task-review 测试断言，更新第二次 CI 暴露的 6 个过期测试断言，提交并推送触发 CI 验证。",
   "intent": "execute",
@@ -71,11 +71,93 @@
       "finishedAt": "2026-12-23T04:32:59.880Z"
     },
     "commit-push-followup": {
-      "status": "in_progress",
-      "startedAt": "2026-12-23T04:33:00.203Z"
+      "status": "completed",
+      "startedAt": "2026-12-23T04:33:00.203Z",
+      "result": "已推送 f3eca481（对齐过期测试）与 7b0221e6（修复 pi-settings 导航断言）；CI run 51248465633 全部通过（validate、node-supported 18、node-supported 20）",
+      "finishedAt": "2026-12-23T04:37:49.768Z"
     }
   },
-  "results": {},
+  "results": {
+    "t1": {
+      "summary": "package.json pi.skills 登记 15 个 leaf skill，与磁盘集合一致；evals validate 通过。",
+      "evidence": [
+        {
+          "kind": "command",
+          "command": "node evals/scripts/evals.js validate",
+          "exitCode": 0,
+          "observed": "Summary: 9 passed, 9 warning, 0 failed；列出全部 15 个 task/skill 条目；manifest 检查未抛错"
+        },
+        {
+          "kind": "observation",
+          "observed": "静态对比输出 manifest matches project-owned skills: true | expected 15 registered 15"
+        }
+      ],
+      "limitations": [
+        "本地未运行完整单元测试套件，由 CI 验证"
+      ]
+    },
+    "t2": {
+      "summary": "task-review 测试断言与 SKILL.md 当前 task-execute 用词一致，CI test:cli 通过。",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observed": "tests/cli-install-output.test.js 第 124 行正则改为 owning task-execute workflow；静态匹配 SKILL.md 返回 true"
+        },
+        {
+          "kind": "command",
+          "command": "gh run view 51248465633 --json jobs",
+          "exitCode": 0,
+          "observed": "node-supported (18) success、node-supported (20) success、validate success"
+        }
+      ]
+    },
+    "t3": {
+      "summary": "修复提交已推送到 origin/main 并触发 GitHub Actions。",
+      "evidence": [
+        {
+          "kind": "command",
+          "command": "git push origin main",
+          "exitCode": 0,
+          "observed": "a2aa19a2..53825a5d main -> main；后续推送 f3eca481、7b0221e6 均成功"
+        },
+        {
+          "kind": "observation",
+          "observed": "推送后 gh run list 显示 run 51247066184（53825a5d）与 51248465633（7b0221e6）由 push 触发"
+        }
+      ]
+    },
+    "t4": {
+      "summary": "6 个过期测试断言已对齐当前文档、路径与 UI 导航，CI 相关测试通过。",
+      "evidence": [
+        {
+          "kind": "command",
+          "command": "node --check tests/task-files.test.mjs && node --check tests/task-mode.test.js && node --check tests/pi-settings.test.mjs",
+          "exitCode": 0,
+          "observed": "语法检查通过；静态断言脚本 FAIL COUNT 0"
+        },
+        {
+          "kind": "command",
+          "command": "gh run view 51248465633 --json jobs",
+          "exitCode": 0,
+          "observed": "validate job 中 test:all（含 test:tasks、test:pi）通过"
+        }
+      ],
+      "limitations": [
+        "按规则未在本地运行单元测试套件"
+      ]
+    },
+    "t5": {
+      "summary": "最终提交 7b0221e6 的 GitHub Actions validate 工作流全部通过。",
+      "evidence": [
+        {
+          "kind": "command",
+          "command": "gh run view 51248465633 --json jobs",
+          "exitCode": 0,
+          "observed": "validate success、node-supported (18) success、node-supported (20) success"
+        }
+      ]
+    }
+  },
   "notes": [
     {
       "at": "2026-12-23T04:32:47.277Z",
@@ -114,5 +196,67 @@
       "description": "提交并推送后续修复，确认 CI 通过"
     }
   ],
-  "childVersions": {}
+  "childVersions": {},
+  "summary": "修复 csl-agent-kit 的 main 分支 CI 并推送验证通过。\n\n- package.json 的 pi.skills 补全 6 个拆分后的 task-* skill，evals validate 的 manifest 检查恢复通过。\n- tests/cli-install-output.test.js 的 task-review 断言改为 task-execute 用词。\n- 对齐 tests/task-files.test.mjs、tests/task-mode.test.js 中 6 个过期断言到当前文档与 .csl-agent-kit/tasks/artifacts 路径；修正 tests/pi-settings.test.mjs 中到达 Retention 行的方向键次数。\n- 依次推送 53825a5d、f3eca481、7b0221e6 到 origin/main；最终 CI run 51248465633 的 validate、node-supported (18)、node-supported (20) 全部通过。\n\n局限：本地只运行了 evals validate、check-skill-tree、语法检查和静态断言脚本，未运行单元测试套件；未触碰工作区中无关的 .csl-agent-kit/agent-rules.md 修改和 code-first-project-rule 未跟踪目录。",
+  "required": false,
+  "review": {
+    "reason": "改动限于 package.json 技能清单和过期测试断言，目标与保留行为清晰，消费者与失败路径明确，风险低且可恢复；evals validate 与完整 CI（validate、node-supported 18/20）直接观测通过，无独立审查义务或既有发现。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "package.json",
+        "sha256": "112d651ee2335bb29096184478cbe5d8edec5038a01ee6cbe4bd2a3a8483ca1f",
+        "git": "299ac46096e1d82a88b0a4b993fe8ddfa3a03c52ac18f6a3d1f97985f97538d2"
+      },
+      {
+        "file": "tests/cli-install-output.test.js",
+        "sha256": "ebcd63264104ad16e7f36ebea5fa0e827084e15b6ced05bbcdadc5d2fd1e9b70",
+        "git": "ad5addb0be13fa4fc1e516f4e5bade7b15554c19069aef003a001f3a355b844b"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "6ad48c83b25754fb6cff9057d37cda7beb95cb3fe0b22b050a24f3f30f5b834d",
+        "git": "35fc4b565632914559fc214827cd685659f9dcbc82a5532cbf2c024c90204723"
+      },
+      {
+        "file": "tests/task-files.test.mjs",
+        "sha256": "5aa176393bd8aeae95a0b56d12b51a1cf1d4374a3edded311a747a3a115df025",
+        "git": "c40b86e4fa5ec6d4d8caa946d54e3ce3abc614ae60a15d56ca9f7e299f51fcad"
+      },
+      {
+        "file": "tests/task-mode.test.js",
+        "sha256": "d25ae192029533a311a40ec413038e2fc966cb720b750ed45f33cb99ef90460f",
+        "git": "34c20fd9d35153976040d3cfa05c3ecfaab3b0e3eeac25183e975c25f27d17dc"
+      }
+    ],
+    "planRevision": 2,
+    "fingerprint": "ef9646fe980e342d66c8874699bd35b10fc659c10521f37754e6225d5a003f6f",
+    "snapshot": "snapshot:fix-ci-skill-manifest:ef9646fe980e342d66c8874699bd35b10fc659c10521f37754e6225d5a003f6f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终提交 7b0221e6 已推送到 origin/main；GitHub Actions run 51248465633 的 validate、node-supported (18)、node-supported (20) 全部 success；本地 node evals/scripts/evals.js validate 退出码 0（9 passed, 9 warning, 0 failed）。",
+    "at": "2026-12-23T04:38:57.019Z",
+    "checks": [
+      {
+        "name": "evals validate",
+        "observed": "exit code 0, 9 passed 9 warning 0 failed",
+        "status": "passed"
+      },
+      {
+        "name": "check-skill-tree and syntax checks",
+        "observed": "exit code 0",
+        "status": "passed"
+      },
+      {
+        "name": "GitHub Actions run 51248465633",
+        "observed": "validate, node-supported 18 and 20 all success",
+        "status": "passed"
+      }
+    ],
+    "limitations": [
+      "本地未运行单元测试套件，由 CI 覆盖"
+    ]
+  },
+  "completedAt": "2026-12-23T04:38:57.682Z"
 }
