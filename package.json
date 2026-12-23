@@ -70,7 +70,13 @@
       "./skills/meta/agent-sops",
       "./skills/meta/archive",
       "./skills/meta/task",
-      "./skills/meta/task-mode"
+      "./skills/meta/task-execute",
+      "./skills/meta/task-grill",
+      "./skills/meta/task-mode",
+      "./skills/meta/task-plan",
+      "./skills/meta/task-queue",
+      "./skills/meta/task-review",
+      "./skills/meta/task-topic"
     ],
     "prompts": [
       "./prompts"

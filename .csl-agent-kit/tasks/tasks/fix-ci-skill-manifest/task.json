@@ -1,0 +1,72 @@
+{
+  "schema": "task/v2",
+  "id": "fix-ci-skill-manifest",
+  "title": "修复并推送 CI 失败的技能清单与 task-review 测试",
+  "version": 9,
+  "updatedAt": "2026-12-23T04:26:37.952Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-23T04:24:08.679Z",
+  "scope": "修复 main 分支 CI 失败：补全 package.json 的 pi.skills 清单，更新 task-review 测试中的过期正则，提交并推送 main 触发 CI 重新验证。",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "package.json 的 pi.skills 包含 skills/meta 下全部 15 个 leaf skill，evals validate 的 manifest 检查通过。"
+    },
+    {
+      "id": "t2",
+      "description": "tests/cli-install-output.test.js 中 task-review 断言与 skills/meta/task-review/SKILL.md 的 task-execute 用词一致。"
+    },
+    {
+      "id": "t3",
+      "description": "修复提交已推送到 origin/main，并确认 GitHub Actions 新运行被触发。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "fix-manifest",
+      "description": "补全 package.json pi.skills 缺失的 6 个 task-* skill"
+    },
+    {
+      "id": "fix-test",
+      "description": "更新 tests/cli-install-output.test.js 的 task-review 正则"
+    },
+    {
+      "id": "verify",
+      "description": "运行本地 evals validate 检查 manifest 与技能校验"
+    },
+    {
+      "id": "commit-push",
+      "description": "提交修复并推送 main 触发 CI"
+    }
+  ],
+  "startedAt": "2026-12-23T04:24:13.011Z",
+  "states": {
+    "fix-manifest": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:24:48.309Z",
+      "result": "package.json pi.skills 已补全 task-execute/task-grill/task-plan/task-queue/task-review/task-topic；manifest 与 15 个 project-owned leaf skill 完全匹配，evals validate 与 check-skill-tree 通过",
+      "finishedAt": "2026-12-23T04:25:55.933Z"
+    },
+    "fix-test": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:26:36.201Z",
+      "result": "tests/cli-install-output.test.js 的 task-review 正则已改为 owning task-execute workflow，静态匹配全部通过",
+      "finishedAt": "2026-12-23T04:26:36.902Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:26:37.308Z",
+      "result": "本地 node evals/scripts/evals.js validate 退出码 0（9 passed, 9 warning, 0 failed）；node bin/check-skill-tree.js 与 node --check 通过；按规则未运行单元测试套件",
+      "finishedAt": "2026-12-23T04:26:37.627Z"
+    },
+    "commit-push": {
+      "status": "in_progress",
+      "startedAt": "2026-12-23T04:26:37.952Z"
+    }
+  },
+  "results": {},
+  "childVersions": {}
+}

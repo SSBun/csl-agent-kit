@@ -121,7 +121,7 @@ test("ships task-review as the only ordinary review skill", () => {
   assert.equal(existsSync(path.join(root, "skills", "code-reviewer")), false);
   assert.equal(existsSync(path.join(root, "skills", "mattpocock", "code-review")), false);
   assert.match(skill, /^name: task-review$/m);
-  assert.match(skill, /explicit mandatory review dispatch from the owning `task` workflow/);
+  assert.match(skill, /explicit mandatory review dispatch from the owning `task-execute` workflow/);
   assert.match(skill, /The owning task handles every transition, fix, and later pass/);
   assert.match(skill, /current `task-review-ledger\/v1` `## Review` ledger and its next unused finding ID/);
   assert.match(skill, /This Skill never loops, decides that the task is stalled, or records `Passed` itself/);
