@@ -257,7 +257,7 @@ test("overlay uses real TUI keys, persists scoped settings, resizes and reopens"
     assert.equal(limits("analysis").maxTurns, 10);
     p.press(clear, "8", enter, down, enter, clear, "4", "2", enter, down, enter, "9", "9", enter);
     assert.deepEqual(limits("analysis"), { maxTurns: 8, timeoutMs: 42000, maxTokens: 99 });
-    p.press("r", esc, down, down, down, enter, clear, "6", "0", enter);
+    p.press("r", esc, down, down, down, down, down, enter, clear, "6", "0", enter);
     assert.equal(limits("analysis").maxTokens, Number.MAX_SAFE_INTEGER);
     assert.equal(retention(), 60);
     p.press(tab, enter, ..."other", enter);
