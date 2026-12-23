@@ -105,14 +105,17 @@ test("legacy autonomous storage resolves to SOLO without modifying user files", 
 
 test("SOLO contracts bypass grading and SOP-only pauses while keeping real boundaries", () => {
   const protocol = fs.readFileSync("skills/meta/task-core-lib/shared/protocols/task-target-alignment.md", "utf8");
+  const entry = fs.readFileSync("skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md", "utf8");
   const sops = fs.readFileSync("skills/meta/agent-sops/SKILL.md", "utf8");
-  assert.match(protocol, /Resolve the runtime mode \*\*before\*\* selecting any L0-L4 level/);
-  assert.match(protocol, /Resolve mode first: if `solo`/);
-  assert.match(protocol, /using `continue_solo`; do not select an L-level/);
-  assert.match(protocol, /does not resume an old X batch/);
-  assert.match(protocol, /duplicate-send prevention/);
-  assert.match(protocol, /drafting-only does not authorize publishing/);
-  assert.match(sops, /A generic SOP instruction to ask, even labeled safety, is not a user-requested pause/);
+  assert.match(protocol, /Resolve mode before L0-L4/);
+  assert.match(protocol, /The current runtime preference is authoritative: session > project > global > default `confirm`/);
+  assert.match(protocol, /continue in the same turn with `continue_solo`; no L-level or confirmation footer/);
+  assert.match(protocol, /Querying\/changing mode alone never resumes an old batch|mode changes alone neither execute work nor resume a batch/);
+  assert.match(entry, /Querying\/changing mode alone never resumes an old batch/);
+  assert.match(protocol, /duplicate prevention/);
+  assert.match(protocol, /Announce action, object, and consequence, then continue within actual authorization/);
+  assert.match(protocol, /A generic SOP request to ask is not a user pause/);
+  assert.match(sops, /For Task-managed work, read \[Confirmation Modes\]/);
 });
 
 test("CLI persists between processes and contract hook resolves native session identity", () => {

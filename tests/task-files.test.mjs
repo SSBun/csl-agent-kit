@@ -8,28 +8,12 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const taskDir = path.join(root, "tasks", "tasks");
-const artifactDir = path.join(root, "tasks", "artifacts");
+const artifactDir = path.join(root, ".csl-agent-kit", "tasks", "artifacts");
 const skillsDir = path.join(root, "skills");
 const cslTasksDir = path.join(root, "skills", "meta");
 const cslTasksSharedDir = path.join(cslTasksDir, "task-core-lib", "shared");
 const require = createRequire(import.meta.url);
 const { checkTaskIndex } = require(path.join(cslTasksSharedDir, "lib", "task-core.js"));
-
-function readMarkdown(dir) {
-  return new Map(readdirSync(dir)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => [file, readFileSync(path.join(dir, file), "utf8")]));
-}
-
-function readReviewReports(dir) {
-  const reports = new Map();
-  for (const taskId of readdirSync(dir)) {
-    const report = path.join(dir, taskId, "reports", "adversarial-review.md");
-    if (existsSync(report)) reports.set(taskId, readFileSync(report, "utf8"));
-  }
-  return reports;
-}
 
 function writeTaskIndexFixture(t, { entry, status = "Status: In Progress (2026-07-29 13:43)", legacyEntry = "" }) {
   const workspace = mkdtempSync(path.join(os.tmpdir(), "task-index-"));
@@ -153,14 +137,6 @@ function validateTaskGraph(index, tasks, reports) {
   }
 }
 
-test("task index and review reports resolve to isolated same-slug files", () => {
-  validateTaskGraph(
-    readFileSync(path.join(root, "tasks", "tasks.md"), "utf8"),
-    readMarkdown(taskDir),
-    readReviewReports(artifactDir),
-  );
-});
-
 test("task index checker accepts the current format without migrating legacy siblings", (t) => {
   const fixture = writeTaskIndexFixture(t, {
     entry: "- [任务 A](tasks/task-a.md) — In Progress (2026-07-29 13:43)",
@@ -200,10 +176,9 @@ test("task artifact producers use stable task-owned paths", () => {
   const task = readFileSync(path.join(cslTasksDir, "task-execute", "references", "artifacts.md"), "utf8");
   const taskPlan = readFileSync(path.join(root, "skills", "meta", "task-plan", "SKILL.md"), "utf8");
 
-  assert.match(task, /tasks\/artifacts\/<task-id>\/<category>\/<name>/);
-  for (const category of ["discussions", "specs", "reports", "evidence"]) {
-    assert.ok(task.includes("| " + category + " |"));
-  }
+  assert.match(task, /\.csl-agent-kit\/tasks\/tasks\/<task-id>\//);
+  assert.match(task, /Put reader-facing Markdown directly in `artifacts\/`/);
+  assert.match(task, /Put supporting evidence, data, scripts and logs in `evidence\/`/);
   assert.match(taskPlan, /do not mirror the canonical record/);
 });
 
@@ -213,20 +188,22 @@ test("task workflow skills own canonical records and routes", () => {
   const record = readFileSync(path.join(cslTasksDir, "task-execute", "references", "record-contract.md"), "utf8");
   assert.match(record, /tasks\/tasks\/<id>\.md/);
   assert.match(record, /tasks\/tasks\.md/);
-  assert.match(entry, /## Core Concepts/);
-  assert.match(entry, /## Select the Operating Skill/);
+  assert.match(entry, /Use one Task for each independently acceptable outcome/);
+  assert.match(entry, /Read \[Operations\]\(references\/operations\.md\) before creating, resuming or changing tasks/);
   assert.doesNotMatch(entry, /no-progress=|task-review-ledger\/v1|## Task and Memory/);
   assert.equal(existsSync(path.join(cslTasksDir, "topic")), false);
   assert.equal(existsSync(path.join(cslTasksDir, "task-maintenance")), false);
   const manifest = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   for (const name of ["task-execute", "task-plan", "task-queue", "task-review", "task-topic", "task-mode"]) {
-    assert.ok(entry.includes(`../${name}/SKILL.md`), `missing entry route: ${name}`);
+    const skill = readFileSync(path.join(cslTasksDir, name, "SKILL.md"), "utf8");
+    assert.match(skill, new RegExp(`^name: ${name}$`, "m"));
+    assert.match(skill, /^description: .+/m);
     assert.ok(manifest.pi.skills.includes(`./skills/meta/${name}`), `missing distribution: ${name}`);
     assert.ok(existsSync(path.join(cslTasksDir, name, "SKILL.md")), `missing ${name}`);
   }
-  assert.match(contract, /Use `task-execute` for one execution outcome/);
-  assert.match(contract, /Use `task-plan` when the current outcome is an implementation-ready plan/);
-  assert.match(contract, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);
+  assert.match(contract, /Use the `task` Skill for each concrete outcome/);
+  assert.match(contract, /Do not invoke legacy task workflows, indexes or Markdown task commands/);
+  assert.match(contract, /Use `csl-agent-kit tasks` and `task_focus`/);
   const protocolDir = path.join(cslTasksSharedDir, "protocols");
   const entryGuidance = readFileSync(path.join(protocolDir, "task-entry-guidance.md"), "utf8");
   assert.match(entryGuidance, /load `task-topic`/);
@@ -317,10 +294,8 @@ test("injected CSL Agent Kit contract defines behavior without runtime mechanics
   assert.match(entryGuidance, /A clear request or complete authorization coverage is not user acceptance/);
   assert.match(entryGuidance, /end the turn and wait/);
   assert.match(contract, /Do not append workflow, mode, rule-source or protocol explanations/);
-  assert.match(contract, /## Task-Family Routing/);
-  assert.match(contract, /Use `task-plan` when the current outcome is an implementation-ready plan/);
-  assert.match(contract, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);
-  assert.match(contract, /Complexity, step count, or file count alone does not make a Queue/);
+  assert.match(contract, /Use the `task` Skill for each concrete outcome, including task execution, planning, topic management and feedback-only review/);
+  assert.match(contract, /Model independently acceptable work as ordinary child tasks, with ordering and data dependencies in the graph/);
   assert.match(entryGuidance, /activate and focus its owning record before task-direct exploration or requested deliverable changes/);
   assert.match(entryGuidance, /Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution/);
   assert.match(entryGuidance, /Apply the selected task-family Skill, including its required Task Target alignment gate/);
@@ -361,7 +336,6 @@ test("injected CSL Agent Kit contract defines behavior without runtime mechanics
   assert.match(contract, /Keep this contract behavioral and stable\. Skills retain operational detail\./);
   assert.doesNotMatch(contract, /\$(?:task|task-plan|task-queue|task-context|task-lessons)/);
   assert.doesNotMatch(contract, /Task Target Alignment Protocol/);
-  assert.doesNotMatch(contract, /task_focus/);
   assert.doesNotMatch(contract, /tasks\/tasks/);
   assert.doesNotMatch(contract, /SKILL\.md/);
 });

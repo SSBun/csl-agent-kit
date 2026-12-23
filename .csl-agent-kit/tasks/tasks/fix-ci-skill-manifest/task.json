@@ -2,11 +2,11 @@
   "schema": "task/v2",
   "id": "fix-ci-skill-manifest",
   "title": "修复并推送 CI 失败的技能清单与 task-review 测试",
-  "version": 9,
-  "updatedAt": "2026-12-23T04:26:37.952Z",
+  "version": 26,
+  "updatedAt": "2026-12-23T04:33:00.203Z",
   "status": "in_progress",
   "createdAt": "2026-12-23T04:24:08.679Z",
-  "scope": "修复 main 分支 CI 失败：补全 package.json 的 pi.skills 清单，更新 task-review 测试中的过期正则，提交并推送 main 触发 CI 重新验证。",
+  "scope": "修复 csl-agent-kit main 分支 CI 失败：补全 package.json pi.skills 与 task-review 测试断言，更新第二次 CI 暴露的 6 个过期测试断言，提交并推送触发 CI 验证。",
   "intent": "execute",
   "targets": [
     {
@@ -20,10 +20,70 @@
     {
       "id": "t3",
       "description": "修复提交已推送到 origin/main，并确认 GitHub Actions 新运行被触发。"
+    },
+    {
+      "id": "t4",
+      "description": "tests/task-files.test.mjs 与 tests/task-mode.test.js 的 6 个过期断言与当前文档、存储路径一致，静态断言检查全部通过。"
+    },
+    {
+      "id": "t5",
+      "description": "后续提交已推送到 origin/main，GitHub Actions validate 工作流全部通过。"
     }
   ],
-  "planRevision": 1,
+  "planRevision": 2,
   "executions": [],
+  "startedAt": "2026-12-23T04:24:13.011Z",
+  "states": {
+    "fix-manifest": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:54.770Z",
+      "result": "package.json pi.skills 已补全 6 个 task-* skill；manifest 与 15 个 project-owned leaf skill 匹配，evals validate 与 check-skill-tree 通过",
+      "finishedAt": "2026-12-23T04:32:55.034Z"
+    },
+    "fix-test": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:55.333Z",
+      "result": "tests/cli-install-output.test.js 正则改为 owning task-execute workflow，静态匹配通过",
+      "finishedAt": "2026-12-23T04:32:55.619Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:55.995Z",
+      "result": "node evals/scripts/evals.js validate 退出码 0；check-skill-tree 与 node --check 通过",
+      "finishedAt": "2026-12-23T04:32:56.503Z"
+    },
+    "commit-push": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:56.939Z",
+      "result": "提交 53825a5d 已推送到 origin/main（含 26 个本地提交）；CI run 51247066184 触发，原两项失败已通过，暴露 6 个过期测试断言",
+      "finishedAt": "2026-12-23T04:32:57.371Z"
+    },
+    "fix-stale-tests": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:57.775Z",
+      "result": "更新 tests/task-files.test.mjs 与 tests/task-mode.test.js 的 6 个过期断言：删除已移除的 legacy tasks 索引测试、改用 .csl-agent-kit/tasks/artifacts 历史报告路径、对齐当前 artifacts/task/contract 文档与 SOLO 协议用词",
+      "finishedAt": "2026-12-23T04:32:58.212Z"
+    },
+    "verify-stale-tests": {
+      "status": "completed",
+      "startedAt": "2026-12-23T04:32:59.154Z",
+      "result": "node --check 两个测试文件通过；静态断言脚本对更新后全部正则与存在性断言 FAIL COUNT 0；未运行单元测试套件",
+      "finishedAt": "2026-12-23T04:32:59.880Z"
+    },
+    "commit-push-followup": {
+      "status": "in_progress",
+      "startedAt": "2026-12-23T04:33:00.203Z"
+    }
+  },
+  "results": {},
+  "notes": [
+    {
+      "at": "2026-12-23T04:32:47.277Z",
+      "kind": "pause",
+      "text": "第二次 CI 暴露 6 个此前被前置失败掩盖的过期测试断言，需要更新测试以匹配重构后的文档与存储路径后再推送。",
+      "planRevision": 1
+    }
+  ],
   "steps": [
     {
       "id": "fix-manifest",
@@ -40,33 +100,19 @@
     {
       "id": "commit-push",
       "description": "提交修复并推送 main 触发 CI"
+    },
+    {
+      "id": "fix-stale-tests",
+      "description": "更新 6 个过期测试断言以匹配当前文档与存储路径"
+    },
+    {
+      "id": "verify-stale-tests",
+      "description": "静态检查更新后的断言与文件语法"
+    },
+    {
+      "id": "commit-push-followup",
+      "description": "提交并推送后续修复，确认 CI 通过"
     }
   ],
-  "startedAt": "2026-12-23T04:24:13.011Z",
-  "states": {
-    "fix-manifest": {
-      "status": "completed",
-      "startedAt": "2026-12-23T04:24:48.309Z",
-      "result": "package.json pi.skills 已补全 task-execute/task-grill/task-plan/task-queue/task-review/task-topic；manifest 与 15 个 project-owned leaf skill 完全匹配，evals validate 与 check-skill-tree 通过",
-      "finishedAt": "2026-12-23T04:25:55.933Z"
-    },
-    "fix-test": {
-      "status": "completed",
-      "startedAt": "2026-12-23T04:26:36.201Z",
-      "result": "tests/cli-install-output.test.js 的 task-review 正则已改为 owning task-execute workflow，静态匹配全部通过",
-      "finishedAt": "2026-12-23T04:26:36.902Z"
-    },
-    "verify": {
-      "status": "completed",
-      "startedAt": "2026-12-23T04:26:37.308Z",
-      "result": "本地 node evals/scripts/evals.js validate 退出码 0（9 passed, 9 warning, 0 failed）；node bin/check-skill-tree.js 与 node --check 通过；按规则未运行单元测试套件",
-      "finishedAt": "2026-12-23T04:26:37.627Z"
-    },
-    "commit-push": {
-      "status": "in_progress",
-      "startedAt": "2026-12-23T04:26:37.952Z"
-    }
-  },
-  "results": {},
   "childVersions": {}
 }
