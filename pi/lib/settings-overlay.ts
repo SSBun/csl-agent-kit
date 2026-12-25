@@ -5,18 +5,14 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { exposure, hostAllowed, toolCatalog, type Exposure, type ExposureRole } from "./subagent-exposure.ts";
 import { roleTools } from "./subagent-registry.ts";
-import { guardCatalogue } from "./guard-model.ts";
 import { retention } from "./subagent-inventory.ts";
 import { panelText } from "./panel-text.ts";
-import { panelLanguage, savePanelLanguage, PANEL_STATUS_EVENT, showPanelStatus, savePanelStatus, guardDefaults, limits, loadReviewSettings, overrides, resolveTaskMode, saveReviewSettings, saveTaskMode,
+import { panelLanguage, savePanelLanguage, PANEL_STATUS_EVENT, showPanelStatus, savePanelStatus, limits, loadReviewSettings, overrides, resolveTaskMode, saveReviewSettings, saveTaskMode,
 	setOverride, subagentCapacity, THINKING_LEVELS, validateResolvedReview, type TaskMode, type ThinkingLevel } from "./csl-settings.ts";
 
 const require = createRequire(import.meta.url);
-const tabs = ["General", "Task", "Guard", "Subagent", "Review", "Memory"];
+const tabs = ["General", "Task", "Subagent", "Review", "Memory"];
 const profiles = ["analysis", "explorer", "reviewer", "agent", "worker"] as const;
-const events = ["target_settled", "target_error", "timer"];
-const eventName = (event: string) => ({ target_settled: "Target settled", target_error: "Target error", timer: "Timer" }[event] ?? event);
-const eventLabels = events.map(eventName);
 const inherit = "Inherit from parent";
 type Row = { label: string; value: string; source: string; hint: string; open?: () => void; reset?: () => void };
 type Editor = { title: string; choices?: readonly string[]; text: string; index: number; submit: (value: string) => void };
@@ -35,7 +31,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 		let detailIndex = 0;
 		let rows: Row[] = [];
 		let editor: Editor | undefined;
-		let loading: AbortController | undefined;
+
 		let error = "";
 		const position = () => profile ? detailIndex : positions[tab];
 		function move(n: number) {
@@ -101,69 +97,6 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				validateResolvedReview(current, ctx, pi.getThinkingLevel());
 				add("Compatibility", "Available · supported", "Checked", "The launch resolver checks again at dispatch.");
 			} catch (e) { add("Compatibility", "Unavailable", "Error", message(e)); error = message(e); }
-		}
-		async function chooseGuard() {
-			const controller = loading = new AbortController();
-			try {
-				const models = await guardCatalogue(controller.signal);
-				if (!models || controller.signal.aborted) return;
-				const saved = guardDefaults.loadDefaults();
-				edit("Guard model", modelName(saved?.model ?? ctx.model), value => {
-					const model = models.find(m => modelName(m) === value)!;
-					edit("Guard thinking level", saved?.thinkingLevel ?? pi.getThinkingLevel(), level => {
-						guardDefaults.saveDefaults({ model: { provider: model.provider, id: model.id }, thinkingLevel: level as ThinkingLevel });
-					}, model.levels);
-				}, models.map(modelName));
-			} catch (e) { if (!controller.signal.aborted) error = message(e); }
-			finally { if (loading === controller) { loading = undefined; tui.requestRender(); } }
-		}
-		function guard() {
-			let saved;
-			try { saved = guardDefaults.loadDefaults(); }
-			catch (e) {
-				add("Guard model", "Invalid", "Error", `${message(e)} · R clears this model pair.`, undefined, guardDefaults.clearDefaults);
-				return;
-			}
-			const source = saved ? "User" : "Inherited";
-			const hint = "New Guards only. Model and thinking save together. R resets both.";
-			add("Default model", modelName(saved?.model ?? ctx.model), source, hint, chooseGuard, guardDefaults.clearDefaults);
-			add("Thinking level", saved?.thinkingLevel ?? pi.getThinkingLevel(), source, hint, chooseGuard, guardDefaults.clearDefaults);
-			const raw = overrides("guard");
-			let invalid = false;
-			for (const key of ["goalMode", "schedule", "dispatchHooks"]) {
-				try { guardDefaults.policy({ [key]: raw[key] }); }
-				catch (e) {
-					invalid = true;
-					add(key, "Invalid", "Error", `${message(e)} · R resets this field.`, undefined, () => setOverride("guard", key));
-				}
-			}
-			if (invalid) return;
-			const { goalMode, schedule, dispatchHooks } = guardDefaults.policy(raw);
-			function option(key: string, label: string, value: string, help: string, open: () => void) {
-				add(label, value, key in raw ? "User" : "Default", help, open, () => setOverride("guard", key));
-			}
-			option("goalMode", "Goal mode", goalMode, "Single stops on completion. Scheduled repeats after verification.", () =>
-				edit("Goal mode", goalMode, v => setOverride("guard", "goalMode", v), ["single", "scheduled"]));
-			if (goalMode === "scheduled" || (dispatchHooks ?? events).includes("timer")) {
-				option("schedule", "Schedule", schedule.cron ? `${schedule.cron} · ${schedule.timeZone}` : `${schedule.intervalSeconds} s`, "Check interval or cron with IANA zone. Scheduled also uses it between batches.", () =>
-					edit("Schedule type", schedule.cron ? "Cron" : "Interval", kind => {
-						if (kind === "Interval") edit("Seconds · 10–31536000", String(schedule.intervalSeconds ?? 300), v => setOverride("guard", "schedule", { intervalSeconds: number(v) }));
-						else edit("Cron · minute hour day month weekday", schedule.cron ?? "", cron => edit("IANA time zone", schedule.timeZone ?? "UTC", timeZone => setOverride("guard", "schedule", { cron, timeZone })));
-					}, ["Interval", "Cron"]));
-			} else add("Schedule", "Event-driven", "Single", "Choose Scheduled to edit the interval or cron expression.");
-			const policy = !dispatchHooks ? "System default" : dispatchHooks.length ? "Custom" : "Observe only";
-			option("dispatchHooks", "Dispatch policy", policy, "Observe only disables automatic instructions. Explicit creation options take precedence.", () =>
-				edit("Dispatch policy", policy, value => {
-					if (value !== "Custom") return setOverride("guard", "dispatchHooks", value === "Observe only" ? [] : undefined);
-					const sets = Array.from({ length: 7 }, (_, i) => events.filter((_, bit) => (i + 1) & (1 << bit)));
-					const labels = sets.map(set => set.map(eventName).join(" + "));
-					edit("Allowed dispatch events", events.filter(e => (dispatchHooks ?? events).includes(e)).map(eventName).join(" + "), label => setOverride("guard", "dispatchHooks", sets[labels.indexOf(label)]), labels);
-				}, ["System default", "Observe only", "Custom"]));
-			for (const event of events) {
-				const selected = dispatchHooks ?? events;
-				const enabled = selected.includes(event);
-				add(eventName(event), enabled ? "Enabled" : "Disabled", policy, "Space toggles this event for new Guards. An empty set means observe only.", () => setOverride("guard", "dispatchHooks", enabled ? selected.filter(e => e !== event) : [...selected, event]));
-			}
 		}
 		function permissions(role: ExposureRole) {
 			let policy: Exposure;
@@ -299,7 +232,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 		}
 		function reload() {
 			rows = [];
-			try { [general, tasks, guard, agents, review, memory][tab](); }
+			try { [general, tasks, agents, review, memory][tab](); }
 			catch (e) { error = message(e); add("Configuration error", "Check settings", "Error", error); }
 			move(Math.min(position(), rows.length - 1));
 		}
@@ -308,7 +241,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 		const filtered = (e: Editor) => e.choices?.filter(v => [v, choiceText(v)].some(label => label.toLowerCase().includes(e.text.toLowerCase())));
 		return {
 			invalidate() {},
-			dispose() { loading?.abort(); probe?.abort(); },
+			dispose() { probe?.abort(); },
 			handleInput(data) {
 				const cancel = keys.matches(data, "tui.select.cancel") || matchesKey(data, "ctrl+c");
 				const enter = keys.matches(data, "tui.select.confirm");
@@ -316,12 +249,10 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				const active = editor;
 				try {
 					if (cancel) {
-						if (loading) { loading.abort(); loading = undefined; }
-						else if (active) editor = undefined;
+						if (active) editor = undefined;
 						else if (profile) profile = undefined;
 						else return done();
-					} else if (loading) return;
-					else if (active) {
+					} else if (active) {
 						const list = filtered(active);
 						if (enter) {
 							if (list && !list.length) return;
@@ -344,11 +275,11 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 						tab = (tab + (matchesKey(data, "tab") ? 1 : tabs.length - 1)) % tabs.length;
 						if (tabs[tab] === "Memory") probeEmbedding();
 					} else if (delta) { move(Math.max(0, Math.min(rows.length - 1, position() + delta))); return; }
-					else if (enter || (data === " " && (rows[position()].label === "Show status text" || eventLabels.includes(rows[position()].label)))) rows[position()].open?.();
+					else if (enter || (data === " " && rows[position()].label === "Show status text")) rows[position()].open?.();
 					else if (data === "r" || data === "R") rows[position()].reset?.();
 					else return;
 					error = "";
-					if (!editor && !loading) reload();
+					if (!editor) reload();
 				} catch (e) { editor = active; error = message(e); }
 				finally { tui.requestRender(); }
 			},
@@ -362,15 +293,14 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 					const text = truncateToWidth(s.replace(/[\r\n\t]/g, " "), w);
 					return border("│ ") + text + " ".repeat(Math.max(0, w - visibleWidth(text))) + border(" │");
 				};
-				const timing = ["Applies immediately", rows[position()]?.label === "Show status text" ? "Applies immediately" : "Next turn", "New Guards", "New runs · local storage", "New reviewers", "Memory settings"][tab];
+				const timing = ["Applies immediately", rows[position()]?.label === "Show status text" ? "Applies immediately" : "Next turn", "New runs · local storage", "New reviewers", "Memory settings"][tab];
 				const title = `${t("CSL Agent Kit Settings")}   ·   ${t(timing)}`;
 				const nav = tabs.map(t).map((name, i) => i === tab ? accent(`[${name}]`) : muted(name)).join(w < 48 ? " " : "    ");
 				const head = [theme.bold(title), visibleWidth(nav) > w ? accent(`[${t(tabs[tab])}]`) : nav, border("─".repeat(w))];
 				const body: string[] = [];
 				let focus = 0;
 				const selected = rows[position()];
-				if (loading) body.push(t("Loading Guard models…"));
-				else if (editor) {
+				if (editor) {
 					head.push(accent(editor.title.split(" · ").map(t).join(" · ")), `${t(editor.choices ? "Filter" : "Value")} › ${editor.text}▏`);
 					const list = filtered(editor);
 					if (list) {
@@ -379,7 +309,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 						if (!list.length) body.push(muted(t("No matches")));
 					}
 				} else {
-					const sections: Record<string, string> = { Language: "Panels", "Memory Agent": "Automatic learning", "Memory model": "Formation", Embedding: "Retrieval", "Show status text": "Session panel", "Effective mode": "Confirmation", "Default model": "Model", "Goal mode": "Supervision", "Dispatch policy": "Dispatch", analysis: "Agent profiles", Retention: "Storage", "Concurrent runs": "Execution", "Review model": "Reviewer", "Resolved model": "Effective configuration", Model: profile ?? "", "Max turns": "Execution limits", Workspace: "Access" };
+					const sections: Record<string, string> = { Language: "Panels", "Memory Agent": "Automatic learning", "Memory model": "Formation", Embedding: "Retrieval", "Show status text": "Session panel", "Effective mode": "Confirmation", analysis: "Agent profiles", Retention: "Storage", "Concurrent runs": "Execution", "Review model": "Reviewer", "Resolved model": "Effective configuration", Model: profile ?? "", "Max turns": "Execution limits", Workspace: "Access" };
 					rows.forEach((r, i) => {
 						if (sections[r.label]) body.push(muted(t(sections[r.label]).toUpperCase()));
 						const chosen = i === position();

@@ -1,0 +1,31 @@
+Sandbox: /var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/pi-guard-live-IbX1GG/plan
+{
+  instruction: '每隔两秒保存一份包含字符串 OK 的简短中文报告，共保存两份，每份至少 2 个字符。',
+  rounds: 2,
+  intervalMs: 2000,
+  requiredSuccesses: 2,
+  lab: {
+    request: '每隔两秒保存一份包含字符串 OK 的简短中文报告，共保存两份，每份至少 2 个字符。',
+    model: 'local/qwen3.5:2b',
+    minLength: 2,
+    contains: 'OK'
+  }
+}
+completed [
+  {
+    operation: 'b5ea4471-b6ad-4926-9026-bb848a0dcc14:1',
+    attempt: '356ca869-064c-445d-85b0-d038b360f743',
+    session: '01a2a236-492f-7543-9616-c6072d533134',
+    call: 'call_hi9p5zyy',
+    body: '报告 OK',
+    saved: 1798017801763
+  },
+  {
+    operation: 'b5ea4471-b6ad-4926-9026-bb848a0dcc14:2',
+    attempt: '96208661-a01a-4ba9-9fcb-f0d63561ef5f',
+    session: '01a2a236-85f7-7777-bb6c-fdc690215d2e',
+    call: 'call_qcepr331',
+    body: '当前时间显示 OK',
+    saved: 1798017815382
+  }
+]

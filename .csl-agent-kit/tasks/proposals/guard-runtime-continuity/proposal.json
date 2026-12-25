@@ -1,0 +1,17 @@
+{
+  "schema": "proposal/v2",
+  "id": "guard-runtime-continuity",
+  "title": "Guard Runtime 重构：让长期任务按约定持续执行",
+  "version": 1,
+  "updatedAt": "2026-12-23T07:57:03.632Z",
+  "status": "draft",
+  "createdAt": "2026-12-23T07:57:03.632Z",
+  "tags": [
+    "guard",
+    "runtime"
+  ],
+  "decisions": [],
+  "resources": [],
+  "summary": "保留单一 Guard 入口，主 Agent 从自然语言生成计划，确定性运行时负责调度、恢复和独立验收。先隔离试用，再评估替换。",
+  "bodyHash": "c3ed41ba2854adb500dc263d899522e6c3cf3274a5543107c1b0f52276e708a8"
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "task/v2",
+  "id": "isolated-guard-runtime",
+  "title": "新 Guard Runtime 提案及隔离原型",
+  "version": 15,
+  "updatedAt": "2026-12-23T08:02:32.875Z",
+  "status": "completed",
+  "createdAt": "2026-12-23T07:56:14.568Z",
+  "scope": "创建提案，独立实现执行、证据和恢复原型，暂不接管旧 Guard",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保存重构提案与未来替换边界"
+    },
+    {
+      "id": "t2",
+      "description": "隔离运行原型可演示按计划推进、断点恢复、证据验收和防重放"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "proposal",
+      "description": "登记设计与替换条件"
+    },
+    {
+      "id": "runtime",
+      "description": "实现独立原型和可运行示例并验证"
+    }
+  ],
+  "startedAt": "2026-12-23T07:56:20.703Z",
+  "states": {
+    "proposal": {
+      "status": "completed",
+      "startedAt": "2026-12-23T07:57:03.439Z",
+      "result": "guard-runtime-continuity v1 已登记",
+      "finishedAt": "2026-12-23T07:57:12.701Z"
+    },
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-23T07:57:12.968Z",
+      "result": "隔离示例及进程恢复已执行",
+      "finishedAt": "2026-12-23T07:58:29.621Z"
+    }
+  },
+  "results": {
+    "t1": "提案 guard-runtime-continuity v1 已保存并关联，包含分阶段交付与单一调度者切换要求。",
+    "t2": "Node 22.22.3 语法检查通过，模拟 recover 10/10，interrupt 后 resume 从第8轮继续，unknown 第7轮阻塞，early 3次停止，limit 9/10，exhaust 重试3次停止。仅本地模拟。"
+  },
+  "childVersions": {},
+  "proposalId": "guard-runtime-continuity",
+  "ownership": {
+    "revision": 1,
+    "at": "2026-12-23T07:57:12.614Z",
+    "taskVersion": 3
+  },
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "experiments/guard-runtime/runtime.mjs",
+      "change": "created",
+      "targetIds": [
+        "t2"
+      ]
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "experiments/guard-runtime/demo.mjs",
+      "change": "created",
+      "targetIds": [
+        "t2"
+      ]
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "experiments/guard-runtime/README.md",
+      "change": "created",
+      "targetIds": [
+        "t2"
+      ]
+    }
+  ],
+  "summary": "新提案与独立 SQLite 原型，虚拟时钟和模拟回执，尚未连接 Pi 或替换旧 Guard。",
+  "review": {
+    "reason": "检查中断恢复和防止重放的原型边界",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md",
+        "sha256": "c3ed41ba2854adb500dc263d899522e6c3cf3274a5543107c1b0f52276e708a8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/README.md",
+        "sha256": "a2d870eda09564e3982d0fdf2cc6528bfc1bb5ba68c6e0ad209d018761a92c7b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/demo.mjs",
+        "sha256": "c153d5dc00360e4669d9bc9ebcf571756f29f232f12b384ee0ee3356e575aa04",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/runtime.mjs",
+        "sha256": "1dd439f36db883b2d91014d04ded6211b4f6f22f4e6f67f39a52c85a9cc61121",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7dfeee6e3ed91addc90b034845cc30b5c477ecebe00d3cffb379e1936dc0ee02",
+    "snapshot": "snapshot:isolated-guard-runtime:7dfeee6e3ed91addc90b034845cc30b5c477ecebe00d3cffb379e1936dc0ee02",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/isolated-guard-runtime/evidence/demo.log",
+        "sha256": "9f184fca7148ee1d7ddaa5b2c2ff44400028fac98438f43f2ef3c3d2b7df3f24"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-23T08:02:30.766Z",
+      "kind": "review",
+      "text": "独立审查无阻塞项。已补核完整日志，进程恢复核对第七轮后完成十轮，pi 和 bin 无改动。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "7868ee6e-f159-4f4c-86fd-a8b062658653",
+      "snapshot": "snapshot:isolated-guard-runtime:7dfeee6e3ed91addc90b034845cc30b5c477ecebe00d3cffb379e1936dc0ee02",
+      "outcome": "no blocking findings",
+      "archiveHash": "6edc33c95607b7d22293c128dfdc6a491a9bf7652f87dc9eaf4b7566ff30df93"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "两文件语法通过，完整 demo.log 确认同一计划第七轮断点经不同进程恢复为10/10，缺回执保持阻塞，提案 v1 可读。真实 Pi 未接入。",
+    "at": "2026-12-23T08:02:31.413Z"
+  },
+  "completedAt": "2026-12-23T08:02:32.875Z"
+}

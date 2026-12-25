@@ -1,0 +1,228 @@
+{
+  "taskId": "embedded-guard-runtime",
+  "snapshot": "snapshot:embedded-guard-runtime:f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/final.log",
+    ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/host.log",
+    ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/recovery.log",
+    "README.md",
+    "bin/tasks/store.js",
+    "experiments/guard-runtime/embedded-smoke.mjs",
+    "pi/GUARDS.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "进程内主会话调度及范围隔离",
+        "location": "pi/extensions/csl-guard.ts:108-119；pi/lib/embedded-guard.ts:82-125,207-252",
+        "observed": "使用主会话 sendMessage、单一定时器及所有权锁；检查会话目标和工作区，投递前持久化。过期、重复或内容不符的投递无法通过 receive。未发现启动监督模型或独立进程的入口。"
+      },
+      {
+        "requirement": "管理、暂停、停止及恢复",
+        "location": "pi/extensions/csl-guard.ts:37-41,129-170；pi/lib/embedded-guard.ts:152-205,279-312",
+        "observed": "自动轮次不能修改计划；暂停和停止清除在途记录并保留历史。进行中的暂停转为 unknown，不能直接恢复；预算耗尽只能显式 restart。关闭释放锁和定时器，重载将未结算投递保守转为 unknown。"
+      },
+      {
+        "requirement": "活动与监督说明两页面板",
+        "location": "pi/extensions/csl-guard.ts:43-65；pi/lib/guard-runtime-preview.ts:100-218",
+        "observed": "正式入口传入真实 Guard，提供 Activity、Guard Instructions、滚动及暂停/恢复/停止控制；退出清理刷新计时器。示例入口未接入正式运行时控制。视觉效果仅作静态检查。"
+      },
+      {
+        "requirement": "保留旧配置且不自动启动旧计划",
+        "location": "pi/lib/embedded-guard.ts:82-112；bin/guards/runtime.js:112-115；pi/GUARDS.md:29-35",
+        "observed": "旧配置仅被读取以列出 legacy IDs，新状态写入 embedded-v2.json；未发现转换或删除旧定义的路径。旧账本存在 claimed、observed 或 unknown 时拒绝连接，所有权冲突也不会被强行覆盖。"
+      },
+      {
+        "requirement": "不得自动重放未知写入",
+        "location": "pi/lib/embedded-guard.ts:196-242,279-310；pi/extensions/csl-guard.ts:149-154",
+        "observed": "不完整或失败的潜在副作用进入 unknown，任何 unknown 都阻止自动调度和新建计划。中断后工具调用受 active delivery 检查阻挡；只读无进展可重试，达到预算后停止。"
+      },
+      {
+        "requirement": "工具验收仅证明指定调用",
+        "location": "pi/lib/embedded-guard.ts:254-270,285-303；node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:326-360,954-982",
+        "observed": "按调用 ID 和工具名关联开始、结果及结束事件，以实际输入精确匹配字段，并要求成功且存在执行时长才计数。笔记和自报完成不参与验收；静态读取的 Pi 1.4.0 事件生产者提供所需字段。"
+      },
+      {
+        "requirement": "任务独立审查及子任务产物变化后的递归证据校验",
+        "location": "pi/lib/embedded-guard.ts:134-150；bin/tasks/store.js:100-134,401；bin/tasks/lifecycle.js:92-97,200-251；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56-64",
+        "observed": "绑定要求 required，完成要求验证和独立审查均通过。Guard context 显式传入 verifyChildren:true；递归遍历已完成子任务及后代，重新校验审查文件和额外证据的内容摘要及已记录 Git 身份。即使子任务版本未变，审查范围内产物变化也会抛错并阻止验收。"
+      }
+    ],
+    "risks": [
+      "Pi 1.10.0 的完整宿主源码及交互运行未在本次检查中直接验证；三个日志不能覆盖全部取消、异常与界面路径。此限制不阻断本次静态审查，但不能据此宣称完整运行兼容性。"
+    ],
+    "previous": [],
+    "authorEvidence": "已分别读取 final.log、host.log、recovery.log。作者记录 Pi 1.10.0 下完成 2/10 轮读取、暂停重载恢复，以及自报完成、读取失败、blocked 场景重载后不重放；final.log 另记录任务处于 in_review。以上为继承的作者观察，本次未复跑；未将其视为递归证据校验或全部运行路径的证明。",
+    "limits": "本次为一次只读静态审查：完整读取 review.files 的十二个文件及全部续页，检查相关差异、调用者和关键依赖；未运行测试、修改文件或任务状态。快照身份采用宿主提供的 f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f，未独立重算摘要。仓库内宿主依赖为 Pi 1.4.0，与作者日志的 1.10.0 分开评估。账本为空，无既有 TR-ID；本次无已证实的阻断缺陷。"
+  },
+  "runId": "f0b11d29-ab01-456e-868e-f6e8b4ce53ad",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "e70a61613af3e020bf1590db13901216f5792d2918313863ba17777ac322eb81"
+    },
+    {
+      "file": "package.json",
+      "sha256": "112d651ee2335bb29096184478cbe5d8edec5038a01ee6cbe4bd2a3a8483ca1f"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "3b99eeaf894b1344b303884d6a3c20b964ff9a7d5acfe9bb196456fb903880d3"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/CHANGELOG.md",
+      "sha256": "b0eac55f99b20254f81cf925a52f054ec87c1320454a3fd7ee624683e585add6"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/README.md",
+      "sha256": "fbc7abec7d0829ac8bc4b217e950794e1ba4d8d1b3e0850f970da318ad72e863"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
+      "sha256": "f951bb4417b6bf5e1a405089508ecf011d11de655902b928666243365813ed1c"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts.map",
+      "sha256": "dcdffd7a35ff7f3296d93a03a984b416fac68ce55e9d5a023c13242789770518"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js",
+      "sha256": "a73f6318c5b972c3d7cf56da950a90a0920ae6b8677ad769a9b6e9fe2ec9d627"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js.map",
+      "sha256": "2ea5910b89896df5cc200c675b9d130f0f48f6f6379918035e275405d24782b3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts",
+      "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts.map",
+      "sha256": "3c9188f9b5186b435a1b44710922eeb5cea85e03b1ca6dc4a387953f4732a504"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js",
+      "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js.map",
+      "sha256": "cd23faf3b2c8a702f4b17b78bc34243e88f89b1172d3fd851e97162c8fac0a85"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts",
+      "sha256": "e3e54b8e709e711e0f78170d36847402c8a7adfabfb8b03a4298cce7715837fe"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts.map",
+      "sha256": "4dec73eed10ef683af75921917cf8b72e43a09864a13a4bb90065535e9b7fcaf"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js",
+      "sha256": "f1f423fa8b2ea7951747cce308c32cf2b932df5aee9bb76b260272ae343eee5f"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js.map",
+      "sha256": "504bd36733be4191cbd61bafb0b5d7c0633c3be5d8659c863e2ead43906135ea"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts",
+      "sha256": "24031cfccd184dbb6a79aa3023eb998ac6a3d8597ca2dd366df3eb48e6becc22"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
+      "sha256": "5d8a29d1090832d0cac88042df437601369cdbfbc62129eef29bfc306e785f08"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
+      "sha256": "8c975b87a65a2193fe32f4661d2f3a5b94da4a430865e30520906c2ae33f119d"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
+      "sha256": "41a2de9742f8f056cab790dc8f606800b128dcf256be8b850c313266e31d9082"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-5FHV3XZG.js",
+      "sha256": "6bc2c44ea94245b62a7eb249933bbae30d4237ac4af7b77011c1f7bdc0540d9a"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
+      "sha256": "f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-KLTRI2FU.js",
+      "sha256": "ba8f3f5a565b4b29cdad06a2eb2f1d7da005b0681454eb287d8ed372ac0f14a3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
+      "sha256": "4444844370053c1f52b4fe381f4336b1e1a1255791c9fe737931eb6687edaa90"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/package.json",
+      "sha256": "df6883685382d6a914e5797232744c26579fe7db5576ea0e9c859d018ca2d54e"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/wrapper.js",
+      "sha256": "ea82999a05ca0af25ed31e76aaaba6e5ce6b99b5fcde3681f0d74766e4935247"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+    },
+    {
+      "file": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "3e390a203cbb7c521f530ced2032e184203bce38f2577e375c0737345de0fdaa"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.js",
+      "sha256": "0e659fb4338069d91c4d0a3b032b51bf8d179a99e6417bc3e39e59b672aaec76"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+      "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Pi 1.10.0 的完整宿主源码及交互运行未在本次检查中直接验证；三个日志不能覆盖全部取消、异常与界面路径。此限制不阻断本次静态审查，但不能据此宣称完整运行兼容性。"
+  ],
+  "previous": [],
+  "checks": "进程内主会话调度及范围隔离 (pi/extensions/csl-guard.ts:108-119；pi/lib/embedded-guard.ts:82-125,207-252): 使用主会话 sendMessage、单一定时器及所有权锁；检查会话目标和工作区，投递前持久化。过期、重复或内容不符的投递无法通过 receive。未发现启动监督模型或独立进程的入口。\n管理、暂停、停止及恢复 (pi/extensions/csl-guard.ts:37-41,129-170；pi/lib/embedded-guard.ts:152-205,279-312): 自动轮次不能修改计划；暂停和停止清除在途记录并保留历史。进行中的暂停转为 unknown，不能直接恢复；预算耗尽只能显式 restart。关闭释放锁和定时器，重载将未结算投递保守转为 unknown。\n活动与监督说明两页面板 (pi/extensions/csl-guard.ts:43-65；pi/lib/guard-runtime-preview.ts:100-218): 正式入口传入真实 Guard，提供 Activity、Guard Instructions、滚动及暂停/恢复/停止控制；退出清理刷新计时器。示例入口未接入正式运行时控制。视觉效果仅作静态检查。\n保留旧配置且不自动启动旧计划 (pi/lib/embedded-guard.ts:82-112；bin/guards/runtime.js:112-115；pi/GUARDS.md:29-35): 旧配置仅被读取以列出 legacy IDs，新状态写入 embedded-v2.json；未发现转换或删除旧定义的路径。旧账本存在 claimed、observed 或 unknown 时拒绝连接，所有权冲突也不会被强行覆盖。\n不得自动重放未知写入 (pi/lib/embedded-guard.ts:196-242,279-310；pi/extensions/csl-guard.ts:149-154): 不完整或失败的潜在副作用进入 unknown，任何 unknown 都阻止自动调度和新建计划。中断后工具调用受 active delivery 检查阻挡；只读无进展可重试，达到预算后停止。\n工具验收仅证明指定调用 (pi/lib/embedded-guard.ts:254-270,285-303；node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:326-360,954-982): 按调用 ID 和工具名关联开始、结果及结束事件，以实际输入精确匹配字段，并要求成功且存在执行时长才计数。笔记和自报完成不参与验收；静态读取的 Pi 1.4.0 事件生产者提供所需字段。\n任务独立审查及子任务产物变化后的递归证据校验 (pi/lib/embedded-guard.ts:134-150；bin/tasks/store.js:100-134,401；bin/tasks/lifecycle.js:92-97,200-251；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56-64): 绑定要求 required，完成要求验证和独立审查均通过。Guard context 显式传入 verifyChildren:true；递归遍历已完成子任务及后代，重新校验审查文件和额外证据的内容摘要及已记录 Git 身份。即使子任务版本未变，审查范围内产物变化也会抛错并阻止验收。",
+  "authorEvidence": "已分别读取 final.log、host.log、recovery.log。作者记录 Pi 1.10.0 下完成 2/10 轮读取、暂停重载恢复，以及自报完成、读取失败、blocked 场景重载后不重放；final.log 另记录任务处于 in_review。以上为继承的作者观察，本次未复跑；未将其视为递归证据校验或全部运行路径的证明。",
+  "limits": "本次为一次只读静态审查：完整读取 review.files 的十二个文件及全部续页，检查相关差异、调用者和关键依赖；未运行测试、修改文件或任务状态。快照身份采用宿主提供的 f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f，未独立重算摘要。仓库内宿主依赖为 Pi 1.4.0，与作者日志的 1.10.0 分开评估。账本为空，无既有 TR-ID；本次无已证实的阻断缺陷。"
+}

@@ -1,0 +1,144 @@
+
+--- current-blocked.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+guard_record_progress call_3 ok
+This operation was aborted
+unknown Cannot confirm previous effects [ [ 'e7565dfbe4d665cef0e3:1', 'unknown', 0 ] ]
+blocked unknown retained across reload
+
+--- current-claim.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+exhausted No verified progress [ [ '3593f8afc7bb65b7e13e:1', 'retry', 0 ] ]
+claim exhausted retained across reload
+
+--- current-compact.log ---
+(node:6627) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 compact OK [ 'completed' ] 8 model calls
+
+--- current-crash.log ---
+(node:6741) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+(node:6623) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Pi 1.10.0 crash OK [ 'unknown' ] 0 model calls
+
+--- current-live-repeat.log ---
+(node:6617) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+read ok
+read ok
+read ok
+Pi 1.10.0 live-repeat OK [ 'completed' ] 8 model calls
+
+--- current-missing.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 [
+  {
+    type: 'text',
+    text: "ENOENT: no such file or directory, access '/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/pi-embedded-q7OBec/missing.txt'"
+  }
+]
+exhausted No verified progress [ [ 'fb25dd6b7783de7adf37:1', 'retry', 1 ] ]
+missing exhausted retained across reload
+
+--- current-multi.log ---
+(node:6633) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 multi OK [ 'completed', 'completed' ] 7 model calls
+
+--- current-panel.log ---
+(node:6621) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 panel OK [ 'stopped' ] 2 model calls
+
+--- current-stop.log ---
+(node:6625) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 stop OK [ 'stopped' ] 3 model calls
+
+--- current-tamper.log ---
+(node:6629) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage rejected
+Pi 1.10.0 tamper OK [ 'unknown' ] 4 model calls
+
+--- current-task.log ---
+(node:6619) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance ok
+advance ok
+advance ok
+Pi 1.10.0 task OK [ 'limit_reached' ] 8 model calls
+
+--- current-ten.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard 5e3fe61acaa33135c5f5 · paused info
+Guard 5e3fe61acaa33135c5f5 · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+read call_7 ok
+read call_9 ok
+read call_11 ok
+read call_13 ok
+read call_15 ok
+read call_17 ok
+read call_19 ok
+read call_21 ok
+completed  [
+  [ '5e3fe61acaa33135c5f5:10', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:9', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:8', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:7', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:6', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:5', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:4', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:3', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:2', 'verified', 1 ],
+  [ '5e3fe61acaa33135c5f5:1', 'verified', 1 ]
+]
+One main session, verified rounds: 10 inference calls including setup: 22
+
+--- current-tree.log ---
+(node:6631) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 tree OK [ 'paused' ] 2 model calls

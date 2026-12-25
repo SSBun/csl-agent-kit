@@ -398,7 +398,7 @@ function store(workspace, operation, kind, key, input, interactive = false) {
         return { ...value, ...plan, ...data, original, stale: [], parentId: value.origin.parent,
           topicCurrent: value.topic ? load(root, "topic", value.topic.id).specHash === value.topic.specHash : undefined };
       }
-      const result = context(root, value);
+      const result = context(root, value, new Set(), operation === "context" && input?.verifyChildren === true);
       const parent = ownerOf(root, key);
       if (parent) {
         result.parentId = parent.id;

@@ -1,0 +1,18 @@
+dffe3cb3758cb0dc2bf25cfa75ef871df9ccdbebd76de677ab858f75acbc6494  pi/lib/embedded-guard.ts
+8997eb0ee249fc75aab82c481414361e4916cf2c6f68fafff8d4d1c14bc3d28b  pi/extensions/csl-guard.ts
+a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932  bin/tasks/store.js
+917f85e5b3fa2baba1ee4b6033c42574b434c543db43e7dd606bbd93f286a78e  experiments/guard-runtime/embedded-smoke.mjs
+a0468f1cd0ac56c235df4b88d57771c24b44f0088aca2b4c5c1ba7ec1a30496f  /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard e27523b3525c840f7dd9 · paused info
+Guard e27523b3525c840f7dd9 · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+completed  [
+  [ 'e27523b3525c840f7dd9:2', 'verified', 1 ],
+  [ 'e27523b3525c840f7dd9:1', 'verified', 1 ]
+]
+One main session, verified rounds: 2 inference calls including setup: 6
+in_review

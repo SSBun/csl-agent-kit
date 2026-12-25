@@ -1,0 +1,72 @@
+{
+  "schema": "task/v2",
+  "id": "guard-preview-instructions",
+  "title": "Guard 预览状态色与监督说明",
+  "version": 8,
+  "updatedAt": "2026-12-24T02:37:28.932Z",
+  "status": "completed",
+  "createdAt": "2026-12-24T02:35:31.932Z",
+  "scope": "仅预览",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "四色与蓝色闪烁，保留活动与监督说明两页"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-24T02:35:38.072Z",
+  "results": {
+    "t1": "宿主渲染连续两帧蓝色交替，暂停黄色、成功绿色、失败红色。I 展示目标、批次、时间、恢复与原话。Tab 返回活动。"
+  },
+  "deliverables": [
+    {
+      "id": "ui0",
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "ui1",
+      "kind": "file",
+      "path": "experiments/guard-runtime/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "预览简化为活动和监督说明。仅组件渲染与类型检查，未运行测试套件。",
+  "required": false,
+  "review": {
+    "reason": "仅预览配色和栏目，可关闭撤销，未改变运行逻辑和数据。已核对宿主渲染，无审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/README.md",
+        "sha256": "367f106e8585f3c52efb273a440f38fa8d5b6bb4dcee58b548d630dc1d9e152a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "52d627d5e89a4a4012e39549c1b86c9613e731421238a9be496c65ea539837e8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f36b5b074766e210c83d5c916c3b478a495808526e728fd368ae1708ec7cbb9f",
+    "snapshot": "snapshot:guard-preview-instructions:f36b5b074766e210c83d5c916c3b478a495808526e728fd368ae1708ec7cbb9f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "Pi 1.10 类型检查通过，组件渲染确认切页及状态色。",
+    "at": "2026-12-24T02:37:28.753Z"
+  },
+  "completedAt": "2026-12-24T02:37:28.932Z"
+}

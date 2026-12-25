@@ -80,32 +80,9 @@ Les compétences de base fonctionnent sans CSL Skills. Pour ajouter des compéte
 
 Le processus prend en charge la planification, la réalisation d’un résultat et la coordination de plusieurs résultats. Le mode de confirmation par défaut affiche l’objectif avant une mise en œuvre substantielle. SOLO réduit les confirmations répétées dans le périmètre autorisé par l’utilisateur. La revue dépend du risque. Les travaux complexes ou à risque élevé font l’objet d’une revue indépendante si l’hôte prend en charge les sous-agents isolés. Sinon, l’agent consigne et signale l’absence de revue automatique. L’autocontrôle, la vérification finale et les revues explicitement demandées restent obligatoires.
 
-## Session Guard · Superviser un export CSV dans Pi
+## Session Guard
 
-Chargez l’extension Guard de CSL Agent Kit dans Pi et ouvrez le panneau avec `/guard`. Pour le premier Guard, appuyez sur Entrée pour accepter le nom `supervisor`, puis décrivez votre objectif dans la conversation.
-
-> Supervise l’export CSV. Vérifie que les noms des colonnes correspondent à la liste convenue et qu’une valeur contenant une virgule reste dans une seule colonne. Demande mon accord avant de publier.
-
-Confirmez les critères et lancez `/start` dans le panneau. Avec `/check`, consultez le dernier résultat sans envoyer de consigne. Si une autorisation est requise, revenez à la session principale pour décider.
-
-![Un contrôle CSV sur deux est validé et l’agent vérifie le fichier produit](../../assets/guard-preview.png)
-
-*Aperçu de l’interface avec des données simulées. Les noms des colonnes correspondent. Il reste à vérifier la valeur contenant une virgule sur un exemple.*
-
-<details>
-<summary>Comment Guard vérifie les résultats et gère les interruptions</summary>
-
-À la fin du tour de l’agent principal ou à l’heure prévue, Guard examine les résultats visibles. Si l’agent principal est disponible, Guard peut lui demander de passer à l’étape autorisée suivante. L’agent principal effectue le travail.
-
-Chaque critère exige une preuve. Un rapport d’avancement seul ne suffit pas. Guard peut réessayer après une panne temporaire. Il attend les autorisations requises et ne renvoie pas automatiquement une consigne si sa réception est incertaine.
-
-![Simulation des résultats des outils, d’une demande d’autorisation, d’erreurs et d’une nouvelle tentative](../../assets/guard-activity.png)
-
-*Événements simulés dans `/guard-preview`. L’aperçu n’exécute aucun des outils affichés.*
-
-</details>
-
-Le panneau Pi fonctionne sans Rex. Seule une fenêtre de terminal distincte nécessite Rex. La supervision s’arrête à la fermeture de la session principale. [Guide Session Guard (en chinois)](../../../pi/GUARDS.md)
+`/guard` · Activity · Guard Instructions · [Guide Session Guard (en chinois)](../../../pi/GUARDS.md)
 
 ## Catalogue des compétences
 

@@ -96,12 +96,6 @@ export function saveReviewSettings(settings: ReviewSettings, path = settingsPath
 
 export type Profile = "analysis" | "explorer" | "reviewer" | "agent";
 export type Limits = { maxTurns: number; timeoutMs: number; maxTokens: number };
-export const guardDefaults = require("../../bin/guards/model-settings.js") as {
-	loadDefaults(): import("./guard-model.ts").GuardModelSettings | null;
-	saveDefaults(settings: import("./guard-model.ts").GuardModelSettings): void;
-	clearDefaults(): void;
-	policy(input?: unknown): { goalMode: string; schedule: { intervalSeconds?: number; cron?: string; timeZone?: string }; dispatchHooks?: string[] };
-};
 
 function section(document: Record<string, unknown>, key: string) {
 	const value = document[key];
@@ -110,8 +104,8 @@ function section(document: Record<string, unknown>, key: string) {
 	return value;
 }
 
-export function overrides(profile: Profile | "worker" | "guard", document = readDocument(settingsPath())) {
-	return profile === "guard" ? section(document, "guard") : section(section(document, "subagent"), profile);
+export function overrides(profile: Profile | "worker", document = readDocument(settingsPath())) {
+	return section(section(document, "subagent"), profile);
 }
 
 export const maxSubagentRecords = 128;
@@ -162,19 +156,14 @@ export function savePanelStatus(enabled: boolean) {
 	writeDocument(path, document);
 }
 
-export function setOverride(profile: Profile | "worker" | "guard", key: string, value?: unknown) {
+export function setOverride(profile: Profile | "worker", key: string, value?: unknown) {
 	const path = settingsPath();
 	const document = readDocument(path);
 	const next = { ...overrides(profile, document) };
 	if (value === undefined) delete next[key];
 	else next[key] = value;
-	if (profile === "guard") {
-		if (value !== undefined) guardDefaults.policy(next);
-		document.guard = next;
-	} else {
-		if (value !== undefined && profile !== "worker") limits(profile, next);
-		document.subagent = { ...section(document, "subagent"), [profile]: next };
-	}
+	if (value !== undefined && profile !== "worker") limits(profile, next);
+	document.subagent = { ...section(document, "subagent"), [profile]: next };
 	writeDocument(path, document);
 }
 

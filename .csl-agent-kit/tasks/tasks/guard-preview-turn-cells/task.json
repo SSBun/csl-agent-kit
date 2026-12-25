@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "guard-preview-turn-cells",
+  "title": "Guard 预览分区与逐轮日志",
+  "version": 8,
+  "updatedAt": "2026-12-23T14:10:43.421Z",
+  "status": "completed",
+  "proposalId": "guard-runtime-continuity",
+  "createdAt": "2026-12-23T14:09:13.380Z",
+  "scope": "仅 Runtime 预览排版",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "分区留白，每轮一块，浅色时间、彩色等高竖线和执行摘要"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-23T14:09:23.918Z",
+  "results": {
+    "t1": "样例第六轮重试合并，42 列色条覆盖三行，真实报告展示中文；五宽四高范围无溢出。"
+  },
+  "deliverables": [
+    {
+      "id": "ui",
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "预览按轮次分块并留白，按开始时间展示，未运行项目测试。",
+  "required": false,
+  "review": {
+    "reason": "仅预览显示调整，可撤回且无写入影响。样例与真实库直接验证，原控制保留，无审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "dac78b6877ab6b4df9ac02539647ac751ec9c9a7a425d692649afabf2549e60e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "94dc22cb1781446718fe77514b45f45eb2caa4a95c603b0bd638d9e8387fac58",
+    "snapshot": "snapshot:guard-preview-turn-cells:94dc22cb1781446718fe77514b45f45eb2caa4a95c603b0bd638d9e8387fac58"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "宿主类型检查通过，组件布局验证通过。",
+    "at": "2026-12-23T14:10:43.279Z"
+  },
+  "completedAt": "2026-12-23T14:10:43.421Z"
+}

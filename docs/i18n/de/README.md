@@ -80,32 +80,9 @@ Die Kernfunktionen laufen ohne CSL Skills. Zusätzliche Skills für Entwicklung 
 
 Der Aufgabenablauf unterstützt die Planung, die Arbeit an einem Ergebnis und die Koordination mehrerer Ergebnisse. Im voreingestellten Bestätigungsmodus wird das Ziel vor aufwendigerer Umsetzung angezeigt. SOLO reduziert wiederholte Rückfragen im Rahmen der Benutzerfreigabe. Die Prüfung richtet sich nach dem Risiko. Bei komplexen oder riskanten Aufgaben erfolgt ein unabhängiges Review, sofern der Host isolierte Subagenten unterstützt. Andernfalls dokumentiert und meldet der Agent das ausgelassene automatische Review. Selbstprüfung, Abschlussprüfung und ausdrücklich angeforderte Reviews bleiben Pflicht.
 
-## Session Guard · Einen CSV-Export in Pi überwachen
+## Session Guard
 
-Lade die Guard-Erweiterung aus CSL Agent Kit in Pi und öffne das Panel mit `/guard`. Drücke beim ersten Guard die Eingabetaste, um den Namen `supervisor` zu übernehmen. Beschreibe dann das Ziel im Chat.
-
-> Überwache den CSV-Export. Prüfe, ob die Spaltennamen der vereinbarten Liste entsprechen und ein Wert mit Komma in einer einzigen Spalte bleibt. Frag mich vor der Veröffentlichung um Erlaubnis.
-
-Bestätige die Kriterien und gib im Panel `/start` ein. Mit `/check` siehst du das letzte Ergebnis, ohne eine Anweisung zu senden. Wenn eine Freigabe erforderlich ist, entscheide in der Hauptsitzung.
-
-![Eine von zwei CSV-Prüfungen ist abgeschlossen, der Agent prüft die Ausgabe](../../assets/guard-preview.png)
-
-*Designvorschau mit Beispieldaten. Die Spaltennamen stimmen überein. Für den Wert mit Komma fehlt noch ein Beleg.*
-
-<details>
-<summary>Wie Guard Ergebnisse prüft und mit Unterbrechungen umgeht</summary>
-
-Nach einem Arbeitsschritt des Hauptagenten oder zum Prüfzeitpunkt wertet Guard die sichtbaren Ergebnisse aus. Wenn der Hauptagent frei ist, kann Guard ihn zum nächsten erlaubten Schritt auffordern. Der Hauptagent führt die Arbeit aus.
-
-Jedes Kriterium braucht einen Beleg. Ein Fortschrittsbericht allein reicht nicht aus. Bei vorübergehenden Störungen kann Guard später erneut prüfen. Guard wartet auf erforderliche Freigaben und sendet Anweisungen bei unklarer Zustellung nicht automatisch erneut.
-
-![Simulierte Werkzeugergebnisse, Freigabeanfrage, Fehler und Wiederholungsversuch](../../assets/guard-activity.png)
-
-*Simulierte Ereignisse in `/guard-preview`. Die Vorschau führt die gezeigten Werkzeuge nicht aus.*
-
-</details>
-
-Rex wird nur für ein separates Terminalfenster benötigt. Das Pi-Panel funktioniert ohne Rex. Beim Beenden der Hauptsitzung endet die Überwachung. [Session Guard-Leitfaden (Chinesisch)](../../../pi/GUARDS.md)
+`/guard` · Activity · Guard Instructions · [Session Guard-Leitfaden (Chinesisch)](../../../pi/GUARDS.md)
 
 ## Skill-Katalog
 

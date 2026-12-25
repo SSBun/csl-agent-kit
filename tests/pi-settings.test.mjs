@@ -5,10 +5,8 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { getKeybindings, visibleWidth } from "@earendil-works/pi-tui";
-import { ModelRuntime } from "@earendil-works/pi-coding-agent";
-import { limits, setOverride } from "../pi/lib/csl-settings.ts";
+import { limits } from "../pi/lib/csl-settings.ts";
 import { retention } from "../pi/lib/subagent-inventory.ts";
-import guard from "../bin/guards/model-settings.js";
 import cslSettings from "../pi/extensions/csl-settings.ts";
 import { loadReviewSettings, validateResolvedReview, resolveReviewSettings, saveReviewSettings, resolveTaskMode } from "../pi/lib/csl-settings.ts";
 
@@ -248,11 +246,6 @@ test("overlay uses real TUI keys, persists scoped settings, resizes and reopens"
     assert.match(p.show(), /\[General\]/);
     assert.match(p.press(tab), /Effective mode/);
     assert.match(p.press(down, enter, down, down, enter), /solo/);
-    assert.match(p.press(tab), /New Guards/);
-    assert.match(p.press(down, down, enter, down, enter), /scheduled/);
-    p.press(down, enter, enter, clear, "4", "5", enter, down, enter, down, enter);
-    assert.deepEqual(guard.creationPolicy({}), { goalMode: "scheduled", schedule: { intervalSeconds: 45 }, dispatchHooks: [] });
-    assert.deepEqual(guard.creationPolicy({ goalMode: "single", schedule: { intervalSeconds: 60 }, dispatchHooks: ["timer"] }), { goalMode: "single", schedule: { intervalSeconds: 60 }, dispatchHooks: ["timer"] });
     assert.match(p.press(tab, enter, down, down, enter, clear, "3", "1", enter), /1–30/);
     assert.equal(limits("analysis").maxTurns, 10);
     p.press(clear, "8", enter, down, enter, clear, "4", "2", enter, down, enter, "9", "9", enter);
@@ -267,8 +260,7 @@ test("overlay uses real TUI keys, persists scoped settings, resizes and reopens"
     p.press(esc);
     await p.closed;
     const again = panel(f);
-    assert.match(again.press(tab, tab), /Observe only/);
-    assert.match(again.press(tab), /8 turns · 42 s/);
+    assert.match(again.press(tab, tab), /8 turns · 42 s/);
     again.press(esc);
     await again.closed;
     assert.equal(JSON.parse(readFileSync(f.path)).unrelated, 42);
@@ -290,70 +282,6 @@ test("panel language persists across views and resets without changing status vi
     assert.deepEqual(JSON.parse(readFileSync(f.path)).panel, { showStatusText: true, language: "en" });
     again.press(esc);
     await again.closed;
-  } finally { f.cleanup(); }
-});
-
-test("Guard catalogue, pair cancellation, commit and reset", async t => {
-  const f = fixture();
-  try {
-    let models = [];
-    t.mock.method(ModelRuntime, "create", async () => ({ getError: () => null, getAvailableSnapshot: () => models }));
-    const p = panel(f);
-    const tick = () => new Promise(resolve => setImmediate(resolve));
-    p.press(tab, tab, enter);
-    await tick();
-    assert.match(p.show(), /No authenticated/);
-    models = [OTHER];
-    p.press(enter);
-    await tick();
-    assert.match(p.press(enter), /Guard thinking/);
-    p.press(esc);
-    assert.equal(guard.loadDefaults(), null);
-    p.press(enter);
-    await tick();
-    p.press(enter, enter);
-    assert.equal(guard.loadDefaults().model.id, "review");
-    p.press("r", esc);
-    await p.closed;
-    assert.equal(guard.loadDefaults(), null);
-  } finally { f.cleanup(); }
-});
-
-test("Guard creation snapshots the configured defaults before worker launch", async t => {
-  const f = fixture();
-  const short = mkdtempSync("/tmp/csl-panel-");
-  try {
-    process.env.CSL_AGENT_KIT_HOME = short;
-    const require = createRequire(import.meta.url);
-    const r = require("../bin/guards/runtime.js");
-    const { TargetBridge } = require("../bin/guards/bridge.js");
-    const bridge = Object.assign(Object.create(TargetBridge.prototype), {
-      start: async () => {}, targetId: r.id(), owner: {}, adapter: { sdkEntry: process.execPath, model: PARENT },
-    });
-    const configs = [];
-    t.mock.method(r, "write", (file, data) => {
-      if (file.endsWith("config.json")) { configs.push(data); throw new Error("stop before launch"); }
-    });
-    setOverride("guard", "goalMode", "scheduled");
-    setOverride("guard", "dispatchHooks", []);
-    setOverride("guard", "schedule", { intervalSeconds: 75 });
-    await assert.rejects(bridge.create({ name: "first" }, { setupRequired: true }), /stop before launch/);
-    setOverride("guard", "goalMode", "single");
-    await assert.rejects(bridge.create({ name: "second", dispatchHooks: ["timer"], schedule: { intervalSeconds: 90 } }, { setupRequired: true }), /stop before launch/);
-    assert.deepEqual(configs.map(c => [c.goalMode, c.schedule.intervalSeconds, c.dispatchHooks]), [["scheduled", 75, []], ["single", 90, ["timer"]]]);
-  } finally { f.cleanup(); rmSync(short, { recursive: true, force: true }); }
-});
-
-test("Guard cron and event validation preserve the previous policy", () => {
-  const f = fixture();
-  try {
-    const schedule = { cron: "*/10 9-18 * * 1-5", timeZone: "Asia/Shanghai" };
-    setOverride("guard", "schedule", schedule);
-    setOverride("guard", "dispatchHooks", ["target_error"]);
-    assert.throws(() => setOverride("guard", "schedule", { intervalSeconds: 1 }));
-    assert.throws(() => setOverride("guard", "dispatchHooks", ["unknown"]));
-    assert.deepEqual(guard.creationPolicy({ hooks: ["timer"] }).dispatchHooks, []);
-    assert.deepEqual(guard.creationPolicy({}).schedule, schedule);
   } finally { f.cleanup(); }
 });
 

@@ -80,32 +80,9 @@ As habilidades básicas funcionam sem o CSL Skills. Para adicionar habilidades d
 
 O fluxo de tarefas permite preparar um plano, executar um resultado ou coordenar vários resultados. O modo de confirmação padrão mostra o objetivo antes de uma implementação substancial. SOLO reduz confirmações repetidas dentro do escopo autorizado pelo usuário. A revisão depende do risco. Trabalhos complexos ou de alto risco passam por revisão independente quando o ambiente oferece subagentes isolados. Caso contrário, o agente registra e informa a omissão da revisão automática. A autoverificação, a verificação final e as revisões solicitadas explicitamente continuam obrigatórias.
 
-## Session Guard · Supervisione uma exportação CSV no Pi
+## Session Guard
 
-Carregue a extensão Guard do CSL Agent Kit no Pi e abra o painel com `/guard`. Ao criar o primeiro Guard, pressione Enter para aceitar o nome `supervisor` e descreva o objetivo no chat.
-
-> Supervisione a exportação CSV. Confira se os nomes das colunas correspondem à lista combinada e se um valor com vírgula fica em uma única coluna. Peça minha autorização antes de publicar.
-
-Confirme os critérios e execute `/start` no painel. Use `/check` para consultar o resultado mais recente sem enviar instruções. Se precisar de autorização, volte à sessão principal para decidir.
-
-![Uma das duas verificações do CSV foi concluída e o agente confere o arquivo](../../assets/guard-preview.png)
-
-*Prévia da interface com dados simulados. Os nomes das colunas conferem. Ainda é preciso verificar o valor com vírgula em uma amostra.*
-
-<details>
-<summary>Como o Guard verifica os resultados e lida com interrupções</summary>
-
-Quando o agente principal termina um turno ou chega a hora da verificação, o Guard analisa os resultados visíveis. Se o agente principal estiver livre, o Guard pode solicitar a próxima etapa autorizada. O agente principal executa o trabalho.
-
-Cada critério exige evidências. Um relatório de progresso por si só não basta. O Guard pode repetir a verificação após uma falha temporária. Ele aguarda as autorizações necessárias e não reenvia instruções automaticamente quando a entrega é incerta.
-
-![Simulação de resultados de ferramentas, pedido de autorização, erros e nova tentativa](../../assets/guard-activity.png)
-
-*Eventos simulados em `/guard-preview`. A prévia não executa as ferramentas exibidas.*
-
-</details>
-
-O painel do Pi funciona sem o Rex. Você só precisa do Rex para abrir uma janela de terminal separada. A supervisão termina quando a sessão principal é encerrada. [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md)
+`/guard` · Activity · Guard Instructions · [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md)
 
 ## Catálogo de habilidades
 

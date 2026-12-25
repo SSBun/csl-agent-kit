@@ -1,0 +1,28 @@
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard ad40a2fbc528d64861f0 · paused info
+Guard ad40a2fbc528d64861f0 · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+read call_7 ok
+read call_9 ok
+read call_11 ok
+read call_13 ok
+read call_15 ok
+read call_17 ok
+read call_19 ok
+read call_21 ok
+completed  [
+  [ 'ad40a2fbc528d64861f0:10', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:9', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:8', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:7', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:6', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:5', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:4', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:3', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:2', 'verified', 1 ],
+  [ 'ad40a2fbc528d64861f0:1', 'verified', 1 ]
+]
+One main session, verified rounds: 10 inference calls including setup: 22

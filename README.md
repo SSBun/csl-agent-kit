@@ -84,32 +84,13 @@ The core skills work without CSL Skills. For optional development and domain ski
 
 The task workflow can prepare a plan, execute one outcome, or coordinate several outcomes. The default confirmation mode shows the goal before substantial implementation. SOLO reduces repeated workflow confirmations within the scope the user authorized. Review is based on risk. Complex or high-risk work gets an independent review when the host supports isolated subagents. Without that capability, the agent records and reports the skipped automatic review. Self-checks, final verification and explicit review requests still apply.
 
-## Session Guard · Supervise a CSV export in Pi
+## Session Guard · Supervise a task in Pi
 
-Load the Guard extension from CSL Agent Kit in Pi. Run `/guard` to open the panel. For your first Guard, press Enter to accept `supervisor`, then describe the goal in chat.
+Describe the work in the main Pi session. For example, ask Guard to read `status.txt` three times at ten-minute intervals and verify each read. For a project deliverable, bind Guard to the focused task and its verification requirements.
 
-> Supervise the CSV export. Check the column names against the agreed list and verify that a field containing a comma stays in one column. Ask me before publishing.
+Open `/guard` to see Activity and Guard Instructions. Press `P` to pause or resume and `S` to stop. `/guard-preview runtime` shows sample data.
 
-Confirm the criteria and run `/start` in the panel. Use `/check` to inspect the latest result without sending an instruction. If Guard needs approval, return to the main session to decide.
-
-![One of two CSV checks verified while the agent checks the output](docs/assets/guard-preview.png)
-
-*Design preview with simulated data. The columns match. Guard still needs evidence for the field containing a comma.*
-
-<details>
-<summary>How Guard checks the work and handles interruptions</summary>
-
-When the main agent finishes a turn or a check is due, Guard reviews public results. It can ask an idle agent to take the next authorized step. The main agent does the work.
-
-Guard needs evidence for each criterion. A progress report alone cannot close the goal. A temporary outage can trigger another check. Guard waits for required approvals and does not automatically resend an instruction if delivery is uncertain.
-
-![Simulated tool results, approval request, errors and retry](docs/assets/guard-activity.png)
-
-*Simulated events in `/guard-preview`. The preview uses sample data and does not run these tools.*
-
-</details>
-
-The Pi panel needs no Rex. Use Rex only for a separate terminal. Guard stops when the main session exits. [Session Guard guide (Chinese)](pi/GUARDS.md)
+Guard runs inside Pi. It checks task records or successful tool calls. A call receipt alone cannot prove an external business result. Guard holds uncertain deliveries and stops scheduling when Pi exits. Reopen the same session to load its checkpoint. Legacy plans remain stored and inactive. [Session Guard guide (Chinese)](pi/GUARDS.md)
 
 ## Skill catalog
 

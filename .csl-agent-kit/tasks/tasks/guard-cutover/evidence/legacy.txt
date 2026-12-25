@@ -1,0 +1,32 @@
+32f69afb7d3f5750b84f63f416f9c867f034e9e2
+    r.write(path.join(this.dir, "inbox.json"), { schema: "csl-guard-inbox/v1", entries });
+    this.ledger = r.read(path.join(this.dir, "inbox.json"))?.entries || [];
+    for (const entry of this.ledger) {
+      if (["claimed", "observed"].includes(entry.state)) { transitionDelivery(entry, "unknown"); entry.reason = "Bridge reconnected without a confirmed turn receipt"; }
+      if (entry.state === "proposed") { transitionDelivery(entry, "discarded"); entry.reason = "Bridge replaced"; }
+    }
+    this.saveLedger();
+    const state = manual ? null : this.core.snapshot(config);
+    if (entry.observedRevision !== this.revision || !manual && (state?.status !== "monitoring" || state.generation !== config.generation) || config.generation !== entry.generation) { transitionDelivery(entry, "discarded"); entry.reason = "Observation or Guard state changed"; this.saveLedger(); return; }
+    this.delivering = true;
+    try {
+      transitionDelivery(entry, "claimed"); entry.claimedAt = Date.now(); entry.format = "guard-instruction";
+      try { this.saveLedger(); }
+      catch (error) { transitionDelivery(entry, "discarded"); throw error; }
+      try {
+        this.adapter.sendPrompt(entry.prompt, { guardId: entry.guardId, wakeId: entry.wakeId });
+      } catch (error) { transitionDelivery(entry, "unknown"); entry.reason = r.clean(error.message); this.saveLedger(); }
+    } finally { this.delivering = false; }
+      return { ...transitionDelivery({ ...entry }, "acknowledged"), evidence: "The user chose to stop tracking this delivery. Its outcome remains unknown. Do not replay it.", recovery: { at, mode: "ignore" } };
+const deliveryEdges = {
+  proposed: ["claimed", "discarded"],
+  claimed: ["observed", "unknown", "discarded"],
+  observed: ["settled", "unknown"],
+  unknown: ["settled", "acknowledged"],
+};
+
+function transitionDelivery(entry, state) {
+  if (!deliveryEdges[entry.state]?.includes(state)) r.fail("INVALID_DELIVERY", `Cannot change ${entry.state} to ${state}`);
+  entry.state = state;
+  return entry;
+}
