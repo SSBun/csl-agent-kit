@@ -27,8 +27,9 @@ function bind(pi,host,start=wake,onStatus) {
   let current;
   function status(ctx,message) {
     if (ctx.hasUI) {
-      onStatus?.(message);
-      ctx.ui.setStatus('csl-memory',message);
+      const label = message ? `🧠 ${message}` : undefined;
+      onStatus?.(label);
+      ctx.ui.setStatus('csl-memory',label);
     }
   }
   function warn(ctx,error) {

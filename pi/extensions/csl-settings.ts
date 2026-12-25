@@ -25,10 +25,10 @@ function updateTaskModeStatus(ctx: ExtensionContext) {
 	try {
 		const state = resolveTaskMode(taskModeOptions(ctx));
 		text = state.mode === "solo"
-			? theme.fg("success", "⚡ SOLO")
-			: theme.fg("accent", "✋ CONFIRM");
+			? theme.fg("success", "⚡SOLO")
+			: theme.fg("accent", "✋ASK");
 	} catch {
-		text = theme.fg("accent", "✋ CONFIRM") + theme.fg("error", " · config error");
+		text = theme.fg("accent", "✋ASK") + theme.fg("error", " · config error");
 	}
 	ctx.ui.setStatus(TASK_MODE_STATUS, text);
 }

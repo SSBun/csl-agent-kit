@@ -294,18 +294,18 @@ test("native status follows effective source, refreshes lifecycle and preserves 
   const f = fixture();
   try {
     await f.handlers.get("session_start")({}, f.ctx);
-    checkMode(f, "✋ CONFIRM", "default");
+    checkMode(f, "✋ASK", "default");
     assert.equal(existsSync(f.path), false, "rendering must not create settings");
     await f.modeCommand.handler("project solo", f.ctx);
-    checkMode(f, "⚡ SOLO", "project");
+    checkMode(f, "⚡SOLO", "project");
     await f.modeCommand.handler("session confirm", f.ctx);
-    checkMode(f, "✋ CONFIRM", "session");
+    checkMode(f, "✋ASK", "session");
     f.statuses.set("csl-task-mode", "overwritten");
     await f.handlers.get("session_tree")({}, f.ctx);
-    checkMode(f, "✋ CONFIRM", "session");
+    checkMode(f, "✋ASK", "session");
     f.ctx.sessionManager.getSessionId = () => "new-session";
     await f.handlers.get("session_start")({}, f.ctx);
-    checkMode(f, "⚡ SOLO", "project");
+    checkMode(f, "⚡SOLO", "project");
     assert.equal(f.statuses.get("unrelated-status"), "keep me");
     await f.handlers.get("session_shutdown")({}, f.ctx);
     assert.equal(f.statuses.has("csl-task-mode"), false);
@@ -317,17 +317,17 @@ test("status fails closed on invalid config and recovers at agent boundaries", a
   const f = fixture({ task: { mode: "solo" } });
   try {
     await f.handlers.get("before_agent_start")({}, f.ctx);
-    checkMode(f, "⚡ SOLO", "global");
+    checkMode(f, "⚡SOLO", "global");
     writeFileSync(f.path, "{");
     await f.handlers.get("agent_end")({}, f.ctx);
-    assert.equal(f.statuses.get("csl-task-mode"), "✋ CONFIRM · config error");
+    assert.equal(f.statuses.get("csl-task-mode"), "✋ASK · config error");
     assert.equal(readFileSync(f.path, "utf8"), "{");
     writeFileSync(f.path, "{}");
     await f.handlers.get("before_agent_start")({}, f.ctx);
-    checkMode(f, "✋ CONFIRM", "default");
+    checkMode(f, "✋ASK", "default");
     f.choices.push(row(2), "project", "solo", undefined);
     await f.command.handler("", f.ctx);
-    checkMode(f, "⚡ SOLO", "project");
+    checkMode(f, "⚡SOLO", "project");
   } finally { f.cleanup(); }
 });
 

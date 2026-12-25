@@ -1,0 +1,83 @@
+{
+  "schema": "task/v2",
+  "id": "compact-memory-mode",
+  "title": "Memory 图标与确认模式底栏间距",
+  "version": 8,
+  "updatedAt": "2026-12-25T08:26:01.394Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T08:24:50.109Z",
+  "scope": "仅调整截图中两个底栏标签",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory 有图标，模式标签更紧凑"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-25T08:24:50.279Z",
+  "results": {
+    "t1": "Memory 图标同步点击标签，确认模式标签 5 列，SOLO 6 列。模拟命中首尾，分隔线不触发。"
+  },
+  "deliverables": [
+    {
+      "id": "out0",
+      "kind": "file",
+      "path": "pi/extensions/csl-settings.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out1",
+      "kind": "file",
+      "path": "bin/memory/formation/bridge.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out2",
+      "kind": "file",
+      "path": "tests/pi-settings.test.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "仅调整底栏显示及对应预期。",
+  "required": false,
+  "review": {
+    "reason": "局部可逆的纯显示文案调整。确认规则、模式读取及记忆队列均未变化，模拟验证计数和点击范围，无其他审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6",
+        "git": "912ea113dc73088a48891fe6c3adb729692cde7c68397344b2f2b50b96344119"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "0046c56b3b3b9592be3755fafe8191dafba3970d7999e53eaef8ded1d23140ca",
+        "git": "a5296b1456ad693c5655e4dd98e396d6508f7474240a22a1ae356a6519e27deb"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "7d4501d799b3cb74a091d5213aa40c448f844fd040dcb6714d8101f6b79221bb",
+        "git": "35fc4b565632914559fc214827cd685659f9dcbc82a5532cbf2c024c90204723"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0651623b52a4631f0f84592e0c62c31e8bf0527313f1ff943171b72f0e3ad1ed",
+    "snapshot": "snapshot:compact-memory-mode:0651623b52a4631f0f84592e0c62c31e8bf0527313f1ff943171b72f0e3ad1ed"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "宿主类型检查、语法和差异检查、底栏宽度和点击模拟通过，未运行单元测试。",
+    "at": "2026-12-25T08:26:01.128Z"
+  },
+  "completedAt": "2026-12-25T08:26:01.394Z"
+}

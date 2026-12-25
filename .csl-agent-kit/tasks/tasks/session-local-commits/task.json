@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "session-local-commits",
+  "title": "按本次会话归属拆分本地提交",
+  "version": 11,
+  "updatedAt": "2026-12-25T08:32:48.780Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T08:29:58.531Z",
+  "scope": "仅本会话可归属变更，排除其他工作并校验提交",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按关注点本地提交且无无关内容"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "audit",
+      "description": "核对变更、记录与敏感信息"
+    },
+    {
+      "id": "commit",
+      "description": "逐组验证提交并复查剩余差异"
+    }
+  ],
+  "startedAt": "2026-12-25T08:29:58.611Z",
+  "states": {
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:29:58.731Z",
+      "result": "会话13项任务与提案，22项删除匹配；GitHub 和 Memory 上下文另有归属。",
+      "finishedAt": "2026-12-25T08:30:47.245Z"
+    },
+    "commit": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:30:47.398Z",
+      "result": "逐组核对规则、Guard 替换、紧凑状态栏与标签。前三组提交树与暂存差异一致，最后一组原始差异仅含标签与预期，随组附本次操作记录。",
+      "finishedAt": "2026-12-25T08:32:48.161Z"
+    }
+  },
+  "results": {
+    "t1": "基线 32f69afb，前三组 1d4e72a6、9e5b8447、c202bb4c 已逐字节比对。末组 compact-memory-mode 范围已核，提交后另行复查。保留 github-feature-backlog、memory-full-context。"
+  },
+  "childVersions": {},
+  "summary": "本地按四个关注点拆分。初始无暂存。末组同时收录本次提交清单记录；最终哈希与状态通过会话回报。",
+  "required": false,
+  "review": {
+    "reason": "已授权本地提交，未改实现。精确路径和内容校验，初始暂存为空，无发布或历史改写。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "5a36b553e9e5c33615a333d2778f4cbc5bf78e0b4cd56c8333475768ac1c7974",
+    "snapshot": "snapshot:session-local-commits:5a36b553e9e5c33615a333d2778f4cbc5bf78e0b4cd56c8333475768ac1c7974"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "对照任务清单、初始文件摘要和已核对的分组。混合文件按内容拆分，最后一组只含标签改动、对应测试和记录。",
+    "at": "2026-12-25T08:32:48.662Z"
+  },
+  "completedAt": "2026-12-25T08:32:48.780Z"
+}
