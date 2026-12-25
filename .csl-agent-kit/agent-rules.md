@@ -1,1 +1,2 @@
 - Write all built-in Skills in English, including SKILL.md, instructions, and bundled documentation.
+- Use deterministic code first for every operation. Call an LLM only for the parts that deterministic logic cannot reliably handle. Never use an LLM as a shortcut for implementing known rules. This keeps results consistent and reduces latency and resource use.
