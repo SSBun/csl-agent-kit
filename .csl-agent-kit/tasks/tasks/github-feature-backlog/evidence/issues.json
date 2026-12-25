@@ -1,0 +1,157 @@
+{
+  "repository": "SSBun/csl-agent-kit",
+  "revision": "5d353ee99d34757ff7012d93757a324b69fc51f2",
+  "existingIssues": 0,
+  "openPullRequests": 0,
+  "proposals": {
+    "subagent": 4,
+    "task-system-v2": 2,
+    "layered-memory-system": 1,
+    "guard-ui-design": 1,
+    "guard-execution-system": 1,
+    "evals-system": 1
+  },
+  "tasks": {
+    "completed": 151,
+    "blocked": 2,
+    "historical": 777
+  },
+  "method": "扫描提案正文、任务记录及迁移原文，结合本次会话和实际入口核对候选项。未逐项运行历史验收。",
+  "excluded": [
+    "两个当前受阻任务为审查受阻，未据此判断缺少实现。",
+    "已实现的 Reviewer 项目读取、移除逐次确认和主代理责任不重复建单。",
+    "缺少当前证据、已撤回或与本项目无关的历史计划不发布。"
+  ],
+  "issues": [
+    {
+      "title": "让主代理在运行中授予、查询和撤销单个工具",
+      "body": "## 背景\n\nAgent 的 host_call 按启动时的 request.tools 检查。现有 csl_subagent_revoke 针对 Worker 整个运行，无法用于单个工具。\n\n## 验收条件\n\n- [ ] 按 runId 查询实际可用工具、授权来源及限制。\n- [ ] 主代理可在不重启子代理的情况下增减一项工具，撤销后下一次调用被拒绝。\n- [ ] 校验父会话、角色上限、用户已有授权与宿主策略。Reviewer 不得扩权。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-delegation.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/1",
+      "number": 1,
+      "state": "open"
+    },
+    {
+      "title": "允许子代理向主代理申请缺少的工具",
+      "body": "## 背景\n\n当前通道能处理提问、文件摘录和草稿编辑申请。缺少某个工具时，子代理还需要主代理代办或重新派发。\n\n## 验收条件\n\n- [ ] 支持提交工具名、必要范围和用途，并把审批结果返回原运行。\n- [ ] 用户已授权的内部调度由主代理处理。角色禁止的请求直接拒绝，Reviewer 不暴露申请入口。\n- [ ] 验证批准、拒绝、过期、取消、重复回复以及恢复后不重放。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-parent.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/2",
+      "number": 2,
+      "state": "open"
+    },
+    {
+      "title": "为 Worker 提供默认可用的隔离 Bash 执行环境",
+      "body": "## 背景\n\nWorker 通过私有草稿编辑代码。直接授予宿主 Bash 会绕过草稿约束，无法保证命令读到最新草稿。\n\n## 验收条件\n\n- [ ] 在隔离环境中读取已授权基线与最新草稿，支持已获授权的构建和检查。\n- [ ] 限制真实工作区、外部目录、宿主凭据和网络访问。隔离不可用时禁止回退到宿主 Shell。\n- [ ] 仅将许可范围内的变更交给 Candidate 流程。覆盖越界、并发、取消和清理。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-worker.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/3",
+      "number": 3,
+      "state": "open"
+    },
+    {
+      "title": "评估 Explorer 默认只读项目及显式范围收窄策略",
+      "body": "## 设计讨论\n\nExplorer 目前要求提供 files 或 directories。调查未知调用链时，派发方往往无法事先列全依赖。\n\n## 验收条件\n\n- [ ] 明确何时可以把已授权的整个项目作为默认范围，保留调用方显式指定的窄范围。\n- [ ] 覆盖跨目录检索、符号链接、项目外路径及受限文件拒绝。\n- [ ] 不增加任意 Shell、写入或递归委派权限。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-registry.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/4",
+      "number": 4,
+      "state": "open"
+    },
+    {
+      "title": "区分角色默认授予的工具与允许申请的工具",
+      "body": "## 设计讨论\n\n现有 exposure、角色定义和单次排除项可限制工具。需要明确工具具备申请资格与每次启动自动获得权限之间的区别。\n\n## 验收条件\n\n- [ ] 基于现有配置定义默认集、可申请集和禁止集，并明确旧配置默认行为。\n- [ ] 对外展示解析后的权限。默认集不越过宿主策略、角色限制或用户授权。\n- [ ] 验证单次排除、无效配置和 Reviewer 固定只读边界。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-exposure.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/5",
+      "number": 5,
+      "state": "open"
+    },
+    {
+      "title": "为动态工具授权定义有效期和失效条件",
+      "body": "## 设计讨论\n\n新增动态授权后，需要明确单次调用、一次运行和后续会话的有效期，避免批准被错误复用。\n\n## 验收条件\n\n- [ ] 默认限当前运行，单次授权在并发下最多消费一次。\n- [ ] 明确会话级授权的适用范围及主动撤销方式。父会话变化、关闭、超时和恢复不得意外扩大授权。\n- [ ] 记录必要的授权变更元数据，不保留敏感调用参数。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/subagent-runtime.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/6",
+      "number": 6,
+      "state": "open"
+    },
+    {
+      "title": "在子代理详情中展示实际权限和待处理申请",
+      "body": "## 背景\n\n现有详情可显示请求状态和消息。运行时还需要看清当前已授予什么、哪些权限已经失效。\n\n## 验收条件\n\n- [ ] 区分有效授权、待处理申请和已撤销权限，显示范围、来源及到期条件。\n- [ ] 授权状态改变后更新详情。只读角色不显示不可用的授权操作。\n- [ ] 覆盖窄终端和脱敏，避免显示凭据或完整命令参数。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/lib/run-detail.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/7",
+      "number": 7,
+      "state": "open"
+    },
+    {
+      "title": "按需加载子代理工具定义和委派流程",
+      "body": "## 设计讨论\n\n扩展注册了多种子代理工具。先测量无委派任务实际发给模型的工具定义及操作说明开销，再决定按阶段加载的范围。\n\n## 验收条件\n\n- [ ] 建立普通问答、派发、等待、Candidate 处理和恢复的上下文基线。\n- [ ] 保留发现入口，按实际需要载入详细参数或流程，验证恢复后所需工具仍可用。\n- [ ] 对比前后 token 成本和任务完成情况，保留现有单文件全局 Contract 及授权边界。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/pi/extensions/csl-subagent.ts)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/8",
+      "number": 8,
+      "state": "open"
+    },
+    {
+      "title": "修正 Reviewer 评测对逐文件审批的过期假设",
+      "body": "## 背景\n\n当前脚本调用 request_access 并断言 waiting_for_reply。Reviewer 现在按项目只读，工具列表中已没有该入口。\n\n## 验收条件\n\n- [ ] 任务和候选审查均直接读取相关项目文件，无需等待审批。\n- [ ] 断言无 Shell、编辑、写入或权限请求工具。拒绝场景使用真正越界或受限的路径。\n- [ ] 保留材料预载、候选覆盖和证据失效检查，同步评测说明。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/evals/reviewer/access.mjs)",
+      "labels": [
+        "bug"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/9",
+      "number": 9,
+      "state": "open"
+    },
+    {
+      "title": "统一评测运行输出目录和保留策略",
+      "body": "## 背景\n\n现有忽略规则区分原始输出和正式证据，历史评分器仍依赖原路径。新评测需要一致的输出约定和复算说明。\n\n## 验收条件\n\n- [ ] 新运行按约定保存原始数据、日志和临时文件，分开保存可提交的脱敏摘要、评分、输入及版本清单。\n- [ ] 标明复算依赖、缺失数据的处理和隐私检查。禁止自动删除旧证据。\n- [ ] 验证新运行不污染 Git 状态，显式引用的验收样本可追踪。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/evals/README.md)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/10",
+      "number": 10,
+      "state": "open"
+    },
+    {
+      "title": "降低三个内置 Skill 的初始上下文开销",
+      "body": "## 背景\n\n当前静态检查估算 agent-hooks 为 1486、agent-migration 为 1829、task-execute 为 1913 tokens，均超过 1000 的预算。\n\n## 验收条件\n\n- [ ] 将低频细节迁至按需引用，入口保留路由、授权边界和关键完成条件。\n- [ ] 分别运行 node evals/scripts/evals.js check 检查三个包，消除超限警告或记录有证据的例外。\n- [ ] 不靠调高预算解决问题，核对引用可达性和触发场景。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/evals/scripts/check-skills.js)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/11",
+      "number": 11,
+      "state": "open"
+    },
+    {
+      "title": "更新 Agent 委派调用的确认与权限说明",
+      "body": "## 背景\n\n使用指南仍称部分委派调用要逐次确认。当前 host_call 在授权和会话检查后交给宿主，不再提供这层逐次弹窗。\n\n## 验收条件\n\n- [ ] 按当前 pi/lib/subagent-delegation.ts 和 subagent-exposure.ts 解释工具资格、运行授权和宿主检查。\n- [ ] 移除失效的预授权示例，给出 Bash、MCP 和撤销后的行为示例。\n- [ ] 确认文档没有把取消桥接层弹窗解释为允许绕过宿主权限。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/docs/guide.md)",
+      "labels": [
+        "documentation"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/12",
+      "number": 12,
+      "state": "open"
+    },
+    {
+      "title": "为实测评测结果建立校准和 CI 准入流程",
+      "body": "## 设计讨论\n\nEvals 提案 E7 要求校准后接入门禁。现有 CI 使用离线样本检查 preview 判定，不能据此确认真实候选已满足质量门槛。\n\n## 验收条件\n\n- [ ] 选择一个已有的稳定套件，记录人工校准、样本版本、误报处理和启用门槛。\n- [ ] 明确区分合成对照和实测记录。缺少配对样本或证据时不能报告实测通过。\n- [ ] 保留人工复核与回退路径，默认不在 CI 发起付费模型请求。\n\n[相关实现或文档](https://github.com/SSBun/csl-agent-kit/blob/5d353ee99d34757ff7012d93757a324b69fc51f2/.github/workflows/validate.yml)",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/SSBun/csl-agent-kit/issues/13",
+      "number": 13,
+      "state": "open"
+    }
+  ]
+}
