@@ -30,7 +30,7 @@ function code(e) { return /^[A-Z][A-Z_0-9]{1,64}$/.test(e?.code) ? e.code : 'FOR
 async function processOne({db,p,epoch,owner,host,signal,extractor=extract,reviewer=extract}) {
   const lock = fn=>owned(db,epoch,owner,fn);
   const job = lock(()=>{
-    const next = db.prepare("SELECT * FROM jobs WHERE state='pending' ORDER BY rowid LIMIT 1").get();
+    const next = db.prepare("SELECT * FROM jobs WHERE state='pending' ORDER BY created,rowid LIMIT 1").get();
     if (!next || next.due>Date.now()) return null;
     db.prepare("UPDATE jobs SET state='running',attempts=attempts+1 WHERE id=?").run(next.id);
     return next;
@@ -66,12 +66,14 @@ async function processOne({db,p,epoch,owner,host,signal,extractor=extract,review
       lock(()=>db.prepare('UPDATE jobs SET model=? WHERE id=?').run(name,job.id));
       job.model=name;
       const deadline = AbortSignal.any([signal,AbortSignal.timeout(300000)]);
-      const {output,changes} = await new Promise((resolve,reject)=>{
+      const {output,changes,parts} = await new Promise((resolve,reject)=>{
         const timeout=()=>reject(Object.assign(Error('Extraction stopped'),{code:'EXTRACTION_STOPPED'}));
         deadline.addEventListener('abort',timeout,{once:true});
         const config = {p,host,model,signal:deadline,onPhase:trace.mark};
         Promise.resolve().then(async ()=>{
-          const draft = await extractor({...config,entries});
+          const split=Symbol('split');
+          const draft = await extractor({...config,entries,onSplit:parts=>({[split]:parts})});
+          if (draft?.[split]) return {parts:draft[split]};
           deadline.throwIfAborted();
           trace.mark('candidates',{count:Array.isArray(draft?.candidates)?draft.candidates.length:null});
           const initial = proposals(p,job,entries,draft,trace);
@@ -86,6 +88,13 @@ async function processOne({db,p,epoch,owner,host,signal,extractor=extract,review
           trace.mark('recheck',{count:reviews.length});
           deadline.throwIfAborted();
           lock(()=>checkWorkspace(p));
+          for (const review of reviews) {
+            const item=draft.candidates[review.index];
+            const source=entries.find(e=>e.id===item.entry);
+            const start=source.text.indexOf(item.quote);
+            review.evidence={role:source.role,partial:!!source.partial,
+              context:source.text.slice(Math.max(0,start-256),start+item.quote.length+256)};
+          }
           const response = await reviewer({...config,reviews});
           deadline.throwIfAborted();
           const {output,skipped} = recheck.reconcile(draft,reviews,response);
@@ -100,6 +109,19 @@ async function processOne({db,p,epoch,owner,host,signal,extractor=extract,review
         }).then(resolve,reject).finally(()=>deadline.removeEventListener('abort',timeout));
       });
       deadline.throwIfAborted();
+      if (parts) {
+        // Atomically hand off the complete payload. Each window gets independent
+        // retry, timeout and receipt handling, including after a worker restart.
+        lock(()=>{
+          checkWorkspace(p);
+          if (parts.length<2) fail('CONTEXT_BUDGET','Unable to divide input');
+          const insert=db.prepare("INSERT INTO jobs(id,session,payload,state,created,model) VALUES(?,?,?,'pending',?,?)");
+          for (const part of parts) insert.run(hash([job.session,part]),job.session,JSON.stringify(part),job.created,name);
+          db.prepare("UPDATE jobs SET state='completed',payload=NULL,reason=? WHERE id=?").run(`Split into ${parts.length} context windows`,job.id);
+        });
+        saveTrace('completed');
+        return true;
+      }
       lock(()=>{
         checkWorkspace(p);
         trace.clear();
@@ -130,7 +152,7 @@ async function processOne({db,p,epoch,owner,host,signal,extractor=extract,review
       saveTrace('interrupted','INTERRUPTED');
       throw e;
     }
-    const retry = job.attempts < 2 && !['REVISION_CONFLICT','PROJECT_MISMATCH','MODEL_CHANGED','EVIDENCE_MISMATCH'].includes(e.code);
+    const retry = job.attempts < 2 && !['CONTEXT_BUDGET','REVISION_CONFLICT','PROJECT_MISMATCH','MODEL_CHANGED','EVIDENCE_MISMATCH'].includes(e.code);
     lock(()=>{
       db.prepare('UPDATE jobs SET state=?,error=?,due=? WHERE id=?').run(retry?'pending':'failed',code(e),Date.now()+1000*4**job.attempts,job.id);
     });

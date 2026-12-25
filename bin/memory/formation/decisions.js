@@ -1,4 +1,5 @@
 'use strict';
+const {digest} = require('./context');
 const {runMemory} = require('../core.js');
 const {sensitive} = require('../knowledge.js');
 const {project,hash,fail,active,atomic} = require('./queue.js');
@@ -41,7 +42,7 @@ function proposals(p, job, entries, output, trace) {
     check('event');
     if (!['completion','decision','failure','preference','correction'].includes(item.event)) fail('INVALID_RESPONSE','Unknown event');
     const scope = item.scope==='user'?{kind:'user'}:{kind:'project',projectId:p.projectId};
-    const source = {type:'session',uri:`pi:${job.session}/${entry.id}`,digest:hash(entry),excerpt:item.quote};
+    const source = {type:'session',uri:`pi:${job.session}/${entry.id}`,digest:digest(entry),excerpt:item.quote};
     check('supporting_list');
     const supporting=item.supporting===undefined?[]:item.supporting;
     if (!Array.isArray(supporting) || supporting.length>9) fail('INVALID_RESPONSE','Expected at most nine additional citations');
@@ -57,7 +58,7 @@ function proposals(p, job, entries, output, trace) {
         fail('EVIDENCE_MISMATCH','Invalid supporting evidence');
       }
       const uri=`pi:${job.session}/${cited.id}`;
-      if (!sources.some(s=>s.uri===uri && s.excerpt===ref.quote)) sources.push({type:'session',uri,digest:hash(cited),excerpt:ref.quote});
+      if (!sources.some(s=>s.uri===uri && s.excerpt===ref.quote)) sources.push({type:'session',uri,digest:digest(cited),excerpt:ref.quote});
     }
     check('duration');
     if (item.duration!=='durable' || item.assessment?.durable!==true || item.assessment?.transient===true) {
@@ -102,7 +103,7 @@ function proposals(p, job, entries, output, trace) {
         write.input.relationships=links;
       }
       if (scope.kind==='user') proposal.event=item.event;
-      state = automatic(proposal) ? 'ready' : 'waiting';
+      state = !entries.some(e=>e.partial) && automatic(proposal) ? 'ready' : 'waiting';
     } else if (verdict.action==='conflict') state='conflict';
     check('graph');
     if (process.env.CSL_TEMPORAL_FORMATION==='1') state=require('../../experimental/auto-facts').prepare(p,item,proposal,state);

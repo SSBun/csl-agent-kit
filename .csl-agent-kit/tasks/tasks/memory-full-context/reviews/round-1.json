@@ -1,0 +1,216 @@
+{
+  "taskId": "memory-full-context",
+  "snapshot": "snapshot:memory-full-context:d2e648060695f2f672dada0d999c8e81a548426d9a1ae3db361785c523f9833d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d2e648060695f2f672dada0d999c8e81a548426d9a1ae3db361785c523f9833d",
+  "files": [
+    "bin/memory/formation/agent.js",
+    "bin/memory/formation/context.js",
+    "bin/memory/formation/decisions.js",
+    "bin/memory/formation/queue.js",
+    "bin/memory/formation/recheck.js",
+    "bin/memory/formation/worker.js",
+    "evals/memory/isolated-agent.js",
+    "package-lock.json",
+    "package.json"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "按模型可用输入预算优先处理完整轮次，只有整轮无法容纳时才连续分段。",
+        "location": "bin/memory/formation/context.js:15；bin/memory/formation/agent.js:98-100；bin/memory/formation/decisions.js:106",
+        "trigger": "P2：使用 contextWindow 为 128000 的已知分词模型，提交序列化后约 40000 token 的完整单轮内容。即使扣除代码预留的 24576 token、系统提示和 1024 token 开销后仍能整轮容纳，Math.min(32768, ...) 仍把输入预算截断为 32768，extract 因而进入 windows 分段路径。",
+        "impact": "本可完整读取的长回应被拆成缺少前后文的窗口；所有条目被标为 partial，原本可自动保存的合格新记忆也会变成 waiting。该行为直接违背模型可用预算下的整轮优先，并增加推理请求和人工确认。",
+        "fix": "移除固定的 32768 输入上限，依据实际模型上下文容量扣除输出预留、系统提示和必要请求开销计算预算；如确需独立的业务上限，应先明确其授权依据和与整轮优先要求的关系。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "后台长回应全文优先，采集阶段不因旧的固定消息大小限制丢失正文。",
+        "location": "bin/memory/formation/queue.js:71-77,86-144；bin/memory/formation/bridge.js:100-114",
+        "observed": "实际入口为 agent_settled，正常结束后调用 capture。visible 拼接全部可见 text 块，capture 已移除 64000 字节拒绝和按字节拆批逻辑，将整个增量保存为一个 payload；seen、jobs 和 cursor 在 BEGIN IMMEDIATE 事务内共同提交。中止轮次、敏感内容和明确不保留内容仍有排除路径。未发现本次修改引入的普通长正文截断；模型侧整轮利用仍受本报告固定预算上限问题影响。"
+      },
+      {
+        "requirement": "优先保留完整轮次，超预算时连续分段并保持正文与来源身份。",
+        "location": "bin/memory/formation/context.js:20-60；bin/memory/formation/queue.js:137-139；bin/memory/formation/decisions.js:45,61",
+        "observed": "windows 先累积到 turnEnd，只有整轮不符合 fits 才逐条切片；切片使用连续 start/end，并避免在高代理项后切断。originalDigest 和 offset 随分片保留，引用通过 digest 使用原消息身份。正文在算法上按顺序覆盖，但 fits 使用的固定 32768 上限会造成不必要的分段，见 TR-1。"
+      },
+      {
+        "requirement": "同一批跨窗存在后续撤回时，前窗候选不得未经确认自动写入。",
+        "location": "bin/memory/formation/context.js:29-31,40；bin/memory/formation/decisions.js:106,122-125,141-155；bin/memory/formation/worker.js:112-141；bin/memory/graph.js:68-192；bin/experimental/auto-facts.js:22-144",
+        "observed": "对前窗提出结论、后窗撤回该结论的反例，所有拆分窗口的条目均为 partial，proposals 因而把带 write 的候选置为 waiting。图关系和实验时间关系 prepare 路径只保留原状态或降为 waiting，不会将其提升为 ready；reviewedChange 也只附加 review 并重算 ID。worker 仅选择 ready 应用，apply 对 waiting 抛出 APPROVAL_REQUIRED。因此即使前窗模型和复核模型均选择保留，后台也不会直接写入。该防护通过要求人工确认成立，并未实现跨窗口自动合并撤回语义。"
+      },
+      {
+        "requirement": "确认、撤销服务授权及并发工作者不能绕过写入边界。",
+        "location": "bin/memory/formation/queue.js:17-26,54-69；bin/memory/formation/control.js:46-53；bin/memory/formation/worker.js:11-27,125-141,174-177；bin/memory/formation/decisions.js:122-155",
+        "observed": "追踪 A 为后台工作者、B 为另一进程禁用服务：A 可在模型提取、检索和复核 await 期间被 B 抢先完成禁用；B 更新 epoch 后，A 下一次 owned 事务中的 active 检查失败，不能 stage 或 apply。若 A 已进入应用事务，BEGIN IMMEDIATE 使 B 等待，顺序为 A 的既有授权写入提交后 B 才禁用，不存在同一 JS 线程同步步骤任意交错。两个工作者通过 owner 和事务串行化认领；waiting 只有显式 decide 才进入 approved。"
+      },
+      {
+        "requirement": "异常隔离、重试和崩溃恢复保留分窗任务及写入约束。",
+        "location": "bin/memory/formation/worker.js:11-19,68-120,125-159,190-197；bin/memory/formation/decisions.js:115-138；bin/memory/core.js:106-135,498-515",
+        "observed": "父任务完成与全部子窗口入队在同一个 owned 事务中，避免只交付部分窗口；每个子任务独立记录 attempts、due 和 error。失败经过有限重试后进入 failed，后续任务可继续处理。stage 清除 payload 后恢复复用已保存提案，Core 使用 formation-提案ID 的幂等请求记录处理写入提交后队列回执丢失。恢复路径未将 waiting 提升为 ready。异常隔离不意味着重试等待期间其他窗口立即执行：最早任务未到 due 时 processOne 会暂时返回。"
+      },
+      {
+        "requirement": "观点归属、历史输入隔离和证据引用约束。",
+        "location": "bin/memory/formation/agent.js:28-32,39-71,104-120；bin/memory/formation/recheck.js:18,91-121；bin/memory/formation/worker.js:91-106；bin/memory/formation/decisions.js:25-61",
+        "observed": "提取和复核提示均明确区分用户主张、外部材料和未经验证的助手断言。提取会话仅配置 memory_list、memory_read，复核会话无工具，并检查实际工具集合及无持久会话。提案代码验证引用为可见正文子串，并要求偏好来自用户。反证边界是语义归属主要依赖模型遵循提示；复核仅得到引用附近上下各 256 字符及原始 supporting 引用，不具有完整对话语义的确定性校验。本次没有据此推断必然误归属缺陷。"
+      },
+      {
+        "requirement": "完整检查所列快照文件及新增依赖的一致性。",
+        "location": "review.files 中全部九个文件；package.json:88-90；package-lock.json:12-14,2069-2073；evals/memory/isolated-agent.js:81-97",
+        "observed": "已从头按续页读完七个 JS 文件、package.json 和 package-lock.json；本地锁文件实际读至 3602 行。已检查相关 Git diff，并通过目录、路径和文本搜索追踪 bridge、control、graph、graph-contract、实验关系处理和 Core 依赖。清单与锁文件均声明 gpt-tokenizer 4.1.2，本地依赖 exports 支持所用 encoding 子路径。新增评估代码包含正文重组、分片预算及 digest 断言，但本次没有执行。context.js 当前为未跟踪文件，已作为提供的快照内容实际读取。"
+      }
+    ],
+    "risks": [
+      "memory-full-context 的观点归属实际模型表现没有运行证据；静态代码能确认提示与引用校验，不能确认模型对长距离否定、引用和最终决定的识别率。按本次授权，运行验证未进行。",
+      "用户提及历史 TR-1，但 review.ledger.entries 为空，未提供该历史条目的完整 requirement、trigger 和 fix，无法核对其全部原始关闭条件；本次仅确认所明确指出的“同批跨窗未经确认自动写入”路径已有 waiting/approved 防护。新缺陷编号按宿主提供的 nextFinding=1 分配，需主会话在合并历史台账时处理引用歧义。",
+      "快照身份由宿主核验；本次工具只能检查工作区文件及逐文件 Git 状态或差异，未独立重算所提供的整体 fingerprint。未将锁文件行数描述与本地行数的差异直接判为快照漂移。"
+    ],
+    "previous": [],
+    "authorEvidence": "作者经用户转述提供：七个 JS 文件的 node --check、git diff --check 和 npm ls 均通过。未提供可核对版本的原始命令输出，本次未重跑；这些检查支持语法、差异空白和依赖安装状态，不证明跨窗确认防护或模型可用预算行为。评估文件中的断言作为代码阅读证据，未视为已经通过的运行结果。",
+    "limits": "实际模式为一次只读静态审查，范围为指定 memory-full-context 快照及其必要调用依赖；未修改文件或任务状态，未运行测试或线上实测。已完整读取 review.files 的全部文件；相关依赖按决定性路径读取。原始需求仅有本次用户提供的范围摘要，历史 TR-1 原文和作者检查日志均未提供。已确认一个有可行触发条件和可观察结果的预算缺陷；其余结论限于上述静态代码覆盖，不构成完成授权。"
+  },
+  "runId": "fcd0bad0-ec4f-45b8-b2a2-5ed0c311c845",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "sha256": "a544921851ac6c85637eac510c10d700732e58bd2c2c7554a4e330d68a2b8f73"
+    },
+    {
+      "file": "bin/memory/core.js",
+      "sha256": "7a5ef274735357e3bca5aad3a7e0d0f0845155a8093a1361dd35a6e50fdfd7c4"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "44c839e88c67c5d7294d8ae0a3f733efb374cacf5e60031b3fc60cd0b3385111"
+    },
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/index-outbox.sql",
+      "sha256": "cbef97a441b8020beb98cc0368a0b54c75a8386e6ee7d5814b5b478caaea7aae"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/local.js",
+      "sha256": "a704cebe81e8c142ad65ed1a34083e64322d78a5aac2f0a0c39793e5d0f4a0ab"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "d3d22ed2b8241448504a1044b1ce2d8656a911cc8314f7801a3a024ac4ffa00c"
+    },
+    {
+      "file": "bin/memory/update-links.js",
+      "sha256": "c0d174308c732562b9714ca4bddd8b8f78c4796c180f3dd9a12b7124bacb86c7"
+    },
+    {
+      "file": "bin/experimental/auto-facts.js",
+      "sha256": "43c71c6cc243310907b81977fc800254368e504265e8072781babfe4c74d2257"
+    },
+    {
+      "file": "node_modules/gpt-tokenizer/package.json",
+      "sha256": "68076da914ce7d06845d8cdaee3a4d519b048d1540fb6191a2eb8ce2db52667f"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 按模型可用输入预算优先处理完整轮次，只有整轮无法容纳时才连续分段。 at bin/memory/formation/context.js:15；bin/memory/formation/agent.js:98-100；bin/memory/formation/decisions.js:106. P2：使用 contextWindow 为 128000 的已知分词模型，提交序列化后约 40000 token 的完整单轮内容。即使扣除代码预留的 24576 token、系统提示和 1024 token 开销后仍能整轮容纳，Math.min(32768, ...) 仍把输入预算截断为 32768，extract 因而进入 windows 分段路径。 → 本可完整读取的长回应被拆成缺少前后文的窗口；所有条目被标为 partial，原本可自动保存的合格新记忆也会变成 waiting。该行为直接违背模型可用预算下的整轮优先，并增加推理请求和人工确认。. 移除固定的 32768 输入上限，依据实际模型上下文容量扣除输出预留、系统提示和必要请求开销计算预算；如确需独立的业务上限，应先明确其授权依据和与整轮优先要求的关系。"
+  ],
+  "risks": [
+    "memory-full-context 的观点归属实际模型表现没有运行证据；静态代码能确认提示与引用校验，不能确认模型对长距离否定、引用和最终决定的识别率。按本次授权，运行验证未进行。",
+    "用户提及历史 TR-1，但 review.ledger.entries 为空，未提供该历史条目的完整 requirement、trigger 和 fix，无法核对其全部原始关闭条件；本次仅确认所明确指出的“同批跨窗未经确认自动写入”路径已有 waiting/approved 防护。新缺陷编号按宿主提供的 nextFinding=1 分配，需主会话在合并历史台账时处理引用歧义。",
+    "快照身份由宿主核验；本次工具只能检查工作区文件及逐文件 Git 状态或差异，未独立重算所提供的整体 fingerprint。未将锁文件行数描述与本地行数的差异直接判为快照漂移。"
+  ],
+  "previous": [],
+  "checks": "后台长回应全文优先，采集阶段不因旧的固定消息大小限制丢失正文。 (bin/memory/formation/queue.js:71-77,86-144；bin/memory/formation/bridge.js:100-114): 实际入口为 agent_settled，正常结束后调用 capture。visible 拼接全部可见 text 块，capture 已移除 64000 字节拒绝和按字节拆批逻辑，将整个增量保存为一个 payload；seen、jobs 和 cursor 在 BEGIN IMMEDIATE 事务内共同提交。中止轮次、敏感内容和明确不保留内容仍有排除路径。未发现本次修改引入的普通长正文截断；模型侧整轮利用仍受本报告固定预算上限问题影响。\n优先保留完整轮次，超预算时连续分段并保持正文与来源身份。 (bin/memory/formation/context.js:20-60；bin/memory/formation/queue.js:137-139；bin/memory/formation/decisions.js:45,61): windows 先累积到 turnEnd，只有整轮不符合 fits 才逐条切片；切片使用连续 start/end，并避免在高代理项后切断。originalDigest 和 offset 随分片保留，引用通过 digest 使用原消息身份。正文在算法上按顺序覆盖，但 fits 使用的固定 32768 上限会造成不必要的分段，见 TR-1。\n同一批跨窗存在后续撤回时，前窗候选不得未经确认自动写入。 (bin/memory/formation/context.js:29-31,40；bin/memory/formation/decisions.js:106,122-125,141-155；bin/memory/formation/worker.js:112-141；bin/memory/graph.js:68-192；bin/experimental/auto-facts.js:22-144): 对前窗提出结论、后窗撤回该结论的反例，所有拆分窗口的条目均为 partial，proposals 因而把带 write 的候选置为 waiting。图关系和实验时间关系 prepare 路径只保留原状态或降为 waiting，不会将其提升为 ready；reviewedChange 也只附加 review 并重算 ID。worker 仅选择 ready 应用，apply 对 waiting 抛出 APPROVAL_REQUIRED。因此即使前窗模型和复核模型均选择保留，后台也不会直接写入。该防护通过要求人工确认成立，并未实现跨窗口自动合并撤回语义。\n确认、撤销服务授权及并发工作者不能绕过写入边界。 (bin/memory/formation/queue.js:17-26,54-69；bin/memory/formation/control.js:46-53；bin/memory/formation/worker.js:11-27,125-141,174-177；bin/memory/formation/decisions.js:122-155): 追踪 A 为后台工作者、B 为另一进程禁用服务：A 可在模型提取、检索和复核 await 期间被 B 抢先完成禁用；B 更新 epoch 后，A 下一次 owned 事务中的 active 检查失败，不能 stage 或 apply。若 A 已进入应用事务，BEGIN IMMEDIATE 使 B 等待，顺序为 A 的既有授权写入提交后 B 才禁用，不存在同一 JS 线程同步步骤任意交错。两个工作者通过 owner 和事务串行化认领；waiting 只有显式 decide 才进入 approved。\n异常隔离、重试和崩溃恢复保留分窗任务及写入约束。 (bin/memory/formation/worker.js:11-19,68-120,125-159,190-197；bin/memory/formation/decisions.js:115-138；bin/memory/core.js:106-135,498-515): 父任务完成与全部子窗口入队在同一个 owned 事务中，避免只交付部分窗口；每个子任务独立记录 attempts、due 和 error。失败经过有限重试后进入 failed，后续任务可继续处理。stage 清除 payload 后恢复复用已保存提案，Core 使用 formation-提案ID 的幂等请求记录处理写入提交后队列回执丢失。恢复路径未将 waiting 提升为 ready。异常隔离不意味着重试等待期间其他窗口立即执行：最早任务未到 due 时 processOne 会暂时返回。\n观点归属、历史输入隔离和证据引用约束。 (bin/memory/formation/agent.js:28-32,39-71,104-120；bin/memory/formation/recheck.js:18,91-121；bin/memory/formation/worker.js:91-106；bin/memory/formation/decisions.js:25-61): 提取和复核提示均明确区分用户主张、外部材料和未经验证的助手断言。提取会话仅配置 memory_list、memory_read，复核会话无工具，并检查实际工具集合及无持久会话。提案代码验证引用为可见正文子串，并要求偏好来自用户。反证边界是语义归属主要依赖模型遵循提示；复核仅得到引用附近上下各 256 字符及原始 supporting 引用，不具有完整对话语义的确定性校验。本次没有据此推断必然误归属缺陷。\n完整检查所列快照文件及新增依赖的一致性。 (review.files 中全部九个文件；package.json:88-90；package-lock.json:12-14,2069-2073；evals/memory/isolated-agent.js:81-97): 已从头按续页读完七个 JS 文件、package.json 和 package-lock.json；本地锁文件实际读至 3602 行。已检查相关 Git diff，并通过目录、路径和文本搜索追踪 bridge、control、graph、graph-contract、实验关系处理和 Core 依赖。清单与锁文件均声明 gpt-tokenizer 4.1.2，本地依赖 exports 支持所用 encoding 子路径。新增评估代码包含正文重组、分片预算及 digest 断言，但本次没有执行。context.js 当前为未跟踪文件，已作为提供的快照内容实际读取。",
+  "authorEvidence": "作者经用户转述提供：七个 JS 文件的 node --check、git diff --check 和 npm ls 均通过。未提供可核对版本的原始命令输出，本次未重跑；这些检查支持语法、差异空白和依赖安装状态，不证明跨窗确认防护或模型可用预算行为。评估文件中的断言作为代码阅读证据，未视为已经通过的运行结果。",
+  "limits": "实际模式为一次只读静态审查，范围为指定 memory-full-context 快照及其必要调用依赖；未修改文件或任务状态，未运行测试或线上实测。已完整读取 review.files 的全部文件；相关依赖按决定性路径读取。原始需求仅有本次用户提供的范围摘要，历史 TR-1 原文和作者检查日志均未提供。已确认一个有可行触发条件和可观察结果的预算缺陷；其余结论限于上述静态代码覆盖，不构成完成授权。"
+}

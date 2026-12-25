@@ -90,7 +90,7 @@ function capture(db, epoch, stream, session, entries, skip=false) {
     if (!cursor) fail('CURSOR_MISSING','Initialize a branch before collecting events');
     const start = cursor.leaf ? entries.findIndex(e=>e.id===cursor.leaf) : -1;
     if (cursor.leaf && (start < 0 || anchor(entries[start])[1] !== cursor.digest)) fail('CURSOR_INVALID','Branch cursor missing or changed');
-    let batch = [], bytes = 0, count = 0;
+    const batch = [];
     function flush() {
       if (!batch.length) return;
       const id = hash([session,batch]);
@@ -98,7 +98,6 @@ function capture(db, epoch, stream, session, entries, skip=false) {
         .run(id,session,JSON.stringify(batch),Date.now());
       const stored = db.prepare('SELECT payload FROM jobs WHERE id=?').get(id);
       if (hash([session,JSON.parse(stored.payload)])!==id) fail('QUEUE_MISMATCH','Could not verify event bytes');
-      batch=[]; bytes=0; count++;
     }
     const delta = entries.slice(start+1);
     const aborted = new Set();
@@ -135,14 +134,13 @@ function capture(db, epoch, stream, session, entries, skip=false) {
           .run(hash([session,message.id]),session,Date.now());
         continue;
       }
-      const size = Buffer.byteLength(JSON.stringify(message));
-      if (size>64000) fail('EVENT_TOO_LARGE','An entry exceeds 64000 bytes. No part of this delta was queued');
-      if (bytes+size>64000) flush();
-      batch.push(message); bytes+=size;
+      // Keep the original message digest independent of transport metadata.
+      if (message.role==='assistant' && entry.message.stopReason==='stop') message.turnEnd=true;
+      batch.push(message);
     }
     flush();
     db.prepare('UPDATE cursors SET leaf=?,digest=? WHERE stream=?').run(...anchor(entries.at(-1)),stream);
-    return count;
+    return Number(batch.length>0);
   });
 }
 module.exports = {home,hash,project,open,atomic,state,active,fail,toggle,visible,baseline,capture};

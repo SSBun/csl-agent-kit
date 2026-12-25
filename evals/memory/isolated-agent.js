@@ -78,8 +78,23 @@ async function recovery(db,p,epoch,host,recorded) {
   assert.deepEqual(jobs.map(j=>JSON.parse(j.payload).map(e=>e.id)),[['first'],['second']]);
   const missing=db.prepare('SELECT stream FROM cursors WHERE leaf=?').get('second');
   assert.throws(()=>q.capture(db,epoch,missing.stream,session,history),{code:'CURSOR_INVALID'});
-  assert.throws(()=>q.capture(db,epoch,missing.stream,session,[...branch,entry('huge','user','x'.repeat(65000))]),{code:'EVENT_TOO_LARGE'});
-  assert.equal(db.prepare("SELECT count(*) n FROM seen WHERE entry='huge'").get().n,0);
+  const longText='长回应🙂'.repeat(10000)+'最终结论';
+  const extended=[...branch,entry('ask','user','Summarize this article'),entry('huge','assistant',longText),entry('later','assistant','Next turn')];
+  assert.equal(q.capture(db,epoch,missing.stream,session,extended),1);
+  assert.equal(q.capture(db,epoch,missing.stream,session,extended),0);
+  const queued=db.prepare('SELECT id,payload FROM jobs ORDER BY rowid DESC').get();
+  const messages=JSON.parse(queued.payload);
+  assert.equal(messages[1].text,longText);
+  const {windows,budget,digest}=require('../../bin/memory/formation/context');
+  const fits=budget({id:'fixture',contextWindow:64000},'prompt');
+  const parts=windows(messages,fits);
+  assert.ok(parts.every(entries=>fits({entries})));
+  assert.ok(parts.flat().every(e=>e.partial));
+  assert.deepEqual(parts.at(-1).map(e=>e.id),['later']);
+  const fragments=parts.flat().filter(e=>e.id==='huge');
+  assert.equal(fragments.map(e=>e.text).join(''),longText);
+  assert.ok(fragments.every(e=>e.partial && digest(e)===q.hash(q.visible(extended.at(-2))) && e.text.isWellFormed()));
+  db.prepare('DELETE FROM jobs WHERE id=?').run(queued.id);
   // Simulate a crash between the Core commit and its queue receipt.
   db.exec("UPDATE changes SET state='ready',result=NULL WHERE state='applied' AND json_extract(proposal,'$.scope.kind')='project'; UPDATE jobs SET state='running' WHERE state='completed'; UPDATE service SET heartbeat=0");
   const owner='restart';
