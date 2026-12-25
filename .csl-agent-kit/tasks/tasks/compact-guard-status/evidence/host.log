@@ -1,0 +1,44 @@
+Pi 1.10.0 宿主代码定位。应用层实测原生 FooterComponent 与 Container 在 110、48、36 列下五段可见，解除绑定恢复原文。模拟 fullscreen click 分别触发 Guard 和 Mem 回调。未人工点击实际终端。
+tui-alt-screen.js
+666:            const result = dispatchMouseEvent(box.component, {
+693:        return dispatchMouseEvent(target.component, retargetMouseEvent(event, target));
+740:                    const clickEvent = this.createMouseEvent("click", raw.button, raw.x, raw.y, {
+743:                    const clickResult = this.dispatchMouseToTarget(clickEvent, target);
+745:                        render = this.applyMouseDispatchResult(clickEvent, clickResult) || render;
+1145:                const clickEvent = this.createMouseEvent("click", event.button, event.x, event.y, {
+1148:                const overlay = this.dispatchMouseToOverlay(clickEvent);
+1149:                const result = overlay.result ?? (overlay.hit ? undefined : this.dispatchMouseToLayout(clickEvent));
+1151:                    const render = this.applyMouseDispatchResult(clickEvent, result);
+interactive-mode.js
+337:    footerContainer;
+505:        this.footer = new FooterComponent(this.session, this.footerDataProvider);
+506:        this.footer.setAutoCompactEnabled(this.session.autoCompactionEnabled);
+507:        this.footerContainer = new Container();
+508:        this.footerContainer.addChild(this.footer);
+787:            footer: this.footerContainer,
+801:            this.footerContainer,
+1731:        this.footer.setSession(this.session);
+1732:        this.footer.setAutoCompactEnabled(this.session.autoCompactionEnabled);
+2100:        this.footer.invalidate();
+2149:        this.footerContainer.clear();
+2153:            this.footerContainer.addChild(this.customFooter);
+2158:            this.footerContainer.addChild(this.footer);
+2932:        this.footer.invalidate();
+3004:                    this.footer.invalidate();
+3010:                this.footer.invalidate();
+3014:                this.footer.invalidate();
+3100:                    this.footer.invalidate();
+3213:                    this.footer.invalidate();
+3435:            this.footer.invalidate();
+3951:            this.footer.invalidate();
+3964:                this.footer.invalidate();
+4338:                    this.footer.setAutoCompactEnabled(enabled);
+4394:                        this.footer.invalidate();
+4405:                        this.footer.invalidate();
+4540:            this.footer.invalidate();
+4570:                this.footer.invalidate();
+4701:                    this.footer.invalidate();
+5365:            this.footer.invalidate();
+5407:            this.footer.invalidate();
+6237:        this.footer.dispose();
+footer.js

@@ -1,0 +1,184 @@
+{
+  "schema": "task/v2",
+  "id": "compact-guard-status",
+  "title": "紧凑英文工具状态与 Guard 短名称",
+  "version": 19,
+  "updatedAt": "2026-12-25T08:07:28.626Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T07:33:51.275Z",
+  "scope": "状态分隔、当前状态、短名称及窄屏显示，保留独立点击和调度",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "英文状态栏和活动计划行使用稳定短名，按终端宽度收缩"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "实现紧凑状态和短名称规则"
+    },
+    {
+      "id": "check",
+      "description": "验证宿主显示和技能"
+    }
+  ],
+  "startedAt": "2026-12-25T07:33:51.358Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-25T07:34:12.291Z",
+      "result": "盾牌英文状态和紧凑分隔，活动计划按宽度缩短，创建时保留标题或回退。",
+      "finishedAt": "2026-12-25T07:37:47.961Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-25T07:37:48.151Z",
+      "result": "Pi 1.10 panel、宿主类型检查、隔离组件模拟宽度12到100、重名和点击、Git链接及技能检查通过。",
+      "finishedAt": "2026-12-25T07:37:48.292Z"
+    }
+  },
+  "results": {
+    "t1": "原方案 P4 仅重名追加短 ID，TR-1 所述宽屏无冲突也显示 ID 不适用。补强后四位碰撞，实测单条 Poetry 无 ID，重名 #a1234 和 #b1234 分开。Pi 1.10 原生底栏三种宽度和面板、点击模拟、类型和技能门通过。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-25T07:34:50.692Z",
+      "kind": "decision",
+      "text": "复核 Pi 底栏适配、点击区域及短名去重与计划绑定的交互",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:05:00.078Z",
+      "kind": "review",
+      "text": "TR-1 源于复核说明歧义。原获批方案 P4 明确仅名称发生冲突时追加简短 Guard ID，单个计划不需要 ID。核对 guard-label.ts 与原方案一致，修正复核范围。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:07:24.073Z",
+      "kind": "review",
+      "text": "核对 P4 碰撞规则、实际宿主 Footer 版本和映射，以及点击模拟和清理。复审无阻断。",
+      "planRevision": 1
+    }
+  ],
+  "required": true,
+  "deliverables": [
+    {
+      "id": "out0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out1",
+      "kind": "file",
+      "path": "pi/lib/guard-label.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out2",
+      "kind": "file",
+      "path": "pi/lib/guard-status.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out3",
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "out4",
+      "kind": "file",
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "runId": "281c94b7-d2b6-48e0-85a5-d49fd2a411c7",
+      "snapshot": "snapshot:compact-guard-status:6c316a43f2e633a38cb9bc8241112fb00476de22232e823f73b18262caeadafc",
+      "outcome": "findings",
+      "archiveHash": "32d854c6d097c4202eccb2ddb086bd306a8720e0eb9ad1a8a252a25a7b6c224e"
+    },
+    {
+      "runId": "5c0b07da-5c8c-4409-8bd9-429723cee46e",
+      "snapshot": "snapshot:compact-guard-status:049984ae5c1d8c3925a39cdbe09d365a105851edf2e329efd1fed8c76e928e25",
+      "outcome": "no blocking findings",
+      "archiveHash": "bc997ac53a72337efb1b04b11dfdb6719cdf52ef6a76ef04e436450f01b30bd1"
+    }
+  ],
+  "review": {
+    "reason": "按原方案 P4 复核短名冲突和底栏适配",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "42a9bc7ecd6e0345e16aa7d88dfe675255654047449a64688b7e7c02592e39a5",
+        "git": "5dbc3a75e2849cfddaf64a5ac0a3ebeabe826784e2cf9a0834c32bb63c483f34"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "dcbc8444c0dcaf0244ccbb3dcfda8443a8df794ecd7e9f1e21d4634cffa026ca",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-label.ts",
+        "sha256": "81f76d8227a0593049e2cac615cc94dcbc38c9940fa0fb5438fd18bbd81c9ab7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-status.ts",
+        "sha256": "210e9826e1ce1929436892606f501577368f228c9a9e33f75c0bb8f553e33a51",
+        "git": "42f2fc4e97b59a3592b35d44f2fab45334fb08f17b86f3774cfa8525649375f1"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "ca476961c9f652cdf5e96650c9def2564625006c72dcf9dd4aaa4539dbe54092",
+        "git": "e29aad6f863777101fb875b690136cdd9ebfa699e3d72459005af390eab32dbd"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "049984ae5c1d8c3925a39cdbe09d365a105851edf2e329efd1fed8c76e928e25",
+    "snapshot": "snapshot:compact-guard-status:049984ae5c1d8c3925a39cdbe09d365a105851edf2e329efd1fed8c76e928e25",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log",
+        "sha256": "d2a3e8ec491023b70bea563154d4194bd9e802ec585a089f4570b5ff20390446"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/host.log",
+        "sha256": "9532a99658d1a1e98795f978b51e58805040afc9f7ba51c1f25ac8d3092d8892"
+      },
+      {
+        "file": "pi/lib/panel.ts",
+        "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核通过，最终宿主 tsc、panel、技能门和差异检查通过，原生底栏及点击模拟通过。未人工终端点击或运行单元测试。",
+    "at": "2026-12-25T08:07:28.322Z"
+  },
+  "completedAt": "2026-12-25T08:07:28.626Z"
+}

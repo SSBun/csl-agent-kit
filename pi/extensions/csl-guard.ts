@@ -1,5 +1,8 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { EmbeddedGuard } from "../lib/embedded-guard.ts";
+import { activeGuards, footerLabel, guardLines } from "../lib/guard-label.ts";
+import { branchIndex } from "../lib/task-references.ts";
+import type { PanelContent } from "../lib/panel.ts";
 import { guardDelivery, guardInstructionType } from "../lib/guard-delivery.ts";
 import { guardOverlayOptions, runtimePreview } from "../lib/guard-runtime-preview.ts";
 import { bindGuardStatus } from "../lib/guard-status.ts";
@@ -14,6 +17,7 @@ function result(value: unknown) {
 	return { content: [{ type: "text" as const, text: JSON.stringify(value) }], details: {} };
 }
 
+
 export default function guardExtension(pi: ExtensionAPI) {
 	let runtime: EmbeddedGuard | undefined, ctx: ExtensionContext | undefined;
 	let label = "", unavailable = "Guard requires a persistent main session.";
@@ -24,14 +28,32 @@ export default function guardExtension(pi: ExtensionAPI) {
 		if (!runtime) throw new Error(unavailable);
 		return runtime;
 	}
+	let midnight: ReturnType<typeof setTimeout> | undefined;
+	let pulse: ReturnType<typeof setInterval> | undefined;
 	function paint() {
+		clearTimeout(midnight);
+		clearInterval(pulse);
 		if (!ctx?.hasUI) return;
-		const rows = runtime?.list() ?? [];
-		const g = rows.find(r => r.status === "unknown") ?? runtime?.current() ?? rows.find(r => r.status === "waiting") ?? rows.at(-1);
-		label = g ? `Guard ${g.status} ${g.finished}${g.plan.rounds ? `/${g.plan.rounds}` : ""}` : "Guard";
-		ctx.ui.setStatus(statusKey, label);
-		pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: rows.length ? rows.slice(0, 3).map(row =>
-			`Guard · ${safe(row.plan.name)} · ${row.status} · ${row.finished}${row.plan.rounds ? `/${row.plan.rounds}` : ""}`) : undefined });
+		const active = activeGuards(runtime?.list() ?? []);
+		const refresh = () => {
+			if (!ctx) return;
+			label = footerLabel(active[0], ctx.ui.theme, !!runtime);
+			ctx.ui.setStatus(statusKey, label);
+		};
+		refresh();
+		if (active[0]?.status === "running" && ctx.mode === "tui") {
+			pulse = setInterval(refresh, 500);
+			pulse.unref();
+		}
+		const now = new Date();
+		const content: PanelContent = !active.length ? undefined : ctx.mode !== "tui" ? guardLines(active, ctx.ui.theme, 80)
+			: (_tui, theme) => ({ render: width => guardLines(active, theme, width), invalidate() {} });
+		pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content });
+		if (active.some(row => row.status === "waiting")) {
+			const boundary = new Date(now).setHours(24, 0, 0, 0);
+			midnight = setTimeout(paint, boundary - now.getTime());
+			midnight.unref();
+		}
 	}
 	function control(engine: EmbeddedGuard, action: string, key?: string) {
 		const cancel = automatic && key !== undefined && engine.current()?.guardId === key && ["stop", "pause"].includes(action);
@@ -80,7 +102,7 @@ export default function guardExtension(pi: ExtensionAPI) {
 	});
 	pi.registerTool({
 		name: "guard_manage", label: "Guard", exposure: "model-only", executionMode: "sequential",
-		description: "Manage embedded Guards only on direct user requests. List first. JSON config: name, goal, instruction, optional rounds, durationSeconds, startNow, schedule {intervalSeconds} or {cron,timeZone}, and either taskId (focused task) or tool (successful tool calls, optional match string fields and minimum). No implicit approvals. Inspect after changes.",
+		description: "Manage embedded Guards only on direct user requests. List first. JSON config: name (preserve the user's title or choose 2-3 English words at creation), goal, instruction, optional rounds, durationSeconds, startNow, schedule {intervalSeconds} or {cron,timeZone}, and either taskId (focused task) or tool (successful tool calls, optional match string fields and minimum). No implicit approvals. Inspect after changes.",
 		parameters: { type: "object", properties: { action: { type: "string", enum: actions }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
 		async execute(_id, params) {
 			const { action, guardId, config } = params as unknown as { action: string; guardId?: string; config?: string };
@@ -88,7 +110,13 @@ export default function guardExtension(pi: ExtensionAPI) {
 			if (action === "list") return result({ guards: engine.manage(action), legacyIds: engine.legacy });
 			if (action !== "inspect" && (!direct || automatic || engine.current())) throw new Error("Guard changes require a direct user turn");
 			if (action === "open") { void panel(guardId).catch(notify); return result({ requested: true }); }
-			const value = engine.manage(action, guardId, config ? JSON.parse(config) : undefined);
+			const input = config ? JSON.parse(config) : undefined;
+			if (action === "create" && input && typeof input === "object" && !Array.isArray(input) &&
+				(input.name === undefined || (typeof input.name === "string" && !input.name.trim()))) {
+				const number = input.taskId && ctx && branchIndex(ctx.sessionManager.getBranch()).numbers.get(input.taskId);
+				input.name = number ? `T${number}` : "Scheduled Task";
+			}
+			const value = engine.manage(action, guardId, input);
 			if (Array.isArray(value)) return result(value);
 			const { history, ...state } = value;
 			return result({ ...state, history: history.slice(0, 5).map(({ receipts, ...entry }) => ({ ...entry, calls: receipts.length })) });
@@ -107,7 +135,7 @@ export default function guardExtension(pi: ExtensionAPI) {
 	pi.on("session_start", (_event, context) => {
 		ctx = context;
 		const file = context.sessionManager.getSessionFile();
-		if (!file) return;
+		if (!file) { paint(); return; }
 		try {
 			runtime = new EmbeddedGuard(file, context.sessionManager.getSessionId(), context.cwd, {
 				idle: () => Boolean(ctx && !waiting && ctx.isIdle() && !ctx.hasPendingMessages()),
@@ -195,7 +223,7 @@ export default function guardExtension(pi: ExtensionAPI) {
 	});
 	pi.on("session_tree", () => runtime?.interrupt("Session branch changed", true));
 	pi.on("session_shutdown", () => {
-		cancelDialog?.(); unsubscribe(); runtime?.dispose(); runtime = undefined;
+		cancelDialog?.(); unsubscribe(); clearInterval(pulse); clearTimeout(midnight); runtime?.dispose(); runtime = undefined;
 		pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: undefined });
 		if (ctx?.hasUI) {
 			ctx.ui.setWidget("csl-guard-status", undefined, { placement: "belowEditor" });

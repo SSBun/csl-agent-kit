@@ -160,7 +160,7 @@ export class EmbeddedGuard {
 		if (action === "create") {
 			if (this.rows.some(row => row.status === "unknown")) throw new Error("Resolve uncertain deliveries first");
 			const p = plan(input);
-			if (this.list().length >= 12 || this.list().some(g => (!terminal(g) || g.status === "exhausted") && (g.plan.name === p.name || g.plan.instruction === p.instruction || (p.taskId && g.plan.taskId === p.taskId)))) throw new Error("Duplicate plan or session limit");
+			if (this.list().length >= 12 || this.list().some(g => (!terminal(g) || g.status === "exhausted") && (g.plan.instruction === p.instruction || (g.plan.name === p.name && g.plan.goal === p.goal) || (p.taskId && g.plan.taskId === p.taskId)))) throw new Error("Duplicate plan or session limit");
 			const g: Guard = { guardId: id(), status: "waiting", reason: "", plan: p, finished: 0, verified: 0, failed: 0, retries: 0,
 				nextAt: p.startNow ? now : calendar.next(p.schedule), history: [], progress: 0, revision: 1,
 				deadline: p.durationSeconds ? now + p.durationSeconds * 1000 : undefined };
@@ -182,7 +182,7 @@ export class EmbeddedGuard {
 			g.nextAt = calendar.next(timing); g.plan.schedule = timing; g.revision++;
 		} else if (action === "configure" && g.status === "paused" && !g.finished && !g.history.length) {
 			const p = plan({ ...g.plan, ...input });
-			if (this.rows.some(row => row !== g && (!terminal(row) || row.status === "exhausted") && (row.plan.name === p.name || row.plan.instruction === p.instruction || (p.taskId && row.plan.taskId === p.taskId)))) throw new Error("Duplicate Guard");
+			if (this.rows.some(row => row !== g && (!terminal(row) || row.status === "exhausted") && (row.plan.instruction === p.instruction || (row.plan.name === p.name && row.plan.goal === p.goal) || (p.taskId && row.plan.taskId === p.taskId)))) throw new Error("Duplicate Guard");
 			g.plan = p; g.revision++; g.taskRevision = undefined;
 			g.deadline = p.durationSeconds ? now + p.durationSeconds * 1000 : undefined;
 			g.nextAt = p.startNow ? now : calendar.next(p.schedule);

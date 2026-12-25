@@ -4,7 +4,7 @@ Use `guard_manage` in the current persistent Pi session. Pass `action`, the full
 
 ## Create
 
-Use `list` first. Supply `name`, `goal` and a clear `instruction` for each batch. Choose exactly one verification source.
+Use `list` first. Supply a clear `goal` and `instruction` for each batch. Preserve a user-specified `name`. Otherwise choose a stable two- or three-word English name when composing the plan, preferably within 24 terminal columns. Identify the main object or activity, e.g. `Issue Audit`. Keep details in the goal and instruction. If no useful short name fits, omit it to use the session task number or `Scheduled Task`. Never request separate inference to name or refresh a plan. The status row shortens names for display and uses a short Guard ID to distinguish collisions. Choose exactly one verification source.
 
 - `taskId` binds a canonical task in the current workspace. Keep the task focused. Before binding an active task, check `required`. If it is not true, use the Task workflow's `require-review` operation with the current version to lock independent review. Completion requires verified results, a passed independent review and unchanged evidence. Do not replace business acceptance with a tool count.
 - `tool` counts successful calls to that named tool. Use `match` for exact string input fields and `minimum` for the number of successful calls per batch (1–100). Use this only if successful calls themselves are the agreed result. Distinct calls do not prove distinct external effects. Never use a generic shell, click or send receipt to claim a downstream result.

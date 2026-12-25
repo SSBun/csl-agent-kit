@@ -1,0 +1,93 @@
+{
+  "taskId": "compact-guard-status",
+  "snapshot": "snapshot:compact-guard-status:049984ae5c1d8c3925a39cdbe09d365a105851edf2e329efd1fed8c76e928e25",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "049984ae5c1d8c3925a39cdbe09d365a105851edf2e329efd1fed8c76e928e25",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-status.ts",
+    "skills/meta/agent-guard/references/tool-contract.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "紧凑英文盾牌显示当前状态，并区分运行、重试、空闲和不可用。",
+        "location": "pi/lib/guard-label.ts:5；pi/extensions/csl-guard.ts:33",
+        "observed": "静态检查：activeGuards 按状态优先级选择记录，footerLabel 输出盾牌及英文状态；等待且 retries 非零显示 Retrying。运行状态按 500ms 切换颜色，paint 会先清除旧定时器。构造失败后 runtime 未赋值，显示 Unavailable；无活动记录且 runtime 存在时显示 Idle。未发现本范围内的阻断缺陷。"
+      },
+      {
+        "requirement": "活动行优先为状态、进度和时间分配宽度，名称最多24列，极窄屏允许省略名称。",
+        "location": "pi/lib/guard-label.ts:25",
+        "observed": "静态检查：guardLines 先构造进度、状态及下次执行时间，再按宽度切换紧凑时间格式，最后计算名称预算，预算限定在0至24列。最终输出再次按终端宽度裁剪。反例检查：长名称不能挤占已预留的尾部空间；预算为零时名称省略。宽度连固定信息也无法容纳时仍会裁剪，因此不将极窄屏解释为所有字段均须完整可见。"
+      },
+      {
+        "requirement": "P4「名称发生冲突 | 追加简短 Guard ID」；无冲突活动行不要求常驻 ID。",
+        "location": "pi/lib/guard-label.ts:34；skills/meta/agent-guard/references/tool-contract.md:7",
+        "observed": "静态检查：当前最多三条可见活动行之间，完整名称或裁剪名称相同时追加 ID 后缀；后缀从4字符开始，遇到相同尾缀继续延长。名称和后缀共用24列预算。无冲突时保留名称而不追加 ID，与本次明确提供的 P4 和 Poetry 示例一致。预算不足以容纳后缀时省略名称，符合极窄屏可省略名称的约束。"
+      },
+      {
+        "requirement": "保留用户指定名称；未指定名称时采用简短英文名称或稳定回退，不额外调用推理命名。",
+        "location": "pi/extensions/csl-guard.ts:105；pi/extensions/csl-guard.ts:114；pi/lib/embedded-guard.ts:49；skills/meta/agent-guard/references/tool-contract.md:7",
+        "observed": "静态检查：工具描述和契约要求保留用户标题，否则由创建计划的模型选择两三个英文单词。create 仅在 name 缺失或空白时填入任务编号或 Scheduled Task；运行时校验并保存名称。显示层仅清理控制字符和裁剪文本，不改写持久名称。没有发现单独的命名推理调用；英文词数属于计划编写约束，代码未将其作为用户标题的硬性校验。"
+      },
+      {
+        "requirement": "紧凑页脚仅在识别到宿主原生状态行时生效，并以最终可见文本计算点击区域。",
+        "location": "pi/lib/guard-status.ts:18；pi/lib/guard-status.ts:52；.csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:1",
+        "observed": "静态检查：紧凑化要求单个页脚子组件、三行输出、可访问状态 Map、Guard 状态键以及原始状态行匹配；条件不满足则保留原输出。Git/MCP 使用已识别文本格式缩短，其他文本保留。点击区域在紧凑化后扫描最终行，以 visibleWidth 计算列位置。附件中的 Pi 1.10.0 源码摘录支持状态排序、拼接、截断及页脚位于根组件末尾的假设；附件中的版本和摘要属于提供方证据，未独立计算。"
+      },
+      {
+        "requirement": "点击仅命中当前可见标签；重复绑定、过期标签和解除绑定应正确处理。",
+        "location": "pi/lib/guard-status.ts:46；pi/lib/guard-status.ts:95；pi/extensions/csl-guard.ts:64；pi/extensions/csl-guard.ts:149",
+        "observed": "静态检查：仅 fullscreen、无修饰键、左键 press/click 命中时接管事件，只有 click 调用 open。命中前再次确认 action 仍注册且标签仍相同，旧标签不能直接触发旧区域。Symbol.for 共享绑定，最后一个 action 解除时清空区域并恢复原 render/handleMouse；恢复前检查函数身份，避免覆盖后续包装。dialog 防止重复打开，finally 清理预览并恢复唤醒。version.log 的宿主摘录显示 release 后产生 click 的路径，与此处理相容。"
+      },
+      {
+        "requirement": "状态变化、失败、重试和会话关闭后，显示应反映实际运行时状态并清理资源。",
+        "location": "pi/lib/embedded-guard.ts:92；pi/lib/embedded-guard.ts:116；pi/lib/embedded-guard.ts:198；pi/lib/embedded-guard.ts:301；pi/extensions/csl-guard.ts:225",
+        "observed": "静态检查：commit 写入后调用 changed，驱动重新绘制；中断投递转为 unknown，失败无进展转为 waiting 或 exhausted，完成记录退出活动列表。恢复已有 pending 时先转为 unknown，避免显示为仍在正常运行。关闭会话清除 pulse、midnight、运行时定时器、面板内容、widget 和状态。旧版记录保留且不自动转换，不据此承诺旧版工作器继续运行。"
+      }
+    ],
+    "risks": [
+      "compact-guard-status 的真实终端点击尚无人工观察证据。host.log 明确仅报告应用层模拟点击；实际终端输入编码及显示效果仍有验证边界，但静态路径未显示阻断问题。",
+      "独立 Mem 绑定调用方和统一面板消费者不在五文件委托范围内。本次确认共享绑定接口、Guard 调用入口及 PanelContent 类型，未把作者报告的 Mem 回调结果视为自行验证。",
+      "本次宿主快照身份由宿主校验；未独立重算任务指纹或附件 SHA-256，也未直接读取外部安装目录中的 Pi 完整源码。Pi 1.10.0 兼容性结论限于 version.log 提供的来源、版本、摘要和源码摘录。"
+    ],
+    "previous": [
+      "TR-1：已解决（纠正原审查的要求解释，无需代码修复）。原条目要求无冲突宽屏行也常驻短 ID，但本次给出的原批准 P4 仅要求名称冲突时追加简短 Guard ID。pi/lib/guard-label.ts:46 的实现符合该要求，因此撤销原阻断结论，不新增 TR-ID。"
+    ],
+    "authorEvidence": "完整读取 version.log 和 host.log。version.log 提供 Pi 1.10.0 宿主绝对路径、版本、摘要及页脚组装、坐标分派和 click 生成摘录。host.log 报告110、48、36列下五段可见、解除绑定恢复原文，以及模拟 Guard/Mem 点击回调成功，并明确未人工点击实际终端。这些均作为作者证据记录；本次自行执行的是静态源码及 Git 差异检查，未运行测试。",
+    "limits": "本次为只读静态复审，已从头完整读取五个指定快照文件及两份附件，并读完所有续页；检查五文件可用 Git 差异，另直接读取 panel.ts 类型依赖。未递归搜索、未读取动态任务存储、未编辑文件或任务状态、未运行测试。审查聚焦紧凑盾牌、活动行、短名称、点击区域及其直接状态和清理路径；未将广泛运行时重构的其他行为扩展为全仓库审计。范围内未发现有可行触发路径及可观察后果的阻断缺陷。"
+  },
+  "runId": "5c0b07da-5c8c-4409-8bd9-429723cee46e",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log",
+      "sha256": "d2a3e8ec491023b70bea563154d4194bd9e802ec585a089f4570b5ff20390446"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/host.log",
+      "sha256": "9532a99658d1a1e98795f978b51e58805040afc9f7ba51c1f25ac8d3092d8892"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "compact-guard-status 的真实终端点击尚无人工观察证据。host.log 明确仅报告应用层模拟点击；实际终端输入编码及显示效果仍有验证边界，但静态路径未显示阻断问题。",
+    "独立 Mem 绑定调用方和统一面板消费者不在五文件委托范围内。本次确认共享绑定接口、Guard 调用入口及 PanelContent 类型，未把作者报告的 Mem 回调结果视为自行验证。",
+    "本次宿主快照身份由宿主校验；未独立重算任务指纹或附件 SHA-256，也未直接读取外部安装目录中的 Pi 完整源码。Pi 1.10.0 兼容性结论限于 version.log 提供的来源、版本、摘要和源码摘录。"
+  ],
+  "previous": [
+    "TR-1：已解决（纠正原审查的要求解释，无需代码修复）。原条目要求无冲突宽屏行也常驻短 ID，但本次给出的原批准 P4 仅要求名称冲突时追加简短 Guard ID。pi/lib/guard-label.ts:46 的实现符合该要求，因此撤销原阻断结论，不新增 TR-ID。"
+  ],
+  "checks": "紧凑英文盾牌显示当前状态，并区分运行、重试、空闲和不可用。 (pi/lib/guard-label.ts:5；pi/extensions/csl-guard.ts:33): 静态检查：activeGuards 按状态优先级选择记录，footerLabel 输出盾牌及英文状态；等待且 retries 非零显示 Retrying。运行状态按 500ms 切换颜色，paint 会先清除旧定时器。构造失败后 runtime 未赋值，显示 Unavailable；无活动记录且 runtime 存在时显示 Idle。未发现本范围内的阻断缺陷。\n活动行优先为状态、进度和时间分配宽度，名称最多24列，极窄屏允许省略名称。 (pi/lib/guard-label.ts:25): 静态检查：guardLines 先构造进度、状态及下次执行时间，再按宽度切换紧凑时间格式，最后计算名称预算，预算限定在0至24列。最终输出再次按终端宽度裁剪。反例检查：长名称不能挤占已预留的尾部空间；预算为零时名称省略。宽度连固定信息也无法容纳时仍会裁剪，因此不将极窄屏解释为所有字段均须完整可见。\nP4「名称发生冲突 | 追加简短 Guard ID」；无冲突活动行不要求常驻 ID。 (pi/lib/guard-label.ts:34；skills/meta/agent-guard/references/tool-contract.md:7): 静态检查：当前最多三条可见活动行之间，完整名称或裁剪名称相同时追加 ID 后缀；后缀从4字符开始，遇到相同尾缀继续延长。名称和后缀共用24列预算。无冲突时保留名称而不追加 ID，与本次明确提供的 P4 和 Poetry 示例一致。预算不足以容纳后缀时省略名称，符合极窄屏可省略名称的约束。\n保留用户指定名称；未指定名称时采用简短英文名称或稳定回退，不额外调用推理命名。 (pi/extensions/csl-guard.ts:105；pi/extensions/csl-guard.ts:114；pi/lib/embedded-guard.ts:49；skills/meta/agent-guard/references/tool-contract.md:7): 静态检查：工具描述和契约要求保留用户标题，否则由创建计划的模型选择两三个英文单词。create 仅在 name 缺失或空白时填入任务编号或 Scheduled Task；运行时校验并保存名称。显示层仅清理控制字符和裁剪文本，不改写持久名称。没有发现单独的命名推理调用；英文词数属于计划编写约束，代码未将其作为用户标题的硬性校验。\n紧凑页脚仅在识别到宿主原生状态行时生效，并以最终可见文本计算点击区域。 (pi/lib/guard-status.ts:18；pi/lib/guard-status.ts:52；.csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:1): 静态检查：紧凑化要求单个页脚子组件、三行输出、可访问状态 Map、Guard 状态键以及原始状态行匹配；条件不满足则保留原输出。Git/MCP 使用已识别文本格式缩短，其他文本保留。点击区域在紧凑化后扫描最终行，以 visibleWidth 计算列位置。附件中的 Pi 1.10.0 源码摘录支持状态排序、拼接、截断及页脚位于根组件末尾的假设；附件中的版本和摘要属于提供方证据，未独立计算。\n点击仅命中当前可见标签；重复绑定、过期标签和解除绑定应正确处理。 (pi/lib/guard-status.ts:46；pi/lib/guard-status.ts:95；pi/extensions/csl-guard.ts:64；pi/extensions/csl-guard.ts:149): 静态检查：仅 fullscreen、无修饰键、左键 press/click 命中时接管事件，只有 click 调用 open。命中前再次确认 action 仍注册且标签仍相同，旧标签不能直接触发旧区域。Symbol.for 共享绑定，最后一个 action 解除时清空区域并恢复原 render/handleMouse；恢复前检查函数身份，避免覆盖后续包装。dialog 防止重复打开，finally 清理预览并恢复唤醒。version.log 的宿主摘录显示 release 后产生 click 的路径，与此处理相容。\n状态变化、失败、重试和会话关闭后，显示应反映实际运行时状态并清理资源。 (pi/lib/embedded-guard.ts:92；pi/lib/embedded-guard.ts:116；pi/lib/embedded-guard.ts:198；pi/lib/embedded-guard.ts:301；pi/extensions/csl-guard.ts:225): 静态检查：commit 写入后调用 changed，驱动重新绘制；中断投递转为 unknown，失败无进展转为 waiting 或 exhausted，完成记录退出活动列表。恢复已有 pending 时先转为 unknown，避免显示为仍在正常运行。关闭会话清除 pulse、midnight、运行时定时器、面板内容、widget 和状态。旧版记录保留且不自动转换，不据此承诺旧版工作器继续运行。",
+  "authorEvidence": "完整读取 version.log 和 host.log。version.log 提供 Pi 1.10.0 宿主绝对路径、版本、摘要及页脚组装、坐标分派和 click 生成摘录。host.log 报告110、48、36列下五段可见、解除绑定恢复原文，以及模拟 Guard/Mem 点击回调成功，并明确未人工点击实际终端。这些均作为作者证据记录；本次自行执行的是静态源码及 Git 差异检查，未运行测试。",
+  "limits": "本次为只读静态复审，已从头完整读取五个指定快照文件及两份附件，并读完所有续页；检查五文件可用 Git 差异，另直接读取 panel.ts 类型依赖。未递归搜索、未读取动态任务存储、未编辑文件或任务状态、未运行测试。审查聚焦紧凑盾牌、活动行、短名称、点击区域及其直接状态和清理路径；未将广泛运行时重构的其他行为扩展为全仓库审计。范围内未发现有可行触发路径及可观察后果的阻断缺陷。"
+}
