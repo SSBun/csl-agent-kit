@@ -1,16 +1,16 @@
-# SOP 编写与维护
+# SOP Authoring and Maintenance
 
-创建或学习更新 SOP 前，读取本指南。查找优先级、目录和确认行为遵循 [Skill 入口](../SKILL.md)，不在此重复定义。
+Read this guide before you create an SOP or integrate a learned update into an SOP. The [Skill entry](../SKILL.md) defines lookup precedence, directories, and confirmation behavior. Do not repeat those definitions here.
 
-## 核心概念
+## Core concepts
 
-- **Process SOP**：描述有稳定顺序的执行流程，包括确认点、异常处理和完成条件。
-- **Rule SOP**：描述判断、设计、审查或命名规则，包括检查顺序、权衡、冲突处理和完成检查。
-- **读取与写入作用域**：读取时选用同名的最高优先级版本；写入时按知识归属选择可写作用域。两者不一定相同，必要时创建同名覆盖并保留适用的基础规则。
+- **Process SOP**: Describes a process with a stable order. Includes confirmation points, exception handling, and completion conditions.
+- **Rule SOP**: Describes rules for judgment, design, review, or naming. Includes check order, trade-offs, conflict handling, and completion checks.
+- **Read and write scopes**: To read, select the highest-precedence version with the same name. To write, select the writable scope that matches the knowledge ownership. These scopes can be different. When necessary, create a same-name override and keep the applicable base rules.
 
-## 文件规范
+## File specification
 
-每个 SOP 必须以 YAML frontmatter 开头，至少包含：
+Each SOP must start with YAML frontmatter. The frontmatter must contain at least these fields:
 
 ```yaml
 ---
@@ -22,7 +22,7 @@ when_to_use: Use when deploying the production service or investigating producti
 
 Use kebab-case for `name`. Write the required metadata in English. Keep `description` short. Use one sentence in `when_to_use` to specify when the SOP applies. This field guides automatic selection and appears in summaries.
 
-按需使用可选字段：
+Add optional fields when they are necessary:
 
 ```yaml
 version: 1.0
@@ -33,58 +33,70 @@ globs:
   - "**/*.swift"
 aliases:
   - production rollout
-  - 生产环境发布
+  - production release
+category: engineering
 alwaysApply: false
 ```
 
-`do_not_use_when` 用于排除相邻但不适用的请求；匹配时的处理遵循入口规则。
+Use `do_not_use_when` to exclude adjacent but inapplicable requests. The entry rules define match handling.
 
-## 路由字段写作
+`category` is the only classification field for flat storage. It groups SOPs in SOP lists and browsers. Do not use directory hierarchy to express categories. To change a category, change only `category`. Do not move the SOP file. An SOP without this field appears under General.
 
-Automatic candidates use keywords from `name`, `when_to_use`, and `globs`. In Pi, explicit `sop_search` queries also match description phrases and optional `aliases`. Use aliases for short, distinct terms that users search for, including terms in other languages.
+`category` is a controlled vocabulary. The frontmatter of existing SOPs is the only source. Do not maintain an additional registry. Before you create or modify an SOP:
 
-- 使用具体且可区分的产品、组件、技术、格式或平台名称。
-- 优先使用用户实际会输入的词。精确 `name` 匹配得分最高，连字符分隔的名称单词也可参与匹配。
-- 不依赖 `use`、`when`、`project`、`file`、`build`、`用于` 等通用词；它们可能被过滤或获得较低分数。
-- 排除条件应直接包含相邻 SOP 的区分词，使重叠请求能触发排除评分。
-- 在自然的一句话中描述触发条件，不堆砌关键词。
-- When the scope changes, update the routing fields and remove aliases that no longer apply.
+- Read the existing `category` values in the accessible project, user, and built-in SOPs. Reuse only an exact existing value.
+- Do not automatically create, derive, translate, pluralize, or rename a category. Do not substitute a similar category.
+- When no existing category fits, stop. Tell the user the candidates. Ask the user to select an existing category or approve the exact new `category` value.
+- Get explicit user confirmation before you create a new category. SOLO or automatic confirmation does not replace this confirmation.
+- Do not put an SOP in a category that does not match it. If the user does not approve a category, leave `category` unset. The SOP then appears under General.
 
-## 正文与维护检查的边界
+## Routing field authoring
 
-SOP 正文面向执行该领域任务的人。保留领域流程、判断规则、异常处理、相关参考及领域验收条件。其完成清单用于判断领域任务是否完成，例如组件设计 SOP 检查布局、交互和无障碍。
+Automatic candidates use keywords from `name`, `when_to_use`, and `globs`. In Pi, explicit `sop_search` queries also match description phrases and optional `aliases`. Use aliases for short, distinct terms that users search for. Include terms in other languages when necessary.
 
-本指南的文件规范、路由检查和文档维护完成条件由编写者执行，不作为章节或清单复制到每份 SOP。不要添加通用的“本 SOP 维护完成标准”，也不要把 frontmatter 校验、嵌套发现、SOP 存储目录、配置同步或备份命令混入领域验收。参考图及参数来源在对应正文说明即可。
+- Use specific and distinguishable product, component, technology, format, or platform names.
+- Prefer terms that users write in real requests. An exact `name` match has the highest score. Words in a hyphenated name also contribute to the score.
+- Do not depend on generic words such as `use`, `when`, `project`, `file`, `build`, or `用于`. The scoring can filter these words or give them a low score.
+- Put distinguishable terms of adjacent SOPs in exclusion conditions. Then an overlapping request can trigger the exclusion score.
+- Describe the trigger condition in one natural sentence. Do not accumulate keywords.
+- When the scope changes, update the routing fields. Remove aliases that no longer apply.
 
-维护要求仍然有效：编写者须按适用规则检查引用、发现和存储同步，并在任务记录或交付说明中记录结果与限制。正文不重复这些要求，不等于省略维护操作。
+## Boundary between SOP bodies and maintenance checks
 
-只有当上述操作本身属于该 SOP 的主题时才保留，例如备份 SOP 中的备份命令、SOP 编写指南中的 frontmatter 规范。判断依据是执行该领域任务是否需要该内容，而不是所有 SOP 维护时是否都会用到它。
+An SOP body is for the person who executes the domain task. Keep the domain process, judgment rules, exception handling, related references, and domain completion criteria. The completion checklist verifies the domain task. For example, a component design SOP checks layout, interaction, and accessibility.
 
-## 创建
+The author performs the file specification, routing checks, and documentation maintenance completion conditions in this guide. Do not copy them into each SOP as common sections or checklists. Do not add a common "SOP maintenance completion standard". Do not put frontmatter validation, nested discovery, SOP storage directories, configuration synchronization, or backup commands into domain acceptance. State reference images and parameter sources in the applicable body text.
 
-1. 从用户请求和已知上下文确定 `name`、`description`、`when_to_use`、存储作用域、适用范围、流程或规则、异常处理及参考资料。项目专用内容归项目作用域，跨项目内容归用户作用域。
-2. 必需的名称、触发场景或作用域仍无法确定时，按入口链接的确认协议处理。`confirm` 下询问缺失信息；SOLO 下依据证据解决范围内的操作选择，缺失必要事实或权限时报告具体阻塞，不猜测。
-3. 选择 Process 或 Rule，读取对应的 [流程示例](process-sop-example.md) 或 [规则示例](rule-sop-example.md)。仅参考结构与质量，不复制无关领域事实。
-4. 编写领域正文及领域完成条件，再由编写者检查下方文档维护完成条件；两者不得混写。创建所需目录，文件命名为 `<name>.md`，写入所选作用域。除非用户明确要求修改包，不写内置 SOP。
+Maintenance requirements remain applicable. The author must check references, discovery, and storage synchronization as applicable. The author must record the results and limits in the task record or delivery report. Do not repeat these requirements in the body. Repetition does not replace the maintenance operations.
 
-## 学习更新
+Keep these operations in the body only when the operations are the SOP topic. Examples are backup commands in a backup SOP or frontmatter rules in an SOP authoring guide. Decide by whether the domain task needs the content. Do not decide only by whether all SOP maintenance uses the content.
 
-1. 仅提取可复用的操作错误、遗漏、用户纠正、审查发现或判断规则，不记录一次性偏好。
-2. 先确定归属作用域，再按入口的优先级查找匹配 SOP。目标可写作用域已有匹配项时直接更新；匹配项属于其他作用域时，在目标作用域创建或更新同名覆盖，并保留适用的基础规则。无匹配项时按创建流程新增。
-3. 将经验直接整合进相关规则或步骤，不新建独立 `Lessons` 章节。适用范围变化时同步更新匹配字段。
-4. 项目更新在当前工作区可用；用户级更新在下次会话启动摘要中出现。读取完整 SOP 时使用最新文件，不能将旧摘要当作最新正文。
+## Create
 
-## 文档维护完成条件（供编写者检查）
+1. Identify `name`, `description`, `when_to_use`, storage scope, applicability, process or rules, exception handling, and references from the user request and known context. Put project-specific content in the project scope. Put cross-project content in the user scope.
+2. When a required name, trigger condition, or scope is not clear, follow the confirmation protocol in the entry link. In `confirm` mode, ask for missing information. In SOLO mode, select in-scope operations from evidence. If necessary facts or permissions are missing, report the specific blocker. Do not guess.
+3. Select Process or Rule. Read the applicable [process example](process-sop-example.md) or [rule example](rule-sop-example.md). Use only the structure and quality. Do not copy unrelated domain facts.
+4. Write the domain body and domain completion conditions. Then check the documentation maintenance completion conditions below. Do not mix the two. Name the file `<name>.md` and write it directly in the selected scope directory. Use the `category` field for grouping. Reuse only an exact existing category value. When no category fits, follow the category governance rules and wait for user confirmation. Do not create a category or force a category without approval. Do not write a built-in SOP unless the user explicitly requests a package change.
 
-以下检查由维护流程执行，不作为目标 SOP 的通用章节或验收项复制。
+## Learn and update
 
-- [ ] 必需 frontmatter 字段有效，名称清晰，描述简短，触发场景具体。
-- [ ] 必要时设置排除条件，避免与相邻 SOP 重叠。
-- [ ] 正文明确范围与不适用范围。
-- [ ] 正文及领域完成清单没有混入通用 SOP 编写、发现或同步要求；主题确实需要的例外已明确。
-- [ ] Process 包含可执行步骤、确认点、具体异常处理和完成条件。
-- [ ] Rule 包含使用顺序、规则组、冲突处理和完成检查。
-- [ ] 破坏性、远程、发布、删除或覆盖动作的确认点遵循共享确认协议，不因改写丢失必要检查。
-- [ ] 异常处理说明具体行动，不仅写“询问用户”。
-- [ ] 完成条件使用复选列表；参考链接和保存位置有效。
-- [ ] 更新作用域正确，未改变未授权的其他版本，也未丢失适用的基础规则。
+1. Extract only reusable operational errors, omissions, user corrections, review findings, or judgment rules. Do not record one-time preferences.
+2. Select the ownership scope first. Then find a matching SOP in the precedence order from the entry. When the target writable scope has a match, update it directly. When the match is in a different scope, create or update a same-name override in the target scope. Keep the applicable base rules. When there is no match, add the SOP through the create process.
+3. Integrate the lesson directly into the applicable rules or steps. Do not add a separate `Lessons` section. When the scope changes, update the matching fields.
+4. A project update is available in the current workspace. A user-level update appears in the next session start summary. Use the latest file when you read a complete SOP. Do not treat an old summary as the latest body.
+
+## Documentation maintenance completion conditions (for authors)
+
+The maintenance workflow performs these checks. Do not copy them into the common sections or acceptance items of the target SOP.
+
+- [ ] The required frontmatter fields are valid. The name is clear. The description is short. The trigger condition is specific.
+- [ ] `category` reuses an exact existing category value, or the user explicitly approved a new category. When no category fits, the author did not create a category or force a category without approval.
+- [ ] Add exclusion conditions when necessary to prevent overlap with adjacent SOPs.
+- [ ] The body states the scope and the out-of-scope cases.
+- [ ] The body and domain completion checklist do not contain common SOP authoring, discovery, or synchronization requirements. Applicable topic-specific exceptions are clear.
+- [ ] A Process SOP contains executable steps, confirmation points, specific exception handling, and completion conditions.
+- [ ] A Rule SOP contains the use order, rule groups, conflict handling, and completion checks.
+- [ ] Confirmation points for destructive, remote, release, delete, or overwrite actions follow the shared confirmation protocol. Required checks remain after a rewrite.
+- [ ] Exception handling states a specific action. It does not only say "ask the user".
+- [ ] Completion conditions use a checkbox list. Reference links and storage locations are valid.
+- [ ] The update scope is correct. Unauthorized versions did not change. Applicable base rules are still present.
