@@ -10,9 +10,10 @@ import { columns } from "./workspace-preview.ts";
 
 import type { ResourceAction } from "./proposal-resource.ts";
 import { MEMORY_TAB, memoryPage, memoryStats, type MemoryAction, type MemoryDecision } from "./memory-permission.ts";
-export type BrowseRow = { proposalId?: string; memory?: MemoryAction; resource?: ResourceAction; historical?: boolean; title: string; key: string; status: string; detail: () => string; sections?: () => Section[] };
+import { SOP_TAB, sopPage, sopStats, type SopRowMeta } from "./sop-browser.ts";
+export type BrowseRow = { proposalId?: string; memory?: MemoryAction; resource?: ResourceAction; historical?: boolean; title: string; key: string; status: string; detail: () => string; sections?: () => Section[]; sop?: SopRowMeta };
 import { panelText } from "./panel-text.ts";
-const labels = ["Workspace", "Proposals", "Artifacts", "Memory"];
+const labels = ["Workspace", "Proposals", "Artifacts", "Memory", "SOPs"];
 const clean = (text: string) => text.replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, " ");
 
 export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], tab: number, initialKey?: string, clipboard = copyToClipboard, onProposalOpen?: (key: string) => void, onMemoryDecision?: (decision: MemoryDecision) => Promise<void>, destination?: { section: "Plan" | "Review"; node?: string }) {
@@ -25,12 +26,33 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		let globalScope = false;
 		let memoryTabs: { left: number; right: number; globalScope: boolean }[] = [];
 		let memory: ReturnType<typeof memoryPage> | undefined;
+		let statsSop: ReturnType<typeof sopStats> | undefined;
+		let sopGlobal = false;
+		let sopTabs: { left: number; right: number; globalScope: boolean }[] = [];
+		let sop: ReturnType<typeof sopPage> | undefined;
+		let sopAllRows: BrowseRow[] = [];
+		let sopQuery = "";
+		let sopFilterMode = false;
+		let sopTop = 0;
+		let sopHits: (number | undefined)[] = [];
+		function applySopFilter() {
+			const query = sopQuery.trim().toLowerCase();
+			pages[SOP_TAB] = query
+				? sopAllRows.filter(row => (row.sop?.search ?? row.title).toLowerCase().includes(query))
+				: sopAllRows;
+		}
 		function switchTab(next: number) {
 			tab = next;
 			if (tab === MEMORY_TAB) {
 				stats = memoryStats(ctx);
 				memory = memoryPage(ctx, globalScope);
 				pages[tab] = memory.rows;
+			}
+			if (tab === SOP_TAB) {
+				statsSop = sopStats(ctx);
+				sop = sopPage(ctx, sopGlobal);
+				sopAllRows = sop.rows;
+				applySopFilter();
 			}
 		}
 		switchTab(tab);
@@ -60,6 +82,16 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			[positions[tab], otherPosition] = [otherPosition, positions[tab]];
 			[starts[tab], otherStart] = [otherStart, starts[tab]];
 			switchTab(MEMORY_TAB);
+		}
+		function showSopScope(next: boolean) {
+			if (next === sopGlobal) return;
+			sopGlobal = next;
+			sopQuery = "";
+			sopFilterMode = false;
+			positions[SOP_TAB] = 0;
+			starts[SOP_TAB] = 0;
+			sopTop = 0;
+			switchTab(SOP_TAB);
 		}
 		let box = { x: 0, y: 0, width: 0, height: 0, inset: 0, body: 0 };
 		const t = panelText();
@@ -291,7 +323,9 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					if (detail && sections[section].workflow) workflow.move(delta);
 					else if (detail && sections[section].execution) plan.move(delta);
 					else if (detail) offset = Math.max(0, Math.min(limit, offset + delta));
-					else {
+					else if (tab === SOP_TAB) {
+						positions[tab] = Math.max(0, Math.min(pages[tab].length - 1, positions[tab] + delta));
+					} else {
 						const start = Math.max(0, Math.min(pages[tab].length - size, starts[tab] + delta));
 						starts[tab] = start;
 						positions[tab] = Math.max(start, Math.min(start + size - 1, positions[tab]));
@@ -326,13 +360,17 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					} else if (!detail && tab === MEMORY_TAB && y === box.body - 1 && memoryTabs.length) {
 						const target = memoryTabs.find(item => col >= item.left && col < item.right);
 						if (target) showMemoryScope(target.globalScope);
+					} else if (!detail && tab === SOP_TAB && y === box.body - 1 && sopTabs.length) {
+						const target = sopTabs.find(item => col >= item.left && col < item.right);
+						if (target) showSopScope(target.globalScope);
 					} else if (!detail && x >= box.inset && x < box.width - box.inset && y >= box.body && y < box.body + size) {
-						const index = starts[tab] + y - box.body;
-						const row = pages[tab][index];
-						if (row) {
+						const lineOffset = y - box.body;
+						const index = tab === SOP_TAB ? sopHits[lineOffset] : starts[tab] + lineOffset;
+						const row = index === undefined ? undefined : pages[tab][index];
+						if (row && index !== undefined) {
 							positions[tab] = index;
 							clicked = row;
-							if (tab === 0 || tab === MEMORY_TAB || (event.clickCount === 2 && previous === row)) openRow(row);
+							if (tab === 0 || tab === MEMORY_TAB || tab === SOP_TAB || (event.clickCount === 2 && previous === row)) openRow(row);
 						}
 					}
 				}
@@ -341,6 +379,40 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			handleInput(data) {
 				clicked = undefined;
 				notice = "";
+				if (!detail && tab === SOP_TAB) {
+					if (sopFilterMode) {
+						if (matchesKey(data, "enter")) sopFilterMode = false;
+						else if (keys.matches(data, "tui.select.cancel")) {
+							sopFilterMode = false;
+							sopQuery = "";
+							applySopFilter();
+							positions[SOP_TAB] = 0; sopTop = 0;
+						} else if (matchesKey(data, "backspace") || data === "\x7f" || data === "\b") {
+							sopQuery = [...sopQuery].slice(0, -1).join("");
+							applySopFilter();
+							positions[SOP_TAB] = 0; sopTop = 0;
+						} else if (data.length >= 1 && !data.startsWith("\x1b") && !/[\x00-\x1f\x7f]/.test(data)) {
+							sopQuery += data;
+							applySopFilter();
+							positions[SOP_TAB] = 0; sopTop = 0;
+						}
+						tui.requestRender();
+						return;
+					}
+					if (data === "/") {
+						sopFilterMode = true;
+						sopTop = 0;
+						tui.requestRender();
+						return;
+					}
+					if (sopQuery && keys.matches(data, "tui.select.cancel")) {
+						sopQuery = "";
+						applySopFilter();
+						positions[SOP_TAB] = 0; sopTop = 0;
+						tui.requestRender();
+						return;
+					}
+				}
 				if (data === "m" || data === "M" || matchesKey(data, "ctrl+shift+c")) return void copy("record");
 				if (data === "Y" || matchesKey(data, "shift+y")) return void copy("tab");
 				if (data === "y" || matchesKey(data, "y")) return void copy("line");
@@ -351,8 +423,9 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				if (action && matchesKey(data, "d")) { changeSection(section + 1); tui.requestRender(); return; }
 				const hadSelection = selection.held;
 				selection.clear(); lineIndex = 0;
-				if (!detail && tab === MEMORY_TAB && matchesKey(data, "k")) {
-					showMemoryScope(!globalScope);
+				if (!detail && (tab === MEMORY_TAB || tab === SOP_TAB) && matchesKey(data, "k")) {
+					if (tab === MEMORY_TAB) showMemoryScope(!globalScope);
+					else showSopScope(!sopGlobal);
 					tui.requestRender();
 					return;
 				}
@@ -462,7 +535,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				let left = box.inset;
 				const counter = detail ? `${section + 1}/${sections.length}` : `${rows.length ? index + 1 : 0}/${rows.length}`;
 				const compact = width < 40;
-				const names = detail ? sections.map(s => opened?.sections ? t(s.name) : s.name) : (compact ? ["Work", "Props", "Files", "Mem"] : labels).slice(0, pages.length).map(t);
+				const names = detail ? sections.map(s => opened?.sections ? t(s.name) : s.name) : (compact ? ["Work", "Props", "Files", "Mem", "SOP"] : labels).slice(0, pages.length).map(t);
 				if (detail && sections.length > 1 && width < visibleWidth(names.join("  ")) + 4 + counter.length) {
 					for (let i = 0; i < names.length; i++) if (i !== section) names[i] = names[i].slice(0, 2);
 				}
@@ -475,6 +548,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					return text;
 				}).join("  ");
 				memoryTabs = [];
+				sopTabs = [];
 				const pinned: string[] = [];
 				const capacity = height - (framed ? 5 : 2);
 				if (tab === MEMORY_TAB && !detail && stats && memory && capacity > 1) {
@@ -515,6 +589,33 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 						const left = visibleWidth(nav);
 						nav += globalScope === Boolean(i) ? accent(`[${label}]`) : label;
 						memoryTabs.push({ left, right: visibleWidth(nav), globalScope: Boolean(i) });
+						nav += "  ";
+					}
+					nav += theme.fg("muted", t("K Switch"));
+					pinned.push(nav + " " + border("─".repeat(Math.max(0, width - visibleWidth(nav) - 1))));
+				}
+				if (tab === SOP_TAB && !detail && statsSop && sop && capacity > 1) {
+					const metric = (label: string, value?: number | string) => theme.fg("muted", t(label)) + " " + accent(String(value ?? "—"));
+					const metrics = [metric("Project SOPs", statsSop.project), metric("Global SOPs", statsSop.global)];
+					const info: string[] = [];
+					const full = metrics.join("   ");
+					if (visibleWidth(full) <= width) info.push(full);
+					else {
+						const lines = [metrics[0]];
+						if (visibleWidth(`${lines[0]}   ${metrics[1]}`) <= width) lines[0] = `${lines[0]}   ${metrics[1]}`;
+						else lines.push(metrics[1]);
+						info.push(...lines);
+					}
+					if (sopQuery) {
+						info.push(theme.fg("muted", t("Filter")) + " " + accent(`${rows.length}/${sopAllRows.length}`) + "  " + theme.fg("muted", clean(sopQuery)));
+					}
+					const room = Math.max(0, capacity - 1);
+					pinned.push(...info.slice(0, room));
+					let nav = "";
+					for (const [i, label] of [t("Project"), t("Global")].entries()) {
+						const left = visibleWidth(nav);
+						nav += sopGlobal === Boolean(i) ? accent(`[${label}]`) : label;
+						sopTabs.push({ left, right: visibleWidth(nav), globalScope: Boolean(i) });
 						nav += "  ";
 					}
 					nav += theme.fg("muted", t("K Switch"));
@@ -566,9 +667,13 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				} else if (detail) {
 					let lines: readonly string[];
 					try {
-						lines = tab === MEMORY_TAB
-							? clean(sections[section].body).split("\n").flatMap(line => wrapTextWithAnsi(line, Math.max(2, width)))
-							: detail.render(Math.max(2, width));
+						if (tab === MEMORY_TAB) lines = clean(sections[section].body).split("\n").flatMap(line => wrapTextWithAnsi(line, Math.max(2, width)));
+						else if (tab === SOP_TAB) {
+							const readingWidth = Math.min(width, 80);
+							const rendered = detail.render(Math.max(2, readingWidth));
+							const pad = " ".repeat(Math.max(0, Math.floor((width - readingWidth) / 2)));
+							lines = rendered.map(line => pad + line);
+						} else lines = detail.render(Math.max(2, width));
 					}
 					catch { lines = [theme.fg("error", "Unable to render Markdown")]; }
 					limit = Math.max(0, lines.length - size);
@@ -579,6 +684,65 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					}
 					offset = Math.min(offset, limit);
 					content = lines.slice(offset, offset + size);
+				} else if (tab === SOP_TAB && sop) {
+					const model: { text: string; rowIndex?: number }[] = [];
+					let lastGroup: string | undefined;
+					const wide = width >= 76;
+					const plainNames = sopAllRows.map(row => {
+						const meta = row.sop;
+						if (!meta) return clean(row.title);
+						const badges = meta.badges.map(badge => t(badge)).join(" ");
+						return clean(meta.name) + (badges ? ` ${badges}` : "");
+					});
+					const longest = plainNames.reduce((max, name) => Math.max(max, visibleWidth(name)), 0);
+					const nameWidth = wide ? Math.max(14, Math.min(44, Math.floor(width * 0.55), longest)) : width;
+					rows.forEach((row, i) => {
+						const meta = row.sop;
+						if (!meta) {
+							model.push({ text: clean(row.title), rowIndex: i });
+							return;
+						}
+						if (meta.group !== lastGroup) {
+							if (lastGroup !== undefined) model.push({ text: "" });
+							model.push({ text: theme.fg("accent", theme.bold(t(meta.group || "General"))) });
+							lastGroup = meta.group;
+						}
+						const selected = i === index;
+						const marker = selected ? accent("› ") : "  ";
+						const namePlain = clean(meta.name);
+						const badgePlain = meta.badges.length ? ` ${meta.badges.map(badge => t(badge)).join(" ")}` : "";
+						const summary = clean(meta.summary).replaceAll("\n", " ");
+						if (wide) {
+							const nameStyled = (selected ? accent(namePlain) : theme.bold(namePlain)) + theme.fg("muted", badgePlain);
+							const cell = nameStyled + " ".repeat(Math.max(0, nameWidth - visibleWidth(namePlain + badgePlain)));
+							const summaryWidth = Math.max(4, width - 2 - nameWidth - 2);
+							const summaryText = truncateToWidth(summary, summaryWidth);
+							model.push({ text: marker + cell + "  " + theme.fg("muted", summaryText), rowIndex: i });
+						} else {
+							const first = truncateToWidth((selected ? accent(namePlain) : theme.bold(namePlain)) + theme.fg("muted", badgePlain), Math.max(2, width - 2));
+							model.push({ text: marker + first, rowIndex: i });
+							const summaryText = truncateToWidth(summary, Math.max(4, width - 4));
+							model.push({ text: "    " + theme.fg("muted", summaryText), rowIndex: i });
+						}
+					});
+					const rowLines = new Map<number, { first: number; last: number }>();
+					model.forEach((line, i) => {
+						if (line.rowIndex === undefined) return;
+						const entry = rowLines.get(line.rowIndex);
+						if (entry) entry.last = i;
+						else rowLines.set(line.rowIndex, { first: i, last: i });
+					});
+					const selectedLines = rowLines.get(index);
+					const maxTop = Math.max(0, model.length - size);
+					if (selectedLines) {
+						if (selectedLines.first < sopTop) sopTop = selectedLines.first;
+						if (selectedLines.last >= sopTop + size) sopTop = selectedLines.last - size + 1;
+					}
+					sopTop = Math.max(0, Math.min(maxTop, sopTop));
+					const window = model.slice(sopTop, sopTop + size);
+					sopHits = window.map(line => line.rowIndex);
+					content = window.map(line => line.text);
+					if (!content.length) content.push(sopQuery ? t("No matches") : t(sop?.error ? "Unavailable" : "No SOPs."));
 				} else {
 					content = rows.slice(start, start + size).map((row, i) => {
 						const title = clean(row.title).replaceAll("\n", " ");
@@ -612,7 +776,10 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				const shortcuts = detail ? (sections[section].checkpointPage ? 'C Checkpoints · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
 				const archiveHint = checkpointArchive ? `Page ${checkpointArchive.index + 1} · [ Newer  ] Older · Esc History · ↑↓ Scroll` : "";
 				const planHint = execution ? keysText(`${execution.notice ? "! Notice  " : ""}${staleView ? "Refresh failed · " : ""}↑↓ Move  Space Toggle  ${plan.child ? "o Child  " : ""}f Focus  e/c All  Y Copy  Tab Views  Esc Back`) + jump : "";
-				const controls = selection.active ? keysText("Ctrl+C Copy · Esc Clear") : archiveHint ? keysText(archiveHint) : planHint || monitorHint || keysText(shortcuts) + (sections[section]?.taskGroups ? keysText(jump) : jump) + keysText(detail && sections[section].taskGroups && link ? copyHelp : hints + " · " + copyHelp);
+				const defaultControls = selection.active ? keysText("Ctrl+C Copy · Esc Clear") : archiveHint ? keysText(archiveHint) : planHint || monitorHint || keysText(shortcuts) + (sections[section]?.taskGroups ? keysText(jump) : jump) + keysText(detail && sections[section].taskGroups && link ? copyHelp : hints + " · " + copyHelp);
+				const controls = !detail && tab === SOP_TAB && !selection.active
+					? t(sopFilterMode ? "Type to filter · Backspace delete · Enter apply · Esc clear" : "Tab Views · Enter details · / Filter · K Switch · Esc Close")
+					: defaultControls;
 				const decisionHint = detail && !selection.active && !unavailable && opened?.memory
 					? `${t(opened.memory.item.state === "approved" ? "A Retry save" : "A Approve   R Reject")} · D ${t(section ? "Summary" : "Details")} · Esc ${t("Back")}` : "";
 				const footer = theme.fg("muted", notice || decisionHint || resourceFooter || controls);

@@ -3,6 +3,7 @@ import { branchIndex, projectProposals } from "./task-references.ts";
 import { grouped, taskPrefix } from "./task-projection.ts";
 import { browseTasks } from "./task-browser.ts";
 import { decideMemory, MEMORY_TAB, OPEN_MEMORY } from "./memory-permission.ts";
+import { SOP_TAB } from "./sop-browser.ts";
 import { projectArtifacts } from "./task-artifacts.ts";
 import { clean, list, pages, status } from "./current-plan.ts";
 import type { TaskRegion } from "./agent-activity.ts";
@@ -16,7 +17,7 @@ export function taskInteraction(pi: ExtensionAPI, refresh: () => void) {
 	const unsubscribeMemory = pi.events.on(OPEN_MEMORY, data => {
 		if (session?.mode === "tui" && session.sessionManager.getSessionId() === (data as { session: string }).session) void show(session, "memory");
 	});
-	async function show(ctx: ExtensionContext, proposals: boolean | "memory" = false, key?: string, tags?: string, artifactQuery?: string, destination?: Parameters<NonNullable<TaskRegion["openTask"]>>[1]) {
+	async function show(ctx: ExtensionContext, proposals: boolean | "memory" | "sops" = false, key?: string, tags?: string, artifactQuery?: string, destination?: Parameters<NonNullable<TaskRegion["openTask"]>>[1]) {
 		if (browsing) return;
 		browsing = true;
 		try {
@@ -35,7 +36,8 @@ export function taskInteraction(pi: ExtensionAPI, refresh: () => void) {
 				if (label) row.title = `${label} ${row.title}`;
 			}
 			data.push([]); // Load Memory only when the tab is visited.
-			const tab = proposals === "memory" ? MEMORY_TAB : artifactQuery !== undefined ? 2 : proposals ? 1 : 0;
+			data.push([]); // Load SOPs only when the tab is visited.
+			const tab = proposals === "memory" ? MEMORY_TAB : proposals === "sops" ? SOP_TAB : artifactQuery !== undefined ? 2 : proposals ? 1 : 0;
 			if (key && !data[tab].some(row => row.key === key)) return ctx.ui.notify("Record unavailable", "warning");
 			const branch = session;
 			await browseTasks(ctx, data, tab, key, undefined, id => {
@@ -59,10 +61,15 @@ export function taskInteraction(pi: ExtensionAPI, refresh: () => void) {
 		description: "Open the Memory tab in Tasks",
 		async handler(_args, ctx) { if (ctx.mode === "tui") await show(ctx, "memory"); },
 	});
+	pi.registerCommand("sops", {
+		description: "Open the SOPs tab in Tasks",
+		async handler(_args, ctx) { if (ctx.mode === "tui") await show(ctx, "sops"); },
+	});
 	pi.registerCommand("tasks", {
-		description: "Browse tasks, /tasks memory, /tasks artifacts [query] or /tasks proposals [tag,tag]",
+		description: "Browse tasks, /tasks memory, /tasks sops, /tasks artifacts [query] or /tasks proposals [tag,tag]",
 		async handler(args, ctx) {
 			if (ctx.mode === "tui" && args.trim() === "memory") return show(ctx, "memory");
+			if (ctx.mode === "tui" && args.trim() === "sops") return show(ctx, "sops");
 			if (/^artifacts(?:\s|$)/.test(args.trim())) {
 				const query = args.trim().slice("artifacts".length).trim();
 				if (ctx.mode === "tui") return show(ctx, false, undefined, undefined, query);

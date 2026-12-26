@@ -2,6 +2,7 @@
 name: github-proton-notion
 description: Manage Proton Mail and GitHub account records in Notion.
 when_to_use: Use when locating, recording or updating Proton Mail addresses or GitHub account status in Notion.
+category: accounts-services
 version: 1.0
 update_date: 2026-12-17
 aliases:

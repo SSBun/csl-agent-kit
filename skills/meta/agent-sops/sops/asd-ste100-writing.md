@@ -2,6 +2,7 @@
 name: asd-ste100-writing
 description: Use ASD-STE100 Issue 9 for clear technical documents and English responses.
 when_to_use: Use when writing or editing internal technical documents, SOPs, runbooks, technical explanations, or English response text with ASD-STE100 Simplified Technical English and clear response formatting.
+category: writing-knowledge
 version: 1.0
 update_date: 2026-11-09
 do_not_use_when:

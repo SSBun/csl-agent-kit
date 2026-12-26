@@ -9,6 +9,7 @@ export interface SopCandidate {
 	when_to_use: string;
 	do_not_use_when?: string | string[];
 	globs: string[];
+	category?: string;
 	source: string;
 	file: string;
 	reason: string;
@@ -47,9 +48,10 @@ function focusedTaskQuery(workspace: string, taskId: string | undefined): string
 
 export function formatSopLine(sop: SopCandidate): string {
 	const globs = sop.globs.length ? ` [globs: ${sop.globs.join(", ")}]` : "";
+	const category = typeof sop.category === "string" && sop.category.trim() ? ` [category: ${sop.category.trim()}]` : "";
 	const exclusions = [sop.do_not_use_when ?? []].flat().join(" / ");
 	return [
-		`- ${sop.name}: ${sop.when_to_use}${globs} (${sop.source}: ${sop.file})`,
+		`- ${sop.name}: ${sop.when_to_use}${category}${globs} (${sop.source}: ${sop.file})`,
 		`  Match: ${sop.reason}.`,
 		exclusions && `  Do not use when: ${exclusions}`,
 	].filter(Boolean).join("\n");

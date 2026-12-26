@@ -22,52 +22,62 @@ function parseFrontmatter(text) {
   return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
 }
 
-function listMarkdown(dir) {
+function listMarkdown(dir, log = console.error) {
   let entries;
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
   } catch (error) {
-    if (error.code !== 'ENOENT') console.error(`Cannot scan SOP directory ${dir}: ${error.message}`);
+    if (error.code !== 'ENOENT') log(`Cannot scan SOP directory ${dir}: ${error.message}`);
     return [];
   }
 
   return entries.sort((a, b) => a.name.localeCompare(b.name)).flatMap((entry) => {
     const file = path.join(dir, entry.name);
-    if (entry.isDirectory() && entry.name !== 'references') return listMarkdown(file);
+    if (entry.isDirectory() && entry.name !== 'references') return listMarkdown(file, log);
     return entry.isFile() && entry.name.endsWith('.md') ? [file] : [];
   });
 }
 
-function loadSops({ workspace = process.cwd(), userSopDir = resolveUserSopDir() } = {}) {
+function sopSources({ workspace = process.cwd(), userSopDir = resolveUserSopDir(), scope = 'all' } = {}) {
   const projectSopDir = path.join(path.resolve(workspace), '.csl-agent-kit', 'sops');
-  const sources = [
-    { dir: path.join(repoSkillDir, 'sops'), source: 'built-in' },
-    { dir: userSopDir, source: 'user' },
-    { dir: projectSopDir, source: 'project' },
-  ];
+  const builtIn = { dir: path.join(repoSkillDir, 'sops'), source: 'built-in' };
+  const user = { dir: userSopDir, source: 'user' };
+  const project = { dir: projectSopDir, source: 'project' };
+  if (scope === 'project') return [project];
+  if (scope === 'global') return [builtIn, user];
+  return [builtIn, user, project];
+}
+
+function scanSource({ dir, source }, log) {
+  const groups = new Map();
+  for (const file of listMarkdown(dir, log)) {
+    try {
+      const fm = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+      if (!['name', 'description', 'when_to_use'].every((key) =>
+        typeof fm[key] === 'string' && fm[key].trim())) continue;
+      const name = fm.name.trim();
+      const globs = Array.isArray(fm.globs)
+        ? fm.globs.filter((glob) => typeof glob === 'string')
+        : typeof fm.globs === 'string' ? [fm.globs] : [];
+      const category = typeof fm.category === 'string' ? fm.category.trim() : '';
+      const sop = { ...fm, file, source, name, globs, category };
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(sop);
+    } catch (error) {
+      log(`Cannot load SOP ${file}: ${error.message}`);
+    }
+  }
+  return groups;
+}
+
+function loadFromSources(sources, log = console.error) {
   const byName = new Map();
 
-  for (const { dir, source } of sources) {
-    const groups = new Map();
-    for (const file of listMarkdown(dir)) {
-      try {
-        const fm = parseFrontmatter(fs.readFileSync(file, 'utf8'));
-        if (!['name', 'description', 'when_to_use'].every((key) =>
-          typeof fm[key] === 'string' && fm[key].trim())) continue;
-        const name = fm.name.trim();
-        const globs = Array.isArray(fm.globs)
-          ? fm.globs.filter((glob) => typeof glob === 'string')
-          : typeof fm.globs === 'string' ? [fm.globs] : [];
-        const sop = { ...fm, file, source, name, globs };
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(sop);
-      } catch (error) {
-        console.error(`Cannot load SOP ${file}: ${error.message}`);
-      }
-    }
+  for (const entry of sources) {
+    const groups = scanSource(entry, log);
     for (const [name, matches] of groups) {
       if (matches.length > 1) {
-        console.error(`Duplicate SOP name "${name}" in ${source}: ${matches.map(({ file }) => file).join(', ')}`);
+        log(`Duplicate SOP name "${name}" in ${entry.source}: ${matches.map(({ file }) => file).join(', ')}`);
         // Do not select an ambiguous definition or expose a lower-precedence fallback.
         byName.delete(name);
         continue;
@@ -77,6 +87,15 @@ function loadSops({ workspace = process.cwd(), userSopDir = resolveUserSopDir() 
   }
 
   return [...byName.values()];
+}
+
+function loadSops({ workspace = process.cwd(), userSopDir = resolveUserSopDir(), scope = 'all', quiet = false } = {}) {
+  return loadFromSources(sopSources({ workspace, userSopDir, scope }), quiet ? () => {} : console.error);
+}
+
+function loadScopedSops({ scope, workspace = process.cwd(), userSopDir = resolveUserSopDir(), quiet = false } = {}) {
+  if (scope !== 'global' && scope !== 'project') throw new Error('scope must be global or project');
+  return loadFromSources(sopSources({ workspace, userSopDir, scope }), quiet ? () => {} : console.error);
 }
 
 function resolveUserSopDir() {
@@ -248,7 +267,8 @@ async function main() {
     console.log('Available SOP summaries:');
     for (const sop of loadSops()) {
       const globs = sop.globs.length ? sop.globs.join(', ') : 'none';
-      console.log(`- ${sop.name}: ${sop.when_to_use} [globs: ${globs}] (${sop.source}: ${sop.file})`);
+      const category = sop.category ? ` [category: ${sop.category}]` : '';
+      console.log(`- ${sop.name}: ${sop.when_to_use}${category} [globs: ${globs}] (${sop.source}: ${sop.file})`);
     }
     console.log('Read the full SOP before following it. SOPs never override higher-priority instructions or tool permissions.');
     return;
@@ -268,6 +288,7 @@ async function main() {
 module.exports = {
   findCandidates,
   formatCandidates,
+  loadScopedSops,
   loadSops,
   parseFrontmatter,
   scoreSop,
