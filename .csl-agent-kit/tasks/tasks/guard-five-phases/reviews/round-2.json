@@ -1,0 +1,154 @@
+{
+  "taskId": "guard-five-phases",
+  "snapshot": "snapshot:guard-five-phases:aabe1c604a07285586fc12b8401177b1241a7a6166868b30521c50ac005013ab",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "aabe1c604a07285586fc12b8401177b1241a7a6166868b30521c50ac005013ab",
+  "files": [
+    "bin/tasks/lifecycle.js",
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-task-session.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-controller.ts",
+    "pi/lib/guard-goal.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs",
+    "tests/run-pi-tests.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-3",
+        "requirement": "P5：用户停止后禁止新派发，但在途请求完成时仍须记账核实；停止不能丢失已发生的外部结果。",
+        "location": "pi/lib/embedded-guard.ts:230、250–263、366–374；pi/extensions/csl-guard.ts:59–63；node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js:580、607–616",
+        "trigger": "中优先级。A 为已通过 reserve 的专用投递工具，正在 await 外部请求；此时 B 从 /guard 或面板执行 stop。hold 将 pending 移入 history 并删除 pending，状态设为 stopped。外部请求可能已经提交，随后即使工具正常返回 deliveryId，toolResult 也只查询 current().pending，找不到原调用便直接返回。宿主在工具执行返回后仍调用 afterToolCall，因此这是实际可达的异步交错。",
+        "impact": "外部投递已发生，但 Guard 的 delivered、receipt 和 deliveredAt 不更新，历史中的调用也不能补齐结果。resolve 仅接受 unknown，stopped 无法进入对账结算路径；重开会话同样不会恢复该在途调用。界面和持久账本长期保留未知结果及错误计数，违反停止后的记账与恢复保证。",
+        "fix": "将停止派发与在途结果跟踪分开。停止后保留按 guard、round、call 标识查找的持久在途记录，允许迟到回执仅更新账本而不恢复派发；为停止状态提供只对账的恢复入口。补充隔离测试：工具请求挂起期间 stop，再返回可信 deliveryId，断言只记账一次、保持停止且不发送下一轮。"
+      },
+      {
+        "id": "TR-4",
+        "requirement": "P4/P5：最终复核后的自动修复应能在重启后继续，持久化恢复须覆盖生命周期转换的中间状态。",
+        "location": "pi/lib/embedded-guard.ts:175–177、181–185、232–234、298–301；bin/tasks/lifecycle.js:134–150；bin/tasks/store.js:348–350、356；bin/tasks/files.js:254–286、311–341",
+        "trigger": "中优先级。已完成且独立验收通过的 Goal Task 经最终评估发现缺口，进入 reopen。第一条 store(reopen) 已完成持久提交、释放 Task 存储锁，将 Task 变为 pending；进程在第二条 store(start) 前退出。这两条调用分别提交，不属于同一事务，也没有持久的修复初始化标志。",
+        "impact": "会话重开后 Guard 仍尝试处理原目标，但 task() 将 pending 判为 inactive，tick 把 Guard 置为 blocked。用户仅执行 Guard resume 也会再次遇到同一错误，自动修复无法恢复，必须额外手动启动 Task。底层事务恢复只能恢复单次 reopen 写入，不能补执行后续 start。",
+        "fix": "为 Goal 修复保存可恢复的初始化阶段，或提供原子的保留成果并重新启动转换。恢复时只对已登记的修复转换安全补齐 start，保留用户主动暂停等边界。增加 reopen 已提交而 start 未执行的崩溃注入测试，确认重开后沿用原 Task 继续修复。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "P1：统一 Contract，完整表达 Goal、无限循环和有限循环，并兼容旧计划。",
+        "location": "pi/lib/guard-controller.ts:65–107；pi/lib/embedded-guard.ts:53–72、110–118；skills/meta/agent-guard/references/tool-contract.md:9–16；tests/guard-controller.test.mjs:400–414",
+        "observed": "policy 分别约束 goal 的绑定任务和 loop 的独立指令、调度、验收条件；rounds 可省略，旧计划无新增字段时返回旧语义。读取了对应测试断言。反例检查：goal 携带 rounds、loop 绑定固定 taskId、非法 cadence 均有拒绝条件；旧存储若声明新 mode 却缺 control 会明确拒绝。未独立执行测试或穷举旧版本存储。"
+      },
+      {
+        "requirement": "P2：相同输入产生确定性决策，并优先处理停止、到期和不确定结果。",
+        "location": "pi/lib/guard-controller.ts:42–59；pi/lib/embedded-guard.ts:269–301；tests/guard-controller.test.mjs:374–390",
+        "observed": "reconcile 是无时钟、无存储副作用的条件决策函数，停止、到期、不确定和忙碌具有固定优先级。实际调度入口另有 unknown 全局阻断、单 pending 和宿主 idle 检查。反例检查：同时提供 completed/full 与 stopped/uncertain 时先返回 wait/reconcile；代码及测试覆盖此优先级。确定性决策本身不能补足 TR-3、TR-4 所述持久状态转换。"
+      },
+      {
+        "requirement": "P3：独立轮次 Task、有限配额、无重复结算，以及限制无进展重试。",
+        "location": "pi/lib/guard-loop.ts:32–115；pi/lib/embedded-guard.ts:342–357、416–421；tests/guard-controller.test.mjs:53–132、242–301",
+        "observed": "创建 Task 前先保存稳定轮次身份；重试沿用 round.taskId。投递前持久保存 reserved，回执按 Guard 内的稳定 deliveryId 文件去重；结算后删除 round 并增加 verified。TR-1 的 note 反例已受高水位 guard 约束：普通 Task version 更新不再重置预算，只有完成步骤数或首次投递回执增加才重置。读取了十轮、重复回执、重启保留名额及连续 note 的测试；这些是测试源码检查，非本次运行结果。"
+      },
+      {
+        "requirement": "P4：阶段与最终目标独立评估，拒绝过期结果，并保留已完成工作进行修复。",
+        "location": "pi/lib/guard-goal.ts:4–57；pi/lib/embedded-guard.ts:145–177、308–310；bin/tasks/lifecycle.js:134–148；tests/guard-controller.test.mjs:186–237",
+        "observed": "评估请求使用独立消息且不传工具；返回后检查 Guard revision、状态及 Task version。goalRepair 重开前验证既有独立审查，保留 states、deliverables 和 checkpoints，失效旧审查并清空目标验收结果以要求重新验收。测试明确断言完成步骤及其结果、交付物仍存在，旧评估不能结案。反例检查发现重开与启动之间缺少恢复状态，形成 TR-4。"
+      },
+      {
+        "requirement": "P5：持久化、超时、重复事件、停止与 UI 恢复。",
+        "location": "bin/guards/runtime.js:26–89；pi/lib/embedded-guard.ts:97–135、250–305、335–348；pi/extensions/csl-guard.ts:136–181、210–235；pi/lib/guard-label.ts；pi/lib/guard-runtime-preview.ts；tests/guard-controller.test.mjs:242–372",
+        "observed": "Guard 使用会话 owner 锁和替换写入；发送前提交 pending，未收到唤醒的重开路径生成新尝试，receive 校验当前 wake 和内容。Task 存储另用独立锁及单操作日志事务，不能保护两次 store 调用之间的转换。UI 展示轮次、验收数、缺口和保留状态。反例检查确认停止能撤销后续工具准入，但在途工具 await 期间停止会删除回执查找入口，形成 TR-3；现有停止测试只检查不再派发，未模拟迟到回执。"
+      },
+      {
+        "requirement": "每阶段执行对应隔离功能测试，保持非在线部署。",
+        "location": "tests/guard-controller.test.mjs:1–415；tests/run-pi-tests.js:3–25；所提供 verification.txt 摘录",
+        "observed": "已从头读完全部 13 个 review.files 及所有续页。新增测试包含 P1–P5 的分类用例，使用临时工作区、模拟模型、模拟投递工具与模拟 Pi 事件；测试运行器包含该文件。作者记录称 105 项 Pi 测试及 14 项存储测试通过。反证边界：源码和汇总记录不能证明五阶段曾按顺序分别执行测试，也没有覆盖本次两个故障交错。本次未执行测试、修改文件或部署。"
+      }
+    ],
+    "risks": [
+      "Target guard-five-phases 的完整快照身份未独立验证：当前工具提供文件读取和逐文件 Git 状态，未提供计算 SHA-256 的执行能力。已见 embedded-guard.ts 为已修改文件、guard-loop.ts 和 guard-controller.test.mjs 为未跟踪文件，这本身不构成缺陷，也不足以证明与所给 fingerprint 一致。完整指纹核验受阻，发现适用于本次实际读取的内容。",
+      "Target guard-five-phases 的阶段执行顺序缺少逐阶段、绑定快照的运行证据；现有作者材料是汇总回归记录。是否满足“按顺序逐阶段测试”无法独立确认。",
+      "本次已核对指定宿主工具执行与结果事件路径，但未进行真实多进程、断电、平台幂等或在线投递验证。上述能力未由隔离模拟证明；没有据此另报推测性缺陷。"
+    ],
+    "previous": [
+      "TR-1：已解决原反例。guard-loop.ts:97–101 用完成步骤数与首次投递回执的高水位替代 Task version；普通 note 不增加该值。tests/guard-controller.test.mjs:107–131 覆盖连续 note、一次真实回执重置及随后 exhausted。本次为静态核实，未重跑。",
+      "TR-2：已解决原重开清空已完成步骤和交付物的核心问题。embedded-guard.ts:176 使用 goalRepair；lifecycle.js:139–148 保留步骤状态、步骤结果、交付物与检查点，清空目标验收记录并要求重新验收。tests/guard-controller.test.mjs:211–216 对保留行为有明确断言。新增的重开中途崩溃问题另记 TR-4。"
+    ],
+    "authorEvidence": "已检查用户提供的 verification.txt 摘录及其中声明的快照、文件哈希、测试数量、类型检查和技能检查结果，并对照实际测试源码与实现。作者称 npm run test:pi 为 105/105、Task 存储测试为 14/14，类型与技能检查通过；这些均属于继承证据，本次未独立运行。未使用动态任务日志证明实现正确。",
+    "limits": "实际模式为单次只读复审。范围为用户列出的 13 个文件、相关 Guard/Task 存储依赖和指定真实宿主接口；已完整读取全部列出文件并跟随续页。允许工具不包含测试或哈希执行接口，未运行测试、嵌套 CLI、编辑文件或更改任务状态。项目文本 search 调用返回范围操作失败，因此调用关系主要通过直接读取 import、入口及依赖核实；未完成无范围限制的仓库审计。没有独立的快照哈希证据，不能声称已完成完整快照身份验证。"
+  },
+  "runId": "236233ba-5172-44f2-a15b-85f317f74163",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-five-phases/evidence/verification.txt",
+      "sha256": "587de03064a7e4112f1bc861454e9cca1cdfcf8f01213b8fc010cde3294da692"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-three-scenarios/artifacts/design.md",
+      "sha256": "9a28347be3e32e7c79239b1ff61ad7f65f9227bf45fceff35efa784bab77f001"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/model-registry.d.ts",
+      "sha256": "ef3a3fb74b9b15bd7ca58c187367382116db6f24ea7fbda2b56898c849ef9aad"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+      "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-3: P5：用户停止后禁止新派发，但在途请求完成时仍须记账核实；停止不能丢失已发生的外部结果。 at pi/lib/embedded-guard.ts:230、250–263、366–374；pi/extensions/csl-guard.ts:59–63；node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js:580、607–616. 中优先级。A 为已通过 reserve 的专用投递工具，正在 await 外部请求；此时 B 从 /guard 或面板执行 stop。hold 将 pending 移入 history 并删除 pending，状态设为 stopped。外部请求可能已经提交，随后即使工具正常返回 deliveryId，toolResult 也只查询 current().pending，找不到原调用便直接返回。宿主在工具执行返回后仍调用 afterToolCall，因此这是实际可达的异步交错。 → 外部投递已发生，但 Guard 的 delivered、receipt 和 deliveredAt 不更新，历史中的调用也不能补齐结果。resolve 仅接受 unknown，stopped 无法进入对账结算路径；重开会话同样不会恢复该在途调用。界面和持久账本长期保留未知结果及错误计数，违反停止后的记账与恢复保证。. 将停止派发与在途结果跟踪分开。停止后保留按 guard、round、call 标识查找的持久在途记录，允许迟到回执仅更新账本而不恢复派发；为停止状态提供只对账的恢复入口。补充隔离测试：工具请求挂起期间 stop，再返回可信 deliveryId，断言只记账一次、保持停止且不发送下一轮。",
+    "TR-4: P4/P5：最终复核后的自动修复应能在重启后继续，持久化恢复须覆盖生命周期转换的中间状态。 at pi/lib/embedded-guard.ts:175–177、181–185、232–234、298–301；bin/tasks/lifecycle.js:134–150；bin/tasks/store.js:348–350、356；bin/tasks/files.js:254–286、311–341. 中优先级。已完成且独立验收通过的 Goal Task 经最终评估发现缺口，进入 reopen。第一条 store(reopen) 已完成持久提交、释放 Task 存储锁，将 Task 变为 pending；进程在第二条 store(start) 前退出。这两条调用分别提交，不属于同一事务，也没有持久的修复初始化标志。 → 会话重开后 Guard 仍尝试处理原目标，但 task() 将 pending 判为 inactive，tick 把 Guard 置为 blocked。用户仅执行 Guard resume 也会再次遇到同一错误，自动修复无法恢复，必须额外手动启动 Task。底层事务恢复只能恢复单次 reopen 写入，不能补执行后续 start。. 为 Goal 修复保存可恢复的初始化阶段，或提供原子的保留成果并重新启动转换。恢复时只对已登记的修复转换安全补齐 start，保留用户主动暂停等边界。增加 reopen 已提交而 start 未执行的崩溃注入测试，确认重开后沿用原 Task 继续修复。"
+  ],
+  "risks": [
+    "Target guard-five-phases 的完整快照身份未独立验证：当前工具提供文件读取和逐文件 Git 状态，未提供计算 SHA-256 的执行能力。已见 embedded-guard.ts 为已修改文件、guard-loop.ts 和 guard-controller.test.mjs 为未跟踪文件，这本身不构成缺陷，也不足以证明与所给 fingerprint 一致。完整指纹核验受阻，发现适用于本次实际读取的内容。",
+    "Target guard-five-phases 的阶段执行顺序缺少逐阶段、绑定快照的运行证据；现有作者材料是汇总回归记录。是否满足“按顺序逐阶段测试”无法独立确认。",
+    "本次已核对指定宿主工具执行与结果事件路径，但未进行真实多进程、断电、平台幂等或在线投递验证。上述能力未由隔离模拟证明；没有据此另报推测性缺陷。"
+  ],
+  "previous": [
+    "TR-1：已解决原反例。guard-loop.ts:97–101 用完成步骤数与首次投递回执的高水位替代 Task version；普通 note 不增加该值。tests/guard-controller.test.mjs:107–131 覆盖连续 note、一次真实回执重置及随后 exhausted。本次为静态核实，未重跑。",
+    "TR-2：已解决原重开清空已完成步骤和交付物的核心问题。embedded-guard.ts:176 使用 goalRepair；lifecycle.js:139–148 保留步骤状态、步骤结果、交付物与检查点，清空目标验收记录并要求重新验收。tests/guard-controller.test.mjs:211–216 对保留行为有明确断言。新增的重开中途崩溃问题另记 TR-4。"
+  ],
+  "checks": "P1：统一 Contract，完整表达 Goal、无限循环和有限循环，并兼容旧计划。 (pi/lib/guard-controller.ts:65–107；pi/lib/embedded-guard.ts:53–72、110–118；skills/meta/agent-guard/references/tool-contract.md:9–16；tests/guard-controller.test.mjs:400–414): policy 分别约束 goal 的绑定任务和 loop 的独立指令、调度、验收条件；rounds 可省略，旧计划无新增字段时返回旧语义。读取了对应测试断言。反例检查：goal 携带 rounds、loop 绑定固定 taskId、非法 cadence 均有拒绝条件；旧存储若声明新 mode 却缺 control 会明确拒绝。未独立执行测试或穷举旧版本存储。\nP2：相同输入产生确定性决策，并优先处理停止、到期和不确定结果。 (pi/lib/guard-controller.ts:42–59；pi/lib/embedded-guard.ts:269–301；tests/guard-controller.test.mjs:374–390): reconcile 是无时钟、无存储副作用的条件决策函数，停止、到期、不确定和忙碌具有固定优先级。实际调度入口另有 unknown 全局阻断、单 pending 和宿主 idle 检查。反例检查：同时提供 completed/full 与 stopped/uncertain 时先返回 wait/reconcile；代码及测试覆盖此优先级。确定性决策本身不能补足 TR-3、TR-4 所述持久状态转换。\nP3：独立轮次 Task、有限配额、无重复结算，以及限制无进展重试。 (pi/lib/guard-loop.ts:32–115；pi/lib/embedded-guard.ts:342–357、416–421；tests/guard-controller.test.mjs:53–132、242–301): 创建 Task 前先保存稳定轮次身份；重试沿用 round.taskId。投递前持久保存 reserved，回执按 Guard 内的稳定 deliveryId 文件去重；结算后删除 round 并增加 verified。TR-1 的 note 反例已受高水位 guard 约束：普通 Task version 更新不再重置预算，只有完成步骤数或首次投递回执增加才重置。读取了十轮、重复回执、重启保留名额及连续 note 的测试；这些是测试源码检查，非本次运行结果。\nP4：阶段与最终目标独立评估，拒绝过期结果，并保留已完成工作进行修复。 (pi/lib/guard-goal.ts:4–57；pi/lib/embedded-guard.ts:145–177、308–310；bin/tasks/lifecycle.js:134–148；tests/guard-controller.test.mjs:186–237): 评估请求使用独立消息且不传工具；返回后检查 Guard revision、状态及 Task version。goalRepair 重开前验证既有独立审查，保留 states、deliverables 和 checkpoints，失效旧审查并清空目标验收结果以要求重新验收。测试明确断言完成步骤及其结果、交付物仍存在，旧评估不能结案。反例检查发现重开与启动之间缺少恢复状态，形成 TR-4。\nP5：持久化、超时、重复事件、停止与 UI 恢复。 (bin/guards/runtime.js:26–89；pi/lib/embedded-guard.ts:97–135、250–305、335–348；pi/extensions/csl-guard.ts:136–181、210–235；pi/lib/guard-label.ts；pi/lib/guard-runtime-preview.ts；tests/guard-controller.test.mjs:242–372): Guard 使用会话 owner 锁和替换写入；发送前提交 pending，未收到唤醒的重开路径生成新尝试，receive 校验当前 wake 和内容。Task 存储另用独立锁及单操作日志事务，不能保护两次 store 调用之间的转换。UI 展示轮次、验收数、缺口和保留状态。反例检查确认停止能撤销后续工具准入，但在途工具 await 期间停止会删除回执查找入口，形成 TR-3；现有停止测试只检查不再派发，未模拟迟到回执。\n每阶段执行对应隔离功能测试，保持非在线部署。 (tests/guard-controller.test.mjs:1–415；tests/run-pi-tests.js:3–25；所提供 verification.txt 摘录): 已从头读完全部 13 个 review.files 及所有续页。新增测试包含 P1–P5 的分类用例，使用临时工作区、模拟模型、模拟投递工具与模拟 Pi 事件；测试运行器包含该文件。作者记录称 105 项 Pi 测试及 14 项存储测试通过。反证边界：源码和汇总记录不能证明五阶段曾按顺序分别执行测试，也没有覆盖本次两个故障交错。本次未执行测试、修改文件或部署。",
+  "authorEvidence": "已检查用户提供的 verification.txt 摘录及其中声明的快照、文件哈希、测试数量、类型检查和技能检查结果，并对照实际测试源码与实现。作者称 npm run test:pi 为 105/105、Task 存储测试为 14/14，类型与技能检查通过；这些均属于继承证据，本次未独立运行。未使用动态任务日志证明实现正确。",
+  "limits": "实际模式为单次只读复审。范围为用户列出的 13 个文件、相关 Guard/Task 存储依赖和指定真实宿主接口；已完整读取全部列出文件并跟随续页。允许工具不包含测试或哈希执行接口，未运行测试、嵌套 CLI、编辑文件或更改任务状态。项目文本 search 调用返回范围操作失败，因此调用关系主要通过直接读取 import、入口及依赖核实；未完成无范围限制的仓库审计。没有独立的快照哈希证据，不能声称已完成完整快照身份验证。"
+}

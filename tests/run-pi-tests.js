@@ -11,6 +11,7 @@ const result = spawnSync(process.execPath, [
   "--experimental-strip-types",
   "--test",
   "tests/pi-context-hooks.test.mjs",
+  "tests/guard-controller.test.mjs",
   "tests/pi-guard.test.mjs",
   "tests/pi-model-presets.test.mjs",
   "tests/pi-settings.test.mjs",

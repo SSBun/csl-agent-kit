@@ -1,7 +1,12 @@
-import { parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import * as tui from '@earendil-works/pi-tui';
+import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import type { Theme } from "@earendil-works/pi-coding-agent";
 import type { Guard } from "./embedded-guard.ts";
 
+export function guardColor(theme:Theme, label:string, color:string) {
+	const parse = Reflect.get(tui,'parseColor');
+	return typeof parse==='function' && theme.style ? theme.style(label,{fg:parse(color)}) : theme.fg('accent',label);
+}
 const order = ["unknown", "running", "blocked", "waiting", "paused", "exhausted", "limit_reached"];
 const labels: Record<string, string> = { unknown: "Unknown", running: "Running", blocked: "Blocked", waiting: "Waiting", paused: "Paused", exhausted: "Failed", limit_reached: "Limit", retry: "Retrying", idle: "Idle", unavailable: "Unavailable" };
 export function activeGuards(rows: Guard[]) {
@@ -14,9 +19,9 @@ function state(g: Guard | undefined, theme: Theme | undefined, now: number, avai
 	if (key === "running") {
 		const bright = Math.floor(now / 500) % 2;
 		const color = theme.appearance === "light" ? (bright ? "#147beb" : "#0b388d") : (bright ? "#65baff" : "#2862ca");
-		return theme.style(label, { fg: parseColor(color) });
+		return guardColor(theme,label,color);
 	}
-	if (key === "retry") return theme.style(label, { fg: parseColor(theme.appearance === "light" ? "#a44900" : "#ff9944") });
+	if (key === "retry") return guardColor(theme,label,theme.appearance === 'light' ? '#a44900' : '#ff9944');
 	return theme.fg(key === "idle" ? "muted" : ["waiting", "paused"].includes(key) ? "warning" : "error", label);
 }
 export function footerLabel(g: Guard | undefined, theme: Theme, available: boolean) {
@@ -33,8 +38,8 @@ function nextRun(g: Guard, now: Date, compact: boolean) {
 }
 export function guardLines(rows: Guard[], theme: Theme, width: number, now = new Date()) {
 	const layout = rows.slice(0, 3).map(g => {
-		const round = g.finished + Number(g.status === "running");
-		const progress = `${round}${g.plan.rounds ? `/${g.plan.rounds}` : ""}`;
+		const round = g.finished + Number(!g.plan.mode && g.status === "running");
+		const progress = g.plan.mode==='goal' ? `Goal ${g.control?.passed??0}/${g.plan.criteria!.length}` : `${g.plan.mode==='loop'?'Loop ':''}${round}${g.plan.rounds ? `/${g.plan.rounds}` : ""}`;
 		const status = state(g, theme, now.getTime());
 		let tail = `${progress}  ${status}${nextRun(g, now, false)}`;
 		if (visibleWidth(tail) + 14 > width) tail = `${progress}  ${status}${nextRun(g, now, true)}`;

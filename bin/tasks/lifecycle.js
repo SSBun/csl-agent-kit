@@ -132,13 +132,26 @@ function transition(workspace, task, action, input, context) {
       if (state.status === "in_progress") Object.assign(state, { status: "paused", pausedByTask: true });
     }
   } else if (action === "reopen" || action === "reset") {
-    args("reason");
+    args("reason", ...(action === "reopen" ? ["goalRepair"] : []));
     if (action === "reopen") from("completed", "cancelled");
     else from("in_review", "in_progress", "blocked", "paused");
     note(action, input.reason);
-    reset(task);
-    delete task.inputs;
-    task.status = "pending";
+    if (input.goalRepair !== undefined) {
+      check(input.goalRepair === true && status === "completed" && task.required && task.review?.status === "passed" &&
+        task.verification?.status === "passed", "Goal repair requires an independently verified task");
+      verifyReview(workspace, task);
+      // Preserve work and checkpoints, but require fresh acceptance for every target.
+      invalidate(task);
+      task.results = {};
+      delete task.summary;
+      delete task.integration;
+      // Commit the repair and restart together. No pending state can escape on crash.
+      task.status = "in_progress";
+    } else {
+      reset(task);
+      delete task.inputs;
+      task.status = "pending";
+    }
     delete task.reason;
   } else if (action === "node") {
     args("nodeId", "status", "reason", "result"); from("in_progress");

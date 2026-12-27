@@ -1,6 +1,7 @@
 import type { Guard } from "./embedded-guard.ts";
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { matchesKey, parseColor, truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import {guardColor} from './guard-label.ts';
+import { matchesKey, truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 
 export const guardOverlayOptions = { anchor: "center", width: "92%", maxHeight: "90%", margin: 1 } as const;
 
@@ -39,7 +40,7 @@ function signal(theme: Theme, status: string, now: number, text: string) {
 		case "retry": case "paused": case "blocked": hex = dark ? "#ffd45a" : "#967000"; break;
 		default: return theme.fg("muted", text);
 	}
-	return theme.style(text, { fg: parseColor(hex) });
+	return guardColor(theme,text,hex);
 }
 
 function duration(seconds: number) {
@@ -118,7 +119,8 @@ export function runtimePreview(tui: { terminal: { rows: number }; requestRender(
 			const badge = signal(theme, retries && status === "waiting" ? "retry" : status, now, `● ${clean(status).replaceAll("_", " ")}`);
 			lines.push(badge + (status === "waiting" ? dim(`  ·  ${retries ? `Retry ${retries}` : "Next"} in ${Math.max(0, Math.ceil((guard.nextAt - now) / 1000))}s`) : ""));
 			if (spacious) lines.push("");
-			if (plan.rounds) {
+			if (plan.mode==='goal') lines.push(`Goal ${guard.control!.passed??0}/${plan.criteria!.length} · ${guard.control!.assessmentCount} assessments`);
+			else if (plan.rounds) {
 				const n = Math.max(4, Math.min(80, w - 16));
 				const filled = Math.min(n, Math.max(0, Math.floor(n * finished / plan.rounds)));
 				lines.push(accent("━".repeat(filled)) + dim("─".repeat(n - filled)) + `  ${finished} / ${plan.rounds}`);
@@ -130,6 +132,12 @@ export function runtimePreview(tui: { terminal: { rows: number }; requestRender(
 			if (spacious) lines.push(dim("─".repeat(w)));
 			if (height >= 15) lines.push("");
 			if (tab === 0) {
+				const c=guard.control;
+				if (c && plan.mode==='loop') {
+					put(`Loop · ${c.started} started · ${c.attempts} attempts · ${c.missed} missed · ${c.delivered} tool receipts`);
+					if(c.round) put(`Task ${clean(c.round.taskId)}${c.round.reserved && !c.round.deliveredAt?' · Check delivery':''}`);
+				}
+				for(const gap of c?.gaps??[]) put(clean(gap));
 				if (guard.reason) put(theme.fg("warning", clean(guard.reason)));
 				put(clean(plan.instruction));
 				body.push("", ...activity(guard, theme, w, now));
@@ -137,11 +145,14 @@ export function runtimePreview(tui: { terminal: { rows: number }; requestRender(
 				put(accent("Final goal")); put(clean(plan.goal));
 				body.push("", accent("Each batch")); put(clean(plan.instruction));
 				body.push("", accent("Schedule"));
-				put("cron" in plan.schedule ? clean(`${plan.schedule.cron} · ${plan.schedule.timeZone}`) : `Wait ${interval} after settlement.`);
+				put("cron" in plan.schedule ? clean(`${plan.schedule.cron} · ${plan.schedule.timeZone}`) : plan.cadence==='rate' ? `Every ${interval} · ${plan.missed}` : `Wait ${interval} after settlement.`);
 				put(plan.rounds ? `Round limit  ${plan.rounds}` : "No fixed round limit");
 				if (deadline) put(`Deadline  ${new Date(deadline).toLocaleString()}`);
 				body.push("", accent("Verification & recovery"));
-				put(plan.taskId ? `Verified task  ${clean(plan.taskId)}` : `${plan.minimum} successful ${clean(plan.tool)} call(s) per round  ${clean(JSON.stringify(plan.match ?? {}))}`);
+				if(plan.mode) {
+					put(plan.mode==='goal'? `Goal task ${clean(plan.taskId)}` : 'One verified task per round');
+					for(const criterion of plan.criteria!) put(clean(criterion));
+				} else put(plan.taskId ? `Verified task  ${clean(plan.taskId)}` : `${plan.minimum} successful ${clean(plan.tool)} call(s) per round  ${clean(JSON.stringify(plan.match ?? {}))}`);
 				put(`Stop after ${plan.noProgressLimit} attempts without progress. Hold uncertain deliveries.`);
 				put(dim(guard.guardId));
 			}

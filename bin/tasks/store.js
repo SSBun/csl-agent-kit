@@ -298,7 +298,9 @@ function change(root, kind, key, operation, input) {
     return proposals.save(root, current, input, prior, load);
   }
   const before = detail(root, kind, prior);
-  const recovery = ["reset", "reopen", "pause", "block", "cancel", "adopt", "revise"].includes(operation);
+  // A goal repair resumes immediately. Apply the same upstream checks as active work.
+  const recovery = !(operation === "reopen" && input.goalRepair === true) &&
+    ["reset", "reopen", "pause", "block", "cancel", "adopt", "revise"].includes(operation);
   const scope = context(root, prior, new Set(), ["assess", "verify", "complete"].includes(operation));
   if (!recovery) {
     check(scope.topicCurrent !== false && !scope.stale.length, "Stale topic or upstream task. Adopt or reset first");
@@ -405,6 +407,10 @@ function store(workspace, operation, kind, key, input, interactive = false) {
         try { authorize(root, value); } catch (error) { result.ready = []; result.hold = error.message; }
       }
       if (result.hold || result.stale.length) for (const n of result.nodes) if (n.status === "ready") n.status = "pending";
+      // Internal synchronous acceptance fence. JSON callers cannot supply a callback.
+      if (operation === 'context' && typeof input?.acceptCurrent === 'function') {
+        if (result.version === input.expected) input.acceptCurrent(result);
+      }
       return operation === "record" ? fullRecord(root, result) : result;
     }
     return change(root, kind, key, operation, input);

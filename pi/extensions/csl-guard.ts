@@ -1,4 +1,5 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import {assessWithModel} from '../lib/guard-goal.ts';
 import { EmbeddedGuard } from "../lib/embedded-guard.ts";
 import { activeGuards, footerLabel, guardLines } from "../lib/guard-label.ts";
 import { branchIndex } from "../lib/task-references.ts";
@@ -6,12 +7,12 @@ import type { PanelContent } from "../lib/panel.ts";
 import { guardDelivery, guardInstructionType } from "../lib/guard-delivery.ts";
 import { guardOverlayOptions, runtimePreview } from "../lib/guard-runtime-preview.ts";
 import { bindGuardStatus } from "../lib/guard-status.ts";
-import { restoreFocusedTask } from "../lib/task-focus.ts";
+import { restoreFocusedTask, TASK_FOCUS_ENTRY_TYPE } from "../lib/task-focus.ts";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
 
 const statusKey = "!csl-guard";
 const controls = ["pause", "resume", "stop", "restart"];
-const actions = ["create", "list", "inspect", "open", ...controls, "delete", "schedule", "configure"];
+const actions = ["resolve", "create", "list", "inspect", "open", ...controls, "delete", "schedule", "configure"];
 const safe = (s: string) => s.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, " ");
 function result(value: unknown) {
 	return { content: [{ type: "text" as const, text: JSON.stringify(value) }], details: {} };
@@ -102,7 +103,7 @@ export default function guardExtension(pi: ExtensionAPI) {
 	});
 	pi.registerTool({
 		name: "guard_manage", label: "Guard", exposure: "model-only", executionMode: "sequential",
-		description: "Manage embedded Guards only on direct user requests. List first. JSON config: name (preserve the user's title or choose 2-3 English words at creation), goal, instruction, optional rounds, durationSeconds, startNow, schedule {intervalSeconds} or {cron,timeZone}, and either taskId (focused task) or tool (successful tool calls, optional match string fields and minimum). No implicit approvals. Inspect after changes.",
+		description: "Manage embedded Guards only on direct user requests. List first. JSON config: name, goal, instruction, mode and criteria (string array). goal mode requires a focused review-locked taskId. loop mode creates a Task per round; supply single-round instruction, schedule {intervalSeconds} or {cron,timeZone}, optional rounds, cadence rate/delay, missed skip/coalesce, durationSeconds, startNow. For external delivery use a dedicated tool returning details.deliveryId and exact match fields, optional minimumDeliverySeconds. No generic shell/browser quota enforcement. Omit mode only for legacy tool/task plans. No implicit approvals. Inspect after changes.",
 		parameters: { type: "object", properties: { action: { type: "string", enum: actions }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
 		async execute(_id, params) {
 			const { action, guardId, config } = params as unknown as { action: string; guardId?: string; config?: string };
@@ -138,6 +139,13 @@ export default function guardExtension(pi: ExtensionAPI) {
 		if (!file) { paint(); return; }
 		try {
 			runtime = new EmbeddedGuard(file, context.sessionManager.getSessionId(), context.cwd, {
+				restoreFocus: (key,previous)=>{
+					if (ctx && restoreFocusedTask(ctx.sessionManager.getBranch())===key) {
+						pi.appendEntry(TASK_FOCUS_ENTRY_TYPE,{taskId:previous??null});
+						pi.events.emit('csl:guard-restore-focus',ctx.sessionManager.getSessionId());
+					}
+				},
+				assess: input => assessWithModel(ctx!,input),
 				idle: () => Boolean(ctx && !waiting && ctx.isIdle() && !ctx.hasPendingMessages()),
 				focus: () => restoreFocusedTask(ctx!.sessionManager.getBranch()),
 				send: (g, a, content) => pi.sendMessage({ customType: guardInstructionType, content, display: true,
@@ -207,12 +215,13 @@ export default function guardExtension(pi: ExtensionAPI) {
 			return { block: true, reason: "Guard delivery no longer active" };
 		}
 		if (event.toolName === "guard_manage") return { block: true, reason: "Automatic rounds cannot manage Guards. Finish this batch." };
+		if (!runtime.reserve(event.toolCallId,event.toolName,event.input)) return {block:true,reason:'Delivery already reserved or outside the round contract'};
 		if (event.toolName === g.plan.tool && batchVerified()) {
 			return { block: true, reason: "Required calls already succeeded. End this batch." };
 		}
 	});
 	pi.on("tool_execution_start", e => runtime?.toolStart(e.toolCallId, e.toolName));
-	pi.on("tool_result", e => { runtime?.toolResult(e.toolCallId, e.toolName, e.input, !e.isError); });
+	pi.on("tool_result", e => { runtime?.toolResult(e.toolCallId, e.toolName, e.input, !e.isError,(e.details as {deliveryId?:unknown}|undefined)?.deliveryId); });
 	pi.on("tool_execution_end", e => runtime?.toolEnd(e.toolCallId, e.toolName, !e.isError && e.durationMs !== undefined));
 	pi.on("ui_prompt_start", event => { if (event.kind !== "custom" || !dialog) waiting++; });
 	pi.on("ui_prompt_end", event => { if (event.kind !== "custom" || !dialog) waiting = Math.max(0, waiting - 1); runtime?.wake(); });
