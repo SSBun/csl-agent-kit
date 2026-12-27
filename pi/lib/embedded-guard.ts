@@ -29,7 +29,7 @@ export type Guard = {
 	failed: number; retries: number; nextAt: number; deadline?: number; history: Attempt[]; pending?: Attempt;
 	progress: number; revision: number; taskRevision?: number; deleted?: boolean;
 };
-type Host = { restoreFocus?(taskId:string, previous?:string):void; assess?: Assessor; idle(): boolean; focus(): string | undefined; send(g: Guard, a: Attempt, text: string): void; changed(): void; error(message: string): void };
+type Host = { assess?: Assessor; idle(): boolean; focus(): string | undefined; send(g: Guard, a: Attempt, text: string): void; changed(): void; error(message: string): void };
 const readOnly = (r: Receipt) => ["read", "grep", "find", "ls", "task_focus"].includes(r.tool);
 const active = (g: Guard) => g.status === "waiting" || g.status === "running";
 const terminal = (g: Guard) => ["completed", "stopped", "limit_reached", "exhausted"].includes(g.status);
@@ -294,7 +294,6 @@ export class EmbeddedGuard {
 	private record(g: Guard, outcome: string, summary: string) {
 		const a = g.pending!;
 		a.observedAt = Date.now(); a.outcome = outcome; a.summary = summary;
-		if(g.control?.round) this.host.restoreFocus?.(g.control.round.taskId,g.control.round.previousFocus);
 		g.history.unshift(a); g.history.length = Math.min(100, g.history.length);
 		delete g.pending;
 	}
@@ -347,7 +346,7 @@ export class EmbeddedGuard {
 		if (!this.host.idle()) return this.arm(1000);
 		try {
 			if (g.plan.mode==='goal' && !this.goal(g)) {this.commit();return;}
-			if (g.plan.mode === 'loop' && !prepareLoop(this.workspace,g,now,()=>this.commit(),this.host.focus())) { this.commit(); return; }
+			if (g.plan.mode === 'loop' && !prepareLoop(this.workspace,g,now,()=>this.commit())) { this.commit(); return; }
 			if (g.plan.mode!=='goal' && this.task(g)) { g.status = "completed"; this.commit(); return; }
 		} catch (error) { this.hold(g, String(error)); this.commit(); return; }
 		const a: Attempt = { operation: `${g.guardId}:${g.control?.round ? g.control.started : g.finished + 1}`, attempt: id(), startedAt: now, observedAt: 0, outcome: "running", seen: false, receipts: [] };
@@ -482,9 +481,7 @@ export class EmbeddedGuard {
 				g.status='waiting';g.nextAt=c.assessed===t.version ? calendar.next(p.schedule) : Date.now();
 				this.commit();return;
 			} else if (p.mode==='loop') {
-				const round=g.control!.round!;
 				settleLoop(this.workspace,g,Date.now());
-				if(!g.control!.round) this.host.restoreFocus?.(round.taskId,round.previousFocus);
 				this.record(g,g.control!.round?'progress':'verified',`Task ${a.operation}`);
 				this.commit(); return;
 			} else if (complete || (!failed && p.tool && count >= p.minimum)) {

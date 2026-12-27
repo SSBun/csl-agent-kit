@@ -7,7 +7,7 @@ import type { PanelContent } from "../lib/panel.ts";
 import { guardDelivery, guardInstructionType } from "../lib/guard-delivery.ts";
 import { guardOverlayOptions, runtimePreview } from "../lib/guard-runtime-preview.ts";
 import { bindGuardStatus } from "../lib/guard-status.ts";
-import { restoreFocusedTask, TASK_FOCUS_ENTRY_TYPE } from "../lib/task-focus.ts";
+import { restoreFocusedTask } from "../lib/task-focus.ts";
 import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
 
 const statusKey = "!csl-guard";
@@ -139,12 +139,6 @@ export default function guardExtension(pi: ExtensionAPI) {
 		if (!file) { paint(); return; }
 		try {
 			runtime = new EmbeddedGuard(file, context.sessionManager.getSessionId(), context.cwd, {
-				restoreFocus: (key,previous)=>{
-					if (ctx && restoreFocusedTask(ctx.sessionManager.getBranch())===key) {
-						pi.appendEntry(TASK_FOCUS_ENTRY_TYPE,{taskId:previous??null});
-						pi.events.emit('csl:guard-restore-focus',ctx.sessionManager.getSessionId());
-					}
-				},
 				assess: input => assessWithModel(ctx!,input),
 				idle: () => Boolean(ctx && !waiting && ctx.isIdle() && !ctx.hasPendingMessages()),
 				focus: () => restoreFocusedTask(ctx!.sessionManager.getBranch()),

@@ -29,7 +29,7 @@ export function roundTask(workspace: string, g: Guard) {
 	return t;
 }
 
-export function prepareLoop(workspace: string, g: Guard, now: number, save: () => void, previousFocus?: string) {
+export function prepareLoop(workspace: string, g: Guard, now: number, save: () => void) {
 	const c = g.control!,
 		p = g.plan;
 	const action = reconcile("loop", {
@@ -59,7 +59,7 @@ export function prepareLoop(workspace: string, g: Guard, now: number, save: () =
 				}
 			}
 		}
-		c.round = { taskId: `guard-${g.guardId}-${++c.started}`, due, previousFocus, initializing: true };
+		c.round = { taskId: `guard-${g.guardId}-${++c.started}`, due, initializing: true };
 		save(); // Persist identity before writing the task store.
 	}
 	if (c.round?.initializing) {

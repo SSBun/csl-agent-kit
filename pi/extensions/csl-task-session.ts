@@ -11,12 +11,6 @@ export default function cslTaskSession(pi: ExtensionAPI) {
 		session = ctx;
 		({ focus, numbers } = branchIndex(ctx.sessionManager.getBranch()));
 	}
-	pi.events.on('csl:guard-restore-focus',sessionId=>{
-		if(session && sessionId===session.sessionManager.getSessionId()) {
-			restore(session);
-			pi.events.emit(TASK_FOCUS_CHANGED,sessionId);
-		}
-	});
 	pi.on("session_start", (_event, ctx) => restore(ctx));
 	pi.on("session_tree", (_event, ctx) => restore(ctx));
 	pi.on("session_shutdown", () => {

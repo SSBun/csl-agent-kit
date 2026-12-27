@@ -15,7 +15,6 @@ export type Control = {
 		due: number;
 		reserved?: string;
 		deliveredAt?: number;
-		previousFocus?: string;
 		initializing?: boolean;
 		receipt?: string;
 	};
