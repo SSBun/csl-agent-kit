@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 
 export const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
-export const agentTypes = ["analysis", "explorer", "worker", "reviewer", "agent"] as const;
+export const agentTypes = ["analysis", "explorer", "worker", "reviewer", "evaluator", "agent"] as const;
 export type AgentType = typeof agentTypes[number];
 export type RoleCapabilities = { memory?: boolean; rules?: boolean; skills?: boolean | string[]; hostTools?: boolean | string[] };
 export type RoleDefinition = {

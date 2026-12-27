@@ -1,3 +1,4 @@
+import { evaluatorPlan, evaluationRequest } from "./subagent-evaluator.ts";
 import type { AgentTool } from "@earendil-works/pi-agent-core";
 import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import { Type, type Static, type TSchema } from "typebox";
@@ -456,4 +457,5 @@ export const builtins = new AgentRegistry()
 	.register(explorer)
 	.register(worker)
 	.register(reviewer)
+	.register({ ...bundled("evaluator", "workspace"), inputSchema: evaluationRequest, plan: evaluatorPlan })
 	.register(agent);

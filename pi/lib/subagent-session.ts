@@ -25,7 +25,7 @@ async function modelView(ctx: ExtensionToolContext, agent: Agent, signal: AbortS
 	return view as ModelRuntime;
 }
 
-const capabilities = { analysis: "attachments", explorer: "explore", worker: "draft", reviewer: "workspace", agent: "delegated" } as const;
+const capabilities = { analysis: "attachments", explorer: "explore", worker: "draft", reviewer: "workspace", evaluator: "workspace", agent: "delegated" } as const;
 
 type SessionRole = keyof typeof capabilities;
 

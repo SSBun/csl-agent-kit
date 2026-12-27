@@ -1,5 +1,5 @@
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import {assessWithModel} from '../lib/guard-goal.ts';
+import type { ExtensionAPI, ExtensionContext, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
+import { assessWithEvaluator } from '../lib/guard-evaluator.ts';
 import { EmbeddedGuard } from "../lib/embedded-guard.ts";
 import { activeGuards, footerLabel, guardLines } from "../lib/guard-label.ts";
 import { branchIndex } from "../lib/task-references.ts";
@@ -21,6 +21,7 @@ function result(value: unknown) {
 
 export default function guardExtension(pi: ExtensionAPI) {
 	let runtime: EmbeddedGuard | undefined, ctx: ExtensionContext | undefined;
+	let evaluatorContext: ExtensionToolContext | undefined;
 	let label = "", unavailable = "Guard requires a persistent main session.";
 	let waiting = 0, automatic = false, direct = false, dialog = false, failed = false;
 	let cancelDialog: (() => void) | undefined;
@@ -105,9 +106,11 @@ export default function guardExtension(pi: ExtensionAPI) {
 		name: "guard_manage", label: "Guard", exposure: "model-only", executionMode: "sequential",
 		description: "Manage embedded Guards only on direct user requests. List first. JSON config: name, goal, instruction, mode and criteria (string array). goal mode requires a focused review-locked taskId. loop mode creates a Task per round; supply single-round instruction, schedule {intervalSeconds} or {cron,timeZone}, optional rounds, cadence rate/delay, missed skip/coalesce, durationSeconds, startNow. For external delivery use a dedicated tool returning details.deliveryId and exact match fields, optional minimumDeliverySeconds. No generic shell/browser quota enforcement. Omit mode only for legacy tool/task plans. No implicit approvals. Inspect after changes.",
 		parameters: { type: "object", properties: { action: { type: "string", enum: actions }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
-		async execute(_id, params) {
+		async execute(_id, params, _signal, _update, toolContext) {
 			const { action, guardId, config } = params as unknown as { action: string; guardId?: string; config?: string };
 			const engine = current();
+			if (toolContext && direct && !automatic) evaluatorContext = toolContext;
+			if (action === 'inspect' && config) return result(engine.evaluation(guardId,JSON.parse(config).evaluation));
 			if (action === "list") return result({ guards: engine.manage(action), legacyIds: engine.legacy });
 			if (action !== "inspect" && (!direct || automatic || engine.current())) throw new Error("Guard changes require a direct user turn");
 			if (action === "open") { void panel(guardId).catch(notify); return result({ requested: true }); }
@@ -135,11 +138,16 @@ export default function guardExtension(pi: ExtensionAPI) {
 	});
 	pi.on("session_start", (_event, context) => {
 		ctx = context;
+		evaluatorContext = undefined;
 		const file = context.sessionManager.getSessionFile();
 		if (!file) { paint(); return; }
 		try {
 			runtime = new EmbeddedGuard(file, context.sessionManager.getSessionId(), context.cwd, {
-				assess: input => assessWithModel(ctx!,input),
+				assess: (input,signal) => {
+					if (!evaluatorContext || evaluatorContext.cwd !== context.cwd || evaluatorContext.sessionManager.getSessionId() !== context.sessionManager.getSessionId())
+						throw Error('Evaluator needs a current tool context. Inspect the Guard from chat and resume.');
+					return assessWithEvaluator(evaluatorContext,pi.getThinkingLevel(),input,signal);
+				},
 				idle: () => Boolean(ctx && !waiting && ctx.isIdle() && !ctx.hasPendingMessages()),
 				focus: () => restoreFocusedTask(ctx!.sessionManager.getBranch()),
 				send: (g, a, content) => pi.sendMessage({ customType: guardInstructionType, content, display: true,

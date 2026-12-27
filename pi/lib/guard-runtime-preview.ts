@@ -119,7 +119,7 @@ export function runtimePreview(tui: { terminal: { rows: number }; requestRender(
 			const badge = signal(theme, retries && status === "waiting" ? "retry" : status, now, `● ${clean(status).replaceAll("_", " ")}`);
 			lines.push(badge + (status === "waiting" ? dim(`  ·  ${retries ? `Retry ${retries}` : "Next"} in ${Math.max(0, Math.ceil((guard.nextAt - now) / 1000))}s`) : ""));
 			if (spacious) lines.push("");
-			if (plan.mode==='goal') lines.push(`Goal ${guard.control!.passed??0}/${plan.criteria!.length} · ${guard.control!.assessmentCount} assessments`);
+			if (plan.mode==='goal') lines.push(`Goal ${guard.control!.passed??0}/${plan.criteria!.length} · ${guard.control!.assessmentCount} assessments · ${guard.control!.latestEvaluation?.verdict??'pending'} · ${guard.control!.gaps?.length??0} gaps`);
 			else if (plan.rounds) {
 				const n = Math.max(4, Math.min(80, w - 16));
 				const filled = Math.min(n, Math.max(0, Math.floor(n * finished / plan.rounds)));

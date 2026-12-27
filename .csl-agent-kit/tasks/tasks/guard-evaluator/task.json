@@ -1,0 +1,484 @@
+{
+  "schema": "task/v2",
+  "id": "guard-evaluator",
+  "title": "内置 Evaluator 独立评估 Goal 并执行端到端测试",
+  "version": 52,
+  "updatedAt": "2026-12-27T11:18:20.519Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T09:58:55.741Z",
+  "scope": "复用 Subagent 只读调查，完整结构化验收、修复、历史和隔离 E2E",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "goal",
+      "description": "仅接受独立评估的全部有效证据，反馈所有缺口，验证从派发到关闭"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "role",
+      "description": "接入只读角色和结构化协议"
+    },
+    {
+      "id": "guard",
+      "description": "接入评估、历史与修复"
+    },
+    {
+      "id": "e2e",
+      "description": "端到端和失败路径验证"
+    }
+  ],
+  "startedAt": "2026-12-27T09:58:55.816Z",
+  "states": {
+    "role": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:55:21.567Z",
+      "result": "新增 open 和 resolved 约束，逐一对应旧缺口并要求关闭证据。",
+      "finishedAt": "2026-12-27T10:55:49.100Z"
+    },
+    "guard": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:55:49.297Z",
+      "result": "读取前次已确认报告校验摘要，从历史构建缺口列表及下一编号，重新检查关闭证据。",
+      "finishedAt": "2026-12-27T10:56:09.515Z"
+    },
+    "e2e": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:56:09.648Z",
+      "result": "复验9/9，拒绝漏报，重启后校验部分修复，三次报告依次关闭 G2 和 G1。",
+      "finishedAt": "2026-12-27T10:58:07.519Z"
+    }
+  },
+  "results": {
+    "goal": "locked.txt：11/11。独立进程确认评估到持久化间写入被锁拦截，保存后解锁。覆盖同版本进度并发、真实受限会话、拒绝未读证据、已知缺口持续和重启修复。模拟模型。Guard TS 5.9 通过。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T10:50:55.168Z",
+      "kind": "reset",
+      "text": "审查超时且并行 Loop 修改同一组文件，按现状复核 Goal。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T10:55:21.269Z",
+      "kind": "reset",
+      "text": "并行 Loop 文件改变，快照失效。补充跨轮次缺口追踪并重新验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:07:30.787Z",
+      "kind": "review",
+      "text": "已核对 saveProgress 追加事件不会增加任务版本，采纳 TR-1，加入进度身份、异步失效和连续有效进度检查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:13:18.482Z",
+      "kind": "review",
+      "text": "采纳 TR-1 剩余竞态：确认 context 返回即释放锁，将里程碑和失败的接纳及检查点保存统一移入 acceptCurrent。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:17:45.899Z",
+      "kind": "review",
+      "text": "核对 TR-1 已解决，受锁保护的检查、落盘与独立写入者验证一致。无阻断发现。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/agents/evaluator.md",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/csl-settings.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/lib/guard-controller.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "kind": "file",
+      "path": "pi/lib/guard-evaluator.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-6",
+      "kind": "file",
+      "path": "pi/lib/guard-goal.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-7",
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-8",
+      "kind": "file",
+      "path": "pi/lib/settings-overlay.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-9",
+      "kind": "file",
+      "path": "pi/lib/subagent-definitions.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-10",
+      "kind": "file",
+      "path": "pi/lib/subagent-evaluator.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-11",
+      "kind": "file",
+      "path": "pi/lib/subagent-exposure.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-12",
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-13",
+      "kind": "file",
+      "path": "pi/lib/subagent-session.ts",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-14",
+      "kind": "file",
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-15",
+      "kind": "file",
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-16",
+      "kind": "file",
+      "path": "tests/guard-controller.test.mjs",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-17",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/e2e.txt",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-18",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/goal.txt",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-19",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-20",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/progress.txt",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-21",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/locked.txt",
+      "targetIds": [
+        "goal"
+      ],
+      "change": "created"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "runId": "3b7af677-e61e-4979-8d44-55751ca44a3c",
+      "snapshot": "snapshot:guard-evaluator:5e9b3890e740da9333740dacc63640d06c8700d29fd43215a222c7dce90e6118",
+      "outcome": "findings",
+      "archiveHash": "ca916cf31baf77492c4540152cbdb12e1542dcc674747da22b06e9cc16e2e9e9"
+    },
+    {
+      "runId": "f0acf9e9-8f57-4fde-acdc-25bb8157816f",
+      "snapshot": "snapshot:guard-evaluator:e3bcf0dbd1ceffe2e25eec64d8e38f08d6d9ded8cc15d0d82e268d112b82f01d",
+      "outcome": "findings",
+      "archiveHash": "463fd053e2c24b031a41de21276c23dcefa9b50cac5985f36622f7eb833172bd"
+    },
+    {
+      "runId": "55d5a3dc-da4c-4294-ad55-e9ac42e4cabf",
+      "snapshot": "snapshot:guard-evaluator:1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed",
+      "outcome": "no blocking findings",
+      "archiveHash": "63a10198cf8c3a6c9599bc1b208433a80f9b3e3afe69f050555d6a48f7424c68"
+    }
+  ],
+  "summary": "内置 evaluator，TR-1 接纳与持久化在同一 Task 锁内，锁外通知。重启后需聊天重新绑定工具。",
+  "review": {
+    "reason": "进度并发与评估接纳复验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/e2e.txt",
+        "sha256": "a54d8ef91878b9b39a903b07fe6a0fbae11065700530233d906e6bcefe842b19",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/goal.txt",
+        "sha256": "c1edbf02f355e4d548410227e51e033346baa4f6e1ba3f5776b031725f0ae83a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/locked.txt",
+        "sha256": "29e4005095ff4998d166d2bed14bffb4cd94e52d1b2efbe173919f291f9e9cba",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/progress.txt",
+        "sha256": "26a6e9f1f7c496671c6f8900cb588d63b5de30d30b5684cbd0dbba97e36b1916",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt",
+        "sha256": "a49157af32baf2dde1cb74581c7598899e991f14f6ab94c9f4fb624a7a165308",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/agents/evaluator.md",
+        "sha256": "49263011a5ea41328a6cfbd5c91e49be984531b396d2d5103f681203a2ecad0c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "86d748c8192a1cc5ab8b66f46a2e757fa9d44cf2893d24957f49d5fff21576bc",
+        "git": "570b402b716bed2a4152fa6856864ef66db052c109bb72a0637fed339b2e09f8"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "e078d813a6f090a6ff87f25adff9ea94b2aa9a4bd98ef8cc71809fa4b51f9114",
+        "git": "db7dd059f5c12e175e0de3d08324a326331746f809b38f27144297a4c70817c7"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "09a95b51a09c51d67f5850322e6afb2c7617d8558c3b30bcf047a78c88d31c4d",
+        "git": "e999b149286a233738cdcb6b268e5a71b93dec44d25ae2eebe8b9971cf5eb927"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672",
+        "git": "5fac48c1b3dcdee977fcf4bb363630258cdfba47c39377da021f7ec5c62fad2a"
+      },
+      {
+        "file": "pi/lib/guard-evaluator.ts",
+        "sha256": "7b1640a31a61f1769b3819e84aeed637d82ddabd477fefa56cf3d9591d06499f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-goal.ts",
+        "sha256": "d5bf43600d82bc6cfafc4d552b2d70f23a95c09e3637cd2b39b4b688aca65ae2",
+        "git": "a5134f2e0bce025d7310e643347c0e45b2fa8f5522c65ad35cbda376fe8fa319"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "dbda91867af11601c1125a9140c5f5a697adcfb6e75b06b3a53b74f5dc2f7bb1",
+        "git": "f680cb216f18f8ec642526560195a6ed563f6e341c45a6342329783f263c84b1"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "3328d1d0e084c0f9ca6e805e236289792b8c2b975d9c07fae2dab289c9142650",
+        "git": "7776b610d3d439a00bca88fd93f930bbfa84a37d73d6bbc46efcf248cc5282f9"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts",
+        "sha256": "e384f09d252b3bb8fd1d2e41f92468600dbcefdf16b86b849309c817f01830ee",
+        "git": "e602a118f4088f75984f7a96b411a4e00276ac34f4ffa1551ad17af1d58263c4"
+      },
+      {
+        "file": "pi/lib/subagent-evaluator.ts",
+        "sha256": "e8228581c3397ab09e987c31ee8bf420fa8cca2a734cfa61834eee54180e6ec0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "48efc03fd2f44038ba77197968688c90c47a0a7ab311d404f31753cc98af7e07",
+        "git": "b4ef34e0f42864c7eed4ed5e1b048eadb448a4cf2b9135e33e97bfbfaa76f9fb"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "17baebf5095adc3009af852f7c514e6eaf52ed27acd3112edf1941f68d92ce3b",
+        "git": "a24b55219c161181aab61d2c9f8da61ece2b84575d3b0b28aaa58bc474c159f0"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68",
+        "git": "0d0e102f52c355dedc8a72ec90b4cccb49d1d8dfeac6fa161c100996bb390b12"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "8be9d7d79fcad8dd4b82e059ba632bce6472838bf9c7079120aef91dcf3a2826",
+        "git": "f1569a9ccf466b8b6e29047cdd776f2afcaf816fbaa244dec2cd5981607c1017"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "5ca60b188d9806114d3ed3ceb8897eb8415fb2a3ddccec6bd4ba330cc3338b9a",
+        "git": "f16717e5672b9865721a7791df76be1737ddd71e695d7883aba7f746ed82b2f6"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "e296d2ed4dec6d0d97e761ff95b18a1c0c4588daba0e0e6ec371acb11432ced0",
+        "git": "0c019bd5a9502998f350b95cf68bb94cbc55ae16262d1226bd1bf84e6b7ed6ec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed",
+    "snapshot": "snapshot:guard-evaluator:1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5f64351b39844fb74064633406d0597beb7661370a7e33c2ba2d7f0ccb589c55"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "74801950c4ee43d4b31838dfc9048a178ac6e5ed207e651b1c1f7786119e07cd"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "bin/guards/runtime.js",
+        "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+      },
+      {
+        "file": "evals/faux-registry.mjs",
+        "sha256": "352cf00b985d4c0519a7fdc40e901e6e2463ea079faffcc18da1bddd6b12e330"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终审查通过后重跑 11/11，Guard TS 5.9、技能及 diff 检查通过。模拟模型，未验证线上判定质量；面板扩大检查受已有重复键影响。",
+    "at": "2026-12-27T11:18:19.889Z"
+  },
+  "completedAt": "2026-12-27T11:18:20.519Z"
+}

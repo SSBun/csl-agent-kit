@@ -1,7 +1,8 @@
 import { createRequire } from "node:module";
 import { existsSync, realpathSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import {assessmentInput, evaluate, type Assessor} from './guard-goal.ts';
+import { evidence as workspaceEvidence } from './subagent-workspace.ts';
+import {assessmentInput, evaluate, progressSeq, progressAdvanced, type Assessor} from './guard-goal.ts';
 import {reconcile} from './guard-controller.ts';
 import { prepareLoop, settleLoop, roundTask } from './guard-loop.ts';
 import { initialControl, policy, type Control, type Policy } from './guard-controller.ts';
@@ -113,6 +114,8 @@ export class EmbeddedGuard {
 			for (const g of this.rows) {
 				g.plan = plan(g.plan);
 				if (g.plan.mode && !g.control) throw Error('Missing Guard state');
+				// Legacy counts alone cannot settle a new Goal.
+				if (g.plan.mode==='goal' && g.control && !g.control.latestEvaluation && !terminal(g)) delete g.control.assessed;
 				if (g.pending && g.control && !g.pending.seen) {
 					this.record(g,'retry','Wake not received'); g.status='waiting';
 				} else if (g.pending) this.hold(g, "Interrupted delivery. Check the result before resolving.", "unknown");
@@ -141,33 +144,69 @@ export class EmbeddedGuard {
 		if (!g) throw new Error("Select a Guard from this session");
 		return g;
 	}
+	private assessmentAbort?: AbortController;
+	private evaluationFile(g: Guard, n:number) {
+		return join(this.dir,`evaluation-${io.hash(g.guardId)}-${n}.json`);
+	}
+	evaluation(key:string|undefined, index:unknown) {
+		const g=this.get(key);
+		const n=number(index,g.control?.assessmentCount??0);
+		const record=io.read(this.evaluationFile(g,n));
+		if (!record || record.request?.guardId!==key || record.index!==n) throw Error('Evaluation unavailable');
+		return record;
+	}
 	private assessing?: Guard;
 	private goal(g: Guard) {
 		const c=g.control!, key=g.plan.taskId!;
 		const task=store(this.workspace,'context','task',key,{verifyChildren:true});
 		if (this.host.focus()!==key) throw Error('Task focus changed');
 		const final=this.task(g,task);
+		const seq=progressSeq(task);
+		const assessed=c.assessed===task.version && c.progressSeq===seq;
 		const action=reconcile('goal',{active:true,due:true,completed:final,
-			assessmentDue:c.assessed!==task.version && (final || c.attempts>0 || task.progress.completed>0),
-			satisfied:c.assessed===task.version && c.passed===g.plan.criteria!.length,
+			assessmentDue:!assessed && (final || seq>0 || c.attempts>0 || task.progress.completed>0),
+			satisfied:assessed && c.latestEvaluation?.verdict==='achieved' && c.passed===g.plan.criteria!.length,
 			exhausted:g.retries>=g.plan.noProgressLimit});
 		if(action==='assess') {
 			if(!this.host.assess) throw Error('Independent assessment unavailable');
+			const previous=c.latestEvaluation ? this.evaluation(g.guardId,c.assessmentCount) : undefined;
+			if (previous && io.hash(JSON.stringify(previous))!==c.latestEvaluation?.digest) throw Error('Previous goal evidence changed');
+			const input=assessmentInput(g,task,previous),rev=g.revision;
 			this.assessing=g;
-			const input=assessmentInput(g,task),rev=g.revision;
+			const abort=this.assessmentAbort=new AbortController();
 			g.reason='Assessing goal';
-			void Promise.resolve().then(()=>this.host.assess!(input)).then(output=>{
+			// Progress writes do not bump task.version. Commit the decision while
+			// the same store lock protects both the version and the progress sequence.
+			const accept = (apply:(current:typeof task)=>void) => {
 				if(this.closed || g.status!=='waiting' || g.revision!==rev) return;
-				const current=store(this.workspace,'context','task',key,{verifyChildren:true});
-				if(current.version!==task.version) return;
+				store(this.workspace,'context','task',key,{verifyChildren:true,expected:task.version,
+					acceptCurrent:(current:typeof task)=>{
+						if(progressSeq(current)!==seq) return;
+						apply(current);
+						this.commit(false);
+					},
+				});
+			};
+			void Promise.resolve().then(()=>this.host.assess!(input,abort.signal)).then(output=>accept(current=>{
 				this.task(g,current);
-				const result=evaluate(input,output);
-				g.retries=c.passed===undefined || result.passed>c.passed ? 0 : g.retries+1;
+				const result=evaluate(input,output.report);
+				const index=c.assessmentCount+1;
+				const record={index,at:Date.now(),request:input,...output};
+				if (Buffer.byteLength(JSON.stringify(record,null,2))>1000000) throw Error('Evaluation record too large');
+				io.write(this.evaluationFile(g,index),record);
+				c.latestEvaluation={id:input.evaluationId, verdict:result.report.verdict, digest:io.hash(JSON.stringify(record))};
+				const advance=io.hash(progressAdvanced(current));
+				const progressed=seq>0 && c.progressSeq!==seq && c.progressAdvance!==advance;
+				g.retries=c.passed===undefined || result.passed>c.passed || progressed ? 0 : g.retries+1;
+				c.progressSeq=seq; c.progressAdvance=advance;
 				c.passed=result.passed; c.gaps=result.gaps; c.assessed=task.version; c.assessmentCount++;
 				g.reason=''; g.nextAt=Date.now();
 				if(result.blocked) this.hold(g,'Goal requires intervention');
-			}).catch(error=>{if(!this.closed && g.status==='waiting' && g.revision===rev) this.hold(g,String(error));})
-			.finally(()=>{this.assessing=undefined; if(!this.closed) this.commit();});
+			})).catch(error=>{
+				try { accept(()=>this.hold(g,String(error))); }
+				catch (failure) { if(!this.closed) this.hold(g,String(failure)); }
+			})
+			.finally(()=>{this.assessing=undefined; this.assessmentAbort=undefined; if(!this.closed) this.commit();});
 			return false;
 		}
 		if(action==='complete') {
@@ -175,6 +214,12 @@ export class EmbeddedGuard {
 				verifyChildren:true, expected:c.assessed,
 				acceptCurrent:(current:typeof task)=>{
 					if (!this.task(g,current)) return;
+					const record=this.evaluation(g.guardId,c.assessmentCount);
+					if (io.hash(JSON.stringify(record))!==c.latestEvaluation?.digest) throw Error('Goal evidence changed');
+					const request={...assessmentInput(g,current),evaluationId:c.latestEvaluation.id,
+						open:record.request.open,nextGap:record.request.nextGap};
+					if (evaluate(request,record.report).report.verdict!=='achieved') throw Error('Goal still incomplete');
+					workspaceEvidence.verifyAccess(this.workspace,record.observations);
 					g.status='completed'; g.verified=1;
 					this.commit(false); // Persist while locked. Notify the host after releasing the task lock.
 				},
@@ -275,6 +320,7 @@ export class EmbeddedGuard {
 		else if (action === "pause" && active(g)) this.hold(g, "Paused by user", "paused");
 		else if (action === "resume" && ["paused", "blocked"].includes(g.status)) {
 			if (this.assessing===g) g.revision++;
+			if (g.status==='blocked' && g.plan.mode==='goal' && g.control) delete g.control.assessed;
 			g.status = "waiting"; g.reason = ""; g.retries = 0;
 		} else if (action === "schedule" && !g.pending && !terminal(g)) {
 			if (g.control?.round) throw Error('Cannot reschedule an active round');
@@ -298,7 +344,7 @@ export class EmbeddedGuard {
 		delete g.pending;
 	}
 	private hold(g: Guard, reason: string, status = "blocked") {
-		if (this.assessing===g) g.revision++;
+		if (this.assessing===g) { g.revision++; this.assessmentAbort?.abort(); }
 		if (g.pending) {
 			if (status !== "stopped") status = "unknown";
 			this.record(g, "unknown", reason);
@@ -477,8 +523,9 @@ export class EmbeddedGuard {
 				const c=g.control!;
 				this.record(g,'stage','Check goal evidence');
 				const t=store(this.workspace,'context','task',p.taskId!);
-				if(c.assessed===t.version) g.retries++;
-				g.status='waiting';g.nextAt=c.assessed===t.version ? calendar.next(p.schedule) : Date.now();
+				const unchanged=c.assessed===t.version && c.progressSeq===progressSeq(t);
+				if(unchanged) g.retries++;
+				g.status='waiting';g.nextAt=unchanged ? calendar.next(p.schedule) : Date.now();
 				this.commit();return;
 			} else if (p.mode==='loop') {
 				settleLoop(this.workspace,g,Date.now());
@@ -504,5 +551,5 @@ export class EmbeddedGuard {
 		} catch (error) { this.hold(g, String(error)); }
 		this.commit();
 	}
-	dispose() { this.closed = true; clearTimeout(this.timer); this.release?.(); this.release = undefined; }
+	dispose() { this.closed = true; this.assessmentAbort?.abort(); clearTimeout(this.timer); this.release?.(); this.release = undefined; }
 }

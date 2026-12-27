@@ -5,7 +5,7 @@ description: Deploy and manage Pi Session Guards through chat. Use when the user
 
 # Agent Guard
 
-Use the main conversation for all requests. The embedded controller runs in the main session. Goal assessments use independent, tool-free requests through the session model registry. Do not launch a daemon or a replacement Agent.
+Use the main conversation for all requests. The embedded controller runs in the main session. Goal assessments run a fresh read-only `evaluator` subagent through the session model registry. Do not launch a daemon or a replacement Agent.
 
 1. Check for `guard_manage` and a persistent main session. Read the [tool contract](references/tool-contract.md) before using it. If the tool is absent, report the missing Pi extension.
 2. Use `list` and inspect matching records. Preserve pauses, unresolved deliveries, authorization boundaries and the user's original constraints. Never create a second plan to bypass a hold.

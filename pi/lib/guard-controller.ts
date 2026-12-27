@@ -20,6 +20,9 @@ export type Control = {
 	};
 	lastDelivery?: number;
 	assessed?: number;
+	progressSeq?: number;
+	progressAdvance?: string;
+	latestEvaluation?: { id:string; verdict:string; digest:string };
 	gaps?: string[];
 	passed?: number;
 	assessmentCount: number;

@@ -94,7 +94,7 @@ export function saveReviewSettings(settings: ReviewSettings, path = settingsPath
 	writeDocument(path, document);
 }
 
-export type Profile = "analysis" | "explorer" | "reviewer" | "agent";
+export type Profile = "analysis" | "explorer" | "reviewer" | "evaluator" | "agent";
 export type Limits = { maxTurns: number; timeoutMs: number; maxTokens: number };
 
 function section(document: Record<string, unknown>, key: string) {

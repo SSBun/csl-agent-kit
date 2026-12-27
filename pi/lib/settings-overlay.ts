@@ -12,7 +12,7 @@ import { panelLanguage, savePanelLanguage, PANEL_STATUS_EVENT, showPanelStatus, 
 
 const require = createRequire(import.meta.url);
 const tabs = ["General", "Task", "Subagent", "Review", "Memory"];
-const profiles = ["analysis", "explorer", "reviewer", "agent", "worker"] as const;
+const profiles = ["analysis", "explorer", "reviewer", "agent", "worker", "evaluator"] as const;
 const inherit = "Inherit from parent";
 type Row = { label: string; value: string; source: string; hint: string; open?: () => void; reset?: () => void };
 type Editor = { title: string; choices?: readonly string[]; text: string; index: number; submit: (value: string) => void };
@@ -108,7 +108,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 			const change = (patch: Exposure) => setOverride(role, "exposure", { ...exposure(role), ...patch });
 			const toggle = (list: string[], name: string) => list.includes(name) ? list.filter(n => n !== name) : [...list, name];
 			for (const name of roleTools(role)) {
-				const fixed = role === "reviewer" && name === "read";
+				const fixed = (role === "reviewer" || role === "evaluator") && name === "read";
 				const disabled = policy.disabledTools ?? [];
 				add(name, disabled.includes(name) ? "Off" : "On", "Role tool", fixed ? "Required for independent review." : "Toggle this role tool. Existing grants still apply.",
 					fixed && !disabled.includes(name) ? undefined : () => change({ disabledTools: toggle(disabled, name) }));

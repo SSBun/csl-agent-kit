@@ -1,4 +1,4 @@
-import { writeFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EmbeddedGuard } from '../pi/lib/embedded-guard.ts';
@@ -130,8 +130,25 @@ test('P3 no-progress limit ignores notes and resets only on a new receipt', (t) 
   assert.equal(g.status, 'exhausted');
   assert.equal(g.verified, 0);
 });
-function syncFixture(t, assess) {
-  const f = fixture(t, { focus: () => 'sync', assess });
+function assessment(request, rows) {
+  const { goal, criteria: labels, open, nextGap, ...identity } = request;
+  let next=nextGap;
+  const gaps = [];
+  const criteria = rows.map(({status,evidence:observation}, i) => {
+    const criterionId = `C${i+1}`, gapIds = [], evidence = [{source:'sync.txt',observation}];
+    if (!['passed','pending'].includes(status)) {
+      const id = open.find(g=>g.criterionIds.includes(criterionId))?.id ?? `G${next++}`;
+      gapIds.push(id);
+      gaps.push({id,criterionIds:[criterionId],category:'incorrect_behavior',expected:labels[i],actual:observation,
+        reason:observation,remediation:`Repair ${labels[i]}`,evidence});
+    }
+    return {criterionId,status,evidence,gapIds};
+  });
+  const resolved=open.filter(g=>!gaps.some(x=>x.id===g.id)).map(g=>({id:g.id,evidence:criteria[0].evidence}));
+  return {...identity,criteria,gaps,resolved,summary:'Sync checks',verdict:gaps.length?'unmet':rows.some(x=>x.status==='pending')?'unverified':'achieved'};
+}
+function syncFixture(t, assess, tracking) {
+  const f = fixture(t, { focus: () => 'sync', assess:async input=>({report:assessment(input,await assess(input)),observations:[],runId:'fixture',model:'fixture'}) });
   const { root } = f;
   store(root, 'init');
   writeFileSync(join(root, 'sync.txt'), 'A uploaded');
@@ -139,7 +156,7 @@ function syncFixture(t, assess) {
     title: 'Sync',
     required: true,
     targets: [{ id: 'sync', description: 'Sync' }],
-    steps: [{ id: 'upload', description: 'Upload progress' }],
+    steps: [{ id: 'upload', description: 'Upload progress', ...(tracking?{tracking}:{}) }],
   });
   const change = (action, input = {}) =>
     store(root, action, 'task', 'sync', { expected: store(root, 'context', 'task', 'sync').version, ...input });
@@ -187,7 +204,7 @@ test('P4 stage verification, reopen a completed task and finish after reassessme
   let fixed = false;
   const { root, e, g, sent, complete, change } = syncFixture(t, async (input) => [
     { status: 'passed', evidence: 'A uploaded' },
-    { status: fixed ? 'passed' : input.final ? 'unmet' : 'pending', evidence: fixed ? 'B restored' : 'B missing' },
+    { status: fixed ? 'passed' : input.phase==='final' ? 'unmet' : 'pending', evidence: fixed ? 'B restored' : 'B missing' },
   ]);
   e.tick();
   assert.ok(e.receive(...sent[0], true));
@@ -247,6 +264,49 @@ test('P4 a second writer completing a replacement Task cannot reuse an old goal 
   assert.equal(g.control.assessmentCount,2);
   assert.equal(g.status,'completed');
 });
+test('P4 E2E blocked evaluation holds the task lock through durable acceptance', async t=>{
+  const {spawnSync}=await import('node:child_process');
+  const {root,e,g,change}=syncFixture(t,undefined,{mode:'count',unit:'items',total:10});
+  change('node',{nodeId:'upload',status:'in_progress'});
+  const writer=()=>spawnSync(process.execPath,['-e',`
+    const {store}=require('./bin/tasks/store.js');
+    try { store(process.argv[1],'progress','task','sync',{nodeId:'upload',completed:2},true); }
+    catch(error) { console.error(error.message);process.exitCode=1; }
+  `,root],{encoding:'utf8'});
+  store(root,'progress','task','sync',{nodeId:'upload',completed:1});
+  e.host.assess=async input=>({observations:[],runId:'blocked',model:'fixture',report:{
+    ...assessment(input,Array(2).fill({status:'blocked',evidence:'Need authorization'})),verdict:'blocked'}});
+  let attempt;
+  const commit=e.commit.bind(e);
+  e.commit=notify=>{
+    if(g.status==='blocked' && !attempt) attempt=writer();
+    return commit(notify);
+  };
+  e.tick();await flush();
+  assert.equal(g.status,'blocked');assert.equal(g.control.assessmentCount,1);
+  assert.match(attempt.stderr,/Task store is busy/);
+  assert.equal(writer().status,0);
+});
+test('P4 E2E progress-only advances invalidate an in-flight assessment without exhausting retries', async t=>{
+  let release;
+  const pending=Array(2).fill({status:'pending',evidence:'In progress'});
+  const {root,e,g,sent,change}=syncFixture(t,()=>release?pending:new Promise(resolve=>{release=resolve}),{mode:'count',unit:'items',total:10});
+  change('node',{nodeId:'upload',status:'in_progress'});
+  const version=store(root,'context','task','sync').version;
+  const advance=completed=>store(root,'progress','task','sync',{nodeId:'upload',completed});
+  advance(1);e.tick();await flush();
+  advance(2);release(pending);await flush();
+  assert.equal(g.control.assessmentCount,0);
+  for(let i=3;i<=7;i++){
+    e.tick();await flush();e.tick();
+    assert.equal(g.status,'running',g.reason);
+    assert.ok(e.receive(...sent.at(-1),true));
+    advance(i);e.settled(false,false);
+  }
+  e.tick();await flush();
+  assert.equal(g.control.assessed,version);assert.equal(g.control.assessmentCount,6);
+  assert.equal(g.retries,0);assert.equal(g.status,'waiting');
+});
 test('P4 stale assessments cannot close a changed task', async (t) => {
   let reply;
   const { e, g, sent, change } = syncFixture(t, () => new Promise((resolve) => (reply = resolve)));
@@ -262,7 +322,7 @@ test('P4 stale assessments cannot close a changed task', async (t) => {
 });
 import guardExtension from '../pi/extensions/csl-guard.ts';
 import { guardLines } from '../pi/lib/guard-label.ts';
-import { assessWithModel } from '../pi/lib/guard-goal.ts';
+import { evaluate } from '../pi/lib/guard-goal.ts';
 test('P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment', async (t) => {
   const {e, g, sent, change, complete, open} = syncFixture(t, async () => Array(2).fill({status:'passed',evidence:'Verified sync'}));
   e.tick();
@@ -437,18 +497,102 @@ test('P5 duplicate delivery ID in a later round is held', (t) => {
   assert.equal(g.control.delivered, 1);
   assert.equal(g.verified, 1);
 });
-test('P5 evaluator gets a single isolated message with no tools', async () => {
-  const ctx = {
-    model: {},
-    modelRegistry: {
-      streamSimple(_, request) {
-        assert.equal(request.messages.length, 1);
-        assert.equal(request.tools, undefined);
-        return { result: async () => ({ stopReason: 'stop', content: [{ type: 'text', text: '[]' }] }) };
-      },
-    },
-  };
-  assert.deepEqual(await assessWithModel(ctx, { goal: 'test' }), []);
+test('Evaluator rejects incomplete, stale and contradictory final reports', () => {
+  const input = {open:[],nextGap:1,progressSeq:0,schemaVersion:1,taskId:'sync',guardId:'guard',evaluationId:'run',taskVersion:3,phase:'final',goal:'Sync',criteria:['Upload','Restore']};
+  const report=assessment(input,[{status:'passed',evidence:'A'},{status:'unmet',evidence:'B'}]);
+  const retry={...input,open:report.gaps,nextGap:2};
+  const incomplete=assessment(retry,Array(2).fill({status:'passed',evidence:'A'}));
+  incomplete.resolved=[];
+  assert.throws(()=>evaluate(retry,incomplete),/Unaccounted/);
+  for (const mutate of [r=>r.criteria.pop(),r=>r.taskVersion++,r=>r.evaluationId='old',r=>r.criteria[0].evidence=[],
+    r=>r.verdict='achieved',r=>r.gaps=[],r=>r.criteria[1].criterionId='C1',r=>r.criteria[1].status='pending',
+    r=>r.gaps[0].criterionIds=['C1'],r=>r.gaps.push(r.gaps[0]),r=>r.gaps[0].reason=' ']) {
+    const copy=structuredClone(report); mutate(copy); assert.throws(()=>evaluate(input,copy));
+  }
+});
+
+test('E2E Pi Goal dispatches fresh read-only Evaluators, repairs gaps across restart and persists all decisions', async t=>{
+  const {fauxRegistry}=await import('../evals/faux-registry.mjs');
+  const {fauxAssistantMessage:answer,fauxToolCall:call}=await import('@earendil-works/pi-ai');
+  const {root,e,change,complete}=syncFixture(t);
+  e.dispose();
+  change('node',{nodeId:'upload',status:'in_progress'});
+  change('node',{nodeId:'upload',status:'completed',result:'Ready'});
+  complete();
+  const hooks={},tools={},provider=fauxRegistry(),requests=[],seen=[],wakes=[];
+  const ctx={mode:'rpc',cwd:root,model:provider.getModel(),modelRegistry:provider,tools:[{name:'read'}],
+    sessionManager:{getSessionFile:()=>join(root,'eval-session'),getSessionId:()=>'eval',getBranch:()=>[{type:'custom',customType:'csl-task-focus',data:{taskId:'sync'}}]},
+    isIdle:()=>true,hasPendingMessages:()=>false,abort:assert.fail,
+    async executeTool(name,{path}) {
+      assert.equal(name,'read'); assert.equal(path,join(root,'sync.txt'));
+      return {result:{content:[{type:'text',text:readFileSync(path,'utf8')}]}};
+    }};
+  const pi={registerCommand(){},registerTool(tool){tools[tool.name]=tool},on(k,fn){hooks[k]=fn},events:{on(){return ()=>{}},emit(){}},
+    getThinkingLevel:()=> 'off',sendMessage(m){wakes.push({role:'custom',...m})}};
+  provider.setResponses([context=>{
+    const request=JSON.parse(context.messages.at(-1).content[0].text).request;
+    return answer(JSON.stringify(assessment(request,Array(2).fill({status:'passed',evidence:'Never read this file'}))));
+  }, ...[0,1,2].flatMap(stage=>[
+    context=>{
+      const messages=context.messages.filter(m=>m.role!=='system');
+      assert.deepEqual(messages.map(m=>m.role),['user']);
+      assert.deepEqual(context.messages.flatMap(m=>m.toolsAdded??[]).map(x=>x.name).sort(),['find','git_diff','git_status','ls','read','search']);
+      assert.ok(context.messages.some(m=>m.sections?.preamble?.includes('Check ALL criteria')));
+      requests.push(JSON.parse(messages[0].content[0].text).request);
+      return answer([call('read',{file:'sync.txt'})],{stopReason:'toolUse'});
+    },context=>{
+      const text=context.messages.at(-1).content[0].text;
+      seen.push(text);
+      const request=requests.at(-1);
+      const report=assessment(request,[{status:'passed',evidence:text},{status:stage===2?'passed':'unmet',evidence:stage===2?text:'restore missing'}]);
+      if(stage===0){
+        report.gaps.push({...report.gaps[0],id:'G2',reason:'restore conflict',expected:'Resolve conflicts'});
+        report.criteria[1].gapIds.push('G2');
+      }
+      return answer(JSON.stringify(report));
+    }])]);
+  guardExtension(pi); hooks.session_start({},ctx); t.after(()=>hooks.session_shutdown());
+  hooks.input({source:'user'},ctx);
+  const manage=async params=>JSON.parse((await tools.guard_manage.execute('id',params,undefined,undefined,ctx)).content[0].text);
+  const {guardId}=await manage({action:'create',config:JSON.stringify({name:'Reader',mode:'goal',taskId:'sync',goal:'Sync',criteria:['Upload','Restore']})});
+  const inspect=()=>manage({action:'inspect',guardId});
+  async function waitFor(status){
+    for(let i=0;i<500;i++){
+      const g=await inspect(); if(g.status===status)return g;
+      if(g.status==='blocked')assert.fail(g.reason);
+      await new Promise(r=>setTimeout(r,20));
+    }
+    assert.fail(JSON.stringify(await inspect()));
+  }
+  const blocked=await waitFor('blocked');
+  assert.match(blocked.reason,/Unverified evidence source/);
+  assert.equal(blocked.control.assessmentCount,0);assert.equal(wakes.length,0);
+  await manage({action:'resume',guardId});
+  await waitFor('running');
+  assert.equal(wakes.length,1);
+  const message=wakes[0];
+  assert.match(message.content,/restore conflict/); assert.match(message.content,/restore missing/);
+  hooks.before_agent_start({messageType:'custom',message},ctx);hooks.message_start({message},ctx);
+  writeFileSync(join(root,'sync.txt'),'Conflicts fixed'); complete();
+  hooks.agent_settled({aborted:false},ctx);
+  hooks.session_shutdown(); guardExtension(pi); hooks.session_start({},ctx); hooks.input({source:'user'},ctx);
+  await inspect();
+  await waitFor('running');
+  assert.equal(wakes.length,2);
+  assert.deepEqual(requests[1].open.map(g=>g.id),['G1','G2']);
+  assert.match(wakes[1].content,/restore missing/);assert.doesNotMatch(wakes[1].content,/restore conflict/);
+  hooks.before_agent_start({messageType:'custom',message:wakes[1]},ctx);hooks.message_start({message:wakes[1]},ctx);
+  writeFileSync(join(root,'sync.txt'),'Upload and restore verified'); complete();
+  hooks.agent_settled({aborted:false},ctx);
+  const done=await waitFor('completed');assert.equal(done.control.assessmentCount,3);
+  assert.equal(wakes.length,2);assert.equal(new Set(requests.map(r=>r.evaluationId)).size,3);
+  assert.match(seen[0],/A uploaded/);assert.match(seen[2],/Upload and restore verified/);
+  hooks.session_shutdown(); guardExtension(pi); hooks.session_start({},ctx);
+  const records=await Promise.all([1,2,3].map(evaluation=>manage({action:'inspect',guardId,config:JSON.stringify({evaluation})})));
+  assert.deepEqual(records.map(x=>x.report.verdict),['unmet','unmet','achieved']);
+  assert.deepEqual(records.map(x=>x.report.resolved.map(g=>g.id)),[[],['G2'],['G1']]);
+  assert.notEqual(records[0].runId,records[1].runId);
+  assert.equal(records[0].report.gaps.length,2);
 });
 test('P5 Pi extension dispatch, tool admission, external receipt and settlement', async (t) => {
   const { root } = fixture(t),

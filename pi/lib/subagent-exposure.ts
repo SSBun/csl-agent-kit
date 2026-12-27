@@ -50,7 +50,7 @@ export function toolCatalog(pi: ExtensionAPI) {
 export function restrictTools(role: ExposureRole, tools: AgentTool[], excluded: string[] = []) {
 	const blocked = new Set([...(exposure(role).disabledTools ?? []), ...excluded]);
 	if (blocked.has("memory_list")) blocked.add("memory_read");
-	if (role === "reviewer" && blocked.has("read")) throw new Error("Reviewer requires scoped read");
+	if ((role === "reviewer" || role === "evaluator") && blocked.has("read")) throw new Error("Independent role requires scoped read");
 	return tools.filter(tool => !blocked.has(tool.name)).map(tool => ({ ...tool,
 		execute: (...args: Parameters<AgentTool["execute"]>) => {
 			const disabled = exposure(role).disabledTools;
