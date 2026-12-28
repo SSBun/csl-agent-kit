@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "optional-subagent-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "允许无子代理环境完成 R2 任务",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "无可用子代理时，R2 任务可如实记录跳过自动独立审查并在自检和最终验证后完成，无需安装插件。有可用子代理时保留独立审查。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/optional-subagent-review.md",
+    "sha256": "e7927ee533cf7ec735de1c129e79f103d868c291b8243dff7e6c7f2dcb48ab06",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 17:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 对齐 CLI、执行协议与宿主指令，保留已有审查义务。\n2. 更新说明和回归用例，核对实际完成路径。",
+    "result": "- T1: 25 文件快照。核对 CLI 路由、R2 专用跳过证据与完成检查，正常派发和既有义务保留。Hook 输出含新规则，语法和技能检查无失败。未运行单元测试。\n- Review gate: Skipped — [no-subagent] 当前 Pi 工具仅有 csl_review_config，无隔离子代理派发工具，跳过自动独立审查",
+    "verification": "- Passed: 快照验证通过，实际记录为 R2 / Skipped [no-subagent]，未产生审查报告。git diff --check 通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

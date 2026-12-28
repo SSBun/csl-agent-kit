@@ -1,0 +1,62 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-live-pilot",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/assessment.md",
+      "sha256": "27eee4eb65a8975f76d4525283839cd6c68049d8b933d07e5cafc457d0147744",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/digests.sha256",
+      "sha256": "dda84ebe3ed9c03893418f02f1f94924c374dc39bba9107ca14faf2a35299555",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/probe.log",
+      "sha256": "afbe8392360532dcae909450a37a8dbfff0903d9030e20be544b78392a9c6192",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/requests.json",
+      "sha256": "a12396729d3559ced3eb05593688b9455c32f2ae0fd4f8ea124d5924a85558d1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/runner.log",
+      "sha256": "accf7481f0066279b77baa7f00da26580a80f3e4b6dd9595cdc7c17c9a8939b7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/unit.log",
+      "sha256": "1b710e9fb3e191fbdddfdd147d58eabca7e68bf9b8d78aefed853ac4df6b06e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-live-pilot/evidence/usage.json",
+      "sha256": "7153ff62cba101cbae36cf50cf83f8d390b86c7dc2bbdd1fddd57ba5dde7fcab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

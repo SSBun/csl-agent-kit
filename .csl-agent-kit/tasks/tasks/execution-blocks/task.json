@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "execution-blocks",
   "title": "按方案 C 重构 Execution 详情",
   "version": 16,
@@ -23,15 +23,24 @@
   "steps": [
     {
       "id": "view",
-      "description": "构建执行区块与时间和引用投影"
+      "description": "构建执行区块与时间和引用投影",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "panel",
-      "description": "接入浏览器和复杂预览"
+      "description": "接入浏览器和复杂预览",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证真实记录、模拟交互及类型"
+      "description": "验证真实记录、模拟交互及类型",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T02:39:30.745Z",
@@ -62,9 +71,8 @@
   "childVersions": {},
   "summary": "Execution 采用状态色左边框和紧凑区块，保留完整时间、Markdown 与执行引用。",
   "review": {
-    "grade": "R2",
     "reason": "跨详情投影、实时刷新、复制及显示逻辑。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/complex-preview.ts",
@@ -161,6 +169,12 @@
       "kind": "review",
       "text": "已核对五文件及十三项附加证据，独立复核无阻断。实机与系统剪贴板未测。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T02:48:48.744Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

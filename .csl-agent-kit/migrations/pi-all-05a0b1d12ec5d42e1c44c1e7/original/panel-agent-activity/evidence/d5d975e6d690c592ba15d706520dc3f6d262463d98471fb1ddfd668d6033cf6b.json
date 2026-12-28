@@ -1,0 +1,96 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "panel-agent-activity",
+  "files": [
+    {
+      "path": "pi/extensions/csl-panel.ts",
+      "sha256": "ff816250c77e348d007b6f2a069b0af8dca65dabe4142d34ca398f1103eb3327",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "14c633cd949ca5fd26abde74de919edcb248cd19"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "14c633cd949ca5fd26abde74de919edcb248cd19",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "ad1b3b77c5a5d7b1435c44428d4b7f443c30219ab2ab02ae80087e6c76537104",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "aacdd219c7d681f8b3630d044d88af98ea0fc9e2598aadd29d09b3f0a7dca1e1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "660e69de8d6694103ce59875a27751daeba5d137782084d38e33d285ef61a28d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/agent-activity.ts",
+      "sha256": "3c1a17c7ef15083c9b405c3a13751c2212606b376436ed75fe0d406faf6e74bb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/run-detail.ts",
+      "sha256": "a1ffe66df16c78289cf42308bce1861e5064b4735c684ac60121715e581f6187",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "8d8344870f273524d9968b952e53a2397642928632f459fffd5044fc68702cc8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "5ba82b99bc881dbeb849c0a5d681122b4ca15e4691664b63f025533c0aa1aa1c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

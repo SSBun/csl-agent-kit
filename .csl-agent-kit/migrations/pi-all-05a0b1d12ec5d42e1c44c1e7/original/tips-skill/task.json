@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "tips-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Tips Skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Create the `tips` skill with minimal add/list/edit guidance."
+    },
+    {
+      "id": "s2",
+      "description": "Store user tips under `~/.ssbun-skills/tips/tips.md`."
+    },
+    {
+      "id": "s3",
+      "description": "Add scripts to append tips and inject tips into session context."
+    },
+    {
+      "id": "s4",
+      "description": "Add hooks for session start/new/resume/clear/compact and post-compact injection."
+    },
+    {
+      "id": "s5",
+      "description": "Update install/docs and verify scripts, hooks, and skill metadata."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/tips-skill.md",
+    "sha256": "8b616982e9eceea21341656ff7d0e14eb60d47937ca9a1961436acbc09c756f7",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Create the `tips` skill with minimal add/list/edit guidance.\n- [x] Store user tips under `~/.ssbun-skills/tips/tips.md`.\n- [x] Add scripts to append tips and inject tips into session context.\n- [x] Add hooks for session start/new/resume/clear/compact and post-compact injection.\n- [x] Update install/docs and verify scripts, hooks, and skill metadata.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

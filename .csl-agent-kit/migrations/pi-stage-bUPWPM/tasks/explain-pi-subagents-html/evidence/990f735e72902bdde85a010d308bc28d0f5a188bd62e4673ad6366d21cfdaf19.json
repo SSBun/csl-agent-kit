@@ -1,0 +1,46 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "explain-pi-subagents-html",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/explain-pi-subagents-html/deliverables/pi-subagents-implementation.html",
+      "sha256": "7a66ba595f51008c586966ff1cf618ef8092f87dc1239e17dcad6642a8f8e72a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/explain-pi-subagents-html/evidence/browser-checks.json",
+      "sha256": "3b4e88792a7b3149d6d6dff4317c42a6ba5a079212d3c4daa2fb0552f04ae075",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/explain-pi-subagents-html/evidence/desktop-preview.png",
+      "sha256": "de30890b234b866339f21cbb8cad930d67e2833fc3e2860d3123a27ed69889e7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/explain-pi-subagents-html/evidence/mobile-preview.png",
+      "sha256": "074320f3667389b7cc60f47d838a501431d362a3f9ad93f25f685cd0d92ee4ce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/explain-pi-subagents-html/evidence/source-index.json",
+      "sha256": "7f95074eb1956faa2dcc152462940f93fe590c6dfb37e312bc4f7185b62f00a4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "taskId": "global-memory-hybrid",
+  "snapshot": "snapshot:global-memory-hybrid:de2af4f9f18ac9c9c65d059acdbfaa8c4e3addee73020b06e31db70851752351",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "de2af4f9f18ac9c9c65d059acdbfaa8c4e3addee73020b06e31db70851752351",
+  "files": [
+    "bin/memory/core.js",
+    "bin/memory/formation/defaults.js",
+    "bin/memory/graph-search.js",
+    "bin/memory/providers/local.js",
+    "bin/memory/retrieval.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] 阻断，P2：全局 hybrid 应能按共同证据召回关联记忆，包括合法的无 metadata 记忆。",
+        "location": "bin/memory/retrieval.js:163-170；bin/memory/graph-search.js:110-126",
+        "trigger": "在已有 graph schema 的库中，通过 remember 保存两条 active user 记忆，使用相同 sources 且不提供 metadata。core.js:203 不会为它们创建 memory_attributes 行，而 graph.sql:77-81 会建立共同 evidence/support。查询只命中其中一条，并使另一条不进入向量候选：userGraph 会通过共同证据把两条 ID 加入 related，但 rank 的 graphIds 分支复用 tags 路径，以 memory_attributes INNER JOIN memories 为数据源，两条均被过滤。",
+        "impact": "原始命中仍会返回，但另一条关联记忆不会被召回，原始命中也不会获得 graph channel。共同证据关联对无 metadata 的正常记录失效，且没有错误或 fallback 提示。",
+        "fix": "为 graphIds 使用独立的 ID 查询路径，从 memories LEFT JOIN memory_attributes 读取，并继续应用 eligible 和普通结果投影；不要让图候选必须存在 metadata 行。验证两条无 metadata、共享来源且只有一条直接命中的记忆能够产生关联召回。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "托管模型启动时修复项目及全局向量索引。",
+        "location": "bin/memory/formation/bridge.js:59-69；bin/memory/providers/llama-install.js:208-220；bin/memory/formation/defaults.js:52-70",
+        "observed": "session_start 的默认准备路径启动模型准备子进程，安装完成后调用 defaults.index；后者核对项目身份、登记和服务 enabled 状态，确认托管权重已选中且安装后，分别同步 project 和 user。单个 scope 失败不会阻止另一个 scope 被尝试。此结论来自静态调用链检查，未运行启动流程。"
+      },
+      {
+        "requirement": "写入后初始化及同步派生索引，失败不改变已提交写入结果。",
+        "location": "bin/memory/core.js:450-470；bin/memory/formation/decisions.js:108-145；bin/memory/formation/sync-index.js:4-16；bin/memory/providers/local.js:88-147",
+        "observed": "remember/revise/forget 成功后才同步索引；缺失索引可在托管权重可用时创建。直接路径捕获索引异常并保留原始回执，批准写入路径在队列事务提交后同步，后台路径通过独立 worker 同步。自动同步每次最多处理一批 16 条，剩余记录以 skipped 表示；启动同步不受此批数限制。"
+      },
+      {
+        "requirement": "并发初始化、同步及失败恢复不混写不同 scope 或模型的索引。",
+        "location": "bin/memory/providers/local.js:35-54,62-148,164-185；bin/memory/store.js:111-123",
+        "observed": "两个进程 A/B 同步同一 scope 时，从创建空索引到写入向量均受稳定锁文件上的 BEGIN IMMEDIATE 保护，B 不能在 A 的索引读写之间完成同步；不同 scope 使用不同索引和锁。推理期间主库允许另一连接修改，代码在推理后复核 revision，检索还要求向量 revision 与当前记录一致，因此竞态留下的旧向量不会被作为当前命中使用。空索引发布后推理失败可由后续 sync 继续填充；临时重建文件在异常时清理。"
+      },
+      {
+        "requirement": "全局 hybrid 从结构化事实、标签和共同证据派生只读关联。",
+        "location": "bin/memory/graph-search.js:78-144；bin/memory/retrieval.js:159-181；bin/memory/core.js:199-204；bin/memory/graph.sql:77-81",
+        "observed": "userGraph 仅查询当前 user 记录及 owner=user 的当前 revision 证据，以结构化字段、适用标签和证据建立内存关联，没有写入项目实体或边表。结构化字段及标签记录本身具有 attributes 行，能通过投影；反例是共同证据关联的无 metadata 记录，虽进入 related，却被投影内连接删除，见 TR-1。"
+      },
+      {
+        "requirement": "保护范围、服务选择和检索可见性。",
+        "location": "bin/memory/projects.js:72-97；bin/memory/providers/llama-install.js:35-41；bin/memory/providers/local.js:88-103；bin/memory/providers/lifecycle.js:9-21；bin/memory/core.js:325-336；bin/memory/retrieval.js:149-156",
+        "observed": "user scope 拒绝 projectId；项目检索 includeUser=false 时不会运行 userGraph。自动创建缺失索引要求 selected 和 installed，显式 socket、自定义 embedding 目录及禁用设置均不能触发该创建路径。图候选复用 active、反馈和有效期过滤，最终返回前复核可见 revision，并在原生 graph 连接上检查 data_version；并发撤回或修改会导致拒绝旧结果。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者声明已对实库执行 user reindex（7 条）、sync（0/0/0），并观察到 user vector+graph 和项目 hybrid 返回。本轮未获得对应命令原始输出、查询输入及记录 metadata，未独立复跑；这些声明不能排除 TR-1 的无 metadata 共同证据场景。",
+    "limits": "本轮为独立只读静态审查，已从头按续页读完 review.files 中全部五个文件，并检查相关 diff、启动、写入、存储、服务选择和索引调用链；未运行测试、CLI 或实库操作，未修改文件或任务状态。审查身份为所提供 snapshot:global-memory-hybrid:de2af4f9f18ac9c9c65d059acdbfaa8c4e3addee73020b06e31db70851752351，快照和结束漂移校验由宿主执行。本轮不包含旧候选复核，也不将未安装 graph schema 的旧库视为已经具备共同证据关联。"
+  },
+  "runId": "2a969adc-ae49-4ae6-9541-c7d5ffcd3001",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "sha256": "7744d22a0ab895a626c84dca62f5e69b2005737de4953eb45b0715c1d1b63fb6"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/recheck.js",
+      "sha256": "682f7aed130b5e9d68b07e5ee5efe4cc0403ce22df9a19adf9dc00e4bb40caab"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "304d4e3ff0dadf22bd8feaadb147b9f2cb8acec3423cbf8d875b128b3e40d40a"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+    },
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] 阻断，P2：全局 hybrid 应能按共同证据召回关联记忆，包括合法的无 metadata 记忆。 at bin/memory/retrieval.js:163-170；bin/memory/graph-search.js:110-126. 在已有 graph schema 的库中，通过 remember 保存两条 active user 记忆，使用相同 sources 且不提供 metadata。core.js:203 不会为它们创建 memory_attributes 行，而 graph.sql:77-81 会建立共同 evidence/support。查询只命中其中一条，并使另一条不进入向量候选：userGraph 会通过共同证据把两条 ID 加入 related，但 rank 的 graphIds 分支复用 tags 路径，以 memory_attributes INNER JOIN memories 为数据源，两条均被过滤。 → 原始命中仍会返回，但另一条关联记忆不会被召回，原始命中也不会获得 graph channel。共同证据关联对无 metadata 的正常记录失效，且没有错误或 fallback 提示。. 为 graphIds 使用独立的 ID 查询路径，从 memories LEFT JOIN memory_attributes 读取，并继续应用 eligible 和普通结果投影；不要让图候选必须存在 metadata 行。验证两条无 metadata、共享来源且只有一条直接命中的记忆能够产生关联召回。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "托管模型启动时修复项目及全局向量索引。 (bin/memory/formation/bridge.js:59-69；bin/memory/providers/llama-install.js:208-220；bin/memory/formation/defaults.js:52-70): session_start 的默认准备路径启动模型准备子进程，安装完成后调用 defaults.index；后者核对项目身份、登记和服务 enabled 状态，确认托管权重已选中且安装后，分别同步 project 和 user。单个 scope 失败不会阻止另一个 scope 被尝试。此结论来自静态调用链检查，未运行启动流程。\n写入后初始化及同步派生索引，失败不改变已提交写入结果。 (bin/memory/core.js:450-470；bin/memory/formation/decisions.js:108-145；bin/memory/formation/sync-index.js:4-16；bin/memory/providers/local.js:88-147): remember/revise/forget 成功后才同步索引；缺失索引可在托管权重可用时创建。直接路径捕获索引异常并保留原始回执，批准写入路径在队列事务提交后同步，后台路径通过独立 worker 同步。自动同步每次最多处理一批 16 条，剩余记录以 skipped 表示；启动同步不受此批数限制。\n并发初始化、同步及失败恢复不混写不同 scope 或模型的索引。 (bin/memory/providers/local.js:35-54,62-148,164-185；bin/memory/store.js:111-123): 两个进程 A/B 同步同一 scope 时，从创建空索引到写入向量均受稳定锁文件上的 BEGIN IMMEDIATE 保护，B 不能在 A 的索引读写之间完成同步；不同 scope 使用不同索引和锁。推理期间主库允许另一连接修改，代码在推理后复核 revision，检索还要求向量 revision 与当前记录一致，因此竞态留下的旧向量不会被作为当前命中使用。空索引发布后推理失败可由后续 sync 继续填充；临时重建文件在异常时清理。\n全局 hybrid 从结构化事实、标签和共同证据派生只读关联。 (bin/memory/graph-search.js:78-144；bin/memory/retrieval.js:159-181；bin/memory/core.js:199-204；bin/memory/graph.sql:77-81): userGraph 仅查询当前 user 记录及 owner=user 的当前 revision 证据，以结构化字段、适用标签和证据建立内存关联，没有写入项目实体或边表。结构化字段及标签记录本身具有 attributes 行，能通过投影；反例是共同证据关联的无 metadata 记录，虽进入 related，却被投影内连接删除，见 TR-1。\n保护范围、服务选择和检索可见性。 (bin/memory/projects.js:72-97；bin/memory/providers/llama-install.js:35-41；bin/memory/providers/local.js:88-103；bin/memory/providers/lifecycle.js:9-21；bin/memory/core.js:325-336；bin/memory/retrieval.js:149-156): user scope 拒绝 projectId；项目检索 includeUser=false 时不会运行 userGraph。自动创建缺失索引要求 selected 和 installed，显式 socket、自定义 embedding 目录及禁用设置均不能触发该创建路径。图候选复用 active、反馈和有效期过滤，最终返回前复核可见 revision，并在原生 graph 连接上检查 data_version；并发撤回或修改会导致拒绝旧结果。",
+  "authorEvidence": "作者声明已对实库执行 user reindex（7 条）、sync（0/0/0），并观察到 user vector+graph 和项目 hybrid 返回。本轮未获得对应命令原始输出、查询输入及记录 metadata，未独立复跑；这些声明不能排除 TR-1 的无 metadata 共同证据场景。",
+  "limits": "本轮为独立只读静态审查，已从头按续页读完 review.files 中全部五个文件，并检查相关 diff、启动、写入、存储、服务选择和索引调用链；未运行测试、CLI 或实库操作，未修改文件或任务状态。审查身份为所提供 snapshot:global-memory-hybrid:de2af4f9f18ac9c9c65d059acdbfaa8c4e3addee73020b06e31db70851752351，快照和结束漂移校验由宿主执行。本轮不包含旧候选复核，也不将未安装 graph schema 的旧库视为已经具备共同证据关联。"
+}

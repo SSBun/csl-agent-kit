@@ -1,0 +1,20 @@
+{
+  "planRevision": 1,
+  "generation": 3,
+  "nodeId": "run",
+  "checkpointId": "both",
+  "progress": {
+    "completed": 2,
+    "total": 2
+  },
+  "summary": "完成两组 Flash 调用",
+  "evidence": {
+    "observed": "两组各 8 个计划、1 次修订和 2 次进度回读"
+  },
+  "resume": "核对结果证据",
+  "requestHash": "e27c7080765b36a6e7996743c1f3f6f7cdb1b38a908424099b3ab75ce8d2ac46",
+  "unit": "组",
+  "at": "2026-12-27T09:46:33.352Z",
+  "advancedAt": "2026-12-27T09:46:33.352Z",
+  "version": 4
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "memory-special-files-first",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "特殊记忆卡片固定优先排列",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory Dashboard 各项目记忆分组中，context、lessons、temp 特殊文件按此顺序排在普通记忆之前。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-special-files-first.md",
+    "sha256": "6e947900af0c165a9ba75065e13db4f39fb75bdecc8730bbda4599a2f3867779",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 14:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 在记忆卡片展示入口按已有 special 标记固定特殊卡片顺序，保留其他卡片相对顺序。\n2. 在实际 Dashboard 核对 Filio 及各项目分组顺序，并执行语法和差异检查。",
+    "result": "- T1: 实际浏览器核对 13 个项目及用户分组，特殊卡片依次 context、lessons、temp 置前，所有普通卡片相对顺序保持；Filio 前三项已确认。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前文件快照绑定完成；全部实际分组排序通过，验证浏览器空间已关闭。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

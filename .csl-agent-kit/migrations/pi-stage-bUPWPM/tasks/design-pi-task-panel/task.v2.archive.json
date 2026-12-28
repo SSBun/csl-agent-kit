@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "design-pi-task-panel",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "新任务系统 Pi 面板设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图设计 Pi 常驻面板和详情交互，覆盖简单步骤与复杂图、状态和数据边界。"
+    }
+  ],
+  "topic": {
+    "id": "task-system-v2",
+    "specHash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+  },
+  "scope": "规划现有输入框上方组件与 `/tasks` 详情页。任务入口 `/task` 不变。不在此阶段改产品代码或切换存储。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/design-pi-task-panel.md",
+    "sha256": "010ee7e2328da38d6aff3fbad69ccace633533fbacd2371805e63950c40e878c",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-12-15 14:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 由核心提供当前摘要和按节点读取接口。首版只显示已存标题、步骤或图的结构、主题修订有效性。无运行状态时标注未开始，读取失败时显示不可用。禁止用旧 Markdown 勾选数推算新节点进度。\n2. 实现常驻面板及只读浮层，复用主题色、标题链接和既有焦点命令。按版本刷新，渲染时不遍历工作区。验收覆盖无焦点、已完成、窄屏、中文长标题、损坏文件和返回编辑器时恢复焦点。\n3. 生命周期、依赖与证据接口就绪后接入并行分支、阻塞、目标验收和执行引用。回放双分支任务，一支等待用户时另一支仍显示运行。检查同一任务不被跨层重复计数，切换视图不触发执行。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

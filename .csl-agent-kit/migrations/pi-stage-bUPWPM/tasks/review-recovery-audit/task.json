@@ -1,0 +1,70 @@
+{
+  "schema": "task/v3",
+  "id": "review-recovery-audit",
+  "title": "复核最新版审查失败恢复机制",
+  "version": 10,
+  "updatedAt": "2026-12-27T14:53:04.940Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T14:51:53.613Z",
+  "scope": "只读审计版本、状态机与原始案例",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "区分恢复要求、自动执行和持久化证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核验版本与失败分支",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "recover",
+      "description": "核验恢复与案例后续",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T14:51:53.691Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-27T14:52:05.953Z",
+      "result": "本地领先远端16提交，工作区改动保留 incomplete 错误映射与完成门禁。",
+      "finishedAt": "2026-12-27T14:52:22.839Z"
+    },
+    "recover": {
+      "status": "completed",
+      "startedAt": "2026-12-27T14:52:23.511Z",
+      "result": "原任务 v12 反馈纳入自身记录和事件日志，投递复检失效，v13 blocked。",
+      "finishedAt": "2026-12-27T14:53:04.415Z"
+    }
+  },
+  "results": {
+    "t1": "核对远端 5d353ee9、本地 9a18a931 及工作区。原会话 946–959 与 task record 确认补证、二审、反馈和阻塞。roles 72–93、runtime 1087、lifecycle 263–293 证明自写入使额外证据过期；无重放测试。"
+  },
+  "childVersions": {},
+  "summary": "第一次已自动补证，第二次反馈写入使独立审查失效。未见后续重启。未修改被审项目。",
+  "required": false,
+  "review": {
+    "reason": "只读反馈，限于两轮已记录事件和明确的状态分支，日志与源码可以复核，无运行行为变更，结论可修正且无独立审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "9dbd18069bc334bc900639775c5acb80bc7c85d9cc3e3ceea33d88b40fe82d18",
+    "snapshot": "snapshot:review-recovery-audit:9dbd18069bc334bc900639775c5acb80bc7c85d9cc3e3ceea33d88b40fe82d18"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T14:53:04.940Z",
+    "evidence": "Completion checks passed for snapshot:review-recovery-audit:9dbd18069bc334bc900639775c5acb80bc7c85d9cc3e3ceea33d88b40fe82d18 (not_required)."
+  },
+  "completedAt": "2026-12-27T14:53:04.940Z"
+}

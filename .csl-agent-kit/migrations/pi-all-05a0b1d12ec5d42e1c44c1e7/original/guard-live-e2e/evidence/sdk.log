@@ -1,0 +1,14 @@
+Pi 1.4.0 [
+  'guard_register_task',
+  'read',
+  'guard_manage',
+  'guard_record_progress'
+]
+guard_manage call_1 ok
+guard_register_task call_3 ok
+read call_4 ok
+guard_manage call_6 ok
+guard_manage call_8 ok
+guard_register_task call_10 ok
+read call_11 ok
+PASS: chat create, cancel, pause, reload, resume, complete, archive

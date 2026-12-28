@@ -1,0 +1,69 @@
+{
+  "schema": "task/v2",
+  "id": "memory-seven-day-context-badges",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "最近七天临时记忆与特殊文件徽标",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供独立的项目临时记忆，供新Agent了解用户近期意图与上下文，仅保留最近7天内容，过期内容不再作为近期上下文读取。"
+    },
+    {
+      "id": "t2",
+      "description": "Dashboard将context、lessons与临时记忆识别为特殊文件，显示可区分的专属徽标。"
+    },
+    {
+      "id": "t3",
+      "description": "临时记忆与长期知识明确区分，不代替任务权威状态或执行授权，不增加历史、归档或恢复副本，不自动升级用户级及其他项目旧库。"
+    }
+  ],
+  "scope": "项目临时记忆及三类特殊文件的Dashboard标识；保留既有长期知识、旧库只读和无历史恢复边界。不运行单元/项目测试，不提交或推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-seven-day-context-badges.md",
+    "sha256": "0e1749f4b5b02cfe19d33375f8941e06c487a0bf33525be31ac1cf6cf5a18084",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 11:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-seven-day-context-badges/reviews/round-01.md",
+        "hash": "d563d80141cc02d4bb2b6bdc4e5d088624f2f381c56ddf9557dc4faf51b32ef3",
+        "snapshot": "artifacts/memory-seven-day-context-badges/evidence/f1cc1460f688366b1662bc3fb48a74dd0043fbaf987cded78a2bf4215f59ca3e.json",
+        "digest": "f1cc1460f688366b1662bc3fb48a74dd0043fbaf987cded78a2bf4215f59ca3e",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-seven-day-context-badges/reviews/round-02.md",
+        "hash": "db3d923d748f7301859a78a19816b9182ae1331a807e245599270ad8b9808a31",
+        "snapshot": "artifacts/memory-seven-day-context-badges/evidence/db94c3a4903d108f4a690ae99a1938af3178b92e5e85a7ecc9409cafa6dbc0a2.json",
+        "digest": "db94c3a4903d108f4a690ae99a1938af3178b92e5e85a7ecc9409cafa6dbc0a2",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-seven-day-context-badges/reviews/round-03.md",
+        "hash": "373b144db05483e442225b681919493512ff63d619f3e3b254a59a4bfa849f6b",
+        "snapshot": "artifacts/memory-seven-day-context-badges/evidence/009a345a2126aff7f528c20aa9279a7a6fbddd7fce549dd0c297426767b70f75.json",
+        "digest": "009a345a2126aff7f528c20aa9279a7a6fbddd7fce549dd0c297426767b70f75",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 实现临时上下文的日期、写入、读取和确定性过期清理。\n2. 接入会话后台与新Agent读取，展示三类专属徽标。\n3. 更新契约，完成允许的静态与实际界面验证及独立审查。",
+    "result": "- T1: 项目temp实际创建、9份文件index published；非Pi启动注入包含当前有效上下文，Pi模块加载通过。UTC当天及前6日过滤、清理与来源日期约束已静态核对；边界测试定义未运行。\n- T2: ego-browser真实页面显示context/lessons/temp三种文字及青橙粉徽标，临时详情同样显示徽标、正文可读且无错误；空间24已关闭。\n- T3: 固定临时身份和七天例外写入契约；保留Task状态/授权边界与旧库只读限制，无新增归档恢复。Skill检查无失败，有1474/2090 token预算警告；未运行测试或模型实验。\n- Review gate: Passed — fresh/read-only第03轮无缺陷，TR-1 resolved；终态前18项身份重新核验通过，保留有效临时增量。",
+    "verification": "- Passed: 第03轮独立审查无阻塞，终态前18项内容/Git身份匹配；当前9份文件index published，2条temp处于7日窗口，三类徽标已通过真实页面检查，启动注入/模块加载/语法及Skill门禁检查适用。自评依据维持；未运行测试、午夜/模型/并发/崩溃实验，前台Pi需完整重启，Skill预算警告保留。验收后恢复服务。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

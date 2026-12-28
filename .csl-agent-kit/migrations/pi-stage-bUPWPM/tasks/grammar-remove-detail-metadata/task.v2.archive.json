@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-remove-detail-metadata",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "移除语法详情顶部重复元信息",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移除右侧详情顶部的类型、时间和语言信息，让整句表达位于顶部；左侧列表与其他内容不变。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-remove-detail-metadata.md",
+    "sha256": "2a0ca41198ca01d5c7b2429d6a6d93ed1f81173dcbd100945389aa1cd95368c3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 17:35)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 仅删除详情元信息渲染行；JS语法检查、详情无元信息和列表保留元信息检查及diff check通过。\n- Review gate: Skipped — R1 机械展示删除已验证。",
+    "verification": "- Passed: 原记录报告 HTML 语法和定向检查通过，未运行测试套件。\n- 记录修正：原 Verification 的 SHA256 字段含乱码，无法据此恢复原值；Review Assessment 保留了当时记录的 Snapshot，本次未重新核验历史文件或运行上述检查。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

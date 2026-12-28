@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "swift-api-design-sop-rewrite-from-wiki",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Swift API Design SOP Rewrite From Wiki",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Read the local Swift API Design Guidelines wiki source."
+    },
+    {
+      "id": "s2",
+      "description": "Rewrite built-in `swift-api-design` as a rule SOP using the wiki as source."
+    },
+    {
+      "id": "s3",
+      "description": "Preserve routing metadata and update lightweight metadata."
+    },
+    {
+      "id": "s4",
+      "description": "Validate SOP structure, frontmatter, summaries, and skill metadata."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/swift-api-design-sop-rewrite-from-wiki.md",
+    "sha256": "c5ea3fd07bfc8371816becbfa96ba49f54d6dfbb62bcc9f73224f7e888625488",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Read the local Swift API Design Guidelines wiki source.\n- [x] Rewrite built-in `swift-api-design` as a rule SOP using the wiki as source.\n- [x] Preserve routing metadata and update lightweight metadata.\n- [x] Validate SOP structure, frontmatter, summaries, and skill metadata.\n- [x] Audit the SOP change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

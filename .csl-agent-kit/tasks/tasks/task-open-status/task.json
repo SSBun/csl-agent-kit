@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-open-status",
   "title": "按任务状态打开详情并移除 Current",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "route",
-      "description": "调整入口与标签"
+      "description": "调整入口与标签",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证状态和返回路径"
+      "description": "验证状态和返回路径",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T03:31:35.213Z",
@@ -106,9 +112,8 @@
   ],
   "summary": "移除 Current 和专属布局，按打开时最新记录选页。仅模拟 TUI，未运行单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "局部只读导航调整，验收可直接观察，仅影响浏览和预览，不改记录或权限，模拟输入已覆盖状态、返回和标签切换。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-task-overlay.ts",
@@ -155,5 +160,13 @@
     "evidence": "双 SDK 严格类型检查和模拟浏览器九状态复验通过，复杂预览宽窄布局均选 Plan。",
     "at": "2026-12-16T03:35:35.486Z"
   },
-  "completedAt": "2026-12-16T03:35:35.747Z"
+  "completedAt": "2026-12-16T03:35:35.747Z",
+  "notes": [
+    {
+      "at": "2026-12-16T03:35:35.486Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

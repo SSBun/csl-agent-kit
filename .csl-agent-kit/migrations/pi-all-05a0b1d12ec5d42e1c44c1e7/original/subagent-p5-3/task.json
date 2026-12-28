@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-3",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.3  变更集管理",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提交后冻结版本。检查修订、拒绝、丢弃、持久化和恢复，重启不恢复写权限。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-3.md",
+    "sha256": "7a0e48648267c2ca21b5ef8886611621a284770acf22f8b36547889738074d27",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-3/reviews/round-01.md",
+        "hash": "2708aede593afaaa8d1070444ce5675d3091d4af19b4ad7d07a01263598582c2",
+        "snapshot": "artifacts/subagent-p5-3/evidence/47577676bec5200e24e4f591917c90d46fc647ef75b9a423da2b06fce319f7b4.json",
+        "digest": "47577676bec5200e24e4f591917c90d46fc647ef75b9a423da2b06fce319f7b4",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-p5-3/reviews/round-02.md",
+        "hash": "a171331ef15b801aa1837f43f91047c839b2e90498284b2c6ef20b676ff087b1",
+        "snapshot": "artifacts/subagent-p5-3/evidence/47577676bec5200e24e4f591917c90d46fc647ef75b9a423da2b06fce319f7b4.json",
+        "digest": "47577676bec5200e24e4f591917c90d46fc647ef75b9a423da2b06fce319f7b4",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "将完成的非空草稿冻结入册，复用存档，按引用修订。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 8378c3ba-49f5-4a75-adec-ad68d26c6709 已核对，TR-1 草稿源码及无写回测试确认。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

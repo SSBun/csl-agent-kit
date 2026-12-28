@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fix-memory-scope-collision",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复记忆作用域路径重合",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "路径重合时仅启用用户记忆，项目侧无作用域不匹配告警"
+    },
+    {
+      "id": "t2",
+      "description": "独立项目记忆保持可用，错误作用域仍报告"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-memory-scope-collision.md",
+    "sha256": "d3e3442f08fb6688ae255b09028735b623c32b640689a7370367cc051667be4e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-24 14:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 本机家目录原启动入口只返回用户作用域；临时目录 Hook 只注入用户索引，项目重建被拦截。\n- T2: 独立目录 Hook 注入两级索引；错标项目索引仍返回 INVALID_SCOPE。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对当前差异、JS/TS 语法、Hook 技能检查及实际与临时目录观察。未运行测试套件及重载活动服务。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

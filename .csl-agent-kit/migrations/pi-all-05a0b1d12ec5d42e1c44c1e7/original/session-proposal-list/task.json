@@ -1,0 +1,91 @@
+{
+  "schema": "task/v2",
+  "id": "session-proposal-list",
+  "title": "Pi 会话面板展示关联 Proposal",
+  "version": 11,
+  "updatedAt": "2026-12-16T10:36:49.413Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:34:02.731Z",
+  "scope": "会话 TUI 任务面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "显示最近关联提案和状态，可点击打开且保留任务导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "panel",
+      "description": "接入会话提案行与点击"
+    },
+    {
+      "id": "check",
+      "description": "验证面板布局与跳转"
+    }
+  ],
+  "startedAt": "2026-12-16T10:34:02.780Z",
+  "states": {
+    "panel": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:34:02.864Z",
+      "result": "按归属、最近打开和引用去重显示提案。",
+      "finishedAt": "2026-12-16T10:35:45.525Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:35:45.606Z",
+      "result": "模拟 Pi 扩展面板：空、单独浏览、活动和最近任务、关联去重、点击与窄屏。",
+      "finishedAt": "2026-12-16T10:36:48.764Z"
+    }
+  },
+  "results": {
+    "t1": "用真实工作区记录模拟 session_start、session_tree、/proposals、面板 press/click。任务与提案分别进入对应详情。71 条关联任务显示 3 个不同提案，24/48/100 列无溢出。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "Session Proposals 最多三条，浏览历史只存内存。未运行单元测试或真实 Pi。",
+  "review": {
+    "grade": "R1",
+    "reason": "明确的会话面板列表需求。局限于可撤销的只读展示与已有详情跳转，浏览状态只存内存，不改变任务、提案记录或权限。数据来源和点击分支可直接追踪，实际扩展模拟验证空态、去重、宽度和两种跳转，类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "f18ed9be9c2d0a7fb95c5cf712d1c15bacd1214583af644f66225b746de0d38e",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "1de6f8d8eff4912035da413f8f77ce259020e2d0ee75170b4c62f4f1f1ad3c46",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "936279289e27b620b477a2e9a4ccaf94e28e3f893127980eefa871821a3a237f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "fbb030d7f37ecf8249a6fe5bbd01be7bf4a3ece45af70b4f6940104485bc745c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "0e3c7b548134f6e176d1bb94c6b8772c6acb93cda1e3be971783c4dd9b768ce8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a50a29866d8c39e21cf0207e5efebb453a4ef9f82ea6d35782c315cea15719d0",
+    "snapshot": "snapshot:session-proposal-list:a50a29866d8c39e21cf0207e5efebb453a4ef9f82ea6d35782c315cea15719d0"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对最新文件 tsc 和模拟面板 24/48/100 列、任务与提案入口、会话切换行为。",
+    "at": "2026-12-16T10:36:49.206Z"
+  },
+  "completedAt": "2026-12-16T10:36:49.413Z"
+}

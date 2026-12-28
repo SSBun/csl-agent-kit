@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-deep-concepts-only",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Deep Concepts Only",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove obvious inventory from repo-map output guidance."
+    },
+    {
+      "id": "s2",
+      "description": "Rewrite all four examples around business concepts, core logic modules, key type effects, business flows, relevance filters, and verification hooks."
+    },
+    {
+      "id": "s3",
+      "description": "Keep implementation details summarized rather than expanded."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the updated skill and references."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-deep-concepts-only.md",
+    "sha256": "f3559b9707ff578e22f547309e9d04320722cb9e852fcf01c5ab82863fc9ede1",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove obvious inventory from repo-map output guidance.\n- [x] Rewrite all four examples around business concepts, core logic modules, key type effects, business flows, relevance filters, and verification hooks.\n- [x] Keep implementation details summarized rather than expanded.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the updated skill and references.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

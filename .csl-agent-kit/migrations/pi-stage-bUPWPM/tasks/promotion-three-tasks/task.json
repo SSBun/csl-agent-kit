@@ -1,0 +1,110 @@
+{
+  "schema": "task/v3",
+  "id": "promotion-three-tasks",
+  "title": "P8 三任务跨会话示例与 Pi 加载核验",
+  "version": 12,
+  "updatedAt": "2026-12-27T11:49:36.246Z",
+  "status": "completed",
+  "proposalId": "public-promotion",
+  "createdAt": "2026-12-27T11:47:00.194Z",
+  "scope": "隔离环境核验、可复现的三任务演示，不发布",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "能在临时项目创建三任务、读回关联及决定并记录 Pi 验证边界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "probe",
+      "description": "核对宿主加载与任务数据入口",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "demo",
+      "description": "制作并复现三任务示例",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T11:47:18.649Z",
+  "states": {
+    "probe": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:47:31.204Z",
+      "result": "Pi 1.10.0 SDK loadExtensions 隔离加载候选包16项，无错误，含 tasks、guard、csl-settings 和 csl_subagent_spawn。",
+      "finishedAt": "2026-12-27T11:48:07.921Z"
+    },
+    "demo": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:48:08.054Z",
+      "result": "两次执行文档 Bash 示例并跨进程读回，三任务状态、阻塞原因、历史决定一致。Pi 1.10.0 SDK 加载本地候选包16个扩展，两个独立进程调用 tasks handler 返回同一分组，模拟终端渲染三行。未启动交互宿主、模型或调度。",
+      "finishedAt": "2026-12-27T11:49:34.776Z"
+    }
+  },
+  "results": {
+    "t1": "两次执行文档 Bash 示例并跨进程读回，三任务状态、阻塞原因、历史决定一致。Pi 1.10.0 SDK 加载本地候选包16个扩展，两个独立进程调用 tasks handler 返回同一分组，模拟终端渲染三行。未启动交互宿主、模型或调度。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "demo0",
+      "kind": "file",
+      "path": "docs/three-tasks.md",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "demo1",
+      "kind": "file",
+      "path": "docs/release-candidate.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "两次执行文档 Bash 示例并跨进程读回，三任务状态、阻塞原因、历史决定一致。Pi 1.10.0 SDK 加载本地候选包16个扩展，两个独立进程调用 tasks handler 返回同一分组，模拟终端渲染三行。未启动交互宿主、模型或调度。",
+  "required": false,
+  "review": {
+    "reason": "文档示例仅写新建临时目录，不影响现有项目、配置或运行时。重复执行和面板输出直接验证可恢复的演示记录，模拟范围明确，无审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "docs/release-candidate.md",
+        "sha256": "2f125c37f56f862ed58defd91497a9ebc4c599251e4673be13198ccf95411d6a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/three-tasks.md",
+        "sha256": "30b4ebdb80037977dfe023275627911eb380b46973005a2b7621dd8c232d31f2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "baef9dbcd1d3171633a468adecec900527e3382748268139763b90b009157a0e",
+    "snapshot": "snapshot:promotion-three-tasks:baef9dbcd1d3171633a468adecec900527e3382748268139763b90b009157a0e"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "两次执行文档 Bash 示例并跨进程读回，三任务状态、阻塞原因、历史决定一致。Pi 1.10.0 SDK 加载本地候选包16个扩展，两个独立进程调用 tasks handler 返回同一分组，模拟终端渲染三行。未启动交互宿主、模型或调度。",
+    "at": "2026-12-27T11:49:35.987Z"
+  },
+  "completedAt": "2026-12-27T11:49:36.246Z",
+  "notes": [
+    {
+      "at": "2026-12-27T11:49:35.987Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

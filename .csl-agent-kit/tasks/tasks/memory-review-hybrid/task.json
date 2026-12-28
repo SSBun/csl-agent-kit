@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-review-hybrid",
   "title": "候选复核接入标准混合检索",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "wire",
-      "description": "替换本地排序并对接图关系"
+      "description": "替换本地排序并对接图关系",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核实检索通道与复核边界"
+      "description": "核实检索通道与复核边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T06:14:16.769Z",
@@ -78,7 +84,7 @@
   "summary": "第三阶段改用标准混合检索，保持候选作用域及审批。项目实库观察到三种通道，全局库缺向量索引回退。",
   "review": {
     "reason": "涉及异步检索、跨范围隔离及复核目标",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/core.js",
@@ -157,6 +163,12 @@
       "kind": "review",
       "text": "独立审查无阻断项，宿主完成快照校验。本人已实库核对第三阶段查询 Memory Agent 返回项目关系和融合结果，用户库 FTS5 回退。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-21T06:23:50.434Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

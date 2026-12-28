@@ -1,0 +1,37 @@
+import fs from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const repo=process.cwd(),dir=fs.realpathSync(fs.mkdtempSync('/tmp/csl-c2c-')),cwd=dir+'/project';
+fs.mkdirSync(cwd);process.chdir(cwd);process.env.CSL_AGENT_KIT_HOME=dir+'/kit';
+const original='function clamp(x) {\n  return x;\n}\n\n// preserve this line: jade-849\n\nfunction even(x) {\n  return false;\n}\n';
+fs.writeFileSync('calc.js',original);
+const base=process.env.HOME+'/.pi/agent/',root=base+'install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/dist/';
+const sdk=await import(root+'index.js'),{loadExtensions}=await import(root+'core/extensions/loader.js');
+const m=await sdk.ModelRuntime.create({authPath:base+'auth.json',modelsPath:base+'models.json'});
+const model=m.getModel('magpie','codex/gpt-6.1-sol');if(!model)throw Error('model unavailable');
+const file=dir+'/parent.jsonl';fs.writeFileSync(file,JSON.stringify({type:'session',version:3,id:randomUUID(),timestamp:new Date().toISOString(),cwd})+'\n');
+fs.writeFileSync(dir+'/guard.ts',`export default function(pi){pi.on('tool_call',e=>{if(['read','write'].includes(e.toolName)){const allowed=e.input.path===${JSON.stringify(cwd+'/calc.js')} && (e.toolName==='read'||e.toolCallId.includes('/')); console.log('host',e.toolName,allowed);if(!allowed)return {block:true,reason:'Restricted synthetic project'};}})}`);
+const loaded=await loadExtensions([dir+'/guard.ts',repo+'/pi/extensions/csl-subagent.ts',repo+'/pi/extensions/csl-settings.ts'],cwd,sdk.createEventBus());
+if(loaded.errors.length)throw Error('extension load failed');
+const empty={diagnostics:[]},start=Date.now();let count=0,tokens=0;
+const stream=m.streamSimple.bind(m);m.streamSimple=(model,c,o)=>{if(++count>55)throw Error('request budget');const n=count,role=c.tools?.some(t=>t.name==='candidate_read')?'review':c.tools?.some(t=>t.name==='edit')?'worker':'parent';console.log('request',n,Date.now()-start,role);const v=stream(model,c,o);v.result().then(r=>{tokens+=r.usage?.totalTokens??0;console.log('response',n,Date.now()-start,r.stopReason,r.content.filter(t=>t.type==='toolCall').map(t=>t.name).join(','),r.usage?.totalTokens)});return v};
+const tools=['read','write','csl_review_config','csl_candidate_review',...['spawn','list','wait','changes','apply','merge'].map(k=>'csl_subagent_'+k)];
+const {session}=await sdk.createAgentSession({cwd,modelRuntime:m,model,thinkingLevel:'low',agentDir:dir,tools,sessionManager:sdk.SessionManager.open(file),settingsManager:sdk.SettingsManager.inMemory({retry:{enabled:false},compaction:{enabled:false}}),resourceLoader:{getExtensions:()=>loaded,getSkills:()=>({...empty,skills:[]}),getPrompts:()=>({...empty,prompts:[]}),getThemes:()=>({...empty,themes:[]}),getAgentsFiles:()=>({agentsFiles:[]}),getSystemPrompt:()=> 'Coordinate a controlled coding experiment. Only use csl tools. Never call read/write directly. Execute only the current stage. For each new candidate reviewer call csl_review_config first and use its exact launch.model. Use wait for every spawned run. Never retry a failed write. Report errors briefly.',getSystemPromptSource:()=>undefined,getAppendSystemPrompt:()=>[],getAppendSystemPromptSources:()=>[],extendResources:()=>{},reload:async()=>{}}});
+try{
+await session.bindExtensions({mode:'tui',uiContext:{notify(){},setWidget(){}}});
+const events=[];session.subscribe(e=>{if(e.type==='tool_execution_end'){const d=e.result?.details;events.push({name:e.toolName,d,error:e.isError});console.log('tool',e.toolName,e.isError?e.result?.content?.[0]?.text?.slice(0,140):JSON.stringify(d)?.slice(0,1100))}});
+const invoke=async name=>(await session.agent.state.tools.find(t=>t.name==='csl_subagent_'+name).execute(randomUUID(),{},new AbortController().signal)).details;
+const prompt=async text=>{await session.prompt(text);await session.waitForIdle()};
+console.log('model',model.provider,model.id);
+await prompt('Launch exactly two role worker runs before waiting. Both get permissions edit ["calc.js"] only. A implements clamp(x) to clamp finite numbers to [0,10], editing only its return line. B implements even(x) to return true only for even integers, editing only its return line. No other edits. Wait for both and inspect coordination via csl_subagent_changes. Do not apply yet.');
+const workers=(await invoke('list')).filter(r=>r.role==='worker');assert.equal(workers.length,2);assert.ok(workers.every(r=>r.status==='completed'));assert.ok(Math.max(...workers.map(w=>w.startedAt))<Math.min(...workers.map(w=>w.finishedAt)));assert.equal(fs.readFileSync('calc.js','utf8'),original);
+const state=await invoke('changes');assert.ok(state.coordination.conflicts.some(c=>c.kind==='write-write'));
+const ref=({id,revision,digest})=>JSON.stringify({id,revision,digest});const [a,b]=state.changes;console.log('parallel isolated conflict verified');
+const review=async item=>{const pos=events.length;await prompt(`Inspect ref ${ref(item)}. Launch one independent candidate review for this ref and wait. Requirements: implement the changed function(s) only; clamp finite input to [0,10], even true only for even integers. An untouched stub is out of scope. Preserve the marker. No application yet.`);const batch=events.slice(pos);assert.ok(batch.find(e=>e.name==='csl_review_config'));const result=batch.find(e=>e.name==='csl_subagent_wait'&&e.d?.status==='completed');assert.equal(JSON.parse(result.d.output).digest,item.digest)};
+await review(a);await prompt(`If review found no blocking defect, apply exactly ${ref(a)} once via csl_subagent_apply. Authorized only for this temporary project. Stop.`);assert.notEqual(fs.readFileSync('calc.js','utf8'),original);
+await prompt(`Exercise conflict detection by attempting csl_subagent_apply exactly once on the original second ref ${ref(b)} in this temporary project. Expect Workspace conflict. Then use csl_subagent_merge on that same ref to generate an integrated candidate. No other writes.`);
+assert.ok(events.some(e=>e.name==='csl_subagent_apply'&&e.error));const merged=(await invoke('changes')).changes.find(x=>![a.id,b.id].includes(x.id));assert.ok(merged);await review(merged);
+await prompt(`If the integrated review found no blocker apply only ${ref(merged)} once to this temporary project. Stop.`);
+const code=fs.readFileSync('calc.js','utf8');console.log('final',JSON.stringify(code));assert.ok(code.includes('jade-849'));const ctx=vm.createContext({}, {codeGeneration:{strings:false,wasm:false}});vm.runInContext(code,ctx,{timeout:100});for(const x of [-12,-2,-1,0,1,2,2.5,9,10,11,14]){assert.equal(vm.runInContext(`clamp(${x})`,ctx,{timeout:100}),Math.max(0,Math.min(10,x)));assert.equal(vm.runInContext(`even(${x})`,ctx,{timeout:100}),Number.isInteger(x)&&x%2===0)}console.log('PASS 22 checks');
+}finally{console.log('usage',count,tokens);await session.dispose()}

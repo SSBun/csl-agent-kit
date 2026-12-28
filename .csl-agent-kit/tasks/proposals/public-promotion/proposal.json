@@ -1,0 +1,47 @@
+{
+  "schema": "proposal/v2",
+  "id": "public-promotion",
+  "title": "CSL Agent Kit 长期产品定位与公开推广计划：让开发者掌握跨会话的并行任务",
+  "version": 1,
+  "updatedAt": "2026-12-25T09:41:47.296Z",
+  "status": "draft",
+  "createdAt": "2026-12-25T09:41:47.296Z",
+  "tags": [
+    "public-promotion",
+    "product-positioning",
+    "task",
+    "subagent",
+    "guard",
+    "memory"
+  ],
+  "decisions": [],
+  "resources": [
+    {
+      "id": "task-system-v2",
+      "kind": "proposal",
+      "proposalId": "task-system-v2"
+    },
+    {
+      "id": "subagent",
+      "kind": "proposal",
+      "proposalId": "subagent"
+    },
+    {
+      "id": "guard-runtime-continuity",
+      "kind": "proposal",
+      "proposalId": "guard-runtime-continuity"
+    },
+    {
+      "id": "layered-memory-system",
+      "kind": "proposal",
+      "proposalId": "layered-memory-system"
+    },
+    {
+      "id": "evals-system",
+      "kind": "proposal",
+      "proposalId": "evals-system"
+    }
+  ],
+  "summary": "以 Pi 的极简理念为基础，让开发者能看清并行工作的关联、进展和历史，并在需要时介入。覆盖发行、实录、案例、社区、公开评估与持续推广。",
+  "bodyHash": "9f23d1ca324c4c89870bfbe409a006eb31421c732fefa7fc3ba13d73c681f092"
+}

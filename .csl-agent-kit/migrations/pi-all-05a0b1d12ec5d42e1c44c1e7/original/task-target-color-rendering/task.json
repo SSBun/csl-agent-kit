@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "task-target-color-rendering",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Task Target 彩色展示固化到 Skills",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Skills 中的 Task Target 展示规范采用标题及字段名粉色、项目符号青色、正文默认前景色。"
+    },
+    {
+      "id": "t2",
+      "description": "保留目标内容和现有确认流程，并为不支持彩色展示的宿主保留可读输出。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-target-color-rendering.md",
+    "sha256": "6f226b8ad895c70b2d14c0f96490729f70a060cb2fb231bf8f70ba4ca66d50dc",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-28 16:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在共享 Task Target 展示协议中定义配色、原生工具调用和 Markdown 回退，三个消费者沿用同一权威。\n2. 对照实际渲染能力与差异，执行消费者 Skill Quality、Context 和格式检查；不运行未获授权的测试。",
+    "result": "- T1: 已对照共享协议 diff 和 render_ansi 实际调用：标题及字段名使用 #FF78A5，项目符号使用 #73E1D2，正文恢复默认前景色，预览调用成功。\n- T2: diff 仅修改展示段落；三工作流仍读取同一协议，保留 Markdown 回退、完整内容、确认等待和 SOLO 边界。消费者 Skill Quality 无失败（既有预算警告），Context 校验有效（既有未索引段落警告），git diff --check 通过；未运行测试或跨宿主 Agent 重放。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终 diff --check 通过，快照绑定当前唯一交付物；Context 保留已有权威指向，无需新增重复配色事实。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "task/v2",
+  "id": "memory-panel-reload",
+  "title": "修复重载后记忆权限栏并排查四条失败",
+  "version": 14,
+  "updatedAt": "2026-12-17T05:28:35.000Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T05:23:47.721Z",
+  "scope": "Pi 面板、当前项目队列只读诊断",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "重载显示权限提示并说明四项失败"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对加载路径和失败记录"
+    },
+    {
+      "id": "fix",
+      "description": "修复并核验重载显示"
+    }
+  ],
+  "startedAt": "2026-12-17T05:23:47.793Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-17T05:23:47.919Z",
+      "result": "4 条失败中 3 条 MODEL_FAILED，1 条 EVIDENCE_MISMATCH。截图底栏格式与当前代码不同，旧桥接未发事件时面板缺少直接读取。",
+      "finishedAt": "2026-12-17T05:24:33.044Z"
+    },
+    "fix": {
+      "status": "completed",
+      "startedAt": "2026-12-17T05:24:33.169Z",
+      "result": "本机 Pi 1.10.0 加载器、真实队列、模拟终端和六条提案，无事件启动和重载均显示 1 条。",
+      "finishedAt": "2026-12-17T05:25:48.102Z"
+    }
+  },
+  "results": {
+    "t1": "TS 5.9.3 通过。使用安装版加载器和当前队列无事件预览，startup/reload 均显示权限提示。历史 e0465df3 与 529 同时，59865dbd 证据校验，4b0a6d1e 和 e82304ab 各 3 次模型响应 error，同期网关 502 EOF。网关无任务 ID，未实操活动 Rex。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "启动直接读取审批队列，事件中断时轮询；只读核对四条失败，未重试或审批。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨扩展重载和轮询生命周期",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "a4107767319eb85839466d2bea304c0b0f7f356f4ddabc4e4cd34441661260a3",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "6895e8565e0fcd130ab3741b77fb0799f83e6604741919d28240f76775d955cc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1684e31f6f0720a69983c41e29ee7ccb613eaacdc8f2e3c1153c629a275141eb",
+    "snapshot": "snapshot:memory-panel-reload:1684e31f6f0720a69983c41e29ee7ccb613eaacdc8f2e3c1153c629a275141eb",
+    "extra": [
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "3d308bb3c8d53610a964602bec7a0d1b604eb4a95241c1b3d7bec7d9edf370a3"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T05:28:34.568Z",
+      "kind": "review",
+      "text": "复核启动只读状态、缺失事件轮询与关停清理，无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "339e63fb-b650-474a-8c4f-e583a891b18c",
+      "snapshot": "snapshot:memory-panel-reload:1684e31f6f0720a69983c41e29ee7ccb613eaacdc8f2e3c1153c629a275141eb",
+      "outcome": "no blocking findings",
+      "archiveHash": "c659f8c9f49f20f870e9b92e5f596e532dc97d3781f0e002a9cf3ef3b5263ac0"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "真实队列及 Pi 加载器预览，重载启动均显示 1，检查 diff 和最新队列，未在用户终端实操或跑测试。",
+    "at": "2026-12-17T05:28:34.763Z"
+  },
+  "completedAt": "2026-12-17T05:28:35.000Z"
+}

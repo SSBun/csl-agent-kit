@@ -1,0 +1,48 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "brighten-guard-preview-message-icons",
+  "files": [
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "59f421bde5ab95b8466b5b4508430bc0db486780a132da88aba90b6274948f55",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-messages.ts",
+      "sha256": "e6d195156bb1a0f8ad83257f57786af51e006d0a48c4020b4c4eb98fdc52af70",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/guard-preview-messages.ts",
+      "sha256": "0675e089c4a3440f76b59f08adc4c4c444967abf0194dde30f8f482337ecf20b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7fb636b4c421d87cc62b665417931a6a2b4022f3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7fb636b4c421d87cc62b665417931a6a2b4022f3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

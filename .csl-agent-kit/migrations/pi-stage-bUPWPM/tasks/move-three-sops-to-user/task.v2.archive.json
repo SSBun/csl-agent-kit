@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "move-three-sops-to-user",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将三份内置 SOP 迁到用户全局",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "code-style、concept-metro 和 create-app-icon 及其所需资料可从用户全局 SOP 正常发现和使用，且这三份 SOP 不再随 CSL Agent Kit 内置分发。"
+    },
+    {
+      "id": "t2",
+      "description": "将变更后的用户全局 SOP 及其参考资料同步至现有配置的备份存储，并核对同步结果。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/move-three-sops-to-user.md",
+    "sha256": "463038748771afda144cc46e5e035c6d8b6687af11f80e6ae2fea5b2f913fd3f",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 22:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "核对同名项后保留原文迁移三份 SOP 和 Swift 参考。更新受影响的用户 SOP 引用、发布清单、README 和优先级检查样例。检查用户和内置发现结果，通过现有 Restore CLI 配置预览、同步和核对目标文件。",
+    "result": "- T1: 发现器确认三项均来自用户级目录；SOP 原文及 Swift 参考与 Git HEAD 逐字节一致，两个引用均可解析；npm 打包预览仅包含 asd-ste100-writing 内置 SOP。skill-quality 和 git diff --check 通过，未运行测试套件。",
+    "verification": "",
+    "block": "- Reason: 当前配置备份整个用户配置目录。运行中的 Guard 持续写入目录，Restore CLI 在提交镜像前拒绝变化中的来源，返回 `SOURCE_CHANGED`。\n- Unblock when: 备份来源能在一次完整的 Restore CLI 扫描、复制和复核期间保持稳定，或用户明确授权调整备份范围。成功备份后核对状态和五个目标文件。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

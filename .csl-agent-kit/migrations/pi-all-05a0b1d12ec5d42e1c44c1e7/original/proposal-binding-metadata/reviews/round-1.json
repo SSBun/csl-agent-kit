@@ -1,0 +1,90 @@
+{
+  "taskId": "proposal-binding-metadata",
+  "snapshot": "snapshot:proposal-binding-metadata:39b33c6d90f6ca3d7f411191dd579f55aaa8ce41c654aacd1432f57949427acc",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "39b33c6d90f6ca3d7f411191dd579f55aaa8ce41c654aacd1432f57949427acc",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/model.js",
+    "bin/tasks/proposals.js",
+    "bin/tasks/store.js",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-outcomes.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Legacy Topic constraints remain effective when changing Proposal ownership.",
+        "location": "bin/tasks/store.js:274-292",
+        "trigger": "A native task in an allowed binding state has a legacy topic binding whose specHash differs from the current Topic. Call assign with the current expected version and ownership revision and an existing Proposal, or unassign with those guards when already owned.",
+        "impact": "Severity: blocking requirement gap. The ownership change commits successfully even though the task has an unreconciled Topic. The binding branch returns before context computes topicCurrent and before the stale Topic rejection at lines 301-303. Thus ownership mutations bypass the retained legacy constraint; the same task's ordinary non-recovery mutations reject the stale Topic.",
+        "fix": "Check the applicable legacy Topic constraints before committing assign/unassign, without resetting acceptance or changing the content version. Keep the separate ownership guard and completed-task support, and explicitly verify stale Topic binding attempts are rejected until reconciliation."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Completed native tasks can assign/unassign a Proposal while preserving content version, acceptance, results, timestamps and parents' accepted dependencies.",
+        "location": "bin/tasks/store.js:257-292; bin/tasks/store.js:115-120; bin/tasks/lifecycle.js:243-245",
+        "observed": "The binding path admits completed tasks, clones the prior record and changes only proposalId and ownership. It does not invoke lifecycle.reset or increment version or updatedAt. Parent pins compare child.version, so these metadata commits do not invalidate accepted child versions. Historical records are rejected before this branch."
+      },
+      {
+        "requirement": "Single Proposal ownership and an independent optimistic metadata guard, with current state restrictions otherwise preserved.",
+        "location": "bin/tasks/store.js:272-292; bin/tasks/proposals.js:57-62; bin/tasks/files.js:310-325",
+        "observed": "Both expected content version and expectedOwnershipRevision are checked; missing ownership expectations default to zero. Assign rejects an existing explicit or inferred owner, and unassign records an explicit ownership marker that suppresses legacy owner inference. in_review and cancelled tasks remain excluded. Caller A holds the exclusive filesystem lock across loading, decisions and commit; separate-process caller B cannot finish a competing mutation between those steps. There are no await points in this path. Counterevidence: legacy Topic validation is bypassed as described in TR-1."
+      },
+      {
+        "requirement": "Immutable audit of ownership changes and recoverability.",
+        "location": "bin/tasks/files.js:66-138; bin/tasks/files.js:178-251; bin/tasks/files.js:254-325",
+        "observed": "Ownership revisions contribute to event sequence without changing content version. Binding events include new and previous owner identities. Committed history is validated before publishing the journal. Recovery validates the prior record hash, committed history hash and any partially appended event prefix, then reapplies the journal and removes it. Repeated recovery without a pending journal returns recovered:false. Normal operations reject pending transactions."
+      },
+      {
+        "requirement": "Backward read compatibility with prior v2 binding/checkpoint events; newer checkpoints locate archives by task content revision and paginate correctly.",
+        "location": "bin/tasks/files.js:72-127; bin/tasks/files.js:233-240; bin/tasks/files.js:268-272; bin/tasks/store.js:160-182; bin/tasks/store.js:259-269",
+        "observed": "Old assign/unassign events without ownershipRevision remain ordinary content events. checkpointVersion falls back to event.version for old checkpoints, while newer checkpoints carry taskVersion when event sequence differs. Archive validation, retry event lookup and pagination all use checkpointVersion. Pagination retains an extra matching entry, returns descending content versions and uses the oldest returned content version as the exclusive next cursor. No demonstrated compatibility or pagination defect was found in these paths."
+      },
+      {
+        "requirement": "UI History exposes owner identity and instructions describe new command inputs.",
+        "location": "pi/lib/task-outcomes.ts:246-255; pi/lib/task-detail.ts:25-27; pi/lib/current-plan.ts:151-153; bin/tasks/cli.js:10; skills/meta/task/references/operations.md:48",
+        "observed": "The full record feeds timeline events to History. New binding events display the assigned Proposal ID or previous Proposal ID on unassignment. Types admit these fields. CLI help and operations documentation describe expectedOwnershipRevision, its initial default, Proposal ID input, completed-task support and the unassign-then-assign sequence."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "No separate author execution report or self-check results were supplied. Read tests/task-storage-v2.test.js as artifact evidence only: it contains completed-child preservation, ownership-conflict and interrupted binding/checkpoint recovery scenarios. These tests were not run, and their presence is not treated as proof of execution.",
+    "limits": "Independent read-only static review of all supplied files, with every read continuation followed. No tests were run and no files or task state were changed. Git diff queries for store.js and files.js returned no changes, so no historical before/after comparison was available. Snapshot identity verification is assigned to the host. Opening/initialization, normal operations, lock boundaries, retry and journal recovery were inspected within the supplied scope; unrelated migrations and historical import implementations were not audited."
+  },
+  "runId": "2eb1ebc2-d876-4af4-bb64-e65443143ed9",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/checkpoint.js",
+      "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Legacy Topic constraints remain effective when changing Proposal ownership. at bin/tasks/store.js:274-292. A native task in an allowed binding state has a legacy topic binding whose specHash differs from the current Topic. Call assign with the current expected version and ownership revision and an existing Proposal, or unassign with those guards when already owned. → Severity: blocking requirement gap. The ownership change commits successfully even though the task has an unreconciled Topic. The binding branch returns before context computes topicCurrent and before the stale Topic rejection at lines 301-303. Thus ownership mutations bypass the retained legacy constraint; the same task's ordinary non-recovery mutations reject the stale Topic.. Check the applicable legacy Topic constraints before committing assign/unassign, without resetting acceptance or changing the content version. Keep the separate ownership guard and completed-task support, and explicitly verify stale Topic binding attempts are rejected until reconciliation."
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Completed native tasks can assign/unassign a Proposal while preserving content version, acceptance, results, timestamps and parents' accepted dependencies. (bin/tasks/store.js:257-292; bin/tasks/store.js:115-120; bin/tasks/lifecycle.js:243-245): The binding path admits completed tasks, clones the prior record and changes only proposalId and ownership. It does not invoke lifecycle.reset or increment version or updatedAt. Parent pins compare child.version, so these metadata commits do not invalidate accepted child versions. Historical records are rejected before this branch.\nSingle Proposal ownership and an independent optimistic metadata guard, with current state restrictions otherwise preserved. (bin/tasks/store.js:272-292; bin/tasks/proposals.js:57-62; bin/tasks/files.js:310-325): Both expected content version and expectedOwnershipRevision are checked; missing ownership expectations default to zero. Assign rejects an existing explicit or inferred owner, and unassign records an explicit ownership marker that suppresses legacy owner inference. in_review and cancelled tasks remain excluded. Caller A holds the exclusive filesystem lock across loading, decisions and commit; separate-process caller B cannot finish a competing mutation between those steps. There are no await points in this path. Counterevidence: legacy Topic validation is bypassed as described in TR-1.\nImmutable audit of ownership changes and recoverability. (bin/tasks/files.js:66-138; bin/tasks/files.js:178-251; bin/tasks/files.js:254-325): Ownership revisions contribute to event sequence without changing content version. Binding events include new and previous owner identities. Committed history is validated before publishing the journal. Recovery validates the prior record hash, committed history hash and any partially appended event prefix, then reapplies the journal and removes it. Repeated recovery without a pending journal returns recovered:false. Normal operations reject pending transactions.\nBackward read compatibility with prior v2 binding/checkpoint events; newer checkpoints locate archives by task content revision and paginate correctly. (bin/tasks/files.js:72-127; bin/tasks/files.js:233-240; bin/tasks/files.js:268-272; bin/tasks/store.js:160-182; bin/tasks/store.js:259-269): Old assign/unassign events without ownershipRevision remain ordinary content events. checkpointVersion falls back to event.version for old checkpoints, while newer checkpoints carry taskVersion when event sequence differs. Archive validation, retry event lookup and pagination all use checkpointVersion. Pagination retains an extra matching entry, returns descending content versions and uses the oldest returned content version as the exclusive next cursor. No demonstrated compatibility or pagination defect was found in these paths.\nUI History exposes owner identity and instructions describe new command inputs. (pi/lib/task-outcomes.ts:246-255; pi/lib/task-detail.ts:25-27; pi/lib/current-plan.ts:151-153; bin/tasks/cli.js:10; skills/meta/task/references/operations.md:48): The full record feeds timeline events to History. New binding events display the assigned Proposal ID or previous Proposal ID on unassignment. Types admit these fields. CLI help and operations documentation describe expectedOwnershipRevision, its initial default, Proposal ID input, completed-task support and the unassign-then-assign sequence.",
+  "authorEvidence": "No separate author execution report or self-check results were supplied. Read tests/task-storage-v2.test.js as artifact evidence only: it contains completed-child preservation, ownership-conflict and interrupted binding/checkpoint recovery scenarios. These tests were not run, and their presence is not treated as proof of execution.",
+  "limits": "Independent read-only static review of all supplied files, with every read continuation followed. No tests were run and no files or task state were changed. Git diff queries for store.js and files.js returned no changes, so no historical before/after comparison was available. Snapshot identity verification is assigned to the host. Opening/initialization, normal operations, lock boundaries, retry and journal recovery were inspected within the supplied scope; unrelated migrations and historical import implementations were not audited."
+}

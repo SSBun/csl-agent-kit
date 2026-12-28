@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 
@@ -16,10 +16,10 @@ interface ArchiveSource {
 }
 
 const baseDir = dirname(fileURLToPath(import.meta.url));
-const skillsDir = join(baseDir, "..", "..", "skills");
+const packageRoot = join(baseDir, "..", "..");
 
 export default function (pi: ExtensionAPI) {
-	for (const skill of discoverSkills(skillsDir)) {
+	for (const skill of discoverSkills(packageRoot)) {
 		// csl-settings owns the direct configuration command; /skill:task-mode remains available.
 		if (skill.name === "task-mode") continue;
 		pi.registerCommand(skill.name, {
@@ -55,18 +55,11 @@ export default function (pi: ExtensionAPI) {
 }
 
 function discoverSkills(root: string): SkillCommand[] {
-	if (!existsSync(root)) {
-		console.warn(`[csl-skill-commands] Skills directory not found: ${root}`);
-		return [];
-	}
-
-	return readdirSync(root)
-		.filter((entry) => isValidSkillName(entry))
-		.flatMap((entry) => {
-			const skillDir = join(root, entry);
-			const skillFile = join(skillDir, "SKILL.md");
-			if (!statSync(skillDir).isDirectory()) return [];
-			if (!existsSync(skillFile)) return discoverSkills(skillDir);
+	const directories: string[] = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).pi.skills;
+	return directories.flatMap((directory) => {
+			const entry = basename(directory);
+			if (!isValidSkillName(entry)) return [];
+			const skillFile = join(root, directory, "SKILL.md");
 
 			const frontmatter = readFrontmatter(skillFile);
 			if (!frontmatter?.description) {

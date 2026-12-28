@@ -1,0 +1,42 @@
+{
+  "sdkVersion": "1.8.0",
+  "externalModelCalls": false,
+  "modelTools": [
+    "guard_target_status",
+    "guard_report",
+    "guard_target_prompt",
+    "final"
+  ],
+  "independentProcesses": true,
+  "independentSessions": true,
+  "scheduleSeconds": [
+    60,
+    120
+  ],
+  "singleWriter": true,
+  "readonlyDenied": true,
+  "pauseIsolation": true,
+  "detachKeepsDaemon": true,
+  "invalidAuthDenied": true,
+  "waitingUserDoesNotRunModel": true,
+  "busyTargetDoesNotRunModel": true,
+  "userAbortPausesAll": true,
+  "noProgressStop": true,
+  "interventions": 2,
+  "actualTimerWake": true,
+  "timerDoesNotResumeOtherGuard": true,
+  "rexOpenReusesClient": true,
+  "rexBack": true,
+  "rexCloseKeepsDaemon": true,
+  "inputReceiptPersisted": true,
+  "manualChatDoesNotResume": true,
+  "explicitCrashRecovery": true,
+  "crashInputUnknown": true,
+  "unknownBlocksResume": true,
+  "unknownNotReplayed": true,
+  "reloadKeepsDaemon": true,
+  "reloadKeepsNoProgress": true,
+  "normalExitStopsAll": true,
+  "ownerCrashCleanupMs": 1437,
+  "ownerCrashStopsDaemon": true
+}

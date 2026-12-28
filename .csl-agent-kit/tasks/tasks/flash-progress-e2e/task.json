@@ -1,0 +1,243 @@
+{
+  "schema": "task/v3",
+  "id": "flash-progress-e2e",
+  "title": "DeepSeek Flash 内部进度 E2E 对照",
+  "version": 13,
+  "updatedAt": "2026-12-27T09:46:49.355Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T09:44:29.630Z",
+  "scope": "隔离验证候选提示词",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "compare",
+      "description": "核验两组 CLI 进度记录与差异"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "run",
+      "description": "执行两组端到端样例",
+      "tracking": {
+        "mode": "count",
+        "unit": "组",
+        "total": 2
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核验记录并比较",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T09:44:29.708Z",
+  "states": {
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:44:29.840Z",
+      "result": "两组各四次实际模型请求，CLI 均接受计划、修订和进度",
+      "finishedAt": "2026-12-27T09:46:47.117Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:46:47.328Z",
+      "result": "两组各11/11，恢复点均保留17538和17540",
+      "finishedAt": "2026-12-27T09:46:47.537Z"
+    }
+  },
+  "results": {
+    "compare": "DeepSeek V4.1 Flash low 实测各11/11，CLI 回读2/100及4/100。合成数据、单轮配对，未测自主触发。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "result-0",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baseline-result.json",
+      "change": "created"
+    },
+    {
+      "id": "result-1",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineevent0.json",
+      "change": "created"
+    },
+    {
+      "id": "result-2",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineevent1.json",
+      "change": "created"
+    },
+    {
+      "id": "result-3",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineplans.json",
+      "change": "created"
+    },
+    {
+      "id": "result-4",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselinerevision.json",
+      "change": "created"
+    },
+    {
+      "id": "result-5",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidate-result.json",
+      "change": "created"
+    },
+    {
+      "id": "result-6",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateevent0.json",
+      "change": "created"
+    },
+    {
+      "id": "result-7",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateevent1.json",
+      "change": "created"
+    },
+    {
+      "id": "result-8",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateplans.json",
+      "change": "created"
+    },
+    {
+      "id": "result-9",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidaterevision.json",
+      "change": "created"
+    },
+    {
+      "id": "result-10",
+      "kind": "file",
+      "targetIds": [
+        "compare"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/run.py",
+      "change": "created"
+    }
+  ],
+  "summary": "两组均通过，未观察到增益。受控 CLI 适配器负责调用，不覆盖 Pi UI。",
+  "required": false,
+  "review": {
+    "reason": "仅隔离合成样本对照，范围明确，无产品变更，失败可复跑，直接读回记录可核对结果，无强制审查事项。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baseline-result.json",
+        "sha256": "37614afb12ce01ad847f34f4e98e8f6e00d191ba9570982bfa4b3c3d1d52c48b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineevent0.json",
+        "sha256": "3fe255e5034ddcf7840437e49bb9f14ff30f6a7a173272d85f12ef5fa521f6b4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineevent1.json",
+        "sha256": "461e854136523a5d7f9b9c865f99951bba5ca4e4637a96bf19c46435704afe3f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselineplans.json",
+        "sha256": "41477147a91a89aa196d0e8a8f9628d6817959a4404936bda20d2a30bf6e045f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/baselinerevision.json",
+        "sha256": "607acebef95ae59b2e35ac9448800dc7b8132c2caa03ce23e5f90821cc8bcd83",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidate-result.json",
+        "sha256": "00557c79858b9c8a59545afbf1882e37a76fcafca18a2acc97568178ecd07cd5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateevent0.json",
+        "sha256": "0ab203e92c4fa0517f90b329760569932edf7adf03ea069e20b8b04e337e99e6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateevent1.json",
+        "sha256": "21293b6430289ac4914235c392087d330aa00196c4e66318b228552bedfa20c1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidateplans.json",
+        "sha256": "b4063a5705ab97a20c2d2511dbae10f871f7132f6c88fb04e925385f8096670e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/candidaterevision.json",
+        "sha256": "a95aaa6340210edfadd32eab265513b9eb1f1fe5a1fff48d91e8168bf2621ee3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/flash-progress-e2e/evidence/run.py",
+        "sha256": "fd424d6f83f42825239f90a17e43a14fcece2840e8be5d3fdc6b5af5b7c700cc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "5e1964c9e44d090d26940aaeb94ce40b84cd42c2283e1d0bb96c57c485ee2212",
+    "snapshot": "snapshot:flash-progress-e2e:5e1964c9e44d090d26940aaeb94ce40b84cd42c2283e1d0bb96c57c485ee2212"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核两份结果各11项通过且恢复位置正确，限单次受控样本。",
+    "at": "2026-12-27T09:46:48.869Z"
+  },
+  "completedAt": "2026-12-27T09:46:49.355Z",
+  "notes": [
+    {
+      "at": "2026-12-27T09:46:33.352Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.checkpoint v4: {\"status\":\"in_progress\",\"planRevision\":1,\"nodeId\":\"run\",\"generation\":3,\"checkpointId\":\"both\",\"checkpointHash\":\"97e33da0f76bf97663a6e8696e8753dfe481511f839c1fb8fce6f21ba93568ad\",\"completed\":2,\"total\":2}"
+    },
+    {
+      "at": "2026-12-27T09:46:48.869Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "taskId": "audit-single-mission",
+  "snapshot": "snapshot:audit-single-mission:b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "t1：单 Runtime 最多一个未终结 Mission，并区分占位、派发和恢复状态。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第16、19、32行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第37至38、270至284、330至341行。",
+        "observed": "当前创建入口按重复配置、Task 和12条上限限制创建，未实现单未终结对象约束；exhausted 同时被视为终态并允许 restart。报告明确要求重写这些规则，使暂停、阻塞和重试耗尽继续占位，并列出并发创建、重启和历史容量验收场景。报告将其列为待实施建议，没有声称现行代码已满足约束。"
+      },
+      {
+        "requirement": "t1：Chat 是唯一管理入口，同时保留自动轮和子代理的管理隔离。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第17、27至28行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第60至123、166至235行；[subagent-exposure.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-exposure.ts)，第13至20行。",
+        "observed": "面板和命令均可进入管理函数；Chat 工具拒绝非直接用户轮、自动轮及存在 pending 的写操作。自动轮同时隐藏管理 schema 并在工具调用处拦截；子代理委派规则将两个 Guard 工具列为保留工具。报告准确区分需要删除的面板写入口与需要保留的隔离措施，并要求用户插话先冻结派发、保留原 Attempt。"
+      },
+      {
+        "requirement": "t1：停止、恢复和替换不能丢失未决外部操作。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第18至19、28、43行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第287至369、492至510、532至568行。",
+        "observed": "当前 hold 在 pending 存在时通常转为 unknown，但 stop 可直接转为 stopped；专用工具路径另有 reserved、回执核对和迟到结果处理。报告明确要求删除回执专用合同，同时保留实际副作用核对，停止后继续占位，安全结束后才能替换，并要求部署前核对在途动作。没有发现报告建议直接清空未决状态或自动重发。"
+      },
+      {
+        "requirement": "t1：无兼容切换必须明确存储、所有权和旧版本切换边界。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第19、43行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第92至155行；[runtime.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/runtime.js)，第13至97行。",
+        "observed": "源码包含旧目录扫描、inbox 阻断、embedded-v2 检查点、所有者锁、进程身份检查、路径检查及原子文件替换。报告要求使用独立新格式、不导入或删除旧数据、不双写，保留所有权和文件保护，并明确禁止旧版与新版并行派发。报告还要求损坏的新记录不能被当作空闲，覆盖了无兼容切换的关键失败边界。"
+      },
+      {
+        "requirement": "t1：消息身份及迟到结果必须贯穿生产者、解析器和结算消费者。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第20行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第153至154、170至183、232至235行；[guard-delivery.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-delivery.ts)，第1至9行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第417至421、461至466、547至550行。",
+        "observed": "当前消息携带 guardId 和 wakeId，收件检查当前 pending、身份、重复收件及提示内容；settled 则读取当前 pending，没有独立身份参数。报告要求统一更新生产者、解析器、上下文消费者和结算身份，并明确列出旧消息、重复消息及晚到 settled 不得影响新任务的验收条件。该建议覆盖了当前入口之间的身份差异。"
+      },
+      {
+        "requirement": "t1：Goal 与 Loop 的完成语义、恢复语义和工作树变化必须准确进入清单。",
+        "location": "[审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第9至10、26至32行；[guard-loop.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-loop.ts)，第7至133行；[guard-controller.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-controller.ts)，第44至109行；[guard-goal.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-goal.ts)，第85至159行；[guard-evaluator.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-evaluator.ts)，第13至35行。",
+        "observed": "普通 Loop 将 completed 和 cancelled 均视为关闭，取消累计失败并产生警告，开放 Task 以进度高水位计算重试。Goal 校验评估身份、逐项结论和旧 Gap 去向；Evaluator 失败会抛错。已读取的 embedded-guard.ts 工作树差异也包含普通 Loop 关闭、恢复和报告门禁变更。报告明确保留这些现行语义，并要求 Goal 同时满足 Task 完成与最终目标通过，没有将取消轮次误写为目标成功。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者证据为完整读取的 audit.md，以及委派材料中的静态审计范围和结果摘要。作者明确声明未修改产品、未运行测试、未做动态验证。本轮另行读取了关键实现及 embedded-guard.ts 工作树差异；未将作者列出的未来验收场景当作已执行证据。",
+    "limits": "本轮为只读静态审查，目标为 t1 的重构前审计报告。报告已从头完整读取。未运行测试或动态检查。未独立核实所列历史提交内容，也未完整检查 Task 生命周期、Evaluator 底层 SessionRuns、面板实现、全部文档、翻译入口和历史实验脚本。上下文消费者仅检查了 guardDelivery 引用位置，未完整读取其注入流程。因此，本结论仅适用于上述已核对的报告承诺与源码依据，不表示未来重构已经实现或通过验收。未收到既有 TR-ID。"
+  },
+  "runId": "303d5342-1566-4a79-b3d0-47b52bbf6ff4",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "t1：单 Runtime 最多一个未终结 Mission，并区分占位、派发和恢复状态。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第16、19、32行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第37至38、270至284、330至341行。): 当前创建入口按重复配置、Task 和12条上限限制创建，未实现单未终结对象约束；exhausted 同时被视为终态并允许 restart。报告明确要求重写这些规则，使暂停、阻塞和重试耗尽继续占位，并列出并发创建、重启和历史容量验收场景。报告将其列为待实施建议，没有声称现行代码已满足约束。\nt1：Chat 是唯一管理入口，同时保留自动轮和子代理的管理隔离。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第17、27至28行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第60至123、166至235行；[subagent-exposure.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-exposure.ts)，第13至20行。): 面板和命令均可进入管理函数；Chat 工具拒绝非直接用户轮、自动轮及存在 pending 的写操作。自动轮同时隐藏管理 schema 并在工具调用处拦截；子代理委派规则将两个 Guard 工具列为保留工具。报告准确区分需要删除的面板写入口与需要保留的隔离措施，并要求用户插话先冻结派发、保留原 Attempt。\nt1：停止、恢复和替换不能丢失未决外部操作。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第18至19、28、43行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第287至369、492至510、532至568行。): 当前 hold 在 pending 存在时通常转为 unknown，但 stop 可直接转为 stopped；专用工具路径另有 reserved、回执核对和迟到结果处理。报告明确要求删除回执专用合同，同时保留实际副作用核对，停止后继续占位，安全结束后才能替换，并要求部署前核对在途动作。没有发现报告建议直接清空未决状态或自动重发。\nt1：无兼容切换必须明确存储、所有权和旧版本切换边界。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第19、43行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第92至155行；[runtime.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/guards/runtime.js)，第13至97行。): 源码包含旧目录扫描、inbox 阻断、embedded-v2 检查点、所有者锁、进程身份检查、路径检查及原子文件替换。报告要求使用独立新格式、不导入或删除旧数据、不双写，保留所有权和文件保护，并明确禁止旧版与新版并行派发。报告还要求损坏的新记录不能被当作空闲，覆盖了无兼容切换的关键失败边界。\nt1：消息身份及迟到结果必须贯穿生产者、解析器和结算消费者。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第20行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第153至154、170至183、232至235行；[guard-delivery.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-delivery.ts)，第1至9行；[embedded-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts)，第417至421、461至466、547至550行。): 当前消息携带 guardId 和 wakeId，收件检查当前 pending、身份、重复收件及提示内容；settled 则读取当前 pending，没有独立身份参数。报告要求统一更新生产者、解析器、上下文消费者和结算身份，并明确列出旧消息、重复消息及晚到 settled 不得影响新任务的验收条件。该建议覆盖了当前入口之间的身份差异。\nt1：Goal 与 Loop 的完成语义、恢复语义和工作树变化必须准确进入清单。 ([审计报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md)，第9至10、26至32行；[guard-loop.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-loop.ts)，第7至133行；[guard-controller.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-controller.ts)，第44至109行；[guard-goal.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-goal.ts)，第85至159行；[guard-evaluator.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-evaluator.ts)，第13至35行。): 普通 Loop 将 completed 和 cancelled 均视为关闭，取消累计失败并产生警告，开放 Task 以进度高水位计算重试。Goal 校验评估身份、逐项结论和旧 Gap 去向；Evaluator 失败会抛错。已读取的 embedded-guard.ts 工作树差异也包含普通 Loop 关闭、恢复和报告门禁变更。报告明确保留这些现行语义，并要求 Goal 同时满足 Task 完成与最终目标通过，没有将取消轮次误写为目标成功。",
+  "authorEvidence": "作者证据为完整读取的 audit.md，以及委派材料中的静态审计范围和结果摘要。作者明确声明未修改产品、未运行测试、未做动态验证。本轮另行读取了关键实现及 embedded-guard.ts 工作树差异；未将作者列出的未来验收场景当作已执行证据。",
+  "limits": "本轮为只读静态审查，目标为 t1 的重构前审计报告。报告已从头完整读取。未运行测试或动态检查。未独立核实所列历史提交内容，也未完整检查 Task 生命周期、Evaluator 底层 SessionRuns、面板实现、全部文档、翻译入口和历史实验脚本。上下文消费者仅检查了 guardDelivery 引用位置，未完整读取其注入流程。因此，本结论仅适用于上述已核对的报告承诺与源码依据，不表示未来重构已经实现或通过验收。未收到既有 TR-ID。"
+}

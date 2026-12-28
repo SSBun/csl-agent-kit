@@ -1,0 +1,55 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "refactor-github-readme",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3bb624558babc69a53a640ff906003b1bc6862bc63f35d61e234882ec61307ee",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/logo.svg",
+      "sha256": "01f080a0b4b1ea2188c6529e24eafec0be0eb0b7aeb1cd5469b35d2eb06ccd49",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.png",
+      "sha256": "674ce1af654a0fea0915e72c7a861b88403b1f651910c292a84207178ef3a831",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.svg",
+      "sha256": "6958ca0ee14f11b953918c245871dc37c7e906a4ad4dd19c82fdd9add670035e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "fa1ca78164273c91e301cff09a65d7e98dcbcb9328fc0b537bb0f452a2e85032",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

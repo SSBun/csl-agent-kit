@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-adaptive-overview",
   "title": "提交动态 Overview 优化",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "stage",
-      "description": "核对并分离相关改动"
+      "description": "核对并分离相关改动",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit",
-      "description": "提交并核实范围"
+      "description": "提交并核实范围",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T06:40:55.274Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "代码和记录已分两次提交，未推送，未运行测试。",
   "review": {
-    "grade": "R1",
     "reason": "仅本地提交已审查的改动，目标明确，影响限于 Git 历史，无新增功能或外部发布，易回退。已验证提交树、隔离类型检查及导航渲染。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "dd4680afbf8252119dcd9fadedc33645cdb969a834b85bffde3ca54ba4816501",
@@ -61,5 +66,13 @@
     "evidence": "最终 git log 核对两个提交，git diff --cached --quiet 退出码 0。",
     "at": "2026-12-19T06:43:27.514Z"
   },
-  "completedAt": "2026-12-19T06:43:27.638Z"
+  "completedAt": "2026-12-19T06:43:27.638Z",
+  "notes": [
+    {
+      "at": "2026-12-19T06:43:27.514Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,45 @@
+{
+  "taskId": "legacy-document-search",
+  "snapshot": "snapshot:legacy-document-search:0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d",
+  "files": [
+    ".csl-agent-kit/legacy-tasks/README.md",
+    ".csl-agent-kit/legacy-tasks/activate-iso-memory-prompt.md",
+    ".csl-agent-kit/legacy-tasks/adjacent-proposals.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "归档有 legacy 标记",
+        "location": "归档索引第1–5行；两份样本文档第1–6行",
+        "observed": "索引有 pi-task-legacy-index 标记，并声明 legacy: true；两份样本均明确包含 legacy: true、task_id、归档原因和 source_sha256。"
+      },
+      {
+        "requirement": "归档可检索",
+        "location": "归档索引第9、789行；两份样本文档正文",
+        "observed": "已完整读取索引及两份样本。索引按任务 ID 和标题链接至对应样本；样本正文保留范围、目标及历史正文或结果，可进行文本查找。目录搜索工具调用失败，因此未独立确认搜索命令的执行结果。"
+      },
+      {
+        "requirement": "样本文档可追溯",
+        "location": "两份样本文档第12行；activate-iso-memory-prompt.md 第16行；对应原始记录目录",
+        "observed": "两份样本的原始记录链接目标均存在，且已读取。任务 ID、标题、范围和目标与原始记录一致；adjacent-proposals 的摘要、结果及验收内容也一致。历史样本所链接的 original.md 经目录检查确认存在。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者称809条归档均与迁移清单匹配，Pi Loader 已生成 legacy-docs 调用，archive 按 ID 和正文检索成功。本轮仅核查索引、两份样本及其原始记录，未将上述全量及运行声明视为独立验证结果。",
+    "limits": "仅覆盖所列文档及样本来源；未核验全部809份文档、source_sha256 的计算或历史原文逐字一致性。目录搜索工具调用失败。用户级独立命令位于项目外，本轮未检查；未重跑迁移，未运行测试。"
+  },
+  "runId": "6ca210fd-edc8-4901-83a7-02f106f568a9",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "归档有 legacy 标记 (归档索引第1–5行；两份样本文档第1–6行): 索引有 pi-task-legacy-index 标记，并声明 legacy: true；两份样本均明确包含 legacy: true、task_id、归档原因和 source_sha256。\n归档可检索 (归档索引第9、789行；两份样本文档正文): 已完整读取索引及两份样本。索引按任务 ID 和标题链接至对应样本；样本正文保留范围、目标及历史正文或结果，可进行文本查找。目录搜索工具调用失败，因此未独立确认搜索命令的执行结果。\n样本文档可追溯 (两份样本文档第12行；activate-iso-memory-prompt.md 第16行；对应原始记录目录): 两份样本的原始记录链接目标均存在，且已读取。任务 ID、标题、范围和目标与原始记录一致；adjacent-proposals 的摘要、结果及验收内容也一致。历史样本所链接的 original.md 经目录检查确认存在。",
+  "authorEvidence": "作者称809条归档均与迁移清单匹配，Pi Loader 已生成 legacy-docs 调用，archive 按 ID 和正文检索成功。本轮仅核查索引、两份样本及其原始记录，未将上述全量及运行声明视为独立验证结果。",
+  "limits": "仅覆盖所列文档及样本来源；未核验全部809份文档、source_sha256 的计算或历史原文逐字一致性。目录搜索工具调用失败。用户级独立命令位于项目外，本轮未检查；未重跑迁移，未运行测试。"
+}

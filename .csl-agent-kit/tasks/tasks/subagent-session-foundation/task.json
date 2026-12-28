@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-session-foundation",
   "title": "同步统一 Pi AgentSession 架构并落地首个受限执行路径",
   "version": 15,
@@ -21,15 +21,24 @@
   "steps": [
     {
       "id": "design",
-      "description": "同步 P5 设计与迁移边界"
+      "description": "同步 P5 设计与迁移边界",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "engine",
-      "description": "建立受限会话并接入分析入口"
+      "description": "建立受限会话并接入分析入口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核验接口、隔离与生命周期"
+      "description": "核验接口、隔离与生命周期",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T07:41:58.722Z",
@@ -59,9 +68,8 @@
   "childVersions": {},
   "summary": "统一会话架构已同步至提案，内置 Analysis 试点按设置启用，默认仍为 core。未迁移其他角色。",
   "review": {
-    "grade": "R2",
     "reason": "SDK 生命周期、权限及会话恢复",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
@@ -142,6 +150,12 @@
       "kind": "review",
       "text": "复核挂钩顺序与 SDK 探针日志。无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T07:54:23.276Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v14: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

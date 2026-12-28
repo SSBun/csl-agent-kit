@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "default-npm-cli-output-to-color",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Default NPM CLI Output To Color",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a regression test proving default non-JSON output contains ANSI colors."
+    },
+    {
+      "id": "s2",
+      "description": "Change automatic color mode to default-on while preserving explicit opt-out."
+    },
+    {
+      "id": "s3",
+      "description": "Keep JSON output color-free and update documentation."
+    },
+    {
+      "id": "s4",
+      "description": "Run CLI tests, package checks, and diff verification."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/default-npm-cli-output-to-color.md",
+    "sha256": "408519929279b25411fb4af02dc89fa86b670105f32442ee98bb671812e932bc",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a regression test proving default non-JSON output contains ANSI colors.\n- [x] Change automatic color mode to default-on while preserving explicit opt-out.\n- [x] Keep JSON output color-free and update documentation.\n- [x] Run CLI tests, package checks, and diff verification.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

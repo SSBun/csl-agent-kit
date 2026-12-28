@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-planning-copy",
   "title": "完善任务规划与面板文本复制",
   "version": 18,
@@ -23,19 +23,31 @@
   "steps": [
     {
       "id": "policy",
-      "description": "更新规划契约及统一 Task Skill"
+      "description": "更新规划契约及统一 Task Skill",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "selection",
-      "description": "实现跨行拖选、选择高亮与键鼠交互"
+      "description": "实现跨行拖选、选择高亮与键鼠交互",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "export",
-      "description": "接入行、页签和完整 Markdown 复制"
+      "description": "接入行、页签和完整 Markdown 复制",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "validation",
-      "description": "隔离验证剪贴板、导航、类型和技能质量"
+      "description": "隔离验证剪贴板、导航、类型和技能质量",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-15T16:14:44.707Z",
@@ -72,9 +84,8 @@
   "childVersions": {},
   "summary": "普通实现任务先规划，任务浏览器支持可见区域拖选、逻辑行、完整页签、Markdown 复制与失败提示。",
   "review": {
-    "grade": "R2",
     "reason": "跨协议与 Pi 选择、剪贴板、键鼠事件及显示生命周期。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",
@@ -163,6 +174,12 @@
       "kind": "review",
       "text": "核对五项快照、十一项相关证据及宿主回传，无阻断，实机和系统剪贴板未验证。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T16:22:11.069Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v17: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,0 +1,122 @@
+{
+  "schema": "task/v2",
+  "id": "refresh-task-runtime",
+  "title": "修复 Pi 任务模块过期导致的 Reviewer 启动失败",
+  "version": 13,
+  "updatedAt": "2026-12-17T13:47:36.334Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T13:44:35.988Z",
+  "scope": "Pi 共享任务读取入口",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "compat",
+      "description": "更新任务模块后共享入口使用当前校验器并保持严格校验"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "refresh",
+      "description": "修复共享模块加载"
+    },
+    {
+      "id": "inspect",
+      "description": "核验同进程更新与真实记录读取"
+    }
+  ],
+  "startedAt": "2026-12-17T13:44:45.781Z",
+  "states": {
+    "refresh": {
+      "status": "completed",
+      "startedAt": "2026-12-17T13:45:09.618Z",
+      "result": "共享入口在调用前按任务模块文件元数据刷新依赖，不重试操作。",
+      "finishedAt": "2026-12-17T13:45:29.844Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-17T13:45:30.047Z",
+      "result": "临时副本同进程依次复现 proposalId 和 ownership 拒绝，恢复当前校验器后读取成功。",
+      "finishedAt": "2026-12-17T13:45:56.332Z"
+    }
+  },
+  "results": {
+    "compat": "同进程保留 store 引用，在临时副本中替换校验器，真实 nacre-home-search 从两种 Unknown field 恢复到 ownership.revision 3。未更改原会话。"
+  },
+  "childVersions": {},
+  "summary": "Pi 共享入口按任务模块变动更新缓存，保留严格校验。已核对 Nacre 只读记录，未运行测试套件。",
+  "review": {
+    "grade": "R2",
+    "reason": "影响 Reviewer 与任务读取兼容性",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "c1a0ed4b5bac90a37a8431c40c9d69ff2652a9e7d107cdd27b6b8ae2d56e1b13",
+        "git": "3a512b5b80d43c3d528e58892bb1b41bdb8918fec55918e80c1dbe4875c8edd2"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "ed0464db35a51479eaf34d6996015b0e027e946ad417bdfbcd76438ab04cf100",
+    "snapshot": "snapshot:refresh-task-runtime:ed0464db35a51479eaf34d6996015b0e027e946ad417bdfbcd76438ab04cf100",
+    "extra": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "13f3e7f9f2f49fed44e9fd45f42265063f88369885528cd1fed673c081d6b017"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "fdb4476fd304c611ca20afccb4355421eb164d40dfaef957c97dc62e719aa87e"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T13:47:35.652Z",
+      "kind": "review",
+      "text": "复核共享入口、model 字段校验及 Reviewer 快照检查，保持严格校验且无写重放。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "1de509a2-17ff-4494-bee9-65794a46694b",
+      "snapshot": "snapshot:refresh-task-runtime:ed0464db35a51479eaf34d6996015b0e027e946ad417bdfbcd76438ab04cf100",
+      "outcome": "no blocking findings",
+      "archiveHash": "0737af09b66011596449dc4f29f629fca8d1806afeea3fa039b6769da291cc17"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 tsc 和 git diff --check 通过。同进程更换校验器可恢复真实任务读取，原 Nacre 会话未重启。",
+    "at": "2026-12-17T13:47:36.176Z"
+  },
+  "completedAt": "2026-12-17T13:47:36.334Z"
+}

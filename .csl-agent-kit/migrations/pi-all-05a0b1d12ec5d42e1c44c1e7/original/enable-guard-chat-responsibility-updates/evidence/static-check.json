@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-07T11:16:39.665Z",
+  "quality": {
+    "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard",
+    "name": "agent-guard",
+    "status": "pass",
+    "failures": [],
+    "warnings": [],
+    "stats": {
+      "context": {
+        "estimatedInitialLoadTokens": 909,
+        "initialTokenLimit": 1000,
+        "skillLines": 41
+      },
+      "routing": {
+        "configured": false,
+        "cases": 21,
+        "misfires": 0
+      }
+    }
+  },
+  "markdown": {
+    "files": [
+      "pi/GUARDS.md",
+      "skills/meta/agent-guard/SKILL.md",
+      "skills/meta/agent-guard/references/tool-contract.md",
+      ".csl-agent-kit/tasks/artifacts/enable-guard-chat-responsibility-updates/evidence/self-check.md"
+    ],
+    "validLinks": 6,
+    "jsonExamples": 2
+  },
+  "testsRun": false
+}

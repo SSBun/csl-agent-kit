@@ -1,0 +1,83 @@
+{
+  "taskId": "review-read-scope",
+  "snapshot": "snapshot:review-read-scope:9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b",
+  "files": [
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/store.js",
+    "docs/guide.md",
+    "evals/role-e2e.mjs",
+    "pi/agents/reviewer.md",
+    "pi/lib/reviewer-prompt.txt",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/subagent-workspace.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Task Reviewer 对读取时内容给出结论，文件内容或 Git 变化不再强制拒收反馈。",
+        "location": "pi/lib/subagent-registry.ts:420；pi/lib/subagent-workspace.ts:192；pi/lib/subagent-roles.ts:45",
+        "observed": "Task 模式使用非 pinned 读取，分页期间不比较文件版本或摘要；scope.check 不再验证必读及额外引用文件的摘要或 Git 身份。反例检查：另一进程在分页之间或反馈后修改文件，不会触发原有内容失效检查。Candidate 模式仍保留独立约束，不属于本次范围。"
+      },
+      {
+        "requirement": "保留任务、轮次绑定和读取覆盖。",
+        "location": "pi/lib/subagent-roles.ts:24；pi/lib/subagent-roles.ts:74；pi/lib/subagent-workspace.ts:224；bin/tasks/lifecycle.js:239",
+        "observed": "保留任务状态、snapshot、planRevision、feedback 和版本检查；登记反馈还核对 fingerprint、文件列表及 runId。读取覆盖从首行开始按 start/column 顺序推进，搜索或摘录不计完整覆盖；未读文件会写入 limits，无 findings 时降为 incomplete，且 incomplete 不登记为独立通过。"
+      },
+      {
+        "requirement": "正式文件及额外引用变化不再阻断完成，并保留并发、失败和恢复边界。",
+        "location": "bin/tasks/lifecycle.js:91；bin/tasks/lifecycle.js:232；bin/tasks/lifecycle.js:268；bin/tasks/store.js:325；bin/tasks/files.js:351",
+        "observed": "feedback、report、complete 共用的 verifyReview 仅验证计划轮次，不再调用 workspaceEvidence 内容检查。A 检查后若 B 修改普通文件，A 可继续登记和完成；若 B 重置或开启新轮次，A 的 expected 版本或轮次检查会拒绝旧反馈。状态操作在跨进程锁内同步执行，锁重试仅重试获取锁；提交中断保留 journal，由 recover 完成，不自动重放业务操作。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "未提供独立作者执行记录。已阅读 evals/role-e2e.mjs 和 tests/task-storage-v2.test.js 中相关断言，覆盖文件变化后反馈、报告与完成及旧 snapshot 拒绝；这些仅作为测试代码证据，未视为本轮运行结果。",
+    "limits": "已从首行按返回续页顺序读完全部 11 个 review.files，并直接读取相关依赖及重点文件 Git diff。依用户限制未运行测试，未执行全仓 find/search。本结论限于所供快照中 Task Reviewer 的读取内容、轮次绑定、覆盖与完成行为；无已证实缺陷，不构成完成授权。"
+  },
+  "runId": "8d532a16-49e9-4119-8143-95afe047a3ee",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/review-resources.ts",
+      "sha256": "b03fdde24b3eaadb32cdac29f5652e04267f768f3aa638f91469ad5b636ae01d"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "bf4591c1b29c111bd46f72b4582121a32f57e05483f2d7b07bb76e400bf20033"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "30de071cfb2eead8e08a6ee3fa1178d73bc2e020bd5641612a066823a99c347f"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "ef203d1766dd1f89c3532b426a7a5c9d136a92099b6314e0b0aec4ac7a2b1692"
+    },
+    {
+      "file": "pi/lib/review-activity.ts",
+      "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Task Reviewer 对读取时内容给出结论，文件内容或 Git 变化不再强制拒收反馈。 (pi/lib/subagent-registry.ts:420；pi/lib/subagent-workspace.ts:192；pi/lib/subagent-roles.ts:45): Task 模式使用非 pinned 读取，分页期间不比较文件版本或摘要；scope.check 不再验证必读及额外引用文件的摘要或 Git 身份。反例检查：另一进程在分页之间或反馈后修改文件，不会触发原有内容失效检查。Candidate 模式仍保留独立约束，不属于本次范围。\n保留任务、轮次绑定和读取覆盖。 (pi/lib/subagent-roles.ts:24；pi/lib/subagent-roles.ts:74；pi/lib/subagent-workspace.ts:224；bin/tasks/lifecycle.js:239): 保留任务状态、snapshot、planRevision、feedback 和版本检查；登记反馈还核对 fingerprint、文件列表及 runId。读取覆盖从首行开始按 start/column 顺序推进，搜索或摘录不计完整覆盖；未读文件会写入 limits，无 findings 时降为 incomplete，且 incomplete 不登记为独立通过。\n正式文件及额外引用变化不再阻断完成，并保留并发、失败和恢复边界。 (bin/tasks/lifecycle.js:91；bin/tasks/lifecycle.js:232；bin/tasks/lifecycle.js:268；bin/tasks/store.js:325；bin/tasks/files.js:351): feedback、report、complete 共用的 verifyReview 仅验证计划轮次，不再调用 workspaceEvidence 内容检查。A 检查后若 B 修改普通文件，A 可继续登记和完成；若 B 重置或开启新轮次，A 的 expected 版本或轮次检查会拒绝旧反馈。状态操作在跨进程锁内同步执行，锁重试仅重试获取锁；提交中断保留 journal，由 recover 完成，不自动重放业务操作。",
+  "authorEvidence": "未提供独立作者执行记录。已阅读 evals/role-e2e.mjs 和 tests/task-storage-v2.test.js 中相关断言，覆盖文件变化后反馈、报告与完成及旧 snapshot 拒绝；这些仅作为测试代码证据，未视为本轮运行结果。",
+  "limits": "已从首行按返回续页顺序读完全部 11 个 review.files，并直接读取相关依赖及重点文件 Git diff。依用户限制未运行测试，未执行全仓 find/search。本结论限于所供快照中 Task Reviewer 的读取内容、轮次绑定、覆盖与完成行为；无已证实缺陷，不构成完成授权。"
+}

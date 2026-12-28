@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-task-overlay-crash",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复任务面板异常导致 Pi 退出",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务存储异常时显示可理解的错误提示，Pi 保持运行。"
+    },
+    {
+      "id": "t2",
+      "description": "任务面板正常显示行为及存储保护规则保持有效。"
+    }
+  ],
+  "scope": "修复 Pi 任务面板刷新及实际渲染中的异常边界。保留存储校验，不迁移或修改任务数据及迁移标记。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-task-overlay-crash.md",
+    "sha256": "e0d3cb07c31bf286e1fb599a2df73e02cd1c0e1db6ab5cc580d1cc2b7daf2b32",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 14:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 已完成异常复现、局部修复及运行时冒烟验证。\n2. 完成结果记录、内容快照及最终校验；真实终端重载由用户在当前交互结束后执行。",
+    "result": "- T1: 修改前复现 render 异常；修改后真实组件与定时回调冒烟中，存储异常、刷新中途失败及 UI 更新失败均被隔离并提示，进程继续运行。\n- T2: 正常任务、进度、链接与 Topics 显示及故障恢复已观察，窄屏无溢出；直接 layout 仍拒绝异常存储。语法与差异检查通过，未运行测试或真实终端重载。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终两个 node --check 及 git diff --check 通过；当前两文件绑定受管快照，自评及目标证据一致。未运行单元或项目测试，未提交推送；需 /reload 加载新源码。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

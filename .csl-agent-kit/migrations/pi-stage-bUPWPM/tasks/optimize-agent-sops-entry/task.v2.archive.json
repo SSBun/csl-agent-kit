@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "optimize-agent-sops-entry",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 agent-sops 入口并提取维护指南",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "入口保留核心概念和命令路由，创建学习细节提取到按需维护指南，保留适用性、覆盖、作用域和权限约束并验证预算与质量。"
+    }
+  ],
+  "scope": "仅修改 agent-sops/SKILL.md 并新增 references/sop-maintenance.md。保留原有路由 frontmatter、脚本与 SOP 正文，不修改运行时匹配实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/optimize-agent-sops-entry.md",
+    "sha256": "0bebf3c15d83364bae975587599f53004afa0577e2b84a9eecf06c4db2d8df04",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 12:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 合并重复的适用性、查找和优先级规则。\n2. 将字段规范、路由写作、类型、创建和学习流程提取为按需维护指南。\n3. 核对约束覆盖、链接、质量和入口预算。",
+    "result": "- T1: 入口精简为689估算tokens；创建学习细节提取到维护指南；适用性、覆盖、写入范围、权限与共享确认协议均有明确入口；链接检查、内容覆盖、质量检查与diff检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终SHA256清单重新核对未漂移；预算689低于1000；无警告或失败；未运行单元测试和模型行为评估。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

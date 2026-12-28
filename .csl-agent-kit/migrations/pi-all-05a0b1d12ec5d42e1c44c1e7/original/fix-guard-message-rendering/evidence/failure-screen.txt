@@ -1,0 +1,45 @@
+
+ Warning: 统一面板未加载；请同时启用 csl-panel、csl-task-overlay 和 csl-guard。                                                     
+
+ {                                                                                                                                  
+   "p╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮      
+   "g┃ ◇ SESSION GUARD / Engagement   DESIGN PREVIEW                                                                         │      
+   "g┃ csl-agent-kit / sample session · No live connection                                                                   │      
+ }   ┃ ? Waiting for you · Next check: on resume                                                                             │      
+     ┃ Supervision is on hold until you resume.                                                                              │      
+─────┃ MODEL                       │ SCHEDULE                    │ ROLE                        │ COMPLETION                  │──────
+Paren┃ openai / gpt-6              │ Every 120s                  │ Task supervisor             │ Target verified             │      
+─────┃ Thinking: high              │ Automatic supervision       │ Observe · assess · prompt   │ Keep approval boundaries    │──────
+/tmp/┃ [Resume] [Check] [Config] [Stop]                                                                                      │      
+0.0%/├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤verlay
+🛡 Gua│ ● Conversation   ○ Activity   ○ Configuration                                                                         │      
+     ├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤      
+     │ ○ SYSTEM  Engagement  [CONNECTED]                                                                                     │      
+     │   Sample session · 13:01:12                                                                                           │      
+     │   Message gallery loaded. All calls, results, files and permissions below are fictional. No live connection.          │      
+     │                                                                                                                       │      
+     │ › USER  You                                                                                                           │      
+     │   13:01:20                                                                                                            │      
+     │   Inspect the current task, check the workspace, and show me what needs attention.                                    │      
+     │                                                                                                                       │      
+     │ ◆ ASSISTANT  Engagement                                                                                               │      
+     │   13:01:22                                                                                                            │      
+     │   I'll inspect the task record and repository status, then compare the findings with the agreed target.               │      
+     │                                                                                                                       │      
+     │ ⋯ THINKING  Engagement  [ILLUSTRATIVE]                                                                                │      
+     │   Preview only · 1.2s                                                                                                 │      
+     │   Synthetic reasoning-status sample: reviewing task constraints and selecting the next inspection step.               │      
+     │   ├─ Details                                                                                                          │      
+     │   │ This is authored placeholder text, not a model's private reasoning.                                               │      
+     ├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤      
+     │ MESSAGE YOUR GUARD · /samples resets gallery                                                                          │      
+     │ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │      
+     │                                                                                                                       │      
+     │ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │      
+     │ Enter send · Tab views · PgUp/PgDn scroll · Esc close                                                                 │      
+     │ Ctrl+R resume/pause · Ctrl+K check · Ctrl+S stop                                                                      │      
+     ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯      
+
+
+
+

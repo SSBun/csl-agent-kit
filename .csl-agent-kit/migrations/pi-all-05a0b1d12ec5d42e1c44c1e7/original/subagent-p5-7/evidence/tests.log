@@ -1,0 +1,194 @@
+TAP version 13
+# (node:20458) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-apply.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20458) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+  ---
+  duration_ms: 20.217792
+  type: 'test'
+  ...
+# Subtest: partial write retains journal and recovery never writes
+ok 2 - partial write retains journal and recovery never writes
+  ---
+  duration_ms: 8.951334
+  type: 'test'
+  ...
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+  ---
+  duration_ms: 16.831
+  type: 'test'
+  ...
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+ok 4 - candidate reviewer requires all pages and rejects revision and workspace drift
+  ---
+  duration_ms: 9.224667
+  type: 'test'
+  ...
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 5 - three-way rebase preserves disjoint edits and rejects overlap without writing
+  ---
+  duration_ms: 426.877875
+  type: 'test'
+  ...
+# Subtest: aborted application never starts writing
+ok 6 - aborted application never starts writing
+  ---
+  duration_ms: 2.148917
+  type: 'test'
+  ...
+# (node:20459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-overlay.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+ok 7 - drafts pin the authorized working text and isolate edits and queries
+  ---
+  duration_ms: 602.240334
+  type: 'test'
+  ...
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+ok 8 - invalid scope, host denial, collisions and interrupted reads fail closed
+  ---
+  duration_ms: 7.413833
+  type: 'test'
+  ...
+# (node:20460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+ok 9 - cleanup protects current parents, changed ownership and stale previews
+  ---
+  duration_ms: 35.83725
+  type: 'test'
+  ...
+# Subtest: archived statistics stay frozen after another instance saves
+ok 10 - archived statistics stay frozen after another instance saves
+  ---
+  duration_ms: 519.187917
+  type: 'test'
+  ...
+# (node:20461) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: worker edit approval, scope and cumulative budget
+ok 11 - worker edit approval, scope and cumulative budget
+  ---
+  duration_ms: 586.139083
+  type: 'test'
+  ...
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+ok 12 - frozen change sets survive restart without grants and reject stale revisions
+  ---
+  duration_ms: 18.131333
+  type: 'test'
+  ...
+# Subtest: two active Workers announce overlapping intents until cancellation
+ok 13 - two active Workers announce overlapping intents until cancellation
+  ---
+  duration_ms: 5.049
+  type: 'test'
+  ...
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 14 - candidate review has fresh tools and rechecks the bound revision at retrieval
+  ---
+  duration_ms: 8.1535
+  type: 'test'
+  ...
+# Subtest: denial and revocation grant no draft access
+ok 15 - denial and revocation grant no draft access
+  ---
+  duration_ms: 4.405584
+  type: 'test'
+  ...
+# (node:20462) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+ok 16 - role tools read only on demand, track pagination and invalidate changed evidence
+  ---
+  duration_ms: 170.055417
+  type: 'test'
+  ...
+# Subtest: report identity comes from the owner and incomplete output cannot clear review
+ok 17 - report identity comes from the owner and incomplete output cannot clear review
+  ---
+  duration_ms: 0.29525
+  type: 'test'
+  ...
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+ok 18 - Explorer questions interrupt waits and replies are scoped to a pending request
+  ---
+  duration_ms: 416.684833
+  type: 'test'
+  ...
+# Subtest: communication limits and cancellation leave no reusable approval
+ok 19 - communication limits and cancellation leave no reusable approval
+  ---
+  duration_ms: 0.407208
+  type: 'test'
+  ...
+# Subtest: each analysis has fresh context, no tools and an independent run handle
+ok 20 - each analysis has fresh context, no tools and an independent run handle
+  ---
+  duration_ms: 1.957083
+  type: 'test'
+  ...
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 21 - new runs read role budgets, explicit options win and continuation keeps the original budget
+  ---
+  duration_ms: 7.157208
+  type: 'test'
+  ...
+# Subtest: Pi compaction projects history without replacing the original transcript
+ok 22 - Pi compaction projects history without replacing the original transcript
+  ---
+  duration_ms: 15.571792
+  type: 'test'
+  ...
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+ok 23 - continuations serialize by identity, retain prior answers and close independently
+  ---
+  duration_ms: 1.366666
+  type: 'test'
+  ...
+# Subtest: preparation reserves capacity, honors read denial and isolates cancellation
+ok 24 - preparation reserves capacity, honors read denial and isolates cancellation
+  ---
+  duration_ms: 1.14
+  type: 'test'
+  ...
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+ok 25 - saved conversations restore without replaying runs or reopening closed identities
+  ---
+  duration_ms: 1.559542
+  type: 'test'
+  ...
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 26 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+  ---
+  duration_ms: 109.022916
+  type: 'test'
+  ...
+# Subtest: terminal events are unique and partial output remains identifiable
+ok 27 - terminal events are unique and partial output remains identifiable
+  ---
+  duration_ms: 0.739583
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 774.907875

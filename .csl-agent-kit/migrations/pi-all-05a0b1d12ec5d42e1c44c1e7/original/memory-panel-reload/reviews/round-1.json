@@ -1,0 +1,76 @@
+{
+  "taskId": "memory-panel-reload",
+  "snapshot": "snapshot:memory-panel-reload:1684e31f6f0720a69983c41e29ee7ccb613eaacdc8f2e3c1153c629a275141eb",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "1684e31f6f0720a69983c41e29ee7ccb613eaacdc8f2e3c1153c629a275141eb",
+  "files": [
+    "pi/extensions/csl-panel.ts",
+    "pi/lib/memory-permission.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Display pending permissions on TUI startup or reload without bridge events.",
+        "location": "pi/extensions/csl-panel.ts:262; pi/lib/memory-permission.ts:23; bin/memory/formation/control.js:31",
+        "observed": "The session_start handler synchronously reads pendingMemoryCount before emitting PANEL_READY_EVENT and painting. The read includes waiting and approved changes when the service is enabled. Rendering creates an empty task component when waiting is nonzero, so display does not depend on task sections or bridge events. Counterexample checked: no bridge event and no task section; lines 229 and 184 still render the permission notice."
+      },
+      {
+        "requirement": "Recover through polling when bridge events are absent and tolerate transient read failures.",
+        "location": "pi/extensions/csl-panel.ts:72; pi/extensions/csl-panel.ts:275",
+        "observed": "A three-second interval reads the queue unless a matching-session permission event arrived within six seconds. With no events, lastPermissionEvent remains zero and polling proceeds. Startup read failures leave the count at zero but retain the retry interval; subsequent read failures preserve the last count. Successful changed counts invoke paint. Events for other sessions neither update the count nor suppress polling."
+      },
+      {
+        "requirement": "Clean up the permission polling timer across startup replacement and shutdown.",
+        "location": "pi/extensions/csl-panel.ts:268; pi/extensions/csl-panel.ts:277; pi/extensions/csl-panel.ts:286",
+        "observed": "Each session_start clears the previous permission interval before creating another. Shutdown clears the interval, clears context, and unsubscribes event listeners. The interval also checks context identity before reading. Counterexample checked: caller A's previous-session callback runs after caller B replaces context; its context guard returns. Queue reads and count updates are synchronous on the JavaScript thread, with no await point permitting another session handler to interleave between them."
+      },
+      {
+        "requirement": "Startup permission inspection must not initialize the queue, enable maintenance, or apply changes.",
+        "location": "pi/lib/memory-permission.ts:23; bin/memory/formation/control.js:17; bin/memory/formation/queue.js:28; bin/memory/projects.js:16",
+        "observed": "The startup path calls only agent status. Project resolution reads existing configuration. Status passes create=false to queue.open, returns disabled when the queue is absent, and performs SELECT queries when present; schema creation and directory creation are guarded by create. It never reaches toggle, decide, or apply. Counterevidence: the existing SQLite file is opened with default DatabaseSync options rather than an explicitly read-only connection, and connection PRAGMAs are executed; no persistent mutation is explicitly issued by the inspected status path."
+      },
+      {
+        "requirement": "Preserve permission scope, revocation checks, and retry behavior when the displayed notice opens review.",
+        "location": "pi/lib/memory-permission.ts:81; bin/memory/formation/decisions.js:100; bin/memory/formation/decisions.js:119",
+        "observed": "Review checks context after UI awaits, rechecks pending state and proposal identity before submitting, and requires a separate confirmation. The backend checks enabled state and epoch inside BEGIN IMMEDIATE transactions and validates proposal identity, workspace identity, and write scope. If process B disables maintenance between process A's status read and decision, active rejects A's stale epoch. If B rejects the proposal first, A's transactional pending-state check rejects it. A failed approved write remains approved with an error and is included in the startup count for retry; it cannot subsequently be rejected through decide."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied. The packet describes a prior incomplete review but supplies no findings or author check results; the ledger contains no entries. All observations here come from this pass's static inspection.",
+    "limits": "Read-only static review of the supplied current snapshot, focused on the changed permission read path. Both review.files were read from beginning to end with all continuations. Inspected the panel diff and relevant control, queue, project-resolution, and decision code. No tests were run, as requested. Runtime UI lifecycle behavior and private log diagnosis were not independently verified. Snapshot identity validation is assigned to the host."
+  },
+  "runId": "339e63fb-b650-474a-8c4f-e583a891b18c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "f86b0b95a6f6ee87e60f2929b7d3444e388ec0c483da80af5a7d0bd93035c4bd"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "3d308bb3c8d53610a964602bec7a0d1b604eb4a95241c1b3d7bec7d9edf370a3"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Display pending permissions on TUI startup or reload without bridge events. (pi/extensions/csl-panel.ts:262; pi/lib/memory-permission.ts:23; bin/memory/formation/control.js:31): The session_start handler synchronously reads pendingMemoryCount before emitting PANEL_READY_EVENT and painting. The read includes waiting and approved changes when the service is enabled. Rendering creates an empty task component when waiting is nonzero, so display does not depend on task sections or bridge events. Counterexample checked: no bridge event and no task section; lines 229 and 184 still render the permission notice.\nRecover through polling when bridge events are absent and tolerate transient read failures. (pi/extensions/csl-panel.ts:72; pi/extensions/csl-panel.ts:275): A three-second interval reads the queue unless a matching-session permission event arrived within six seconds. With no events, lastPermissionEvent remains zero and polling proceeds. Startup read failures leave the count at zero but retain the retry interval; subsequent read failures preserve the last count. Successful changed counts invoke paint. Events for other sessions neither update the count nor suppress polling.\nClean up the permission polling timer across startup replacement and shutdown. (pi/extensions/csl-panel.ts:268; pi/extensions/csl-panel.ts:277; pi/extensions/csl-panel.ts:286): Each session_start clears the previous permission interval before creating another. Shutdown clears the interval, clears context, and unsubscribes event listeners. The interval also checks context identity before reading. Counterexample checked: caller A's previous-session callback runs after caller B replaces context; its context guard returns. Queue reads and count updates are synchronous on the JavaScript thread, with no await point permitting another session handler to interleave between them.\nStartup permission inspection must not initialize the queue, enable maintenance, or apply changes. (pi/lib/memory-permission.ts:23; bin/memory/formation/control.js:17; bin/memory/formation/queue.js:28; bin/memory/projects.js:16): The startup path calls only agent status. Project resolution reads existing configuration. Status passes create=false to queue.open, returns disabled when the queue is absent, and performs SELECT queries when present; schema creation and directory creation are guarded by create. It never reaches toggle, decide, or apply. Counterevidence: the existing SQLite file is opened with default DatabaseSync options rather than an explicitly read-only connection, and connection PRAGMAs are executed; no persistent mutation is explicitly issued by the inspected status path.\nPreserve permission scope, revocation checks, and retry behavior when the displayed notice opens review. (pi/lib/memory-permission.ts:81; bin/memory/formation/decisions.js:100; bin/memory/formation/decisions.js:119): Review checks context after UI awaits, rechecks pending state and proposal identity before submitting, and requires a separate confirmation. The backend checks enabled state and epoch inside BEGIN IMMEDIATE transactions and validates proposal identity, workspace identity, and write scope. If process B disables maintenance between process A's status read and decision, active rejects A's stale epoch. If B rejects the proposal first, A's transactional pending-state check rejects it. A failed approved write remains approved with an error and is included in the startup count for retry; it cannot subsequently be rejected through decide.",
+  "authorEvidence": "None supplied. The packet describes a prior incomplete review but supplies no findings or author check results; the ledger contains no entries. All observations here come from this pass's static inspection.",
+  "limits": "Read-only static review of the supplied current snapshot, focused on the changed permission read path. Both review.files were read from beginning to end with all continuations. Inspected the panel diff and relevant control, queue, project-resolution, and decision code. No tests were run, as requested. Runtime UI lifecycle behavior and private log diagnosis were not independently verified. Snapshot identity validation is assigned to the host."
+}

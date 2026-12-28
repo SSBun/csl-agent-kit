@@ -1,0 +1,57 @@
+[38;2;134;185;212m[1m› USER  You  [PENDING][22m[39m                                                          
+  /schedule {"intervalSeconds":180}                                             
+
+[38;2;164;177;189m[1m○ SYSTEM  System[22m[39m                                                                
+                                                                                
+  {"schedule":{"intervalSeconds":180},"nextWakeAt":null}                        
+
+[38;2;134;185;212m[1m› USER  You  [PENDING][22m[39m                                                          
+  /configure {"role":"Updated supervisor","completionCriteria":["New evidence   
+  verified"]}                                                                   
+
+[38;2;164;177;189m[1m○ SYSTEM  System[22m[39m                                                                
+                                                                                
+  Configuration updated: role, completionCriteria. Use /status for details.     
+                                                                                
+  {"configured":true,"role":"Updated supervisor","completionCriteria":["New     
+  evidence verified"]}                                                          
+
+[38;2;134;185;212m[1m› USER  You  [PENDING][22m[39m                                                          
+  Hello from the real overlay                                                   
+
+[38;2;164;177;189m[1m○ SYSTEM  System[22m[39m                                                                
+                                                                                
+  Message received; Guard will process it in order.                             
+
+[38;2;134;185;212m[1m↗ TOOL CALL  guard_target_status  [FINISHED][22m[39m                                    
+[39m[2m  call_status_01[22;39m                                                                
+  Executing tool                                                                
+[39m[2m  ├─ Details[22;39m                                                                    
+[39m[2m  │ [22;39m[39m[2m{}[22;39m                                                                          
+[39m[2m  ╰─[22;39m                                                                            
+
+[38;2;130;206;170m[1m↙ TOOL RESULT  guard_target_status  [FINISHED][22m[39m                                  
+[39m[2m  call_status_01[22;39m                                                                
+  Tool output                                                                   
+[39m[2m  ├─ Details[22;39m                                                                    
+[39m[2m  │ [22;39m[39m[2m{[22;39m                                                                           
+[39m[2m  │ [22;39m[39m[2m  "targetId": "d55e2d61b7644c198f24",[22;39m                                       
+[39m[2m  │ [22;39m[39m[2m  "sessionId": "01a25ed4-f29f-7275-a441-c7866e85c662",[22;39m                      
+[39m[2m  │ [22;39m[39m[2m  "sessionFile":                                                            
+[39m[2m  │ [22;39m[2m"/tmp/gui-RMdkfF/sessions/2026-12-10T07-22-23-775Z_01a25ed4-f29f-7275-a441-c
+[39m[2m  │ [22;39m[2m7866e85c662.jsonl",[22;39m                                                         
+[39m[2m  │ [22;39m[39m[2m  "ownerId": "c872ebc857df7422ee1a",[22;39m                                        
+[39m[2m  │ [22;39m[39m[2m  "phase": "waiting_user",[22;39m                                                  
+[39m[2m  │ [22;39m[39m[2m  "revision": 1,[22;39m                                                            
+[39m[2m  │ [22;39m[39m[2m  "task": null,[22;39m                                                             
+[39m[2m  │ [22;39m[39m[2m  "lastResult": "",[22;39m                                                         
+[39m[2m  │ [22;39m[39m[2m  "lastIntervention": null[22;39m                                                  
+[39m[2m  │ … output shortened[22;39m                                                          
+[39m[2m  ╰─[22;39m                                                                            
+
+[38;2;230;191;114m[1m◆ ASSISTANT  Guard  [STREAMING][22m[39m                                                 
+  Live overlay reply. Sample tool evidence retained.                            
+
+[38;2;164;177;189m[1m○ SYSTEM  System[22m[39m                                                                
+                                                                                
+  State: paused                                                                 

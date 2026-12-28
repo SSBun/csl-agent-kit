@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "memory-topic-organization",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "设计按长期知识领域组织记忆主题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前skills项目的有效记忆按跨任务宽主题重组，最多20片且每片最多1000词，所有正文仍为带日期case列表。"
+    },
+    {
+      "id": "t2",
+      "description": "重组保留独有有效知识、条件、例外、来源和有效关联；重复与过程性描述得到提炼，原文保留于审计，用户级记忆不变。"
+    },
+    {
+      "id": "t3",
+      "description": "展示实际最终主题、内容示例及前后变化，核对索引、写入审计与关联完整性。"
+    }
+  ],
+  "scope": "执行当前skills工作区项目记忆重组，不修改用户级记忆、其他项目、产品代码或Skill规范；保留既有元数据模式和历史审计。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-topic-organization.md",
+    "sha256": "693266684e9ea1f862ee914d791dea63ccd1ee6a6906b61fc5a643689a74878b",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-11-09 16:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-topic-organization/reviews/round-01.md",
+        "hash": "5ab731ade908ad65be0499f86fd09af194aa5b96977b2d4c3f1ed28ee985dfe8",
+        "snapshot": "artifacts/memory-topic-organization/evidence/77c94a41184f2817d63dc6a2c79d5ee20caca986c306b95d3ca1ec7a2e36984b.json",
+        "digest": "77c94a41184f2817d63dc6a2c79d5ee20caca986c306b95d3ca1ec7a2e36984b",
+        "integrity": "missing"
+      }
+    ],
+    "plan": "1. 核对当前全部项目正文、关联和写入保护，形成宽主题草稿及旧case到新case的归属清单。\n2. 核对独有条件保留、正文预算及跨片引用，按先保存并回读、修正入链、再删除被替代片的顺序条件提交。\n3. 检查最终项目与用户快照、审计和索引，独立只读审查重组内容，修复确认的问题后展示最终效果。",
+    "result": "- T1: 实际有效片19→8，153项→87项，9270词→6042词；正文408–987词，全部带日期扁平列表；索引published且无pending。见evidence/self-check.json及实际entries。\n- T2: 153个旧case均映射至新case或元数据归档；原文/sources保留基线及本次审计before；用户级文件hash全相等，所有新片关联目标有效。来源和case日期已逐项自查；语义保留另交独立审查。\n- T3: 8个新文件及index已实际生成；30次committed事务逐项核对，峰值20片，旧19片均为墓碑且可追溯；最终主题、词数及正文示例由实际文件交付，不是仅提案。\n- Review gate: Passed — fresh只读Reviewer ddb3e1e0 完整对照19片基线与8片现文，未发现问题，反馈已登记round-01；主Agent补验63文件冻结快照和用户全部hash均无漂移。",
+    "verification": "- Passed: 终态前check-evidence验证冻结快照及报告；重读8片hash/日期结构、索引published/count8/pending=false/missingReferences0及用户全部hash，全部一致。每片408–987词，原文审计及逐case映射可追溯；未运行测试或真实后续模型维护。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

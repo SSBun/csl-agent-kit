@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "live-workflow-panel",
   "title": "正式任务面板采用 Workflow 预览设计",
   "version": 22,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入正式数据与面板"
+      "description": "接入正式数据与面板",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证活动、完成和历史浏览"
+      "description": "验证活动、完成和历史浏览",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:53:47.344Z",
@@ -57,14 +63,19 @@
       "kind": "review",
       "text": "已核对正式入口、真实数据、滚动区域、刷新与 O/o 键往返；独立审查无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:03:13.050Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v21: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
   "summary": "Pi 正式任务详情默认显示 Workflow。Enter 展开，O 跳提案。未运行单元测试或真实 Pi 客户端。",
   "review": {
-    "grade": "R2",
     "reason": "实时刷新、导航和交互状态。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",

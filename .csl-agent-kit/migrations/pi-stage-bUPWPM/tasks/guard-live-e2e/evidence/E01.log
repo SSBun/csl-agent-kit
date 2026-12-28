@@ -1,0 +1,12 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-mk64nf32 E01 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264433.146 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264433.206 call_2 created tool {"missionId":"1d78d115eb44b0bd50eb","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264433.444 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264433.45 ESC running
+1264434.559 blocked {'code': 'planning_interrupted', 'message': 'Execution interrupted', 'recovery': 'Resume to prepare the same run without replaying work.', 'at': 1798444181249, 'taskId': 'mission-1d78d115eb44b0bd50eb-1', 'runId': 1, 'attemptId': '8b878e8c0899238852f0'}
+1264434.559 PASS interrupt E01
+"noProgressLimit\":3,\"mode\":\"loop\",\"cadence\":\"delay\",\"runLimit\":2},\"createdAt\":1798444180934,\"status\":\"pending\",\"nextAt\":1798444180934,\"startedRuns\":0,\"completedRuns\":0,\"cancelledRuns\":0,\"missedRuns\":0,\"attemptCount\":0,\"noProgressCount\":0,\"dispatchFailureCount\":0,\"executionFailureCount\":0,\"eventCount\":1,\"evaluation\":{\"count\":0,\"gaps\":[]}}"}]]
+["agent_settled",null,false,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,true,null,null]
+

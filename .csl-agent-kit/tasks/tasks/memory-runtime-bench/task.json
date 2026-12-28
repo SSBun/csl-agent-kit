@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-runtime-bench",
   "title": "第23轮：Mac 三种向量推理后端对照",
   "version": 15,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "prep",
-      "description": "准备隔离环境并冻结方案"
+      "description": "准备隔离环境并冻结方案",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "bench",
-      "description": "采集同题测量"
+      "description": "采集同题测量",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "report",
-      "description": "复算并记录结果"
+      "description": "复算并记录结果",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:19:51.027Z",
@@ -77,9 +86,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "四套推理栈、精度诊断、重复测量及失败边界",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
@@ -1145,6 +1153,12 @@
       "kind": "review",
       "text": "逐项复核静态报告，16次独立进程原向量点积重算排名和计时完全一致。体积为本机du估算，非干净安装。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:40:05.049Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v14: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

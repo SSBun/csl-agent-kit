@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "remove-super-agent-interface-folder",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove Super Agent Interface Folder",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Confirm the folder contents and search for runtime, packaging, and documentation references."
+    },
+    {
+      "id": "s2",
+      "description": "Remove `skills/super-agent/agents/` without changing the skill workflow or bundled AGENTS source."
+    },
+    {
+      "id": "s3",
+      "description": "Run package tests, diff checks, and the required `skill-quality` audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-super-agent-interface-folder.md",
+    "sha256": "3c532e50ab76299040e8ab6ce73f727b1bb4a308149272f46800a7ff6e8bf887",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Confirm the folder contents and search for runtime, packaging, and documentation references.\n- [x] Remove `skills/super-agent/agents/` without changing the skill workflow or bundled AGENTS source.\n- [x] Run package tests, diff checks, and the required `skill-quality` audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

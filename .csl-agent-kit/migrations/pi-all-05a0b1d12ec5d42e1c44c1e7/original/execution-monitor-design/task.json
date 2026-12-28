@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "execution-monitor-design",
+  "title": "任务执行监控面板交互设计",
+  "version": 12,
+  "updatedAt": "2026-12-16T08:32:35.446Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:27:40.536Z",
+  "scope": "仅方案和单文件 HTML 演示",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "固定信息与动态计划、监控和验收演示，详细落地方案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "核对当前模型，制作交互方案"
+    },
+    {
+      "id": "check",
+      "description": "验证单文件与场景"
+    }
+  ],
+  "startedAt": "2026-12-16T08:27:40.581Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:27:40.651Z",
+      "result": "单文件原型含固定区、11 个回放节点、4 个视图与实施方案。",
+      "finishedAt": "2026-12-16T08:30:58.874Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:30:58.961Z",
+      "result": "Chromium 浏览器核对 11 个回放状态、4 个视图、固定头部、实施方案对话框及 390px 宽度。",
+      "finishedAt": "2026-12-16T08:32:34.916Z"
+    }
+  },
+  "results": {
+    "t1": "单文件离线演示，浏览器观察到步骤 4→5，证据 0→2，顶部位置不变，390px 视口与文档宽度一致。内含六部分实施方案。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "prototype",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/execution-monitor-design/monitor.html",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "仅交付 HTML 设计稿。回放使用模拟事件，未修改 Pi 运行时。",
+  "review": {
+    "grade": "R1",
+    "reason": "独立只读设计示例，交付边界明确；只作用于单页模拟数据，不接入运行时、文件写入或外部服务，关闭页面可恢复。浏览器已检查主要交互和响应式布局。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/execution-monitor-design/monitor.html",
+        "sha256": "471be4396acaa0371faad4873990b2208111953965162451792b0f244aa2a9ee",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "caea6d70afd38bf777cd7b50a9ad97cf8a7277ec7079614a70f96493983b7e7b",
+    "snapshot": "snapshot:execution-monitor-design:caea6d70afd38bf777cd7b50a9ad97cf8a7277ec7079614a70f96493983b7e7b"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "交付目录仅一个 HTML，已核对固定区、回放、验收证据和方案；未执行项目测试。",
+    "at": "2026-12-16T08:32:35.338Z"
+  },
+  "completedAt": "2026-12-16T08:32:35.446Z"
+}

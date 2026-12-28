@@ -1,0 +1,24 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-eq5km5p0 G02 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1267689.761 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1267689.858 call_2 created tool {"missionId":"986cbc605fa757dac90c","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1267690.201 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1267690.714 call_4 registered tool {"schema":"task/v3","id":"mission-986cbc605fa757dac90c-1","title":"Concurrent #1","version":2,"updatedAt"
+1267691.034 committed before response
+1267691.205 ESC running
+1267692.499 post Esc state blocked {}
+1267694.613 call_5 recover user [{'type': 'text', 'text': 'request resume'}]
+1267694.656 call_6 recover tool Mission transition denied
+1267694.671 resume ['guard_manage', None, True] [{'type': 'text', 'text': 'Mission transition denied'}]
+1267694.816 call_7 recover user [{'type': 'text', 'text': 'request stop'}]
+1267694.882 call_8 recover tool {"missionId":"986cbc605fa757dac90c","revision":2,"config":{"name":"Concurrent","instructions":"Inspect lo
+1267694.9 stop ['guard_manage', None, False] [{'type': 'text', 'text': '{"missionId":"986cbc605fa757dac90c","revision":2,"config":{"name":"Concur
+1267695.052 call_9 recover user [{'type': 'text', 'text': 'request create'}]
+1267695.089 call_10 recover tool An active mission already exists. Stop it in chat or use another session.
+1267695.104 create ['guard_manage', None, True] [{'type': 'text', 'text': 'An active mission already exists. Stop it in chat or use another session.
+1267695.245 call_11 recover user [{'type': 'text', 'text': 'request reconcile'}]
+1267695.373 call_12 recover tool {"missionId":"986cbc605fa757dac90c","revision":3,"config":{"name":"Concurrent","instructions":"Inspect lo
+1267695.39 reconcile ['guard_manage', None, False] [{'type': 'text', 'text': '{"missionId":"986cbc605fa757dac90c","revision":3,"config":{"name":"Concur
+1267695.39 PASS G02 stop and reconcile
+8447437539,\"startedRuns\":1,\"completedRuns\":0,\"cancelledRuns\":0,\"missedRuns\":0,\"attemptCount\":1,\"noProgressCount\":0,\"dispatchFailureCount\":0,\"executionFailureCount\":0,\"eventCount\":8,\"evaluation\":{\"count\":0,\"gaps\":[]},\"run\":{\"runId\":1,\"taskId\":\"mission-986cbc605fa757dac90c-1\",\"instructions\":\"Inspect local records\",\"due\":1798447437539,\"progress\":{}},\"stopRequested\":true,\"reason\":\"Stopped after reconciliation\"}"}]]
+["agent_settled",null,false,null,null]
+

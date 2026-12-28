@@ -1,0 +1,184 @@
+{
+  "checkedAt": "2026-12-09T09:12:40.461Z",
+  "node": "v22.22.3",
+  "observations": [
+    {
+      "name": "项目初始化与不同 ID",
+      "passed": true
+    },
+    {
+      "name": "重复初始化保留身份",
+      "passed": true
+    },
+    {
+      "name": "保存正文",
+      "passed": true
+    },
+    {
+      "name": "幂等重放",
+      "passed": true
+    },
+    {
+      "name": "不同键的精确去重",
+      "passed": true
+    },
+    {
+      "name": "幂等键冲突",
+      "passed": true
+    },
+    {
+      "name": "中文检索",
+      "passed": true
+    },
+    {
+      "name": "英文检索",
+      "passed": true
+    },
+    {
+      "name": "项目检索隔离",
+      "passed": true
+    },
+    {
+      "name": "按 ID 读取隔离",
+      "passed": true
+    },
+    {
+      "name": "显式项目 ID",
+      "passed": true
+    },
+    {
+      "name": "默认合并用户级记忆",
+      "passed": true
+    },
+    {
+      "name": "排除用户级记忆",
+      "passed": true
+    },
+    {
+      "name": "候选不参与检索",
+      "passed": true
+    },
+    {
+      "name": "修订与版本递增",
+      "passed": true
+    },
+    {
+      "name": "修订幂等重放",
+      "passed": true
+    },
+    {
+      "name": "旧版本拒绝写入",
+      "passed": true
+    },
+    {
+      "name": "全文索引同步更新",
+      "passed": true
+    },
+    {
+      "name": "历史分页",
+      "passed": true
+    },
+    {
+      "name": "读取指定历史",
+      "passed": true
+    },
+    {
+      "name": "记录反馈",
+      "passed": true
+    },
+    {
+      "name": "删除预览不修改记忆",
+      "passed": true
+    },
+    {
+      "name": "撤回成功",
+      "passed": true
+    },
+    {
+      "name": "撤回后排除检索但可追溯",
+      "passed": true
+    },
+    {
+      "name": "永久删除及幂等重试",
+      "passed": true
+    },
+    {
+      "name": "删除后不可读取",
+      "passed": true
+    },
+    {
+      "name": "删除清理修订反馈和旧响应正文",
+      "passed": true,
+      "detail": {
+        "revisions": 0,
+        "feedback": 0,
+        "old_responses": 0
+      }
+    },
+    {
+      "name": "删除后旧写入重试不会复活记忆",
+      "passed": true
+    },
+    {
+      "name": "四进程同键写入",
+      "passed": true
+    },
+    {
+      "name": "并发修订只有一个提交",
+      "passed": true
+    },
+    {
+      "name": "并发初始化保持一个身份",
+      "passed": true
+    },
+    {
+      "name": "项目移动保留记忆",
+      "passed": true
+    },
+    {
+      "name": "相同身份目录共享记忆",
+      "passed": true
+    },
+    {
+      "name": "SQL 和 shell 特殊字符安全保存",
+      "passed": true
+    },
+    {
+      "name": "正文预算裁剪",
+      "passed": true
+    },
+    {
+      "name": "原始 FTS 运算符不执行",
+      "passed": true
+    },
+    {
+      "name": "单汉字查询明确拒绝",
+      "passed": true
+    },
+    {
+      "name": "错误输入明确拒绝",
+      "passed": true
+    },
+    {
+      "name": "无项目不扩大范围",
+      "passed": true
+    },
+    {
+      "name": "用户级无需项目文件",
+      "passed": true
+    },
+    {
+      "name": "项目查找不越过 Git 边界",
+      "passed": true
+    },
+    {
+      "name": "数据库及 FTS 索引一致性",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "新数据库权限",
+      "passed": true
+    }
+  ]
+}

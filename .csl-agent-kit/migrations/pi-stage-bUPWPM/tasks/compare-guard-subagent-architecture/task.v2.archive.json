@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "compare-guard-subagent-architecture",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "比较 Guard 与 Pi 子 Agent 的执行架构",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于当前源码说明Guard与pi-subagents的共性、会话/执行/通信/生命周期差异，以及Guard是否可视为专用子Agent；不修改实现。"
+    }
+  ],
+  "scope": "只读比较当前工作区 Guard 与本机 pi-subagents 0.89.1；不部署或修改 Guard，不启动子 Agent，不更改前一份 HTML。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compare-guard-subagent-architecture.md",
+    "sha256": "fa3bcd54e693d05e4344d67890eaa05ba9983b64f643941f14ccf21d5a8c6da3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-13 00:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对启动、SDK会话、目标评估、触发与调度、通信、身份绑定和结束清理，输出比较结论；验证范围为静态源码，不执行测试或运行实例。",
+    "result": "- T1: 已核对Guard与pi-subagents当前入口；Guard可视为专用监督Agent服务，独立daemon的交互会话加completeSimple目标评估、主会话Core调度/投递门控；与普通子任务在职责方向、存续、通信、身份及清理边界不同。结论基于源码，未运行实例。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已沿GuardCore→evaluate_goal RPC→completeSimple→Core revision与阶段复核→投递链路追踪，并核对daemon创建SDK会话与stop清理；对照子Agent创建与dispose，未执行测试或实际部署。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-042",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "诊断重复 Hook 执行",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认当前客户端实际加载的 CSL plugin/hook 来源及重复注册路径。"
+    },
+    {
+      "id": "s2",
+      "description": "对照两个 hook manifests、安装 symlink 和客户端配置复现重复数量。"
+    },
+    {
+      "id": "s3",
+      "description": "给出根因与最小修复；未经确认不删除用户安装配置。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-042.md",
+    "sha256": "78ad8e20ee92a57273927c25d98a348121f57a598f6238019873bc82cd2e774a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认当前客户端实际加载的 CSL plugin/hook 来源及重复注册路径。\n- [x] 对照两个 hook manifests、安装 symlink 和客户端配置复现重复数量。\n- [x] 给出根因与最小修复；未经确认不删除用户安装配置。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

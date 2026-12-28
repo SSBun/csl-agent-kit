@@ -539,9 +539,11 @@ test("inner CSL Agent Kit contract injects on supported session starts", { concu
       assert.doesNotMatch(prompt.content, /## Task Workflow Adoption/);
       assert.match(prompt.content, /Use Task workflows automatically for every eligible request/);
       assert.match(prompt.content, /users should not need to know Skill names or internal lifecycle mechanics/);
-      assert.match(prompt.content, /Use Task Target to let the user recheck implementation goals before substantive work; exploration-only work proceeds without a generic Target confirmation/);
+      assert.match(prompt.content, /Use Task Target to let the user recheck implementation goals before registration or substantive work; exploration-only work proceeds without a generic Target confirmation/);
       assert.match(prompt.content, /## Unified Task workflow/);
       assert.match(prompt.content, /Use the `task` Skill for each concrete outcome/);
+      assert.match(prompt.content, /Align in conversation before creating a Task/);
+      assert.match(prompt.content, /explicit tracking on every local node/);
       assert.match(prompt.content, /Keep planning-only requests read-only/);
       assert.match(prompt.content, /Model independently acceptable work as ordinary child tasks/);
       assert.match(prompt.content, /Complete simple, bounded work directly/);
@@ -620,7 +622,7 @@ test("inner hooks default enabled and persist user disable/enable state", { conc
   const io = { log: (line) => output.push(line), error: (line) => errors.push(line) };
 
   try {
-    assert.equal(agentHooks.runCli(["show", "inner:agent-rules", "--host", "pi", "--json"], io), 0);
+    assert.equal(agentHooks.runCli(["show", "inner:agent-rules", "--json"], io), 0);
     let status = JSON.parse(output.pop());
     assert.equal(status.default, "enabled");
     assert.equal(status.override, "none");
@@ -635,7 +637,7 @@ test("inner hooks default enabled and persist user disable/enable state", { conc
     });
     assert.equal(fs.statSync(configFile).mode & 0o777, 0o600);
 
-    assert.equal(agentHooks.runCli(["list", "--scope", "inner", "--host", "pi", "--json"], io), 0);
+    assert.equal(agentHooks.runCli(["list", "--scope", "inner", "--json"], io), 0);
     const inner = JSON.parse(output.pop());
     status = inner.find((item) => item.id === "inner:agent-rules");
     assert.equal(status.override, "disabled");
@@ -676,7 +678,7 @@ test("inner hooks default enabled and persist user disable/enable state", { conc
     assert.ok(invalid.diagnostics.includes("inner:config-invalid"));
     assert.equal(invalid.prompts.some((item) => item.id === "inner:agent-rules"), false);
 
-    assert.equal(agentHooks.runCli(["show", "inner:agent-rules", "--host", "pi", "--json"], io), 1);
+    assert.equal(agentHooks.runCli(["show", "inner:agent-rules", "--json"], io), 1);
     status = JSON.parse(output.pop());
     assert.equal(status.override, "invalid");
     assert.equal(status.configured, "unavailable");

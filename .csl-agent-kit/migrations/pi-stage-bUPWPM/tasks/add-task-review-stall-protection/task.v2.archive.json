@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "add-task-review-stall-protection",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "添加 Task Review 停滞保护",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Mandatory task-review 循环能识别同一确认问题或阻塞性证据缺口连续两轮没有实质进展。"
+    },
+    {
+      "id": "t2",
+      "description": "达到停滞条件时 Task 进入 Blocked，记录具体原因与可观察解除条件并请求用户决策，不能自动 Passed 或继续无限复审。"
+    },
+    {
+      "id": "t3",
+      "description": "问题解决、有效重分类、新证据或实质交付物变化会打破无进展序列；总审查轮数仍无硬上限。"
+    },
+    {
+      "id": "t4",
+      "description": "Core、task/task-review/Queue 工作流、宿主契约、Context 与聚焦覆盖对停滞语义保持一致，历史任务无需迁移。"
+    }
+  ],
+  "scope": "- 包含：为 mandatory `task-review` 增加稳定 finding ID、按 finding 计算的连续无进展计数、当前 Review ledger，以及达到阈值后的 `Blocked`／用户决策路径。\n- 不包含：总审查轮数上限、新状态、自动 `Passed`、修改 adversarial-review 自身的停滞算法，或迁移历史任务记录。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-task-review-stall-protection.md",
+    "sha256": "bc566894aae5e9509390f769dd3ee43419624a624f93c8ef9e4058dd6801ad28",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-03 15:12)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 定义 owning-task Review ledger、稳定 finding ID、实质进展判定及逐 finding streak 规则。\n2. 同步 `task`、`task-review`、Queue 与宿主注入契约，明确停滞后的 Block 和恢复路径。\n3. 增加确定性 stall fixtures、契约断言及 Core Block 生命周期覆盖。\n4. 运行语法、fixture、Context、Skill Quality 与差异检查，并让本任务通过 mandatory review 循环。",
+    "result": "- T3: Fixture 与 contracts 证明 resolved 移除，证据化 artifact 进展、有效重分类或新 actionable evidence 重置为 0；文本 churn/重复检查不重置且总 pass 无硬上限。\n- T1: task-review-ledger/v1 以稳定 TR-n 和逐 finding streak 跟踪；10 个 scalar cases 与 3 个 simultaneous-ledger cases 证明初见 0、两次无进展到 2，新增/重置/解决互不影响其他 finding。\n- T2: no-progress=2 时 Core 在同状态 resume、返回 In Progress、terminal review 与 completion 边界均 fail closed；Block 保留 ledger，满足 Unblock 并重置后才可 resume。\n- T4: Core、task/task-review/Queue、宿主契约、CTX-task-workflows、v1 schema、contract/stall fixtures 和聚焦断言已同步；pass 1 的 TR-1～TR-4 全部修复，fresh pass 2 全部 resolved 且无新 finding 或阻塞证据缺口。\n- Review gate: Passed — Independent mandatory task-review pass 2 resolved TR-1 through TR-4 and found no new Critical Finding, Concern, or Target-blocking evidence gap.",
+    "verification": "- Passed: Post-review probes passed 10 scalar and 3 multi-finding stall cases, same-state resume rejection, active-ledger terminal blocking, v1 malformed fail-closed and historical free-form compatibility; JS syntax, JSON, Context, git diff and four Skill Quality gates passed with context-budget warnings only. Unit/project tests were not run.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

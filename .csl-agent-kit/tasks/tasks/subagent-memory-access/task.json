@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-memory-access",
   "title": "Full Agent 按需读取当前项目记忆",
   "version": 17,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "wire",
-      "description": "接入项目记忆读取"
+      "description": "接入项目记忆读取",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证范围、版本和角色隔离"
+      "description": "验证范围、版本和角色隔离",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:59:24.908Z",
@@ -64,6 +70,12 @@
       "kind": "review",
       "text": "TR-1 与 TR-2 已复核解决，关系来源和变更拒绝已验证。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T10:07:38.772Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -81,9 +93,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "复审版本和来源",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

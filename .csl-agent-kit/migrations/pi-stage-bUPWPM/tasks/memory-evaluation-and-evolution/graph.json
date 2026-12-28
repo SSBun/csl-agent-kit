@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "memory-eval-baseline"
+    },
+    {
+      "id": "n2",
+      "taskId": "memory-measured-improvements"
+    },
+    {
+      "id": "n3",
+      "taskId": "memory-backend-apis"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    }
+  ]
+}

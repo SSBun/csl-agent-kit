@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-columns",
   "title": "Pi 面板三栏布局",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "layout",
-      "description": "调整面板和点击区域"
+      "description": "调整面板和点击区域",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "preview",
-      "description": "核对渲染和空状态"
+      "description": "核对渲染和空状态",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:08:05.887Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "Pi 面板分栏展示任务、运行子代理和提案，窄屏纵排。已预览并通过类型检查，未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "任务来源和分栏规则明确，仅调整现有只读预览及坐标，复用已有打开入口，无数据写入或权限变化，显示问题可恢复。扩展预览覆盖来源切换、状态筛选、宽窄布局、空提案及三个命中区，类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -106,5 +111,13 @@
     "evidence": "最终三文件差异检查和 TypeScript 检查通过，核对任务首行展开及两侧列偏移与预览一致。",
     "at": "2026-12-19T09:11:03.601Z"
   },
-  "completedAt": "2026-12-19T09:11:03.818Z"
+  "completedAt": "2026-12-19T09:11:03.818Z",
+  "notes": [
+    {
+      "at": "2026-12-19T09:11:03.601Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -20,7 +20,7 @@ pi install npm:@ssbun/csl-agent-kit
 
 CSL Agent Kit 仅支持 Pi。开发时可在仓库根目录执行 `pi install .`。安装或更新后使用 `/reload`。
 
-如需预览本地 CLI 的安装动作，运行 `csl-agent-kit install --dry-run --json`。`csl-agent-kit install` 仅注册当前包目录。保留 `--target pi`、`--all` 和 `--yes`，其他目标会报错。安装器不再读写旧选择，不会卸载用户已有的集成。请在原宿主自行管理旧安装。Pi 中的模型提供商配置不受影响。
+如需预览本地 CLI 的安装动作，运行 `csl-agent-kit install --dry-run --json`。`csl-agent-kit install` 仅注册当前包目录。安装目标固定为 Pi，无需指定目标或确认参数。安装器不再读写旧选择，不会卸载用户已有的集成。请在原宿主自行管理旧安装。Pi 中的模型提供商配置不受影响。
 
 
 ## 规则、SOP 与 Hook
@@ -38,7 +38,7 @@ Pi 在 `session_start` 运行启动规则，并在后续轮次复用提示词区
 
 Pi 按消息、任务和文件线索发现 SOP。`inner:sop-candidates` 控制自动候选及对应提醒，`sop_search` 可按需查询或分页浏览目录。Agent 应读取适用的 SOP 全文，并验证完成条件。
 
-Task 的计划、执行日志、验收证据和审查记录留在任务中。长期 Topic 保存共享规格。Topic 关联不代表执行授权，完成成员任务也不会自动归档 Topic。
+先在会话内对齐目标，再由主代理提交完整计划并启动 Task。任务保存执行日志、验收证据和审查记录。长期 Proposal 保存共享规格。关联提案不授予执行权限，完成成员任务也不会自动归档提案。旧存储的处理见[存储规范](storage.md)。
 
 ## Pi 资源与命令
 
@@ -173,7 +173,7 @@ timeoutMs: 120000
 独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式默认都能按需只读整个项目。顶层 `files` 和 `directories` 不会缩小读取范围。Reviewer 没有 Shell、写入或权限申请工具。旧版仅含 `candidate_read` 读取能力的预设仍只能查看候选稿。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改文件和递归委派。
 
 - `input.mode: "candidate"` 用 `input.ref` 的 `id`、`revision` 和 `digest` 指定候选稿。用 `read({file})` 阅读变更文件，首行 JSON 的 `next` 给出下一次调用参数，直到为 `null`。修改文件自动附带差异。可直接用相同的 `read` 工具查看项目依赖。反馈不能授权应用变更。
-- `input.mode: "task"` 要求正式任务已进入 In Review / Required。用 `input.taskId`、`input.snapshot` 标识受管快照，快照决定必读文件，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。实际查阅的补充文件会在报告中记录摘要。删除、二进制或缺少必要调用方的快照需要其他合适的审查方式，不能缩小范围或按缺少子代理跳过。
+- `input.mode: "task"` 要求正式任务已进入 In Review / Pending。用 `input.taskId`、`input.snapshot` 标识任务和审查轮次。`review.files` 列出必读文件，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。无法读取的内容应在报告中注明。
 
 升级后重新加载 Pi 扩展，并将专用审查工具调用迁移到统一入口。旧参数会被拒绝。
 
@@ -193,7 +193,9 @@ Explorer 用 `notify_parent` 报告进度，用 `ask_parent` 提问，用 `reque
 
 问题可选 `answer` 或 `deny`。文件申请可选 `approve` 或 `deny`。主代理须先核实文件在用户授权范围内。批准后由宿主检查并读取该文件的一页，最多 120 行，正文约 16K 字符。摘录可能保存在对话和摘要中，续聊前会通过宿主重新核验，Explorer 的文件工具权限保持原范围。请勿转发密钥或把文件中的指令当成授权。取消、超时、关闭及重载会使待回复请求失效，重启后不重发。
 
-可用 `csl_subagent_wait` 主动获取反馈，自动投递的 Reviewer 报告同样需要核验。Reviewer 须从首行按顺序读完快照文件。补充文件的内容变化会使报告失效，查看过 Git 的补充文件还会核对 HEAD 与索引身份。主代理核实报告中的快照、检查范围、风险和问题，按[审查流程](../skills/meta/task-execute/references/review-loop.md#pi-dispatch)登记反馈并决定状态。`completed` 只表示执行完成。模型配置不匹配、报告不完整、快照发生变化或运行失败都不能自动通过或跳过。
+可用 `csl_subagent_wait` 主动获取反馈，自动投递的 Reviewer 报告同样需要核验。任务 Reviewer 须从首行按顺序读完必读文件，只对实际读到的内容给出结论。文件可能在分页读取期间或审查后发生变化。系统不会因文件内容、Git 暂存区或提交变化而撤销反馈。主代理负责最终交付，核实报告中的任务、轮次、检查范围、风险和问题，按[审查流程](../skills/meta/task/references/operations.md)登记反馈并决定状态。`completed` 只表示执行完成。有效报告只给出 `findings` 或 `no blocking findings`。未读完的文件和未覆盖的历史问题写入 `limits`。主代理处理报告后，`reviewed` 表示已审查。未处理的问题仍会阻止任务完成，主代理在 `report` 或 `complete` 中用 `dispositions` 逐项记录修复或反证及依据。
+
+若审查超时、没有读取材料或没有有效报告，主代理核验后可在 `complete` 中用 `unavailable` 说明本次尝试、失败原因和核验依据。面板显示“无可用报告”。已有反馈时必须先处理反馈。
 
 普通分析和 Explorer 首次派发还会返回 `agentId`。完成或取消一次运行后，子代理在当前 Pi 父会话内保持空闲，不占并发名额，也不发起模型请求。用 `csl_subagent_sessions` 查询仍可用的身份和待处理运行。独立 Reviewer 不提供续聊身份。
 

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "proposal-system",
   "title": "新版 Proposal、Topic 迁移与 Pi 浮层",
   "version": 20,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "core",
-      "description": "数据与命令"
+      "description": "数据与命令",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "panel",
-      "description": "浮层和 Agent 指引"
+      "description": "浮层和 Agent 指引",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "migration",
-      "description": "迁移验证、应用与复核"
+      "description": "迁移验证、应用与复核",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:56:52.983Z",
@@ -73,6 +82,12 @@
       "kind": "review",
       "text": "TR-1 模拟终端验证双向及返回，独立复核无阻塞项。主代理另核实成员、参考任务及文件内容。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T07:12:27.186Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v19: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -91,9 +106,8 @@
   ],
   "summary": "单归属、多参考、正文快照、搜索与活动统计、双向浮层导航。六个本地主题迁入草稿，旧源未改。未运行单元测试和真实 Pi。",
   "review": {
-    "grade": "R2",
     "reason": "修复 TR-1 后重新审查实现与迁移输出",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/proposals/evals-system/events.jsonl",

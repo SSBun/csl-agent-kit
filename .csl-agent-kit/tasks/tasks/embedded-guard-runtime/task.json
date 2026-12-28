@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "embedded-guard-runtime",
   "title": "Guard 进程内运行时与主会话集成",
   "version": 30,
@@ -25,15 +25,24 @@
   "steps": [
     {
       "id": "core",
-      "description": "实现进程内状态机与恢复策略"
+      "description": "实现进程内状态机与恢复策略",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "host",
-      "description": "接入 Pi、面板及管理说明"
+      "description": "接入 Pi、面板及管理说明",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "宿主验证与兼容性核对"
+      "description": "宿主验证与兼容性核对",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-24T02:48:37.481Z",
@@ -73,6 +82,12 @@
       "kind": "review",
       "text": "核对递归校验和宿主日志，TR-1 已修复，复审无阻断项。真实交互终端及取消边界尚未全面运行验证。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-24T03:16:01.700Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v29: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -177,7 +192,7 @@
   "summary": "Guard 在主 Pi 会话内执行和验收，保留旧计划。独立任务证据递归校验，未验真实交互终端和旧版迁移。",
   "review": {
     "reason": "主会话授权及恢复复核",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/final.log",

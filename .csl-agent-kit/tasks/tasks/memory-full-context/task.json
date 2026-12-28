@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-full-context",
   "title": "长回应全文优先记忆处理",
   "version": 29,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "核对模型与存储路径"
+      "description": "核对模型与存储路径",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "change",
-      "description": "改动并验证采集和提取"
+      "description": "改动并验证采集和提取",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T07:50:04.894Z",
@@ -63,6 +69,12 @@
       "kind": "review",
       "text": "核对 context.js 15-17 已支持调高预算，33、42 行标记全部跨窗候选。无阻断发现；语义正确率未实测。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:29:38.364Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v28: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -171,7 +183,7 @@
   "summary": "TR-1已处理，32K 为可配置的成本初值。全量入队、按预算整轮优先、超长连续分段与来源复核。未实测模型。",
   "review": {
     "reason": "核对可配置预算及跨窗口安全",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/formation/agent.js",

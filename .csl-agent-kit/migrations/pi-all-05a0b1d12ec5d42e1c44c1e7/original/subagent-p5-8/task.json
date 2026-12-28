@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-8",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.8  实体隔离",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "获用户明确许可后才可创建 Worktree。验证未提交文件的选择性带入、命令授权与环境隔离，禁止默认复制敏感材料。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-8.md",
+    "sha256": "324f7530091dbab422e202beb48dc7eaac1e3ebd1ea7bb0a16159b56b27370b8",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 12:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-8/reviews/round-01.md",
+        "hash": "8828bbbec40174ca5b5365921bef994bf3236942a75bcc2645261a3545df7738",
+        "snapshot": "artifacts/subagent-p5-8/evidence/2c9bf7805854d568c153e8d90d090e4d63b8d32bc7fb12986c9699641ef7adf7.json",
+        "digest": "2c9bf7805854d568c153e8d90d090e4d63b8d32bc7fb12986c9699641ef7adf7",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "交互确认后才允许创建无检出实体目录，命令单独确认，测试替换 Git 执行器。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 63eeb78b-e0d8-4ec3-aa1e-172a0bc2796f 已核对，无阻断项。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

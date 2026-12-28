@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "csl-agent-kit-local-data-directory-rename",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CSL Agent Kit Local Data Directory Rename",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update active docs and skill instructions from `~/.ssbun-skills/` to `~/.csl-agent-kit/`."
+    },
+    {
+      "id": "s2",
+      "description": "Update SOP and tips scripts to read/write the new local data directory, with safe legacy environment-variable fallback where useful."
+    },
+    {
+      "id": "s3",
+      "description": "Update hooks/status messages and release routing references to the new directory name."
+    },
+    {
+      "id": "s4",
+      "description": "Safely migrate existing local user data from `~/.ssbun-skills/` to `~/.csl-agent-kit/` without overwriting files."
+    },
+    {
+      "id": "s5",
+      "description": "Run syntax, JSON, grep, and smoke-test verification; record review evidence."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/csl-agent-kit-local-data-directory-rename.md",
+    "sha256": "1b6c27759f590ba1ce8d3d5e37cf656ad471a87f4088cff5a62a5fc69ee4f21a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update active docs and skill instructions from `~/.ssbun-skills/` to `~/.csl-agent-kit/`.\n- [x] Update SOP and tips scripts to read/write the new local data directory, with safe legacy environment-variable fallback where useful.\n- [x] Update hooks/status messages and release routing references to the new directory name.\n- [x] Safely migrate existing local user data from `~/.ssbun-skills/` to `~/.csl-agent-kit/` without overwriting files.\n- [x] Run syntax, JSON, grep, and smoke-test verification; record review evidence.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

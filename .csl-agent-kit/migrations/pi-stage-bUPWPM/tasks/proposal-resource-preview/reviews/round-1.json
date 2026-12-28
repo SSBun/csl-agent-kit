@@ -1,0 +1,111 @@
+{
+  "taskId": "proposal-resource-preview",
+  "snapshot": "snapshot:proposal-resource-preview:b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730",
+  "files": [
+    "pi/lib/current-plan.ts",
+    "pi/lib/proposal-resource.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-detail.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "risks": [],
+    "previous": [],
+    "evidence": [
+      {
+        "requirement": "Select individual resources on Proposal Resources.",
+        "location": "pi/lib/current-plan.ts:129; pi/lib/task-browser.ts:210",
+        "observed": "Proposal context resources become ResourceAction objects and a Resources section. Rendering assigns each wrapped resource row its resource index and highlights the selected index. Mouse clicks select that index; Up/Down and Ctrl+P/N clamp selection to available resources and reveal the selected row. Empty resources render 'No resources' without enabling resource actions."
+      },
+      {
+        "requirement": "Preview the selected local Markdown resource inside the overlay.",
+        "location": "pi/lib/task-browser.ts:53; pi/lib/task-browser.ts:244; pi/lib/proposal-resource.ts:20",
+        "observed": "Enter or double-click invokes the selected resource's preview, saves the section, scroll offset and selected index, and displays the returned body through the overlay's Markdown renderer. Markdown extensions retain Markdown formatting. Reads are capped at 256 KiB with a truncation notice; binary and empty files have explicit results. Esc and the clickable Back control restore the prior resource selection and scroll position."
+      },
+      {
+        "requirement": "Open the selected resource through the default application from the list or preview.",
+        "location": "pi/lib/task-browser.ts:50; pi/lib/task-browser.ts:72; pi/lib/proposal-resource.ts:58",
+        "observed": "O and the clickable Open control invoke the selected ResourceAction. During preview, selection resolves back to the original resource rather than the synthetic preview section. Opening uses execFile with an argument array and the platform opener: /usr/bin/open, explorer.exe or xdg-open. Local files are resolved and checked again at action time."
+      },
+      {
+        "requirement": "Handle inaccessible resources and failed opening without losing navigation or retry capability.",
+        "location": "pi/lib/task-browser.ts:53; pi/lib/task-browser.ts:72; pi/lib/proposal-resource.ts:12",
+        "observed": "Missing files, directories, paths outside the real workspace and unsupported URLs throw before preview or opening. Preview failure leaves the original resource section intact and displays a notice. Opening rejection displays a failure notice when the resource remains selected. Subsequent input clears the notice, and actions can be retried. Preview file descriptors close in a finally block. Executable file types and executable local files on Unix are rejected before invoking the opener."
+      },
+      {
+        "requirement": "Preserve supported resource formats and resolve stored resource references.",
+        "location": "bin/tasks/model.js:112; bin/tasks/proposals.js:44; bin/tasks/proposal-migration.js:23; pi/lib/proposal-resource.ts:33",
+        "observed": "The store permits legacy string resources for proposals without bodyHash and structured resources for newer proposals. ResourceAction accepts both formats. Proposal revisions normalize legacy strings into file or URL objects, while migration produces workspace-relative file paths. Artifact resources resolve the current task deliverable through store show; proposal resources obtain the stored proposal body. Store initialization and resource path resolution both use the supplied workspace, so the inspected paths share the same base."
+      },
+      {
+        "requirement": "Reach the resource interaction through the actual proposal browser entry points.",
+        "location": "pi/extensions/csl-task-overlay.ts:29; pi/extensions/csl-task-overlay.ts:127; pi/lib/task-browser.ts:425",
+        "observed": "The TUI /proposals and /tasks proposals commands build pages using ctx.cwd and invoke browseTasks on the Proposals tab. Opening a proposal obtains its current sections, including Resources. browseTasks runs as a custom overlay and disposes its timers on exit. All four files in review.files were read from their beginning through EOF."
+      }
+    ],
+    "authorEvidence": "None supplied. The review packet identifies snapshot:proposal-resource-preview:b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730 and states that the host verifies file hashes and snapshot identity automatically. No author test results or self-check observations were available.",
+    "limits": "One read-only static review pass of the four assessed files, with supporting inspection of the overlay entry points, task-store bridge and relevant bin/tasks producers and consumers. Findings: none. No tests or application launches were performed, as instructed. Platform opener behavior and interactive rendering were traced in code but were not exercised. Snapshot identity verification is delegated to the host; hashes were not recomputed."
+  },
+  "runId": "a1af2881-0603-4fdb-8ecb-5bfb80ded7fe",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "d93aa2ef0f1b34c4ec171d303770ac145258f46361f08180b323f2f0fb96c530"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "50241dccea0c53c34dd1be3ac1feb76a21a94a930b3fd85dbff13d93617567ca"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "4a80c0c205380f363557db4676ede6eabaa863b43313852324c36516aa4abb92"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "b728a1971c50666a7add5494740c4cca6cdc66ee32b2620d160c00be78003e4a"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "b3ddf71499e31904ab07174b2f12df79f4f87ecdaaa20c1064130c950a3dd2ee"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "66aa7901953f9360c486b382d174029dec3a137f11105b5be129c6fbca3821a6"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "7856d5c6b0da036a5c5fcb9dfc7e66bf750b4b634305891d1ec757298235add0"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Select individual resources on Proposal Resources. (pi/lib/current-plan.ts:129; pi/lib/task-browser.ts:210): Proposal context resources become ResourceAction objects and a Resources section. Rendering assigns each wrapped resource row its resource index and highlights the selected index. Mouse clicks select that index; Up/Down and Ctrl+P/N clamp selection to available resources and reveal the selected row. Empty resources render 'No resources' without enabling resource actions.\nPreview the selected local Markdown resource inside the overlay. (pi/lib/task-browser.ts:53; pi/lib/task-browser.ts:244; pi/lib/proposal-resource.ts:20): Enter or double-click invokes the selected resource's preview, saves the section, scroll offset and selected index, and displays the returned body through the overlay's Markdown renderer. Markdown extensions retain Markdown formatting. Reads are capped at 256 KiB with a truncation notice; binary and empty files have explicit results. Esc and the clickable Back control restore the prior resource selection and scroll position.\nOpen the selected resource through the default application from the list or preview. (pi/lib/task-browser.ts:50; pi/lib/task-browser.ts:72; pi/lib/proposal-resource.ts:58): O and the clickable Open control invoke the selected ResourceAction. During preview, selection resolves back to the original resource rather than the synthetic preview section. Opening uses execFile with an argument array and the platform opener: /usr/bin/open, explorer.exe or xdg-open. Local files are resolved and checked again at action time.\nHandle inaccessible resources and failed opening without losing navigation or retry capability. (pi/lib/task-browser.ts:53; pi/lib/task-browser.ts:72; pi/lib/proposal-resource.ts:12): Missing files, directories, paths outside the real workspace and unsupported URLs throw before preview or opening. Preview failure leaves the original resource section intact and displays a notice. Opening rejection displays a failure notice when the resource remains selected. Subsequent input clears the notice, and actions can be retried. Preview file descriptors close in a finally block. Executable file types and executable local files on Unix are rejected before invoking the opener.\nPreserve supported resource formats and resolve stored resource references. (bin/tasks/model.js:112; bin/tasks/proposals.js:44; bin/tasks/proposal-migration.js:23; pi/lib/proposal-resource.ts:33): The store permits legacy string resources for proposals without bodyHash and structured resources for newer proposals. ResourceAction accepts both formats. Proposal revisions normalize legacy strings into file or URL objects, while migration produces workspace-relative file paths. Artifact resources resolve the current task deliverable through store show; proposal resources obtain the stored proposal body. Store initialization and resource path resolution both use the supplied workspace, so the inspected paths share the same base.\nReach the resource interaction through the actual proposal browser entry points. (pi/extensions/csl-task-overlay.ts:29; pi/extensions/csl-task-overlay.ts:127; pi/lib/task-browser.ts:425): The TUI /proposals and /tasks proposals commands build pages using ctx.cwd and invoke browseTasks on the Proposals tab. Opening a proposal obtains its current sections, including Resources. browseTasks runs as a custom overlay and disposes its timers on exit. All four files in review.files were read from their beginning through EOF.",
+  "authorEvidence": "None supplied. The review packet identifies snapshot:proposal-resource-preview:b31b6583f67468fb8822eee80372d55928f6cce8b4ca64d91d7d1fa9ce3f3730 and states that the host verifies file hashes and snapshot identity automatically. No author test results or self-check observations were available.",
+  "limits": "One read-only static review pass of the four assessed files, with supporting inspection of the overlay entry points, task-store bridge and relevant bin/tasks producers and consumers. Findings: none. No tests or application launches were performed, as instructed. Platform opener behavior and interactive rendering were traced in code but were not exercised. Snapshot identity verification is delegated to the host; hashes were not recomputed."
+}

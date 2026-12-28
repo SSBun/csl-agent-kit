@@ -1,0 +1,47 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "panel-plan-lines",
+  "files": [
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "4e6d8d9e51af356c07ad013334474f1820277ae7d49e96bd80d32b1f82d03055",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "b0f670f3bfa3b924f0df1486291b0ba6f0b10d2aa6d09d2712ac6667570612ad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/agent-activity.ts",
+      "sha256": "9b9c3d323a7f912f4e7ee3bdb13fb52b35dc723cf0fcce6847e37e4055e4f64e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "35145772a685a6da10e7c2cf01f18a374dd6926840644647f1a74ee5960d7d88",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

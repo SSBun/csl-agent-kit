@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "import-project-history",
   "title": "实现并执行本项目历史任务与主题导入",
   "version": 22,
@@ -18,11 +18,17 @@
   "steps": [
     {
       "id": "tool",
-      "description": "实现迁移与展示"
+      "description": "实现迁移与展示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "import",
-      "description": "演练、导入与复核"
+      "description": "演练、导入与复核",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "states": {
@@ -66,13 +72,18 @@
       "kind": "review",
       "text": "已核对存储反馈、15 项快照及 11 项附加证据；独立复核无阻断。历史缺口和旧来源后续变化保留。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:50:11.526Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v21: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
   "review": {
-    "grade": "R2",
     "reason": "正式历史转换及缓存重载",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/migrations/history-20261215-b/state.json",

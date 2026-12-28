@@ -1,0 +1,50 @@
+--- before/skills/meta/agent-guard/SKILL.md
++++ parallel/skills/meta/agent-guard/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: agent-guard
+-description: Deploy and manage Pi Session Guards through chat. Use when the user asks to deploy a Guard, supervise the current task, check progress periodically, prompt authorized work to continue, or inspect, reschedule, pause, resume, or stop a Session Guard. Requires the host's guard_manage tool. Excludes ordinary task execution, persistent Agent Hooks, and system cron jobs.
++description: Deploy and manage Pi Session Guards through chat. Use when the user asks to deploy a Guard, supervise the current task, check progress periodically, prompt authorized work to continue, or inspect, reschedule, pause, resume, stop, or restart a Session Guard. Requires the host's guard_manage tool. Excludes ordinary task execution, persistent Agent Hooks, and system cron jobs.
+ ---
+ 
+ # Agent Guard
+@@ -26,7 +26,9 @@
+ 
+ Select the requested Guard from `list` and verify its full ID. Use the user's name or context; ask only if several candidates remain.
+ 
+-Map chat requests to `inspect`, `schedule`, `configure`, `pause`, `resume`, `stop`, `delete`, or `open`. Follow the tool contract for each action. Inspect the result after mutations. Do not replace a stop request with deletion. Open a viewing terminal only when requested.
++Map chat requests to `inspect`, `schedule`, `configure`, `pause`, `resume`, `stop`, `restart`, `delete`, or `open`. Follow the tool contract for each action. Inspect the result after mutations. Do not replace a stop request with deletion. Open a viewing terminal only when requested.
++
++For responsibility changes in Guard's own conversation, use the contract's direct-chat path. Its restricted update tool belongs to Guard. The viewer also accepts explicit pause, resume, stop, and restart requests without a model call. Follow the contract for upgrades and holds.
+ 
+ ## Boundaries
+ 
+--- owned/skills/meta/agent-guard/references/tool-contract.md
++++ with-parallel/skills/meta/agent-guard/references/tool-contract.md
+@@ -83,6 +83,26 @@
+ 
+ Preserve unrequested fields. Updating responsibilities does not resume supervision. On an explicit `BUSY`, retry only after the current turn finishes. For an unknown result, inspect first. Do not repeat the request, pause, or resume automatically.
+ 
++## Direct Responsibility Updates in Guard Chat
++
++In the Guard viewer, users can ask to add or replace responsibilities while retaining other duties. The current direct user turn temporarily enables `guard_update_responsibilities`. It accepts only the complete responsibility list and the current input ID. Automatic turns, old input IDs, and read-only clients cannot use this path. This is a Guard-session tool, not a `guard_manage` action for the main Agent.
++
++After a successful update, the viewer displays the saved responsibilities. Subsequent supervision uses the new configuration. Role, goal, completion criteria, model, schedule, and authorization stay unchanged. Updating responsibilities neither resumes supervision nor immediately sends a target prompt. Use the main Agent's existing `configure` path for other supported fields.
++
++Runtime source updates do not replace running daemons or viewers. First load the updated main extension, then restart the same Guard and reopen its viewer. Do not create a replacement to bypass a hold.
++
++## Viewer Lifecycle Control
++
++Users can enter complete requests such as `pause`, `please stop this guard`, `restart`, or the corresponding Chinese phrases in the viewer. `/pause`, `/resume`, `/stop`, and `/restart` are equivalent. Other text remains Guard chat. Model output and historical messages cannot trigger these controls.
++
++The viewer uses a separate connection to the owning main session. A live Guard verifies its writable viewer. Read-only viewers receive no control token. A stopped Guard can grant one viewer the control connection. Closing that viewer releases it. Old generations cannot control a newer executor.
++
++Pause cancels automatic supervision but retains the executor and manual chat. Resume re-enables supervision. Stop confirms executor exit while preserving the viewer's control connection. Restart waits for that exit, then starts one new executor with the same Guard ID, responsibilities, schedule, and session. A restart accepted by the owner can finish after the viewer closes. Main-session exit still prevents activation.
++
++A stopped Guard's viewer can remain open or be reopened without starting it automatically. Restart is explicit. The same viewer reconnects after its confirmed restart. A restart from another controller requires reopening the stale viewer. Main-session reload can reconnect control after a fresh explicit request; it never replays an old action.
++
++Viewer activation cannot clear a target user stop or pending decision. Restart also refuses pending or unknown deliveries. Resolve those conditions first. Timeouts or connection loss can leave a control result unknown. Inspect actual state before another explicit request; never replay automatically.
++
+ ## Runtime Verification and Failures
+ 
+ A `starting` creation result proves only that creation/start was requested. Inspect saved configuration, `phase`, `error`, `heartbeat`, `sessionFile`, and `nextWakeAt`.

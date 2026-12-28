@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "flash-budget",
   "title": "Flash 输出预算与故障恢复实测",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "collect",
-      "description": "配对采集与真实按需重试"
+      "description": "配对采集与真实按需重试",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "逐份判读与核算"
+      "description": "逐份判读与核算",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:36:18.341Z",
@@ -98,9 +104,8 @@
   ],
   "summary": "8192首轮31/32，16384含恢复32/32，局限于四个合成项目。",
   "review": {
-    "grade": "R2",
     "reason": "模型实验评分与恢复策略",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/bench.mjs",
@@ -210,6 +215,12 @@
       "kind": "review",
       "text": "独立静态复核无阻塞。已检查七份额外字段与误报，样本外推有限。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:51:50.800Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

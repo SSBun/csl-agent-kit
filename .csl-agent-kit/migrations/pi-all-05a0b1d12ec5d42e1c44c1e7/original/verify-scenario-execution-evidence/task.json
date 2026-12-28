@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "verify-scenario-execution-evidence",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "优化技能的场景执行路径与结论证据核验",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "相关规则与技能要求按用户场景核验真实执行路径，识别阻断和替代处理，并按证据限定结论"
+    },
+    {
+      "id": "t2",
+      "description": "后续实施与审查核对关键事实前提，不将用户确认或历史结论作为实现事实"
+    },
+    {
+      "id": "t3",
+      "description": "提供覆盖误判反例及简单路径的行为评估场景，明确已执行检查与未验证边界"
+    }
+  ],
+  "scope": "优化共同 Contract、repo-map、tldr、bug-fix、task 与 task-review 的证据核验指引，并补充项目级行为评估材料。保持现有路由、确认和审查分级机制；不修改阅读器业务代码、不要求输出或保存内部思维链、不创建 worktree、不运行单元或项目测试。真实模型行为回放不在本次已执行检查的承诺内。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/verify-scenario-execution-evidence.md",
+    "sha256": "84699a766bfe98ba2ea154a2e68610f7c4c5c38ece5891ed60a8e272d693dbf6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-18 17:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对共同原则的加载来源与各技能职责，完成有针对性的指引修改。\n2. 补充含真实代码片段、反例与简单对照的行为评估材料。\n3. 核对差异、资源链接、Hook 输出及技能质量，记录证据和限制后完成交付。",
+    "result": "- T1: 逐项核对Contract与repo-map、tldr、bug-fix、task、task-review及固定Reviewer提示，覆盖场景入口、状态分支、阻断替代和结果消费；六包skill-quality无失败，篇幅警告见Execution Log 002。\n- T2: Task启动与自查以及Reviewer指引明确复核关键前提，用户确认和历史Completed不证明实现事实；对齐与审查分级原机制未改。\n- T3: 交付10组20变体的合成源码案例与人工判读说明；JSON、文件映射、import闭合、对照差异、链接及既有评估布局和122条fixture验证通过；未运行模型回放或单元和项目测试。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终重新计算10份交付文件SHA256均匹配快照，git diff --check通过；Self Assessment与最终内容一致，未执行真实模型、单元或项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

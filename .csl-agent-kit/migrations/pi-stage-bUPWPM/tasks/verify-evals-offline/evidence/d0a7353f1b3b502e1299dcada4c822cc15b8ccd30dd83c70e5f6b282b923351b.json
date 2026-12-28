@@ -1,0 +1,134 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "verify-evals-offline",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/alignment.log",
+      "sha256": "8c68fe49b3353f84e2896b50983e7e73698e23526eb220949ba4ebdf035858d0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/demo.log",
+      "sha256": "f70086425cb509fd8a69efe73ab9469549706a579231090d2a7435453ac92b3d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/manager.log",
+      "sha256": "ea4d4ae6c34b144fd6333aa9df87547d9cae3495ff7846751ad6b5c5a83f8d33",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/probe.cjs",
+      "sha256": "026b67240400be3f634be2ab9cc8953c6648703739d1039ce0a857be9037f932",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/probe.log",
+      "sha256": "63917caae4c08d0b430a2a0b6e0d1012f1d79a4a440272b10d84aec2a386d5af",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/registry.log",
+      "sha256": "930d6826039e15be4754a8755f48a8b9e13c0c1fbb0fc369716bd05d3073cbe2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/unit.log",
+      "sha256": "d605769ee283ea8389d3ca8a6cecfed4ee61b51d74c51f8cc794de3c96eb345f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/verify-evals-offline/evidence/validation.log",
+      "sha256": "f011fc98cc1b9a10f11f942fefd6733970f2da4867ef994d22485aa3d5b11e2f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/evals.js",
+      "sha256": "e00c365c63ca47eee4bb6cd4aba202e34546690f49f0888984902f2d8826258c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/experiment.js",
+      "sha256": "f8057596e68e46bae1c7090f4919274634ab78192c7313af3090bca49944ff0b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/metrics.js",
+      "sha256": "7861af601fb4b5bd639bce39d4dd304fd73449a8d26b38a1c7d11c1adf9796aa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/paired.js",
+      "sha256": "0edb372d8cb1cf4b0c054099a2db721b5edfae2dc1bc772143abee3e763d5a13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/pi-runner.js",
+      "sha256": "e631ace37aaa43159a73c44beacf9fbcbfd365eeabf16833c60a0dda8adb581f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/pipeline.js",
+      "sha256": "28c34764739494efe7434cd6c8da1d158ce9962c82366cda615585963cd8325a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/report.js",
+      "sha256": "5a8820685b84704c37060dc221ecc901be3a087bf4d713781414fbf2995abf4b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/test-manager.js",
+      "sha256": "cd1ef305a0a28f3cdd93a6172ef147b9da7701f6cb37ea49af2286ccbe55fe05",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

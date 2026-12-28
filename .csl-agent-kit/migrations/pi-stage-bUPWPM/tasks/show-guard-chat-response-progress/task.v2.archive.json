@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "show-guard-chat-response-progress",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "显示 Guard 聊天消息的处理进度",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在正式 Guard 浮窗发送消息后立即看到处理提示，等待模型回复或工具执行期间持续可见。"
+    },
+    {
+      "id": "t2",
+      "description": "收到回复、需要确认的提案或错误时，处理提示随实际结果更新或消失。重新打开仍在处理的同一 Guard 浮窗时可看到状态。"
+    },
+    {
+      "id": "t3",
+      "description": "默认折叠的工具、进度及中间消息仍显示标题和已有状态。可展开查看公开内容，回复和错误保持可见。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/show-guard-chat-response-progress.md",
+    "sha256": "597a7022c7fed2ca4ef7d89321aae3c88de1107f070999bfd6a79a9bfdcf7073",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 13:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 隔离 Pi 1.10.0 正式浮窗按 Enter 后首帧提示处理，等待模型和真实状态查询工具期间显示当前阶段。工具进度在 60×28 终端仍可见。见 evidence/observations.json。\n- T2: 分别在客户端理解、守护进程排队和模型思考时关闭并重开，状态恢复。流式回复、结束、提案和模型错误各有可见转换。提案未确认时原计划仍为 600 秒。见 evidence/observations.json。\n- T3: 正式浮窗的实时消息和重开历史均保留折叠标题。Ctrl+D 显示公开内容，错误和最终回复可见。预览验证了窄屏标题和状态。见 evidence/observations.json。\n- Review gate: Required — 需独立只读核对跨进程状态与浮窗重开。",
+    "verification": "",
+    "block": "- Reason: 当前会话没有可调用的新上下文只读 Reviewer。隔离验证已完成，独立审查尚未执行。\n- Unblock when: 独立只读 Reviewer 可访问已核验的快照并完成审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

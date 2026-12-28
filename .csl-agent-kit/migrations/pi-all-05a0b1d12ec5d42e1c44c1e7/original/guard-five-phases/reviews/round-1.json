@@ -1,0 +1,258 @@
+{
+  "taskId": "guard-five-phases",
+  "snapshot": "snapshot:guard-five-phases:9079903f85207deb799858d9769e8faf2afeb0257b14d7a6e4d898175433cb9a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "9079903f85207deb799858d9769e8faf2afeb0257b14d7a6e4d898175433cb9a",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-task-session.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-controller.ts",
+    "pi/lib/guard-goal.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs",
+    "tests/run-pi-tests.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "P2/P3：noProgressLimit 应限制缺少已验证进展的自动重试，不能由普通记录更新无限刷新。",
+        "location": "pi/lib/guard-loop.ts:96-100",
+        "trigger": "分类：高优先级，重试控制。创建无 durationSeconds 的 loop，设置 noProgressLimit=3；每次自动轮次只在当前 Task 写入一条 progress note，然后结束，不完成任何步骤或目标验收。note 会增加 Task version；settleLoop 将 version 变化当作进展，把 retries 重置为 0。重复上述操作即可持续触发。",
+        "impact": "同一未完成 Task 可无限自动重试，始终不进入 exhausted。即使设置 rounds，因 verified 不增长也无法触发轮次上限，持续消耗模型调用。代码确实保留同一个 round Task，问题不是多建任务，而是无进展预算失效。",
+        "fix": "用可验证的步骤完成、检查点进展或验收结果作为进展基线，单独保存比较值；不要把任意 Task version 更新视为进展。增加模拟测试：连续写 note 且没有验收进展，在规定次数后必须 exhausted，同时验证真实进展可重置预算。"
+      },
+      {
+        "id": "TR-2",
+        "requirement": "P4：最终目标复核发现缺口后应针对缺口修复，并保留此前已完成的结果；自动提示也明确要求 preserve previous results。",
+        "location": "pi/lib/embedded-guard.ts:175-177；bin/tasks/lifecycle.js:45-54、134-141",
+        "trigger": "分类：中优先级，修复状态丢失。让一个包含多个已完成本地步骤、目标结果及 deliverables 的 Task 完成独立审查；goal 最终评估仅返回一个 unmet 缺口。下一次 tick 进入 reopen，调用 Task 的 reopen 操作；该操作执行 reset，清空全部 states、results、deliverables、summary 和 checkpoints，随后重新 start。",
+        "impact": "自动修复启动时，先前已完成的步骤全部恢复为待执行，已验收结果和交付物记录从当前 Task 状态消失。修复代理必须重新建立全部完成状态，无法按现有状态只补缺口；涉及外部操作时，也增加重复执行已完成工作的风险。历史记录可能仍在，但当前修复路径没有自动恢复这些结果。",
+        "fix": "为目标缺口修复提供保留既有结果的生命周期转换，只失效受影响的验收和审查状态，并明确重新打开需要修复的步骤；或在重新开始前显式恢复经过核验的既有结果。补充包含真实步骤、结果和交付物的最终复核测试，断言未受影响的完成状态保留。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "P1：goal、周期 loop、限量 loop 及旧计划的契约区分。",
+        "location": "pi/lib/guard-controller.ts:65-107；pi/lib/embedded-guard.ts:53-72；skills/meta/agent-guard/references/tool-contract.md:9-16；tests/guard-controller.test.mjs:363-377",
+        "observed": "独立静态检查确认：goal 要求 taskId 和 criteria，排除 loop 设置；loop 要求显式 schedule 和单轮 instruction，允许省略 rounds；未带新策略字段的旧计划保持旧模式。通用参数校验继续限制轮数、文本、工具名和精确匹配字段。指定测试包含这些模式的部分正反例；未执行测试。"
+      },
+      {
+        "requirement": "P2：确定性决策、调度前持久化和无进展控制。",
+        "location": "pi/lib/guard-controller.ts:42-59；pi/lib/embedded-guard.ts:283-306；pi/lib/guard-loop.ts:96-100",
+        "observed": "reconcile 的停止、过期、不确定和忙碌优先级明确；实际 tick 在发送消息前保存 pending，运行时也检查未知结果与宿主空闲状态。反例检查发现 loop 使用 Task version 变化重置重试预算，普通 note 即可绕过 noProgressLimit，见 TR-1。纯决策函数的优先级测试不能证明实际运行路径的全部恢复行为。"
+      },
+      {
+        "requirement": "P3：每轮独立 Task、完成验收才计数、投递限量和防重。",
+        "location": "pi/lib/guard-loop.ts:62-85、89-113；pi/lib/embedded-guard.ts:342-357；tests/guard-controller.test.mjs:53-103、245-265",
+        "observed": "每轮先保存独立 Task 身份，再创建并启动 Task；未完成时继续同一个 Task。只有完成 Task 并满足投递回执要求才增加 verified；预留状态在投递前持久化，阻止第二次投递，跨轮复用 deliveryId 会被拦截。测试源码模拟十轮和重复回执。上述计数防护不能阻止 TR-1 中同一未完成轮次无限重试。"
+      },
+      {
+        "requirement": "P4：隔离的阶段与最终目标评估、过期结果拒绝、缺口修复。",
+        "location": "pi/lib/guard-goal.ts:4-57；pi/lib/embedded-guard.ts:145-179；tests/guard-controller.test.mjs:160-201",
+        "observed": "评估使用新建的单消息、无工具模型请求，并校验返回条目数量和状态。回写前检查运行时关闭状态、Guard 状态、revision 和 Task version，能够拒绝测试所构造的旧版本评估。最终未通过会 reopen；追踪实际生命周期依赖后发现 reopen 清空既有完成状态，见 TR-2。现有修复测试使用 steps=[]，没有断言已有步骤、结果或交付物被保留。"
+      },
+      {
+        "requirement": "P5：会话恢复、未知投递冻结和显式协调。",
+        "location": "pi/lib/embedded-guard.ts:97-122、216-224、265-289；bin/guards/runtime.js:55-89；tests/guard-controller.test.mjs:205-243",
+        "observed": "恢复时，尚未接收的新模式 wake 被记录为 retry；已接收 pending 转为 unknown。unknown 阻止自动调度，普通 resume 不接受 unknown；resolve 要求原轮次 Task 完成，并在缺少投递结果时要求原预留和回执。旧 wake 由 attempt 身份检查拒绝。测试源码覆盖相关模拟路径，未提供实际执行结果。"
+      },
+      {
+        "requirement": "P5：状态 UI、控制入口和焦点恢复。",
+        "location": "pi/extensions/csl-guard.ts:34-87、141-146、210-235；pi/extensions/csl-task-session.ts:14-18；pi/lib/guard-label.ts:39-60；pi/lib/guard-runtime-preview.ts:121-164",
+        "observed": "面板显示目标通过数、轮数、重试和当前 Task；控制入口调用运行时状态转换，自动执行中的暂停或停止会请求 abort。焦点恢复只在焦点仍指向轮次 Task 时写入上一焦点，并通知 Task 会话扩展刷新。现有测试主要断言 guardLines 文本，没有实际终端交互验证。"
+      },
+      {
+        "requirement": "按阶段检查代码与模拟测试，并核对真实宿主边界。",
+        "location": "tests/guard-controller.test.mjs:1-378；tests/run-pi-tests.js:3-25；tests/pi-guard.test.mjs:37-81；node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:954-982",
+        "observed": "已从头读完 review.files 全部十二个文件及其续页，并读取相关 Task 生命周期、存储适配器、调度、持久化和宿主事件代码。测试入口包含 guard-controller 测试且要求 Node 22.19+；测试以临时 workspace、模拟工具回执和模拟评估器覆盖部分阶段路径。宿主事件转发包含工具开始、结束与 durationMs。此次工具仅支持只读查询，未运行测试、模型或外部投递。"
+      }
+    ],
+    "risks": [
+      "目标 guard-five-phases：提供了 snapshot 指纹，但当前只读工具无法重新计算整组文件指纹；未能独立确认读取期间的所有文件始终对应该快照。已检查部分 Git 差异及新文件状态，未将自动变化的运行时任务文件作为证据。快照一致性验证受阻。",
+      "目标 P1–P5 分阶段功能测试：没有提供带版本及结果的测试运行记录，当前工具也不支持执行测试。静态检查可以支持上述缺陷，但不能确认整套模拟测试在指定快照上通过，或实际终端和会话切换集成正常。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供单独的作者自检报告或测试运行日志。已在检查实现及依赖后阅读测试源码；其中模拟十轮限量投递、目标重新评估、旧评估拒绝及恢复协调属于作者编写的覆盖证据，不是本次独立执行结果。review.ledger.entries 为空，新问题从 TR-1 开始编号。",
+    "limits": "本次为一次只读独立审查，范围为指定十二个文件及相关调用依赖。未编辑文件、改变任务状态、运行测试或访问真实外部工具和模型。未使用运行时任务文件。已发现两个有明确代码路径和可观察后果的阻断缺陷；原始 P1–P5 详细验收文本、可验证的快照清单及实际测试输出未提供，因此更完整的验收覆盖仍受限制。"
+  },
+  "runId": "7f500694-4972-4948-9dbb-d572d90e9e38",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/CHANGELOG.md",
+      "sha256": "b0eac55f99b20254f81cf925a52f054ec87c1320454a3fd7ee624683e585add6"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/README.md",
+      "sha256": "fbc7abec7d0829ac8bc4b217e950794e1ba4d8d1b3e0850f970da318ad72e863"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
+      "sha256": "f951bb4417b6bf5e1a405089508ecf011d11de655902b928666243365813ed1c"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts.map",
+      "sha256": "dcdffd7a35ff7f3296d93a03a984b416fac68ce55e9d5a023c13242789770518"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js",
+      "sha256": "a73f6318c5b972c3d7cf56da950a90a0920ae6b8677ad769a9b6e9fe2ec9d627"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js.map",
+      "sha256": "2ea5910b89896df5cc200c675b9d130f0f48f6f6379918035e275405d24782b3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts",
+      "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts.map",
+      "sha256": "3c9188f9b5186b435a1b44710922eeb5cea85e03b1ca6dc4a387953f4732a504"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js",
+      "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js.map",
+      "sha256": "cd23faf3b2c8a702f4b17b78bc34243e88f89b1172d3fd851e97162c8fac0a85"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts",
+      "sha256": "e3e54b8e709e711e0f78170d36847402c8a7adfabfb8b03a4298cce7715837fe"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts.map",
+      "sha256": "4dec73eed10ef683af75921917cf8b72e43a09864a13a4bb90065535e9b7fcaf"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js",
+      "sha256": "f1f423fa8b2ea7951747cce308c32cf2b932df5aee9bb76b260272ae343eee5f"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js.map",
+      "sha256": "504bd36733be4191cbd61bafb0b5d7c0633c3be5d8659c863e2ead43906135ea"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts",
+      "sha256": "24031cfccd184dbb6a79aa3023eb998ac6a3d8597ca2dd366df3eb48e6becc22"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
+      "sha256": "5d8a29d1090832d0cac88042df437601369cdbfbc62129eef29bfc306e785f08"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
+      "sha256": "8c975b87a65a2193fe32f4661d2f3a5b94da4a430865e30520906c2ae33f119d"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
+      "sha256": "41a2de9742f8f056cab790dc8f606800b128dcf256be8b850c313266e31d9082"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-5FHV3XZG.js",
+      "sha256": "6bc2c44ea94245b62a7eb249933bbae30d4237ac4af7b77011c1f7bdc0540d9a"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
+      "sha256": "f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-KLTRI2FU.js",
+      "sha256": "ba8f3f5a565b4b29cdad06a2eb2f1d7da005b0681454eb287d8ed372ac0f14a3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
+      "sha256": "4444844370053c1f52b4fe381f4336b1e1a1255791c9fe737931eb6687edaa90"
+    },
+    {
+      "file": "bin/tasks/checkpoint.js",
+      "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "e70a61613af3e020bf1590db13901216f5792d2918313863ba17777ac322eb81"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "eb126f185881290f84acc9989aa03b145ebe9541c9d5175a3ec586c1092ea41e"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932"
+    },
+    {
+      "file": "tests/pi-guard.test.mjs",
+      "sha256": "67a1727601a65c037571958eb9a3f3ee52ddf397ce687aa85aff6499100a531a"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: P2/P3：noProgressLimit 应限制缺少已验证进展的自动重试，不能由普通记录更新无限刷新。 at pi/lib/guard-loop.ts:96-100. 分类：高优先级，重试控制。创建无 durationSeconds 的 loop，设置 noProgressLimit=3；每次自动轮次只在当前 Task 写入一条 progress note，然后结束，不完成任何步骤或目标验收。note 会增加 Task version；settleLoop 将 version 变化当作进展，把 retries 重置为 0。重复上述操作即可持续触发。 → 同一未完成 Task 可无限自动重试，始终不进入 exhausted。即使设置 rounds，因 verified 不增长也无法触发轮次上限，持续消耗模型调用。代码确实保留同一个 round Task，问题不是多建任务，而是无进展预算失效。. 用可验证的步骤完成、检查点进展或验收结果作为进展基线，单独保存比较值；不要把任意 Task version 更新视为进展。增加模拟测试：连续写 note 且没有验收进展，在规定次数后必须 exhausted，同时验证真实进展可重置预算。",
+    "TR-2: P4：最终目标复核发现缺口后应针对缺口修复，并保留此前已完成的结果；自动提示也明确要求 preserve previous results。 at pi/lib/embedded-guard.ts:175-177；bin/tasks/lifecycle.js:45-54、134-141. 分类：中优先级，修复状态丢失。让一个包含多个已完成本地步骤、目标结果及 deliverables 的 Task 完成独立审查；goal 最终评估仅返回一个 unmet 缺口。下一次 tick 进入 reopen，调用 Task 的 reopen 操作；该操作执行 reset，清空全部 states、results、deliverables、summary 和 checkpoints，随后重新 start。 → 自动修复启动时，先前已完成的步骤全部恢复为待执行，已验收结果和交付物记录从当前 Task 状态消失。修复代理必须重新建立全部完成状态，无法按现有状态只补缺口；涉及外部操作时，也增加重复执行已完成工作的风险。历史记录可能仍在，但当前修复路径没有自动恢复这些结果。. 为目标缺口修复提供保留既有结果的生命周期转换，只失效受影响的验收和审查状态，并明确重新打开需要修复的步骤；或在重新开始前显式恢复经过核验的既有结果。补充包含真实步骤、结果和交付物的最终复核测试，断言未受影响的完成状态保留。"
+  ],
+  "risks": [
+    "目标 guard-five-phases：提供了 snapshot 指纹，但当前只读工具无法重新计算整组文件指纹；未能独立确认读取期间的所有文件始终对应该快照。已检查部分 Git 差异及新文件状态，未将自动变化的运行时任务文件作为证据。快照一致性验证受阻。",
+    "目标 P1–P5 分阶段功能测试：没有提供带版本及结果的测试运行记录，当前工具也不支持执行测试。静态检查可以支持上述缺陷，但不能确认整套模拟测试在指定快照上通过，或实际终端和会话切换集成正常。"
+  ],
+  "previous": [],
+  "checks": "P1：goal、周期 loop、限量 loop 及旧计划的契约区分。 (pi/lib/guard-controller.ts:65-107；pi/lib/embedded-guard.ts:53-72；skills/meta/agent-guard/references/tool-contract.md:9-16；tests/guard-controller.test.mjs:363-377): 独立静态检查确认：goal 要求 taskId 和 criteria，排除 loop 设置；loop 要求显式 schedule 和单轮 instruction，允许省略 rounds；未带新策略字段的旧计划保持旧模式。通用参数校验继续限制轮数、文本、工具名和精确匹配字段。指定测试包含这些模式的部分正反例；未执行测试。\nP2：确定性决策、调度前持久化和无进展控制。 (pi/lib/guard-controller.ts:42-59；pi/lib/embedded-guard.ts:283-306；pi/lib/guard-loop.ts:96-100): reconcile 的停止、过期、不确定和忙碌优先级明确；实际 tick 在发送消息前保存 pending，运行时也检查未知结果与宿主空闲状态。反例检查发现 loop 使用 Task version 变化重置重试预算，普通 note 即可绕过 noProgressLimit，见 TR-1。纯决策函数的优先级测试不能证明实际运行路径的全部恢复行为。\nP3：每轮独立 Task、完成验收才计数、投递限量和防重。 (pi/lib/guard-loop.ts:62-85、89-113；pi/lib/embedded-guard.ts:342-357；tests/guard-controller.test.mjs:53-103、245-265): 每轮先保存独立 Task 身份，再创建并启动 Task；未完成时继续同一个 Task。只有完成 Task 并满足投递回执要求才增加 verified；预留状态在投递前持久化，阻止第二次投递，跨轮复用 deliveryId 会被拦截。测试源码模拟十轮和重复回执。上述计数防护不能阻止 TR-1 中同一未完成轮次无限重试。\nP4：隔离的阶段与最终目标评估、过期结果拒绝、缺口修复。 (pi/lib/guard-goal.ts:4-57；pi/lib/embedded-guard.ts:145-179；tests/guard-controller.test.mjs:160-201): 评估使用新建的单消息、无工具模型请求，并校验返回条目数量和状态。回写前检查运行时关闭状态、Guard 状态、revision 和 Task version，能够拒绝测试所构造的旧版本评估。最终未通过会 reopen；追踪实际生命周期依赖后发现 reopen 清空既有完成状态，见 TR-2。现有修复测试使用 steps=[]，没有断言已有步骤、结果或交付物被保留。\nP5：会话恢复、未知投递冻结和显式协调。 (pi/lib/embedded-guard.ts:97-122、216-224、265-289；bin/guards/runtime.js:55-89；tests/guard-controller.test.mjs:205-243): 恢复时，尚未接收的新模式 wake 被记录为 retry；已接收 pending 转为 unknown。unknown 阻止自动调度，普通 resume 不接受 unknown；resolve 要求原轮次 Task 完成，并在缺少投递结果时要求原预留和回执。旧 wake 由 attempt 身份检查拒绝。测试源码覆盖相关模拟路径，未提供实际执行结果。\nP5：状态 UI、控制入口和焦点恢复。 (pi/extensions/csl-guard.ts:34-87、141-146、210-235；pi/extensions/csl-task-session.ts:14-18；pi/lib/guard-label.ts:39-60；pi/lib/guard-runtime-preview.ts:121-164): 面板显示目标通过数、轮数、重试和当前 Task；控制入口调用运行时状态转换，自动执行中的暂停或停止会请求 abort。焦点恢复只在焦点仍指向轮次 Task 时写入上一焦点，并通知 Task 会话扩展刷新。现有测试主要断言 guardLines 文本，没有实际终端交互验证。\n按阶段检查代码与模拟测试，并核对真实宿主边界。 (tests/guard-controller.test.mjs:1-378；tests/run-pi-tests.js:3-25；tests/pi-guard.test.mjs:37-81；node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:954-982): 已从头读完 review.files 全部十二个文件及其续页，并读取相关 Task 生命周期、存储适配器、调度、持久化和宿主事件代码。测试入口包含 guard-controller 测试且要求 Node 22.19+；测试以临时 workspace、模拟工具回执和模拟评估器覆盖部分阶段路径。宿主事件转发包含工具开始、结束与 durationMs。此次工具仅支持只读查询，未运行测试、模型或外部投递。",
+  "authorEvidence": "未提供单独的作者自检报告或测试运行日志。已在检查实现及依赖后阅读测试源码；其中模拟十轮限量投递、目标重新评估、旧评估拒绝及恢复协调属于作者编写的覆盖证据，不是本次独立执行结果。review.ledger.entries 为空，新问题从 TR-1 开始编号。",
+  "limits": "本次为一次只读独立审查，范围为指定十二个文件及相关调用依赖。未编辑文件、改变任务状态、运行测试或访问真实外部工具和模型。未使用运行时任务文件。已发现两个有明确代码路径和可观察后果的阻断缺陷；原始 P1–P5 详细验收文本、可验证的快照清单及实际测试输出未提供，因此更完整的验收覆盖仍受限制。"
+}

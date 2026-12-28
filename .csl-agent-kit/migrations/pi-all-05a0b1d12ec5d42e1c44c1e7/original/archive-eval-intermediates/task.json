@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "archive-eval-intermediates",
+  "title": "移出评测中间文件",
+  "version": 11,
+  "updatedAt": "2026-12-20T02:14:13.162Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:12:50.641Z",
+  "scope": "本地未跟踪评测产物",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移出确认的中间文件并保持评测结果完整"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核对评测文件用途"
+    },
+    {
+      "id": "move",
+      "description": "移出中间文件并核验"
+    }
+  ],
+  "startedAt": "2026-12-20T02:12:59.301Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:13:16.302Z",
+      "result": "pilot.cjs 和报告确认 pilot-data 为合成输入，保留结果、报告及有摘要引用的请求文件。",
+      "finishedAt": "2026-12-20T02:13:44.950Z"
+    },
+    "move": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:13:45.241Z",
+      "result": "移至 ~/csl-eval-geb4clsf/pilot-data，2576 个文件哈希一致。",
+      "finishedAt": "2026-12-20T02:14:05.386Z"
+    }
+  },
+  "results": {
+    "t1": "逐文件 SHA-256 对比通过，2576 个合成输入移出，排除本任务后其余 12224 个任务文件路径和内容不变。"
+  },
+  "childVersions": {},
+  "summary": "合成语料移至 ~/csl-eval-geb4clsf/pilot-data，保留结果。重跑前移回 compare-memory-index-strategies 的 evidence 目录。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅移动已确认的合成输入目录，影响限于重跑时需还原，原目录完整可恢复，逐文件哈希验证归档和其余文件。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "53c61d3ecd0b7083e2e8bda9a6a1eddecb7b5defcf5142492ef856ee4c282cf1",
+    "snapshot": "snapshot:archive-eval-intermediates:53c61d3ecd0b7083e2e8bda9a6a1eddecb7b5defcf5142492ef856ee4c282cf1"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核归档清单全部 2576 项哈希一致且已移出，保留文件已逐项比对。",
+    "at": "2026-12-20T02:14:13.024Z"
+  },
+  "completedAt": "2026-12-20T02:14:13.162Z"
+}

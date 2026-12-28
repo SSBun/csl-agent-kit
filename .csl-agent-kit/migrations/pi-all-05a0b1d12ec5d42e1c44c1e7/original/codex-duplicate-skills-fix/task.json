@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "codex-duplicate-skills-fix",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Codex Duplicate Skills Fix",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Explain duplicate skill source."
+    },
+    {
+      "id": "s2",
+      "description": "Change install output so unchanged links do not print an `unchanged` status."
+    },
+    {
+      "id": "s3",
+      "description": "Show only the Codex skill path in install output, not the repository target path."
+    },
+    {
+      "id": "s4",
+      "description": "Make Codex plugin hooks-only so skills load from `~/.agents/skills` instead of both plugin cache and symlinks."
+    },
+    {
+      "id": "s5",
+      "description": "Refresh current Codex plugin cache and verify duplicate plugin skills are gone."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/codex-duplicate-skills-fix.md",
+    "sha256": "372ead3d1cbeab3aea897c7574e272abe50fb874f9beb632a6609fcdae6658f0",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Explain duplicate skill source.\n- [x] Change install output so unchanged links do not print an `unchanged` status.\n- [x] Show only the Codex skill path in install output, not the repository target path.\n- [x] Make Codex plugin hooks-only so skills load from `~/.agents/skills` instead of both plugin cache and symlinks.\n- [x] Refresh current Codex plugin cache and verify duplicate plugin skills are gone.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

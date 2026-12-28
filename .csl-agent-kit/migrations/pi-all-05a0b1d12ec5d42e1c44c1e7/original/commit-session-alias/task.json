@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "commit-session-alias",
+  "title": "优化项目和会话提交命令",
+  "version": 10,
+  "updatedAt": "2026-12-19T11:26:40.217Z",
+  "status": "blocked",
+  "createdAt": "2026-12-19T11:25:01.667Z",
+  "scope": "提交别名提示词",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "两个命令区分项目和本会话任务并保护范围外改动"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "aliases",
+      "description": "定位并优化两个命令"
+    },
+    {
+      "id": "check",
+      "description": "核对加载和提交范围"
+    }
+  ],
+  "startedAt": "2026-12-19T11:25:01.742Z",
+  "states": {
+    "aliases": {
+      "status": "completed",
+      "startedAt": "2026-12-19T11:25:20.540Z",
+      "result": "两个用户模板已写入",
+      "finishedAt": "2026-12-19T11:25:58.632Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-19T11:25:58.745Z",
+      "result": "Pi 1.10.0 默认模板加载器各找到一次，两个命令展开与正文一致",
+      "finishedAt": "2026-12-19T11:26:13.533Z"
+    }
+  },
+  "results": {
+    "t1": "Pi 1.10.0 实际加载与展开两模板，核对全项目、多任务、混合暂存及不确定归属指引。未执行 Git 提交。"
+  },
+  "childVersions": {},
+  "summary": "新增会话提交模板并优化全项目提交指引。已验证模板展开，未运行提交。",
+  "notes": [
+    {
+      "at": "2026-12-19T11:26:40.217Z",
+      "kind": "block",
+      "text": "独立 reviewer 启动被宿主拒绝 Invalid or unauthorized agent profile。恢复 reviewer 权限后对已比对一致的快照复审。",
+      "planRevision": 1
+    }
+  ],
+  "reason": "独立 reviewer 启动被宿主拒绝 Invalid or unauthorized agent profile。恢复 reviewer 权限后对已比对一致的快照复审。"
+}

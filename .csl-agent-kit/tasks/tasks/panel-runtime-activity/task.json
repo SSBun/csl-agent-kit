@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-runtime-activity",
   "title": "按主代理与子代理活动显示任务状态",
   "version": 24,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "render",
-      "description": "接入运行状态与面板显示"
+      "description": "接入运行状态与面板显示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对状态切换和兼容性"
+      "description": "核对状态切换和兼容性",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T08:30:29.295Z",
@@ -57,6 +63,12 @@
       "kind": "review",
       "text": "复核两个问题均已解决，恢复提示独立拼接，后台任务按当前修订匹配。独立静态审查无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T08:38:37.216Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -109,9 +121,8 @@
   ],
   "summary": "按主代理焦点和同会话子代理归属显示任务活动，提示恢复核对，保留持久进度。未实机验证。",
   "review": {
-    "grade": "R2",
     "reason": "跨扩展生命周期与并发状态聚合",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",

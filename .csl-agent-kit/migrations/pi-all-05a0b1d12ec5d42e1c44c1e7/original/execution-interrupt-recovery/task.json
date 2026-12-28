@@ -1,0 +1,179 @@
+{
+  "schema": "task/v3",
+  "id": "execution-interrupt-recovery",
+  "title": "统一 Task 中断与恢复并验证最新 Pi",
+  "version": 11,
+  "updatedAt": "2026-12-28T08:55:13.841Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T08:30:44.279Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "flow",
+      "description": "主代理中断停止关联执行，安全续跑及验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "执行所有权、取消和恢复",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "e2e",
+      "description": "最新 Pi 终端验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T08:30:54.051Z",
+  "states": {
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-28T08:30:54.157Z",
+      "result": "实现主回合中止联动、迟到通知拦截、Task 恢复上下文与 Guard 核对分流。",
+      "finishedAt": "2026-12-28T08:44:54.453Z"
+    },
+    "e2e": {
+      "status": "completed",
+      "startedAt": "2026-12-28T08:44:54.585Z",
+      "result": "最新全局安装 Pi 1.11.0，13 个隔离终端场景均通过。",
+      "finishedAt": "2026-12-28T08:44:54.726Z"
+    }
+  },
+  "results": {
+    "flow": "见本任务 evidence 下 13 份 PTY 日志。G01 真实 Esc 后主动注入迟到通知，write 被拒，重用 A、重派 B、续接 C 并完成两轮。manual 检查独立 B 正常结束、37/100 检查点注入和续接。G02 重启后仅一笔写入。tsc 通过。恢复由主模型根据宿主上下文编排，未覆盖全部工具、角色、硬退出及队列组合。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/lib/execution-control.ts",
+      "change": "created"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-controller.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "flow"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/interrupt.py",
+      "change": "modified"
+    }
+  ],
+  "summary": "手动与 Guard 使用相同中断收尾，保留可查结果，安全暂停或待核对。最新安装 Pi 13 个 PTY 场景通过。",
+  "review": {
+    "reason": "跨 Task 和 Guard 的执行权限、中断和恢复",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/interrupt.py"
+      },
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts"
+      },
+      {
+        "file": "pi/lib/guard-runtime.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7d5407532ca08c0555bdc72b474dbc2d7c5042c966187509d7fcf1dd32241b0f",
+    "snapshot": "snapshot:execution-interrupt-recovery:7d5407532ca08c0555bdc72b474dbc2d7c5042c966187509d7fcf1dd32241b0f",
+    "unavailable": "独立审查 ee3a5995-ff3e-4478-9718-643e8f22df36 超时，无报告。主代理核对 PTY 日志、类型检查和 diff，13 个场景通过。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T08:55:13.841Z",
+      "kind": "review",
+      "text": "独立审查 ee3a5995-ff3e-4478-9718-643e8f22df36 超时，无报告。主代理核对 PTY 日志、类型检查和 diff，13 个场景通过。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T08:55:13.841Z",
+    "evidence": "Completion checks passed for snapshot:execution-interrupt-recovery:7d5407532ca08c0555bdc72b474dbc2d7c5042c966187509d7fcf1dd32241b0f (no report).",
+    "limitations": [
+      "独立审查 ee3a5995-ff3e-4478-9718-643e8f22df36 超时，无报告。主代理核对 PTY 日志、类型检查和 diff，13 个场景通过。"
+    ]
+  },
+  "completedAt": "2026-12-28T08:55:13.841Z"
+}

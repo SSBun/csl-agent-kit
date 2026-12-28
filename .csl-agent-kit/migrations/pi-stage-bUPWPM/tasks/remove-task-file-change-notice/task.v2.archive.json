@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "remove-task-file-change-notice",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "移除任务文件变更系统消息",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移除创建或修改任务文件时发送系统通知的 Hook 注册。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-task-file-change-notice.md",
+    "sha256": "4f66e1682494d66adfe282cfc79aa236b8cd5b59a61181e4165b1f3cc0f0e6aa",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 17:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "通过 Agent Hooks CLI 删除定位到的通知规则，再核对 Pi、Codex 与 Claude Code 的规则清单。",
+    "result": "- T1: CLI 已删除 global:notify-todo-changed。三个宿主清单都没有这条规则，其余各 12 条记录逐项一致。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Pi、Codex、Claude Code 的清单均已移除此规则。show 返回 Trigger not found，规则文件不存在，原脚本仍可读取。未实测桌面通知，未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

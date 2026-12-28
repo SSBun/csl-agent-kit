@@ -1,0 +1,10 @@
+{"id":"guard-closure-e2e","version":1,"seq":1,"type":"task.created","at":"2026-12-27T13:27:43.018Z","change":{"status":"pending","planRevision":1}}
+{"id":"guard-closure-e2e","version":2,"seq":2,"type":"task.start","at":"2026-12-27T13:27:50.304Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-closure-e2e","version":3,"seq":3,"type":"task.node","at":"2026-12-27T13:28:08.897Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"guard-closure-e2e","version":4,"seq":4,"type":"task.node","at":"2026-12-27T13:30:23.097Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"guard-closure-e2e","version":5,"seq":5,"type":"task.node","at":"2026-12-27T13:30:23.228Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"guard-closure-e2e","version":6,"seq":6,"type":"task.node","at":"2026-12-27T13:30:23.373Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"guard-closure-e2e","version":7,"seq":7,"type":"task.result","at":"2026-12-27T13:30:23.507Z","change":{"status":"in_progress","planRevision":1,"targetId":"e2e"}}
+{"id":"guard-closure-e2e","version":8,"seq":8,"type":"task.note","at":"2026-12-27T13:30:23.668Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-closure-e2e","version":9,"seq":9,"type":"task.assess","at":"2026-12-27T13:30:23.827Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-closure-e2e","version":10,"seq":10,"type":"task.complete","at":"2026-12-27T13:30:23.986Z","change":{"status":"completed","planRevision":1}}

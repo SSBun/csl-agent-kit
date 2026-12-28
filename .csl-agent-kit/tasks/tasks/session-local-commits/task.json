@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "session-local-commits",
   "title": "按本次会话归属拆分本地提交",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "audit",
-      "description": "核对变更、记录与敏感信息"
+      "description": "核对变更、记录与敏感信息",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit",
-      "description": "逐组验证提交并复查剩余差异"
+      "description": "逐组验证提交并复查剩余差异",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T08:29:58.611Z",
@@ -60,5 +66,13 @@
     "evidence": "对照任务清单、初始文件摘要和已核对的分组。混合文件按内容拆分，最后一组只含标签改动、对应测试和记录。",
     "at": "2026-12-25T08:32:48.662Z"
   },
-  "completedAt": "2026-12-25T08:32:48.780Z"
+  "completedAt": "2026-12-25T08:32:48.780Z",
+  "notes": [
+    {
+      "at": "2026-12-25T08:32:48.662Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

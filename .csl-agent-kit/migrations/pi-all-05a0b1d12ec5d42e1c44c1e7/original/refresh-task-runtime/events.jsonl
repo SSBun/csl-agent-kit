@@ -1,0 +1,13 @@
+{"id":"refresh-task-runtime","version":1,"type":"task.created","at":"2026-12-17T13:44:35.988Z","change":{"status":"pending","planRevision":1}}
+{"id":"refresh-task-runtime","version":2,"type":"task.start","at":"2026-12-17T13:44:45.781Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"refresh-task-runtime","version":3,"type":"task.node","at":"2026-12-17T13:45:09.618Z","change":{"status":"in_progress","planRevision":1,"nodeId":"refresh","nodeStatus":"in_progress"}}
+{"id":"refresh-task-runtime","version":4,"type":"task.node","at":"2026-12-17T13:45:29.844Z","change":{"status":"in_progress","planRevision":1,"nodeId":"refresh","nodeStatus":"completed"}}
+{"id":"refresh-task-runtime","version":5,"type":"task.node","at":"2026-12-17T13:45:30.047Z","change":{"status":"in_progress","planRevision":1,"nodeId":"inspect","nodeStatus":"in_progress"}}
+{"id":"refresh-task-runtime","version":6,"type":"task.node","at":"2026-12-17T13:45:56.332Z","change":{"status":"in_progress","planRevision":1,"nodeId":"inspect","nodeStatus":"completed"}}
+{"id":"refresh-task-runtime","version":7,"type":"task.result","at":"2026-12-17T13:45:56.443Z","change":{"status":"in_progress","planRevision":1,"targetId":"compat"}}
+{"id":"refresh-task-runtime","version":8,"type":"task.note","at":"2026-12-17T13:45:56.553Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"refresh-task-runtime","version":9,"type":"task.assess","at":"2026-12-17T13:45:56.664Z","change":{"status":"in_review","planRevision":1}}
+{"id":"refresh-task-runtime","version":10,"type":"task.feedback","at":"2026-12-17T13:47:27.582Z","change":{"status":"in_review","planRevision":1}}
+{"id":"refresh-task-runtime","version":11,"type":"task.report","at":"2026-12-17T13:47:35.652Z","change":{"status":"in_review","planRevision":1}}
+{"id":"refresh-task-runtime","version":12,"type":"task.verify","at":"2026-12-17T13:47:36.176Z","change":{"status":"in_review","planRevision":1}}
+{"id":"refresh-task-runtime","version":13,"type":"task.complete","at":"2026-12-17T13:47:36.334Z","change":{"status":"completed","planRevision":1}}

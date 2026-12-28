@@ -1,0 +1,200 @@
+{
+  "taskId": "unified-step-progress",
+  "snapshot": "snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json",
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs",
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md",
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/progress.js",
+    "bin/tasks/store.js",
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-copy.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-execution.ts",
+    "pi/lib/task-outcomes.ts",
+    "pi/lib/task-plan-view.ts",
+    "pi/lib/task-progress.ts",
+    "pi/lib/task-steps.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/references/operations.md",
+    "skills/meta/task/references/progress.md",
+    "tests/task-progress-e2e.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "统一 checkpoint 与 progress，以 events.jsonl 为进度来源，不迁移旧数据。",
+        "location": "bin/tasks/cli.js:15；bin/tasks/store.js:150；bin/tasks/files.js:186；skills/meta/task/references/progress.md:15",
+        "observed": "已从头读取全部 24 个 review.files 文件及其续页。CLI 提供 progress 和 progress-history；写入、当前进度和分页历史均使用 task.progress 事件，不再依赖 checkpoint 归档。目录检查确认旧 checkpoint 模块已移除。model.js 仍容许旧快照字段，但当前投影不消费这些字段，历史校验不接受旧 checkpoint 事件；这与明确不要求后向兼容、不迁移的约束一致。"
+      },
+      {
+        "requirement": "事件 seq 独立于任务 version，进度写入不改变生命周期记录。",
+        "location": "bin/tasks/files.js:283；bin/tasks/files.js:277；bin/tasks/files.js:128；tests/task-progress-e2e.mjs:31",
+        "observed": "commit 从日志尾部计算 seq，进度事件保持 current.version；apply 对 reporting 跳过 task.json 替换。历史校验分别累计事件序号、生命周期修订和归属修订。反例检查包含进度与提案归属交错：归属修订单独计数，不会把 progress 当作生命周期版本增量。E2E 源码比较上报前后 task.json 原文，并检查事件连续性；这些为源码检查，执行成功来自作者日志。"
+      },
+      {
+        "requirement": "轻量 CLI 和绑定脚本支持累计进度、纠正和错误拒绝。",
+        "location": "bin/tasks/progress.js:3；bin/tasks/progress.js:76；bin/tasks/store.js:168；skills/meta/task/references/progress.md:19",
+        "observed": "count、milestone、open 均有输入校验和对应存储处理；超总量、未知 milestone、无依据回退及错误纠正 seq 会在提交前拒绝。正常相同载荷经结构比较返回已有报告。纠正依赖最新 seq，且要求 evidence。证据路径通过实际工作区文件解析器检查。脚本 writer 在启动工作前捕获 attempt，不能通过 update 覆盖该绑定。"
+      },
+      {
+        "requirement": "共享状态操作跨进程串行化，旧绑定脚本在重新派发后失效，同时不影响其他并行步骤。",
+        "location": "bin/tasks/files.js:341；bin/tasks/store.js:245；bin/tasks/store.js:175；bin/tasks/lifecycle.js:114；bin/tasks/lifecycle.js:154；tests/task-progress-e2e.mjs:85",
+        "observed": "追踪 A 创建 writer、B 暂停或阻塞并重新派发、A 再上报的路径：A 的 context 读取结束后允许 B 完成；B 的每次步骤启动使用递增后的 task.version 分配新 attempt。A 后续写入在存储锁内读取当前节点并比较 attempt，因此抛出 Stale progress writer，不增加事件。若 A 先取得锁，则其报告先提交，B 随后执行生命周期转换。锁内操作同步且无 await，不存在同一 JS 线程语句间任意切换。单步骤重启不改变其他节点的 attempt，其他 writer 可继续写入。"
+      },
+      {
+        "requirement": "初始化、错误、重试与中断恢复保持持久化一致性。",
+        "location": "bin/tasks/files.js:46；bin/tasks/files.js:210；bin/tasks/files.js:314；bin/tasks/files.js:362；tests/task-storage-v2.test.js:143；tests/task-storage-v2.test.js:196",
+        "observed": "空存储通过显式 init 创建，重复打开已初始化存储不会重写记录；旧 Markdown 不自动导入。普通读写均在锁内执行，发现 pending journal 时拒绝继续。恢复校验 journal、原记录、已提交日志前缀和尾部精确字节，仅补齐缺失事件字节，再删除 journal；重复 recover 返回 recovered:false。源码回归覆盖部分进度事件写入后恢复，并断言只保留一个事件。锁等待仅重试获取锁，不重放已执行的 action。"
+      },
+      {
+        "requirement": "Pi 展示、历史查询及暂停后的最新进度选择使用新日志。",
+        "location": "pi/lib/current-plan.ts:91；pi/lib/current-plan.ts:123；pi/lib/task-status.ts:15；pi/extensions/csl-panel.ts:159；pi/lib/task-workflow.ts:76；pi/lib/task-detail.ts:37；pi/lib/task-browser.ts:231",
+        "observed": "实际主面板入口调用 taskStatus，消费 summary 生成的 quantity 和 interim；Plan 详情通过 progressDetails 展示报告，History 使用 seq 游标分页。反向并行上报后，暂停 Overview 按报告时间及 seq 选择最新摘要，并跳过没有 status 的进度事件寻找暂停前状态。Overview 始终标记 live，刷新失败保留当前展示并继续重试，关闭时清理计时器。反证：ActivityView 的简化活动详情不消费 quantity，但它不是主面板的 taskStatus 渲染入口，不能据此认定主面板缺陷。"
+      },
+      {
+        "requirement": "计划变化、重置和执行权限变化阻止失效报告污染当前进度。",
+        "location": "bin/tasks/store.js:136；bin/tasks/store.js:247；bin/tasks/store.js:302；bin/tasks/files.js:186；bin/tasks/lifecycle.js:44",
+        "observed": "progress 在锁内核验任务与节点活动状态、依赖就绪、当前上游输入和父任务执行许可。重置及计划修订清除 progressGeneration，后续启动生成新 generation；当前投影按 generation 和 planRevision 筛选，旧事件仍可经历史查询读取。任务暂停期间报告被活动状态检查拒绝，恢复后旧 writer 被 attempt 检查拒绝。历史进度保留与当前写入权限相互独立。"
+      },
+      {
+        "requirement": "执行隔离 E2E，并包括宿主驱动 DeepSeek Flash 合成案例。",
+        "location": "tests/task-progress-e2e.mjs:19；tests/task-storage-v2.test.js:196；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs:19；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json:15；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/verification.log:1",
+        "observed": "E2E 使用临时工作区和真实 CLI，覆盖三种模式、Pi 数据与历史页面、纠正、重新规划及任务和节点级旧 writer 隔离。Flash 脚本执行三次模型请求，由宿主提交结构化动作至真实 CLI，并断言一个 100 项步骤、累计 2 和 4、生命周期版本保持 3；保存结果与这些断言相符。作者日志报告 82 个事件、14 项存储测试及 12 项 Pi 测试通过。Flash 仅证明给定合成批次的宿主驱动流程，不证明自主上报时机或完成全部 100 项。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决。虽然不在当前开放 ledger 中，本轮按指定要求复查。pi/lib/task-workflow.ts:86 按时间及 seq 选择最新并行进度，pi/lib/task-detail.ts:37 保持 Overview 刷新；tests/task-progress-e2e.mjs:74–79 包含逆序并行报告后暂停概览及文本断言。",
+      "TR-2：已解决。bin/tasks/lifecycle.js:168 为每次 tracked 步骤启动分配新 attempt，bin/tasks/progress.js:83 捕获该值，bin/tasks/store.js:175 在锁内拒绝旧绑定。tests/task-progress-e2e.mjs:85–105 覆盖任务和步骤级暂停、阻塞、重新派发以及并行 writer 不受影响。未新增 TR-ID；提供的 nextFinding 为 3。"
+    ],
+    "authorEvidence": "已阅读 results.md、verification.log、review-input-2.json、flash.mjs 和 flash.json，并核对相关测试源码。verification.log 报告 E2E、14 项存储测试、12 项 Pi 测试及技能检查成功，末尾记录所评估 snapshot 校验为 true。本轮独立工作是只读源码、调用链、状态与锁边界追踪，以及 Git diff/status 检查；没有独立执行 shell、测试、模型请求或哈希计算。作者执行结果未表述为本轮亲自运行的结果。",
+    "limits": "本轮为独立只读源码复审，范围为所供 snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16 的全部 24 个必读文件及相关实际入口和依赖。未读取会变化的 owner task.json/events.jsonl，未修改文件或任务状态。精确文件哈希和反馈时漂移检查由 owner/host 执行，本轮依赖其提供的身份与校验记录；未独立验证。完整交互终端、长时间负载和模型自主上报时机没有执行证据，作者已明确列出这些覆盖边界。当前已检查范围内没有得到可行触发路径及可观察后果支持的阻塞缺陷。"
+  },
+  "runId": "116a9387-bbfb-4a17-8805-3280ec6916fe",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/review-input-2.json",
+      "sha256": "93c6640c83b545ffe88cb312f01137d747ab43c3ff627685732e61ad34b585a2"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/verification.log",
+      "sha256": "637092659ed6ab29ec110e719390330e00e9427480cedbdb162bbcfecfa2dc89"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/csl-agent-kit.js",
+      "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "pi/extensions/csl-task-session.ts",
+      "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "sha256": "2e970e4df76351af4029a7595f25d01c72275ee0daec0d0e59da594ccaa30f50"
+    },
+    {
+      "file": "pi/lib/task-projection.ts",
+      "sha256": "43ad40112aa4451078b17416433350190f6f86e36be0ba95abfe2180d5109376"
+    },
+    {
+      "file": "pi/lib/task-interaction.ts",
+      "sha256": "24db92c28f798bccd6682444183178f68b7d34bb86d90b52c28c2f4993b40493"
+    },
+    {
+      "file": "pi/lib/task-renderer.ts",
+      "sha256": "ce49c351fed4cff077d65b030b06ae39e9bc558d1124a0975cbb856abcc10bb9"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3"
+    },
+    {
+      "file": "pi/lib/workflow-preview.ts",
+      "sha256": "4be3356e8f705dabe582755820373f6509c2961dd32fa20acbec81f0a835b63e"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+    },
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/extensions/csl-panel.ts",
+      "sha256": "44f29d9fcc1bc461ce91c5ae8d79d4ea6769a33eca7bda26cd71baeb8008f80d"
+    },
+    {
+      "file": "pi/lib/system-toolbar.ts",
+      "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e"
+    },
+    {
+      "file": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+    },
+    {
+      "file": "pi/lib/task-status.ts",
+      "sha256": "52cee8cbe03bd50874b3e8af2b49277c281ee0f824d5be011f61a71a3c837b7e"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决。虽然不在当前开放 ledger 中，本轮按指定要求复查。pi/lib/task-workflow.ts:86 按时间及 seq 选择最新并行进度，pi/lib/task-detail.ts:37 保持 Overview 刷新；tests/task-progress-e2e.mjs:74–79 包含逆序并行报告后暂停概览及文本断言。",
+    "TR-2：已解决。bin/tasks/lifecycle.js:168 为每次 tracked 步骤启动分配新 attempt，bin/tasks/progress.js:83 捕获该值，bin/tasks/store.js:175 在锁内拒绝旧绑定。tests/task-progress-e2e.mjs:85–105 覆盖任务和步骤级暂停、阻塞、重新派发以及并行 writer 不受影响。未新增 TR-ID；提供的 nextFinding 为 3。"
+  ],
+  "checks": "统一 checkpoint 与 progress，以 events.jsonl 为进度来源，不迁移旧数据。 (bin/tasks/cli.js:15；bin/tasks/store.js:150；bin/tasks/files.js:186；skills/meta/task/references/progress.md:15): 已从头读取全部 24 个 review.files 文件及其续页。CLI 提供 progress 和 progress-history；写入、当前进度和分页历史均使用 task.progress 事件，不再依赖 checkpoint 归档。目录检查确认旧 checkpoint 模块已移除。model.js 仍容许旧快照字段，但当前投影不消费这些字段，历史校验不接受旧 checkpoint 事件；这与明确不要求后向兼容、不迁移的约束一致。\n事件 seq 独立于任务 version，进度写入不改变生命周期记录。 (bin/tasks/files.js:283；bin/tasks/files.js:277；bin/tasks/files.js:128；tests/task-progress-e2e.mjs:31): commit 从日志尾部计算 seq，进度事件保持 current.version；apply 对 reporting 跳过 task.json 替换。历史校验分别累计事件序号、生命周期修订和归属修订。反例检查包含进度与提案归属交错：归属修订单独计数，不会把 progress 当作生命周期版本增量。E2E 源码比较上报前后 task.json 原文，并检查事件连续性；这些为源码检查，执行成功来自作者日志。\n轻量 CLI 和绑定脚本支持累计进度、纠正和错误拒绝。 (bin/tasks/progress.js:3；bin/tasks/progress.js:76；bin/tasks/store.js:168；skills/meta/task/references/progress.md:19): count、milestone、open 均有输入校验和对应存储处理；超总量、未知 milestone、无依据回退及错误纠正 seq 会在提交前拒绝。正常相同载荷经结构比较返回已有报告。纠正依赖最新 seq，且要求 evidence。证据路径通过实际工作区文件解析器检查。脚本 writer 在启动工作前捕获 attempt，不能通过 update 覆盖该绑定。\n共享状态操作跨进程串行化，旧绑定脚本在重新派发后失效，同时不影响其他并行步骤。 (bin/tasks/files.js:341；bin/tasks/store.js:245；bin/tasks/store.js:175；bin/tasks/lifecycle.js:114；bin/tasks/lifecycle.js:154；tests/task-progress-e2e.mjs:85): 追踪 A 创建 writer、B 暂停或阻塞并重新派发、A 再上报的路径：A 的 context 读取结束后允许 B 完成；B 的每次步骤启动使用递增后的 task.version 分配新 attempt。A 后续写入在存储锁内读取当前节点并比较 attempt，因此抛出 Stale progress writer，不增加事件。若 A 先取得锁，则其报告先提交，B 随后执行生命周期转换。锁内操作同步且无 await，不存在同一 JS 线程语句间任意切换。单步骤重启不改变其他节点的 attempt，其他 writer 可继续写入。\n初始化、错误、重试与中断恢复保持持久化一致性。 (bin/tasks/files.js:46；bin/tasks/files.js:210；bin/tasks/files.js:314；bin/tasks/files.js:362；tests/task-storage-v2.test.js:143；tests/task-storage-v2.test.js:196): 空存储通过显式 init 创建，重复打开已初始化存储不会重写记录；旧 Markdown 不自动导入。普通读写均在锁内执行，发现 pending journal 时拒绝继续。恢复校验 journal、原记录、已提交日志前缀和尾部精确字节，仅补齐缺失事件字节，再删除 journal；重复 recover 返回 recovered:false。源码回归覆盖部分进度事件写入后恢复，并断言只保留一个事件。锁等待仅重试获取锁，不重放已执行的 action。\nPi 展示、历史查询及暂停后的最新进度选择使用新日志。 (pi/lib/current-plan.ts:91；pi/lib/current-plan.ts:123；pi/lib/task-status.ts:15；pi/extensions/csl-panel.ts:159；pi/lib/task-workflow.ts:76；pi/lib/task-detail.ts:37；pi/lib/task-browser.ts:231): 实际主面板入口调用 taskStatus，消费 summary 生成的 quantity 和 interim；Plan 详情通过 progressDetails 展示报告，History 使用 seq 游标分页。反向并行上报后，暂停 Overview 按报告时间及 seq 选择最新摘要，并跳过没有 status 的进度事件寻找暂停前状态。Overview 始终标记 live，刷新失败保留当前展示并继续重试，关闭时清理计时器。反证：ActivityView 的简化活动详情不消费 quantity，但它不是主面板的 taskStatus 渲染入口，不能据此认定主面板缺陷。\n计划变化、重置和执行权限变化阻止失效报告污染当前进度。 (bin/tasks/store.js:136；bin/tasks/store.js:247；bin/tasks/store.js:302；bin/tasks/files.js:186；bin/tasks/lifecycle.js:44): progress 在锁内核验任务与节点活动状态、依赖就绪、当前上游输入和父任务执行许可。重置及计划修订清除 progressGeneration，后续启动生成新 generation；当前投影按 generation 和 planRevision 筛选，旧事件仍可经历史查询读取。任务暂停期间报告被活动状态检查拒绝，恢复后旧 writer 被 attempt 检查拒绝。历史进度保留与当前写入权限相互独立。\n执行隔离 E2E，并包括宿主驱动 DeepSeek Flash 合成案例。 (tests/task-progress-e2e.mjs:19；tests/task-storage-v2.test.js:196；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs:19；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json:15；.csl-agent-kit/tasks/tasks/unified-step-progress/evidence/verification.log:1): E2E 使用临时工作区和真实 CLI，覆盖三种模式、Pi 数据与历史页面、纠正、重新规划及任务和节点级旧 writer 隔离。Flash 脚本执行三次模型请求，由宿主提交结构化动作至真实 CLI，并断言一个 100 项步骤、累计 2 和 4、生命周期版本保持 3；保存结果与这些断言相符。作者日志报告 82 个事件、14 项存储测试及 12 项 Pi 测试通过。Flash 仅证明给定合成批次的宿主驱动流程，不证明自主上报时机或完成全部 100 项。",
+  "authorEvidence": "已阅读 results.md、verification.log、review-input-2.json、flash.mjs 和 flash.json，并核对相关测试源码。verification.log 报告 E2E、14 项存储测试、12 项 Pi 测试及技能检查成功，末尾记录所评估 snapshot 校验为 true。本轮独立工作是只读源码、调用链、状态与锁边界追踪，以及 Git diff/status 检查；没有独立执行 shell、测试、模型请求或哈希计算。作者执行结果未表述为本轮亲自运行的结果。",
+  "limits": "本轮为独立只读源码复审，范围为所供 snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16 的全部 24 个必读文件及相关实际入口和依赖。未读取会变化的 owner task.json/events.jsonl，未修改文件或任务状态。精确文件哈希和反馈时漂移检查由 owner/host 执行，本轮依赖其提供的身份与校验记录；未独立验证。完整交互终端、长时间负载和模型自主上报时机没有执行证据，作者已明确列出这些覆盖边界。当前已检查范围内没有得到可行触发路径及可观察后果支持的阻塞缺陷。"
+}

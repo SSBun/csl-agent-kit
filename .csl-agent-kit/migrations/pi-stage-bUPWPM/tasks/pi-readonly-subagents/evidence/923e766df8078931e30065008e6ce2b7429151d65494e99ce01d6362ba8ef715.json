@@ -1,0 +1,98 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "pi-readonly-subagents",
+  "files": [
+    {
+      "path": "docs/guide.md",
+      "sha256": "f9f5b52ca0b5d94f54a876231dccacccff6a65b446e26b7f8bbae3be61b41514",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "60497456054afa3bac26ec158e35527d6fba066932606c3dcb4fd379837ab254",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b6a3991a14222b8e482daf6c4607138f34345731"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b6a3991a14222b8e482daf6c4607138f34345731",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "d2dbced23da3b875cbf33766e2143fb7dc185191ae31f1e80b9fffce66d504e3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1e783c94a1a2b038eb3d962b9d71a414cadb5a24"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1e783c94a1a2b038eb3d962b9d71a414cadb5a24",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "b5989544cb7d80af6343264cd90478b7132e72a0a3a4a877ab3ec57f8fcaeece",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "3bd901287a905252531d13f9e3e1a230ccc443d059285cc9535d6590f29262e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "a1145b0c12063e0c61f0f8f35dd5a85b181b1841f4780bfcb00f714c64ff4a35",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/run-pi-tests.js",
+      "sha256": "5caddc94723ba4a2bb7edf0e70feaa99db7947f39ae1c09a244f54f234bf82e8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fbd26467e361109ada16aa14f008a1800c149c16"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fbd26467e361109ada16aa14f008a1800c149c16",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+Guard 阶段回归
+snapshot:guard-five-phases:aabe1c604a07285586fc12b8401177b1241a7a6166868b30521c50ac005013ab
+v22.22.3
+abaaf2d9d62328e930b3ccd5a87a98f68bddb918a25536e9c59f455d849ac429 bin/tasks/lifecycle.js
+9a0724c1b8dc2351fbf25ed6f80cd1d66755213924c1ab1b0b41ab6314ee803b pi/extensions/csl-guard.ts
+6edf503080a0509478eeaadc3a7b59fa19b4337e643abcca34dbe2429540a2c5 pi/extensions/csl-task-session.ts
+a89b3869b3ee00201ceca08ef0499c6cb22a5204f679cc1b6b5e768939dc1c3a pi/lib/embedded-guard.ts
+77cf9fdc184bed037bc2972246c9890a560361b764c2e0039f4a9b7e992f87a0 pi/lib/guard-controller.ts
+592efdd0c220e2123056e5d23da2a41994b6935414612830471e871f9fe4f949 pi/lib/guard-goal.ts
+54fe8099e762bf3ccc40e701a046f0798569a0a4d35fc46ca682fedfdf13e359 pi/lib/guard-label.ts
+12adf913c9e66bad9fb04207fe0af0c1c1e38e3ff12dcd3a9c758edba5e47c9f pi/lib/guard-loop.ts
+9b447629919772c830cc8bb3a6307975c5c196307afd20ce49ba9fb6487a2565 pi/lib/guard-runtime-preview.ts
+b17d3dd90aa7416ed2509c706809edaecd6f9ca2060e1ae490ae8ca7e689195a skills/meta/agent-guard/SKILL.md
+27d4fa9f123dc484ef55d2ab6a263b8bbac984833b9c6c2cef1c8ef5ee0387e5 skills/meta/agent-guard/references/tool-contract.md
+c5b759e57941573d62db8b0a4afb080758e8c0846591a43c659c819a0d414e17 tests/guard-controller.test.mjs
+db6946d94858e7f88123d455c76dad8c89015e88818ec2cc0bbfd79577836fad tests/run-pi-tests.js
+npm run test:pi
+退出码 0
+ok 1 - P3 bounded loop sends ten times, distinct tasks, no eleventh
+ok 2 - P3 weather coalesces missed windows, preserves anchor and resumes same task
+ok 3 - P3 no-progress limit ignores notes and resets only on a new receipt
+ok 4 - P4 stage verification, reopen a completed task and finish after reassessment
+ok 5 - P4 stale assessments cannot close a changed task
+ok 6 - P5 persisted last slot cannot replay, verified reconciliation closes once
+ok 7 - P5 restart before wake, stop fence, UI and stale event rejection
+ok 8 - P5 duplicate delivery ID in a later round is held
+ok 9 - P5 evaluator gets a single isolated message with no tools
+ok 10 - P5 Pi extension dispatch, tool admission, external receipt and settlement
+ok 11 - P2 replay and precedence
+ok 12 - P1 contracts distinguish goal, infinite and bounded loops
+# tests 105
+# pass 105
+# fail 0
+# skipped 0
+node --test tests/task-storage-v2.test.js
+退出码 0
+# tests 14
+# pass 14
+# fail 0
+# skipped 0
+tsc --noEmit --skipLibCheck --allowImportingTsExtensions --target es2022 --module esnext --moduleResolution bundler pi/extensions/csl-guard.ts pi/extensions/csl-task-session.ts
+退出码 0
+node evals/scripts/evals.js check skills/meta/agent-guard
+退出码 0
+Summary: 1 passed, 0 warning, 0 failed.
+运行前后全部文件与评审快照中的 SHA-256 一致。模型、外发和 Pi 事件用隔离模拟，Task 存储使用临时工作区。

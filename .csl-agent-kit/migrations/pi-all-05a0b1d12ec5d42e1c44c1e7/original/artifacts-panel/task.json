@@ -1,0 +1,201 @@
+{
+  "schema": "task/v2",
+  "id": "artifacts-panel",
+  "title": "跨任务可读产物面板",
+  "version": 14,
+  "updatedAt": "2026-12-17T08:45:28.381Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T08:37:34.683Z",
+  "scope": "Pi 当前项目 /artifacts 浏览筛选预览打开，含旧版任务，不写入历史数据",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "panel",
+      "description": "统一浏览任务内可读 Markdown"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "汇总文档与面板交互"
+    },
+    {
+      "id": "check",
+      "description": "验证实际文档和按键"
+    }
+  ],
+  "startedAt": "2026-12-17T08:37:34.782Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-17T08:37:34.906Z",
+      "result": "实现 /artifacts 和 /tasks artifacts 命令，复用资源页。",
+      "finishedAt": "2026-12-17T08:41:40.135Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T08:41:40.608Z",
+      "result": "模拟终端逐份预览 57 份，验证筛选、分页和返回，严格类型检查通过。",
+      "finishedAt": "2026-12-17T08:41:41.070Z"
+    }
+  },
+  "results": {
+    "panel": "通过实际注册命令与 Pi 主题、模拟终端逐份预览 57 个文档，旧版 role-registry、多词混合大小写、无结果筛选、翻页返回成功。严格 tsc 与 diff --check 通过。未启动外部应用、未运行单测。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "targetIds": [
+        "panel"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": "pi/lib/task-artifacts.ts",
+      "targetIds": [
+        "panel"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "targetIds": [
+        "panel"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": "docs/guide.md",
+      "targetIds": [
+        "panel"
+      ]
+    }
+  ],
+  "summary": "项目级任务文档浏览，过滤文件名、任务 ID、标题，无额外索引。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨任务本地文件读取与 TUI 操作",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "3eba020b0e6e5461c8d748f86327805b6e80629fbd19d67426af34f5e09f3d8c",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "30731f5265836c62ca7d757b25cfca82cf0ec7534c9cb62e318df14d6c32f11f",
+        "git": "a82422b03318a444a4232fe4e283754dd75e5a9ac876791c1ad92b061cdafc0f"
+      },
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "d8c6915445094967d866f3b19c7373fae4c83bee2ed0617f91a501bfc5aa3b9f",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e",
+    "snapshot": "snapshot:artifacts-panel:316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e",
+    "extra": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1725632b82d8cd031a5182eaadad52eebb64baffe99e430a85c271f63f02d968"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242",
+        "git": "355e417c65ae487742e3615ecde3b238d9849aad59e243e938b9150b7f51729b"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88",
+        "git": "412629a464698917ea0550cebedce91ac65d0ea3a8c5b556b3ec47650a68ea12"
+      },
+      {
+        "file": "bin/tasks/checkpoint.js",
+        "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T08:45:27.025Z",
+      "kind": "review",
+      "text": "复核可选 list、旧版目录、预览和返回，独立审查无阻断发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b6d730b6-a824-4d24-aa2b-1742b4798827",
+      "snapshot": "snapshot:artifacts-panel:316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e",
+      "outcome": "no blocking findings",
+      "archiveHash": "83d3d26bc07d1b6ca121cfc341bfb166f153ec28adbaddfc51675670988a0c6a"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "审查后严格类型通过。Pi 主题模拟终端逐份预览 57 项，空目录和无格式标记旧任务验证通过。未启动外部应用，未运行单测。",
+    "at": "2026-12-17T08:45:27.708Z"
+  },
+  "completedAt": "2026-12-17T08:45:28.381Z"
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-versioned-update",
   "title": "版本化记忆 UPDATE 与回归测试",
   "version": 17,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "write",
-      "description": "实现版本和图支持更新"
+      "description": "实现版本和图支持更新",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "index",
-      "description": "实现向量复用和持久化同步"
+      "description": "实现向量复用和持久化同步",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "tests",
-      "description": "新增并运行隔离测试和相关回归"
+      "description": "新增并运行隔离测试和相关回归",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T08:09:13.905Z",
@@ -165,7 +174,7 @@
   "summary": "增加单条 memory update、历史和审批保护、按版本维护图关系及索引恢复，附中文说明和隔离测试。保留旧 revise。模型语义仍由调用方判定。",
   "review": {
     "reason": "跨存储版本、图支持和事务恢复",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/cli.js",
@@ -348,6 +357,12 @@
       "kind": "review",
       "text": "独立审查无阻断问题，已核对事务、审批兼容、支持关联和水位确认分支。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-22T08:27:32.346Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

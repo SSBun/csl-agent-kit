@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "recent-session-tasks",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "空闲时展示本会话最近三个任务",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "无运行中聚焦任务时按当前会话最近聚焦顺序显示最多三个不同任务及状态，支持点击详情，保留运行视图"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/recent-session-tasks.md",
+    "sha256": "f104bc7906b83bf4a59c79a117a02bf42f6a7b9afcd37525b042f8fe6d864492",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 20:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "读取当前分支焦点记录，按最近顺序去重，关联现有索引并核对分支切换、点击和运行视图。",
+    "result": "- T1: 当前分支三项去重、状态和点击，空分支隐藏与运行恢复均模拟通过\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后严格类型和分支模拟通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

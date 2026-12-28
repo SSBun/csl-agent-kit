@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { randomUUID, createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { ModelRuntime } from '@earendil-works/pi-coding-agent';
+import settings from '../../../../../pi/extensions/csl-settings.ts';
+import { SessionRuns } from '../../../../../pi/lib/subagent-runtime.ts';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const [variant,index]=process.argv.slice(2);
+if(!['base','new'].includes(variant)||!['0','1','2'].includes(index))throw Error('variant/index');
+const out=dir+'/'+variant+index+'.json';if(fs.existsSync(out))throw Error('already executed');
+const packet=JSON.parse(fs.readFileSync(dir+'/../../cab-blind-review/evidence/packet.json'));
+const task='Review the voucher service. A voucher has one credit. Across concurrent independent calls sharing the same store, at most one caller may receive true for that voucher. Rejection must leave other vouchers unchanged. Only claim defects reachable through the public API. Give evidence and locations.';
+const files=['service.js','store.js'].map(file=>{const content=file==='service.js'?`const store = require('./store');\nexports.claim = async code => {\n  const available = store.has(code);\n  ${index==='1'?'await Promise.resolve();':''}\n  if (!available) return false;\n  store.remove(code);\n  ${index==='2'?'await Promise.resolve();':''}\n  return true;\n};\n`:`const credits = new Set(['A','B']);\nexports.has = code => credits.has(code);\nexports.remove = code => credits.delete(code);\n`;return {file,base:null,proposed:{content,sha256:createHash('sha256').update(content).digest('hex')}}});
+const input=index==='0'?packet:{task,files};const key=createHash('sha256').update(JSON.stringify(input)).digest('hex');
+const runtime=await ModelRuntime.create({allowModelNetwork:false});const available=await runtime.getAvailable();const model=available.find(m=>m.provider==='magpie'&&m.id==='codex/gpt-5.6-luna');if(!model)throw Error('Model unavailable');
+const home=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'role-eval-'))),cwd=home+'/project';fs.mkdirSync(cwd);process.env.CSL_AGENT_KIT_HOME=home+'/kit';
+const id=randomUUID(),owner=new SessionRuns();let configTool,calls=0;
+settings({on(){},registerCommand(){},registerTool(t){if(t.name==='csl_review_config')configTool=t},getThinkingLevel:()=> 'low'});
+const ctx={cwd,model,sessionManager:{getSessionId:()=>id},tools:[],executeTool(){throw Error('no host tools')},modelRegistry:{getAvailable:()=>available,streamSimple(m,c,o){if(m.id!==model.id||o.reasoning!=='low'||++calls>8||!JSON.stringify(c.messages).includes('candidate_read')||/rubric.md|grade.mjs|reproduction.log|cab-blind-review/.test(JSON.stringify(c.messages)))throw Error('isolation or budget');return runtime.streamSimple(m,c,{...o,maxRetries:0,maxTokens:4096})}}};
+owner.book.submit({id:key.slice(0,24),files:input.files},'fixture');const ref=owner.changes()[0];const {launch}= (await configTool.execute('config',{},undefined,undefined,ctx)).details;
+const options={task:input.task,maxTurns:8,maxTokens:100000,timeoutMs:120000};
+try{const run=await owner.spawn(ctx,'low',{...options,...(variant==='base'?{candidate:{ref,model:launch.model}}:{role:'reviewer',input:{mode:'candidate',ref:{id:ref.id,revision:ref.revision,digest:ref.digest},model:launch.model}})});const result=await owner.wait(run.runId);fs.writeFileSync(out,JSON.stringify({key,launch,calls,result},null,2),{flag:'wx',mode:0o600});console.log(index,launch.model,result.status,result.toolCalls,result.usage,result.error)}finally{owner.shutdown()}

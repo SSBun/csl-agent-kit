@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fix-task-target-presentation-after-contract-refactor",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修正工作契约重构后的目标确认展示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "需要确认目标时，使用固定标题 Task Target，按标准格式展示目标、完成条件及必要的范围。"
+    },
+    {
+      "id": "t2",
+      "description": "普通目标确认只展示目标和一句简短确认问题。确认消息省略内部流程、规则来源和确认原因。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-task-target-presentation-after-contract-refactor.md",
+    "sha256": "7f853957eaa45ff272b267a34c72d3f1109c809d31c98ac4300c74fbd5481cfa",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 10:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对会话注入的契约和共享展示规范，定位两者之间的指引缺口。\n2. 在确认入口补齐展示要求，通过注入输出和模拟回复验证格式与文案。",
+    "result": "- T1: 启动指引使用固定标题和本地化字段，指向有效的共享展示规范。三个宿主的分发输出均含该指引，书签模拟已用 Pi 渲染。\n- T2: 启动指引将普通确认限定为结构化目标和一句问题，保留现有的省略原因规则。书签模拟无内部说明。未回放新会话模型输出。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 内容快照、两仓差异格式和协议链接核验通过，核验范围为源码注入和本次模拟。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

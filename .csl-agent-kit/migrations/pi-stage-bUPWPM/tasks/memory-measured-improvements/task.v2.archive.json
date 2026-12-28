@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "memory-measured-improvements",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按基线优化记忆系统并对照复测",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依据评估落实已确认的各项改进，报告同样本复测差异与局限。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-measured-improvements.md",
+    "sha256": "cd8cca7b953934cc0b5d9e32f46ed391d3f367f82880c161136d7a95e471ba68",
+    "kind": "task",
+    "parent": "memory-evaluation-and-evolution",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 扩展隔离评估与旧版记录，保留原 18 场景和比较器。\n2. 依据漏召回、旧记录、重复项、大输出及读写成本改进 CLI、生命周期与调用协议。\n3. 对照复测并验证兼容性，记录尚未达到的建议指标。当前无子代理工具。",
+    "result": "- T1: evals/memory/README.md 与前后报告。原套件召回 73.33% 至 80%，两种存储适配器迁移通过，语义和存储目标尚有差距。\n- Review gate: Skipped — [no-subagent] 当前 Pi 工具列表没有独立只读子代理调度工具",
+    "verification": "- Passed: 核验快照和比较器，语法与 Skill 质量门禁通过，限制已记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

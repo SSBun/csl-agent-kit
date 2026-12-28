@@ -1,0 +1,118 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-formation-evaluation",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "765c8e1ca7fb279d8e261137eca762ae08995656c913e7f8ff6941c202c36f36",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "79aca152f0c487e85a118736a22c4af1748337fd2865cd3a18e99ef502b2cde0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "4cbaed445e75775e6a1c0905541a7ae56d600ed9937b0986013b13998509b92c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "853c72335e9e94a144231c8e36f5fe7ef8dac26751e1c4d8720e500d864ac909",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/compare-real.js",
+      "sha256": "c6e08a6828879386e3828bec6fdf0e0df4485dd2ffb07c3642038f03904e050e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/isolated-agent.js",
+      "sha256": "4329fef75936fb91bf8b2b6492af523ab0ab520c6289cb5d514828ef79bb5183",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-after.json",
+      "sha256": "4e878d05d7b91ef8da6c25c3cd7e49ac9931aba2ab74d8aaec3d07e8a769c9d3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-baseline-prompt.txt",
+      "sha256": "c9bd30a61d45992f5a0449d030e61d288cbc4ceb3982506ff4fda8f14e706f7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-before.json",
+      "sha256": "0ccfed7fd8376ebdac638f122f66fa1806094d6cdcf8815d7415f71d16a202bd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-formation.js",
+      "sha256": "88b3ec95b09c04315eefb6cf1fa3b71ac2ba4776f5f744605c3f4f164b3ff0d4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-retrieval.json",
+      "sha256": "ddc8d0f561b073af7d19adb54c34e3ab866345a50926fe48b2428328d1ddc53b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-zh-after.json",
+      "sha256": "1d424b1551b46706eb9fb35a14caf2283cc5637608f0650e7be4e3def7e26c1f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-zh.js",
+      "sha256": "ca60cd27febd486cddf55dce73afb59977611a2061924d8e01131e212610af0b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-zh.json",
+      "sha256": "cdf8998c3d345064f16365c09e1bc16d6bf233a12202f3bf8d1b8cfc781afdc7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"id":"memory-panel-reload","version":1,"type":"task.created","at":"2026-12-17T05:23:47.721Z","change":{"status":"pending","planRevision":1}}
+{"id":"memory-panel-reload","version":2,"type":"task.start","at":"2026-12-17T05:23:47.793Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-panel-reload","version":3,"type":"task.node","at":"2026-12-17T05:23:47.919Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"in_progress"}}
+{"id":"memory-panel-reload","version":4,"type":"task.node","at":"2026-12-17T05:24:33.044Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"completed"}}
+{"id":"memory-panel-reload","version":5,"type":"task.node","at":"2026-12-17T05:24:33.169Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fix","nodeStatus":"in_progress"}}
+{"id":"memory-panel-reload","version":6,"type":"task.node","at":"2026-12-17T05:25:48.102Z","change":{"status":"in_progress","planRevision":1,"nodeId":"fix","nodeStatus":"completed"}}
+{"id":"memory-panel-reload","version":7,"type":"task.describe","at":"2026-12-17T05:25:48.227Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-panel-reload","version":8,"type":"task.result","at":"2026-12-17T05:25:48.342Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"memory-panel-reload","version":9,"type":"task.note","at":"2026-12-17T05:25:48.464Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-panel-reload","version":10,"type":"task.assess","at":"2026-12-17T05:25:53.016Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-panel-reload","version":11,"type":"task.feedback","at":"2026-12-17T05:28:25.910Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-panel-reload","version":12,"type":"task.report","at":"2026-12-17T05:28:34.568Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-panel-reload","version":13,"type":"task.verify","at":"2026-12-17T05:28:34.763Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-panel-reload","version":14,"type":"task.complete","at":"2026-12-17T05:28:35.000Z","change":{"status":"completed","planRevision":1}}

@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "design-task-target-alignment-evals",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立项目级评测工作区",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仓库根目录存在可持续扩展的 `evals/` 工作区，明确保存共享评测脚本、各评测套件、生成结果和评测 skills 的边界。"
+    },
+    {
+      "id": "t2",
+      "description": "Task Target Alignment 评测 skill 的源码保存在根目录 `evals/` 下，并通过项目级发现入口只在当前仓库激活，不进入共享 skills、全局安装或 Pi 共享命令枚举。"
+    },
+    {
+      "id": "t3",
+      "description": "现有 Task Target Alignment 评测设计改用新的项目级路径，目录、skill package、发现边界和 Context 通过确定性验证。"
+    }
+  ],
+  "scope": "- Included: 在仓库根目录建立统一 `evals/` 工作区、项目级 skill 发现边界和 Task Target Alignment 评测设计入口。\n- Excluded: 本轮实现完整 scorer／case corpus、运行付费模型 eval、修改共享协议或生产 guard，以及把评测 skills 暴露到共享发布或全局安装。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/design-task-target-alignment-evals.md",
+    "sha256": "02dedb8e76f975be0e8e5b9c22bb4594facaddef643af2950fd40b4e8c75798c",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-08-29 10:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 创建根 `evals/` 说明、共享 scripts 边界、Task Target Alignment suite 说明和生成结果忽略规则。\n2. 在 `evals/skills/` 创建 `task-target-alignment-eval` project-local skill，并从 `.agents/skills/` 建立唯一相对 symlink 发现入口。\n3. 将当前评测设计中的 fixture、runner 和 skill Authority 更新为新的根级路径，同时在 Context 中记录项目专用边界。\n4. 验证 symlink 解析与 skill 发现、Skill Quality、结构／语言约定、Context validate 和 `git diff --check`；不运行付费 model eval 或未授权项目测试。",
+    "result": "- T1: 已建立根 evals/，包含总说明、共享 scripts 边界、Task Target Alignment suite 入口、project-local skills source 和 ignored results 规则。\n- T2: task-target-alignment-eval 源码位于 evals/skills，并由 .agents/skills 相对 symlink 发现；Pi loader 观察为 project scope，layout check 确认 npm/shared skills 未包含它。\n- T3: canonical task design 与 CTX-project-evals 已切换到根 evals 路径；layout script、Node 语法、Skill Quality、Pi skill discovery、Context validate 和 diff check 均通过。\n- Review gate: Skipped — 用户未要求 adversarial review、Reviewer–Editor 循环或独立批准。",
+    "verification": "- Passed: check-project-evals 返回 valid/project scope/published false，Skill Quality 1 pass 0 warning，Context validation 无错误；未运行未授权项目测试或付费模型 eval。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "clean-workspace-preview",
+  "files": [
+    {
+      "path": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "46f1b453de2bf0e4664f3ede7c6d048bd84c72b09c5b6d80c6fdf2d66d948a74",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "aded5c16d65aefdd62c74e93176cbf47d80ec482112cd43ac89010f3c34821ff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

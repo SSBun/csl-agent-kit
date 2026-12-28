@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "merge-plan-execution",
   "title": "合并计划与执行标签",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "merge",
-      "description": "整合详情展示和导航"
+      "description": "整合详情展示和导航",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对渲染与类型"
+      "description": "核对渲染与类型",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T07:24:02.689Z",
@@ -82,9 +88,8 @@
   ],
   "summary": "计划和执行共用一个标签，保留滚动、状态和复制。模拟终端检查通过，未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "目标明确，仅合并 Pi 详情展示。影响限于标签、渲染和文本复制，复用现有图与执行数据，无存储或执行逻辑变化，易回退。已核对两种宽度、滚动切换和复制并通过类型检查。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -116,5 +121,13 @@
     "evidence": "最终 diff --check 和 TypeScript 检查通过，已核对合并标签、滚动、切换和复制。",
     "at": "2026-12-17T07:27:15.656Z"
   },
-  "completedAt": "2026-12-17T07:27:15.860Z"
+  "completedAt": "2026-12-17T07:27:15.860Z",
+  "notes": [
+    {
+      "at": "2026-12-17T07:27:15.656Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

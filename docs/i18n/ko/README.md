@@ -4,7 +4,9 @@
 
 # CSL Agent Kit
 
-**Pi 전용 네이티브 에이전트 프레임워크**
+*이제는 코드를 한 줄 한 줄 직접 쓰지 않더라도, 내 프로젝트에서 무슨 일이 일어나고 있는지는 여전히 알아야 합니다.*
+
+**Pi 세션이 바뀌어도 작업 진행 상황을 확인하세요.**
 
 Pi에서 작업 관리, 하위 에이전트 협업, 검토, 메모리, 규칙 및 세션 감독을 지원합니다.
 
@@ -22,11 +24,25 @@ Pi에서 작업 관리, 하위 에이전트 협업, 검토, 메모리, 규칙 �
 
 </div>
 
-## 사용 예시
+## 세 작업 중 어떤 작업이 내 결정을 기다릴까요?
+
+어제 JSON 출력을 유지하기로 했습니다. 오늘 새 Pi 세션에서 `/tasks`를 열면 두 작업이 막혀 있습니다. 직접 결정할 일은 하나입니다.
+
+| 예시 작업 | 상태 | 다음 단계 |
+| --- | --- | --- |
+| `api-fields` | 차단됨 | CSV 열 순서를 `id,name` 또는 `name,id`로 정합니다. |
+| `csv-export` | 차단됨 | 열 순서가 정해질 때까지 기다리고 JSON 관련 결정을 확인합니다. |
+| `fix-label` | 진행 중 | 오타 수정은 독립적으로 계속할 수 있습니다. |
+
+[모델 호출 없이 예시 기록 만들기(중국어)](../../three-tasks.md) · [소스 설치(영어)](../../release-candidate.md)
+
+<details>
+<summary>프롬프트 예시와 CLI 도움말</summary>
+
 
 ```text
-task-plan을 사용해 이 변경의 구현 계획을 세워 주세요. 제품 코드는 아직 수정하지 마세요.
-task-review로 현재 변경 사항을 검토하고 파일을 수정하지 말고 문제만 알려 주세요.
+task를 사용해 이 변경의 구현 계획을 세워 주세요. 제품 코드는 아직 수정하지 마세요.
+task로 현재 변경 사항을 검토하고 파일을 수정하지 말고 문제만 알려 주세요.
 agent-rules로 이 프로젝트에 적용되는 규칙을 나열해 주세요.
 ```
 
@@ -40,11 +56,25 @@ Usage:
 Run "csl-agent-kit install --help" for details.
 ```
 
+</details>
+
 ## 빠른 시작
+
+이 안내는 소스 버전 기준입니다. `npm view @ssbun/csl-agent-kit version`으로 확인하세요. npm 5.0.0에는 Guard, Memory, Settings, Subagent 확장이 없습니다. [설치 안내(영어)](../../release-candidate.md)
+
+Memory는 기본으로 켜져 있습니다. 지원되는 macOS와 Linux에서는 설치 시 또는 첫 프로젝트 세션에 약 639 MB의 모델을 다운로드할 수 있습니다. 기록은 로컬에 평문으로 저장되며 화면에 표시된 대화와 프로젝트 검증 자료가 설정한 모델 제공업체에 전송될 수 있습니다. 설치와 Pi 실행 시 모두 `CSL_MEMORY_ENABLED=0`을 설정하면 Memory가 꺼지고 `CSL_MEMORY_EMBEDDING=0`은 임베딩만 끕니다. 추가 모델 호출에 비용이 들 수 있습니다.
+
+Pi에 CSV 내보내기 계획만 세우고 JSON을 유지하기로 한 결정을 기록해 달라고 하세요. 같은 프로젝트의 새 세션에서 `/tasks`를 열어 진행 상황과 결정을 확인하세요.
 
 먼저 Pi를 설치하세요. CLI에는 Node.js 18 이상이 필요합니다.
 
-먼저 설치 내용을 미리 확인합니다.
+### 소스에서 데모 실행
+
+[두 세션 안내서(영어)](../../release-candidate.md)에 따라 Memory를 끄고 로컬 소스를 설치하세요.
+
+### npm 배포판
+
+설치 내용을 미리 확인합니다. `--dry-run`을 지정해도 `npx`가 패키지를 다운로드하고 설치 스크립트를 실행할 수 있습니다.
 
 ```bash
 npx @ssbun/csl-agent-kit install --dry-run
@@ -73,25 +103,25 @@ npm 패키지와 현재 소스의 버전은 다를 수 있습니다. 배지는 n
 
 | 상황 | 기능 | 결과 |
 | --- | --- | --- |
-| 변경 계획 수립 | `task-plan`, `task-grill` | 코드를 수정하기 전에 기대하는 결과를 정하고 미해결 사항을 확인합니다. |
-| 작업 실행 | `task-execute`, `task-queue` | 한 작업을 실행하거나 여러 작업을 순서대로 진행하고 나중에 재개할 수 있도록 진행 상황을 저장합니다. |
-| 여러 작업에 공통 요건 적용 | `task-topic`, `agent-rules`, `agent-sops` | 장기 명세, 지속적으로 적용할 규칙, 상황별 절차를 관리합니다. |
-| 변경 사항 검토 | `task-review` | 파일을 수정하지 않고 문제를 보고합니다. |
+| 변경 계획 수립 | `task`, `task-grill` | 코드를 수정하기 전에 기대하는 결과를 정하고 미해결 사항을 확인합니다. |
+| 작업 실행 | `task` | 한 작업을 실행하거나 여러 작업을 순서대로 진행하고 나중에 재개할 수 있도록 진행 상황을 저장합니다. |
+| 여러 작업에 공통 요건 적용 | `task`, `agent-rules`, `agent-sops` | 장기 명세, 지속적으로 적용할 규칙, 상황별 절차를 관리합니다. |
+| 변경 사항 검토 | `task` | 파일을 수정하지 않고 문제를 보고합니다. |
 
-작업 워크플로는 계획 작성, 단일 결과 실행, 여러 결과 조율을 지원합니다. 기본 확인 모드는 본격적인 구현 전에 목표를 보여 줍니다. SOLO는 사용자가 허용한 범위 안에서 반복 확인을 줄입니다. 검토 수준은 위험에 따라 정합니다. 복잡하거나 위험이 높은 작업은 격리된 하위 에이전트를 사용할 수 있으면 독립 검토를 거칩니다. 사용할 수 없으면 자동 검토를 생략한 이유를 기록하고 알립니다. 자체 점검, 최종 검증, 명시적으로 요청한 검토는 여전히 필수입니다.
+작업 워크플로는 계획 작성, 단일 결과 실행, 여러 결과 조율을 지원합니다. 기본 확인 모드는 본격적인 구현 전에 목표를 보여 줍니다. SOLO는 사용자가 허용한 범위 안에서 반복 확인을 줄입니다. 검토 수준은 위험에 따라 정합니다. 복잡하거나 위험이 높은 작업은 독립 검토가 필요합니다. 검토를 마칠 수 없으면 다시 시도하거나 작업을 차단 상태로 유지합니다.
 
 ## Session Guard
 
-`/guard` · Activity · Guard Instructions · [Session Guard 가이드(중국어)](../../../pi/GUARDS.md)
+`/guard` · Mission · Activity · Instructions · History · [Session Guard 가이드(중국어)](../../../pi/GUARDS.md)
 
 ## 스킬 목록
 
-현재 소스의 [skills/meta](../../../skills/meta/)에는 15개 스킬이 포함되어 있습니다. 이름을 클릭하면 해당 `SKILL.md`가 열립니다.
+[Pi](../../../package.json) · [skills/meta](../../../skills/meta/) · 9 `SKILL.md`
 
 | 분류 | 스킬 |
 | --- | --- |
-| 작업과 주제 | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
-| 에이전트 도구 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| 작업과 주제 | [task](../../../skills/meta/task/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md) |
+| 에이전트 도구 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
 | 보조 도구 | [archive](../../../skills/meta/archive/SKILL.md) |
 
 [CSL Skills](https://github.com/SSBun/csl-skills#readme)는 `repo-map`, `bug-fix`, `git-conflict` 등 별도로 설치하는 스킬 14개를 제공합니다. 내장 커밋 훅은 제거되었지만 이 모음의 `commit-guard`는 수동으로 실행할 수 있습니다. **비공개 저장소이므로 접근 권한이 필요합니다**.
@@ -109,7 +139,7 @@ npm 패키지와 현재 소스의 버전은 다를 수 있습니다. 배지는 n
 
 `/csl-settings`에서 검토 모델, 추론 수준, 작업 확인 설정을 지정합니다. 기본 검토 모델과 추론 수준은 상위 세션에서 물려받습니다. `solo`는 현재 프로젝트의 저장된 기본 설정을 변경하고 `inherit`는 프로젝트의 재정의를 제거합니다. 이 Pi 명령에는 확장 기능이 필요합니다.
 
-사용자 데이터 경로의 기본값은 `~/.csl-agent-kit/`이며 `CSL_AGENT_KIT_HOME`으로 바꿀 수 있습니다. 프로젝트 데이터의 목표 경로는 `.csl-agent-kit/`입니다. 기존 작업 공간의 데이터를 옮기기 전에 설치된 읽기·쓰기 구성 요소의 지원 범위를 확인하고 `agent-migration`으로 명시적으로 이전하세요.
+사용자 데이터 경로의 기본값은 `~/.csl-agent-kit/`이며 `CSL_AGENT_KIT_HOME`으로 바꿀 수 있습니다. 프로젝트 데이터의 목표 경로는 `.csl-agent-kit/`입니다. 기존 작업 공간의 데이터를 옮기기 전에 설치된 읽기·쓰기 구성 요소의 지원 범위를 확인하고 [docs/storage.md](../../../docs/storage.md)으로 명시적으로 이전하세요.
 
 자세한 내용은 [설정 가이드](../../../docs/guide.md)와 [저장소 명세](../../../docs/storage.md)를 참고하세요.
 
@@ -119,7 +149,7 @@ npm 패키지와 현재 소스의 버전은 다를 수 있습니다. 배지는 n
 - 업데이트한 뒤 호스트 지침에 따라 다시 로드하세요. 이미 실행 중인 세션은 캐시된 스킬이나 확장 기능을 계속 사용할 수 있습니다.
 - 모델과 외부 서비스에는 별도 인증 정보나 할당량이 필요할 수 있습니다. 설치만으로 접근 권한이 부여되지는 않습니다.
 - 언어 전환은 프로젝트 README에 적용됩니다. 소프트웨어 화면과 참조 문서에서 사용할 수 있는 언어는 다를 수 있습니다.
-- 저장소에 [공유 이미지](../../../docs/assets/social-preview.png)와 [편집 가능한 SVG](../../../docs/assets/social-preview.svg)가 있습니다. GitHub 저장소는 현재 기본 공유 미리보기를 사용합니다.
+- [GitHub 공유 이미지](../../assets/github-preview.png) · [편집 가능한 SVG](../../assets/github-preview.svg) · [미디어 자료](../../press-kit.md)
 
 ## 문서
 
@@ -127,7 +157,7 @@ npm 패키지와 현재 소스의 버전은 다를 수 있습니다. 배지는 n
 | --- | --- |
 | 설치 방식 선택, 규칙 설정, Pi 확장 기능 사용 | [설정 가이드](../../../docs/guide.md) |
 | 데이터 위치와 마이그레이션 제한 확인 | [저장소 명세](../../../docs/storage.md) |
-| 장기 주제 및 공유 명세 관리 | [Topic 명세](../../../skills/meta/task-topic/references/topic-contract.md) |
+| 장기 주제 및 공유 명세 관리 | [Topic 명세](../../../skills/meta/task/references/operations.md) |
 | 자동화 훅 생성 또는 관리 | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [설계 문서](../../../docs/rfcs/agent-hooks.md) |
 | 타사 스킬 출처와 업스트림 변경 내용 확인 | [타사 스킬 통합 절차](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | 변경 이력 확인 | [CHANGELOG](../../../CHANGELOG.md) |

@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "install-xcodebuildmcp-pi",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Pi 安装 XcodeBuildMCP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "XcodeBuildMCP 按上游支持方式安装并注册到当前用户的 Pi MCP 配置。"
+    },
+    {
+      "id": "t2",
+      "description": "Pi 能发现并连接该 server，且可列出其工具或返回明确的运行依赖状态。"
+    },
+    {
+      "id": "t3",
+      "description": "安装仅修改必要的用户级配置，不影响现有 MCP servers。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/install-xcodebuildmcp-pi.md",
+    "sha256": "ea212dea5ca49a463be6211d99565b56f69cd14a4b94560229d77fb5068ac063",
+    "status": "completed",
+    "original": "Completed (2026-08-07 13:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对 XcodeBuildMCP 上游安装说明、Pi 扩展机制和当前 MCP adapter 配置。\n2. 使用最小受支持方式安装并注册 server。\n3. 在 Pi 中连接并验证 server 状态、工具发现和既有配置保留情况。",
+    "result": "- T1: 在用户级共享 MCP 配置 `/Users/caishilin/.config/mcp/mcp.json` 中注册 `xcodebuildmcp`，使用上游支持的 `npx -y xcodebuildmcp@latest mcp`；首次连接已缓存 `xcodebuildmcp@2.7.0`。\n- T2: 新 Pi 进程成功连接 server；Pi 报告 28 个可用项，缓存证据为 24 个 tools 加 4 个 resources。\n- T3: 配置仍同时包含 `tolaria` 与 `xcodebuildmcp`，原有 `tolaria` 定义未改变。",
+    "verification": "- `npx -y xcodebuildmcp@latest --version` → `2.7.0`\n- `npx -y xcodebuildmcp@latest tools` → 72 canonical / 100 total CLI tools\n- `pi -p --no-session --thinking off --tools mcp ...` → `已连接`，`工具数量：28`\n- `jq` 检查 `mcp-cache.json` → `24 tools + 4 resources`\n- Review gate: Skipped — 用户未要求独立 adversarial review。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

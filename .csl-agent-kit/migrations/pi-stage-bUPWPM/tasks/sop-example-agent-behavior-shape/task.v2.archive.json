@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-example-agent-behavior-shape",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Example Agent Behavior Shape",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove revision history from the SOP example."
+    },
+    {
+      "id": "s2",
+      "description": "Replace product-style sections with agent behavior guidance."
+    },
+    {
+      "id": "s3",
+      "description": "Keep confirmation gates, error handling, success criteria, and lessons."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the example and audit with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-example-agent-behavior-shape.md",
+    "sha256": "338eab7440f7691d120cd8986d9f40e45da6d37bc9a3a1cb7104d3584d9a62c0",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove revision history from the SOP example.\n- [x] Replace product-style sections with agent behavior guidance.\n- [x] Keep confirmation gates, error handling, success criteria, and lessons.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the example and audit with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

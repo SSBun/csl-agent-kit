@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSL Agent Kit 契约按阶段加载方案</title>
+<style>
+:root { color-scheme: light; --paper: #f7f8f3; --ink: #162821; --muted: #4d6258; --line: #d6ded4; --accent: #075e4e; --white: #fff; --green: #155439; --red: #842b2b; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid #147b67; outline-offset: 3px; }
+.wrap { width: min(calc(100% - 3rem), 1080px); margin-inline: auto; }
+.hero { background: #102b23; color: #f3faf4; padding: clamp(2.7rem, 7vw, 6rem) 0 2.3rem; }
+.status { color: #bce0c5; font-size: .83rem; letter-spacing: .06em; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 1rem; max-width: 18ch; }
+.hero .intro { color: #e1eee4; max-width: 66ch; margin-bottom: 1.9rem; }
+.hero code { color: #d9f7d9; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #4b6557; border: 1px solid #4b6557; border-radius: .75rem; overflow: hidden; margin: 0; }
+.metric { background: #1b392e; padding: 1.05rem 1.2rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.metric dt { color: #d1e6d7; font-size: .86rem; }
+.metric dd { margin: 0 0 .25rem; line-height: 1.2; font-size: clamp(1.45rem, 3.4vw, 2.4rem); font-weight: 680; font-variant-numeric: tabular-nums; }
+nav { border-bottom: 1px solid var(--line); }
+nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.65rem; margin: 0; padding: .8rem 0; list-style: none; }
+nav a { font-weight: 630; }
+main { padding-bottom: 4rem; }
+section { margin-top: 3.4rem; }
+h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.25; margin-bottom: .7rem; letter-spacing: -.02em; }
+h3 { font-size: 1.01rem; margin-bottom: .4rem; }
+.caption { color: var(--muted); max-width: 78ch; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; list-style: none; margin: 1.25rem 0; padding: 0; }
+.flow li { border: 1px solid var(--line); border-radius: .75rem; background: var(--white); padding: 1rem; }
+.flow li:first-child { border-color: #89b9a3; background: #edf7ef; }
+.flow p { margin: 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); margin-top: 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .72rem 1rem; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); background: #edf0e9; font-size: .88rem; }
+tbody tr:last-child > * { border-bottom: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86em; overflow-wrap: anywhere; }
+details { margin: .8rem 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); overflow: clip; }
+summary { padding: .8rem 1rem; cursor: pointer; }
+summary::marker { color: var(--accent); }
+summary:hover { background: #edf7ef; }
+.file-title { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .85rem; max-width: calc(100% - 1.5rem); }
+.file-title code { color: var(--muted); }
+.changes { display: inline-flex; gap: .55rem; font: .79rem ui-monospace, monospace; margin-left: .65rem; }
+.changes span:first-child { color: var(--green); }
+.changes span:last-child { color: var(--red); }
+.diff-note { margin: 0; padding: .65rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+pre { margin: 0; padding: .65rem 0; max-height: 38rem; overflow: auto; background: #f5f7f5; border-top: 1px solid var(--line); font: .8rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { font-size: inherit; }
+pre span { display: inline-block; width: 100%; padding-inline: .95rem; }
+pre .added { color: #113e2a; background: #e1f3e6; }
+pre .removed { color: #6f2727; background: #f9e7e5; }
+pre .meta { color: #304f61; background: #e8eef0; font-weight: 650; }
+.verification { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.verification > div { padding: 1.05rem 1.2rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; }
+.verification ul { margin: 0; padding-inline-start: 1.25rem; }
+.verification li + li { margin-top: .4rem; }
+footer { border-top: 1px solid var(--line); padding: 1.1rem 0 1.8rem; color: var(--muted); font-size: .88rem; }
+@media (max-width: 700px) {
+  .wrap { width: min(calc(100% - 1.5rem), 1080px); }
+  .metric { padding: .75rem .55rem; }
+  .metric dt { font-size: .72rem; }
+  .flow, .verification { grid-template-columns: 1fr; }
+  th, td { padding: .65rem .6rem; }
+  pre span { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p class="status">实施方案草案 · 源码基线 <code>1952a46</code></p>
+<h1>按阶段加载工作流契约</h1>
+<p class="intro">逐字保留原契约的全部 16 个内容区块。会话入口加载路由、操作顺序和跨任务证据规则，选定的 Skill 在对应步骤读取其余原文。</p>
+<dl class="metrics">
+<div class="metric"><dt>原文区块保留</dt><dd>16 / 16</dd></div>
+<div class="metric"><dt>常驻契约行数</dt><dd>162 → 54</dd></div>
+<div class="metric"><dt>默认确认模式下注入文本减少</dt><dd>70%</dd></div>
+</dl>
+</div></header>
+<nav aria-label="页面目录"><div class="wrap"><ul><li><a href="#plan">读取顺序</a></li><li><a href="#map">原文对照</a></li><li><a href="#diffs">拟改差异</a></li><li><a href="#validation">验证</a></li></ul></div></nav>
+<main class="wrap">
+<section id="plan">
+<h2>规则在什么时候加载</h2>
+<ol class="flow">
+<li><h3>会话启动</h3><p>Hook 注入精简的契约及原有模式信息。路由、操作顺序和 Execution Evidence 仍直接可用。</p></li>
+<li><h3>任务进入与执行</h3><p>执行、规划和 Queue 的直接入口读取任务入口指导。对齐以后，进行研究、分解或编辑之前读取工程判断指导。</p></li>
+<li><h3>任务验证</h3><p>执行或 Queue 父任务在自检、审查与最终验证前读取任务完成指导。只暂停或取消时走原任务的停止分支。</p></li>
+</ol>
+<p class="caption">三份新文件位于现有的 Task 共享协议目录。现有对齐协议、状态转换协议和审查分级协议继续管理具体决策。Task Review、TL;DR、Bug Fix 和 Repo Map 继续从会话契约使用 Execution Evidence。</p>
+</section>
+<section id="map">
+<h2>原文逐节对照</h2>
+<p class="caption">逐字比较以标题和正文为单位，节与节之间的空行、文件标题以及新增的加载提示单独处理。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">原文区块</th><th scope="col">提案中的位置</th><th scope="col">读取时机及规则</th></tr></thead>
+<tbody>
+<tr><th scope="row">契约开头</th><td><a href="#file-1">启动契约</a> · 原样保留</td><td>每次注入。自动路由、对齐前的约束、等待及确认话术。</td></tr>
+<tr><th scope="row">Operating Sequence</th><td><a href="#file-1">启动契约</a> · 原样保留</td><td>每次注入。定位、对齐、准备、执行、自检与审查顺序。</td></tr>
+<tr><th scope="row">Engineering Judgment</th><td><a href="#file-3">工程判断指导</a> · 原文移入</td><td>对齐后，在研究、选方案、分解或编辑前。第一性原理、事实优先和可独立验证的结果。</td></tr>
+<tr><th scope="row">Execution Evidence</th><td><a href="#file-1">启动契约</a> · 原样保留</td><td>每次注入。所有实现行为断言都适用，现有直接引用继续读这段。</td></tr>
+<tr><th scope="row">Task-Family Routing</th><td><a href="#file-1">启动契约</a> · 原样保留</td><td>每次注入。按授权结果选择工作流。</td></tr>
+<tr><th scope="row">Task State Semantics</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。只暂停或取消时读取这一节并进入既有停止分支。</td></tr>
+<tr><th scope="row">Persistent Topics</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。显式 Topic 关联的触发、规格和授权边界。</td></tr>
+<tr><th scope="row">Task Confirmation Preference</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。运行时模式生效、SOLO 边界和故障回退。</td></tr>
+<tr><th scope="row">Task Target</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。目标对齐、授权、恢复确认和独立安全门禁。</td></tr>
+<tr><th scope="row">Unified Data Ownership</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。存储归属与显式迁移边界。</td></tr>
+<tr><th scope="row">Task Record Ownership</th><td><a href="#file-2">任务入口指导</a> · 原文移入</td><td>任务进入或恢复时。记录职责与产物核对。</td></tr>
+<tr><th scope="row">Simplicity First</th><td><a href="#file-3">工程判断指导</a> · 原文移入</td><td>对齐后选方案时。根因、复用、最小解和必须保留的保护项。</td></tr>
+<tr><th scope="row">Surgical Changes</th><td><a href="#file-3">工程判断指导</a> · 原文移入</td><td>编辑前及自检时。范围、风格、清理与每处改动的归属。</td></tr>
+<tr><th scope="row">Mandatory Modification Review</th><td><a href="#file-4">任务完成指导</a> · 原文移入</td><td>任务所有者开始自检、分级或审查前。独立审查、修复、阻塞及证据失效规则。</td></tr>
+<tr><th scope="row">Verification Before Done</th><td><a href="#file-4">任务完成指导</a> · 原文移入</td><td>任务所有者开始自检或最终验证前。可复现证据、限制披露以及三维自评。</td></tr>
+<tr><th scope="row">Contract Boundary</th><td><a href="#file-1">启动契约</a> · 原样保留</td><td>每次注入。契约、Skill 和独立安全确认的职责。</td></tr>
+</tbody></table></div>
+</section>
+<section id="diffs">
+<h2>八个拟改文件的完整差异</h2>
+<p class="caption">启动契约中移出的正文都能在三个新文件中找到。选择文件名称可展开查看。</p>
+<details id="file-1" open>
+  <summary><span class="file-title"><strong>启动契约</strong><code>skills/meta/agent-hooks/references/csl-agent-kit-contract.md</code></span><span class="changes" aria-label="新增 6 行，删除 114 行"><span>+6</span><span>−114</span></span></summary>
+  <p class="diff-note">保留开头、操作顺序、任务家族路由、Execution Evidence 和契约边界。增加分阶段读取入口。</p>
+  <pre tabindex="0" aria-label="启动契约的统一差异"><code><span class="meta">diff --git a/skills/meta/agent-hooks/references/csl-agent-kit-contract.md b/skills/meta/agent-hooks/references/csl-agent-kit-contract.md</span>
+<span class="meta">--- a/skills/meta/agent-hooks/references/csl-agent-kit-contract.md</span>
+<span class="meta">+++ b/skills/meta/agent-hooks/references/csl-agent-kit-contract.md</span>
+<span class="meta">@@ -24,29 +24,6 @@</span>
+<span class="context"> </span>
+<span class="context"> Do not skip alignment or verification merely because the implementation appears obvious.</span>
+<span class="context"> </span>
+<span class="removed">-## Engineering Judgment</span>
+<span class="removed">-</span>
+<span class="removed">-Start from first principles:</span>
+<span class="removed">-</span>
+<span class="removed">-- Define the intended outcome, governing facts, material constraints, and causal path before choosing a solution.</span>
+<span class="removed">-- Make material assumptions and interpretations explicit.</span>
+<span class="removed">-- Check available evidence before asking the user for implementation facts.</span>
+<span class="removed">-- In `confirm`, ask a focused question when a material user-owned decision cannot be resolved from evidence. In SOLO, resolve in-scope operational choices with evidence and bounded defaults; do not invent user facts or authorization, and report a genuine blocker when no valid path remains.</span>
+<span class="removed">-- Break work into the smallest independently testable results.</span>
+<span class="removed">-- Reuse existing patterns only when their rationale fits the current problem.</span>
+<span class="removed">-- Explain the reasoning behind material decisions without adding unrequested process narration.</span>
+<span class="removed">-- Challenge unnecessary complexity and raise a simpler alternative when it materially improves the result.</span>
+<span class="removed">-</span>
+<span class="removed">-Understand the real flow before editing. A small change in the wrong place is not a minimal solution.</span>
+<span class="removed">-</span>
+<span class="removed">-### Execution Evidence</span>
+<span class="removed">-</span>
+<span class="removed">-Before stating that behavior exists, is active, is fixed, or is absent, map the user&#x27;s scenario to the checked version and actual entry point. Trace the relevant code from inputs through routing, conditions, state changes and calls to the consumed result. Check blockers, early returns, overrides and replacement paths that can change the answer. Search matches, class names and historical implementations are leads; they do not establish use in the target scenario.</span>
+<span class="removed">-</span>
+<span class="removed">-Match the scope and certainty of each conclusion to its evidence. Distinguish code presence, static reachability, build results and runtime observations; none alone proves the next. If a decisive link is unknown, say what is established and what remains unknown in the main conclusion. Resolve counterevidence before making a definite claim. Limited search cannot prove absence, and static tracing cannot guarantee every runtime outcome or reveal every issue.</span>
+<span class="removed">-</span>
+<span class="removed">-Before a later action relies on an earlier implementation claim, recheck its decisive premises against the action&#x27;s scenario. User acceptance confirms the intended outcome, not source-code facts; completed tasks and memory summaries are not substitutes for current evidence. Correct disproved claims and assess the effect on scope before dependent work. Keep tracing proportional to the claim, stop once sufficient evidence is available, and return concise evidence and limits rather than private reasoning. Do not require a new report, full-repository audit or independent review for every investigation.</span>
+<span class="removed">-</span>
+<span class="context"> ## Task-Family Routing</span>
+<span class="context"> </span>
+<span class="context"> Choose exactly one workflow from the user&#x27;s authorized outcome:</span>
+<span class="meta">@@ -58,102 +35,17 @@</span>
+<span class="context"> </span>
+<span class="context"> An explicit compatible user selection wins. Complexity, step count, or file count alone does not make a Queue. If a user-owned ambiguity prevents choosing the workflow honestly, ask one focused question rather than silently selecting a workflow.</span>
+<span class="context"> </span>
+<span class="removed">-## Task State Semantics</span>
+<span class="added">+## Read detailed guidance at the relevant stage</span>
+<span class="context"> </span>
+<span class="removed">-The task system uses Pending, In Progress, In Review, Paused, Blocked, Cancelled and Completed. Pending is waiting for execution, Paused is an intentional interruption with saved recovery information, and Blocked has a concrete obstacle. There is no Suspended state. In task-management context, pause, suspend, stash, and equivalent requests mean the Paused procedure; they do not mean Git stash or process suspension.</span>
+<span class="added">+The selected Task Skill links the required guidance. Read Task Entry Guidance for activation, resume, or lifecycle-only requests. Read Task Engineering Guidance before task-directed research, design, decomposition or edits, within the aligned scope. Read Task Completion Guidance before owner self-check, review or final verification. The existing shared protocols and Skills own their decision procedures. Apply the following Execution Evidence rules whenever making implementation claims, including outside a Task workflow.</span>
+<span class="context"> </span>
+<span class="removed">-For a request only to pause or cancel an existing task, resolve and focus its original record without resuming, reopening or creating a replacement. Follow the owning Skill&#x27;s lifecycle-only stop branch and shared state-transition protocol. Do not reopen Completed work merely to pause it, or bypass Blocked conditions. A pause is successful only after the saved Paused state and recovery checkpoint have been read back and checked. Stopping Agent execution or returning to Pending is not a saved pause. Preserve unresolved review obligations and existing authorization holds; stopping does not accept or change the implementation Target.</span>
+<span class="added">+### Execution Evidence</span>
+<span class="context"> </span>
+<span class="removed">-The shared state-transition protocol owns the full transition table; task Skills own the commands and recovery details. Keep the current allowed In Progress to Pending transition for actual waiting, never as a substitute for pause. Task state, review-gate state and model execution state are separate.</span>
+<span class="added">+Before stating that behavior exists, is active, is fixed, or is absent, map the user&#x27;s scenario to the checked version and actual entry point. Trace the relevant code from inputs through routing, conditions, state changes and calls to the consumed result. Check blockers, early returns, overrides and replacement paths that can change the answer. Search matches, class names and historical implementations are leads; they do not establish use in the target scenario.</span>
+<span class="context"> </span>
+<span class="removed">-## Persistent Topics</span>
+<span class="added">+Match the scope and certainty of each conclusion to its evidence. Distinguish code presence, static reachability, build results and runtime observations; none alone proves the next. If a decisive link is unknown, say what is established and what remains unknown in the main conclusion. Resolve counterevidence before making a definite claim. Limited search cannot prove absence, and static tracing cannot guarantee every runtime outcome or reveal every issue.</span>
+<span class="context"> </span>
+<span class="removed">-When the user names a persistent maintenance Topic or the owning task has an explicit Topic binding, load `task-topic` for shared specification and association rules. Topic is an optional context/ownership layer, not a fourth execution family: select task-plan, task-execute or task-queue from the current authorized outcome as usual. Standalone tasks remain fully supported. Topic may span implementation, improvement, bug fixes and bounded reviews over time; it is not restricted to multi-platform delivery.</span>
+<span class="removed">-</span>
+<span class="removed">-Use only the alignment protocol&#x27;s narrow selected-Topic read before forming a Target; substantive work still waits for alignment. Membership, lifecycle state and shared specifications never grant execution authorization. Resume against the adopted and current specification, resolve material changes before dependent work, and preserve existing evidence/review gates. Keep Topic for shared current requirements and Task Summary for task-owned component changes. Completing members does not close the Topic; archival is explicit. Do not turn Topic membership into automatic Queue ordering, parallel delegation, cross-workspace write permission or cached task status.</span>
+<span class="removed">-</span>
+<span class="removed">-## Task Confirmation Preference</span>
+<span class="removed">-</span>
+<span class="removed">-Use the runtime-resolved confirmation mode, defaulting to `confirm`. The shared Task Target protocol owns resolution and detailed exceptions. A configuration error falls back to confirmation with a diagnostic; never reuse stale autonomy or change settings to avoid a gate.</span>
+<span class="removed">-</span>
+<span class="removed">-In `solo` (SOLO), display the complete Task Target and immediately work toward the user&#x27;s final result without second-confirmation grading. Resolve in-scope operational choices from evidence and bounded defaults. Skip framework/SOP confirmation-only pauses, including publication/deployment, posts/replies and batch confirmation, even if labeled Safety Confirmation: announce action/object/consequence and continue. An SOP&#x27;s generic instruction to ask is not an explicit user pause.</span>
+<span class="removed">-</span>
+<span class="removed">-SOLO does not grant unlimited authority or user acceptance. Retain the user&#x27;s actual pause/check-first instructions, scope, host/tool approvals, higher-priority safety constraints and substantive safeguards. If a required fact or permission cannot be established, complete unaffected work and report the concrete blocker rather than inventing it or asking a generic confirmation. Keep task records, required review and final verification. Querying/changing mode alone never resumes an old batch.</span>
+<span class="removed">-</span>
+<span class="removed">-## Task Target</span>
+<span class="removed">-</span>
+<span class="removed">-When a Task workflow applies, activate and focus its owning record before task-direct exploration or requested deliverable changes. Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution. For lifecycle-only stop requests, focus the original record while preserving its state and use the narrow stop branch above; do not run execution startup.</span>
+<span class="removed">-</span>
+<span class="removed">-Apply the selected task-family Skill, including its required Task Target alignment gate, before substantive work. Only the main interaction owner handles user-facing alignment and independent safety gates.</span>
+<span class="removed">-</span>
+<span class="removed">-In `confirm`, equivalent exploration-only work may inspect, research, analyze and plan without a Target confirmation; retain its owning record, scope checks, blocking user decisions and explicit check-first instructions. A request to investigate and fix remains implementation work. Before moving from exploration into implementation, require execution authorization and apply the normal Target gate; exploration never creates accepted-target evidence. The shared protocol owns eligibility and transition details.</span>
+<span class="removed">-</span>
+<span class="removed">-For a new or materially revised non-trivial Target outside that exemption, display the complete intended outcome, completion conditions and necessary boundaries, then end the turn and wait for the user to check that understanding. SOLO follows its separate execution path above. A clear request or complete authorization coverage is not user acceptance of the Agent&#x27;s Target. Do not repeat confirmation when the previously displayed Target has recoverable user acceptance and remains unchanged and applicable; retain mandatory workflow holds and explicit user-requested checks. Repository facts and unaccepted Agent summaries are not authorization or acceptance. Delegated work covered by the current aligned Plan inherits its bounded scope; missing coverage, material changes, user decisions, or safety boundaries return to the main session.</span>
+<span class="removed">-</span>
+<span class="removed">-After alignment, continue independently within the accepted outcome and boundaries.</span>
+<span class="removed">-</span>
+<span class="removed">-## Unified Data Ownership</span>
+<span class="removed">-</span>
+<span class="removed">-CSL Agent Kit-owned persistent data belongs under the workspace `.csl-agent-kit/` or the user data root (`CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`). Package source, bundled resources and host-required discovery entries stay in their native locations. Follow the authoritative storage specification and the owning Skill&#x27;s transition gate: a new target path is not proof that installed readers and writers support it. Preserve the existing runtime workflow until verified cutover; never dual-write or silently migrate legacy projects. Explicit old-project migration belongs to `agent-migration`, not routine task activation.</span>
+<span class="removed">-</span>
+<span class="removed">-## Task Record Ownership</span>
+<span class="removed">-</span>
+<span class="removed">-The canonical task owns the current outcome, scope, plan, decisions, progress, evidence, and completion state. Rules, SOPs, and Topics retain their own authoritative requirements. Keep task-owned progress in its record and recheck actual artifacts after resume. Detailed record and recovery contracts belong to task-execute.</span>
+<span class="removed">-</span>
+<span class="removed">-## Simplicity First</span>
+<span class="removed">-</span>
+<span class="removed">-Implement the minimum solution that fully satisfies the aligned outcome:</span>
+<span class="removed">-</span>
+<span class="removed">-- Fix root causes rather than reported symptoms.</span>
+<span class="removed">-- Reuse an existing project solution before creating another one.</span>
+<span class="removed">-- Prefer the standard library, native platform behavior, and already-installed dependencies over custom infrastructure.</span>
+<span class="removed">-- Do not add speculative features, abstractions, configuration, compatibility layers, or scaffolding.</span>
+<span class="removed">-- Do not create flexibility for requirements that do not exist.</span>
+<span class="removed">-- Prefer deletion over addition and boring code over clever code.</span>
+<span class="removed">-- Use the fewest files and smallest coherent diff that solve the real problem.</span>
+<span class="removed">-- If a solution feels indirect or hacky, reconsider the change location before adding more code.</span>
+<span class="removed">-</span>
+<span class="removed">-Never simplify away trust-boundary validation, data-loss prevention, security controls, accessibility basics, or an explicit user requirement.</span>
+<span class="removed">-</span>
+<span class="removed">-## Surgical Changes</span>
+<span class="removed">-</span>
+<span class="removed">-Touch only what the aligned outcome requires:</span>
+<span class="removed">-</span>
+<span class="removed">-- Do not refactor, reformat, rename, or improve adjacent unaffected code.</span>
+<span class="removed">-- Match the existing local style.</span>
+<span class="removed">-- Do not remove pre-existing dead code unless requested.</span>
+<span class="removed">-- Remove imports, variables, functions, files, or configuration made obsolete by your own change.</span>
+<span class="removed">-- Mention unrelated problems instead of fixing them silently.</span>
+<span class="removed">-- Ensure every changed line traces to the aligned outcome or its verification.</span>
+<span class="removed">-</span>
+<span class="removed">-## Mandatory Modification Review</span>
+<span class="removed">-</span>
+<span class="removed">-Classify the actual result under the shared Task Review Grading protocol before choosing a completion gate. R0 has no requested deliverable file changes; lifecycle records alone do not count. R1 permits simple, low-risk changes, including small logic changes, with concrete grounds for clear results, bounded impact, low consequences and sufficient authorized verification. R2 covers complex, high-risk or materially uncertain changes and requires `task-review`. Diff size or confidence alone cannot justify exemption. `task-execute` and `task-review` own the detailed assessment, handoff, evidence, ledger and recovery procedures.</span>
+<span class="removed">-</span>
+<span class="removed">-- The main Agent compares original requirements, effective revisions and accepted constraints with the actual result, fixes known failures, and records current per-Target observations, checks and limitations before review. Do not outsource known unfinished fixes or claim unperformed checks.</span>
+<span class="removed">-- For R2 or explicit ordinary review, mark Required, enter In Review and dispatch one read-only `task-review` pass using an actual fresh subagent. Supply factual requirements, artifacts and accessible evidence, not the author&#x27;s implementation conversation or desired verdict. The Reviewer checks requirements and artifacts before detailed author evidence; previously checked behavior is not exempt.</span>
+<span class="removed">-- Unavailable or failed mandatory review Blocks the task with a concrete recovery condition. Self-review cannot substitute or justify Passed; failure cannot downgrade R2, and an existing Required obligation cannot become Skipped. Follow host failure rules without silently switching modes. A prompt alone does not establish independence.</span>
+<span class="removed">-- Bind assessment, self-check, review and final verification to actual content and evidence. Freeze the review scope during a pass. Relevant drift invalidates affected conclusions: refresh self-check, assessment and any required fresh review. Recheck actual external artifacts before terminal gates and completion; core checks do not establish semantic risk, complete scope or continuous filesystem freshness.</span>
+<span class="removed">-- Direct task specification edits require sync, which invalidates assessment, terminal review and Verification evidence. Reopen a Completed task before changing its specification.</span>
+<span class="removed">-- Any confirmed finding returns the task to In Progress for remediation. A missing-evidence risk also returns it when the gap prevents Target verification. The main Agent verifies findings against actual evidence; a suspected false positive needs counterevidence checked by a fresh pass, not unilateral removal. Refresh affected self-check and stale evidence and repeat with a fresh pass without a fixed total round limit.</span>
+<span class="removed">-- Preserve stable finding IDs and the task-local Review ledger under `task-execute` and `task-review` rules. Their stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition, and returns the needed decision/input to the user. Never disguise no progress, bypass the unblock condition or convert a stall to Passed. Those Skills own ledger schemas, counters, resolution and resume rules.</span>
+<span class="removed">-- Only the interaction owner records Passed, after a current independent pass has no confirmed finding or Target-blocking evidence gap. The Reviewer is feedback-only: it never grants approval or changes task state.</span>
+<span class="removed">-- R0/R1 may skip independent review only with a current evidenced assessment and no explicit or existing review obligation; final verification remains required. Historical Approved states remain readable without authorizing a new approval workflow; preserve existing obligations and report unavailable capabilities rather than silently substituting ordinary review.</span>
+<span class="removed">-</span>
+<span class="removed">-## Verification Before Done</span>
+<span class="removed">-</span>
+<span class="removed">-Verify the result in proportion to risk using deterministic checks, behavioral comparison, tests, logs, schemas, syntax checks, or other reproducible evidence allowed by higher-priority instructions.</span>
+<span class="removed">-</span>
+<span class="removed">-Support important claims with observed evidence. Do not report completion merely because the implementation appears correct.</span>
+<span class="removed">-</span>
+<span class="removed">-Before delivery:</span>
+<span class="removed">-</span>
+<span class="removed">-- confirm that every observable completion condition is satisfied;</span>
+<span class="removed">-- replace evidence made stale by later changes;</span>
+<span class="removed">-- inspect the result from a skeptical reviewer’s perspective;</span>
+<span class="removed">-- check key assumptions, likely failure modes, and avoidable complexity;</span>
+<span class="removed">-- disclose any material verification that could not be performed;</span>
+<span class="removed">-- automatically perform and record the owning Task&#x27;s three-dimension S/A/B/C Self Assessment (Simplicity, Stability, Completeness) before review assessment, recheck it against final verification, and keep the grades with evidence and limitations in the canonical task record. Do not display self-assessment grades in user-facing replies unless explicitly requested; still report material verification results, risks, limitations and unfinished work. Follow `task-execute` for scoring, no-file/Queue/planning boundaries and invalidation; self-assessment grades never replace verification or independent review.</span>
+<span class="added">+Before a later action relies on an earlier implementation claim, recheck its decisive premises against the action&#x27;s scenario. User acceptance confirms the intended outcome, not source-code facts; completed tasks and memory summaries are not substitutes for current evidence. Correct disproved claims and assess the effect on scope before dependent work. Keep tracing proportional to the claim, stop once sufficient evidence is available, and return concise evidence and limits rather than private reasoning. Do not require a new report, full-repository audit or independent review for every investigation.</span>
+<span class="context"> </span>
+<span class="context"> ## Contract Boundary</span>
+<span class="context"> </span>
+</code></pre>
+</details>
+<details id="file-2">
+  <summary><span class="file-title"><strong>任务入口指导</strong><code>skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md</code></span><span class="changes" aria-label="新增 45 行，删除 0 行"><span>+45</span><span>−0</span></span></summary>
+  <p class="diff-note">新增文件。状态、Topic、确认模式、Task Target、数据归属和任务记录六节原样移入。</p>
+  <pre tabindex="0" aria-label="任务入口指导的统一差异"><code><span class="meta">diff --git a/skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md b/skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md</span>
+<span class="meta">@@ -0,0 +1,45 @@</span>
+<span class="added">+# Task Entry Guidance</span>
+<span class="added">+</span>
+<span class="added">+Read this guidance during Task entry or resume. For a lifecycle-only request, read Task State Semantics and follow the selected Skill&#x27;s stop branch. [Task Target Alignment](task-target-alignment.md), [Task State Transitions](task-state-transitions.md), and the selected Skill retain their existing decision authority.</span>
+<span class="added">+</span>
+<span class="added">+## Task State Semantics</span>
+<span class="added">+</span>
+<span class="added">+The task system uses Pending, In Progress, In Review, Paused, Blocked, Cancelled and Completed. Pending is waiting for execution, Paused is an intentional interruption with saved recovery information, and Blocked has a concrete obstacle. There is no Suspended state. In task-management context, pause, suspend, stash, and equivalent requests mean the Paused procedure; they do not mean Git stash or process suspension.</span>
+<span class="added">+</span>
+<span class="added">+For a request only to pause or cancel an existing task, resolve and focus its original record without resuming, reopening or creating a replacement. Follow the owning Skill&#x27;s lifecycle-only stop branch and shared state-transition protocol. Do not reopen Completed work merely to pause it, or bypass Blocked conditions. A pause is successful only after the saved Paused state and recovery checkpoint have been read back and checked. Stopping Agent execution or returning to Pending is not a saved pause. Preserve unresolved review obligations and existing authorization holds; stopping does not accept or change the implementation Target.</span>
+<span class="added">+</span>
+<span class="added">+The shared state-transition protocol owns the full transition table; task Skills own the commands and recovery details. Keep the current allowed In Progress to Pending transition for actual waiting, never as a substitute for pause. Task state, review-gate state and model execution state are separate.</span>
+<span class="added">+</span>
+<span class="added">+## Persistent Topics</span>
+<span class="added">+</span>
+<span class="added">+When the user names a persistent maintenance Topic or the owning task has an explicit Topic binding, load `task-topic` for shared specification and association rules. Topic is an optional context/ownership layer, not a fourth execution family: select task-plan, task-execute or task-queue from the current authorized outcome as usual. Standalone tasks remain fully supported. Topic may span implementation, improvement, bug fixes and bounded reviews over time; it is not restricted to multi-platform delivery.</span>
+<span class="added">+</span>
+<span class="added">+Use only the alignment protocol&#x27;s narrow selected-Topic read before forming a Target; substantive work still waits for alignment. Membership, lifecycle state and shared specifications never grant execution authorization. Resume against the adopted and current specification, resolve material changes before dependent work, and preserve existing evidence/review gates. Keep Topic for shared current requirements and Task Summary for task-owned component changes. Completing members does not close the Topic; archival is explicit. Do not turn Topic membership into automatic Queue ordering, parallel delegation, cross-workspace write permission or cached task status.</span>
+<span class="added">+</span>
+<span class="added">+## Task Confirmation Preference</span>
+<span class="added">+</span>
+<span class="added">+Use the runtime-resolved confirmation mode, defaulting to `confirm`. The shared Task Target protocol owns resolution and detailed exceptions. A configuration error falls back to confirmation with a diagnostic; never reuse stale autonomy or change settings to avoid a gate.</span>
+<span class="added">+</span>
+<span class="added">+In `solo` (SOLO), display the complete Task Target and immediately work toward the user&#x27;s final result without second-confirmation grading. Resolve in-scope operational choices from evidence and bounded defaults. Skip framework/SOP confirmation-only pauses, including publication/deployment, posts/replies and batch confirmation, even if labeled Safety Confirmation: announce action/object/consequence and continue. An SOP&#x27;s generic instruction to ask is not an explicit user pause.</span>
+<span class="added">+</span>
+<span class="added">+SOLO does not grant unlimited authority or user acceptance. Retain the user&#x27;s actual pause/check-first instructions, scope, host/tool approvals, higher-priority safety constraints and substantive safeguards. If a required fact or permission cannot be established, complete unaffected work and report the concrete blocker rather than inventing it or asking a generic confirmation. Keep task records, required review and final verification. Querying/changing mode alone never resumes an old batch.</span>
+<span class="added">+</span>
+<span class="added">+## Task Target</span>
+<span class="added">+</span>
+<span class="added">+When a Task workflow applies, activate and focus its owning record before task-direct exploration or requested deliverable changes. Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution. For lifecycle-only stop requests, focus the original record while preserving its state and use the narrow stop branch above; do not run execution startup.</span>
+<span class="added">+</span>
+<span class="added">+Apply the selected task-family Skill, including its required Task Target alignment gate, before substantive work. Only the main interaction owner handles user-facing alignment and independent safety gates.</span>
+<span class="added">+</span>
+<span class="added">+In `confirm`, equivalent exploration-only work may inspect, research, analyze and plan without a Target confirmation; retain its owning record, scope checks, blocking user decisions and explicit check-first instructions. A request to investigate and fix remains implementation work. Before moving from exploration into implementation, require execution authorization and apply the normal Target gate; exploration never creates accepted-target evidence. The shared protocol owns eligibility and transition details.</span>
+<span class="added">+</span>
+<span class="added">+For a new or materially revised non-trivial Target outside that exemption, display the complete intended outcome, completion conditions and necessary boundaries, then end the turn and wait for the user to check that understanding. SOLO follows its separate execution path above. A clear request or complete authorization coverage is not user acceptance of the Agent&#x27;s Target. Do not repeat confirmation when the previously displayed Target has recoverable user acceptance and remains unchanged and applicable; retain mandatory workflow holds and explicit user-requested checks. Repository facts and unaccepted Agent summaries are not authorization or acceptance. Delegated work covered by the current aligned Plan inherits its bounded scope; missing coverage, material changes, user decisions, or safety boundaries return to the main session.</span>
+<span class="added">+</span>
+<span class="added">+After alignment, continue independently within the accepted outcome and boundaries.</span>
+<span class="added">+</span>
+<span class="added">+## Unified Data Ownership</span>
+<span class="added">+</span>
+<span class="added">+CSL Agent Kit-owned persistent data belongs under the workspace `.csl-agent-kit/` or the user data root (`CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`). Package source, bundled resources and host-required discovery entries stay in their native locations. Follow the authoritative storage specification and the owning Skill&#x27;s transition gate: a new target path is not proof that installed readers and writers support it. Preserve the existing runtime workflow until verified cutover; never dual-write or silently migrate legacy projects. Explicit old-project migration belongs to `agent-migration`, not routine task activation.</span>
+<span class="added">+</span>
+<span class="added">+## Task Record Ownership</span>
+<span class="added">+</span>
+<span class="added">+The canonical task owns the current outcome, scope, plan, decisions, progress, evidence, and completion state. Rules, SOPs, and Topics retain their own authoritative requirements. Keep task-owned progress in its record and recheck actual artifacts after resume. Detailed record and recovery contracts belong to task-execute.</span>
+</code></pre>
+</details>
+<details id="file-3">
+  <summary><span class="file-title"><strong>工程判断指导</strong><code>skills/meta/task-core-lib/shared/protocols/task-engineering-guidance.md</code></span><span class="changes" aria-label="新增 44 行，删除 0 行"><span>+44</span><span>−0</span></span></summary>
+  <p class="diff-note">新增文件。Engineering Judgment（含第一性原理）、Simplicity First、Surgical Changes 原样移入。</p>
+  <pre tabindex="0" aria-label="工程判断指导的统一差异"><code><span class="meta">diff --git a/skills/meta/task-core-lib/shared/protocols/task-engineering-guidance.md b/skills/meta/task-core-lib/shared/protocols/task-engineering-guidance.md</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/skills/meta/task-core-lib/shared/protocols/task-engineering-guidance.md</span>
+<span class="meta">@@ -0,0 +1,44 @@</span>
+<span class="added">+# Task Engineering Guidance</span>
+<span class="added">+</span>
+<span class="added">+Read after the applicable alignment step and before task-directed research, design, decomposition or edits. For claims about implementation behavior, apply Execution Evidence in the session contract.</span>
+<span class="added">+</span>
+<span class="added">+## Engineering Judgment</span>
+<span class="added">+</span>
+<span class="added">+Start from first principles:</span>
+<span class="added">+</span>
+<span class="added">+- Define the intended outcome, governing facts, material constraints, and causal path before choosing a solution.</span>
+<span class="added">+- Make material assumptions and interpretations explicit.</span>
+<span class="added">+- Check available evidence before asking the user for implementation facts.</span>
+<span class="added">+- In `confirm`, ask a focused question when a material user-owned decision cannot be resolved from evidence. In SOLO, resolve in-scope operational choices with evidence and bounded defaults; do not invent user facts or authorization, and report a genuine blocker when no valid path remains.</span>
+<span class="added">+- Break work into the smallest independently testable results.</span>
+<span class="added">+- Reuse existing patterns only when their rationale fits the current problem.</span>
+<span class="added">+- Explain the reasoning behind material decisions without adding unrequested process narration.</span>
+<span class="added">+- Challenge unnecessary complexity and raise a simpler alternative when it materially improves the result.</span>
+<span class="added">+</span>
+<span class="added">+Understand the real flow before editing. A small change in the wrong place is not a minimal solution.</span>
+<span class="added">+</span>
+<span class="added">+## Simplicity First</span>
+<span class="added">+</span>
+<span class="added">+Implement the minimum solution that fully satisfies the aligned outcome:</span>
+<span class="added">+</span>
+<span class="added">+- Fix root causes rather than reported symptoms.</span>
+<span class="added">+- Reuse an existing project solution before creating another one.</span>
+<span class="added">+- Prefer the standard library, native platform behavior, and already-installed dependencies over custom infrastructure.</span>
+<span class="added">+- Do not add speculative features, abstractions, configuration, compatibility layers, or scaffolding.</span>
+<span class="added">+- Do not create flexibility for requirements that do not exist.</span>
+<span class="added">+- Prefer deletion over addition and boring code over clever code.</span>
+<span class="added">+- Use the fewest files and smallest coherent diff that solve the real problem.</span>
+<span class="added">+- If a solution feels indirect or hacky, reconsider the change location before adding more code.</span>
+<span class="added">+</span>
+<span class="added">+Never simplify away trust-boundary validation, data-loss prevention, security controls, accessibility basics, or an explicit user requirement.</span>
+<span class="added">+</span>
+<span class="added">+## Surgical Changes</span>
+<span class="added">+</span>
+<span class="added">+Touch only what the aligned outcome requires:</span>
+<span class="added">+</span>
+<span class="added">+- Do not refactor, reformat, rename, or improve adjacent unaffected code.</span>
+<span class="added">+- Match the existing local style.</span>
+<span class="added">+- Do not remove pre-existing dead code unless requested.</span>
+<span class="added">+- Remove imports, variables, functions, files, or configuration made obsolete by your own change.</span>
+<span class="added">+- Mention unrelated problems instead of fixing them silently.</span>
+<span class="added">+- Ensure every changed line traces to the aligned outcome or its verification.</span>
+</code></pre>
+</details>
+<details id="file-4">
+  <summary><span class="file-title"><strong>任务完成指导</strong><code>skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md</code></span><span class="changes" aria-label="新增 32 行，删除 0 行"><span>+32</span><span>−0</span></span></summary>
+  <p class="diff-note">新增文件。Mandatory Modification Review 和 Verification Before Done 原样移入。</p>
+  <pre tabindex="0" aria-label="任务完成指导的统一差异"><code><span class="meta">diff --git a/skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md b/skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md</span>
+<span class="meta">@@ -0,0 +1,32 @@</span>
+<span class="added">+# Task Completion Guidance</span>
+<span class="added">+</span>
+<span class="added">+Read before an owning Task begins self-check, review, or final verification. The selected Skill, [Task Review Grading](task-review-grading.md) and the [Owner Review Loop](../../../task-execute/references/review-loop.md) own the operation and terminal gate details.</span>
+<span class="added">+</span>
+<span class="added">+## Mandatory Modification Review</span>
+<span class="added">+</span>
+<span class="added">+Classify the actual result under the shared Task Review Grading protocol before choosing a completion gate. R0 has no requested deliverable file changes; lifecycle records alone do not count. R1 permits simple, low-risk changes, including small logic changes, with concrete grounds for clear results, bounded impact, low consequences and sufficient authorized verification. R2 covers complex, high-risk or materially uncertain changes and requires `task-review`. Diff size or confidence alone cannot justify exemption. `task-execute` and `task-review` own the detailed assessment, handoff, evidence, ledger and recovery procedures.</span>
+<span class="added">+</span>
+<span class="added">+- The main Agent compares original requirements, effective revisions and accepted constraints with the actual result, fixes known failures, and records current per-Target observations, checks and limitations before review. Do not outsource known unfinished fixes or claim unperformed checks.</span>
+<span class="added">+- For R2 or explicit ordinary review, mark Required, enter In Review and dispatch one read-only `task-review` pass using an actual fresh subagent. Supply factual requirements, artifacts and accessible evidence, not the author&#x27;s implementation conversation or desired verdict. The Reviewer checks requirements and artifacts before detailed author evidence; previously checked behavior is not exempt.</span>
+<span class="added">+- Unavailable or failed mandatory review Blocks the task with a concrete recovery condition. Self-review cannot substitute or justify Passed; failure cannot downgrade R2, and an existing Required obligation cannot become Skipped. Follow host failure rules without silently switching modes. A prompt alone does not establish independence.</span>
+<span class="added">+- Bind assessment, self-check, review and final verification to actual content and evidence. Freeze the review scope during a pass. Relevant drift invalidates affected conclusions: refresh self-check, assessment and any required fresh review. Recheck actual external artifacts before terminal gates and completion; core checks do not establish semantic risk, complete scope or continuous filesystem freshness.</span>
+<span class="added">+- Direct task specification edits require sync, which invalidates assessment, terminal review and Verification evidence. Reopen a Completed task before changing its specification.</span>
+<span class="added">+- Any confirmed finding returns the task to In Progress for remediation. A missing-evidence risk also returns it when the gap prevents Target verification. The main Agent verifies findings against actual evidence; a suspected false positive needs counterevidence checked by a fresh pass, not unilateral removal. Refresh affected self-check and stale evidence and repeat with a fresh pass without a fixed total round limit.</span>
+<span class="added">+- Preserve stable finding IDs and the task-local Review ledger under `task-execute` and `task-review` rules. Their stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition, and returns the needed decision/input to the user. Never disguise no progress, bypass the unblock condition or convert a stall to Passed. Those Skills own ledger schemas, counters, resolution and resume rules.</span>
+<span class="added">+- Only the interaction owner records Passed, after a current independent pass has no confirmed finding or Target-blocking evidence gap. The Reviewer is feedback-only: it never grants approval or changes task state.</span>
+<span class="added">+- R0/R1 may skip independent review only with a current evidenced assessment and no explicit or existing review obligation; final verification remains required. Historical Approved states remain readable without authorizing a new approval workflow; preserve existing obligations and report unavailable capabilities rather than silently substituting ordinary review.</span>
+<span class="added">+</span>
+<span class="added">+## Verification Before Done</span>
+<span class="added">+</span>
+<span class="added">+Verify the result in proportion to risk using deterministic checks, behavioral comparison, tests, logs, schemas, syntax checks, or other reproducible evidence allowed by higher-priority instructions.</span>
+<span class="added">+</span>
+<span class="added">+Support important claims with observed evidence. Do not report completion merely because the implementation appears correct.</span>
+<span class="added">+</span>
+<span class="added">+Before delivery:</span>
+<span class="added">+</span>
+<span class="added">+- confirm that every observable completion condition is satisfied;</span>
+<span class="added">+- replace evidence made stale by later changes;</span>
+<span class="added">+- inspect the result from a skeptical reviewer’s perspective;</span>
+<span class="added">+- check key assumptions, likely failure modes, and avoidable complexity;</span>
+<span class="added">+- disclose any material verification that could not be performed;</span>
+<span class="added">+- automatically perform and record the owning Task&#x27;s three-dimension S/A/B/C Self Assessment (Simplicity, Stability, Completeness) before review assessment, recheck it against final verification, and keep the grades with evidence and limitations in the canonical task record. Do not display self-assessment grades in user-facing replies unless explicitly requested; still report material verification results, risks, limitations and unfinished work. Follow `task-execute` for scoring, no-file/Queue/planning boundaries and invalidation; self-assessment grades never replace verification or independent review.</span>
+</code></pre>
+</details>
+<details id="file-5">
+  <summary><span class="file-title"><strong>执行 Skill</strong><code>skills/meta/task-execute/SKILL.md</code></span><span class="changes" aria-label="新增 4 行，删除 1 行"><span>+4</span><span>−1</span></span></summary>
+  <p class="diff-note">按操作读取三份指导，停止专用分支只读取对应状态规则。</p>
+  <pre tabindex="0" aria-label="执行 Skill的统一差异"><code><span class="meta">diff --git a/skills/meta/task-execute/SKILL.md b/skills/meta/task-execute/SKILL.md</span>
+<span class="meta">--- a/skills/meta/task-execute/SKILL.md</span>
+<span class="meta">+++ b/skills/meta/task-execute/SKILL.md</span>
+<span class="meta">@@ -13,10 +13,13 @@</span>
+<span class="context"> </span>
+<span class="context"> | Operation | Required authority |</span>
+<span class="context"> | --- | --- |</span>
+<span class="added">+| Enter or resume a task | [Task Entry Guidance](../task-core-lib/shared/protocols/task-entry-guidance.md) |</span>
+<span class="added">+| Prepare research, design, or edits after alignment | [Task Engineering Guidance](../task-core-lib/shared/protocols/task-engineering-guidance.md) |</span>
+<span class="added">+| Begin owner self-check, review, or final verification | [Task Completion Guidance](../task-core-lib/shared/protocols/task-completion-guidance.md) |</span>
+<span class="context"> | Form, present, or accept a Target | [Task Target Alignment](../task-core-lib/shared/protocols/task-target-alignment.md), in full |</span>
+<span class="context"> | Change task state | [Task State Transitions](../task-core-lib/shared/protocols/task-state-transitions.md) |</span>
+<span class="context"> | Create or edit a record | [Record Contract](references/record-contract.md) |</span>
+<span class="removed">-| Pause, cancel, or resume saved work | [Pause and Resume](references/pause-resume.md) |</span>
+<span class="added">+| Pause, cancel, or resume saved work | [Task State Semantics](../task-core-lib/shared/protocols/task-entry-guidance.md#task-state-semantics) and [Pause and Resume](references/pause-resume.md) |</span>
+<span class="context"> | Save task-owned files | [Artifacts](references/artifacts.md) |</span>
+<span class="context"> | Classify the actual result | [Review Grading](../task-core-lib/shared/protocols/task-review-grading.md) |</span>
+<span class="context"> | Finish self-check | [Self Assessment](references/self-assessment.md) |</span>
+</code></pre>
+</details>
+<details id="file-6">
+  <summary><span class="file-title"><strong>规划 Skill</strong><code>skills/meta/task-plan/SKILL.md</code></span><span class="changes" aria-label="新增 2 行，删除 2 行"><span>+2</span><span>−2</span></span></summary>
+  <p class="diff-note">进入规划时读入口指导，对齐后开始研究时读工程指导。</p>
+  <pre tabindex="0" aria-label="规划 Skill的统一差异"><code><span class="meta">diff --git a/skills/meta/task-plan/SKILL.md b/skills/meta/task-plan/SKILL.md</span>
+<span class="meta">--- a/skills/meta/task-plan/SKILL.md</span>
+<span class="meta">+++ b/skills/meta/task-plan/SKILL.md</span>
+<span class="meta">@@ -9,14 +9,14 @@</span>
+<span class="context"> </span>
+<span class="context"> Resolve the collection root as this directory&#x27;s parent. Use `node &lt;collection-root&gt;/task-core-lib/shared/scripts/csl-tasks.js --workspace &lt;workspace&gt; &lt;command&gt;`. Before forming, presenting, or accepting a Task Target, read [Task Target Alignment](../task-core-lib/shared/protocols/task-target-alignment.md) in full. Reload after resume/compaction when absent. Missing authority blocks substantive work. The shared protocol owns all Task Target alignment semantics.</span>
+<span class="context"> </span>
+<span class="removed">-Read [Record Contract](../task-execute/references/record-contract.md) before record edits and [State Transitions](../task-core-lib/shared/protocols/task-state-transitions.md) before lifecycle writes. Use the active storage root; never migrate, relocate, or dual-write during ordinary planning. For a pause/cancel-only request use [Pause and Resume](../task-execute/references/pause-resume.md), not execution startup.</span>
+<span class="added">+Read [Task Entry Guidance](../task-core-lib/shared/protocols/task-entry-guidance.md) at entry. For lifecycle-only requests, read its Task State Semantics section. Read [Record Contract](../task-execute/references/record-contract.md) before record edits and [State Transitions](../task-core-lib/shared/protocols/task-state-transitions.md) before lifecycle writes. Use the active storage root; never migrate, relocate, or dual-write during ordinary planning. For a pause/cancel-only request use [Pause and Resume](../task-execute/references/pause-resume.md), not execution startup.</span>
+<span class="context"> </span>
+<span class="context"> ## Workflow</span>
+<span class="context"> </span>
+<span class="context"> 1. Read only the newest task-index entries and plausible owning records. Create one Pending plan as soon as an outcome exists: `create &lt;id&gt; --title &lt;title&gt; --kind plan --target &quot;T1: &lt;observable result&gt;&quot;`. The Target describes eventual implementation, not merely a plan&#x27;s existence; if the planning artifact is the only concrete outcome, target it honestly. Ask one focused question only if no honest Target is possible.</span>
+<span class="context"> 2. Immediately emit real `task_focus(&lt;id&gt;)` after create when available; disclose binding failure. Apply alignment before task-directed research, clarification, or planning. Before alignment only create/focus/sync/check bootstrap writes are permitted.</span>
+<span class="context"> 3. Equivalent planning is exploration: use continue_exploration with no generic Target confirmation block or wait. Retain scope checks, explicit user holds, real user decisions, and independent boundaries. This never supplies accepted-target evidence or implementation permission.</span>
+<span class="removed">-4. Inspect relevant authoritative sources and settle acceptance conditions, boundaries, decisions, and verification needs. Apply [Capability Preflight](../task-execute/SKILL.md#capability-preflight) to planning needs. Missing future execution tools belong in the handoff; they do not Block an otherwise complete plan.</span>
+<span class="added">+4. Read [Task Engineering Guidance](../task-core-lib/shared/protocols/task-engineering-guidance.md). Inspect relevant authoritative sources and settle acceptance conditions, boundaries, decisions, and verification needs. Apply [Capability Preflight](../task-execute/SKILL.md#capability-preflight) to planning needs. Missing future execution tools belong in the handoff; they do not Block an otherwise complete plan.</span>
+<span class="context"> 5. Ask one focused question only when a user-owned decision blocks a correct plan. Do not ask for facts the sources can establish. Refine Target, Scope, Decisions, and an ordered Plan of result nodes/dependencies, without speculative algorithms or an interview transcript.</span>
+<span class="context"> 6. Append meaningful discoveries and decision changes under the [Execution Log contract](../task-execute/references/record-contract.md#execution-log). Sync/check after direct edits. Material commitments re-enter alignment; in-scope exploration remains exempt from generic confirmation.</span>
+<span class="context"> 7. Return settled decisions, material constraints, unresolved necessary input, and the canonical path. Leave an implementation-ready handoff Pending. Block only when a necessary planning decision/evidence/capability remains unavailable, with Reason and observable Unblock when.</span>
+</code></pre>
+</details>
+<details id="file-7">
+  <summary><span class="file-title"><strong>Queue Skill</strong><code>skills/meta/task-queue/SKILL.md</code></span><span class="changes" aria-label="新增 3 行，删除 3 行"><span>+3</span><span>−3</span></span></summary>
+  <p class="diff-note">进入 Queue 时读入口指导，分解前读工程指导，父任务进入最终关卡前读完成指导。</p>
+  <pre tabindex="0" aria-label="Queue Skill的统一差异"><code><span class="meta">diff --git a/skills/meta/task-queue/SKILL.md b/skills/meta/task-queue/SKILL.md</span>
+<span class="meta">--- a/skills/meta/task-queue/SKILL.md</span>
+<span class="meta">+++ b/skills/meta/task-queue/SKILL.md</span>
+<span class="meta">@@ -9,13 +9,13 @@</span>
+<span class="context"> </span>
+<span class="context"> Before forming, presenting, or accepting a Task Target, read [Task Target Alignment](../task-core-lib/shared/protocols/task-target-alignment.md) in full. Reload after resume/compaction when absent; missing authority blocks substantive work. The shared protocol owns all Task Target alignment semantics. The parent&#x27;s conversational Target is the integrated outcome and observable acceptance conditions.</span>
+<span class="context"> </span>
+<span class="removed">-Read [State Transitions](../task-core-lib/shared/protocols/task-state-transitions.md) before lifecycle writes and [Record Contract](../task-execute/references/record-contract.md) before record edits. Keep parent/children at the same active storage root; do not migrate, dual-write, or split roots. Pause/cancel-only requests use [Pause and Resume](../task-execute/references/pause-resume.md) without startup or automatic child resume.</span>
+<span class="added">+Read [Task Entry Guidance](../task-core-lib/shared/protocols/task-entry-guidance.md) at entry. For lifecycle-only requests, read its Task State Semantics section. Read [State Transitions](../task-core-lib/shared/protocols/task-state-transitions.md) before lifecycle writes and [Record Contract](../task-execute/references/record-contract.md) before record edits. Keep parent/children at the same active storage root; do not migrate, dual-write, or split roots. Pause/cancel-only requests use [Pause and Resume](../task-execute/references/pause-resume.md) without startup or automatic child resume.</span>
+<span class="context"> </span>
+<span class="context"> ## Build the Task Graph</span>
+<span class="context"> </span>
+<span class="context"> 1. Read only the task index and plausible owning records. Create/resume one parent as soon as a concrete multi-task outcome exists: `create &lt;id&gt; --title &lt;title&gt; --kind queue --target &quot;T1: &lt;integration result&gt;&quot;`, then resume. Immediately emit real `task_focus(&lt;id&gt;)` when available; disclose binding failure.</span>
+<span class="context"> 2. Align before decomposition, task-directed sources, clarification, or delegation. Before alignment only create/resume/focus/sync/check bootstrap writes are permitted. Investigation-and-execution is implementation. Planning-only work uses task-plan, or task-execute for a bounded investigation; it does not create an execution Queue.</span>
+<span class="removed">-3. Inspect sources and apply [Capability Preflight](../task-execute/SKILL.md#capability-preflight) to shared prerequisites and obvious child dependencies. Recheck when a child&#x27;s scope/tools differ. Resolve only actual blocking user decisions.</span>
+<span class="added">+3. Read [Task Engineering Guidance](../task-core-lib/shared/protocols/task-engineering-guidance.md). Inspect sources and apply [Capability Preflight](../task-execute/SKILL.md#capability-preflight) to shared prerequisites and obvious child dependencies. Recheck when a child&#x27;s scope/tools differ. Resolve only actual blocking user decisions.</span>
+<span class="context"> 4. Create a child only for an independently acceptable or independently blocked outcome. Parent, child, and sibling titles must be distinct after normalization. Each child has observable Targets and the full task-execute lifecycle.</span>
+<span class="context"> 5. `link &lt;parent-id&gt; &lt;child-id&gt;` in execution order. The core owns reciprocal links and rejects cycles, multiple parents, and same-Queue title collisions. Reopen Completed children before relationship changes; identical reciprocal links are no-ops preserving evidence.</span>
+<span class="context"> 6. Keep parent Scope and Plan current. Plan names every child ID in execution order and its dependency, providing the delegation source. Sync/check each touched record. Do not duplicate child Targets, Results, status, or history in the parent.</span>
+<span class="meta">@@ -38,7 +38,7 @@</span>
+<span class="context"> </span>
+<span class="context"> ## Parent Final Gate</span>
+<span class="context"> </span>
+<span class="removed">-Completed children do not prove integration. After next returns no child:</span>
+<span class="added">+Completed children do not prove integration. After next returns no child, read [Task Completion Guidance](../task-core-lib/shared/protocols/task-completion-guidance.md) before starting the owner self-check:</span>
+<span class="context"> </span>
+<span class="context"> 1. Verify parent integration Targets against the assembled deliverable. Finish parent log/Task Summary under the Record Contract; describe only parent-owned changes, or state none. Sync/check.</span>
+<span class="context"> 2. Record parent Result and preliminary observations. Apply [Self Assessment](../task-execute/references/self-assessment.md) to the parent&#x27;s own integrated result, never aggregate child grades. Sync/check, read [Review Grading](../task-core-lib/shared/protocols/task-review-grading.md), and `assess-review` the actual parent-owned result.</span>
+</code></pre>
+</details>
+<details id="file-8">
+  <summary><span class="file-title"><strong>路由与规则检查</strong><code>tests/task-files.test.mjs</code></span><span class="changes" aria-label="新增 41 行，删除 29 行"><span>+41</span><span>−29</span></span></summary>
+  <p class="diff-note">保留原有检查，将对应断言指向规则的新位置，并验证三个 Skill 的读取入口。</p>
+  <pre tabindex="0" aria-label="路由与规则检查的统一差异"><code><span class="meta">diff --git a/tests/task-files.test.mjs b/tests/task-files.test.mjs</span>
+<span class="meta">--- a/tests/task-files.test.mjs</span>
+<span class="meta">+++ b/tests/task-files.test.mjs</span>
+<span class="meta">@@ -236,9 +236,9 @@</span>
+<span class="context">   assert.match(contract, /Use `task-execute` for one execution outcome/);</span>
+<span class="context">   assert.match(contract, /Use `task-plan` when the current outcome is an implementation-ready plan/);</span>
+<span class="context">   assert.match(contract, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);</span>
+<span class="removed">-  assert.match(contract, /load `task-topic`/);</span>
+<span class="removed">-</span>
+<span class="context">   const protocolDir = path.join(cslTasksSharedDir, &quot;protocols&quot;);</span>
+<span class="added">+  const entryGuidance = readFileSync(path.join(protocolDir, &quot;task-entry-guidance.md&quot;), &quot;utf8&quot;);</span>
+<span class="added">+  assert.match(entryGuidance, /load `task-topic`/);</span>
+<span class="context">   const alignment = readFileSync(path.join(protocolDir, &quot;task-target-alignment.md&quot;), &quot;utf8&quot;);</span>
+<span class="context">   const presentation = readFileSync(path.join(protocolDir, &quot;task-target-presentation.md&quot;), &quot;utf8&quot;);</span>
+<span class="context">   const evaluation = readFileSync(path.join(protocolDir, &quot;task-alignment-evaluation.md&quot;), &quot;utf8&quot;);</span>
+<span class="meta">@@ -273,6 +273,11 @@</span>
+<span class="context">   for (const name of [&quot;task-execute&quot;, &quot;task-plan&quot;, &quot;task-queue&quot;]) {</span>
+<span class="context">     const skill = readFileSync(path.join(cslTasksDir, name, &quot;SKILL.md&quot;), &quot;utf8&quot;);</span>
+<span class="context">     assert.ok(skill.includes(&quot;task-core-lib/shared/protocols/task-target-alignment.md&quot;));</span>
+<span class="added">+    assert.ok(skill.includes(&quot;task-core-lib/shared/protocols/task-entry-guidance.md&quot;));</span>
+<span class="added">+    assert.ok(skill.includes(&quot;task-core-lib/shared/protocols/task-engineering-guidance.md&quot;));</span>
+<span class="added">+    if (name !== &quot;task-plan&quot;) {</span>
+<span class="added">+      assert.ok(skill.includes(&quot;task-core-lib/shared/protocols/task-completion-guidance.md&quot;));</span>
+<span class="added">+    }</span>
+<span class="context">     assert.match(skill, /The shared protocol owns all Task Target alignment semantics/);</span>
+<span class="context">   }</span>
+<span class="context">   const queue = readFileSync(path.join(cslTasksDir, &quot;task-queue&quot;, &quot;SKILL.md&quot;), &quot;utf8&quot;);</span>
+<span class="meta">@@ -286,7 +291,11 @@</span>
+<span class="context"> test(&quot;injected CSL Agent Kit contract defines behavior without runtime mechanics&quot;, () =&gt; {</span>
+<span class="context">   const contract = readFileSync(path.join(root, &quot;skills&quot;, &quot;meta&quot;, &quot;agent-hooks&quot;, &quot;references&quot;, &quot;csl-agent-kit-contract.md&quot;), &quot;utf8&quot;);</span>
+<span class="context">   const task = readFileSync(path.join(cslTasksDir, &quot;task-execute&quot;, &quot;references&quot;, &quot;review-loop.md&quot;), &quot;utf8&quot;);</span>
+<span class="removed">-  const grading = readFileSync(path.join(cslTasksDir, &quot;task-core-lib&quot;, &quot;shared&quot;, &quot;protocols&quot;, &quot;task-review-grading.md&quot;), &quot;utf8&quot;);</span>
+<span class="added">+  const protocolDir = path.join(cslTasksSharedDir, &quot;protocols&quot;);</span>
+<span class="added">+  const grading = readFileSync(path.join(protocolDir, &quot;task-review-grading.md&quot;), &quot;utf8&quot;);</span>
+<span class="added">+  const entryGuidance = readFileSync(path.join(protocolDir, &quot;task-entry-guidance.md&quot;), &quot;utf8&quot;);</span>
+<span class="added">+  const engineering = readFileSync(path.join(protocolDir, &quot;task-engineering-guidance.md&quot;), &quot;utf8&quot;);</span>
+<span class="added">+  const completion = readFileSync(path.join(protocolDir, &quot;task-completion-guidance.md&quot;), &quot;utf8&quot;);</span>
+<span class="context">   assert.equal(existsSync(path.join(root, &quot;super-agent&quot;)), false);</span>
+<span class="context">   assert.ok(existsSync(path.join(root, &quot;skills&quot;, &quot;meta&quot;, &quot;agent-hooks&quot;, &quot;hooks&quot;, &quot;csl-agent-kit-contract.md&quot;)));</span>
+<span class="context">   assert.equal(existsSync(path.join(root, &quot;skills&quot;, &quot;meta&quot;, &quot;agent-hooks&quot;, &quot;hooks&quot;, &quot;workspace-workflow-gates.md&quot;)), false);</span>
+<span class="meta">@@ -314,47 +323,50 @@</span>
+<span class="context">   assert.match(contract, /Use Task workflows automatically for every eligible request/);</span>
+<span class="context">   assert.match(contract, /users should not need to know Skill names or internal lifecycle mechanics/);</span>
+<span class="context">   assert.match(contract, /Use Task Target to let the user recheck implementation goals before substantive work; exploration-only work proceeds without a generic Target confirmation/);</span>
+<span class="removed">-  assert.match(contract, /A clear request or complete authorization coverage is not user acceptance/);</span>
+<span class="removed">-  assert.match(contract, /end the turn and wait/);</span>
+<span class="added">+  assert.match(entryGuidance, /A clear request or complete authorization coverage is not user acceptance/);</span>
+<span class="added">+  assert.match(entryGuidance, /end the turn and wait/);</span>
+<span class="context">   assert.match(contract, /Do not append workflow, mode, rule-source or protocol explanations/);</span>
+<span class="context">   assert.match(contract, /## Task-Family Routing/);</span>
+<span class="context">   assert.match(contract, /Use `task-plan` when the current outcome is an implementation-ready plan/);</span>
+<span class="context">   assert.match(contract, /Use `task-queue` when the user wants multiple independently acceptable outcomes/);</span>
+<span class="context">   assert.match(contract, /Complexity, step count, or file count alone does not make a Queue/);</span>
+<span class="removed">-  assert.match(contract, /activate and focus its owning record before task-direct exploration or requested deliverable changes/);</span>
+<span class="removed">-  assert.match(contract, /Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution/);</span>
+<span class="removed">-  assert.match(contract, /Apply the selected task-family Skill, including its required Task Target alignment gate/);</span>
+<span class="removed">-  assert.match(contract, /Only the main interaction owner handles user-facing alignment and independent safety gates/);</span>
+<span class="removed">-  assert.match(contract, /Do not repeat confirmation when the previously displayed Target has recoverable user acceptance/);</span>
+<span class="removed">-  assert.match(contract, /Delegated work covered by the current aligned Plan inherits its bounded scope/);</span>
+<span class="removed">-  assert.match(contract, /missing coverage, material changes, user decisions, or safety boundaries return to the main session/);</span>
+<span class="added">+  assert.match(entryGuidance, /activate and focus its owning record before task-direct exploration or requested deliverable changes/);</span>
+<span class="added">+  assert.match(entryGuidance, /Lifecycle writes needed for activation and alignment may happen first, but they never authorize execution/);</span>
+<span class="added">+  assert.match(entryGuidance, /Apply the selected task-family Skill, including its required Task Target alignment gate/);</span>
+<span class="added">+  assert.match(entryGuidance, /Only the main interaction owner handles user-facing alignment and independent safety gates/);</span>
+<span class="added">+  assert.match(entryGuidance, /Do not repeat confirmation when the previously displayed Target has recoverable user acceptance/);</span>
+<span class="added">+  assert.match(entryGuidance, /Delegated work covered by the current aligned Plan inherits its bounded scope/);</span>
+<span class="added">+  assert.match(entryGuidance, /missing coverage, material changes, user decisions, or safety boundaries return to the main session/);</span>
+<span class="context">   assert.doesNotMatch(contract, /The Task Target states:|L0|L1|L2|L3|L4|Authorization Ledger|Changes requiring approval/);</span>
+<span class="context">   assert.doesNotMatch(contract, /## Task and Memory|per-entry user approval|Memory service/);</span>
+<span class="removed">-  assert.match(contract, /Implement the minimum solution that fully satisfies the aligned outcome/);</span>
+<span class="removed">-  assert.match(contract, /Touch only what the aligned outcome requires/);</span>
+<span class="removed">-  assert.match(contract, /## Mandatory Modification Review/);</span>
+<span class="removed">-  assert.match(contract, /mark Required, enter In Review and dispatch one read-only `task-review` pass/);</span>
+<span class="removed">-  assert.match(contract, /The main Agent compares original requirements, effective revisions and accepted constraints/);</span>
+<span class="removed">-  assert.match(contract, /using an actual fresh subagent/);</span>
+<span class="removed">-  assert.match(contract, /Unavailable or failed mandatory review Blocks the task/);</span>
+<span class="removed">-  assert.match(contract, /Self-review cannot substitute or justify Passed/);</span>
+<span class="removed">-  assert.match(contract, /Bind assessment, self-check, review and final verification to actual content and evidence/);</span>
+<span class="removed">-  assert.match(contract, /a suspected false positive needs counterevidence checked by a fresh pass/);</span>
+<span class="removed">-  assert.match(contract, /Direct task specification edits require sync, which invalidates assessment, terminal review and Verification evidence/);</span>
+<span class="removed">-  assert.match(contract, /Any confirmed finding returns the task to In Progress for remediation/);</span>
+<span class="added">+  assert.match(contract, /### Execution Evidence/);</span>
+<span class="added">+  assert.match(engineering, /Start from first principles/);</span>
+<span class="added">+  assert.match(engineering, /Implement the minimum solution that fully satisfies the aligned outcome/);</span>
+<span class="added">+  assert.match(engineering, /Touch only what the aligned outcome requires/);</span>
+<span class="added">+  assert.match(completion, /## Mandatory Modification Review/);</span>
+<span class="added">+  assert.match(completion, /## Verification Before Done/);</span>
+<span class="added">+  assert.match(completion, /mark Required, enter In Review and dispatch one read-only `task-review` pass/);</span>
+<span class="added">+  assert.match(completion, /The main Agent compares original requirements, effective revisions and accepted constraints/);</span>
+<span class="added">+  assert.match(completion, /using an actual fresh subagent/);</span>
+<span class="added">+  assert.match(completion, /Unavailable or failed mandatory review Blocks the task/);</span>
+<span class="added">+  assert.match(completion, /Self-review cannot substitute or justify Passed/);</span>
+<span class="added">+  assert.match(completion, /Bind assessment, self-check, review and final verification to actual content and evidence/);</span>
+<span class="added">+  assert.match(completion, /a suspected false positive needs counterevidence checked by a fresh pass/);</span>
+<span class="added">+  assert.match(completion, /Direct task specification edits require sync, which invalidates assessment, terminal review and Verification evidence/);</span>
+<span class="added">+  assert.match(completion, /Any confirmed finding returns the task to In Progress for remediation/);</span>
+<span class="context">   assert.doesNotMatch(contract, /task-review-ledger\/v1|no-progress=|At two|Resume is rejected while any stalled item remains at two/);</span>
+<span class="context">   assert.match(task, /Duplicate, unknown-schema, or malformed ledger-like sections fail closed/);</span>
+<span class="context">   assert.match(task, /stable increasing TR-ID/);</span>
+<span class="context">   assert.match(task, /At `no-progress=2`, stop dispatching/);</span>
+<span class="context">   assert.match(task, /Text churn, repeated checks, restatement, and unsupported relabeling are not progress/);</span>
+<span class="context">   assert.match(task, /the core rejects stalled ledgers/);</span>
+<span class="removed">-  assert.match(contract, /stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition/);</span>
+<span class="removed">-  assert.match(contract, /Never disguise no progress, bypass the unblock condition or convert a stall to Passed/);</span>
+<span class="removed">-  assert.match(contract, /Those Skills own ledger schemas, counters, resolution and resume rules/);</span>
+<span class="removed">-  assert.match(contract, /The Reviewer is feedback-only: it never grants approval or changes task state/);</span>
+<span class="added">+  assert.match(completion, /stall guard stops further passes, Blocks with the stalled IDs and an observable unblock condition/);</span>
+<span class="added">+  assert.match(completion, /Never disguise no progress, bypass the unblock condition or convert a stall to Passed/);</span>
+<span class="added">+  assert.match(completion, /Those Skills own ledger schemas, counters, resolution and resume rules/);</span>
+<span class="added">+  assert.match(completion, /The Reviewer is feedback-only: it never grants approval or changes task state/);</span>
+<span class="context">   assert.match(grading, /Historical Approved states follow/);</span>
+<span class="context">   assert.match(grading, /required independent review never becomes Skipped/);</span>
+<span class="removed">-  assert.match(contract, /Historical Approved states remain readable without authorizing a new approval workflow/);</span>
+<span class="added">+  assert.match(completion, /Historical Approved states remain readable without authorizing a new approval workflow/);</span>
+<span class="context">   assert.match(contract, /Keep this contract behavioral and stable\. Skills retain operational detail\./);</span>
+<span class="context">   assert.doesNotMatch(contract, /\$(?:task|task-plan|task-queue|task-context|task-lessons)/);</span>
+<span class="context">   assert.doesNotMatch(contract, /Task Target Alignment Protocol/);</span>
+</code></pre>
+</details>
+</section>
+<section id="validation">
+<h2>验证</h2>
+<div class="verification">
+<div><h3>本次已核对</h3><ul>
+<li>逐字比较 16 个原文区块，共 60 段。每个区块在启动契约或对应新文件中保留一份。</li>
+<li>八份完整补丁通过 <code>git apply --check</code>，在隔离副本应用后逐文件比对，拟改检查文件通过 <code>node --check</code>。</li>
+<li>隔离运行 Hook，验证默认 confirm、有效 SOLO、无效输入和配置错误。两种正常模式的附加提示逐字一致。</li>
+<li>默认 confirm 注入由 19,781 减至 5,993 字节。SOLO 由 20,450 减至 6,662 字节。统计范围是这个 Hook 的输出。</li>
+</ul></div>
+<div><h3>实施时验证</h3><ul>
+<li>复核安装产物携带三个引用文件，检查受影响 Skill 的资源与质量门禁。</li>
+<li>在新会话观察启动、规划、恢复、停止、代码行为调查、R2 审查及最终验证的实际读取路径。</li>
+<li>按 R2 完成独立审查和最终核验。</li>
+</ul></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">本页为实施草案。补丁仅在隔离副本中应用。本次未运行单元测试或项目测试套件。</div></footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "migrate-task-artifacts",
   "title": "迁移当前工作区任务产物到方案 A",
   "version": 18,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "plan",
-      "description": "盘点、检查引用并预览"
+      "description": "盘点、检查引用并预览",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "move",
-      "description": "备份、发布、验证、清理可安全移除的源"
+      "description": "备份、发布、验证、清理可安全移除的源",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T07:21:16.682Z",
@@ -69,12 +75,17 @@
       "kind": "review",
       "text": "复核独立审查样本和历史保护边界，清单摘要与宿主一致，未发现阻断问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:37:13.760Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v17: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "批量迁移，核对集合清单摘要、一次性执行逻辑及代表性输出，全量内容另逐项核验。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/migrations/task-artifacts-20261217/.gitignore",

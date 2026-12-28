@@ -1,0 +1,12 @@
+{"id":"promotion-three-tasks","version":1,"seq":1,"type":"task.created","at":"2026-12-27T11:47:00.194Z","change":{"status":"pending","planRevision":1}}
+{"id":"promotion-three-tasks","version":2,"seq":2,"type":"task.start","at":"2026-12-27T11:47:18.649Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-three-tasks","version":3,"seq":3,"type":"task.node","at":"2026-12-27T11:47:31.204Z","change":{"status":"in_progress","planRevision":1,"nodeId":"probe","nodeStatus":"in_progress"}}
+{"id":"promotion-three-tasks","version":4,"seq":4,"type":"task.node","at":"2026-12-27T11:48:07.921Z","change":{"status":"in_progress","planRevision":1,"nodeId":"probe","nodeStatus":"completed"}}
+{"id":"promotion-three-tasks","version":5,"seq":5,"type":"task.node","at":"2026-12-27T11:48:08.054Z","change":{"status":"in_progress","planRevision":1,"nodeId":"demo","nodeStatus":"in_progress"}}
+{"id":"promotion-three-tasks","version":6,"seq":6,"type":"task.node","at":"2026-12-27T11:49:34.776Z","change":{"status":"in_progress","planRevision":1,"nodeId":"demo","nodeStatus":"completed"}}
+{"id":"promotion-three-tasks","version":7,"seq":7,"type":"task.describe","at":"2026-12-27T11:49:35.089Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-three-tasks","version":8,"seq":8,"type":"task.result","at":"2026-12-27T11:49:35.309Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"promotion-three-tasks","version":9,"seq":9,"type":"task.note","at":"2026-12-27T11:49:35.531Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-three-tasks","version":10,"seq":10,"type":"task.assess","at":"2026-12-27T11:49:35.733Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-three-tasks","version":11,"seq":11,"type":"task.verify","at":"2026-12-27T11:49:35.987Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-three-tasks","version":12,"seq":12,"type":"task.complete","at":"2026-12-27T11:49:36.246Z","change":{"status":"completed","planRevision":1}}

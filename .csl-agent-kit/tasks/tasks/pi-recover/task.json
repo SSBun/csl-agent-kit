@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "pi-recover",
   "title": "Rex 批量恢复 Pi 会话",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现并安装命令"
+      "description": "实现并安装命令",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对会话筛选与启动参数"
+      "description": "核对会话筛选与启动参数",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:00:20.140Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "已安装 pi-recover，按当前目录及最后写入时间恢复 Pi 标签，支持 --dry-run。重复检测依赖标签名。",
   "review": {
-    "grade": "R1",
     "reason": "按当前目录与写入时间选取，独立脚本及链接不改配置，只启动可关闭标签，直接传参，隔离实机四条记录开两页，重跑零页。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "scripts/pi-recover.mjs",
@@ -78,5 +83,13 @@
     "evidence": "语法复核通过，已安装命令 1d 预览 7 条，隔离 Rex 开页与去重已验证。",
     "at": "2026-12-17T04:02:15.073Z"
   },
-  "completedAt": "2026-12-17T04:02:15.215Z"
+  "completedAt": "2026-12-17T04:02:15.215Z",
+  "notes": [
+    {
+      "at": "2026-12-17T04:02:15.073Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

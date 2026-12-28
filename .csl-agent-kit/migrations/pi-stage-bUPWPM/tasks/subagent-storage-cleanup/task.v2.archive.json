@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-storage-cleanup",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.3.2 本地存储统计与确认清理",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按主会话统计本地存储，区分孤立与未知，支持保留策略、批量预览及确认清理，保持隔离。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "d079145f5ef322236d2749f0a8f2f28c30b4cb9299b603aaaef104f63973ff09"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-storage-cleanup.md",
+    "sha256": "6c859b9031ba39be7582231ee46ce84cf4d34d3bae2ef610edeea777f7b6eb60",
+    "kind": "task",
+    "parent": "subagent-lifecycle-storage",
+    "status": "completed",
+    "original": "Completed (2026-12-15 00:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-storage-cleanup/reviews/round-01.md",
+        "hash": "e185d38e39682c38800629e15f6c9f390b7d8d248b867aed2cb7a23e5dca2fe8",
+        "snapshot": "artifacts/subagent-storage-cleanup/evidence/3bae356159aacb9de75e9782e9a7d69a83a012b61d1ed22a307f56dfa0f60b37.json",
+        "digest": "3bae356159aacb9de75e9782e9a7d69a83a012b61d1ed22a307f56dfa0f60b37",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-storage-cleanup/reviews/round-02.md",
+        "hash": "5e02dcaaf7d9003e93bacac839143e339bf7cee4531d487a20300baaa9f20e54",
+        "snapshot": "artifacts/subagent-storage-cleanup/evidence/3bae356159aacb9de75e9782e9a7d69a83a012b61d1ed22a307f56dfa0f60b37.json",
+        "digest": "3bae356159aacb9de75e9782e9a7d69a83a012b61d1ed22a307f56dfa0f60b37",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "独立 Pi 用户命令只展示元数据，核验主会话和存档摘要。按本机保留天数、活动与投递状态过滤，逐页预览，确认后复核并清理。",
+    "result": "- T1: 两版临时演示与 DefaultResourceLoader 加载本地包发现管理命令的证据见日志 001、002。\n- Review gate: Passed — TR-1 两版默认资源加载器发现并注册两个命令，清单与补充证据核验通过。复审无阻断。",
+    "verification": "- Passed: 五文件快照和两轮报告复核通过，临时 11 文件与默认加载器观察见日志 001、002。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "expand-readme-badges",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "完善 README 项目徽章",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "README 展示更丰富且事实准确的项目徽章，覆盖可核实的发布、兼容性、许可与仓库信息，保持首屏清晰。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/expand-readme-badges.md",
+    "sha256": "5348ed82f6a5a0c857ab8bf6ca2ccef6e19396f1cdc851af4ddcdf24ba8d5119",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 15:53)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 增加真实可核实徽章，保持首屏分组清晰。\n2. 核对端点、Markdown 结构和变更范围。",
+    "result": "- T1: README 从 3 个扩充为 17 个徽章，以 4/5/4/4 分组；17 个端点 HTTP 200 返回 SVG，Markdown 识别全部图片，diff 检查通过；CI 如实显示 failing。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 确认 README 快照与 17 个徽章结构，diff --check 通过，无产品代码改动。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

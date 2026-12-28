@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "configure-reviewer-model-tui",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提供审查模型与思考强度的 TUI 配置面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "CSL Agent Kit 提供通用配置 TUI 面板，审查模型与思考强度作为首批配置项，后续其他配置项可纳入同一面板。"
+    },
+    {
+      "id": "t2",
+      "description": "审查模型或思考强度未配置时，对应项继承父 Agent 的实际配置；全部为空时两项均继承父 Agent。"
+    },
+    {
+      "id": "t3",
+      "description": "配置作用于 CSL Agent Kit 发起的 reviewer 审查，清空设置可恢复继承行为。"
+    }
+  ],
+  "scope": "仅实现 Pi 中的 CSL Agent Kit 通用设置入口及首批审查设置；不修改父 Agent、其他角色或第三方安装文件。用户配置保存在 CSL 用户数据目录，审查沿用宿主 subagent 启动机制。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/configure-reviewer-model-tui.md",
+    "sha256": "36a9b1d4e0ae2bf693ef665fdfaa3a9b76088391279ac73ec0367f11a5814f0c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-09-17 15:12)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/configure-reviewer-model-tui/reviews/round-01.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. 实现通用设置面板及独立可清空的审查模型、思考强度持久化。\n2. 提供启动前的只读审查配置解析入口，通过工具指引接入 CSL 审查流程，解析结果显式覆盖 carrier 默认值。\n3. 补充使用说明与回归用例；执行非测试验证，记录未运行测试及交互验证边界。\n4. 完成主 Agent 自检和独立只读审查，处理发现后验证并交付。",
+    "result": "- T1: 实现 /csl-settings 通用设置入口与显式保存/取消；静态核对独立字段清空、原子写入和保留未知字段路径。严格 tsc、测试源码 node --check、npm pack --dry-run 均通过。未运行 TUI 交互或单元测试，不能声称动态交互验证通过。\n- T2: 使用新增只读解析代码查询当前真实配置和宿主注入的 PI_PROVIDER/PI_MODEL/PI_REASONING_LEVEL：model=openai-codex/gpt-6-astra、thinking=medium、两项来源均为 parent、launch.model=openai-codex/gpt-6-astra:medium；没有写入用户配置。部分设置和 off 分支已静态检查，相关新增用例未运行。\n- T3: csl_review_config 的工具指引要求 CSL task-review/adversarial-review 在 Reviewer 子调用上使用 launch.model，并排除 Editor、其他流程和既有恢复实例；README 同步说明显式接入而非全局拦截。已核对安装版 pi-subagents models 文档的逐次 model:thinking 优先级；尚无新扩展已加载后的端到端审查证据。\n- Review gate: Required — R2：请求 fresh 只读 task-review，检查当前快照及验证缺口。",
+    "verification": "",
+    "block": "- Reason: 静态检查通过，但新扩展尚未在当前 Pi 会话加载，缺少真实 TUI 与配置调度证据；独立审查要求补齐 TR-1，并在下一轮核对 TR-2。主 Agent 审查后快照复核见 [文件身份检查](../artifacts/configure-reviewer-model-tui/evidence/post-review-01.json)。\n- Unblock when: 用户加载新扩展并允许完成真实 TUI/审查启动验证，取得可记录的功能证据后恢复任务；随后 fresh 只读复审核对两项验证缺口。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "inject-may-agents-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Inject May Agents Skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Create `skills/inject-may-agents` with a copied AGENTS template."
+    },
+    {
+      "id": "s2",
+      "description": "Write the skill workflow for explicit invocation only."
+    },
+    {
+      "id": "s3",
+      "description": "Require final proposed AGENTS.md content to be shown before writing."
+    },
+    {
+      "id": "s4",
+      "description": "Validate skill metadata and check references."
+    },
+    {
+      "id": "s5",
+      "description": "Add a review section with verification evidence."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inject-may-agents-skill.md",
+    "sha256": "c2b8448bd2575ce04fd802e9953657f7c46151fc6858bc915b6e315e7ffd307e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Create `skills/inject-may-agents` with a copied AGENTS template.\n- [x] Write the skill workflow for explicit invocation only.\n- [x] Require final proposed AGENTS.md content to be shown before writing.\n- [x] Validate skill metadata and check references.\n- [x] Add a review section with verification evidence.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

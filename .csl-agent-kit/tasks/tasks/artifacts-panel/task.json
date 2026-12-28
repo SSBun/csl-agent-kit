@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "artifacts-panel",
   "title": "跨任务可读产物面板",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "汇总文档与面板交互"
+      "description": "汇总文档与面板交互",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证实际文档和按键"
+      "description": "验证实际文档和按键",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T08:37:34.782Z",
@@ -82,9 +88,8 @@
   ],
   "summary": "项目级任务文档浏览，过滤文件名、任务 ID、标题，无额外索引。",
   "review": {
-    "grade": "R2",
     "reason": "跨任务本地文件读取与 TUI 操作",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -182,6 +187,12 @@
       "kind": "review",
       "text": "复核可选 list、旧版目录、预览和返回，独立审查无阻断发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T08:45:27.708Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

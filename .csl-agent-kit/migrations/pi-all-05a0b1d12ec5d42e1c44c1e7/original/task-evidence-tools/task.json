@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "task-evidence-tools",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "自动校验 Task 快照与审查报告",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供明确范围的内容快照生成与校验，并检测内容变化、缺失、删除及不安全路径。"
+    },
+    {
+      "id": "t2",
+      "description": "审查报告的编号、登记和快照对应可机械核对，保留不可变历史及现有语义审查边界。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-evidence-tools.md",
+    "sha256": "42ac441ece80df63d19d1031d2867037262e433260ca018f403f3e8ab21de084",
+    "kind": "task",
+    "parent": "optimize-task-workflow",
+    "status": "completed",
+    "original": "Completed (2026-10-22 20:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-evidence-tools/reviews/round-01.md",
+        "hash": "34dbc7344c1f879813db0f90937aefefd2635c098db1cc9b9fefecdc8ad98d1d",
+        "snapshot": "artifacts/task-evidence-tools/evidence/f5ecbf4a6ff263bcaf8e4d8713cbf344d2d0c703da45bd990d8c06ad9d71c9fa.json",
+        "digest": "f5ecbf4a6ff263bcaf8e4d8713cbf344d2d0c703da45bd990d8c06ad9d71c9fa",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/task-evidence-tools/reviews/round-02.md",
+        "hash": "85cd411930c63096202519eb26ef8b599fc013dd633c7dbe3d1aeb263cb3f11c",
+        "snapshot": "artifacts/task-evidence-tools/evidence/543f5327b9c4604becdd2f2124a35edf6387257ec8c60a958beb0229cda7ce41.json",
+        "digest": "543f5327b9c4604becdd2f2124a35edf6387257ec8c60a958beb0229cda7ce41",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 当前实现已加入快照生成、显式范围校验、报告登记与恢复，并同步调用入口、协议及回归定义。\n2. 用户已于本次回复 yes 授权相关回归测试，并允许仅本次使用 fresh-context Reviewer、只读指令及前后内容核对替代工具级只读限制；按此边界执行审查。\n3. 记录经验证的逐目标 Result，完成 R2 assessment、独立审查和最终核对后，才允许 Queue 进入下一项。",
+    "result": "- T1: 显式文件快照、Git 暂存身份、删除和路径边界的回归用例通过；新实现语法检查通过。测试日志见 ../artifacts/task-evidence-tools/evidence/regression-focused.log。未监控遗漏文件或未暂存权限位。\n- T2: 报告恢复、任务指纹、结论和写后回滚回归通过；TR-1 原始字节摘要修复后核心与快照 61/61 通过（../artifacts/task-evidence-tools/evidence/core-fixed.log）。另有两个已核实 HEAD 基线文档断言失败；本次已授权隔离例外，待 fresh 复审。\n- Review gate: Passed — round-02 确认 TR-1 resolved、无新问题，61/61 独立回归通过；本次用户批准的隔离例外已披露。",
+    "verification": "- Passed: 终态后重新核对当前 manifest 与两份报告均通过；核心61/61和Topic38/38通过，基线文档断言限制如Result；无范围漂移。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

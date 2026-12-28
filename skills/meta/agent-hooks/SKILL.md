@@ -5,7 +5,7 @@ description: Create, inspect, update, enable, disable, delete, and audit persist
 
 # Agent Hooks
 
-Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. A target path does not prove runtime cutover. Migrate old projects explicitly through `agent-migration`. Until cutover, keep the existing CLI location. Do not dual-write. A path migration does not grant execution rights to metadata-only project Hooks.
+Use current CLI paths only. Project hook metadata does not authorize script execution.
 
 Use the bundled CLI as the validation and status authority.
 

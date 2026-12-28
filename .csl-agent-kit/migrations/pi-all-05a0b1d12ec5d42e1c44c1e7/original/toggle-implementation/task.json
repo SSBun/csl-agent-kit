@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "toggle-implementation",
+  "title": "展开实施步骤和子任务",
+  "version": 12,
+  "updatedAt": "2026-12-16T06:48:31.662Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:45:05.122Z",
+  "scope": "Overview",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "可展开收起全部步骤和子任务"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "toggle",
+      "description": "接入展开与收起交互"
+    },
+    {
+      "id": "check",
+      "description": "核对交互与显示"
+    }
+  ],
+  "startedAt": "2026-12-16T06:45:05.199Z",
+  "states": {
+    "toggle": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:45:05.303Z",
+      "result": "接入点击、i 键和刷新保留",
+      "finishedAt": "2026-12-16T06:47:09.639Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:47:09.742Z",
+      "result": "模拟面板交互验证通过",
+      "finishedAt": "2026-12-16T06:48:29.751Z"
+    }
+  },
+  "results": {
+    "t1": "90 列面板单击展开 completed 步骤和 pending 子任务，刷新保留并更新标题，i 收起"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/task-detail.ts",
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/task-browser.ts",
+      "kind": "file",
+      "change": "modified"
+    }
+  ],
+  "summary": "Overview 支持点击和快捷键，未跑测试套件",
+  "review": {
+    "grade": "R1",
+    "reason": "两个直接关联的只读视图，局部开关逻辑明确，无写入或权限变化，易撤销，已预览点击、刷新和键盘并通过类型检查",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "4887664da76e7f2d5ac33bfc668aa9515cd7a3cdcb4048cf7a6510ebbb92d737",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "eae0277d477b0e7647d71a422a5f547b0e1fc2907d3d923c0a11860d2edeb0d7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "aa60a469c22f02f034ac6c4b48efbffe718b3d19b23bf8819800f5462eea4d3a",
+    "snapshot": "snapshot:toggle-implementation:aa60a469c22f02f034ac6c4b48efbffe718b3d19b23bf8819800f5462eea4d3a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终类型检查通过，展开状态限当前任务",
+    "at": "2026-12-16T06:48:31.507Z"
+  },
+  "completedAt": "2026-12-16T06:48:31.662Z"
+}

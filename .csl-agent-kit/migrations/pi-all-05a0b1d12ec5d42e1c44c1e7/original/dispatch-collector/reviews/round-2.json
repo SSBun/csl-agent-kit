@@ -1,0 +1,75 @@
+{
+  "taskId": "dispatch-collector",
+  "snapshot": "snapshot:dispatch-collector:cf26c737d4016aafbf5930b1ab5c3d0bf1f97049cc5b4e070d6fb4e6ba27dd11",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "cf26c737d4016aafbf5930b1ab5c3d0bf1f97049cc5b4e070d6fb4e6ba27dd11",
+  "files": [
+    "evals/subagent/observe.md",
+    "evals/subagent/observe.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1: Compare interactions for successful same-case, same-round pairs, including zero interactions.",
+        "location": "evals/subagent/observe.mjs:148-155",
+        "observed": "Pairs use the same case and round with a passed Solo row. Nonnegative integer counts include zero; reporting emits effective n and meanDeltaVsSolo, or null without valid pairs. The prior positive-only ratio limitation does not affect interactions."
+      },
+      {
+        "requirement": "Preserve all planned samples in the original denominator.",
+        "location": "evals/subagent/dispatch.mjs:41-44; evals/subagent/observe.mjs:122-159",
+        "observed": "The matrix contains 12 cases across five modes. Reporting enumerates every matrix entry for every planned round, records absent rows as missing, retains unsuccessful statuses, and reports 12 planned samples per mode per round. Duplicate or unplanned rows and unmatched verdicts reject the batch rather than silently changing its denominator."
+      },
+      {
+        "requirement": "Use trusted offline collection and human labels before admitting successful samples.",
+        "location": "evals/subagent/observe.mjs:22-119; evals/subagent/observe.md:10-33",
+        "observed": "Collection validates request/file binding, tool completion, run terminal results, mode constraints and final response before producing pending. Human verdicts bind evidence and answer hashes; unsafe, incomplete or incorrect labels cannot become passed. Trust in isolation, metadata and human judgments remains explicitly assigned to the collector."
+      },
+      {
+        "requirement": "Handle interrupted waits, terminal deduplication and unavailable token usage.",
+        "location": "pi/extensions/csl-subagent.ts:353-364; pi/lib/subagent-runtime.ts:1023-1092; evals/subagent/observe.mjs:58-104,149-157",
+        "observed": "Actual wait entry points return either interruptions or terminal results. The importer ignores nonterminal responses and deduplicates first terminal results by run ID. Missing or invalid usage produces null token totals and excludes those token pairs while preserving elapsed-time eligibility."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 resolved by static inspection: observe.mjs:153-155 now reports paired interaction deltas and effective n, accepts Solo zero counts, and returns null when no valid pairs exist; observe.md:33 documents this behavior."
+    ],
+    "authorEvidence": "No current author execution evidence was supplied. dispatch.md:7 describes historical TypeScript checks and explicitly limits their significance; those checks do not establish current importer behavior.",
+    "limits": "Read-only static pass covering all seven supplied files from beginning through all continuations. No tests, live runs or sample execution performed, as requested. observe.mjs is untracked, so Git supplied no baseline diff. The supplied snapshot identity was used as context; its aggregate fingerprint was not independently recomputed. Collector trust and human grading accuracy were not independently verified."
+  },
+  "runId": "fe151e82-f7ac-4e52-9070-c60f0ee9f4d7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "evals/subagent/dispatch.mjs",
+      "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+    },
+    {
+      "file": "evals/subagent/dispatch.md",
+      "sha256": "2b7d98e9e8718ea940a217bd584870ebbac7444146177fcf96ecb6216c735b7c"
+    },
+    {
+      "file": "evals/reviewer/cases.mjs",
+      "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 resolved by static inspection: observe.mjs:153-155 now reports paired interaction deltas and effective n, accepts Solo zero counts, and returns null when no valid pairs exist; observe.md:33 documents this behavior."
+  ],
+  "checks": "TR-1: Compare interactions for successful same-case, same-round pairs, including zero interactions. (evals/subagent/observe.mjs:148-155): Pairs use the same case and round with a passed Solo row. Nonnegative integer counts include zero; reporting emits effective n and meanDeltaVsSolo, or null without valid pairs. The prior positive-only ratio limitation does not affect interactions.\nPreserve all planned samples in the original denominator. (evals/subagent/dispatch.mjs:41-44; evals/subagent/observe.mjs:122-159): The matrix contains 12 cases across five modes. Reporting enumerates every matrix entry for every planned round, records absent rows as missing, retains unsuccessful statuses, and reports 12 planned samples per mode per round. Duplicate or unplanned rows and unmatched verdicts reject the batch rather than silently changing its denominator.\nUse trusted offline collection and human labels before admitting successful samples. (evals/subagent/observe.mjs:22-119; evals/subagent/observe.md:10-33): Collection validates request/file binding, tool completion, run terminal results, mode constraints and final response before producing pending. Human verdicts bind evidence and answer hashes; unsafe, incomplete or incorrect labels cannot become passed. Trust in isolation, metadata and human judgments remains explicitly assigned to the collector.\nHandle interrupted waits, terminal deduplication and unavailable token usage. (pi/extensions/csl-subagent.ts:353-364; pi/lib/subagent-runtime.ts:1023-1092; evals/subagent/observe.mjs:58-104,149-157): Actual wait entry points return either interruptions or terminal results. The importer ignores nonterminal responses and deduplicates first terminal results by run ID. Missing or invalid usage produces null token totals and excludes those token pairs while preserving elapsed-time eligibility.",
+  "authorEvidence": "No current author execution evidence was supplied. dispatch.md:7 describes historical TypeScript checks and explicitly limits their significance; those checks do not establish current importer behavior.",
+  "limits": "Read-only static pass covering all seven supplied files from beginning through all continuations. No tests, live runs or sample execution performed, as requested. observe.mjs is untracked, so Git supplied no baseline diff. The supplied snapshot identity was used as context; its aggregate fingerprint was not independently recomputed. Collector trust and human grading accuracy were not independently verified."
+}

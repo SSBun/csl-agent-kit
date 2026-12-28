@@ -1,0 +1,13 @@
+{"id":"single-mission-runtime","version":1,"seq":1,"type":"task.created","at":"2026-12-28T05:18:13.413Z","change":{"status":"pending","planRevision":1}}
+{"id":"single-mission-runtime","version":2,"seq":2,"type":"task.start","at":"2026-12-28T05:18:17.578Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"single-mission-runtime","version":3,"seq":3,"type":"task.node","at":"2026-12-28T05:18:38.940Z","change":{"status":"in_progress","planRevision":1,"nodeId":"model","nodeStatus":"in_progress"}}
+{"id":"single-mission-runtime","version":4,"seq":4,"type":"task.node","at":"2026-12-28T05:20:08.775Z","change":{"status":"in_progress","planRevision":1,"nodeId":"model","nodeStatus":"completed"}}
+{"id":"single-mission-runtime","version":5,"seq":5,"type":"task.node","at":"2026-12-28T05:20:08.927Z","change":{"status":"in_progress","planRevision":1,"nodeId":"storage","nodeStatus":"in_progress"}}
+{"id":"single-mission-runtime","version":6,"seq":6,"type":"task.node","at":"2026-12-28T05:20:49.894Z","change":{"status":"in_progress","planRevision":1,"nodeId":"storage","nodeStatus":"completed"}}
+{"id":"single-mission-runtime","version":7,"seq":7,"type":"task.node","at":"2026-12-28T05:20:50.038Z","change":{"status":"in_progress","planRevision":1,"nodeId":"dispatch","nodeStatus":"in_progress"}}
+{"id":"single-mission-runtime","version":8,"seq":8,"type":"task.node","at":"2026-12-28T05:23:41.270Z","change":{"status":"in_progress","planRevision":1,"nodeId":"dispatch","nodeStatus":"completed"}}
+{"id":"single-mission-runtime","version":9,"seq":9,"type":"task.node","at":"2026-12-28T05:23:41.802Z","change":{"status":"in_progress","planRevision":1,"nodeId":"modes","nodeStatus":"in_progress"}}
+{"id":"single-mission-runtime","version":10,"seq":10,"type":"task.node","at":"2026-12-28T05:24:55.515Z","change":{"status":"in_progress","planRevision":1,"nodeId":"modes","nodeStatus":"completed"}}
+{"id":"single-mission-runtime","version":11,"seq":11,"type":"task.node","at":"2026-12-28T05:24:55.715Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"in_progress"}}
+{"id":"single-mission-runtime","version":12,"seq":12,"type":"task.node","at":"2026-12-28T05:25:59.834Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"completed"}}
+{"id":"single-mission-runtime","version":13,"seq":13,"type":"task.node","at":"2026-12-28T05:25:59.963Z","change":{"status":"in_progress","planRevision":1,"nodeId":"docs","nodeStatus":"in_progress"}}

@@ -1,0 +1,67 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "migrate-pi-sop-candidates-to-agent-hooks",
+  "files": [
+    {
+      "path": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "afff81881716862d116134aff0dcfacf9c9edfe5abb16bfaf55d91e8c0583f50",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de486886d73e9ac13eaca271d9711e58d336c22f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de486886d73e9ac13eaca271d9711e58d336c22f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "41495dc37e1ce81ffc15552c9beea360b7c4fa24544756368eaf2a9d166374d2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2c9d48c6b1f8f00dd7318710322ee329b39886b3"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/sop-candidates.md",
+      "sha256": "7bd134a59c43d2eef619b25d84a8ad2e01422e1208afecae99357ac3c7419f1c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/match-sop-candidates.js",
+      "sha256": "9be15f298299b23e29818926962b0eef3919777449cb008accb3d3b2e45c6cee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-context-hooks.test.mjs",
+      "sha256": "b11971819bb40ab38ae8407b7763857ccc40fda3bc6255f89c2219f5f54b3309",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

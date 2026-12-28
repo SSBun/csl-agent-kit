@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "colored-task-sections",
   "title": "彩色任务分区与子任务步骤",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "render",
-      "description": "实现分区和子任务层级"
+      "description": "实现分区和子任务层级",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对颜色、布局和交互"
+      "description": "核对颜色、布局和交互",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-15T16:34:30.170Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "面板三色标题、短横线目标和嵌套任务步骤。",
   "review": {
-    "grade": "R1",
     "reason": "局部只读展示，复用已有任务读取、导航和分支渲染，仅改变展示及复制文本，可关闭恢复。隔离父子图、两档宽度和颜色、类型均核对。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -76,5 +81,13 @@
     "evidence": "核对当前显示和复制的子步骤归属及分区顺序。未运行单元测试。",
     "at": "2026-12-15T16:36:08.093Z"
   },
-  "completedAt": "2026-12-15T16:36:08.235Z"
+  "completedAt": "2026-12-15T16:36:08.235Z",
+  "notes": [
+    {
+      "at": "2026-12-15T16:36:08.093Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

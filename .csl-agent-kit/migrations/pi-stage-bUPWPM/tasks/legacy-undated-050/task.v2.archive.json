@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-050",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简默认 Agent 原则",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "从默认 `AGENTS.md` 模板删除 Plan Mode 和 Subagent Strategy 两节，并连续重编号。"
+    },
+    {
+      "id": "s2",
+      "description": "保留所有文件修改必须写 `tasks/todo.md` 的规则及 context 日常维护例外，记录已确认的长期决策。"
+    },
+    {
+      "id": "s3",
+      "description": "验证模板内容、`~/.agents/AGENTS.md` 软链接生效情况和 diff，并运行 local quality gate 规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-050.md",
+    "sha256": "d4a9a7e38b3c8a98649ff63a852bbb230633d26e6160c12bebf658936270b459",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 从默认 `AGENTS.md` 模板删除 Plan Mode 和 Subagent Strategy 两节，并连续重编号。\n- [x] 保留所有文件修改必须写 `tasks/todo.md` 的规则及 context 日常维护例外，记录已确认的长期决策。\n- [x] 验证模板内容、`~/.agents/AGENTS.md` 软链接生效情况和 diff，并运行 local quality gate 规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

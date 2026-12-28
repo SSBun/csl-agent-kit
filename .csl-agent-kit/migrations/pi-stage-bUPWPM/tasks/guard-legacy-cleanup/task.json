@@ -1,0 +1,133 @@
+{
+  "schema": "task/v3",
+  "id": "guard-legacy-cleanup",
+  "title": "清理旧 Guard 残留代码",
+  "version": 12,
+  "updatedAt": "2026-12-25T05:30:54.033Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T05:27:37.981Z",
+  "scope": "移除旧实验代码及其专用预览适配，保留新版运行时和升级保护",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "正式面板和样例仅依赖新版模型，无旧实验执行代码"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "clean",
+      "description": "核查并清理旧依赖",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "check",
+      "description": "验证新版入口和面板",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-25T05:27:56.069Z",
+  "states": {
+    "clean": {
+      "status": "completed",
+      "startedAt": "2026-12-25T05:28:25.845Z",
+      "result": "移除多进程补丁及 SQLite 预览，样例与实际面板共用 Guard 数据结构。",
+      "finishedAt": "2026-12-25T05:30:07.214Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-25T05:30:07.342Z",
+      "result": "Pi 1.10 实际浮窗和三种示例入口渲染、控制、拒绝旧目录参数、类型及差异检查通过。",
+      "finishedAt": "2026-12-25T05:30:53.113Z"
+    }
+  },
+  "results": {
+    "t1": "核对工作区旧22模块已删除，旧实验补丁移至废纸篓，预览不再加载 SQLite。Pi 1.10 浮窗和样例按键通过，旧目录参数被拒绝。未改调度、存储或用户配置。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "out0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard-preview.ts"
+    },
+    {
+      "id": "out1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts"
+    },
+    {
+      "id": "out2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts"
+    },
+    {
+      "id": "out3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/README.md"
+    }
+  ],
+  "summary": "正式 Guard 与示例共用新版数据结构，清除旧实验和只读适配。",
+  "required": false,
+  "review": {
+    "reason": "本次仅简化显示组件、示例与过时的实验目录选项。正式控制接口只移除空参数，未更改执行或存储权限。归档在废纸篓可恢复，所有调用点与异常参数已在隔离宿主验证，无独立审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/README.md",
+        "sha256": "a521e59fb78c9ae17dc660efcd13b6b4719dd1ab2cc2058ed2160359f7afb29b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-guard-preview.ts",
+        "sha256": "54fcaf2c9be2342193366ec154daa1494c5d4ab7aa7e223cffc6f237ba42d3a6",
+        "git": "48bc202a7df3d7150880231028d8dd9eeebd6896906313c9a8f8613f295d3e37"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "97807ba8fa5de1bae588a8bb0db74b5bf26c7c0f7a3c41699f0a52608be5bad6",
+        "git": "5dbc3a75e2849cfddaf64a5ac0a3ebeabe826784e2cf9a0834c32bb63c483f34"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "689aa3fb556844a814a768277e63b757caf064ae5fcd26b9c59bed0c9c2b2f57",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "5219f1b34571b13d472cc511f5b08329ea039bcd4cdea12d971d0206e1ccc5fe",
+    "snapshot": "snapshot:guard-legacy-cleanup:5219f1b34571b13d472cc511f5b08329ea039bcd4cdea12d971d0206e1ccc5fe"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "新版调用点无实验依赖。宿主类型检查、git diff --check 和实际组件模拟终端验证通过。未运行单元测试和项目套件。",
+    "at": "2026-12-25T05:30:53.807Z"
+  },
+  "completedAt": "2026-12-25T05:30:54.033Z",
+  "notes": [
+    {
+      "at": "2026-12-25T05:30:53.807Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

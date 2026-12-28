@@ -1,0 +1,296 @@
+{
+  "schema": "task/v3",
+  "id": "implement-alpha-dispatch",
+  "title": "全量更新任务分发与语义审计",
+  "version": 12,
+  "updatedAt": "2026-12-28T05:51:50.587Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T05:30:17.628Z",
+  "scope": "清理旧契约、统一分发、回归及审计",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "dispatch",
+      "description": "两阶段注册、进度校验、Mission 与语义回归"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "clean",
+      "description": "基线、清理与协议"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "build",
+      "description": "重构计划和调度"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "audit",
+      "description": "全量回归审计"
+    }
+  ],
+  "startedAt": "2026-12-28T05:30:17.729Z",
+  "states": {
+    "clean": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:30:17.867Z",
+      "result": "基线 158/159 与 Guard 7/7，清理历史接口及协议后 19/19。",
+      "finishedAt": "2026-12-28T05:35:20.153Z"
+    },
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:35:20.377Z",
+      "result": "v3 完整计划、尝试隔离与 Guard 延迟登记已接入，37/100 恢复及 Pi 模拟会话通过。",
+      "finishedAt": "2026-12-28T05:47:01.916Z"
+    },
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:47:02.174Z",
+      "result": "204 项、Progress E2E、Pi 模拟会话、Skill 和协议数据检查完成，限制见审计。",
+      "finishedAt": "2026-12-28T05:51:24.604Z"
+    }
+  },
+  "results": {
+    "dispatch": "v3 拒绝空计划，按 Attempt 隔离，Guard 37/100 同一任务恢复并单次结算。204 项通过，未迁移旧库，未验证真实模型自由生成。"
+  },
+  "childVersions": {},
+  "summary": "统一任务分发、进度与 Guard 登记。旧格式不再读取。验证和限制见 dispatch-audit.md。",
+  "review": {
+    "reason": "Task schema, lifecycle and Guard coordination changed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/implement-alpha-dispatch/artifacts/dispatch-audit.md"
+      },
+      {
+        "file": "AGENTS.md"
+      },
+      {
+        "file": "PRINCIPLE.md"
+      },
+      {
+        "file": "bin/tasks/cli.js"
+      },
+      {
+        "file": "bin/tasks/files.js"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js"
+      },
+      {
+        "file": "bin/tasks/model.js"
+      },
+      {
+        "file": "bin/tasks/progress.js"
+      },
+      {
+        "file": "bin/tasks/proposals.js"
+      },
+      {
+        "file": "bin/tasks/record.js"
+      },
+      {
+        "file": "bin/tasks/store.js"
+      },
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "docs/storage.md"
+      },
+      {
+        "file": "docs/three-tasks.md"
+      },
+      {
+        "file": "evals/README.md"
+      },
+      {
+        "file": "evals/reviewer/access.mjs"
+      },
+      {
+        "file": "evals/role-e2e.mjs"
+      },
+      {
+        "file": "evals/scripts/README.md"
+      },
+      {
+        "file": "evals/subagent/runner.mjs"
+      },
+      {
+        "file": "experiments/guard-runtime/embedded-smoke.mjs"
+      },
+      {
+        "file": "package.json"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts"
+      },
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts"
+      },
+      {
+        "file": "pi/lib/guard-delivery.ts"
+      },
+      {
+        "file": "pi/lib/guard-execution.ts"
+      },
+      {
+        "file": "pi/lib/guard-goal.ts"
+      },
+      {
+        "file": "pi/lib/guard-label.ts"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts"
+      },
+      {
+        "file": "pi/lib/guard-runtime.ts"
+      },
+      {
+        "file": "pi/lib/guard-storage.ts"
+      },
+      {
+        "file": "pi/lib/subagent-evaluator.ts"
+      },
+      {
+        "file": "pi/lib/task-browser.ts"
+      },
+      {
+        "file": "pi/lib/task-copy.ts"
+      },
+      {
+        "file": "pi/lib/task-detail.ts"
+      },
+      {
+        "file": "pi/lib/task-execution.ts"
+      },
+      {
+        "file": "pi/lib/task-interaction.ts"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts"
+      },
+      {
+        "file": "pi/lib/task-progress.ts"
+      },
+      {
+        "file": "pi/lib/task-projection.ts"
+      },
+      {
+        "file": "pi/lib/task-renderer.ts"
+      },
+      {
+        "file": "pi/lib/task-status.ts"
+      },
+      {
+        "file": "pi/lib/task-steps.ts"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md"
+      },
+      {
+        "file": "skills/meta/agent-guard/evals/trigger_cases.json"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md"
+      },
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md"
+      },
+      {
+        "file": "skills/meta/agent-memory/SKILL.md"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/task-storage.js"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-memory.md"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      },
+      {
+        "file": "skills/meta/task/references/progress.md"
+      },
+      {
+        "file": "tests/agent-hooks.test.js"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs"
+      },
+      {
+        "file": "tests/pi-guard.test.mjs"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs"
+      },
+      {
+        "file": "tests/task-dispatch.test.js"
+      },
+      {
+        "file": "tests/task-mode.test.js"
+      },
+      {
+        "file": "tests/task-progress-e2e.mjs"
+      },
+      {
+        "file": "tests/task-storage.test.js"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2513b0c5573277d1366781184a8c3895144ba4a9c38c37ed3e1492f23088df19",
+    "snapshot": "snapshot:implement-alpha-dispatch:2513b0c5573277d1366781184a8c3895144ba4a9c38c37ed3e1492f23088df19",
+    "unavailable": "独立审查 b42a52d0-30b7-4067-b385-66fd51d59231 在准备阶段被 v3 存储门禁拒绝，零轮无报告。原任务在保留的 v2 工作区。主代理已核验 204 项回归、进度 E2E、模拟 Pi 会话、Skill 质量和静态协议检查。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T05:51:50.587Z",
+      "kind": "review",
+      "text": "独立审查 b42a52d0-30b7-4067-b385-66fd51d59231 在准备阶段被 v3 存储门禁拒绝，零轮无报告。原任务在保留的 v2 工作区。主代理已核验 204 项回归、进度 E2E、模拟 Pi 会话、Skill 质量和静态协议检查。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T05:51:50.587Z",
+    "evidence": "Completion checks passed for snapshot:implement-alpha-dispatch:2513b0c5573277d1366781184a8c3895144ba4a9c38c37ed3e1492f23088df19 (no report).",
+    "limitations": [
+      "独立审查 b42a52d0-30b7-4067-b385-66fd51d59231 在准备阶段被 v3 存储门禁拒绝，零轮无报告。原任务在保留的 v2 工作区。主代理已核验 204 项回归、进度 E2E、模拟 Pi 会话、Skill 质量和静态协议检查。"
+    ]
+  },
+  "completedAt": "2026-12-28T05:51:50.587Z"
+}

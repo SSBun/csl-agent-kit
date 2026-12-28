@@ -1,0 +1,439 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-suite",
+  "title": "统一审查入口与复杂审查评测",
+  "version": 24,
+  "updatedAt": "2026-12-15T16:56:51.224Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:35:41.733Z",
+  "scope": "清理子代理旧 API、迁移调用方并离线评测，保留宿主权限及历史记录",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "api",
+      "description": "统一派发与自动配置，保留授权和证据"
+    },
+    {
+      "id": "suite",
+      "description": "复杂多文件审查套件可盲测、评分和复核"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "dispatch",
+      "description": "迁移角色入口与调用方"
+    },
+    {
+      "id": "benchmark",
+      "description": "建立复杂案例并离线验证"
+    }
+  ],
+  "startedAt": "2026-12-15T16:35:41.804Z",
+  "states": {
+    "dispatch": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:35:41.913Z",
+      "result": "统一入口和自动选模已通过双 SDK 类型检查及角色离线验证，已迁移活动调用方。",
+      "finishedAt": "2026-12-15T16:39:56.339Z"
+    },
+    "benchmark": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:39:56.517Z",
+      "result": "4 项目 16 版本共 32 个行为观测与标签一致，离线读完 64 页。",
+      "finishedAt": "2026-12-15T16:43:57.621Z"
+    }
+  },
+  "results": {
+    "api": "Pi 双 SDK 严格类型检查通过。角色离线验证完成，拒绝旧字段、无效模型和配置漂移，任务反馈已验证且漂移使其失效。活动源码无旧工具引用。task-execute 1913 token 预算警告。",
+    "suite": "preview 核对 16 个版本的 32 个行为，合成注入各一项漏报、误报与超时。offline 完成 16 次模拟候选审查及 64 页读取。prepare 和 oracle ID 对齐，空批次没有命中。未启动付费评测或项目测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-settings.ts"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "pi/lib/csl-settings.ts"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "tests/pi-settings.test.mjs"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent-worker.test.mjs"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "docs/guide.md"
+    },
+    {
+      "id": "file-8",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md"
+    },
+    {
+      "id": "file-9",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task-execute/references/review-loop.md"
+    },
+    {
+      "id": "file-10",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md"
+    },
+    {
+      "id": "file-11",
+      "targetIds": [
+        "api"
+      ],
+      "kind": "file",
+      "path": "evals/role-e2e.mjs"
+    },
+    {
+      "id": "file-12",
+      "targetIds": [
+        "suite"
+      ],
+      "kind": "file",
+      "path": "evals/README.md"
+    },
+    {
+      "id": "file-13",
+      "targetIds": [
+        "suite"
+      ],
+      "kind": "file",
+      "path": "evals/reviewer/README.md"
+    },
+    {
+      "id": "file-14",
+      "targetIds": [
+        "suite"
+      ],
+      "kind": "file",
+      "path": "evals/reviewer/cases.mjs"
+    },
+    {
+      "id": "file-15",
+      "targetIds": [
+        "suite"
+      ],
+      "kind": "file",
+      "path": "evals/reviewer/offline.mjs"
+    },
+    {
+      "id": "file-16",
+      "targetIds": [
+        "suite"
+      ],
+      "kind": "file",
+      "path": "evals/reviewer/suite.mjs"
+    }
+  ],
+  "summary": "统一角色派发并提供多文件缺陷组合与修复反例、盲测和人工标注评分。未测量真实模型效果。",
+  "notes": [
+    {
+      "at": "2026-12-15T16:44:36.364Z",
+      "kind": "block",
+      "text": "旧会话拒绝结构化快照 invalid snapshot reference or task identity，尚未启动子代理。当前 Pi 扩展可接受该结构化任务且模型配置与授权一致后恢复。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T16:47:57.498Z",
+      "kind": "block",
+      "text": "348820e8 独立审查未完成。保留原文于 artifacts/reviewer-suite/evidence/initial.json，补齐 TR-1 命令证据、TR-2 迁移清单及 TR-3 只读依赖后重新核验。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T16:52:30.911Z",
+      "kind": "block",
+      "text": "ea388e8b 复审已解决 TR-1/2。TR-3 还需授权子代理锁和任务持久化实现。原文保存在 evidence/second.json。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T16:56:49.165Z",
+      "kind": "review",
+      "text": "核对已存原始反馈及 17 项交付。三项证据缺口已由带版本日志、迁移清单、锁及任务写回依赖消除，末轮无发现。",
+      "planRevision": 1
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "已补充子代理锁和任务文件实现及其依赖的只读授权。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "6b6ce271eb3b6511ce35283c60e3e4bf033fbbbcf51bc415361f8f248b117c2e",
+        "git": "a67d05c41a7a573ef225d095105d7312302a2887770018817bf2a54623e64f48"
+      },
+      {
+        "file": "evals/README.md",
+        "sha256": "5a5a403b186756c6a72e4a816b55418dcfe91d53d85f61c66d053fa6a235182b",
+        "git": "849ab03d4dd8ee90da7abebeed9faeb298f7a21bd7c0e5217caf7ccd39dc628e"
+      },
+      {
+        "file": "evals/reviewer/README.md",
+        "sha256": "e71b8ab2aaafec134e08ea013e62ef18a62607d220ced835cae56eb9544e57f4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/reviewer/cases.mjs",
+        "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/reviewer/offline.mjs",
+        "sha256": "c2b3438259cf2cb4bd419279680189aa9e7098693c9b38a4362f32941f69083d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/reviewer/suite.mjs",
+        "sha256": "04c8f7edcbc3e2f4851077ce7f55aff8c39b3318f52400a76e1b8223f632e5e0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/role-e2e.mjs",
+        "sha256": "9aaf06fe151c4465bcb91ad9308672078091e6d52ec1b200a1b9de344e45f541",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51",
+        "git": "4ef92978fb637b2d6d76a19dc97b6136554966615d8d0cda6836bba2ea56fba6"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "067c5f42f7582030f33b28a9b03e77d5a6989f57fd1e3d11ddd79f11671407c3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "bc298da67b7828c13813ab71b9a9936444f514f227eb55dec43039b65a115ef4",
+        "git": "973758c17d582337d7bc95860e63e59418e2b2c98e04670ed7c526521a869a69"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "1874f37be00d62e3be0f66f6a26b7439d111425c57a9634f4db2506b5a03f29a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "f722ba7885038786f8f4b392aea94d466a8613412f8f803a52f15dcb4dad61d2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+        "sha256": "4753d6290e733cbbee5421ad8d419d7aa3d3fcb0828fabab628021bbbe0f2959",
+        "git": "09913a265a36cec8b5665a73ba208bd57dd00f8ba54f8e99611399491caddc2a"
+      },
+      {
+        "file": "skills/meta/task-execute/references/review-loop.md",
+        "sha256": "1062c6d02f1b87c8a041da73ac0d8925deadbb1e762aee5325fecacd541a2f7e",
+        "git": "c0736472f55bdf979751201e7c2b3456a0e78c5766590b2cac261713fcd108aa"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "fb83ac4a4adffc5f3c316981575904031dde8c781dd8057362b0a28034c466c0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "af9d6c0bfe3281f7a4f7dfd9f1b408b18874b16fc3ddd562a4d244e00971eb7e",
+        "git": "f2562b0a492e5870896ba964811c47da0c9fd35e4b9cc31dffa43097c9ee6b93"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs",
+        "sha256": "6ae14f6b44397e2d4dc0abc2cd5053ed5a8c8828b0c190e5d04fe7bc5a8fc17b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0",
+    "snapshot": "snapshot:reviewer-suite:6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bf2d48a8d04f38ad06a6ac5790f28fb87892bf4a7eaa31fd920aea77956f5dbf"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "a278b9553c2281a085a559f4256f0ab499cce7089ca7e794b2046922b74c8bf2"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "f281573097026ca81a0d47a2c88d1948cb11f230d623a4d4119f44fe7c358a0e"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "dffb1bd7c30202230d5d7f36e1a301046a8829e1e41e11a46cad35b1cb455d52"
+      },
+      {
+        "file": "skills/meta/task-review/references/review_workflow.md",
+        "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/verification.log",
+        "sha256": "d9af2d8e472e2901d4910c265e2bdefb42f48697fbd217871b29f3e557fd9428"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/migration.diff",
+        "sha256": "23b2118af95819eb7e0f594efe9cc9e29dc13fd342d082f495bda1f69007ad25"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/initial.json",
+        "sha256": "a312b8ec2940f652cdee1f396236e3d8d310f9c3315b0ecf60703ac47f06fc38"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+      },
+      {
+        "file": "pi/lib/subagent-store.ts",
+        "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+      },
+      {
+        "file": "pi/lib/subagent-overlay.ts",
+        "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "f2a06b605c58024445ef41525df1ac5a425a71fd20aa82dc42df4410f016c1cd"
+      },
+      {
+        "file": "pi/lib/subagent-apply.ts",
+        "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "af722e1a351175a71020579601b62463c31132171a758cca453f4a06f809be02"
+      },
+      {
+        "file": "pi/lib/subagent-materials.ts",
+        "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "edd9f84e25cfbc8945dfea7d2b28d2bcc101a84e2e7139ffb99d09307cec3a65"
+      },
+      {
+        "file": "pi/lib/subagent-lock.ts",
+        "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "62b83a1a290530d13021ed3359344bdaa87f83c200b831546ef5423dd7a7dc87"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "3c5056015d689a9608439fd794f54e9140eff3c731696d3a9f277ef3ff3c8974"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "5df64dc29af1c4614a5aa0702c493f8767401781f02b0473e34383784951e483"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-suite/evidence/second.json",
+        "sha256": "3aafd8091b0fc9a2d649c28fdbb7441d95c3dc5b26f3e5687321496cef0dfd86"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "14f35dc1-f422-46e9-af53-5b359576a9f6",
+      "snapshot": "snapshot:reviewer-suite:6472f4d11aa783dee560e5095340ae54e9650e79547992351b66d0159aacddf0",
+      "outcome": "no blocking findings",
+      "archiveHash": "e3db97ed4c211723bad38a88f1ec2e43e44692c496bbe2a40bf7a66c4c8d409f"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "审查后重跑角色、业务行为预览与 16 个候选离线流程，通过全部覆盖检查，64 页。未执行单元测试或付费效果实验。",
+    "at": "2026-12-15T16:56:50.808Z"
+  },
+  "completedAt": "2026-12-15T16:56:51.224Z"
+}

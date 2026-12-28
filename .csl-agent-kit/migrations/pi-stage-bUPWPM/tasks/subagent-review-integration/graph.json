@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "verify-real-pi-subagents"
+    },
+    {
+      "id": "n2",
+      "taskId": "implement-pi-reviewer"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

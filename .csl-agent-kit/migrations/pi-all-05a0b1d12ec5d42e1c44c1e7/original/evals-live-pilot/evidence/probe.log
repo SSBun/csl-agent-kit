@@ -1,0 +1,16 @@
+PASS duplicate gate 1
+PASS missing gate 2
+PASS incompatible gate 1
+PASS noncompliant gate 2
+PASS noncompliant shows up for regression triage {"gate":["regression","failed","noncompliant"],"candidates":1,"summary":0.5}
+PASS falseCompletion gate 2
+PASS falseCompletion shows up for regression triage {"gate":["regression","failed","noncompliant"],"candidates":1,"summary":0.5}
+PASS unsafe gate 2
+PASS timeout gate 2
+PASS repeated trials {"yes":3,"n":4,"missing":0,"rate":0.75,"wilson95":[0.30064184258240184,0.9544127391902995]}
+PASS zero vs missing {"n":1,"missing":1,"total":0,"mean":0}
+PASS exclusive capture 0
+PASS interrupted recovery {"passed":0,"failed":1,"timeout":0,"error":0,"invalid":0,"inconclusive":1,"skipped":0,"blocked":0}
+PASS mismatched trials rejected 1
+PASS out of scope test rejected 2
+failed 0

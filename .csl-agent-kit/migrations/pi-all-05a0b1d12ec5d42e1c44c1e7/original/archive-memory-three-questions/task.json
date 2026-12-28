@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "archive-memory-three-questions",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将记忆系统三个核心问题的原文归档至设计专题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "记忆专题可打开 7cfbb41e 单条回复的逐字 Markdown 归档。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/archive-memory-three-questions.md",
+    "sha256": "86bd7fc709d9c4a3ceaba5a8eb0e8be2fabb66dd2e46537ebae9ed29d9cad123",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 22:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "按会话叶节点单条提取，登记参考资源并核验。",
+    "result": "- T1: 7cfbb41e 单条消息从专题回读逐字节核对通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 专题检查通过，原始正文完整。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

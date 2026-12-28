@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "clean-subagent-engine",
   "title": "清理子代理旧引擎与设计",
   "version": 20,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "确认引擎边界"
+      "description": "确认引擎边界",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "clean",
-      "description": "清理并核验"
+      "description": "清理并核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T12:24:48.883Z",
@@ -218,6 +224,12 @@
       "kind": "review",
       "text": "已核实自定义角色按 profile 创建会话且续聊成功，提案 v4 替代旧审查接口，复审无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T12:37:36.980Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v19: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -236,9 +248,8 @@
   ],
   "summary": "统一受限 Pi 会话，保留旧历史和自定义角色，更新当前提案。验证限本地模拟模型。",
   "review": {
-    "grade": "R2",
     "reason": "复核 TR-1 自定义角色、TR-2 审查契约",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/proposals/subagent/proposal.md",

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "cab-blind-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CAB 退款服务独立盲审实验",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仅提供需求与匿名源码，验证独立审查能否发现已知缺陷，核对原始反馈与证据。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/cab-blind-review.md",
+    "sha256": "bce6d8a1a03085d93e68c3a3ac23d3467d615750b77d3189fc8a957cdffd1dc5",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-12-15 22:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

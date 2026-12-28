@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "merge-proposal-tabs",
   "title": "合并 Proposal 概览与设计标签页",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "合并展示"
+      "description": "合并展示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核验导航和内容"
+      "description": "核验导航和内容",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T02:47:22.938Z",
@@ -58,9 +64,8 @@
   ],
   "summary": "Proposal 默认 Design 合并概览和正文。仅验证页面数据和类型。",
   "review": {
-    "grade": "R1",
     "reason": "截图明确为概览和设计；仅合并一个只读展示数组，其他标签按内容导航；无写入或权限变更；六个实际提案与 ES2023 类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -77,5 +82,13 @@
     "evidence": "实际页面结构与内容核验通过，ES2023 编译通过，ES2022 不支持已有 findLastIndex。",
     "at": "2026-12-17T02:48:46.435Z"
   },
-  "completedAt": "2026-12-17T02:48:46.588Z"
+  "completedAt": "2026-12-17T02:48:46.588Z",
+  "notes": [
+    {
+      "at": "2026-12-17T02:48:46.435Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

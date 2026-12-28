@@ -291,7 +291,7 @@ when_to_use: Use when diagnosing Xcode macOS app launching and startup failures.
 `);
   const { store } = createRequire(import.meta.url)("../bin/tasks/store.js");
   store(workspace, "init");
-  store(workspace, "create", "task", "launch", { title: "Fix Xcode macOS app launching and startup failures", scope: "Xcode", targets: [{id:"start", description:"App launches"}], steps: [] });
+  store(workspace, "create", "task", "launch", { title: "Fix Xcode macOS app launching and startup failures", scope: "Xcode", targets: [{id:"start", description:"App launches"}], steps: [], atomicReason: "Launch once" });
   store(workspace, "start", "task", "launch", {expected:1});
 
   const previous = process.env.CSL_AGENT_KIT_HOME;

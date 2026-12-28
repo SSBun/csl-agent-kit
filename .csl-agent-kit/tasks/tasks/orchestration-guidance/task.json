@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "orchestration-guidance",
   "title": "优化主代理分工与动态调度指导并测试",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "edit",
-      "description": "更新行为指导和覆盖案例"
+      "description": "更新行为指导和覆盖案例",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "运行评测与回归检查"
+      "description": "运行评测与回归检查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T09:26:53.843Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "仅调度说明和离线测试，未改动运行时或评分。",
   "review": {
-    "grade": "R1",
     "reason": "只补充已有调度流程的具体例子和现有工具操作提示，要求明确。仅操作文档和离线断言，无新控制流、权限或外部副作用，文字可局部回退。已核对工具入口、独立审查边界、质量检查、104项回归和旧数据。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "skills/meta/task/references/operations.md",
@@ -92,5 +97,13 @@
     "evidence": "复核文档差异与测试语法，原始记录和评分器未变。104项离线通过，未验证真实模型行为。",
     "at": "2026-12-20T09:28:22.792Z"
   },
-  "completedAt": "2026-12-20T09:28:22.959Z"
+  "completedAt": "2026-12-20T09:28:22.959Z",
+  "notes": [
+    {
+      "at": "2026-12-20T09:28:22.792Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

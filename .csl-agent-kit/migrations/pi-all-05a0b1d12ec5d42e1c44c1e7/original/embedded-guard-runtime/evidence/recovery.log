@@ -1,0 +1,19 @@
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+exhausted No verified progress [ [ '3aaa9d2113a1b76dc7bf:1', 'retry', 0 ] ]
+claim exhausted retained across reload
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 [
+  {
+    type: 'text',
+    text: "ENOENT: no such file or directory, access '/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/pi-embedded-C4JtI0/missing.txt'"
+  }
+]
+exhausted No verified progress [ [ 'ae83c30fdf4490126b44:1', 'retry', 1 ] ]
+missing exhausted retained across reload
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+guard_record_progress call_3 ok
+unknown Cannot confirm previous effects [ [ '5664af088ad48cd46433:1', 'unknown', 0 ] ]
+blocked unknown retained across reload

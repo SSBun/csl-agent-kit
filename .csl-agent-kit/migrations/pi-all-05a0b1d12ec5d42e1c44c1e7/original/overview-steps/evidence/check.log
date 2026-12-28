@@ -1,0 +1,58 @@
++ shasum -a 256 pi/lib/task-steps.ts pi/lib/task-workflow.ts pi/lib/current-plan.ts pi/lib/task-detail.ts pi/extensions/csl-task-overlay.ts
+c437253851960589f9065d5902468451c421ef15cb87c8415eb4b42d42c5b0a2  pi/lib/task-steps.ts
+2cc9bc7a15ba200ca9c0b04d85753eb318a12c6e5265692f650dbbbd8e6ac80a  pi/lib/task-workflow.ts
+6614c196a917c7693b693d4bb4e868c28f810091b72b0b3fdf838dbc00a9b7df  pi/lib/current-plan.ts
+73e28a1822d15ec1c5c2eca42a0527511d1d46107126b9336526b0c683abc947  pi/lib/task-detail.ts
+538b753dcbdc78ed7d20f43d66d08db304c81311ab1da888d0a2970c17246f63  pi/extensions/csl-task-overlay.ts
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ node --no-warnings --experimental-strip-types --input-type=module
+initial Plan
+✓ ▸ Started                                                                   10:14:56 UTC
+⠋ ▾ Steps                                                                    1/4 · Plan v1
+  • ✓ ▸ 合并重复步骤，展示子任务及代理状态                              completed · 3m 11s
+  • ⠋ ▾ 核对动态更新、缺失状态和复制                                     in progress · 26s
+      check
+      Started 2026-12-16T10:18:08.675Z
+    ↳ ⠋ ▸ worker · Work                                                            running
+  • ⠋ ▸ Task · Child task                                                      in progress
+    • ! ▸ Nested                                                                   blocked
+    ↳ ! ▸ explorer · Inspect                                                   needs reply
+  • ○ ▸ Later                                                                      pending
+  ↳ ? ▸ pi · missing                                                           unavailable
+  ↳ ○ ▸ analysis · q                                                                queued
+○ ▸ Integration
+○ ▸ Self-check                                                                 0/1 targets
+○ ▸ Review assessment
+○ ▸ Independent review                                                        Undetermined
+○ ▸ Final verification
+○ ▸ Completion
+├─   ↳ 合并重复步骤，展示子任务及代理状态 · completed · 3m 11s  
+├─   ↳ 核对动态更新、缺失状态和复制 · in progress · 26s  
+├─     ↳ worker · Work · failed  
+├─   ↳ Task · Child task · in progress  
+├─     ↳ Nested · blocked  
+├─     ↳ explorer · Inspect · needs reply  
+├─   ↳ Later · pending  
+├─   ↳ pi · missing · unavailable  
+├─   ↳ analysis · q · queued  
+✓ ▸ Started           10:14:56 UTC
+⠙ ▾ Steps            1/4 · Plan v1
+  • ✓ ▸ 合并重复步骤[0m...[0m  completed
+  • ⠙ ▾ 核对动态更[0m...[0m  in_progress
+      核对动态更新、缺失状态和复制
+      check
+      Started
+      2026-12-16T10:18:08.675Z
+[
+  [ '建立展示转换和详情操作', 'completed' ],
+  [ '核验记录与交互', 'completed' ],
+  [ 'reviewer · magpie/codex/gpt-6.1-sol:low', 'unavailable' ],
+  [ 'reviewer · magpie/codex/gpt-6.1-sol:low', 'unavailable' ]
+]

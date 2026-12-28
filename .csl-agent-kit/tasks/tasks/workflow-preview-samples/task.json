@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "workflow-preview-samples",
   "title": "Workspace Preview 字符工作流样例",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "实现样例"
+      "description": "实现样例",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证渲染和交互"
+      "description": "验证渲染和交互",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:44:26.755Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "仅内存样例，默认 workflow，旧 complex 显式可用。未运行测试套件或真实 Pi。",
   "review": {
-    "grade": "R1",
     "reason": "目标明确，仅预览入口及隔离的只读示例，无真实任务影响，原入口可显式访问，类型与模拟终端核实交互和宽度。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-workspace-preview.ts",
@@ -72,5 +77,13 @@
     "evidence": "核对命令选项、自动回放、步骤展开和类型，未运行单元测试。",
     "at": "2026-12-16T08:48:05.211Z"
   },
-  "completedAt": "2026-12-16T08:48:05.327Z"
+  "completedAt": "2026-12-16T08:48:05.327Z",
+  "notes": [
+    {
+      "at": "2026-12-16T08:48:05.211Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

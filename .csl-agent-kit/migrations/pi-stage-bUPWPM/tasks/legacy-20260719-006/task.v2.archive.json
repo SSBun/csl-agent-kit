@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-006",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 adversarial review 改为无上限状态循环",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "重写审查循环、任务状态、决策共识和最终报告契约。"
+    },
+    {
+      "id": "s2",
+      "description": "更新公开说明、触发评测与工作区上下文。"
+    },
+    {
+      "id": "s3",
+      "description": "运行 Skill Creator、local quality gate、行为验证、仓库测试和最终独立审查。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-006.md",
+    "sha256": "63e7921da5e8df39cb9e6973e89a6b3a2daed185823dca85b8029b957ff6f59e",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 重写审查循环、任务状态、决策共识和最终报告契约。\n- [x] 更新公开说明、触发评测与工作区上下文。\n- [x] 运行 Skill Creator、local quality gate、行为验证、仓库测试和最终独立审查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

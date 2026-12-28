@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "delegation-ownership-rule",
+  "title": "追加主代理自主管理委派权限规则",
+  "version": 10,
+  "updatedAt": "2026-12-22T08:35:15.489Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T08:33:29.441Z",
+  "scope": "仅在原 Contract 委派规则之后追加已确认的英文原文",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "原文仅出现一次，原结构与授权边界不变"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-22T08:33:29.757Z",
+  "results": {
+    "t1": "Pi 模式 Hook 脚本输出与正文一致，第 10 行原文仅一次。差异格式检查通过。技能检查零失败，初始加载预算警告 1486/1000。"
+  },
+  "deliverables": [
+    {
+      "id": "contract",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "仅追加一行英文规则，未拆分 Contract 或更改执行权限。保留技能预算警告。",
+  "review": {
+    "reason": "全局行为契约变更",
+    "status": "passed",
+    "files": [
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+        "sha256": "f7fdb543f966418cd554375e336064222630ffa36555b526e45e9497e0b0c0d2",
+        "git": "af4677744a27a73b7364a6330ef4a12625a327213bab6cc56d89c3cde860b436"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "cfba8e6b0b725f9d76deb656fa0265caa4c7b6d3f7aca548779c618aa31359a0",
+    "snapshot": "snapshot:delegation-ownership-rule:cfba8e6b0b725f9d76deb656fa0265caa4c7b6d3f7aca548779c618aa31359a0",
+    "extra": []
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-22T08:35:14.704Z",
+      "kind": "review",
+      "text": "独立审查无阻塞问题，编辑前已确认第九行存在，保留既有变更。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "057556d2-9271-4bbd-bea9-4fdec65cc0ef",
+      "snapshot": "snapshot:delegation-ownership-rule:cfba8e6b0b725f9d76deb656fa0265caa4c7b6d3f7aca548779c618aa31359a0",
+      "outcome": "no blocking findings",
+      "archiveHash": "f58dbf93f94c88a1e4a5c09a2c8c485c9e5156698b87e553f9ca262ea01bc683"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核第十行文本及格式通过，Hook 原样输出。技能预算警告已记录，未运行单元测试。",
+    "at": "2026-12-22T08:35:14.936Z"
+  },
+  "completedAt": "2026-12-22T08:35:15.489Z"
+}

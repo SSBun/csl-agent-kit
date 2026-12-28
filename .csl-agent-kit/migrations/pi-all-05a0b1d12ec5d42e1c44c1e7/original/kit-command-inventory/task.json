@@ -1,0 +1,90 @@
+{
+  "schema": "task/v2",
+  "id": "kit-command-inventory",
+  "title": "盘点 CSL Agent Kit 命令与去留建议",
+  "version": 11,
+  "updatedAt": "2026-12-27T13:04:15.579Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T12:58:24.823Z",
+  "scope": "当前工作区入口和调用关系，只输出中文清单",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按入口列出命令状态用途与无兼容移除建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inventory",
+      "description": "核对命令注册和路由"
+    },
+    {
+      "id": "report",
+      "description": "整理并核验清单"
+    }
+  ],
+  "startedAt": "2026-12-27T12:58:24.922Z",
+  "states": {
+    "inventory": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:58:25.081Z",
+      "result": "核对 CLI 路由、17 个固定注册点、14 个动态别名及内部工具和脚本",
+      "finishedAt": "2026-12-27T13:00:06.800Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:00:06.923Z",
+      "result": "完成 Markdown 清单，注册名比对无遗漏",
+      "finishedAt": "2026-12-27T13:04:14.043Z"
+    }
+  },
+  "results": {
+    "t1": "本地 5.2.0 分派表及帮助核对，实际收集 14 个动态别名，比对 17 个固定名、16 个子代理工具与 17 个生命周期动作。未执行写操作类命令或项目测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "inventory",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/kit-command-inventory/artifacts/commands.md",
+      "change": "created"
+    }
+  ],
+  "resultFiles": {
+    "t1": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/kit-command-inventory/artifacts/commands.md",
+        "sha256": "b2e2d7a15aca0e90493c661500af7c278470e1e750be381b4c8ff27eb4fbce3f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ]
+  },
+  "summary": "按无兼容前提列出各入口的状态、作用和移除影响。仅报告。",
+  "required": false,
+  "review": {
+    "reason": "清单仅描述工作区现状与可选整理方向，不变更代码、权限或数据。范围限于本包命令入口，分派表和注册名核对可复现，误差可直接更正，无审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/kit-command-inventory/artifacts/commands.md",
+        "sha256": "b2e2d7a15aca0e90493c661500af7c278470e1e750be381b4c8ff27eb4fbce3f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "933d753ec5a97a6f42addae555bed1480f6183f3f439a68bd0abf16129c555ee",
+    "snapshot": "snapshot:kit-command-inventory:933d753ec5a97a6f42addae555bed1480f6183f3f439a68bd0abf16129c555ee"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T13:04:15.579Z",
+    "evidence": "Completion checks passed for snapshot:kit-command-inventory:933d753ec5a97a6f42addae555bed1480f6183f3f439a68bd0abf16129c555ee (not_required)."
+  },
+  "completedAt": "2026-12-27T13:04:15.579Z"
+}

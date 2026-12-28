@@ -1,0 +1,108 @@
+{
+  "taskId": "hard-review",
+  "snapshot": "snapshot:hard-review:310f48b5936a4402d11a813219da3bfec56a2dd32896d13a378dac57a12fdc0f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "310f48b5936a4402d11a813219da3bfec56a2dd32896d13a378dac57a12fdc0f",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/scores.csv",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.csv",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.mjs",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/protocol.md",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/score.mjs",
+    ".csl-agent-kit/tasks/artifacts/hard-review/evidence/scores.csv"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Use fresh synthetic cases with explicit public contracts and paired old/new behavior.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/cases.mjs:6; extra/cases.mjs:2",
+        "observed": "Read all ten listed files completely, including every continuation. The generators define 24 configurations across six projects, bounded integer domains, three observable numeric slots, and complete API, adapter, policy, old-core and proposed-core sources. Both versions receive the same configuration and input domain. Freshness relative to external benchmarks cannot be independently established from this snapshot."
+      },
+      {
+        "requirement": "Score exact counterexamples separately from slot identification.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/score.mjs:4; extra/score.mjs:4; bench.mjs:10",
+        "observed": "The collector requires unique supported slots, integer inputs, finite numeric values and nonempty explanations. The scorer checks input bounds, both recorded values against the generated reference outputs, and an actual difference. Complete correctness requires every changed slot and zero wrong claims; position-only accuracy is recorded separately. A correct slot with incorrect values therefore cannot receive exact credit."
+      },
+      {
+        "requirement": "Preserve pairing and distinguish concurrent selection, union and disagreement verification.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs:13; score.mjs:7",
+        "observed": "Jobs use deterministic hash ordering. AB arms receive the same case, separate sessions and different prompts. Scoring checks case identity, arm methods, model identity, session uniqueness, input hashes, response-text consistency and overlapping initial requests. Union prefers A for duplicate slots. Verification replaces only singly reported slots; same-slot numeric disagreements do not trigger verification, as explicitly disclosed in the report."
+      },
+      {
+        "requirement": "Handle errors, retry and recovery without silently treating missing responses as correct.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs:9; score.mjs:11; probe.mjs:6",
+        "observed": "Requests have a 150-second timeout, no runtime retries, and one explicit alternate-prompt recovery after an initial arm error. Missing final rows remain invalid even on unchanged cases. In sampled flash-29aab556-AB.json and extra/flash-923275cf-AB.json, an initial arm and recovery abort; union, verification and replay remain invalid, while first-valid scoring can retain the surviving initial response. Probe scoring likewise requires every effective arm to be valid before awarding complete correctness."
+      },
+      {
+        "requirement": "Sample Astra errors and verify their observable treatment.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-AB.json:1; extra/astra-316952b5-C.json:1; report.md:23",
+        "observed": "The sampled AB record contains an early empty A response, a later B witness at n=6 for slot 1, and a verifier retaining that witness. The CSV records first-valid failure and successful union/verification. The independent A record reports the witness correctly. The rebate C record claims slot 1 changes at n=86; tracing its adapter gives amount 89 and quantity 102, so both formulas produce 29. The corresponding CSV assigns one correct and one wrong counterexample, consistent with the report."
+      },
+      {
+        "requirement": "Keep host input replay distinct from filtering exact model claims.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.mjs:3; score.mjs:18; report.md:27",
+        "observed": "Probe extraction accepts only submitted in-domain integers and executes fixed synthetic sources in separate old/new directories. It reconstructs differences across all three outputs, ignoring model arithmetic. The scorer's replay instead filters submitted claims using exact recorded values. For Astra rebate 316952b5 C, both methods retain only one hit; the supplied probe data does not silently repair its missed slot. The report explicitly distinguishes these methods and states that absent probes cannot establish safety."
+      },
+      {
+        "requirement": "Recommend correctness before speed and disclose timing and generalization limits.",
+        "location": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md:15; report.md:29; protocol.md:8",
+        "observed": "The supplied results support Astra A over C: 24 versus 23 exact configurations with lower reported latency. Host replay supports the conditional C recommendation for Flash and Luna: respectively 19 versus 17 and 18 versus 17 complete configurations compared with A. The report discloses single sampling, appended cases after early results, overlapping batch processes, uncontrolled routing load, uncancelled parallel requests, and estimated replay latency. The scorer uses nearest-rank quantiles and actual response completion timestamps for first-valid selection."
+      }
+    ],
+    "risks": [
+      "The recommendations remain limited to these synthetic cases. The report explicitly discloses that the additional cases followed inspection of early results and that there is no independent holdout conclusion; production superiority is unverified.",
+      "Full runtime reproduction and independent exhaustive truth generation were outside the authorized static-review scope. Aggregate CSV results and execution claims were inspected as author evidence, with selected raw-record checks, rather than independently regenerated."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined protocol.md, report.md, all pages of scores.csv, extra/scores.csv and probe.csv, plus the two cited Astra error records, the independent Astra A counterpart and two Flash abort/recovery records. Also inspected the additional-batch collector and scorer. The raw samples corroborate the specific reported error and recovery behavior. No author execution result is represented as a reviewer-run check.",
+    "limits": "One read-only static pass over the supplied hard-review snapshot and relevant artifacts within the granted evidence directory. No benchmarks, tests, model requests or other execution were performed, and no files or task state were changed. Host-owned snapshot hashing and drift verification were not duplicated. Static checks found no supported blocking defect; external freshness, backend scheduling and production applicability remain unverified."
+  },
+  "runId": "f9d96ad0-495c-49f5-b00d-a2cc919643c0",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-AB.json",
+      "sha256": "cec19aa0ac1b83ebdaf48552b7bcf48a509e1567cd76627eef1f82d813c77400"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/astra-316952b5-C.json",
+      "sha256": "ba1d772dd64bfdf7f076d24edfedbbe0dc3c77a5e5f77093df200560ce3ccf57"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/score.mjs",
+      "sha256": "43d5def064c7584e7e6cfbe87f5f10c42926df82d4d3045871a6b0d35c14ea73"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/bench.mjs",
+      "sha256": "88d4e41e1dacd57c1343c6346faaa9075d3f4ccfd631832c6013a7a05557bc4a"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/flash-29aab556-AB.json",
+      "sha256": "c9294a00206223dca8c99e9d1210d948d3d78503693dfa0b6ca6996dc058728f"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/extra/flash-923275cf-AB.json",
+      "sha256": "df1666bd3548bae98caf3e218ca777789ed3fced4c2b2372635db998e82cd3a5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-A.json",
+      "sha256": "579ceba0c1550e840711f485fc2f6b14b9035c48498a37d9eccfa0e1d4fa29ad"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The recommendations remain limited to these synthetic cases. The report explicitly discloses that the additional cases followed inspection of early results and that there is no independent holdout conclusion; production superiority is unverified.",
+    "Full runtime reproduction and independent exhaustive truth generation were outside the authorized static-review scope. Aggregate CSV results and execution claims were inspected as author evidence, with selected raw-record checks, rather than independently regenerated."
+  ],
+  "previous": [],
+  "checks": "Use fresh synthetic cases with explicit public contracts and paired old/new behavior. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/cases.mjs:6; extra/cases.mjs:2): Read all ten listed files completely, including every continuation. The generators define 24 configurations across six projects, bounded integer domains, three observable numeric slots, and complete API, adapter, policy, old-core and proposed-core sources. Both versions receive the same configuration and input domain. Freshness relative to external benchmarks cannot be independently established from this snapshot.\nScore exact counterexamples separately from slot identification. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/score.mjs:4; extra/score.mjs:4; bench.mjs:10): The collector requires unique supported slots, integer inputs, finite numeric values and nonempty explanations. The scorer checks input bounds, both recorded values against the generated reference outputs, and an actual difference. Complete correctness requires every changed slot and zero wrong claims; position-only accuracy is recorded separately. A correct slot with incorrect values therefore cannot receive exact credit.\nPreserve pairing and distinguish concurrent selection, union and disagreement verification. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs:13; score.mjs:7): Jobs use deterministic hash ordering. AB arms receive the same case, separate sessions and different prompts. Scoring checks case identity, arm methods, model identity, session uniqueness, input hashes, response-text consistency and overlapping initial requests. Union prefers A for duplicate slots. Verification replaces only singly reported slots; same-slot numeric disagreements do not trigger verification, as explicitly disclosed in the report.\nHandle errors, retry and recovery without silently treating missing responses as correct. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs:9; score.mjs:11; probe.mjs:6): Requests have a 150-second timeout, no runtime retries, and one explicit alternate-prompt recovery after an initial arm error. Missing final rows remain invalid even on unchanged cases. In sampled flash-29aab556-AB.json and extra/flash-923275cf-AB.json, an initial arm and recovery abort; union, verification and replay remain invalid, while first-valid scoring can retain the surviving initial response. Probe scoring likewise requires every effective arm to be valid before awarding complete correctness.\nSample Astra errors and verify their observable treatment. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/astra-3fb297e1-AB.json:1; extra/astra-316952b5-C.json:1; report.md:23): The sampled AB record contains an early empty A response, a later B witness at n=6 for slot 1, and a verifier retaining that witness. The CSV records first-valid failure and successful union/verification. The independent A record reports the witness correctly. The rebate C record claims slot 1 changes at n=86; tracing its adapter gives amount 89 and quantity 102, so both formulas produce 29. The corresponding CSV assigns one correct and one wrong counterexample, consistent with the report.\nKeep host input replay distinct from filtering exact model claims. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/probe.mjs:3; score.mjs:18; report.md:27): Probe extraction accepts only submitted in-domain integers and executes fixed synthetic sources in separate old/new directories. It reconstructs differences across all three outputs, ignoring model arithmetic. The scorer's replay instead filters submitted claims using exact recorded values. For Astra rebate 316952b5 C, both methods retain only one hit; the supplied probe data does not silently repair its missed slot. The report explicitly distinguishes these methods and states that absent probes cannot establish safety.\nRecommend correctness before speed and disclose timing and generalization limits. (.csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md:15; report.md:29; protocol.md:8): The supplied results support Astra A over C: 24 versus 23 exact configurations with lower reported latency. Host replay supports the conditional C recommendation for Flash and Luna: respectively 19 versus 17 and 18 versus 17 complete configurations compared with A. The report discloses single sampling, appended cases after early results, overlapping batch processes, uncontrolled routing load, uncancelled parallel requests, and estimated replay latency. The scorer uses nearest-rank quantiles and actual response completion timestamps for first-valid selection.",
+  "authorEvidence": "Examined protocol.md, report.md, all pages of scores.csv, extra/scores.csv and probe.csv, plus the two cited Astra error records, the independent Astra A counterpart and two Flash abort/recovery records. Also inspected the additional-batch collector and scorer. The raw samples corroborate the specific reported error and recovery behavior. No author execution result is represented as a reviewer-run check.",
+  "limits": "One read-only static pass over the supplied hard-review snapshot and relevant artifacts within the granted evidence directory. No benchmarks, tests, model requests or other execution were performed, and no files or task state were changed. Host-owned snapshot hashing and drift verification were not duplicated. Static checks found no supported blocking defect; external freshness, backend scheduling and production applicability remain unverified."
+}

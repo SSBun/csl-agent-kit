@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-background-management",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "验证 P2 真实模型并交付 P3 后台交互与调度",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核验新版子代理真实模型行为，按 Subagent Topic P3 交付 Pi 运行列表、进度、用量与费用、会话通知、排队取消和结果追溯。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "7016480d078dd1d50801f5a550bb9d65ca2249ba53798d39698a6e7ed6c9a8ac"
+  },
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-background-management.md",
+    "sha256": "1e5b91b8da0b6eebabecf185c871c3701401d27f9455ade26a722ab34d70095d",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-14 22:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. verify-p2-live 验证真实模型和报告关联。\n2. implement-p3-subagents 接续 P2 契约，交付后台调度和显示。",
+    "result": "- T1: 两项按序完成，真实角色样例、P3 双版本演示及 P2 兼容观察已登记。父项对齐 S4 和集成证据，详见日志 002。\n- Review gate: Skipped — 父项仅规格与记录核对，S4 及实际实现已由子项独立复审。",
+    "verification": "- Passed: 最终核对三个快照和三份子项报告，Topic 7016480d 有效，next 为空，git diff --check 通过。未运行项目测试或目测终端。",
+    "block": ""
+  },
+  "graphHash": "ae49cff31cfda4055d028ed3ab00029b918bba166aa64431d967050da8345b7b",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

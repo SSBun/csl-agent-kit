@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "panel-task-click",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "点击 Pi 常驻任务行直达详情",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "全屏单击常驻面板聚焦或列表任务，直接打开对应 Markdown 详情，不改变任务焦点"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/panel-task-click.md",
+    "sha256": "80a553d14fddd1f78f0e26dd538188976f447efe55a74a78638195b0d4c67ec5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 18:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "将实际绘制的任务行绑定到规范 ID，复用任务浏览器的详情入口，核对聚焦和无焦点显示。",
+    "result": "- T1: Pi 原生容器模拟单击聚焦、列表、换行均直达相应详情，主题和代理未触发，返回正确列表\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照后类型及鼠标模拟复核通过，未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

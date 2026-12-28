@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "warn-legacy-agent-rules",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提示迁移旧路径 Agent Rules",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仅有旧路径规则时输出迁移提示，新路径继续加载"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/warn-legacy-agent-rules.md",
+    "sha256": "600f97576f8bce618cc93982059e8a9695d8ac57b7a11a72a6c371afeebc84f1",
+    "kind": "task",
+    "parent": "resolve-agent-rules-review-findings",
+    "status": "completed",
+    "original": "Completed (2026-11-19 14:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 四种文件组合均通过，新路径规则优先，旧路径独有时注入迁移提示。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 四种加载输出符合预期，技能质量无失败",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

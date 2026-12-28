@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-runtime-pi-e2e",
   "title": "隔离 Guard P2–P5 与 Pi 端到端验证",
   "version": 14,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现 Pi 执行、配置、回执、后台与用户控制"
+      "description": "实现 Pi 执行、配置、回执、后台与用户控制",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "端到端验证与说明"
+      "description": "端到端验证与说明",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-23T09:15:13.887Z",
@@ -106,7 +112,7 @@
   "summary": "隔离实验版 P2–P5 以本地报告为首个支持场景，验收写入与格式，不验证内容语义。旧 Guard 未改动。",
   "review": {
     "reason": "跨进程调度和回执一致性",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "experiments/guard-runtime/README.md",
@@ -248,6 +254,12 @@
       "kind": "review",
       "text": "复核 SDK 工具范围，真实模型日志与本地 SQLite 两条不同会话记录相符。脚本验证调度崩溃、轮间暂停和执行中停止。无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-23T09:26:21.268Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

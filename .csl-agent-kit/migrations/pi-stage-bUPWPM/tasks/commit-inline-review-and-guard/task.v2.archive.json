@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "commit-inline-review-and-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交行内审查说明与提交保护改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提交当前工作区中与 code-inline-review、commit-guard 及其必要接入和测试相关的本地改动"
+    },
+    {
+      "id": "t2",
+      "description": "无关本地改动不进入本次提交，报告提交结果且不推送远端"
+    }
+  ],
+  "scope": "提交已实现的行内审查说明、提交保护及必要接入和测试。排除Memory、存储迁移、依赖升级、其他任务记录与当前工作区的无关改动，不推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-inline-review-and-guard.md",
+    "sha256": "ade91248c2bde07b6457fd3ea79e0acbc994af7a8f6948e8d70abb0775477b76",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 14:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对共享文件差异并按相关片段暂存。\n2. 校验暂存范围、内容及提交保护，创建本地提交。\n3. 对比实际提交与候选manifest，确认工作区与暂存区结果。",
+    "result": "- T1: 已创建本地提交47cd035（完整哈希见evidence/commit-result.json），20文件；提交文件集合及每个文件字节与已核对暂存manifest完全一致，父提交与操作前HEAD一致。覆盖两技能、内置保护、Pi/原生适配、规则失败策略、文档注册及91项专用测试。\n- T2: 暂存前index为空；共享文件从HEAD按相关片段构造，排除Memory/存储迁移、依赖升级及其他工作。20文件的工作区hash与操作前一致，提交后index为空，混合文件仍保留无关未暂存差异。提交保护checkCommand放行，未绕过或禁用hook，未推送。\n- Review gate: Skipped — R1本地提交操作，内容来自已完成实现任务，本任务无新实现修改；范围和提交字节已直接核验。",
+    "verification": "- Passed: HEAD=47cd035fb4a41f9a02d704135b8a2cc572a3ea73；20文件与批准范围及候选内容一致，父提交正确，工作区内容保留、index为空。自评和Result仍匹配实际状态；未推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

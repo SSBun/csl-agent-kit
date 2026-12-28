@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "unify-kit-storage-specs",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 CSL Agent Kit 存储规范并新增迁移技能",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "所有相关 Task、Skill 和规范文件统一规定 CSL Agent Kit 管理数据归属 .csl-agent-kit，明确项目级与用户级边界。"
+    },
+    {
+      "id": "t2",
+      "description": "提供 agent-migration Skill，指导旧项目将全部 Kit 所属历史数据安全迁入新目录，保留无关内容。"
+    },
+    {
+      "id": "t3",
+      "description": "本次不执行旧项目数据迁移；变更通过适用的 Skill 质量与一致性检查。"
+    }
+  ],
+  "scope": "本次为规范与技能先行：统一 Kit 所属持久数据目标布局，新增 agent-migration 并登记宿主技能清单。不改运行时路径解析，不迁移 MyTwitter 或当前仓库旧数据，不移动源码、随包资源或宿主入口。保留既有未提交改动及其他活动任务。文档明确未适配读写方时继续现有 CLI，不双写。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unify-kit-storage-specs.md",
+    "sha256": "818b505c36165994808d6f2ef1bc11f31457eae58c0e0b6b556613dc1f408018",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 16:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/unify-kit-storage-specs/reviews/round-01.md",
+        "hash": "5e0ec06cd161d13690489ffb20b670bb0f1efc22f44d165664336ce126ee70a5",
+        "snapshot": "artifacts/unify-kit-storage-specs/evidence/63282ec0babebcd4e4bbe5bca9bc871a679629b2bf2e757d39ace5f345dce97b.json",
+        "digest": "63282ec0babebcd4e4bbe5bca9bc871a679629b2bf2e757d39ace5f345dce97b",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 已更新统一存储规范及 Task、Topic、归档、SOP、Rules、Hooks 和产物消费者。\n2. 已新增迁移技能与触发示例、Claude 注册；完成静态质量检查及路径一致性核对。\n3. 冻结交付文件，执行 R2 独立只读审查，处理证实问题并最终复核。",
+    "result": "- T1: 已核对统一存储契约及相关 Task/Topic/Archive/SOP/Rules/Hooks 和开发产物消费者的目标路径；活动 Skill Markdown 旧 SOP/Rules/Hooks 路径只保留为迁移输入；新规范引用全部可解析，README/PRINCIPLE/AGENTS/RFC 同步明确过渡期。\n- T2: agent-migration Skill、随包权威存储契约和触发示例已创建；逐项检查所属权、运行时就绪、冲突、备份、no-replace、引用/证据、活动任务交接与恢复门禁；Claude manifest 注册一次且路径存在。仅文档流程，未实测迁移。\n- T3: 14 个修改包的 skill-quality 零失败；新增迁移包及最新维护包复检通过；JSON manifest 和新引用检查、git diff --check 通过。只更新文档/技能/注册，未执行旧项目迁移、未运行单元测试或项目测试；长技能预算警告已评估保留。\n- Review gate: Passed — 独立只读 fresh Reviewer cb218780-6837-432a-855b-842094bdedb8 无问题；round-01 已持久化。主 Agent 复核 check-evidence：26 文件快照一致、报告摘要通过，补齐 Reviewer 无法自行计算摘要的工具限制。实际迁移未验证属明确排除范围。",
+    "verification": "- Passed: 最终 check-evidence 验证26文件快照及round-01报告均一致；git diff --check通过。原静态质量和路径/注册证据仍绑定相同内容，自评结论无变化。独立审查无问题；未运行测试、未执行迁移或运行时切换。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

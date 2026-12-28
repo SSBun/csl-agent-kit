@@ -1,0 +1,54 @@
+1.4.0
+parent [
+  [ 'completed', 'child-result', undefined ],
+  [ 'completed', 'child-result', undefined ]
+]
+states 1 delivered,delivered,collected
+interrupt Wait interrupted
+parent [ [ 'completed', 'child-result', undefined ] ]
+states 2 delivered,delivered,collected,delivered
+nested false {"runId":"86c3293e-a335-4185-9e97-e00d252c64dd","agentId":"2d95f4ab-6b03-44c8-b6cf-a012cef04b4d","delivery":"pending","r undefined
+parent [ [ 'completed', 'child-result', undefined ] ]
+states 3 delivered,delivered,collected,delivered,delivered
+parent [
+  [ 'cancelled', undefined, 'Cancellation requested' ],
+  [ 'timed_out', undefined, 'Execution deadline exceeded' ],
+  [ 'limit_reached', 'child-result', 'Token budget reached' ]
+]
+states 4 delivered,delivered,collected,delivered,delivered,delivered,delivered,delivered
+failed send failed child-result
+states 4 
+auto-review reviewer completed true
+before wait delivered
+wait completed undefined 20
+registration {
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached
+1.10.0
+parent [
+  [ 'completed', 'child-result', undefined ],
+  [ 'completed', 'child-result', undefined ]
+]
+states 1 delivered,delivered,collected
+interrupt Wait interrupted
+parent [ [ 'completed', 'child-result', undefined ] ]
+states 2 delivered,delivered,collected,delivered
+nested false {"runId":"e8f0fb8e-5f2a-4dcc-9bfa-bafa779b2445","agentId":"5bfc0773-23ca-46ce-96ae-a782c551c061","delivery":"pending","r undefined
+parent [ [ 'completed', 'child-result', undefined ] ]
+states 3 delivered,delivered,collected,delivered,delivered
+parent [
+  [ 'cancelled', undefined, 'Cancellation requested' ],
+  [ 'timed_out', undefined, 'Execution deadline exceeded' ],
+  [ 'limit_reached', 'child-result', 'Token budget reached' ]
+]
+states 4 delivered,delivered,collected,delivered,delivered,delivered,delivered,delivered
+failed send failed child-result
+states 4 
+auto-review reviewer completed true
+before wait delivered
+wait completed undefined 20
+registration {
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached

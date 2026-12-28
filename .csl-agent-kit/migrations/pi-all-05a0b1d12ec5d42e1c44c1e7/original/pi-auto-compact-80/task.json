@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "pi-auto-compact-80",
+  "title": "当前 Pi 模型自动压缩调至 80%",
+  "version": 7,
+  "updatedAt": "2026-12-27T09:35:07.322Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T09:34:18.185Z",
+  "scope": "当前模型用户配置",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "config",
+      "description": "核实模型窗口并设置 80% 自动压缩"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-27T09:34:18.262Z",
+  "results": {
+    "config": "Pi SettingsManager 读取当前模型自动压缩开启，272000 减 54400 为 217600，保留近期 20000。"
+  },
+  "childVersions": {},
+  "summary": "Pi SettingsManager 读取当前模型自动压缩开启，272000 减 54400 为 217600，保留近期 20000。",
+  "required": false,
+  "review": {
+    "reason": "仅用户目录的单模型压缩阈值，可逆，其他模型延续默认值，直接读回验证，影响有限且无审查要求。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "263675bab487f68821f96bbd3209962bbe1bbc3cf13e727ceecb59fe2f452646",
+    "snapshot": "snapshot:pi-auto-compact-80:263675bab487f68821f96bbd3209962bbe1bbc3cf13e727ceecb59fe2f452646"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "Pi SettingsManager 读取当前模型自动压缩开启，272000 减 54400 为 217600，保留近期 20000。",
+    "at": "2026-12-27T09:35:07.165Z"
+  },
+  "completedAt": "2026-12-27T09:35:07.322Z"
+}

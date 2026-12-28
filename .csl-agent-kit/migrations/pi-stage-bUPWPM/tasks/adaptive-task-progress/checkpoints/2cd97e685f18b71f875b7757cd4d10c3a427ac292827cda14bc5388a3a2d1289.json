@@ -1,0 +1,20 @@
+{
+  "planRevision": 1,
+  "generation": 5,
+  "nodeId": "bench",
+  "checkpointId": "old-pair",
+  "progress": {
+    "completed": 1,
+    "total": 2
+  },
+  "summary": "旧版正倒序均已核对",
+  "evidence": {
+    "observed": "两轮均按40/100计数，H均要求固定上报时点"
+  },
+  "resume": "核对新版两轮",
+  "requestHash": "347663cab1c9f52384cba4529f9e7b7d422adfacea7e419571cb4bf958235ca5",
+  "unit": "variants",
+  "at": "2026-12-19T12:31:24.514Z",
+  "advancedAt": "2026-12-19T12:31:24.514Z",
+  "version": 10
+}

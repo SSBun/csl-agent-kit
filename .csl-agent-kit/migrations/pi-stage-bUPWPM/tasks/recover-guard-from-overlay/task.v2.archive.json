@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "recover-guard-from-overlay",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "从 Guard 浮窗完成监督控制与故障恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 Guard 浮窗查看状态和配置，启动、暂停、恢复、停止、重启和立即检查监督，调整配置与计划，并手动派发。已停止的 Guard 可从同一浮窗恢复或重启，保留原 ID、配置和对话，并在浮窗看到实际结果。"
+    },
+    {
+      "id": "t2",
+      "description": "Guard 浮窗自身造成的等待不阻止重启或恢复；主会话真实的中止、待确认和运行中的投递仍按各操作的约束处理，并在浮窗显示可操作的阻塞原因。"
+    },
+    {
+      "id": "t3",
+      "description": "遇到未知投递时，可在浮窗查看相关历史证据并完成结算。有可靠结束证据时可据此结算，证据不足时由用户核对并明确确认处置，保留投递记录，防止重复执行旧指令。"
+    }
+  ],
+  "scope": "修复现有 Pi Guard 浮窗及其查看端到主会话的控制链路，覆盖旧账本和已退出进程。验证使用隔离目标和本机模拟模型，保留生产 Guard、投递历史和其他任务的工作区改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/recover-guard-from-overlay.md",
+    "sha256": "93140f2bed6cedfb0ab2f64baf6fe9165cfce1e3740c5e55b6df7e7b5fdcfddf",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 13:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 沿用浮窗提交目标操作的路径，让重启在浮窗让出等待状态后执行，并在同一 Guard 浮窗中显示回执。\n2. 让当前可控制的查看端查询和处置同一 Guard 的未知投递。核对主会话历史的接收和结束证据，保留用户确认和原始记录。\n3. 核对浮窗已有操作的入口和说明，验证重启、恢复、旧账本、真实等待和投递权限。通过独立审查后完成。",
+    "result": "- T1: 隔离会话的实际 GuardChat、SDK 和进程观察到查询、首次启动、暂停、恢复、停止、重启、立即检查、配置、计划及手动派发。停止后可查询。重启后同一浮窗显示回执，Guard ID、职责、计划和会话文件保留。见 overlay-smoke.json。\n- T2: SDK 的浮窗等待释放后重启成功。独立的主会话确认、正在处理的投递和主会话中止分别阻止相应操作，原代次或停止状态保留，浮窗显示错误并保留重启草稿。见 overlay-smoke.json。\n- T3: 主会话重载后的旧账本先阻止恢复。有边界内结束证据的记录结算并保留来源，部分进展保持未知，需先核对后确认才记录人工处置。只读和跨 Guard 修改拒绝。重复确认保留一条记录，明确恢复后旧指令未重发。见 overlay-smoke.json。\n- Review gate: Required — 未知投递状态与生产控制链路的改动需 fresh/read-only 独立审查。",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话没有可调用的 fresh/read-only 独立审查调度能力。代码与隔离验证已固定在当前快照，必需的独立审查尚未执行。\n- Unblock when: 能在新上下文中调度具备实际只读权限及工作区访问的独立 Reviewer。以当前快照开展审查，有发现则修复和复查，通过后再做最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

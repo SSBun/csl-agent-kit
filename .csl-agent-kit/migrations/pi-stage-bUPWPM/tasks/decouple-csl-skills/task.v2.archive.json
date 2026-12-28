@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "decouple-csl-skills",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "移除 CSL Skills 子模块并解除仓库耦合",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "csl-skills 独立维护 dev／domain 非核心技能，不作为 Agent Kit 子模块；两个项目分别安装与分发各自技能。"
+    },
+    {
+      "id": "t2",
+      "description": "非核心 dev／domain 技能独立维护；Agent Kit 恢复保留 meta 核心及旧调用实现，无需 csl-skills 仓库或 CSL_SKILLS_ROOT 即可安装和运行核心能力，相关注册、CI 与文档符合该边界。"
+    },
+    {
+      "id": "t3",
+      "description": "内置 code-inline-review-commit Hook 及其专用薄入口已移除，Agent Hooks 的内置发现不再包含该提交拦截器，其余 Hook 维持原实现。"
+    }
+  ],
+  "scope": "仅将 dev／domain 的非核心 Skill 保留在独立 csl-skills 项目；Agent Kit 恢复并保留 skills/meta 的 Task、Agent、archive、skill-quality 和运行资源。撤销 CSL_SKILLS_ROOT 方案，核心维持原本本地调用方式。按用户最新指令移除内置 commit guard Hook，其余 Hook 保持原实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/decouple-csl-skills.md",
+    "sha256": "6daf0761c3537d38b630a6dfac21f3f26ad878d31c876eed3fce103b9d636820",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 18:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 已恢复本仓库 skills/meta 与原核心运行入口，删除外部根目录适配器。\n2. 已删除内置提交 Hook、薄入口及旧 Hook 专用测试入口，独立 commit-guard 文档改为显式手动检查。\n3. 已将核心来源迁回 Agent Kit，独立 csl-skills 仅保留 14 个 dev／domain 技能；恢复核心注册并修正 CI、文档及安装器。\n4. 已完成可独立运行的检查，剩余为具备工具能力后的 R2 独立审查与最终验证。未运行测试套件。",
+    "result": "- T1: 当前 csl-skills 安装器和 Pi manifest 仅包含 dev/domain 的14个技能；meta核心文件已保留到 Agent Kit 并移除外部副本。Git子模块配置及旧压缩包已删除，两个项目分开安装，无新源码路径依赖。\n- T2: Agent Kit npm预览包含16个核心Skill、零非核心文件；原核心入口已恢复。实际npm包在无外部根目录变量且无同级csl-skills的临时目录中，CLI安装预览与5个Pi模块加载成功；核心运行代码对比原固定提交保持一致。\n- T3: code-inline-review-commit.md和check-code-review-commit.js已移除；真实Agent Hooks CLI的inner清单剩11条，没有inner:code-inline-review-commit，其余Hook源码保持原样。独立手动检查器保留，未验证旧会话缓存刷新。\n- Review gate: Required — 当前缺少全新只读Reviewer调度工具，不能将自检替代独立审查。",
+    "verification": "",
+    "block": "- Reason: 当前工具集中没有可启动全新只读 Reviewer 的 subagent 工具，不能完成既有 R2 Required 独立审查。当前实现和自检已完成，未将自检当作独立审查。\n- Unblock when: 在具备全新只读 Reviewer 调度能力的会话中核对最新快照与外部来源摘要，恢复本任务并执行 task-review；处理发现后完成最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,124 @@
+{
+  "taskId": "subagent-capability-exposure",
+  "snapshot": "snapshot:subagent-capability-exposure:c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-exposure.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "tests/fixtures/agent-session.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Expose arbitrary Pi-delegable leaf tools through a user upper bound and per-run selection.",
+        "location": "pi/lib/subagent-exposure.ts:16; pi/lib/subagent-delegation.ts:28; pi/extensions/csl-subagent.ts:213",
+        "observed": "Exact hostTools membership and input.tools selection both gate calls. Empty hostTools denies all; absent hostTools retains the legacy tool families. Reserved names, subagent control tools and tools with reachesTools are excluded. Model-only, hidden and inactive direct tools are rejected by the catalog check and Pi's callable-tool boundary."
+      },
+      {
+        "requirement": "Keep confirmation and underlying host permission hooks, including revocation and failures.",
+        "location": "pi/lib/subagent-delegation.ts:69; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:387",
+        "observed": "The bridge checks policy before confirmation and again before execution, then calls ctx.executeTool through Pi's validation and before/after hooks. Denial, unavailable UI, cancellation and host errors return failures. Existing documented SOP and explicitly trusted MCP/memory exceptions remain. A revocation during confirmation is checked before the operation; cancellation cannot undo an external effect already performed."
+      },
+      {
+        "requirement": "Provide user controls for host tools, rules, Skills and native memory.",
+        "location": "pi/lib/settings-overlay.ts:168; pi/lib/subagent-delegation.ts:39; pi/lib/subagent-memory.ts:22",
+        "observed": "The settings overlay persists role-specific exposure, exact host names, Rules, Skills and memory choices. Delegation intersects requested Skills with user policy and uniquely available host Skills, reads them through the host, and rechecks policy after asynchronous reads. Rules require both user and run permission. Native memory honors run, user and environment opt-outs and rechecks project/session identity during use. Previously injected context cannot be withdrawn, as documented."
+      },
+      {
+        "requirement": "Specialist narrowing must preserve scoped implementations and parent-only control.",
+        "location": "pi/lib/subagent-registry.ts:174; pi/lib/subagent-runtime.ts:692; pi/lib/subagent-exposure.ts:50; pi/lib/subagent-session.ts:35",
+        "observed": "Preset tool selection, user disabledTools and per-run excludeTools only remove tools from prepared role capabilities. Restrictions use the base role for presets and the distinct Worker profile. Live wrappers reject newly disabled tools; disabling memory_list also removes memory_read. Reviewer read cannot be excluded. AgentSession retains the scoped implementations through baseToolsOverride and fixed allowed tool names, with no resource or extension discovery."
+      },
+      {
+        "requirement": "Carry restrictions through queueing, continuation, cancellation and recovery without automatic replay.",
+        "location": "pi/lib/subagent-runtime.ts:263; pi/lib/subagent-runtime.ts:422; pi/lib/subagent-runtime.ts:660; pi/lib/subagent-runtime.ts:734; pi/lib/subagent-runtime.ts:913",
+        "observed": "Continuation stores and reuses excludeTools while preparation reapplies current user restrictions. Queued preparation checks parent identity and current exposure. Immediate preparation errors finish the run and return an error; queued errors finish as failed. Cancellation propagates to delegated calls, sessions are disposed after execution, and shutdown cancels active work. Restored unfinished runs become interrupted rather than executing again. Full Agent is fresh and non-resumable."
+      },
+      {
+        "requirement": "Verify UI and execution wiring against the supplied simulated-host evidence.",
+        "location": "tests/fixtures/agent-session.mjs:54; .csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/settings.mjs:9; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs",
+        "observed": "Static inspection confirms assertions for UI allow/deny changes, Worker isolation, required Reviewer read, custom tool execution, model-only/gateway rejection and revocation during confirmation. The separately inspected MCP script constructs a real Pi AgentSession and asserts leaf execution, one confirmation and receipt of the host tool_call hook. These assertions support the supplied logs but were not executed during this review."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined sdk.log, settings.mjs, verify.sh, the supplied agent-session fixture and the additionally granted MCP host script. sdk.log reports successful checks under Pi 1.4.0 and 1.10.0 with matching recorded source hashes. These are inherited observations, not reviewer-run results.",
+    "limits": "Read-only standalone pass over the supplied snapshot identified as c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c. All nine review.files were read from the beginning to EOF; supporting UI, session, memory, workspace, role and Pi nested-call code was inspected. Git changes were inspected where relevant. No tests, scripts or edits were performed. The supplied fingerprint and logged hashes were not independently recomputed; simulated-host evidence does not establish behavior for every third-party plugin."
+  },
+  "runId": "437d2d22-8080-46fd-8015-71f8ef5c923d",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-memory.ts",
+      "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/nested-tool-calls.js",
+      "sha256": "62a69500b63b1967e350305aa5f6762345ceb397fe5c5e7f6e6ca6c8fc16c034"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+    },
+    {
+      "file": "pi/extensions/csl-settings.ts",
+      "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/sdk.log",
+      "sha256": "efc4e47b5b337be17760e230c8a4a27d57023f04d26e7a7f74317c765d56d2bb"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/settings.mjs",
+      "sha256": "50d6e40b87b427694c22a2c936518453c01d093b678438f44fcea52fe1a03e3c"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/verify.sh",
+      "sha256": "9d1ee465f0647f20bfa6e00c7e50e35c371720975dd85081911eb51121db8291"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts",
+      "sha256": "c5038d9410cfb13f5be391f46f13de338bc46ab4c9a7d064f7b962c0dc4a807c"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs",
+      "sha256": "66d3ac91e981cb369a4540d3966abf41261a6eb69a404e3a511cd382edbb756d"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Expose arbitrary Pi-delegable leaf tools through a user upper bound and per-run selection. (pi/lib/subagent-exposure.ts:16; pi/lib/subagent-delegation.ts:28; pi/extensions/csl-subagent.ts:213): Exact hostTools membership and input.tools selection both gate calls. Empty hostTools denies all; absent hostTools retains the legacy tool families. Reserved names, subagent control tools and tools with reachesTools are excluded. Model-only, hidden and inactive direct tools are rejected by the catalog check and Pi's callable-tool boundary.\nKeep confirmation and underlying host permission hooks, including revocation and failures. (pi/lib/subagent-delegation.ts:69; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:387): The bridge checks policy before confirmation and again before execution, then calls ctx.executeTool through Pi's validation and before/after hooks. Denial, unavailable UI, cancellation and host errors return failures. Existing documented SOP and explicitly trusted MCP/memory exceptions remain. A revocation during confirmation is checked before the operation; cancellation cannot undo an external effect already performed.\nProvide user controls for host tools, rules, Skills and native memory. (pi/lib/settings-overlay.ts:168; pi/lib/subagent-delegation.ts:39; pi/lib/subagent-memory.ts:22): The settings overlay persists role-specific exposure, exact host names, Rules, Skills and memory choices. Delegation intersects requested Skills with user policy and uniquely available host Skills, reads them through the host, and rechecks policy after asynchronous reads. Rules require both user and run permission. Native memory honors run, user and environment opt-outs and rechecks project/session identity during use. Previously injected context cannot be withdrawn, as documented.\nSpecialist narrowing must preserve scoped implementations and parent-only control. (pi/lib/subagent-registry.ts:174; pi/lib/subagent-runtime.ts:692; pi/lib/subagent-exposure.ts:50; pi/lib/subagent-session.ts:35): Preset tool selection, user disabledTools and per-run excludeTools only remove tools from prepared role capabilities. Restrictions use the base role for presets and the distinct Worker profile. Live wrappers reject newly disabled tools; disabling memory_list also removes memory_read. Reviewer read cannot be excluded. AgentSession retains the scoped implementations through baseToolsOverride and fixed allowed tool names, with no resource or extension discovery.\nCarry restrictions through queueing, continuation, cancellation and recovery without automatic replay. (pi/lib/subagent-runtime.ts:263; pi/lib/subagent-runtime.ts:422; pi/lib/subagent-runtime.ts:660; pi/lib/subagent-runtime.ts:734; pi/lib/subagent-runtime.ts:913): Continuation stores and reuses excludeTools while preparation reapplies current user restrictions. Queued preparation checks parent identity and current exposure. Immediate preparation errors finish the run and return an error; queued errors finish as failed. Cancellation propagates to delegated calls, sessions are disposed after execution, and shutdown cancels active work. Restored unfinished runs become interrupted rather than executing again. Full Agent is fresh and non-resumable.\nVerify UI and execution wiring against the supplied simulated-host evidence. (tests/fixtures/agent-session.mjs:54; .csl-agent-kit/tasks/tasks/subagent-capability-exposure/evidence/settings.mjs:9; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs): Static inspection confirms assertions for UI allow/deny changes, Worker isolation, required Reviewer read, custom tool execution, model-only/gateway rejection and revocation during confirmation. The separately inspected MCP script constructs a real Pi AgentSession and asserts leaf execution, one confirmation and receipt of the host tool_call hook. These assertions support the supplied logs but were not executed during this review.",
+  "authorEvidence": "Examined sdk.log, settings.mjs, verify.sh, the supplied agent-session fixture and the additionally granted MCP host script. sdk.log reports successful checks under Pi 1.4.0 and 1.10.0 with matching recorded source hashes. These are inherited observations, not reviewer-run results.",
+  "limits": "Read-only standalone pass over the supplied snapshot identified as c879bbe4a94b009498953690438165acf2db9fb5f280b0364a9e8baa8490f55c. All nine review.files were read from the beginning to EOF; supporting UI, session, memory, workspace, role and Pi nested-call code was inspected. Git changes were inspected where relevant. No tests, scripts or edits were performed. The supplied fingerprint and logged hashes were not independently recomputed; simulated-host evidence does not establish behavior for every third-party plugin."
+}

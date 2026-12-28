@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "guard-chat-command-autocomplete",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Guard 聊天浮窗添加命令补全和参数提示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Guard 聊天浮窗在输入 / 或命令前缀时显示匹配的可用命令，可用键盘选择并补全。"
+    },
+    {
+      "id": "t2",
+      "description": "空输入提示如何查看命令，选中需要参数的命令后显示参数占位提示，提示文字不会被当成输入或发送。"
+    },
+    {
+      "id": "t3",
+      "description": "普通聊天、手动派发和现有 Guard 命令的执行规则保持一致，选中补全项不会直接执行命令。"
+    }
+  ],
+  "scope": "用户接受 Guard 浮窗内现有命令的补全、空输入提示和参数占位。选中只填命令，保留聊天和派发。附带只读核对用户反馈的 Guard 执行现象。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-chat-command-autocomplete.md",
+    "sha256": "54fc88a3276712139eb4842f2c5dad9cd2148828b35a50e6551a0b24a3c92154",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 14:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 使用 Pi 编辑器的原生菜单完成前缀匹配和选择，绘制独立于草稿的参数提示。\n2. 验证普通输入和选中不会误派发，确认命令执行和自然语言派发回归，更新指南。",
+    "result": "- T1: Pi 1.8.0 原生交互验证斜杠、前缀匹配、方向键、Enter、Tab、Esc、只读列表及窄屏所选项。证据 command-completion.json。\n- T2: 在输入和参数提示出现的同时，读取草稿只含用户内容或命令和分隔空格。实际 JSON 参数仍正常保存。证据 command-completion.json。\n- T3: 选中 `/start` 当回车仅修改草稿，显式提交才启用；普通聊天和目标会话隔离保留，同一源码上独立跑过自然语言派发。证据 command-completion.json 和 natural-dispatch-regression.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终工作区内容与两项隔离结果一致，类型和空白检查通过。未运行项目测试套件。现场问题通过只读输入与状态核对。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

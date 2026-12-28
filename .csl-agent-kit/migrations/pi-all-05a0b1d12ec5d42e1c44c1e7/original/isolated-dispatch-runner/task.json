@@ -1,0 +1,207 @@
+{
+  "schema": "task/v2",
+  "id": "isolated-dispatch-runner",
+  "title": "隔离运行 Pi 调度评测",
+  "version": 14,
+  "updatedAt": "2026-12-20T04:45:40.704Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T04:30:03.541Z",
+  "scope": "离线准备、隔离启动入口、恢复与报告集成，不发起真实采样",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "runner",
+      "description": "按矩阵安全执行单次样本并保留可恢复结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现执行和恢复"
+    },
+    {
+      "id": "check",
+      "description": "核查离线准备和输出"
+    }
+  ],
+  "startedAt": "2026-12-20T04:30:12.251Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:30:38.177Z",
+      "result": "实现 RPC 白名单门控、独立任务快照、占位恢复、事件流导入及报告。",
+      "finishedAt": "2026-12-20T04:36:24.579Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-20T04:36:24.698Z",
+      "result": "60 项准备成功，两个真实 Pi RPC 状态查询就绪；空批 60 缺失，保留占位识别为 interrupted。",
+      "finishedAt": "2026-12-20T04:36:52.631Z"
+    }
+  },
+  "results": {
+    "runner": "隔离准备 60/60，Pi 1.10.0 get_state 普通和 Reviewer 启动成功，未发送 prompt。空批 5×12 缺失，已占位识别中断。类型和语法通过。未跑单测或在线模型评测。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "runner",
+      "targetIds": [
+        "runner"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/runner.mjs",
+      "change": "created"
+    },
+    {
+      "id": "gate",
+      "targetIds": [
+        "runner"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/dispatch-gate.ts",
+      "change": "created"
+    },
+    {
+      "id": "doc",
+      "targetIds": [
+        "runner"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/runner.md",
+      "change": "created"
+    },
+    {
+      "id": "pipe",
+      "targetIds": [
+        "runner"
+      ],
+      "kind": "file",
+      "path": "evals/subagent/observe.mjs",
+      "change": "modified"
+    }
+  ],
+  "summary": "新增单项采集和离线检查。只有显式 --live 发送题目；未在线验证。",
+  "review": {
+    "grade": "R2",
+    "reason": "隔离与额度控制",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/subagent/dispatch-gate.ts",
+        "sha256": "bcdc0295084d9424722d2b69b0671e5ef2aceff11abb32b61d942c8c49dc187d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/observe.mjs",
+        "sha256": "51bdbf98a5ed0889788f561ae581252237f2fe4c74efbb939ba42ef23727e66d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/runner.md",
+        "sha256": "fb8e91653830c9f93739f408d6b7abe30923c9e80ec9e16c8ea881c238333800",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/runner.mjs",
+        "sha256": "5f45d301cbd5de4e272fe7a0e16d960df264a9f94396b7008312286e11377cb6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b56c3db12a8e39c7a2ba5fc1d539b3bb808c58adb87a2acf18f8be3ea5c2413b",
+    "snapshot": "snapshot:isolated-dispatch-runner:b56c3db12a8e39c7a2ba5fc1d539b3bb808c58adb87a2acf18f8be3ea5c2413b",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/isolated-dispatch-runner/evidence/host-hooks.txt",
+        "sha256": "9abdbd6d537d7289b104e1ec28e3fbe775137e9d0fc69b286a6b171ed33e48b5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/isolated-dispatch-runner/evidence/host-pi.txt",
+        "sha256": "b480bf5c1d6aeb2dda5efe87a9314f870a2878f2f3c2e68810e764fede9d97fa"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+      },
+      {
+        "file": "evals/subagent/dispatch.mjs",
+        "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "evals/subagent/observe.md",
+        "sha256": "d35d3859c6925f42e3db85c584091669fc8bdf8e335e22a10b89c84200c2e78a"
+      },
+      {
+        "file": "pi/lib/subagent-materials.ts",
+        "sha256": "dfdc794686e3bac7e197aa202de76d93b93b0bc8248684ead93b3189e540c3bf"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "70197f0a352e6b1762a96406fcc1ea13a90aafcef062ed1b9354cc6fc259399a"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T04:45:36.882Z",
+      "kind": "review",
+      "text": "两次审查要求补主机证据。已核实 Pi 1.10.0 的 RPC 和嵌套读取权限钩子，最终独立审查无阻塞。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "91b97c33-10c2-4d94-9891-9b63af10b41d",
+      "snapshot": "snapshot:isolated-dispatch-runner:b56c3db12a8e39c7a2ba5fc1d539b3bb808c58adb87a2acf18f8be3ea5c2413b",
+      "outcome": "no blocking findings",
+      "archiveHash": "bb0f67ef61d6fc84d84ac32d51083b896857cc31b47ca04ec9955b3f28f7a7b5"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终脚本语法、门控类型检查和无 prompt RPC 启动通过。已核对 60 份输入、缺失分母及占位，无遗留子代理。未跑项目测试或真实评测。",
+    "at": "2026-12-20T04:45:40.440Z"
+  },
+  "completedAt": "2026-12-20T04:45:40.704Z"
+}

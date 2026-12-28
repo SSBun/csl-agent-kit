@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "compare-pi-session-engines",
+  "title": "对照实测 Agent Core、极简和完整 Pi Session",
+  "version": 11,
+  "updatedAt": "2026-12-19T06:44:21.862Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T06:39:46.906Z",
+  "scope": "本地隔离性能、生命周期和能力边界验证",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "在 1/4/16/32/64 并发给出三组实测、隔离结果和迁移建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "bench",
+      "description": "构建隔离负载并测量三组运行时"
+    },
+    {
+      "id": "behavior",
+      "description": "验证权限、生命周期及跨会话状态"
+    }
+  ],
+  "startedAt": "2026-12-19T06:39:55.499Z",
+  "states": {
+    "bench": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:40:22.869Z",
+      "result": "90 批共 2106 个实例，另测项目 SessionRuns 15 批 351 个运行，全部标记匹配。",
+      "finishedAt": "2026-12-19T06:43:41.553Z"
+    },
+    "behavior": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:43:41.776Z",
+      "result": "两版 SDK 的极简会话拒绝读取，受控完整会话可读取；手动压缩 15→4，取消及定时中止均可续用。显式关闭扩展后 128/128 配对。现有运行时 6 项回归通过。",
+      "finishedAt": "2026-12-19T06:44:21.423Z"
+    }
+  },
+  "results": {
+    "bench": "临时目录 /tmp/pi-ab-djgtHw 共 90 批、2106 实例、1053 工具调用。16 并发整批初始化中位数 0.64/21.07/126.62 ms。另测现有 SessionRuns 351 个任务。使用本地模拟提供方，未连接 MCP 或真实模型。"
+  },
+  "childVersions": {},
+  "summary": "极简 Pi Session 值得试点。保留现有调度权限与审查，需显式处理扩展关闭并进一步验证长时内存。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅实验与聊天反馈，临时探针和数据在仓库外，未修改产品或交付文件。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "f5e08d8562b6c3c0611ab854a01dfd9328d825e32f4adc2ccccafef7a77b26d6",
+    "snapshot": "snapshot:compare-pi-session-engines:f5e08d8562b6c3c0611ab854a01dfd9328d825e32f4adc2ccccafef7a77b26d6"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对 30 个条件各 3 次，0 串错，受控扩展启动次数与预期一致，检查生命周期及两个 SDK 输出。",
+    "at": "2026-12-19T06:44:21.779Z"
+  },
+  "completedAt": "2026-12-19T06:44:21.862Z"
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "task/v2",
+  "id": "guard-task-attention",
+  "title": "Guard 监控任务异常并保留主代理纠错能力",
+  "version": 24,
+  "updatedAt": "2026-12-27T13:31:42.607Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T13:16:29.674Z",
+  "scope": "Goal 和 Loop 执行、提示及状态展示，保留防重复保护",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "behavior",
+      "description": "普通错误允许主代理恢复和报告，任务异常提醒关注，保护不确定交付"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "调整监控与展示路径"
+    },
+    {
+      "id": "check",
+      "description": "验证状态与防重路径"
+    }
+  ],
+  "startedAt": "2026-12-27T13:16:36.290Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:16:58.972Z",
+      "result": "更新执行、结算、提示、面板和回归用例",
+      "finishedAt": "2026-12-27T13:20:18.074Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:20:18.293Z",
+      "result": "Node 类型环境下 tsc、语法、差异和技能质量检查通过。",
+      "finishedAt": "2026-12-27T13:20:21.279Z"
+    }
+  },
+  "results": {
+    "behavior": "TR-1 到期前后已知 Task 阻塞均先进入 report，保留 pending 到 settled。旧交付合约仍校验期限和预约。tsc、语法、差异、技能门禁通过，未运行测试。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-27T13:23:09.931Z",
+      "kind": "block",
+      "text": "并行变更更新了 Guard 命令补全，重新检查快照",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T13:25:43.552Z",
+      "kind": "review",
+      "text": "确认 TR-1，eligible 对已阻塞 Task 抛错并中止，需保留最终报告机会。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T13:28:44.207Z",
+      "kind": "review",
+      "text": "确认已接收 Goal 的期限判断在阻塞检查前，修正检查顺序。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T13:31:31.480Z",
+      "kind": "review",
+      "text": "复核 TR-1，已知阻塞判定先于期限，report 分支不 abort，settled 记录 blocked。静态复审无阻塞问题，未实测宿主事件链。",
+      "planRevision": 1
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "runId": "3803257c-2973-4608-9a05-8ef69cc4e8fb",
+      "snapshot": "snapshot:guard-task-attention:b810de2058279df438c186ca37f8e5745a4d91e0548ea4ade025d54f1bcc4474",
+      "outcome": "findings",
+      "archiveHash": "d21515e5459a3abdb0de4122e5d3e04036e36c595b29e1b80b325417d7cebd62"
+    },
+    {
+      "runId": "abd7bbd3-3abb-47a4-8d23-9c325ea74fe1",
+      "snapshot": "snapshot:guard-task-attention:5877f03ec8da208e4adbd00028c77418053ec6c14e0ae4f74c0b634d59ebc49f",
+      "outcome": "findings",
+      "archiveHash": "e0eee60aca7ef5957be50d15c85d28d2622de0b527d332eb4abd4ae9ec016219"
+    },
+    {
+      "runId": "dd3677a2-2c60-4018-a0a9-a7e6d10ef0ed",
+      "snapshot": "snapshot:guard-task-attention:559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867",
+      "outcome": "no blocking findings",
+      "archiveHash": "8eb8825db757a65de04b4841837148214da7f9e15883252901c25ad01fe6d745"
+    }
+  ],
+  "review": {
+    "reason": "跨调度和交付状态",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "e2b6313bffd44b1caac91ae6732e133c521e2e7d78eed51d6a80b64b81073999",
+        "git": "3f0f5f3728d996b81abeedd9e2c59a1d8c2288838f9ac9828ab5c573a537f53a"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "1051689b872731d7436a2e46f4e5dbe92c663eb72c6e4a2633146435a4be0070",
+        "git": "dac38644d7310b750ff86449c62712cfd9ced96a41dcdcac07a46f5f334b1075"
+      },
+      {
+        "file": "pi/lib/guard-label.ts",
+        "sha256": "42f21cb02abb95b07884a63ee0399a818d09e7e27f9dfb91add6871cc77e8be1",
+        "git": "815796cdf861d2cfbc3a77ddd2ce4aa03b8a15ee305782dc977217c3be8c69be"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "6b576429a5f7dde2df827b61b8c1bd8c909f65e01ec8b3d3427fbad5508f13d6",
+        "git": "927b05279ea433a68d5526c814bd07a213ea227c6e757650bb6b7c3b28124f1e"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "f02835c7ef9d4798949b43ce8421e57af779c2b1313705fdd8cd97aba024713b",
+        "git": "8ee07a8f724a3b0365fe67baf9d65fdd76419d3cc9df6e93ddd26606eed85baf"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "3134abbca86b7c62d9d154f222dfa126b04074c5e77fbb9b637c907a704a1a25",
+        "git": "5910b90f9725c47fc2e920721b84a3c6fe0a275dbeace66ac0d9b6264402c4c9"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "60d35e979936a2b153f4d532d9c99444e94c5f7f36c88fcee558cbbbd4710b12",
+        "git": "7571e3c1be86b0ea9027a8b2ba2cdd609e77a64e4ef33750353872559738655c"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "6db58210dffc4d3537c90bdd2637992f7a812d3b26e69c97c5e5ec670ff8ded1",
+        "git": "4c07e35f6ab380386cefffff3b0ff0406fe6879778b4705d34ca6c15d45749c1"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867",
+    "snapshot": "snapshot:guard-task-attention:559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T13:31:42.607Z",
+    "evidence": "Completion checks passed for snapshot:guard-task-attention:559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867 (passed)."
+  },
+  "completedAt": "2026-12-27T13:31:42.607Z"
+}

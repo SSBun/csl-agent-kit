@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-pinned-state",
   "title": "固定运行状态并说明失败记录操作",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "调整顶部和失败详情"
+      "description": "调整顶部和失败详情",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对布局及实际记录"
+      "description": "核对布局及实际记录",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T09:31:43.690Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "运行状态移至顶部，显示诊断和手动排查方式。",
   "review": {
-    "grade": "R1",
     "reason": "局部只读展示，复用已有show，不执行重试。类型及模拟界面直接验证。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/memory-permission.ts",
@@ -106,5 +111,13 @@
     "evidence": "类型、diff检查通过，模拟滚动与窄屏核验完成，两条日志可用，两条历史无日志。未跑项目测试。",
     "at": "2026-12-17T09:35:21.124Z"
   },
-  "completedAt": "2026-12-17T09:35:21.301Z"
+  "completedAt": "2026-12-17T09:35:21.301Z",
+  "notes": [
+    {
+      "at": "2026-12-17T09:35:21.124Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

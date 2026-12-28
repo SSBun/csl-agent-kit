@@ -19,8 +19,7 @@ export const evaluatorPlan: AgentRole["plan"] = ({ input, files, directories }) 
 					task.version !== request.taskVersion || progressSeq(task) !== request.progressSeq ||
 					(task.status === "completed") !== (request.phase === "final") ||
 					task.hold ||
-					task.stale?.length ||
-					task.topicCurrent === false
+					task.stale?.length
 				)
 					throw Error("Stale goal evidence");
 				return task;

@@ -1,0 +1,125 @@
+{
+  "taskId": "guard-evaluator",
+  "snapshot": "snapshot:guard-evaluator:1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/e2e.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/goal.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/locked.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/progress.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt",
+    "pi/agents/evaluator.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-controller.ts",
+    "pi/lib/guard-evaluator.ts",
+    "pi/lib/guard-goal.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/subagent-definitions.ts",
+    "pi/lib/subagent-evaluator.ts",
+    "pi/lib/subagent-exposure.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-session.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：同版本进度推进与异步评估接纳必须由同一任务存储锁串行化。",
+        "location": "pi/lib/embedded-guard.ts:195；bin/tasks/store.js:335；bin/tasks/store.js:380；bin/tasks/files.js:341",
+        "observed": "A 接纳评估时重新取得任务存储锁；store 在锁内读取当前任务并补充 latestProgress，检查 expected version 后调用 acceptCurrent。回调检查 progressSeq，再写评估记录、更新 assessmentCount/latestEvaluation/gaps/baseline，并执行 commit(false)。locked 直到 action 返回才在 finally 释放锁。若独立进程 B 先提交 v、s+1，A 的序号检查返回，不写旧报告也不增加计数；若 A 先取得锁，B 无法在检查与检查点写入之间提交。回调内没有 await，不存在同一 JS 线程同步步骤之间的切换。此前读锁释放后使用旧 current 接纳报告的路径已移除。"
+      },
+      {
+        "requirement": "有效进度应触发重新评估，并避免持续推进期间错误耗尽重试预算。",
+        "location": "pi/lib/guard-goal.ts:77；pi/lib/embedded-guard.ts:179；pi/lib/embedded-guard.ts:213；pi/lib/embedded-guard.ts:551；bin/tasks/store.js:168；bin/tasks/files.js:186",
+        "observed": "评估基线同时比较 task.version 和节点最新进度事件序号；进度提交保留任务版本但产生递增事件序号。过期评估被丢弃后，finally 清除 assessing 并重新调度，下一次 tick 可重新评估。实际进展摘要发生变化时重置 retries。反例检查：重复的标准化进度不会产生新事件，只有序号变化而进展摘要不变也不会自动重置预算。"
+      },
+      {
+        "requirement": "复用 Subagent，提供独立、不可恢复会话的只读 evaluator，并处理结果收集、取消和清理。",
+        "location": "pi/lib/guard-evaluator.ts:14；pi/lib/subagent-registry.ts:460；pi/lib/subagent-session.ts:32；pi/lib/subagent-runtime.ts:1017；pi/lib/subagent-runtime.ts:1075；pi/lib/subagent-runtime.ts:1089；pi/lib/subagent-exposure.ts:50",
+        "observed": "每次评估创建独立 SessionRuns，派生 evaluator 并等待指定 runId；角色 resumable=false，模型消息从空历史创建。能力集合和受限 Session 双重约束工具，保留 scoped read 等实现，不加载项目扩展、技能或规则。wait 收集结果时再次执行 validation.check；发生漂移时清除输出并改为 failed。Guard 仅接纳 completed 且有输出的结果，finally 调用 shutdown；等待取消后同样进入清理。动态禁用工具在每次执行入口重新检查。"
+      },
+      {
+        "requirement": "逐项结构化判定 Goal，报告全部已知缺口，并完整交代历史缺口。",
+        "location": "pi/agents/evaluator.md:12；pi/lib/guard-goal.ts:111；pi/lib/subagent-evaluator.ts:51",
+        "observed": "提示要求检查全部标准和全部已知缺口。宿主校验标准数量及 C1…Cn 顺序、身份字段、状态与 verdict 一致性、双向 gap 引用、连续新编号，以及每个历史 gap 必须保留或进入 resolved。final 阶段拒绝 pending。反例检查：省略旧缺口、遗漏标准、重复缺口或自相矛盾的 achieved 都会抛错；引用文件必须完整读取，不能仅靠文件名称声称已核验。"
+      },
+      {
+        "requirement": "评估应反馈修复、持久化历史，并在失败或重启后保留明确的恢复路径。",
+        "location": "pi/lib/embedded-guard.ts:166；pi/lib/embedded-guard.ts:205；pi/lib/embedded-guard.ts:227；pi/lib/embedded-guard.ts:285；pi/lib/embedded-guard.ts:336；pi/lib/embedded-guard.ts:422；bin/tasks/lifecycle.js:132",
+        "observed": "评估逐次保存请求、报告、观察记录及运行身份，检查点保存摘要和摘要校验值，inspect 可按序号读取历史。后续请求携带开放缺口，修复提示包含全部当前缺口。完成任务需要修复时，goalRepair 保留已完成节点及交付物，清除旧验收结果并原子恢复 in_progress。最终 Goal 完成再次校验报告及观察文件。无效报告或提供方错误进入 blocked；显式 resume 清除评估基线。已接收但中断的执行恢复为 unknown，需核对原任务和 attempt 后显式协调及恢复。"
+      },
+      {
+        "requirement": "提供离线 E2E 以及独立写入者锁边界回归证据。",
+        "location": "tests/guard-controller.test.mjs:313；tests/guard-controller.test.mjs:336；tests/guard-controller.test.mjs:560；evals/faux-registry.mjs:4；.csl-agent-kit/tasks/tasks/guard-evaluator/evidence/locked.txt:14",
+        "observed": "直接检查了测试实现：锁回归在 blocked 检查点写入入口启动独立 Node 进程，断言其 progress 写入收到 Task store is busy，并断言接纳结束后写入成功；另一个用例在评估等待期间推进同版本进度并检查旧评估未接纳。离线 E2E 通过 faux registry 驱动真实 evaluator/受限 Session 路径，覆盖未读取证据被拒、多个缺口、跨重启修复、缺口关闭及三次历史报告。当前 locked.txt 记录 11/11 通过；这是作者提供的执行记录，本轮未执行测试。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决。最终 version/progressSeq 检查、评估记录写入、Guard 状态变更和 commit(false) 均处于任务存储 acceptCurrent 同步回调内，底层跨进程锁在回调返回后释放。旧报告无法在 B 已提交新进度后继续按旧快照接纳。当前独立写入者回归与等待期间进度推进回归分别覆盖锁内排斥和过期结果拒收。"
+    ],
+    "authorEvidence": "完整读取了五份指定日志。按用户说明，仅 locked.txt 作为当前版本测试记录，其记录 11 项测试全部通过；e2e.txt、goal.txt、progress.txt、recheck.txt 仅作为先前版本证据，不用于证明当前版本通过。本轮自行完成的是源码、依赖和相关 Git diff 的只读检查，没有运行测试。",
+    "limits": "本轮为一次只读复审，完整读取了 review.files 全部文件及其续页，并直接读取指定依赖、任务锁实现、任务生命周期和离线 registry。范围为 guard-evaluator 与 TR-1，不评审并行 Loop 改动。快照身份使用提供的 snapshot:guard-evaluator:1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed；已读取 reviewScope 的文件哈希和附加观察验证逻辑，最终身份核验依赖宿主执行。未读取自动变更的任务元数据，未运行测试，未验证真实外部模型服务或故障注入下的文件系统耐久性。没有已证实的阻断缺陷。"
+  },
+  "runId": "55d5a3dc-da4c-4294-ad55-e9ac42e4cabf",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5f64351b39844fb74064633406d0597beb7661370a7e33c2ba2d7f0ccb589c55"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "74801950c4ee43d4b31838dfc9048a178ac6e5ed207e651b1c1f7786119e07cd"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "evals/faux-registry.mjs",
+      "sha256": "352cf00b985d4c0519a7fdc40e901e6e2463ea079faffcc18da1bddd6b12e330"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决。最终 version/progressSeq 检查、评估记录写入、Guard 状态变更和 commit(false) 均处于任务存储 acceptCurrent 同步回调内，底层跨进程锁在回调返回后释放。旧报告无法在 B 已提交新进度后继续按旧快照接纳。当前独立写入者回归与等待期间进度推进回归分别覆盖锁内排斥和过期结果拒收。"
+  ],
+  "checks": "TR-1：同版本进度推进与异步评估接纳必须由同一任务存储锁串行化。 (pi/lib/embedded-guard.ts:195；bin/tasks/store.js:335；bin/tasks/store.js:380；bin/tasks/files.js:341): A 接纳评估时重新取得任务存储锁；store 在锁内读取当前任务并补充 latestProgress，检查 expected version 后调用 acceptCurrent。回调检查 progressSeq，再写评估记录、更新 assessmentCount/latestEvaluation/gaps/baseline，并执行 commit(false)。locked 直到 action 返回才在 finally 释放锁。若独立进程 B 先提交 v、s+1，A 的序号检查返回，不写旧报告也不增加计数；若 A 先取得锁，B 无法在检查与检查点写入之间提交。回调内没有 await，不存在同一 JS 线程同步步骤之间的切换。此前读锁释放后使用旧 current 接纳报告的路径已移除。\n有效进度应触发重新评估，并避免持续推进期间错误耗尽重试预算。 (pi/lib/guard-goal.ts:77；pi/lib/embedded-guard.ts:179；pi/lib/embedded-guard.ts:213；pi/lib/embedded-guard.ts:551；bin/tasks/store.js:168；bin/tasks/files.js:186): 评估基线同时比较 task.version 和节点最新进度事件序号；进度提交保留任务版本但产生递增事件序号。过期评估被丢弃后，finally 清除 assessing 并重新调度，下一次 tick 可重新评估。实际进展摘要发生变化时重置 retries。反例检查：重复的标准化进度不会产生新事件，只有序号变化而进展摘要不变也不会自动重置预算。\n复用 Subagent，提供独立、不可恢复会话的只读 evaluator，并处理结果收集、取消和清理。 (pi/lib/guard-evaluator.ts:14；pi/lib/subagent-registry.ts:460；pi/lib/subagent-session.ts:32；pi/lib/subagent-runtime.ts:1017；pi/lib/subagent-runtime.ts:1075；pi/lib/subagent-runtime.ts:1089；pi/lib/subagent-exposure.ts:50): 每次评估创建独立 SessionRuns，派生 evaluator 并等待指定 runId；角色 resumable=false，模型消息从空历史创建。能力集合和受限 Session 双重约束工具，保留 scoped read 等实现，不加载项目扩展、技能或规则。wait 收集结果时再次执行 validation.check；发生漂移时清除输出并改为 failed。Guard 仅接纳 completed 且有输出的结果，finally 调用 shutdown；等待取消后同样进入清理。动态禁用工具在每次执行入口重新检查。\n逐项结构化判定 Goal，报告全部已知缺口，并完整交代历史缺口。 (pi/agents/evaluator.md:12；pi/lib/guard-goal.ts:111；pi/lib/subagent-evaluator.ts:51): 提示要求检查全部标准和全部已知缺口。宿主校验标准数量及 C1…Cn 顺序、身份字段、状态与 verdict 一致性、双向 gap 引用、连续新编号，以及每个历史 gap 必须保留或进入 resolved。final 阶段拒绝 pending。反例检查：省略旧缺口、遗漏标准、重复缺口或自相矛盾的 achieved 都会抛错；引用文件必须完整读取，不能仅靠文件名称声称已核验。\n评估应反馈修复、持久化历史，并在失败或重启后保留明确的恢复路径。 (pi/lib/embedded-guard.ts:166；pi/lib/embedded-guard.ts:205；pi/lib/embedded-guard.ts:227；pi/lib/embedded-guard.ts:285；pi/lib/embedded-guard.ts:336；pi/lib/embedded-guard.ts:422；bin/tasks/lifecycle.js:132): 评估逐次保存请求、报告、观察记录及运行身份，检查点保存摘要和摘要校验值，inspect 可按序号读取历史。后续请求携带开放缺口，修复提示包含全部当前缺口。完成任务需要修复时，goalRepair 保留已完成节点及交付物，清除旧验收结果并原子恢复 in_progress。最终 Goal 完成再次校验报告及观察文件。无效报告或提供方错误进入 blocked；显式 resume 清除评估基线。已接收但中断的执行恢复为 unknown，需核对原任务和 attempt 后显式协调及恢复。\n提供离线 E2E 以及独立写入者锁边界回归证据。 (tests/guard-controller.test.mjs:313；tests/guard-controller.test.mjs:336；tests/guard-controller.test.mjs:560；evals/faux-registry.mjs:4；.csl-agent-kit/tasks/tasks/guard-evaluator/evidence/locked.txt:14): 直接检查了测试实现：锁回归在 blocked 检查点写入入口启动独立 Node 进程，断言其 progress 写入收到 Task store is busy，并断言接纳结束后写入成功；另一个用例在评估等待期间推进同版本进度并检查旧评估未接纳。离线 E2E 通过 faux registry 驱动真实 evaluator/受限 Session 路径，覆盖未读取证据被拒、多个缺口、跨重启修复、缺口关闭及三次历史报告。当前 locked.txt 记录 11/11 通过；这是作者提供的执行记录，本轮未执行测试。",
+  "authorEvidence": "完整读取了五份指定日志。按用户说明，仅 locked.txt 作为当前版本测试记录，其记录 11 项测试全部通过；e2e.txt、goal.txt、progress.txt、recheck.txt 仅作为先前版本证据，不用于证明当前版本通过。本轮自行完成的是源码、依赖和相关 Git diff 的只读检查，没有运行测试。",
+  "limits": "本轮为一次只读复审，完整读取了 review.files 全部文件及其续页，并直接读取指定依赖、任务锁实现、任务生命周期和离线 registry。范围为 guard-evaluator 与 TR-1，不评审并行 Loop 改动。快照身份使用提供的 snapshot:guard-evaluator:1230d490fe299a0e640c845a96f129f86a7da8e795734a908878b514e71350ed；已读取 reviewScope 的文件哈希和附加观察验证逻辑，最终身份核验依赖宿主执行。未读取自动变更的任务元数据，未运行测试，未验证真实外部模型服务或故障注入下的文件系统耐久性。没有已证实的阻断缺陷。"
+}

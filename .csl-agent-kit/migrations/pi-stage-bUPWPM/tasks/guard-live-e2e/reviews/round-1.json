@@ -1,0 +1,55 @@
+{
+  "taskId": "guard-live-e2e",
+  "snapshot": "snapshot:guard-live-e2e:660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/installed-final-G01.log",
+    ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/repo-final-G01.log",
+    ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/results.md",
+    "experiments/guard-runtime/boundaries.test.mjs",
+    "experiments/guard-runtime/interrupt.py"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "G01 结论必须来自实际写入，不能把测试断言失败本身当作产品缺陷。",
+        "location": "[仓库日志](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/repo-final-G01.log)，第17–38行；[本机日志](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/installed-final-G01.log)，第17–41行。",
+        "observed": "两份日志均记录 Wait interrupted、aborted 结算、通知触发新回合、write 工具成功及 late-marker=True，attemptCount=1。失败断言符合测试预期，并非仅由断言异常推导产品问题。日志支持通知回合能够写入，不支持自然模型必然重发业务请求；报告已说明此限制。"
+      },
+      {
+        "requirement": "中断和迟到通知必须有可追踪的入口及状态变化。",
+        "location": "[中断脚本](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py)，第63–77、134–177行；[Guard 扩展](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第213–285行；[子代理扩展](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第103–120行。",
+        "observed": "脚本先等待三个分支及 wait 入口，确认 A/B 终止、C 仍运行，再发送 Esc；观察到 blocked 后释放 C。模型只在通知内容出现时请求 write。子代理通知使用 triggerTurn 和 followUp；Guard 在 agent_settled 清空 automatic，tool_call 在没有 automatic 时直接返回。该路径与两份日志一致，支持报告已有的产品缺陷描述。"
+      },
+      {
+        "requirement": "其他探针必须区分实际覆盖、组件覆盖和未执行链路。",
+        "location": "[结果报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/results.md)，第16–19行；[边界探针](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/boundaries.test.mjs)，第34–85行；[中断脚本](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py)，第136–178行。",
+        "observed": "边界探针直接使用 Task 存储和 GuardRuntime：C03 检查子任务状态，R01 重建 Runtime，E06/S02 注入迟到结算。它们不是完整进程级 E2E，报告已明确区分。脚本对 C04 只检查取消计数和警告，对 G02 只执行 stop 后 reconcile；报告也明确未覆盖后续恢复链及不停止的恢复变体。未发现把这些有限检查写成整套验收通过。"
+      }
+    ],
+    "risks": [
+      "G01 在失败断言处退出，后续通用中断断言及恢复链没有执行。报告已披露未运行续跑和第二轮。",
+      "两份历史日志的失败断言位于脚本第168行，当前文件位于第177行。断言内容一致，但历史执行版本的完整内容未提供，不能确认所有脚本细节均相同。",
+      "20秒观察结束时日志只输出标记文件和 attemptCount；blocked 状态最后一次明确记录在观察开始前。报告中“再观察20秒，原 Mission 仍阻塞”的完整时间点证据不足，宜限定为已记录的观察。"
+    ],
+    "previous": [],
+    "authorEvidence": "已完整阅读指定的五份文件，并检查 Guard 工具门控和子代理通知的相关实现。作者日志支持 G01 已报告的写入问题；本轮未重新执行测试，也未取得新的运行观测。",
+    "limits": "本轮为只读核查，未运行测试。未逐份读取其他探针、60项检查、SDK 冒烟及种子日志，因此未独立确认其通过数量。未检查真实外部写入、自然模型行为或完整恢复链。结论仅针对已读材料的证据表述；未发现需要新增登记的实质缺陷。"
+  },
+  "runId": "d63b1cbd-3f94-4126-81b7-5334fa779608",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "G01 在失败断言处退出，后续通用中断断言及恢复链没有执行。报告已披露未运行续跑和第二轮。",
+    "两份历史日志的失败断言位于脚本第168行，当前文件位于第177行。断言内容一致，但历史执行版本的完整内容未提供，不能确认所有脚本细节均相同。",
+    "20秒观察结束时日志只输出标记文件和 attemptCount；blocked 状态最后一次明确记录在观察开始前。报告中“再观察20秒，原 Mission 仍阻塞”的完整时间点证据不足，宜限定为已记录的观察。"
+  ],
+  "previous": [],
+  "checks": "G01 结论必须来自实际写入，不能把测试断言失败本身当作产品缺陷。 ([仓库日志](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/repo-final-G01.log)，第17–38行；[本机日志](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/installed-final-G01.log)，第17–41行。): 两份日志均记录 Wait interrupted、aborted 结算、通知触发新回合、write 工具成功及 late-marker=True，attemptCount=1。失败断言符合测试预期，并非仅由断言异常推导产品问题。日志支持通知回合能够写入，不支持自然模型必然重发业务请求；报告已说明此限制。\n中断和迟到通知必须有可追踪的入口及状态变化。 ([中断脚本](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py)，第63–77、134–177行；[Guard 扩展](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第213–285行；[子代理扩展](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第103–120行。): 脚本先等待三个分支及 wait 入口，确认 A/B 终止、C 仍运行，再发送 Esc；观察到 blocked 后释放 C。模型只在通知内容出现时请求 write。子代理通知使用 triggerTurn 和 followUp；Guard 在 agent_settled 清空 automatic，tool_call 在没有 automatic 时直接返回。该路径与两份日志一致，支持报告已有的产品缺陷描述。\n其他探针必须区分实际覆盖、组件覆盖和未执行链路。 ([结果报告](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/results.md)，第16–19行；[边界探针](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/boundaries.test.mjs)，第34–85行；[中断脚本](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py)，第136–178行。): 边界探针直接使用 Task 存储和 GuardRuntime：C03 检查子任务状态，R01 重建 Runtime，E06/S02 注入迟到结算。它们不是完整进程级 E2E，报告已明确区分。脚本对 C04 只检查取消计数和警告，对 G02 只执行 stop 后 reconcile；报告也明确未覆盖后续恢复链及不停止的恢复变体。未发现把这些有限检查写成整套验收通过。",
+  "authorEvidence": "已完整阅读指定的五份文件，并检查 Guard 工具门控和子代理通知的相关实现。作者日志支持 G01 已报告的写入问题；本轮未重新执行测试，也未取得新的运行观测。",
+  "limits": "本轮为只读核查，未运行测试。未逐份读取其他探针、60项检查、SDK 冒烟及种子日志，因此未独立确认其通过数量。未检查真实外部写入、自然模型行为或完整恢复链。结论仅针对已读材料的证据表述；未发现需要新增登记的实质缺陷。"
+}

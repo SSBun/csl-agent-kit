@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-ste100-rules-markdown",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 STE100 规则 Markdown 为章节正文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Markdown 仅保留全部规则章节及规则内容，移除来源和分页等无关元数据"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-ste100-rules-markdown.md",
+    "sha256": "627a27d6128435db447332a86cc86d40a46f6daa24dbf9fee263060eeb2d9252",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 17:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 清理封面及173行元数据，Markdown从Section1开始；9节53条规则、所有保留正文行及编号顺序不变，代码围栏和必要图片引用有效。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 落盘内容与预期一致，153361字节，元数据无残留；首节和正文读取正确，说明更新当前格式；未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

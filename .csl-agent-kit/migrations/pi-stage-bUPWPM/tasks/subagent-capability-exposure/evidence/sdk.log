@@ -1,0 +1,66 @@
+1.4.0
+37e54b552d3cb352ebd402c8545805e7afe33b111d4808888750fa1b691d77f0  pi/lib/subagent-delegation.ts
+deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14  pi/lib/subagent-exposure.ts
+f741f656bc48ab5d5e111c11cb59367555b6d6aaf3ac3911063d375bacf01545  pi/lib/subagent-registry.ts
+b7cfa2c84391ec19b0605e73b6ef5e1408a9d2e06a635e3938c53c2a336e2be7  pi/lib/subagent-runtime.ts
+2f62cea11d59427cb7ce65ab17c2e1fd4b7473ade6a812e28aca00885d05ee78  pi/lib/settings-overlay.ts
+284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6  pi/extensions/csl-subagent.ts
+settings navigation, plugin allow/deny, Worker isolation, Reviewer required read OK
+(node:33055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+delegation { calls: 5, approvals: 2 } memory project recall, sources, edge rename, stale revision, scope, session isolation and opt-out passed worker { closed: 3, hostReads: 1 }
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+candidate isolation + drift OK
+missing read, malformed, registration, snapshot drift OK
+host tools [ 'mcp__demo__echo', 'probe' ]
+completed [ 'probe', 'mcp__demo__echo' ] 1
+start
+initialize
+tools/list
+tools/call
+stop
+ [ 'probe', 'mcp__demo__echo', 'shutdown' ]
+1.10.0
+37e54b552d3cb352ebd402c8545805e7afe33b111d4808888750fa1b691d77f0  pi/lib/subagent-delegation.ts
+deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14  pi/lib/subagent-exposure.ts
+f741f656bc48ab5d5e111c11cb59367555b6d6aaf3ac3911063d375bacf01545  pi/lib/subagent-registry.ts
+b7cfa2c84391ec19b0605e73b6ef5e1408a9d2e06a635e3938c53c2a336e2be7  pi/lib/subagent-runtime.ts
+2f62cea11d59427cb7ce65ab17c2e1fd4b7473ade6a812e28aca00885d05ee78  pi/lib/settings-overlay.ts
+284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6  pi/extensions/csl-subagent.ts
+settings navigation, plugin allow/deny, Worker isolation, Reviewer required read OK
+(node:34810) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+delegation { calls: 5, approvals: 2 } memory project recall, sources, edge rename, stale revision, scope, session isolation and opt-out passed worker { closed: 3, hostReads: 1 }
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+candidate isolation + drift OK
+missing read, malformed, registration, snapshot drift OK
+host tools [ 'mcp__demo__echo', 'probe' ]
+completed [ 'probe', 'mcp__demo__echo' ] 1
+start
+initialize
+tools/list
+tools/call
+stop
+ [ 'probe', 'mcp__demo__echo', 'shutdown' ]

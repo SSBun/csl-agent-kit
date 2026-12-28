@@ -1,0 +1,16 @@
+{"id":"reviewer-multipass","version":1,"type":"task.created","at":"2026-12-16T09:12:25.719Z","change":{"status":"pending","planRevision":1}}
+{"id":"reviewer-multipass","version":2,"type":"task.start","at":"2026-12-16T09:12:25.805Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-multipass","version":3,"type":"task.node","at":"2026-12-16T09:12:25.982Z","change":{"status":"in_progress","planRevision":1,"nodeId":"design","nodeStatus":"in_progress"}}
+{"id":"reviewer-multipass","version":4,"type":"task.node","at":"2026-12-16T09:14:17.286Z","change":{"status":"in_progress","planRevision":1,"nodeId":"design","nodeStatus":"completed"}}
+{"id":"reviewer-multipass","version":5,"type":"task.node","at":"2026-12-16T09:14:17.742Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"reviewer-multipass","version":6,"type":"task.node","at":"2026-12-16T09:23:06.821Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"reviewer-multipass","version":7,"type":"task.node","at":"2026-12-16T09:23:07.222Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"in_progress"}}
+{"id":"reviewer-multipass","version":8,"type":"task.node","at":"2026-12-16T09:24:40.986Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"completed"}}
+{"id":"reviewer-multipass","version":9,"type":"task.describe","at":"2026-12-16T09:24:41.428Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-multipass","version":10,"type":"task.result","at":"2026-12-16T09:24:41.894Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"reviewer-multipass","version":11,"type":"task.note","at":"2026-12-16T09:24:42.339Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-multipass","version":12,"type":"task.assess","at":"2026-12-16T09:24:42.780Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-multipass","version":13,"type":"task.feedback","at":"2026-12-16T09:26:00.241Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-multipass","version":14,"type":"task.report","at":"2026-12-16T09:26:13.212Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-multipass","version":15,"type":"task.verify","at":"2026-12-16T09:26:14.070Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-multipass","version":16,"type":"task.complete","at":"2026-12-16T09:26:14.956Z","change":{"status":"completed","planRevision":1}}

@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-035",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "压缩 Tips 候选上下文",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "先补回归断言，要求候选 hook 与 Pi 上下文保留服从语义但删除冗余说明。"
+    },
+    {
+      "id": "s2",
+      "description": "将候选 tips 头部压缩为最少的确认、适用与优先级信息。"
+    },
+    {
+      "id": "s3",
+      "description": "运行聚焦与全量检查、规则审计及打包检查，再继续 v3.0.0 发布。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-035.md",
+    "sha256": "9c3780980fcbf699ce5c197d2a3a0e89f7a1bbe13068b9f71d3bbfc54728c7c4",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 先补回归断言，要求候选 hook 与 Pi 上下文保留服从语义但删除冗余说明。\n- [x] 将候选 tips 头部压缩为最少的确认、适用与优先级信息。\n- [x] 运行聚焦与全量检查、规则审计及打包检查，再继续 v3.0.0 发布。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

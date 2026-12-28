@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-hybrid-search",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现 FTS5 与向量混合检索及重排",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实现可选本地向量索引、FTS5 混合检索与重排，保持范围隔离、SQLite 权威和故障降级，分组评估并追加第 8 轮报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-hybrid-search.md",
+    "sha256": "98fa24ead4baae32f272bab09781cd4099c158817c3f8c134de2d282038caa89",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 02:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "按范围建立派生库，接入真实本地 Qwen3 推理、融合和重排，原检索保持默认。固定四路评分与新样本，开发组调阈值后一次运行新组，检查失败与权限边界。",
+    "result": "- T1: Qwen3 本地嵌入和重排真实运行，50 题四路对照及千条规模测量，项目范围、修订与故障降级见第 8 轮和日志 002。\n- Review gate: Skipped — [no-subagent] 当前 Pi 只有审查配置，无独立子代理或审查调度，MCP 搜索无结果。仅自动 R2，没有显式审查义务。",
+    "verification": "- Passed: 快照、三次离线复算、真实模型边界、技能质量、专题及 122 个链接通过。自评保持。未运行全仓测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,20 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-06acbabj G02 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264580.406 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264580.441 call_2 created tool {"missionId":"36bb7c2d0b11374905ac","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264580.671 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264580.966 call_4 registered tool {"schema":"task/v3","id":"mission-36bb7c2d0b11374905ac-1","title":"Concurrent #1","version":2,"updatedAt"
+1264580.991 committed before response
+1264581.027 ESC running
+evision\":1,\"executions\":[],\"dispatch\":{\"sessionId\":\"1bcfff98295f93521914\",\"missionId\":\"36bb7c2d0b11374905ac\",\"runId\":1},\"atomicReason\":\"One local operation\",\"steps\":[],\"startedAt\":\"2026-12-28T07:52:08.640Z\",\"nodes\":[],\"edges\":[],\"ready\":[],\"progress\":{\"total\":0,\"completed\":0},\"stale\":[]}"}]]
+["tool_execution_start","bash",null,null,null]
+["tool_execution_end","bash",null,true,[{"type":"text","text":"Command aborted"}]]
+["agent_settled",null,true,null,null]
+
+Traceback (most recent call last):
+  File "/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py", line 118, in <module>
+    pump(lambda:events().count('session_start')==2);delay(1)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py", line 92, in pump
+    if time.monotonic()>end:raise TimeoutError(phase)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: recover

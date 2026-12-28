@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-005",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交当前全部本地改动",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "暂存全部本地改动并核对文件范围。"
+    },
+    {
+      "id": "s2",
+      "description": "对 staged snapshot 运行仓库检查与独立 adversarial review。"
+    },
+    {
+      "id": "s3",
+      "description": "Reviewer 批准后创建 commit，并确认工作区状态。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-005.md",
+    "sha256": "4da92dac2d4fa822853133e7b6b6ef3a43d692ae7f5cab10b3e932669c40043f",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 暂存全部本地改动并核对文件范围。\n- [x] 对 staged snapshot 运行仓库检查与独立 adversarial review。\n- [x] Reviewer 批准后创建 commit，并确认工作区状态。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

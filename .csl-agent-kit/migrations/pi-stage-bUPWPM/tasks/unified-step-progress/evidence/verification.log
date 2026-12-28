@@ -1,0 +1,188 @@
+PASS CLI, writer, Pi plan/history, recovery fences, all modes, sequence 82
+(node:23213) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: short cross-process contention waits without replaying the action
+ok 1 - short cross-process contention waits without replaying the action
+  ---
+  duration_ms: 416.258583
+  type: 'test'
+  ...
+# Subtest: eight concurrent clients publish and list distinct tasks without losing records
+ok 2 - eight concurrent clients publish and list distinct tasks without losing records
+  ---
+  duration_ms: 3661.445708
+  type: 'test'
+  ...
+# Subtest: import project Markdown without moving native tasks or requiring topics
+ok 3 - import project Markdown without moving native tasks or requiring topics
+  ---
+  duration_ms: 265.125292
+  type: 'test'
+  ...
+# Subtest: complete records bind criterion observations to the current deliverables
+ok 4 - complete records bind criterion observations to the current deliverables
+  ---
+  duration_ms: 288.77625
+  type: 'test'
+  ...
+# Subtest: steps promote to a graph without copying children or agent histories
+ok 5 - steps promote to a graph without copying children or agent histories
+  ---
+  duration_ms: 605.461291
+  type: 'test'
+  ...
+# Subtest: invalid or incomplete event lines block changes before publishing a journal
+ok 6 - invalid or incomplete event lines block changes before publishing a journal
+  ---
+  duration_ms: 177.035125
+  type: 'test'
+  ...
+# Subtest: recovery finishes a published transaction without duplicate events
+ok 7 - recovery finishes a published transaction without duplicate events
+  ---
+  duration_ms: 137.569333
+  type: 'test'
+  ...
+# Subtest: completed child can change proposal ownership without invalidating its accepted result
+ok 8 - completed child can change proposal ownership without invalidating its accepted result
+  ---
+  duration_ms: 678.285708
+  type: 'test'
+  ...
+# Subtest: progress commit recovers once and plan revision keeps old progress out of the live step
+ok 9 - progress commit recovers once and plan revision keeps old progress out of the live step
+  ---
+  duration_ms: 1206.537125
+  type: 'test'
+  ...
+# Subtest: init is idempotent and Markdown is ignored without weakening lock checks
+ok 10 - init is idempotent and Markdown is ignored without weakening lock checks
+  ---
+  duration_ms: 54.501375
+  type: 'test'
+  ...
+# Subtest: pause restores only interrupted work to ready
+ok 11 - pause restores only interrupted work to ready
+  ---
+  duration_ms: 486.308208
+  type: 'test'
+  ...
+# Subtest: block restores only interrupted work to ready
+ok 12 - block restores only interrupted work to ready
+  ---
+  duration_ms: 584.298375
+  type: 'test'
+  ...
+# Subtest: review lock invalidates exemption and survives reset
+ok 13 - review lock invalidates exemption and survives reset
+  ---
+  duration_ms: 475.437875
+  type: 'test'
+  ...
+# Subtest: parallel branches must join before acceptance and review snapshots expire
+ok 14 - parallel branches must join before acceptance and review snapshots expire
+  ---
+  duration_ms: 831.846833
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9905.9165
+TAP version 13
+# (node:24728) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-task-session.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: task presentation has no execution hooks and session imports no display modules
+ok 1 - task presentation has no execution hooks and session imports no display modules
+  ---
+  duration_ms: 0.74375
+  type: 'test'
+  ...
+# Subtest: session semantics survive optional and faulty presentation
+ok 2 - session semantics survive optional and faulty presentation
+  ---
+  duration_ms: 1932.295
+  type: 'test'
+  ...
+# Subtest: focus reads structured records, restores the same identity and ignores legacy indexes
+ok 3 - focus reads structured records, restores the same identity and ignores legacy indexes
+  ---
+  duration_ms: 244.458375
+  type: 'test'
+  ...
+# Subtest: a damaged record does not escape refresh and the panel recovers after repair
+ok 4 - a damaged record does not escape refresh and the panel recovers after repair
+  ---
+  duration_ms: 144.751375
+  type: 'test'
+  ...
+# Subtest: active proposal comes first, numbers remain stable and rendering is bounded
+ok 5 - active proposal comes first, numbers remain stable and rendering is bounded
+  ---
+  duration_ms: 622.897334
+  type: 'test'
+  ...
+# Subtest: navigation stays compact, does not expose recovery details or follow legacy symlinks
+ok 6 - navigation stays compact, does not expose recovery details or follow legacy symlinks
+  ---
+  duration_ms: 581.990792
+  type: 'test'
+  ...
+# Subtest: proposal-only workspaces render without requiring tasks or hyperlinks
+ok 7 - proposal-only workspaces render without requiring tasks or hyperlinks
+  ---
+  duration_ms: 110.14875
+  type: 'test'
+  ...
+# Subtest: timer refreshes session data and clears on restart and shutdown
+ok 8 - timer refreshes session data and clears on restart and shutdown
+  ---
+  duration_ms: 212.713
+  type: 'test'
+  ...
+# Subtest: RPC sections are serializable and headless sessions stay inert
+ok 9 - RPC sections are serializable and headless sessions stay inert
+  ---
+  duration_ms: 192.981625
+  type: 'test'
+  ...
+# Subtest: plain session labels have bounded click targets and no link escapes
+ok 10 - plain session labels have bounded click targets and no link escapes
+  ---
+  duration_ms: 96.423375
+  type: 'test'
+  ...
+# Subtest: completed task retains focus until changed or cleared and lookup never changes focus
+ok 11 - completed task retains focus until changed or cleared and lookup never changes focus
+  ---
+  duration_ms: 711.785416
+  type: 'test'
+  ...
+# Subtest: branch changes rebuild numbering and ignore stale or cleared focus
+ok 12 - branch changes rebuild numbering and ignore stale or cleared focus
+  ---
+  duration_ms: 378.181708
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5604.149292
+[32;1mPASS[0m task — /Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task
+Summary: 1 passed, 0 warning, 0 failed.
+snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16 true

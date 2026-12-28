@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-selection-comparison",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "对照四种记忆选择方案的任务效果与成本",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "相同任务、记忆和主模型下实测 A/B/C/D，比较成功率、约束召回、干扰、Token 与端到端延迟，在决策前披露数据和局限，不切换生产策略。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-selection-comparison.md",
+    "sha256": "ad4ce3bcbc810ea27608774f622f996e44c745c6dea74fa9ccd5e82f66b3a8ce",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 13:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "固定题库、评分与模型，按题轮换四种方案，保留所有样本并离线复算。",
+    "result": "- T1: 日志 001，80 会话，四组质量、约束和成本均已复算，专题报告已追加。\n- Review gate: Skipped — [no-subagent] 当前 Pi 仅审查配置，无独立调度工具，MCP 搜索无匹配。仅自动 R2，无显式审查要求。",
+    "verification": "- Passed: 快照、主评分、配对与用量复算通过，自评不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

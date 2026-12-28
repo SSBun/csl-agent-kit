@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-status-text",
   "title": "会话列表状态图标与文字显示开关",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入设置与状态图标"
+      "description": "接入设置与状态图标",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对默认值与切换"
+      "description": "核对默认值与切换",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T03:43:15.270Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "用户级状态文字开关默认关闭。未运行单元测试或真实 Pi。",
   "review": {
-    "grade": "R1",
     "reason": "仅显示偏好和图标，使用原有配置读改写保留其他字段，不影响任务状态和权限，开关可重置。明确的默认值和交互用隔离配置模拟完成，类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -92,5 +97,13 @@
     "evidence": "最终设置界面和面板联动、重载通过，使用本地 TypeScript 5.9.3 检查。",
     "at": "2026-12-17T03:46:12.357Z"
   },
-  "completedAt": "2026-12-17T03:46:12.623Z"
+  "completedAt": "2026-12-17T03:46:12.623Z",
+  "notes": [
+    {
+      "at": "2026-12-17T03:46:12.357Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

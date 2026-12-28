@@ -3,12 +3,13 @@ import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
 export const AGENT_PANEL_EVENT = "csl:panel:agents";
 export type AgentActivity = {
+	reviewActivity?: ReturnType<import("./review-activity.ts").ReviewActivity["view"]>;
 	id: string; role: string; tokens: number; queued?: boolean; taskId?: string; status?: string;
 	title?: string; turns: number; limit?: number; tool?: string;
 	created: number; started?: number; finished?: number;
 };
 export type AgentPanel = { session: string; agents: AgentActivity[]; handled: boolean; open?: (id?: string) => void };
-export type PlanStep = { nodeId?: string; title: string; childId?: string; state?: "done" | "active" | "pending" | "blocked"; quantity?: string; interim?: { summary: string; at: string } };
+export type PlanStep = { review?: "waiting" | "assessed" | "feedback" | "changes"; nodeId?: string; title: string; childId?: string; state?: "done" | "active" | "pending" | "blocked"; quantity?: string; interim?: { summary: string; at: string } };
 export type TaskSummary = { id: string; status?: string; title: string; topic?: string; topicKey?: string; progress: string; complete: boolean; plan?: PlanStep[] };
 
 const clean = (text: string) => text.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");

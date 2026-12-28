@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "integrate-persistent-topics",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "规划长期 Topic 与现有任务工作流集成",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "工作流支持有明确维护边界和当前有效规格的长期 Topic，可关联实现、改进、Bug 修复和审查任务，不局限于多平台交付。"
+    },
+    {
+      "id": "t2",
+      "description": "Task 可选关联 Topic 并可恢复共享上下文与相关任务引用；独立任务继续正常使用，Topic 归属不替代 Queue 执行关系。"
+    },
+    {
+      "id": "t3",
+      "description": "Topic 规格变化有明确的影响核对与任务证据更新路径；任务完成不自动关闭 Topic，新任务与原任务重开的边界清晰。"
+    },
+    {
+      "id": "t4",
+      "description": "Topic 的创建、继续维护、任务关联及跨仓库使用接入现有启动、对齐、执行和验证流程，保留授权、审查和历史记录边界。"
+    }
+  ],
+  "scope": "将 Topic 作为有边界的长期维护主题集成进现有工作流：保存当前有效规格、共同约束与决策，并持续关联实现、改进、Bug 修复和审查任务。支持同仓及显式配置的跨仓使用，不以多平台为前提。\n用户已在确认目录与 Topic 索引后明确授权实施本计划。实现共享 core/CLI、Topic Skill、流程与分发接入；不创建真实业务 Topic、不修改旧任务或已保存讨论。排除后台同步服务、自动跨仓扫描、自动并行调度、Topic 层级树、批量历史迁移，以及把所有独立任务强制纳入 Topic。用户随后明确授权运行相关单元测试；除语法、质量、结构检查和临时 CLI 演示外，执行 Topic、共享 core 与 Task 工作流的聚焦测试。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/integrate-persistent-topics.md",
+    "sha256": "09da2cba029315a3965503dbf8d517d03e832ea55170d51ebe7cf7150d2d4543",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-10-12 18:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/integrate-persistent-topics/reviews/round-01.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/integrate-persistent-topics/reviews/round-02.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/integrate-persistent-topics/reviews/round-03.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. **建立 Topic 存储与可恢复规格。** 完成版本化 Topic schema、索引、Draft/Active/Archived 状态和只读查询；规范正文与成员索引分离，保留不可变规格 revision。验收点：索引可重建、重复 ID/非法 schema/路径越界拒绝，成员变化不改变规格摘要。\n2. **建立可选任务归属和双向一致性。** 增加 Task Topic 区块解析、关联/解除/变更归属、显式跨仓 resolver 与受限 repair；执行写前版本核对。验收点：同名跨仓任务可区分，旧任务不变，半完成关联可检测和幂等恢复，未授权外部写入不会发生。\n3. **接入版本与证据门禁。** 将 freshness 纳入 resume 的恢复信息及 review/verify/complete 写入关卡，处理不可访问、归档、版本变化、规范性依赖变化；保留 Required 不可降级和旧任务历史完成语义。验收点：仅外部 Topic 改变而 Task 正文未变也能阻止旧证据完成，成员追加不误判过期。\n4. **接入自然语言和现有流程。** 新增 topic Skill，更新 task-plan/task/task-queue/task-review、对齐协议和稳定注入路由；明确创建 Topic 的 owning Task、继续 Topic 的非自动执行、Bug 与规格变化、一次审查与自动修复的区别。验收点：同一能力多轮实现—Bug—审查—增强任务都能恢复共同约定，独立任务不增加 Topic 门槛。\n5. **同步分发与可见文档。** 更新显式 manifest、发现与安装覆盖、README，并按确认后的稳定事实维护相关 Context Packs；Core 结构变化需要按 Context 自身确认门。展示 Topic 与 Task 文件样例及独立任务反例。验收点：支持的宿主能发现入口，所有运行契约自包含，task_focus 仍绑定任务。\n6. **完成端到端验证及独立审查。** 在获得测试授权后执行下面的矩阵，逐包运行 skill-quality，执行 schema/语法/一致性检查。此变更涉及跨仓写入、共享格式和证据门禁，实施结果按 R2 进入 fresh task-review；记录每轮证据、修复并重审，最终完成前重新核对实际快照。实际测试与审查结果以当前 Result 和 Review Reports 为准，不预先声明用例通过。\n步骤有顺序依赖，但这不是自动 Queue 执行授权；实施时可在同一任务内推进，是否拆独立任务取决于实际可独立验收边界。",
+    "result": "- T1: Topic core、Skill 与目录/索引已实现；临时 CLI 演示完成关联任务后 Topic 仍 Active，后续 Bug 任务继续关联。证据：../artifacts/integrate-persistent-topics/evidence/cli-lifecycle.log。\n- T2: TR-1/4 的关联失败恢复已包含持久 pending、旧/新 backlink 和确切 Task 索引：从 In Review 注入写入与回滚失败，修复前复现索引错误，修复后回归通过（tr4-before-fix.log、tr4-after-fix.log）。Topic+core 当前60/60通过，包含并发和跨仓身份。证据：../artifacts/integrate-persistent-topics/evidence/unit-tests-05.log。\n- T3: TR-2/3 保持已修复：过期时允许Failed/取消，规格完整候选先解析再提交，版本/历史/归档维护和故障回归当前60/60通过。证据：../artifacts/integrate-persistent-topics/evidence/unit-tests-05.log；当前快照scope-03.json。\n- T4: 当前聚焦单元测试60/60通过；加Task工作流共83项82通过，唯一task-maintenance旧文案断言在实施前基线同样失败，非本次引入且未改无关内容（unit-tests-06.log、pre-existing-maintenance-failure.log）。7包质量无失败，仅context-budget警告；语法/Context/diff检查通过（checks-03.log）。未执行新会话行为回放，不声称已验证。\n- Review gate: Passed — 第03轮 fresh 独立 Reviewer（446d9392-5839-4289-98ab-ca5632d72a3d）确认TR-1/2/3/4全部解决且无新增阻断；报告reviews/round-03.md已保存索引，主Agent复算19文件SHA与scope-03一致，解除快照条件性缺口。",
+    "verification": "- Passed: 终态审查后重新运行Topic+共享core单测60/60通过（unit-tests-final.log），19文件SHA仍与scope-03完全一致，三轮报告有效，Context/diff检查通过。全部选定测试82/83的唯一旧maintenance断言已基线复现且非本次回归；7包质量仅context-budget警告；未执行新会话/全宿主安装回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

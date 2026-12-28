@@ -1,0 +1,175 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-reliability",
+  "title": "完成子代理可靠性与调度优化",
+  "version": 19,
+  "updatedAt": "2026-12-20T02:41:45.847Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:27:20.596Z",
+  "scope": "Runtime、主代理工具、面板及相关验证，保持授权和 Guard 边界",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "运行健康、恢复、分组等待、收尾核查、面板指标及故障验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "健康检测、通信恢复和指标"
+    },
+    {
+      "id": "ui",
+      "description": "等待、收尾核查和面板"
+    },
+    {
+      "id": "verify",
+      "description": "验证故障和并发路径"
+    }
+  ],
+  "startedAt": "2026-12-20T02:27:29.382Z",
+  "states": {
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:27:41.288Z",
+      "result": "健康时钟、恢复记录和 P95 指标已接入。修正基线的压缩与工具声明后，原 39 项通过。",
+      "finishedAt": "2026-12-20T02:31:25.699Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:31:25.852Z",
+      "result": "已接入 any/all、核查与确认、收尾流程、面板和预算。task Skill 检查通过。",
+      "finishedAt": "2026-12-20T02:35:41.011Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-20T02:35:41.169Z",
+      "result": "五个 Pi 子代理测试文件 44/44 通过，包括 320 次突发调度、超时、重启、阻塞、分组等待和通知失败。类型与 Skill 检查通过。",
+      "finishedAt": "2026-12-20T02:36:32.378Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 在 Candidate 中保留 taskId，合并继承来源，修订保留原任务。新用例验证原稿拒绝、合并稿修订、重启及跨任务隔离。五个文件 45 项通过，类型检查通过。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T02:38:32.135Z",
+      "kind": "review",
+      "text": "TR-1 确认。合并产生的合成 runId 没有对应运行记录，筛选时丢失任务归属。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T02:41:32.044Z",
+      "kind": "review",
+      "text": "复核 TR-1，合并、修订、重启后草稿归属可查。独立复审无阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "43685474-5e90-4c14-9e20-9a7ca9b477da",
+      "snapshot": "snapshot:subagent-reliability:2692f9b1e265bcd50c4c6d5f46d2ae9151d352410ab7c382476e44ffd0402929",
+      "outcome": "findings",
+      "archiveHash": "419a394810913ba7b406be550754ef48d63484d5f3a0bdc01ec6cf38f1fe81f1"
+    },
+    {
+      "runId": "7a52e342-917b-4db2-b1bd-d0be172a6af7",
+      "snapshot": "snapshot:subagent-reliability:3af5aa9a4b02dacec46a24bcd5f1ba0cc351a2d455388bf3c448683263e9a7e9",
+      "outcome": "no blocking findings",
+      "archiveHash": "3ff0ce515d304b6a480e4aa1f9f485f3047b1e72058ce3f07df3a08647b06c90"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "核查合并稿任务归属",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/run-detail.ts",
+        "sha256": "ffc5670147a808d9b8afd3ca76a9e5261a112e9848950904173130e492d3581e",
+        "git": "7a6bfecdbdeed4f67c20e6421208e59ef2ed13944911168f79fe1282c018ae8e"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "2bad07075ca1feb0e94bf88f5c2a70ddc4be3565e22969c120b206d553a0b80c",
+        "git": "b2dfde1807456cf08268fda39bf7d5492aeb85961b5f5731b95fa0caa4e1ae2a"
+      },
+      {
+        "file": "pi/lib/subagent-compaction.ts",
+        "sha256": "6dd104844da9e50b3fee12130f123fea473ee49855e2cb28a5013268ca432448",
+        "git": "eb62ec3422b87981fce429fc0524c51ce6b6e286644bff62e00df1f47a834792"
+      },
+      {
+        "file": "pi/lib/subagent-health.ts",
+        "sha256": "5f22aaf07587270bb9d61933c27b38e95530694e94b6bb532dae2a0870284c08",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "70197f0a352e6b1762a96406fcc1ea13a90aafcef062ed1b9354cc6fc259399a",
+        "git": "8a17d37b45454d2fd1898f15c1c8385e5f8111a702044384b0d090ff8f9576e1"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "0cd249836252087cfd0b9ff4d9f8909d32ec849e0ecf2ac6979e75fb3f65021f",
+        "git": "ca943a9a51f6cd9d1314b475eaa266984a4da817e3113e7622eba72918c2d8e5"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "a07db077e6d604d460edbbd09e4c67ac58c852af1729cd5778bc249a249d4747",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3af5aa9a4b02dacec46a24bcd5f1ba0cc351a2d455388bf3c448683263e9a7e9",
+    "snapshot": "snapshot:subagent-reliability:3af5aa9a4b02dacec46a24bcd5f1ba0cc351a2d455388bf3c448683263e9a7e9",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-store.ts",
+        "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+      },
+      {
+        "file": "pi/lib/subagent-apply.ts",
+        "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+      },
+      {
+        "file": "pi/lib/subagent-merge.ts",
+        "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终复跑 45 个本地模拟及集成用例全通过，无跳过。Node TypeScript、git diff --check 和 task Skill 校验通过。未做在线模型或手工 UI 验证。",
+    "at": "2026-12-20T02:41:45.473Z"
+  },
+  "completedAt": "2026-12-20T02:41:45.847Z"
+}

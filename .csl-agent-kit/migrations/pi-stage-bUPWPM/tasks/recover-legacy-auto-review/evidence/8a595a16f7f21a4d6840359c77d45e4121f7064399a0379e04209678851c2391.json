@@ -1,0 +1,56 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "recover-legacy-auto-review",
+  "files": [
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/legacy-auto-reviews.json",
+      "sha256": "19fcf070c639bc0d6ca9c44d35bda843c14ac440b3a6f45996877c0f9309b85e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "sha256": "cef942f3634f8e0d9a9da44d1b9b0e85f9504d63194f08415e9c6e9fd9c3ae64",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "sha256": "c37332a608d760620833efd7ee2d4e13d9415c81b25b4a29f81de88a35bfa070",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "sha256": "3815eb21f3d48516938fab70a2aa62128da18a506b67f9885d540d904d5b44ce",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100755",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

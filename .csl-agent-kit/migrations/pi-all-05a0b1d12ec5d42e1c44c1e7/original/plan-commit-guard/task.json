@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "plan-commit-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "设计提交与推送内容保护机制",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据明确的禁止内容规则阻止违规内容进入 Git 提交及推送，报告可定位原因并保留用户改动"
+    },
+    {
+      "id": "t2",
+      "description": "明确 Skill、CSL Hooks、原生 Git hooks 与远端保护的职责、检查对象和覆盖限制"
+    }
+  ],
+  "scope": "当前仅讨论设计，不修改已有实现或安装 hooks。用户提出通用 commit-guard，并强调阻止禁止内容被推送到远端。禁止内容类别和安装范围尚待用户确定。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/plan-commit-guard.md",
+    "sha256": "8d600fb6dc2e34ffd348863fa837dd37c1c0c550c1e1e2a0548e2ba385ea67ea",
+    "kind": "plan",
+    "status": "pending",
+    "original": "Pending (2026-11-06 11:35)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. 确定第一版禁止内容类别，以及硬阻断与提示的边界。\n2. 确定 Skill、CSL 与 Git 原生 hooks 的职责和安装范围。\n3. 确定提交/index与推送提交历史的扫描语义、例外、失败处理和验收证据，形成可执行计划。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

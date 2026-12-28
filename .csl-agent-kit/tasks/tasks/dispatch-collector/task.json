@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "dispatch-collector",
   "title": "调度评测采集与对照报告",
   "version": 19,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现采集与统计"
+      "description": "实现采集与统计",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "离线核实报告和边界"
+      "description": "离线核实报告和边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T04:09:03.704Z",
@@ -83,6 +89,12 @@
       "kind": "review",
       "text": "复核 TR-1，配对差值包含零值，复审无阻塞。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T04:15:18.092Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -101,9 +113,8 @@
   ],
   "summary": "轨迹导入和报告按题目轮次比较耗时、Token 和交互，未执行真实采样。",
   "review": {
-    "grade": "R2",
     "reason": "复核 TR-1",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/subagent/observe.md",

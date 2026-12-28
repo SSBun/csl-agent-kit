@@ -1,4 +1,6 @@
-import { checkpointDetails, checkpointQuantity, type StepCheckpoint } from "./task-checkpoint.ts";
+import { lstatSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { progressDetails, progressQuantity, type StepProgress } from "./task-progress.ts";
 import { sectionText } from "./task-copy.ts";
 import { recordSections, type RecordFields, type Section } from "./task-detail.ts";
 import { resourceAction, type ResourceAction } from "./proposal-resource.ts";
@@ -8,22 +10,22 @@ import { store } from "./task-store.ts";
 import type { BrowseRow } from "./task-browser.ts";
 import type { PlanStep, TaskSummary } from "./workspace-preview.ts";
 
-export type Item = { proposalIds?: string[]; proposalId?: string; tags?: string[]; migrated?: boolean; id: string; title: string; status: string; historicalStatus?: string; topic?: { id: string; specHash?: string } };
-type Node = Item & { tracking?: { total?: number; unit?: string; milestones?: unknown[] }; checkpoint?: StepCheckpoint; version?: number; startedAt?: string; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
+export type Item = { proposalIds?: string[]; proposalId?: string; tags?: string[]; id: string; title: string; status: string; };
+type Node = Item & { tracking?: { mode: "none" | "count" | "milestone" | "open"; total?: number; unit?: string; milestones?: unknown[] }; progress?: StepProgress; version?: number; startedAt?: string; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
 export type Task = Item & RecordFields & {
 	original?: string; origin?: { status: string; targetStates: Record<string, string>; reports: { integrity: string }[] };
 	nodes: Node[]; edges: { from: string; to: string; kind: string }[]; graphHash?: string;
 	targets: { id: string; description: string; acceptanceCriteria?: string[] }[];
 	progress: { completed: number; total: number }; reason?: string;
-	topicCurrent?: boolean; stale: string[]; hold?: string; integration?: string;
+	atomicReason?: string; stale: string[]; hold?: string; integration?: string; completionIssue?: string;
 	planRevision: number;
 	executions: { provider: string; scope?: string; executionId: string; nodeId?: string; planRevision: number }[];
 };
-export const list = (cwd: string, kind: "task" | "proposal" | "topic", tags?: string): Item[] => store(cwd, "list", kind, tags);
-export const load = (cwd: string, key: string): Task => store(cwd, "context", "task", key);
+export const list = (cwd: string, kind: "task" | "proposal", tags?: string): Item[] => store(cwd, "list", kind, tags);
+export const load = (cwd: string, key: string, previewCompletion = false): Task => store(cwd, "context", "task", key, { previewCompletion });
 export const clean = (s: string) => s.replace(/[\x00-\x1f\x7f-\x9f]/g, " ");
-export const status = (row: Item) => (row.historicalStatus ? `${row.historicalStatus} · legacy` : row.status).replaceAll("_", " ");
-const warning = (task: Task) => task.hold || (task.topicCurrent === false ? "Topic changed" : task.stale.length ? `Stale inputs: ${task.stale.join(", ")}` : task.reason);
+export const status = (row: Item) => row.status.replaceAll("_", " ");
+const warning = (task: Task) => task.completionIssue || task.hold || (task.stale.length ? `Stale inputs: ${task.stale.join(", ")}` : task.reason);
 
 function layers(task: Task) {
 	const nodes = new Map(task.nodes.map(n => [n.id, n]));
@@ -54,10 +56,10 @@ function stepQuantity(node: Node, readChild?: ReadTask) {
 		try {
 			const child = readChild(node.taskId);
 			if (child.version !== node.version || child.status !== node.status) return;
-			return checkpointQuantity(lifecycleProgress(child), "steps");
+			return child.atomicReason ? "Atomic" : progressQuantity(child.progress, "steps");
 		} catch { return; } // Keep the parent visible during child updates.
 	}
-	if (node.checkpoint) return checkpointQuantity(node.checkpoint.progress, node.checkpoint.unit);
+	if (node.progress) return progressQuantity(node.progress, node.progress.unit);
 	const tracking = node.tracking;
 	const total = tracking?.total ?? tracking?.milestones?.length;
 	if (total && node.status !== "completed") return `—/${total} ${tracking?.unit ?? "milestones"}`;
@@ -76,16 +78,13 @@ function closingSteps(task: Task): PlanStep[] {
 	const results = task.targets.filter(target => Object.hasOwn(task.results ?? {}, target.id)).length;
 	add(t("Target evidence"), results === task.targets.length, `${results}/${task.targets.length}`);
 	const review = task.review;
-	if (task.required || review?.grade === "R2") add(t("Independent review"), review?.status === "passed", review?.grade);
-	else add(t("Assessment"), !!review, review ? t("Not required") : undefined);
-	add(t("Final verification"), task.verification?.status === "passed");
-	add(t("Complete task"), task.status === "completed");
+	if (task.required) {
+		add(t("Independent review"), !!review?.unavailable || (review?.status === "reviewed" && !task.reviewLedger?.entries.length), review?.unavailable ? t("No report") : undefined);
+		const step = steps[steps.length - 1];
+		if (step.state === "active") step.review = review?.feedback ? "feedback" : task.reviewLedger?.entries.length ? "changes"
+			: task.status === "in_review" ? "assessed" : "waiting";
+	}
 	return steps;
-}
-
-function lifecycleProgress(task: Task, closing = closingSteps(task)) {
-	return { total: task.progress.total + closing.length,
-		completed: task.progress.completed + closing.filter(step => step.state === "done").length };
 }
 
 export function summary(task: Task, topic?: Item, readChild?: ReadTask): TaskSummary {
@@ -93,12 +92,14 @@ export function summary(task: Task, topic?: Item, readChild?: ReadTask): TaskSum
 		state: node.status === "completed" ? "done" : ["in_progress", "in_review"].includes(node.status) ? "active"
 			: ["pending", "ready"].includes(node.status) ? "pending" : "blocked",
 		quantity: stepQuantity(node, readChild),
-		interim: node.checkpoint && { summary: clean(node.checkpoint.summary), at: node.checkpoint.at } }));
+		interim: node.progress?.summary ? { summary: clean(node.progress.summary), at: node.progress.at } : undefined }));
 	const closing = closingSteps(task);
 	plan.push(...closing);
-	const { total, completed } = lifecycleProgress(task, closing);
-	const count = `${completed}/${total} steps`;
-	return { id: task.id, status: task.status, title: clean(task.title), progress: `${clean(warning(task) || status(task))} · ${count}`, complete: task.status === "completed",
+	const { total, completed } = task.progress;
+	const issue = warning(task);
+	if (issue) plan.push({ title: clean(issue), state: "blocked" });
+	const count = task.atomicReason ? "Atomic" : `${completed}/${total} steps`;
+	return { id: task.id, status: task.status, title: clean(task.title), progress: `${issue ? "!" : status(task)} · ${count}`, complete: task.status === "completed",
 		topicKey: topic?.id, topic: topic && clean(topic.title), plan };
 }
 type ReadTask = (key: string, full?: boolean) => Task;
@@ -111,7 +112,7 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 		if (cwd && results && task.deliverables?.length) {
 			results.artifacts = task.deliverables.map(d => ({
 				...resourceAction(cwd, { ...d, id: d.id ?? d.kind }),
-				reference: d.path ?? d.url ?? `${d.proposalId}@${d.version}`,
+				reference: d.path ?? d.url ?? d.proposalId ?? d.id,
 			}));
 		}
 		const documents = cwd ? taskArtifacts(cwd, task.id, task.deliverables) : [];
@@ -120,16 +121,16 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 			views.splice(results ? views.indexOf(results) + 1 : views.length, 0, section);
 		}
 		const history = views.find(s => s.name === "History");
-		if (cwd && history && task.timeline?.some(e => e.type === "task.checkpoint")) {
-			history.checkpointPage = before => {
-				const { checkpoints, nextBefore }: { checkpoints: (StepCheckpoint & { nodeId: string; planRevision: number; generation: number })[]; nextBefore: number | null }
-					= store(cwd, "checkpoints", "task", key, { before, limit: 10 });
-				const body = checkpoints.map(item => {
-					const header = `## ${item.nodeId} · ${item.checkpointId} · Plan ${item.planRevision} · Generation ${item.generation}`;
-					const lines = checkpointDetails(item).map(line => clean(line).replace(/\s+/g, " ").replace(/[\\`*_\[\]<>~]/g, "\\$&"));
+		if (cwd && history && task.timeline?.some(e => e.type === "task.progress")) {
+			history.progressPage = before => {
+				const { progress, nextBefore }: { progress: (StepProgress & { nodeId: string; planRevision: number; generation: number })[]; nextBefore: number | null }
+					= store(cwd, "progress-history", "task", key, { before, limit: 10 });
+				const body = progress.map(item => {
+					const header = `## ${item.nodeId} · ${item.seq} · Plan ${item.planRevision} · Generation ${item.generation}`;
+					const lines = progressDetails(item).map(line => clean(line).replace(/\s+/g, " ").replace(/[\\`*_\[\]<>~]/g, "\\$&"));
 					return [header, ...lines.map(line => `- ${line}`)].join("\n");
 				});
-				return { body: ["# Checkpoints", ...body].join("\n\n"), nextBefore };
+				return { body: ["# Progress", ...body].join("\n\n"), nextBefore };
 			};
 		}
 		return views;
@@ -167,13 +168,44 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 	return sections;
 }
 export function taskPages(items: Item[], read: ReadTask, cwd?: string, activity?: Activity): BrowseRow[] {
-	return items.map(t => ({ key: t.id, proposalId: t.proposalId, title: clean(t.title), status: status(t), historical: !!t.historicalStatus, ...taskDetail(read, t.id, cwd, activity) }));
+	return items.map(t => ({ key: t.id, proposalId: t.proposalId, title: clean(t.title), status: status(t), ...taskDetail(read, t.id, cwd, activity) }));
 }
+
+// Read only generated document links. Never resolve a path supplied by the index.
+function legacyDocuments(cwd: string, proposal: string): ResourceAction[] {
+	const folder = '.csl-agent-kit/legacy-tasks';
+	const file = join(cwd, folder, 'PROPOSALS.md');
+	const info = lstatSync(file, { throwIfNoEntry: false });
+	if (!info) return [];
+	if (!info.isFile() || info.size > 8 * 1024 * 1024 || !lstatSync(join(cwd, folder)).isDirectory()) throw Error('Invalid document index');
+	const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+	if (lines[0] !== '<!-- pi-legacy-proposals -->') return [];
+	const docs = new Map<string, ResourceAction>();
+	let selected = false;
+	for (const line of lines) {
+		if (line.startsWith('## ')) selected = line === `## ${proposal}`;
+		if (!selected) continue;
+		const match = /^- \[([a-z0-9]+(?:-[a-z0-9]+)*)\]\(\.\/\1\.md\) · (.*)$/.exec(line);
+		if (!match) continue;
+		const [, id, title] = match;
+		const action = resourceAction(cwd, `${folder}/${id}.md`);
+		docs.set(id, { ...action, label: clean(`${title} · ${id}`) });
+	}
+	return Array.from(docs.values());
+}
+
 export function pages(cwd: string, tags?: string, activity?: Activity): BrowseRow[][] {
-	const items = list(cwd, "task");
+	let items: Item[] = [];
+	let taskError: string | undefined;
+	try { items = store(cwd, "list", "task", undefined, { membership: true }); }
+	catch (error) { taskError = String(error); }
 	const workspace = taskPages(items, (key, full) => full ? store(cwd, "record", "task", key) : load(cwd, key), cwd, activity);
-	const records = list(cwd, "proposal", tags);
-	const migrated = new Set(records.filter(p => p.migrated).map(p => p.id));
+	if (taskError) workspace.push({ key: "!tasks", title: "Tasks unavailable", status: "", detail: () => taskError! });
+	let records: Item[];
+	try { records = list(cwd, "proposal", tags); }
+	catch (error) {
+		return [workspace, [{ key: "!proposals", title: "Proposals unavailable", status: "", detail: () => String(error) }]];
+	}
 	const proposals: BrowseRow[] = records.map(p => {
 		const labels = (p.tags ?? []).map(tag => `#${tag}`).join(" ");
 		const members = items.filter(t => t.proposalId === p.id);
@@ -184,26 +216,24 @@ export function pages(cwd: string, tags?: string, activity?: Activity): BrowseRo
 			const tasks = (rows: Item[]) => rows.map(t => `${clean(t.title)} · ${status(t)} · ${t.id}`);
 			const taskGroups = [{ name: "Owned", rows: tasks(value.tasks) }, { name: "References", rows: tasks(value.related) }];
 			const resources: ResourceAction[] = value.resources.map((r: Parameters<typeof resourceAction>[1]) => resourceAction(cwd, r));
-			const metadata = [value.id, `v${value.version}`, status(value), activity || "No tasks"].join(" · ");
+			const metadata = [value.id, `v${value.version}`, status(value), value.taskError ? `Tasks unavailable · ${value.taskError}` : activity || "No tasks"].join(" · ");
+			const legacy: { name: string; resources?: ResourceAction[]; body: string }[] = [];
+			try {
+				const docs = legacyDocuments(cwd, p.id);
+				if (docs.length) legacy.push({ name: `Legacy Tasks (${docs.length})`, resources: docs, body: docs.map(d => `- ${d.label}`).join('\n') });
+			} catch { legacy.push({ name: 'Legacy Tasks', body: 'Document index unavailable' }); }
 			const design = [`# ${value.title}`, [metadata, labels].filter(Boolean).join("  \n"), value.summary, value.body];
 			return [
 				{ name: "Overview", body: design.filter(Boolean).join("\n\n") },
 				{ name: "Tasks", taskGroups, body: taskGroups.map(group => `## ${group.name}\n${group.rows.map(row => `- ${row}`).join("\n") || "None"}`).join("\n\n"),
 					links: [...value.tasks, ...value.related].map(t => ({ tab: 0, key: t.id })) },
+				...legacy,
 				{ name: "Resources", resources, body: resources.map(r => `- ${r.label}`).join("\n") || "No resources" },
 				{ name: "History", body: value.history.map((e: {version: number; at: string; type: string}) => `- v${e.version} · ${e.at} · ${e.type}`).join("\n") }
 			];
 		};
-		return { key: p.id, title: [clean(p.title), labels, `${members.length} tasks`, running ? `${running} running` : ""].filter(Boolean).join(" · "), status: status(p), sections,
+		return { key: p.id, title: [clean(p.title), labels, ...(taskError ? ["Tasks unavailable"] : [`${members.length} tasks`, running ? `${running} running` : ""])].filter(Boolean).join(" · "), status: status(p), sections,
 			detail: () => sections().map(s => s.body).join("\n\n") };
 	});
-	const topics = tags ? [] : list(cwd, "topic").filter(t => !migrated.has(t.id)).map(t => ({ key: `legacy:${t.id}`, title: `Legacy · ${clean(t.title)}`, status: status(t),
-		detail: () => {
-			const topic = store(cwd, "context", "topic", t.id);
-			const members = list(cwd, "task").filter(row => row.topic?.id === t.id);
-			const resources = (topic.origin?.resources ?? []).map((r: { label: string; target: string }) => `- ${r.label} · ${r.target}`);
-			return [`# ${t.title}`, topic.spec, ...(resources.length ? ["## Imported resources", ...resources] : []),
-				`## Tasks (${members.length})`, ...members.map(m => `- ${m.title} · ${status(m)}`)].join("\n\n");
-		} }));
-	return [workspace, [...proposals, ...topics]];
+	return [workspace, proposals];
 }

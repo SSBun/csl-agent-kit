@@ -2,6 +2,8 @@ import { panelLanguage } from "./csl-settings.ts";
 
 // Only look up UI strings. Keep command IDs, submitted choices and record contents intact.
 const chinese: Record<string, string> = {
+	"No report": "无可用报告", Reviewed: "已审查",
+	"Awaiting assessment": "等待评估", "Awaiting review feedback": "等待审查反馈", "Feedback pending confirmation": "反馈待确认", "Open findings": "审查意见待处理",
 	"Integrate child tasks": "整合子任务", "Target evidence": "记录验收依据", "Independent review": "独立审查", "Final verification": "最终验证", "Complete task": "确认完成任务",
 	"Task plan": "任务计划", Role: "角色", Assignment: "任务", Status: "状态", Tool: "工具", Other: "其他", active: "活跃", queued: "排队中", done: "完成", slow: "较慢", stalled: "疑似停滞", "needs reply": "等待回复", "No current activity": "暂无活动", "↑↓ Scroll · Esc Close": "↑↓ 滚动 · Esc 关闭",
 	Preview: "预览", turn: "轮", turns: "轮", days: "天", s: "秒", "Project ID": "项目 ID", "An idle worker starts when needed.": "后台进程按需启动。",
@@ -12,7 +14,7 @@ const chinese: Record<string, string> = {
 	Run: "运行", Turns: "轮数", Usage: "用量", Elapsed: "耗时", Result: "结果", "Result (partial)": "结果（部分）", Unlinked: "未关联", "Needs reply": "等待回复",
 	GOAL: "目标", NOW: "当前", NEXT: "下一步", CHECKS: "检查", BATCH: "批次", Pause: "暂停", Resume: "继续", Stop: "停止", Restart: "重启", "Check now": "立即检查", "Guard · Enlarge terminal · Esc closes": "监督 · 请放大终端 · Esc 关闭",
 	"←→ Proposal   ": "←→ 提案   ", "A Retry save": "A 重试保存", "A Approve   R Reject": "A 批准   R 拒绝",
-	Sections: "分区", Back: "返回", Close: "关闭", Scroll: "滚动", Move: "移动", Views: "切换", Select: "选择", Toggle: "切换", Header: "标题", Focus: "聚焦", Copy: "复制", Clear: "清空", Line: "行", Open: "打开", Checkpoints: "检查点", Files: "文件", Collapse: "折叠", Page: "页", Newer: "较新", Older: "较早", Original: "原文", Outcomes: "成果", Verification: "验证",
+	Sections: "分区", Back: "返回", Close: "关闭", Scroll: "滚动", Move: "移动", Views: "切换", Select: "选择", Toggle: "切换", Header: "标题", Focus: "聚焦", Copy: "复制", Clear: "清空", Line: "行", Open: "打开", Files: "文件", Collapse: "折叠", Page: "页", Newer: "较新", Older: "较早", Original: "原文", Outcomes: "成果", Verification: "验证",
 	"CSL Agent Kit Settings": "CSL Agent Kit 设置", General: "通用", Panels: "面板", Language: "语言", Task: "任务", Guard: "监督", Subagent: "子代理", Review: "审查", Memory: "记忆",
 	"Sets the interface language for all projects. Reopen other panels to apply.": "适用于所有项目。其他面板重新打开后生效。",
 	"Applies immediately": "立即生效", "Next turn": "下一轮生效", "New runs · local storage": "新运行 · 本地存储", "New reviewers": "新审查时生效", "Memory settings": "记忆设置",
@@ -40,7 +42,7 @@ const chinese: Record<string, string> = {
 	modules: "模块", scenarios: "场景", topics: "主题",
 	Global: "全局", Knowledge: "知识", "No active memories.": "暂无有效知识。", "K Switch": "K 切换",
 	"Project SOPs": "项目 SOP", "Global SOPs": "全局 SOP", "No SOPs.": "暂无 SOP。", "When to use": "适用场景", "Do not use when": "不适用场景", Globs: "匹配路径", Source: "来源", Group: "分类",
-	"built-in": "内置", "user": "用户", "project": "项目", "Overrides global": "覆盖全局", "Overridden by project": "被项目覆盖", "General": "通用", "Switch": "切换",
+	"built-in": "内置", "user": "用户", "Overrides global": "覆盖全局", "Overridden by project": "被项目覆盖", "Switch": "切换",
 	"apple-macos": "Apple / macOS 开发", design: "设计与图形", zhihu: "知乎项目", engineering: "工程与架构", "writing-knowledge": "写作与知识管理", "tools-environment": "工作流与工具环境", "accounts-services": "账号与外部服务", "release-publish": "发布与版本", media: "媒体与素材",
 	"Type to filter · Backspace delete · Enter apply · Esc clear": "输入筛选关键词 · Backspace 删除 · Enter 应用 · Esc 清空",
 	"Tab Views · Enter details · / Filter · K Switch · Esc Close": "Tab 切换 · Enter 详情 · / 筛选 · K 切换 · Esc 关闭",

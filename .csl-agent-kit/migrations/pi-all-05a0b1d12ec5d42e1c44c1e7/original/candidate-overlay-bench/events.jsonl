@@ -1,0 +1,12 @@
+{"id":"candidate-overlay-bench","version":1,"type":"task.created","at":"2026-12-16T06:31:53.660Z","change":{"status":"pending","planRevision":1}}
+{"id":"candidate-overlay-bench","version":2,"type":"task.start","at":"2026-12-16T06:32:02.033Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"candidate-overlay-bench","version":3,"type":"task.node","at":"2026-12-16T06:32:02.205Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"in_progress"}}
+{"id":"candidate-overlay-bench","version":4,"type":"task.node","at":"2026-12-16T06:37:14.721Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"completed"}}
+{"id":"candidate-overlay-bench","version":5,"type":"task.node","at":"2026-12-16T06:37:14.925Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"in_progress"}}
+{"id":"candidate-overlay-bench","version":6,"type":"task.node","at":"2026-12-16T06:38:22.813Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"completed"}}
+{"id":"candidate-overlay-bench","version":7,"type":"task.describe","at":"2026-12-16T06:38:22.989Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"candidate-overlay-bench","version":8,"type":"task.result","at":"2026-12-16T06:38:23.161Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"candidate-overlay-bench","version":9,"type":"task.note","at":"2026-12-16T06:38:23.335Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"candidate-overlay-bench","version":10,"type":"task.assess","at":"2026-12-16T06:38:23.508Z","change":{"status":"in_review","planRevision":1}}
+{"id":"candidate-overlay-bench","version":11,"type":"task.verify","at":"2026-12-16T06:38:23.765Z","change":{"status":"in_review","planRevision":1}}
+{"id":"candidate-overlay-bench","version":12,"type":"task.complete","at":"2026-12-16T06:38:24.023Z","change":{"status":"completed","planRevision":1}}

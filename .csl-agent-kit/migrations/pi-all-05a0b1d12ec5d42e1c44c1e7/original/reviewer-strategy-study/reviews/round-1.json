@@ -1,0 +1,80 @@
+{
+  "taskId": "reviewer-strategy-study",
+  "snapshot": "snapshot:reviewer-strategy-study:ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/compare.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/confirm.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.mjs",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/rubric.md",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/score.py",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/screen.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/supplement.md",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.csv",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.py",
+    ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verify.mjs"
+  ],
+  "runId": "67dd17e5-ae0d-475c-80fb-3644aeb76483",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/cases.mjs",
+      "sha256": "a70989b366da13863ae8c70fa0d3065aea9e2c909cd26cb0390a90a741207dab"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+      "sha256": "b72ee9e2dccbb5c24b8f84f25f2f4f5d3635578bd62ca52bcf59b19ef918b6d7"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/71-2D.json",
+      "sha256": "484104b39d20f10b98fe7db23b5744707f80d28eb901ced064842055a63fa04b"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/compare-40-2D.json",
+      "sha256": "ef2dc6d912cef55fa1aa6bc9f1af669a9e2c85703f078a0afe5de2ec12722b14"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/50-1D.json",
+      "sha256": "2d72d27b4a0438628238de5e8d2c076aca508d251fb6c6a08970ecd022b6f2cd"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/61-1G.json",
+      "sha256": "6e8d462513a8ed89bfb4ce746ef2de329ab8fae62248ac9411af60bdc6afe9b7"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The screening and holdout totals depend on manual labels. I inspected all supplied CSV rows and scoring logic and sampled consequential raw reports, but did not independently re-adjudicate every raw response. Undetected label errors could change the accuracy comparisons.",
+    "Snapshot identity is verified by the host, as delegated. I did not independently establish collection chronology or prove that the documented screening rules preceded the recorded runs; this limits independent confirmation of the prospective protocol."
+  ],
+  "previous": [],
+  "checks": "Performed one independent read-only pass with no execution or tests. Read every file in review.files from the beginning through all continuations, plus the granted fixture dependencies and relevant registry, candidate, report-contract and workspace implementations. Traced public entry points, active configurations, original and proposed behavior for all eight new fixture families and the supplementary queue and quote fixtures. Checked arm construction, authorized preloading, screening selection, holdout separation, budgets, timeout/error handling, existing-record skipping, structured-output validation, score aggregation, pair counting and verifier decision accounting. Sampled 50-1D.json, 61-1G.json, 71-2D.json and compare-40-2D.json. These support the reported concurrency miss, semantically safe but schema-invalid G response, out-of-domain snapshot allegations and erroneous verifier rejection of the transfer regression. No supported consequential defect was demonstrated.",
+  "authorEvidence": "Examined report.md, rubric.md, supplement.md, all four supplied CSVs, fixture witness assertions, collection scripts, scoring scripts and sampled original model records. The reported selection of G/H follows the documented ranking. The scripts distinguish invalid delivery from semantic correctness and count additional false allegations against version correctness. The verifier table preserves pending cases separately, and the report explicitly discloses exploratory strategy design, missing independent verifier holdout, inability to recover discovery misses, excluded preload wall time, small synthetic scope and unstable accuracy gains. Fixture execution and numerical recomputation are inherited author evidence; I did not execute them.",
+  "limits": "Reviewed the complete supplied snapshot for reviewer-strategy-study, identified by snapshot:reviewer-strategy-study:ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d, with identity verification assigned to the host. Supplementary raw records were sampled rather than exhaustively read. No commands, model calls, behavioral witnesses or score recomputations were executed. This pass evaluates the delivered study and its supported conclusions; it does not establish production performance, broad statistical generalization or completion authorization."
+}

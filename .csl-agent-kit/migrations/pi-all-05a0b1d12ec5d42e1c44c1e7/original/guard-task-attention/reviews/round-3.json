@@ -1,0 +1,81 @@
+{
+  "taskId": "guard-task-attention",
+  "snapshot": "snapshot:guard-task-attention:559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "559bacd7e589100d20c26fbd05675df9eb20d4ecc736925abfcf3eb4cb9c4867",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：Task block 后再次调用工具，包括 Goal deadline 已到达，应允许最终报告且不 abort。",
+        "location": "pi/lib/embedded-guard.ts:435–459；pi/extensions/csl-guard.ts:211–235；tests/guard-controller.test.mjs:253–265",
+        "observed": "已接收回合先读取 Task，将 blocked、paused、cancelled、completed 状态置于 deadline 检查之前；该路径保留 pending，toolGate 返回 report。扩展返回 block 工具结果而不调用 context.abort；按提供的宿主合约，代理可继续生成最终回复。正常 stop 后 settled 先记录 blocked、清除 pending，再进入已知 blocked 状态。反例检查：deadline 到达后重复调用工具仍经过同一 report 分支，不会转为 unknown。现有控制器用例静态覆盖该顺序，但未覆盖扩展完整事件链。"
+      },
+      {
+        "requirement": "Goal 与普通 Loop 允许主代理处理工具错误；未解决异常暂停并显示 Needs Attention。",
+        "location": "pi/lib/embedded-guard.ts:425–428、485–539、547–567；pi/lib/guard-loop.ts:100–133；pi/lib/guard-label.ts:10–26、61",
+        "observed": "monitorsTask 模式不创建逐工具 receipts，普通工具错误不会经旧 receipt 逻辑立即 interrupt；提示要求代理诊断、恢复并报告。Goal Task block 正常结算为 blocked；普通 Loop cancellation 计入 finished 和 failed，并进入 blocked，即使达到末轮也保持提醒，显式 resume 才结算 completed。blocked、unknown、exhausted 均映射到 Needs Attention。反例检查：代理异常退出或主动报告不确定影响时进入 unknown，保留人工协调要求，不自动重试。"
+      },
+      {
+        "requirement": "保留不确定交付防重、重复请求隔离与恢复路径。",
+        "location": "pi/lib/embedded-guard.ts:118–138、287–329、363–421、461–483、492–529；tests/guard-controller.test.mjs:415–588",
+        "observed": "已接收且未结算的非关闭普通 Loop 回合在重启后进入 unknown；unknown 阻止自动调度，resume 被拒绝，resolve 校验原 Task 与 attempt 并保持 paused。未接收 wake 重试沿用原 Task，旧 attempt 被 receive 拒绝。旧工具交付 reservation 在执行前持久化，重复 reserve 被拒绝，迟到结果只更新对应交付记录。反例检查：重复 receipt 不能被用于另一个 round，停止后的迟到成功不会恢复自动派发。相关用例仅作静态阅读，未执行。"
+      },
+      {
+        "requirement": "保留旧合约，并使新普通 Loop 按 Task 关闭结算。",
+        "location": "pi/lib/embedded-guard.ts:56–77、118–120、569–592；pi/lib/guard-loop.ts:7–40、100–133；pi/lib/guard-controller.ts:67–109；skills/meta/agent-guard/references/tool-contract.md:9–16、32–47",
+        "observed": "新建 loop 拒绝 tool、match、minimumDeliverySeconds；恢复保存计划使用 restoring=true，旧 tool-bound loop 保持 taskOnly=false，继续执行交付合约、receipt 和验证检查。无 mode 的旧计划保留原工具计数或 Task 验证路径。普通 Loop 只有 completed 或 cancelled 才推进 finished，开放 Task 不推进轮数；已接收普通 Loop 可在 deadline 后结束当前轮，新派发仍受 deadline 限制。"
+      }
+    ],
+    "risks": [
+      "Target guard-task-attention：缺少 Goal block→deadline 到达→扩展 tool_call→message_end→agent_settled 的专门回归用例；现有新增用例直接调用控制器。该事件链已静态追踪，未发现阻断路径，但其运行时集成行为未实测；按本次授权禁止运行测试。"
+    ],
+    "previous": [
+      "TR-1：已解决（静态复核）。已知 Task 暂停或关闭状态检查现位于 deadline 检查之前，pending 保留至最终报告结算；扩展 report 分支不调用 abort，正常结束后为已知 blocked，而非 unknown。未新增 TR-ID。"
+    ],
+    "authorEvidence": "未提供独立作者自检报告或执行结果。指定测试文件已完整静态阅读，其断言仅作为用例覆盖证据，不视为测试通过；提供的 Pi 1.4.0 宿主接口说明作为边界合约使用。",
+    "limits": "本次为独立只读静态复审；已从头完整读取 review.files 全部八个文件，并检查相关 Git diff、Task store 适配器、状态投影和生命周期依赖。未运行测试、修改文件或任务状态。外部依赖实现不在范围内；快照标识及一致性由宿主校验，本次未自行验证 fingerprint。结论限于提供快照对应代码的静态正确性。"
+  },
+  "runId": "dd3677a2-2c60-4018-a0a9-a7e6d10ef0ed",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+    },
+    {
+      "file": "pi/lib/guard-controller.ts",
+      "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Target guard-task-attention：缺少 Goal block→deadline 到达→扩展 tool_call→message_end→agent_settled 的专门回归用例；现有新增用例直接调用控制器。该事件链已静态追踪，未发现阻断路径，但其运行时集成行为未实测；按本次授权禁止运行测试。"
+  ],
+  "previous": [
+    "TR-1：已解决（静态复核）。已知 Task 暂停或关闭状态检查现位于 deadline 检查之前，pending 保留至最终报告结算；扩展 report 分支不调用 abort，正常结束后为已知 blocked，而非 unknown。未新增 TR-ID。"
+  ],
+  "checks": "TR-1：Task block 后再次调用工具，包括 Goal deadline 已到达，应允许最终报告且不 abort。 (pi/lib/embedded-guard.ts:435–459；pi/extensions/csl-guard.ts:211–235；tests/guard-controller.test.mjs:253–265): 已接收回合先读取 Task，将 blocked、paused、cancelled、completed 状态置于 deadline 检查之前；该路径保留 pending，toolGate 返回 report。扩展返回 block 工具结果而不调用 context.abort；按提供的宿主合约，代理可继续生成最终回复。正常 stop 后 settled 先记录 blocked、清除 pending，再进入已知 blocked 状态。反例检查：deadline 到达后重复调用工具仍经过同一 report 分支，不会转为 unknown。现有控制器用例静态覆盖该顺序，但未覆盖扩展完整事件链。\nGoal 与普通 Loop 允许主代理处理工具错误；未解决异常暂停并显示 Needs Attention。 (pi/lib/embedded-guard.ts:425–428、485–539、547–567；pi/lib/guard-loop.ts:100–133；pi/lib/guard-label.ts:10–26、61): monitorsTask 模式不创建逐工具 receipts，普通工具错误不会经旧 receipt 逻辑立即 interrupt；提示要求代理诊断、恢复并报告。Goal Task block 正常结算为 blocked；普通 Loop cancellation 计入 finished 和 failed，并进入 blocked，即使达到末轮也保持提醒，显式 resume 才结算 completed。blocked、unknown、exhausted 均映射到 Needs Attention。反例检查：代理异常退出或主动报告不确定影响时进入 unknown，保留人工协调要求，不自动重试。\n保留不确定交付防重、重复请求隔离与恢复路径。 (pi/lib/embedded-guard.ts:118–138、287–329、363–421、461–483、492–529；tests/guard-controller.test.mjs:415–588): 已接收且未结算的非关闭普通 Loop 回合在重启后进入 unknown；unknown 阻止自动调度，resume 被拒绝，resolve 校验原 Task 与 attempt 并保持 paused。未接收 wake 重试沿用原 Task，旧 attempt 被 receive 拒绝。旧工具交付 reservation 在执行前持久化，重复 reserve 被拒绝，迟到结果只更新对应交付记录。反例检查：重复 receipt 不能被用于另一个 round，停止后的迟到成功不会恢复自动派发。相关用例仅作静态阅读，未执行。\n保留旧合约，并使新普通 Loop 按 Task 关闭结算。 (pi/lib/embedded-guard.ts:56–77、118–120、569–592；pi/lib/guard-loop.ts:7–40、100–133；pi/lib/guard-controller.ts:67–109；skills/meta/agent-guard/references/tool-contract.md:9–16、32–47): 新建 loop 拒绝 tool、match、minimumDeliverySeconds；恢复保存计划使用 restoring=true，旧 tool-bound loop 保持 taskOnly=false，继续执行交付合约、receipt 和验证检查。无 mode 的旧计划保留原工具计数或 Task 验证路径。普通 Loop 只有 completed 或 cancelled 才推进 finished，开放 Task 不推进轮数；已接收普通 Loop 可在 deadline 后结束当前轮，新派发仍受 deadline 限制。",
+  "authorEvidence": "未提供独立作者自检报告或执行结果。指定测试文件已完整静态阅读，其断言仅作为用例覆盖证据，不视为测试通过；提供的 Pi 1.4.0 宿主接口说明作为边界合约使用。",
+  "limits": "本次为独立只读静态复审；已从头完整读取 review.files 全部八个文件，并检查相关 Git diff、Task store 适配器、状态投影和生命周期依赖。未运行测试、修改文件或任务状态。外部依赖实现不在范围内；快照标识及一致性由宿主校验，本次未自行验证 fingerprint。结论限于提供快照对应代码的静态正确性。"
+}

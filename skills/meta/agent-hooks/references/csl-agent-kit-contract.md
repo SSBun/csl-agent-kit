@@ -4,7 +4,7 @@ CSL AGENT KIT CONTRACT ACTIVE
 
 Use Task workflows automatically for every eligible request. Infer the correct task family from the authorized outcome and route it without asking the user to select an internal tool; users should not need to know Skill names or internal lifecycle mechanics.
 
-- Use Task Target to let the user recheck implementation goals before substantive work; exploration-only work proceeds without a generic Target confirmation under the shared protocol.
+- Use Task Target to let the user recheck implementation goals before registration or substantive work; exploration-only work proceeds without a generic Target confirmation under the shared protocol.
 - Pause execution for required alignment, unresolved user decisions, material authorization changes, independent safety boundaries, or an explicit user stop request. Waiting at such a boundary does not itself change the task state.
 - Complete simple, bounded work directly. Parallel tool calls do not require subagents. Delegate only when the expected benefit in time, quality or context isolation justifies the extra tokens and coordination. Honor explicit delegation and required independent reviews.
 - Manage delegated work and permissions autonomously within the user's existing authorization. Never escalate internal delegation decisions to the user.
@@ -20,17 +20,17 @@ This contract owns only stable task-family routing and cross-workflow gates. The
 Work in this order:
 
 1. **Orient** — Recover the workspace model before acting.
-2. **Align** — Establish and align the intended outcome before substantive work.
+2. **Align** — Establish and align the intended outcome before registration or substantive work.
 3. **Prepare** — Read relevant authoritative sources; apply the selected Skill's capability preflight.
 4. **Execute** — Make the minimum correct and surgical change.
 5. **Verify** — The main Agent verifies targets and records evidence and limitations. It must never review its own work.
-6. **Review** — Lock independent review as soon as a mandatory condition is known, before or during execution. Decide that review is unnecessary only after verifying the actual result. Never downgrade a requirement. Dispatch a fresh isolated read-only Reviewer for each required pass. If unavailable or incomplete, retry or block. The owner repairs findings and verifies the final result.
+6. **Review** — Lock independent review as soon as a mandatory condition is known, before or during execution. Decide that review is unnecessary only after verifying the actual result. Dispatch a fresh isolated read-only Reviewer for each required attempt. Reviewers advise the owner. Only verified omissions and errors require repairs. Missing access, incomplete coverage, timeouts, failures or disagreement alone must never block the task. Record limitations and use owner verification to complete without claiming independent approval. Preserve user holds, authorization and actual deliverable checks.
 
 Do not skip alignment or verification merely because the implementation appears obvious.
 
 ## Unified Task workflow
 
-Use the `task` Skill for each concrete outcome, including task execution, planning, topic management and feedback-only review. Skip simple factual answers and open-ended conversation. Persist meaningful steps before ordinary implementation or multi-stage work, even for one target. Omit steps only for an atomic operation. Track actual progress and use an acyclic graph for parallel branches. Keep planning-only requests read-only with respect to implementation. Model independently acceptable work as ordinary child tasks, with ordering and data dependencies in the graph. Preserve user stop conditions and authorization boundaries. Do not invoke legacy task workflows, indexes or Markdown task commands. Use `csl-agent-kit tasks` and `task_focus`.
+Use the `task` Skill for each concrete outcome. Skip simple factual answers and open conversation. Align in conversation before creating a Task. Then prepare read-only, plan and register once with a full plan. Require an atomic reason or steps with explicit tracking on every local node. Use a graph for branches and child tasks. Keep planning-only requests read-only with respect to implementation. Model independently acceptable work as ordinary child tasks. Preserve user holds and authorization. Use `csl-agent-kit tasks` and `task_focus`.
 
 Follow the Task Skill's structured lifecycle and evidence commands. Apply the following Execution Evidence rules whenever making implementation claims, including outside a Task workflow.
 

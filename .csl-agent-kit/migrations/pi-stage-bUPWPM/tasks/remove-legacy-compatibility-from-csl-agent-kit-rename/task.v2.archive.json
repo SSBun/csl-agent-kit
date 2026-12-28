@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "remove-legacy-compatibility-from-csl-agent-kit-rename",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove Legacy Compatibility From CSL Agent Kit Rename",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove `~/.ssbun-skills/` runtime fallback and migration code; use only `~/.csl-agent-kit/`."
+    },
+    {
+      "id": "s2",
+      "description": "Remove legacy `SSBUN_TIPS_DIR` / `SSBUN_TIPS_FILE` environment-variable fallbacks."
+    },
+    {
+      "id": "s3",
+      "description": "Rename plugin namespace/id surfaces from `CSL` to the short canonical `csl`, including README command examples and installer hints."
+    },
+    {
+      "id": "s4",
+      "description": "Update active docs and skill references for `/csl:<skill>` instead of `/CSL:<skill>`."
+    },
+    {
+      "id": "s5",
+      "description": "Run JSON, syntax, package, grep, and smoke-test verification; record results."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-legacy-compatibility-from-csl-agent-kit-rename.md",
+    "sha256": "30952516072c7a878ef4309aa2b91db110a616eb7e17b386caf0beb68b1a582e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove `~/.ssbun-skills/` runtime fallback and migration code; use only `~/.csl-agent-kit/`.\n- [x] Remove legacy `SSBUN_TIPS_DIR` / `SSBUN_TIPS_FILE` environment-variable fallbacks.\n- [x] Rename plugin namespace/id surfaces from `CSL` to the short canonical `csl`, including README command examples and installer hints.\n- [x] Update active docs and skill references for `/csl:<skill>` instead of `/CSL:<skill>`.\n- [x] Run JSON, syntax, package, grep, and smoke-test verification; record results.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

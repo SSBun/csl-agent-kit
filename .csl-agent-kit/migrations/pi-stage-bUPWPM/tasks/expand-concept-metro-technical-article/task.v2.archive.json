@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "expand-concept-metro-technical-article",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "扩写 Concept Metro 长篇技术文章",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 MyWiki 现有 Concept Metro 文章扩写为结构连贯的中文长篇技术文章，深入说明设计原理、概念关系、完整示例、实践方法、质量检查与适用局限。"
+    },
+    {
+      "id": "t2",
+      "description": "保留原文核心观点、使用提示词和三张 PNG 配图及有效链接，不修改其他笔记或方法规范。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/expand-concept-metro-technical-article.md",
+    "sha256": "90032d31cfec80611e43d75bcf3557a409e6ab2dbff98cda37b443b3876937bd",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 保留现有文章主线与三张配图，补充概念关系的技术表达和四模块设计理由。\n2. 加入完整 cron 示例、从问题到解释的制作步骤、质量检查和边界讨论。\n3. 核对引用、原有正文与配图保全，以及长篇结构和必要限定。",
+    "result": "- T1: 原文章扩写为13482字符、9503汉字的中文长篇，全文回读确认设计原理、四类关系、完整cron示例、实践方法、质量检查和边界齐全；对照当前SOP及Cronie和POSIX文档核对关键语义，YAML与Markdown解析通过。\n- T2: 保留原核心观点和可复用提示词，三张原PNG相对链接均有效，尺寸格式检查通过且未改写图片；未修改其他笔记或方法规范，未添加文本图。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终文章与三张图片组合散列和已检查内容一致；YAML、Markdown、必要章节、提示词及三条图片链接通过。未执行文中配置或项目测试，未验证具体阅读器和iCloud远端同步。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

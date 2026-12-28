@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-context-compaction",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.3.4 复用 Pi 原生接口压缩子代理上下文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "普通子代理在续聊与工具轮次间按需压缩工作上下文，保留原始历史和摘要状态，遵守权限、预算、取消和审查隔离，失败安全回退。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "96d1be4f60af7a116a387c2a10cc0ebe209efccec49b1a75002dc1c51320cfd2"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-context-compaction.md",
+    "sha256": "a7032309a2d70dcc7309249d7f7777b32c5166a012092f3d568d4a833e7d16cf",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-context-compaction/reviews/round-01.md",
+        "hash": "35726d3aa3e4b79b6fe72eac1a7220411cb8c9b778f60c319f8a024adb18a707",
+        "snapshot": "artifacts/subagent-context-compaction/evidence/3f44dd2b89f51d4d794ce8bb6038dc77f2c9af8ffde799dd211fed7aec4f5cb8.json",
+        "digest": "3f44dd2b89f51d4d794ce8bb6038dc77f2c9af8ffde799dd211fed7aec4f5cb8",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-context-compaction/reviews/round-02.md",
+        "hash": "7a6bd7f13db4a28f0afa3b4d4d001f156324e54c6765c2ae30e33470e0fe0152",
+        "snapshot": "artifacts/subagent-context-compaction/evidence/3f44dd2b89f51d4d794ce8bb6038dc77f2c9af8ffde799dd211fed7aec4f5cb8.json",
+        "digest": "3f44dd2b89f51d4d794ce8bb6038dc77f2c9af8ffde799dd211fed7aec4f5cb8",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "复用 Pi 公开接口，只转换发往模型的消息。保留检查点，增量合并摘要，按运行核算用量。以两套 SDK 验证跨进程恢复、工具交互、取消与回退。",
+    "result": "- T1: 双 SDK 请求投影、持久化、工具轮次、预算回退和独立审查兼容观察见日志 001。\n- Review gate: Passed — TR-1 快照散列及漂移保护核验通过，TR-2 恢复再授权在模型前执行，存档完整性检查已核对。复审无阻断。",
+    "verification": "- Passed: 两版 SDK 类型检查与隔离模拟演示、用例语法、快照与两份报告通过，未跑测试套件或真实模型。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

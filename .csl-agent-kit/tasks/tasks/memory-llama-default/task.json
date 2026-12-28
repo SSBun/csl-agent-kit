@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-llama-default",
   "title": "第24轮：默认 llama.cpp 与插件首次自动启用",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "runtime",
-      "description": "接入托管推理和校验下载"
+      "description": "接入托管推理和校验下载",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "plugin",
-      "description": "接入安装与会话默认值及关闭入口"
+      "description": "接入安装与会话默认值及关闭入口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "隔离核验和文档"
+      "description": "隔离核验和文档",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:47:17.622Z",
@@ -228,9 +237,8 @@
   ],
   "summary": "默认 llama.cpp Q8_0。安装或首次项目启动自动准备，Pi 默认开启项目学习，保留关闭选择。已隔离验证，未发布。",
   "review": {
-    "grade": "R2",
     "reason": "默认采集和模型下载涉及隐私、对外网络及多进程状态",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
@@ -927,6 +935,12 @@
       "kind": "review",
       "text": "复核下载锁、校验发布、首次 epoch 与禁用优先、向量降级，独立审查覆盖全部21文件无阻塞。仅在 M4 隔离包实际验证，未覆盖真实 Pi 新安装与 Linux。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T11:28:26.672Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

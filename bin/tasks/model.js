@@ -32,11 +32,12 @@ function unique(items, validate) {
   return seen;
 }
 const details = require("./record.js").validators({ check, fields, text, id, unique });
-const checkpoint = require("./checkpoint.js").validators({ check, fields, id, text, unique, version });
+const progress = require("./progress.js").validators({ check, fields, id, text, unique, version });
 function step(item) {
   fields(item, ["id", "description", "tracking"]);
   text(item.description);
-  if (item.tracking !== undefined) checkpoint.tracking(item.tracking);
+  check(item.tracking, "Declare tracking for every local step");
+  progress.tracking(item.tracking);
 }
 function graph(value) {
   fields(value, ["nodes", "edges"]);
@@ -71,6 +72,9 @@ function acyclic(links) {
 }
 function plan(input) {
   check((input.steps === undefined) !== (input.graph === undefined), "Specify either steps or graph");
+  if (input.steps?.length === 0) {
+    check(typeof input.atomicReason === "string" && input.atomicReason.trim(), "Empty steps require atomicReason");
+  } else check(input.atomicReason === undefined, "Only atomic tasks accept atomicReason");
   if (input.graph !== undefined) graph(input.graph);
   else unique(input.steps, step);
 }
@@ -82,37 +86,38 @@ function execution(ref) {
   if (ref.scope !== undefined) text(ref.scope);
   version(ref.planRevision);
 }
-const proposalFields = ["title", "status", "tags", "summary", "motivation", "plan", "decisions", "resources"];
+const recordSchemas = { task: "task/v3", proposal: "proposal/v2" };
+const proposalFields = ["title", "status", "tags", "summary", "resources"];
 function record(kind, key, data) {
-  const common = ["schema", "id", "title", "version", "updatedAt", "status", "origin"];
-  fields(data, common.concat(kind === "proposal" ? [...proposalFields, "createdAt", "bodyHash", "sourceTopic"] : kind === "topic" ? ["specHash"] : ["topic", "proposalId", "targets", "steps", "graphHash", "planRevision", "executions", "scope", "states", "results", "review", "verification", "reason", "notes", "reports", "required", "integration", "intent", "childVersions", "completedAt", "inputs", "reviewLedger", "createdAt", "startedAt", "background", "references", "deliverables", "summary", "checkpointGeneration", "checkpoints", "ownership"]));
-  check(data.id === key && data.schema === `${kind}/v2`, "Record identity or schema mismatch");
+  const common = ["schema", "id", "title", "version", "updatedAt", "status"];
+  fields(data, common.concat(kind === "proposal" ? [...proposalFields, "createdAt", "bodyHash", "decisions", "sourceTopic"] : ["atomicReason", "dispatch", "parentId", "proposalId", "targets", "steps", "graphHash", "planRevision", "executions", "scope", "states", "results", "resultFiles", "review", "verification", "reason", "notes", "reports", "required", "integration", "intent", "childVersions", "completedAt", "inputs", "reviewLedger", "createdAt", "startedAt", "background", "references", "deliverables", "summary", "progressGeneration", "ownership"]));
+  check(data.id === key && data.schema === recordSchemas[kind], "Record identity or schema mismatch");
   version(data.version);
   text(data.title);
   text(data.updatedAt);
   const hash = h => check(typeof h === "string" && /^[a-f0-9]{64}$/.test(h), "Invalid content digest");
   if (kind === "proposal") {
-    check(!Object.hasOwn(data, "origin"), "Invalid proposal origin");
     const statuses = ["draft", "accepted", "implemented", "deferred", "dropped"];
-    if (data.bodyHash === undefined) statuses.push("in_progress");
-    else hash(data.bodyHash);
+    hash(data.bodyHash);
+    // Provenance is retained verbatim and never supplies live Task links.
+    if (data.decisions !== undefined) {
+      check(Array.isArray(data.decisions), "Invalid decisions");
+      data.decisions.forEach(text);
+    }
     if (data.sourceTopic !== undefined) {
-      fields(data.sourceTopic, ["id", "hash", "history", "snapshot"]);
-      check(data.sourceTopic.id === key, "Invalid source topic");
-      hash(data.sourceTopic.hash); hash(data.sourceTopic.snapshot);
-      check(Array.isArray(data.sourceTopic.history), "Invalid historical links");
-      data.sourceTopic.history.forEach(id);
+      const source = data.sourceTopic;
+      fields(source, ["id", "hash", "snapshot", "history"]);
+      check(source.id === key && Array.isArray(source.history), "Invalid proposal origin");
+      hash(source.hash);
+      hash(source.snapshot);
+      source.history.forEach(id);
     }
     check(statuses.includes(data.status), "Invalid proposal status");
     text(data.createdAt);
-    for (const name of ["summary", "motivation", "plan"]) if (data[name] !== undefined) text(data[name]);
-    for (const name of ["tags", "decisions"]) {
-      const items = data[name];
-      check(Array.isArray(items) && new Set(items).size === items.length, `Expected unique ${name}`);
-      items.forEach(name === "tags" ? id : text);
-    }
-    if (!data.bodyHash) data.resources.forEach(text);
-    else unique(data.resources, r => {
+    if (data.summary !== undefined) text(data.summary);
+    check(Array.isArray(data.tags) && new Set(data.tags).size === data.tags.length, "Expected unique tags");
+    data.tags.forEach(id);
+    unique(data.resources, r => {
       const allowed = { file: ["path"], url: ["url"], artifact: ["taskId", "deliverableId"], proposal: ["proposalId"] };
       check(Object.hasOwn(allowed, r.kind), "Invalid resource kind");
       fields(r, ["id", "label", "kind", ...allowed[r.kind]]);
@@ -122,36 +127,25 @@ function record(kind, key, data) {
     });
     return;
   }
+  if (data.parentId !== undefined) { id(data.parentId); check(data.parentId !== key, "Self ownership"); }
+  if (data.dispatch !== undefined) {
+    fields(data.dispatch, ["sessionId", "missionId", "runId"]);
+    text(data.dispatch.sessionId); text(data.dispatch.missionId); version(data.dispatch.runId);
+    check(key === `mission-${data.dispatch.missionId}-${data.dispatch.runId}`, "Invalid dispatch identity");
+  }
   if (data.proposalId !== undefined) id(data.proposalId);
-  if (data.origin) {
-    id(data.origin.migrationId);
-    hash(data.origin.sha256);
-    if (kind === "task") check(data.status === "historical" && data.version === 1, "Immutable historical record");
-  }
-  if (kind === "topic") {
-    check(["active", "archived"].includes(data.status), "Unsupported topic status");
-    return hash(data.specHash);
-  }
-  const historical = data.status === "historical" && data.origin?.format === "markdown";
-  check(historical || ["pending", "in_progress", "in_review", "paused", "blocked", "cancelled", "completed"].includes(data.status), "Unsupported task status");
+  check(["pending", "in_progress", "in_review", "paused", "blocked", "cancelled", "completed"].includes(data.status), "Unsupported task status");
   if (data.ownership !== undefined) {
     const { ownership } = data;
     fields(ownership, ["revision", "at", "taskVersion"]);
     version(ownership.revision);
     version(ownership.taskVersion);
-    check(!historical && ownership.taskVersion <= data.version && Number.isSafeInteger(data.version + ownership.revision), "Invalid ownership revision");
+    check(ownership.taskVersion <= data.version && Number.isSafeInteger(data.version + ownership.revision), "Invalid ownership revision");
     check(typeof ownership.at === "string" && !Number.isNaN(Date.parse(ownership.at)) && new Date(ownership.at).toISOString() === ownership.at, "Invalid ownership timestamp");
   }
-  if (data.checkpointGeneration !== undefined) {
-    version(data.checkpointGeneration);
-    check(!historical && data.checkpointGeneration <= data.version, "Invalid checkpoint generation");
-  }
-  if (data.checkpoints !== undefined) {
-    check(data.checkpointGeneration && data.checkpoints && typeof data.checkpoints === "object" && !Array.isArray(data.checkpoints), "Invalid checkpoint map");
-    for (const [key, item] of Object.entries(data.checkpoints)) {
-      checkpoint.checkpoint(item);
-      check(item.nodeId === key && item.planRevision === data.planRevision && item.generation === data.checkpointGeneration && item.version <= data.version, "Invalid current checkpoint identity");
-    }
+  if (data.progressGeneration !== undefined) {
+    version(data.progressGeneration);
+    check(data.progressGeneration <= data.version, "Invalid progress generation");
   }
   if (data.reviewLedger) {
     const { entries, nextFinding, pass } = data.reviewLedger;
@@ -166,17 +160,22 @@ function record(kind, key, data) {
   if (data.required !== undefined) check(typeof data.required === "boolean", "Invalid review requirement");
   if (data.review) {
     const { grade, status } = data.review;
-    const valid = data.required
-      ? (grade === undefined || grade === "R2") && ["required", "passed"].includes(status)
-      : grade === undefined ? data.required === false && status === "not_required" : ["R0", "R1"].includes(grade) && status === "passed";
+    const noReport = status === undefined && data.review.unavailable !== undefined;
+    const valid = grade === undefined && (data.required
+      ? status === "pending" || status === "reviewed" || noReport
+      : data.required === false && status === "not_required");
     check(valid && data.review.planRevision === data.planRevision, "Invalid assessment");
     hash(data.review.fingerprint);
     check(Array.isArray(data.review.files) && data.review.snapshot === `snapshot:${data.id}:${data.review.fingerprint}`, "Invalid snapshot");
     if (data.required) {
       check(data.review.files.length > 0, "Required review missing");
-      if (data.review.status === "passed") {
+      if (noReport) {
+        text(data.review.unavailable);
+        check(data.status === "completed" && data.verification?.limitations?.includes(data.review.unavailable), "Missing review attempt");
+      } else check(data.review.unavailable === undefined, "Conflicting review attempt");
+      if (status === "reviewed") {
         const last = data.reports?.at(-1);
-        check(last?.outcome === "no blocking findings" && last.snapshot === data.review.snapshot, "Missing independent review");
+        check(["findings", "no blocking findings"].includes(last?.outcome) && last.snapshot === data.review.snapshot && !data.review.feedback, "Missing independent review");
       }
     }
   }
@@ -186,28 +185,36 @@ function record(kind, key, data) {
   if (data.intent !== undefined) check(["execute", "plan"].includes(data.intent), "Invalid intent");
   for (const [key, state] of Object.entries(data.states ?? {})) {
     id(key);
-    fields(state, ["status", "reason", "result", "startedAt", "finishedAt", "pausedByTask"]);
+    fields(state, ["status", "reason", "result", "startedAt", "finishedAt", "pausedByTask", "attempt"]);
+    if (state.attempt !== undefined) {
+      version(state.attempt);
+      check(state.attempt <= data.version, "Invalid step attempt");
+    }
     if (state.pausedByTask !== undefined) check(state.status === "paused" && state.pausedByTask === true, "Invalid pause origin");
     check(["in_progress", "completed", "blocked", "paused"].includes(state.status), "Invalid node status");
     if (state.status === "completed") text(state.result);
   }
   for (const [key, value] of Object.entries(data.results ?? {})) details.result(data, id(key), value);
+  for (const [key, entries] of Object.entries(data.resultFiles ?? {})) {
+    check(Object.hasOwn(data.results ?? {}, key) && Array.isArray(entries), "Invalid target snapshot");
+    for (const entry of entries) {
+      check(data.deliverables?.some(d => d.path === entry.file && d.targetIds.includes(key)), "Unlinked target snapshot");
+      hash(entry.sha256);
+      if (entry.git !== undefined) hash(entry.git);
+    }
+  }
   if (data.status === "completed") {
-    check(["passed", "not_required"].includes(data.review?.status) && data.verification?.status === "passed", "Missing completion gates");
+    check(data.review && data.review.status !== "pending" && !data.review.feedback && !data.reviewLedger?.entries.length &&
+      data.verification?.status === "passed", "Missing completion gates");
     check(data.targets.every(target => Object.hasOwn(data.results ?? {}, target.id)), "Missing target evidence");
   }
   version(data.planRevision);
-  check(unique(data.targets, details.target).size || historical, "A target is required");
+  check(unique(data.targets, details.target).size, "A target is required");
   check(Array.isArray(data.executions), "Expected execution references");
   data.executions.forEach(execution);
-  if (data.topic !== undefined) {
-    fields(data.topic, ["id", "specHash"]);
-    id(data.topic.id);
-    hash(data.topic.specHash);
-  }
   if (data.graphHash !== undefined) {
     hash(data.graphHash);
-    check(data.steps === undefined, "Conflicting plans");
-  } else unique(data.steps, step);
+    check(data.steps === undefined && data.atomicReason === undefined, "Conflicting plans");
+  } else plan(data);
 }
-module.exports = { proposalFields, check, fields, id, text, version, plan, graph, record, digest, encode, acyclic, checkpoint };
+module.exports = { recordSchemas, proposalFields, check, fields, id, text, version, plan, graph, record, digest, encode, acyclic, progress };

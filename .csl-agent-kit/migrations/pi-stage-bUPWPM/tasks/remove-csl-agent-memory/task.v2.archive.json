@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "remove-csl-agent-memory",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "完整移除 CSL Agent Kit 旧记忆系统",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前 CSL Agent Kit 移除 agent-memory 技能、Dashboard、后台服务、记忆 CLI 与各宿主的自动注入及维护入口，安装和文档不再提供旧功能。"
+    },
+    {
+      "id": "t2",
+      "description": "本机现有 CSL Memory 后台服务停止，更新后的宿主不会重新启动该服务；Task、Topic、Rules、SOP 和其他 Hook 仍可使用。"
+    },
+    {
+      "id": "t3",
+      "description": "已有用户级与项目级记忆文件保留在磁盘，更新后的系统不再读取或写入这些数据。"
+    }
+  ],
+  "scope": "用户确认完整移除旧功能，另明确要求移除 Pi 记忆插件。删除 Pi Memory bridge 和专属 Hook。保留 Pi 通用上下文扩展、现有记忆数据、其他工作区功能和历史任务记录。交付为本地改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-csl-agent-memory.md",
+    "sha256": "9e4c292a7d87f0ca34f6b11138bc8fc83522c8e54478acb753f57443fa94dfa1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 15:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/remove-csl-agent-memory/reviews/round-01.md",
+        "hash": "d94e8e4c7288696b689df2fbf989fc292c7749a391af8a14b342ac7dcf2a64d3",
+        "snapshot": "artifacts/remove-csl-agent-memory/evidence/8947e6d6fbf9efd6b6e711e8201b7236f61624e4283d2bce99b75a5ddd0a80b5.json",
+        "digest": "8947e6d6fbf9efd6b6e711e8201b7236f61624e4283d2bce99b75a5ddd0a80b5",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 拆除 CLI、宿主和分发入口，移除专用实现及过时文档和检查。\n2. 在共享服务无活动写入时停止旧服务。核对现有数据和宿主加载边界。\n3. 校验分发、技能、在位功能和变更范围，完成独立复核。",
+    "result": "- T1: 61 个产品范围文件的基线差异已复查。CLI 帮助、三种宿主安装预览、196 文件分发清单、宿主 Hook 清单和十份 README 不再暴露旧组件。旧 Codex 安装缓存设置了两个 Hook 及单个技能禁用。\n- T2: 旧 daemon PID 28635 在空闲边界退出并清理描述与锁。Pi SDK 在隔离根加载通用扩展及 47 个技能，实际调用会话入口确认依然注入 Rules、Task 与 SOP；无记忆注册。已运行会话需加载更新。\n- T3: 对照旧服务停止后的基线，用户级和本项目的 18 个知识文件均存在且摘要一致。Pi 隔离验证没有创建用户级或项目级记忆根。旧数据未纳入发布或迁移。\n- Review gate: Passed — 第 01 轮独立静态复核无产品缺陷或阻断发现。运行与数据回查由负责人重做，快照和报告已核验。",
+    "verification": "- Passed: 核对范围快照、报告和差异格式。复查旧 PID、运行描述和锁均不存在，18 个知识文件摘要匹配，Codex 精确禁用配置在位。Pi SDK 隔离加载保留 Task、Rules 和 SOP，分发及 CLI 预览排除旧 Memory。未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

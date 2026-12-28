@@ -97,11 +97,11 @@ node evals/scripts/evals.js experiment compare "$d/dataset.json" "$d/baseline.js
 `csl-evals` 只在本仓库使用。下列命令在仓库根目录运行。需要机器可读的 JSON 时用 `node evals/scripts/evals.js` 或 `npm run --silent evals --`。
 
 ```sh
-npm run evals -- check skills/meta/task-review --json
+npm run evals -- check skills/meta/task --json
 npm run evals -- validate
-npm run --silent evals -- contract skills/meta/task-review > contract.json
-npm run --silent evals -- prepare skills/meta/task-review > requests.json
-npm run --silent evals -- score skills/meta/task-review observations.json
+npm run --silent evals -- contract skills/meta/task > contract.json
+npm run --silent evals -- prepare skills/meta/task > requests.json
+npm run --silent evals -- score skills/meta/task observations.json
 npm run test:evals
 ```
 

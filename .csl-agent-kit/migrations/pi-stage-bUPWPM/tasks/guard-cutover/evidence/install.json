@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "target": "pi",
+      "ok": true,
+      "changes": [
+        {
+          "action": "command",
+          "command": "pi install /Users/caishilin/Desktop/personal/csl-agent-kit",
+          "dryRun": true
+        }
+      ]
+    }
+  ]
+}

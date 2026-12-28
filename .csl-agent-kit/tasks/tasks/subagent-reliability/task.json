@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-reliability",
   "title": "完成子代理可靠性与调度优化",
   "version": 19,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "runtime",
-      "description": "健康检测、通信恢复和指标"
+      "description": "健康检测、通信恢复和指标",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "ui",
-      "description": "等待、收尾核查和面板"
+      "description": "等待、收尾核查和面板",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证故障和并发路径"
+      "description": "验证故障和并发路径",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T02:27:29.382Z",
@@ -73,6 +82,12 @@
       "kind": "review",
       "text": "复核 TR-1，合并、修订、重启后草稿归属可查。独立复审无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T02:41:45.473Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -90,9 +105,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "核查合并稿任务归属",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-subagent.ts",

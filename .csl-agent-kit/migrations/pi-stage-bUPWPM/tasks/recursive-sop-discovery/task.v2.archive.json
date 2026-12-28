@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "recursive-sop-discovery",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持分类目录中的 SOP 自动发现",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "所有 SOP 发现入口递归扫描分类目录、跳过 references 目录、仅识别具有非空 name description when_to_use 字符串的 Markdown，并保留项目优先于用户优先于内置的覆盖关系及同源重名诊断"
+    }
+  ],
+  "scope": "仅修改 agent-sops 包的发现实现与入口说明。不移动全局 SOP，不修改用户级 SOP，不变更候选评分规则。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/recursive-sop-discovery.md",
+    "sha256": "42a0789616b7d36de7506a19d9ecd84627880374225c83c1670c1bad57d3bd29",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 10:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 统一候选与摘要的发现逻辑。\n2. 检查递归、引用排除、字段类型、覆盖和冲突路径。\n3. 完成语法、Skill Quality 与最终差异检查。",
+    "result": "- T1: 直接运行临时目录场景确认递归发现、references 排除、三项非空字符串校验、符号链接排除、项目覆盖用户及内置、同源冲突诊断和冲突不回退；摘要与加载器名称一致；真实目录 42 个用户 SOP 正常加载。Pi 调用 loadSops，Hooks 保持原脚本入口。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终 git diff --check 和 check-evidence 均通过，三个变更文件与快照一致；自评与运行观察一致。未重启 Harness 或移动全局 SOP。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

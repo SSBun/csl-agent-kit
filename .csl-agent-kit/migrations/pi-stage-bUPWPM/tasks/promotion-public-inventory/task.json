@@ -1,0 +1,144 @@
+{
+  "schema": "task/v3",
+  "id": "promotion-public-inventory",
+  "title": "P8 公开资料分布与脱敏审计",
+  "version": 14,
+  "updatedAt": "2026-12-27T11:56:06.082Z",
+  "status": "completed",
+  "proposalId": "public-promotion",
+  "createdAt": "2026-12-27T11:52:03.153Z",
+  "scope": "只读核查公开、本地及包内容，输出汇总，不处理历史",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "给出可核查的分布、风险、边界和发布前处置建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "scan",
+      "description": "分版本核对公开范围与敏感信息线索",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "report",
+      "description": "汇总处置优先级和验证限制",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T11:52:23.139Z",
+  "states": {
+    "scan": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:52:35.107Z",
+      "result": "远程主分支、历史独有对象、本地增量、两版包及旧版内嵌 zip 已分类扫描，图片仅缩略检查。",
+      "finishedAt": "2026-12-27T11:54:15.522Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:54:15.647Z",
+      "result": "公开 5d353ee9 与本地 9a18a931、历史独有 blob、未提交差异、npm 5.0.0 和本地候选包分类；完整 HOME 前缀 1575 文件481对象，旧包1，候选0。图片为缩略检查。",
+      "finishedAt": "2026-12-27T11:55:01.677Z"
+    }
+  },
+  "results": {
+    "t1": "公开 5d353ee9 与本地 9a18a931、历史独有 blob、未提交差异、npm 5.0.0 和本地候选包分类；完整 HOME 前缀 1575 文件481对象，旧包1，候选0。图片为缩略检查。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "item0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/counts.json",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/triage.json",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "公开 5d353ee9 与本地 9a18a931、历史独有 blob、未提交差异、npm 5.0.0 和本地候选包分类；完整 HOME 前缀 1575 文件481对象，旧包1，候选0。图片为缩略检查。",
+  "review": {
+    "reason": "涉及公开资料隐私范围，独立核对分类、风险措辞与限制",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md",
+        "sha256": "1d5d3ef6dd9102f94215fb78930e962ac8ca63d55ec92b7c2b40a5e2c34eb124",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/counts.json",
+        "sha256": "d593da2c27cb4d4fcff6c766a6e61bfd93540d41ba269ab444dc1916a41808df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/triage.json",
+        "sha256": "db6e6d02202f48ae7570ef22b99827ea505d887ecd20a2f4b2adf7ac17256e85",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "be417db060b93510f618f7b1704b7d0cae6b2966783c6de2a02759e9f0175483",
+    "snapshot": "snapshot:promotion-public-inventory:be417db060b93510f618f7b1704b7d0cae6b2966783c6de2a02759e9f0175483",
+    "extra": []
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T11:56:05.448Z",
+      "kind": "review",
+      "text": "复核分组合计及两包摘要。独立审查仅覆盖报告与汇总一致性，未认证原始内容安全。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:56:05.796Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ],
+  "reports": [
+    {
+      "runId": "564411b7-c459-45e9-9a5f-8d20be07a127",
+      "snapshot": "snapshot:promotion-public-inventory:be417db060b93510f618f7b1704b7d0cae6b2966783c6de2a02759e9f0175483",
+      "outcome": "no blocking findings",
+      "archiveHash": "a29b22fb4c1bcc139f150f219dc5fe62eab93f5ad29190ecc0c1090764effb29"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "已复核报告范围、聚合数、包摘要及模板分类，未输出敏感原文。",
+    "at": "2026-12-27T11:56:05.796Z"
+  },
+  "completedAt": "2026-12-27T11:56:06.082Z"
+}

@@ -1,3 +1,8 @@
 - Write all built-in Skills in English, including SKILL.md, instructions, and bundled documentation.
 - Use deterministic code first for every operation. Call an LLM only for the parts that deterministic logic cannot reliably handle. Never use an LLM as a shortcut for implementing known rules. This keeps results consistent and reduces latency and resource use.
 - Track agreed, unimplemented features, improvements and technical debt in GitHub Issues. Follow the `github-feature-tracking` SOP to check for duplicates and link implementation tasks and commits.
+- Keep each system in control of its core capabilities and lifecycle. Task must delegate agent creation, scheduling, cancellation, and session recovery to Subagent.
+- Assign exactly one authoritative owner to each state. Only that owner may change it. Treat derived views and caches as disposable.
+- Link systems through stable IDs and references. Do not copy another system’s full state to establish a relationship.
+- Compose existing capabilities through thin integration layers for cross-system workflows. Do not duplicate subsystem logic or introduce a parallel lifecycle.
+- Keep dependencies directed from integration code to subsystem interfaces. Core systems must work without knowledge of higher-level workflows. Subagent must work without Task or Guard.

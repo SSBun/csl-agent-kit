@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "silent-memory",
   "title": "静默记忆和手动窗口对比度",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "flow",
-      "description": "更新静默路由与手动窗口"
+      "description": "更新静默路由与手动窗口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核验后台写入边界及渲染"
+      "description": "核验后台写入边界及渲染",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T05:45:13.183Z",
@@ -113,9 +119,8 @@
   ],
   "summary": "后台不再显示权限栏或 review 提示，自动保存符合条件的直接用户偏好。手动窗口增加边框与主题背景。",
   "review": {
-    "grade": "R2",
     "reason": "跨项目偏好写入和 UI 交互",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/formation/agent.js",
@@ -278,6 +283,12 @@
       "kind": "review",
       "text": "复核无阻塞项。模型判断长期偏好仍可能有误，保留用户引文和敏感内容校验。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:50:31.047Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

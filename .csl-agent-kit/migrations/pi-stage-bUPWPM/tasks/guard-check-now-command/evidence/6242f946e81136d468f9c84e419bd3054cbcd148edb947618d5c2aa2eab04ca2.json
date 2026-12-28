@@ -1,0 +1,82 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "guard-check-now-command",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/guard-check-now-command/evidence/implementation.patch",
+      "sha256": "4cefa3fed9ae601a6c1fab0b45deb67e8654214f3770aa90918697679ae428ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "59b3a07e2424670d3c75ac98d9670592b7f2c8b3a5559b0eb7f8dcf6690b2471",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "52b0e67d4b200a6e44ce88cdccdda2bf90447d21",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "97002bca28ba58bff20d78db8ae52136ea33f06e197523e25e1e6c59d59d9eca",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4378e1c5f97e2b249bfe8e89ee0424f47fe96a6c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4378e1c5f97e2b249bfe8e89ee0424f47fe96a6c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "074469257d623bd32c703cfaddd03db8bd38be0a23c755d8982edbb21b84caf2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "494d16173ef9aedfde2e8a1f595f34c828095660"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "494d16173ef9aedfde2e8a1f595f34c828095660",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "9ef630b65c26273402244ee3ecb67335f9c6a1d966600d4778df0d396041ca3e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "33a9c362f20437e4a42eb163540b6c0fd2cf4d02",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

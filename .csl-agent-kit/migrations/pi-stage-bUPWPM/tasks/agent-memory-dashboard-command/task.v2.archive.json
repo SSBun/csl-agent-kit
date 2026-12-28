@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "agent-memory-dashboard-command",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 agent-memory 增加面板快捷入口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户在 Agent 对话中输入 $agent-memory dashboard 后，可调用现有 Memory dashboard 能力并打开本机浏览器，无需手动输入底层 CLI。"
+    },
+    {
+      "id": "t2",
+      "description": "复用现有面板与服务，不引入预设记忆主题或后台提取流程；明确该命令是读写规范之外的管理入口。"
+    }
+  ],
+  "scope": "仅扩展agent-memory Skill的dashboard入口，不修改Memory服务、浏览器或宿主命令注册机制，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/agent-memory-dashboard-command.md",
+    "sha256": "015d9721f2acdc6a5f8b339c1ce2517e654b16262c1b167e09dff64299fc53a3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 11:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在Skill中明确dashboard参数与实际执行、源码回退和错误处理。\n2. 核对已有CLI与Skill发现机制，运行包质量及差异检查。",
+    "result": "- T1: Skill描述与Dashboard command明确识别$agent-memory dashboard并执行现有dashboard --open；CLI help与回退文件路径已核对，Pi沿用通用发现和参数转交。未做新会话端到端重放。\n- T2: 管理入口独立于原有读写契约；无新增服务、主题模板或提取调度，无运行时代码改动。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照固定唯一交付文件，入口包含执行/回退/错误说明，原读写规范保留；评分仍适用。未运行测试套件或实际浏览器打开。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

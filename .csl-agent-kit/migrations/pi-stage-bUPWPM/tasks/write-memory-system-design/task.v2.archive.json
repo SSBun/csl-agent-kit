@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "write-memory-system-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "编写 Memory 系统详细设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付中文详细设计，完整映射既有16项需求与已确认的模型、作用域和授权决策"
+    },
+    {
+      "id": "t2",
+      "description": "设计具体说明数据格式、检索与条件写入、队列和SDK会话、审批审计、故障恢复与迁移切换"
+    },
+    {
+      "id": "t3",
+      "description": "明确区分已实现、已观察验证、待实现与待验证，不修改实现、真实记忆或激活状态"
+    },
+    {
+      "id": "t4",
+      "description": "创建用户级与项目级分层记忆系统 Topic，登记详细设计文档并可导航到相关设计与实现任务"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "scope": "只整理原会话已讨论的 Memory 设计、建立 Topic 和相关导航。不修改 Memory 实现、真实记忆、服务设置、激活状态或旧资料，不将实现任务标记为完成。保留其他工作区改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/write-memory-system-design.md",
+    "sha256": "7eb8e49f0a58e35be557b90a011e4556d3a090a57caf059a683921c10862b3b0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-02 16:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 对照原会话详细设计、实现任务的16项要求及现有接口说明，形成有明确规范与历史证据边界的文档。\n2. 建立 Topic，将详细设计登记为规范性资源；本设计任务采用维护关联，实现任务仅作为历史来源引用，保留其内容及状态。\n3. 核对需求覆盖、链接、资源摘要与任务关联，记录自评和实际验证后完成本设计任务。",
+    "result": "- T1: 详细设计第14章MEM-01至MEM-16与原实施T1至T16逐项对照；结构核查16行一一映射。user/project、四类元数据、Pi默认模型优先级及明确用户审批均保留。\n- T2: 详细设计14章覆盖存储版本、索引检索、CAS、多文件恢复、提案、队列、SDK会话、后台、Pi接入、Web与迁移切换；JSON示例解析通过，expected对象和索引generation已对照Store源码及CLI说明。\n- T3: 文档定位及第13章隔离历史观察和目标规范，明确未重验运行链路；1226个范围外文件聚合SHA256=e940e2d9483392df93d14704aeeddf851a60d280537209e87b7bcef95ae7929c与写入前一致，实施任务与项目数据未变。未运行测试、模型、迁移或激活。\n- T4: Topic layered-memory-system为Active；详细设计normative SHA256=5cbbd5f899123e049fb3a3d574da8bc5373361143c3efe9501e579a867e9d28f匹配；本任务maintenance绑定已采用当前revision，原实施任务为history。topic check无错误或referenceWarnings，7个资料/项目链接有效，默认用户根单独标明仅设计位置。\n- Review gate: Skipped — 当前R1四项依据成立：既有设计转写与导航，无产品行为变更，需求/来源对照及结构和保留范围核查充分；没有显式或既有独立审查义务。",
+    "verification": "- Passed: 终检check-evidence确认9文件快照无漂移；topic check关系与最终revision一致；重验设计SHA256、14章/16行映射、资料链接、JSON、空白及1226文件保留摘要均通过。自评5/4/5/4/4与最终证据一致；没有执行运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

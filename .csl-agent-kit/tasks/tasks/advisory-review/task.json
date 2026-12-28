@@ -1,0 +1,380 @@
+{
+  "schema": "task/v3",
+  "id": "advisory-review",
+  "title": "审查共享只读资源并取消审查故障阻塞",
+  "version": 17,
+  "updatedAt": "2026-12-27T15:26:12.606Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T15:06:57.835Z",
+  "scope": "主会话只读资源、任务收尾和审查限制",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "review",
+      "description": "共享可读资源，审查故障不阻塞，有证据的问题反馈修复"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "access",
+      "description": "只读资源及反馈",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "finish",
+      "description": "收尾规则、文档和核对",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T15:06:57.932Z",
+  "states": {
+    "access": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:06:58.158Z",
+      "result": "新增共享只读资源、任务事实和审查限制输出",
+      "finishedAt": "2026-12-27T15:12:18.309Z"
+    },
+    "finish": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:12:18.437Z",
+      "result": "调整收尾、Guard、面板和文档，隔离验证受限完成",
+      "finishedAt": "2026-12-27T15:18:38.398Z"
+    }
+  },
+  "results": {
+    "review": "已验证父会话只读分流、未读降级、受限完成、逐项反证。TR-1 修复后临时工作区检查辅助漂移和真实交付变化，类型检查通过。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T15:22:06.595Z",
+      "kind": "review",
+      "text": "确认 TR-1，已通过的评审额外依赖在限制分支前检查，导致无法受限收尾。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T15:26:02.945Z",
+      "kind": "review",
+      "text": "TR-1 已解决，隔离实测普通收尾拒绝 b 漂移，限制收尾拒绝 a 漂移，恢复 a 后完成并保留归档。复审无其他发现。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "24538096-7484-4e1c-ac7e-4a48151329ea",
+      "snapshot": "snapshot:advisory-review:e2405b1dcb886370bb21684e024c8b6a866cf4973f744bd23689c2318aeeea87",
+      "outcome": "findings",
+      "archiveHash": "55c68b4625d5fe966a605db0a5dd2b986da54feeebf1e7e89beb7a2438e124c1"
+    },
+    {
+      "runId": "da106643-87cb-48ca-8585-474792395c07",
+      "snapshot": "snapshot:advisory-review:dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c",
+      "outcome": "no blocking findings",
+      "archiveHash": "3791a258bb2b369a8cc62fb92443ee06a48f0c752df3ca9a907fce50dca74386"
+    }
+  ],
+  "summary": "审查只读共享授权资源，主 Agent 核实缺陷，受限时可保留限制完成。未运行单测或真实 Pi。",
+  "review": {
+    "reason": "复核 TR-1",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "3069f2dee991a69ddce4e068464773459233669e6a1bc5ead4e0183373b748e0",
+        "git": "3d15831fdb4ac4666b481f579dfc7aee7ee72742fe6e25e7325a4cdba0e01808"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "1e461f5b795a6542e4f1bff9c41249bc8e6c55e28ddddd0e8c73916501a7ad03",
+        "git": "34acd21d8338d3c2d8febb4eb12456a85f825fc5e2cee7b9696ab53ced27fe70"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "ef203d1766dd1f89c3532b426a7a5c9d136a92099b6314e0b0aec4ac7a2b1692",
+        "git": "3bf2daf671b973b78942f86a656a913fbcab6f9789575650e9ac66d02d3d0e2f"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "c50d6cb510787f98663aa2c0f79154b5c298f574999d8bc27f916f7b38696778",
+        "git": "8b1c140a70aea50087f2a97a2992ba5fe2efb6c7e2246aaf817f9841f0f1bc55"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "367f35e9192307d20132dfa2361f11af12f991eae492e5c1885baa2e3ed5fc2b",
+        "git": "8204a769f1ca9b1e4a91e7a10d26c5c12b007fb0313bfefe3aab8ad954c3c2db"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "2a424a75e986ff0eded0431086627dcab70be0bac1e869fc5dd010a6f1a436cb",
+        "git": "86ef1144230c7feb0f329b5b05379ef377bc978e1a54bb4623330160f354c4e7"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "81cc7d2e8ba682a6eaed537387bad586c142ee940f676c5bdd4a51b137f42f12",
+        "git": "dac38644d7310b750ff86449c62712cfd9ced96a41dcdcac07a46f5f334b1075"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "c7dda3f7c6e55f94667feb0f731ade80b782a894c0711afc49cf55a107c23fde",
+        "git": "927b05279ea433a68d5526c814bd07a213ea227c6e757650bb6b7c3b28124f1e"
+      },
+      {
+        "file": "pi/lib/review-resources.ts",
+        "sha256": "b03fdde24b3eaadb32cdac29f5652e04267f768f3aa638f91469ad5b636ae01d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/reviewer-prompt.txt",
+        "sha256": "920d9c9a878a316f6eb7103998818a87888ee865731165ad505202c57500e3e4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "bdf7b67ae58e321994bff5e808998cbcce29e4c36c59c07e6b5f1819f4b3bd91",
+        "git": "83cd14d848c608068faa0e9dc35f33c565b2245173ecea05dc239af9859a9d1e"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "dd142cd71904d721ea5df99abc8107cebf07fea33d58395e7351febb5ee33cbd",
+        "git": "72f12c25cfbec9b71d48dcfddf83d057cae61aa75e442c8fd971834aaeec5af8"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "01cbcb880cfc80bc903101718603cd003d87bb4a98ee56afa01bc4b3c1c65eb7",
+        "git": "a8964b3a8fc890cd46643a1c003e3e269b3ec6d2d5884f8346f3600c8d5aafea"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "30de071cfb2eead8e08a6ee3fa1178d73bc2e020bd5641612a066823a99c347f",
+        "git": "3ea231ab329148ea5f471aaccf42d7ac7d19626ee59c22d30f7a5c4a2f2fc78f"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "4d94dcc2deb595337a71a0c0b2b9eb0d47fc7e15b36d76a891c74f1e3c2c8ddf",
+        "git": "494b6a385230f8dfd8e737d31f4fdd73a5b8012554d785f13e1de2b39cd1c89e"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "161622a3c199445c1d0672609ac808a4168bd496742c169e3bb701778c1f88f4",
+        "git": "0291387fc38091f92644fa2228ce7d6b943c934b8718cf1b76cef3b419afb4a9"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "6a7fa6dccec907f751b728c352f3e0c848a4b5dc84217b48c0e1d21b216aa100",
+        "git": "8ed791a30c3e9cfe5e5a06a776381fb28e40b185f3326b5c72798d516cf40e67"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "cc25d53c969490f067cd2fc7537d2e26e1519df856e6d82b260d55bb897dd853",
+        "git": "7571e3c1be86b0ea9027a8b2ba2cdd609e77a64e4ef33750353872559738655c"
+      },
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+        "sha256": "d4ba07b14871bccb894c57b1b7a6a57ae4876665efe163c3b1d4f5c72382c93b",
+        "git": "ed9ecb6995eb3611d89e81812cdbd90ae404ee5e93488932b39715bc7dd8e20e"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "18209d6645a42049952773c17125707864585397c48aefd56affc01ef32b3d35",
+        "git": "d98d1ff5b5230fc49665736753bd551717919fad9e19cc8d1d3b9e9285953f21"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "89fc531513b316c5ccd262ea9ad2ca4ddf0a88f5ff7766c188e5df79bf900439",
+        "git": "3b101d3f13307f99ed4f7e6a85f53463138133bbe20886a141b4cb365d435040"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "0d3db7c32a835ebff26f884f0cfcf29a9bea7ccdbe9934e297f9f16f348eecc1",
+        "git": "a8e0109948a8d265983cffe06a8961946be3eba7fa10382e1d3883ef82b12eec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c",
+    "snapshot": "snapshot:advisory-review:dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c",
+    "extra": [
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "bf4591c1b29c111bd46f72b4582121a32f57e05483f2d7b07bb76e400bf20033"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "tests/agent-hooks.test.js",
+        "sha256": "9efd125a1d942de3a0622217ae5de3caf83583eec9acaaa3b04633311d2eaf91"
+      },
+      {
+        "file": "tests/archive-session.test.mjs",
+        "sha256": "54c81b99814cc1b186b92830484f3b1a86f2e8b55c778f81eaef05373a99b285"
+      },
+      {
+        "file": "tests/cli-install-output.test.js",
+        "sha256": "8b9124f999b31997ca11d1e193ae388d613e6b442370a8e9b519812939444ecd"
+      },
+      {
+        "file": "tests/csl-tasks-core.test.mjs",
+        "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec"
+      },
+      {
+        "file": "tests/evals.test.mjs",
+        "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e"
+      },
+      {
+        "file": "tests/fixtures/agent-memory-session.mjs",
+        "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs",
+        "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f"
+      },
+      {
+        "file": "tests/fixtures/worker-session.mjs",
+        "sha256": "a74c781ef23b15e29b6aecda8277fd54cc1e8fb77a4a95970bd62d5dfd0bbe21"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "a1bb3b1131470e2b55a2e82939403d3319c9e385eef005990a4a173619e06567"
+      },
+      {
+        "file": "tests/memory-update.test.js",
+        "sha256": "c58ca0deb306e599210f3af91174034e32dad597f2aab7d9bbd980d6a6b6d77e"
+      },
+      {
+        "file": "tests/pi-context-hooks.test.mjs",
+        "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3"
+      },
+      {
+        "file": "tests/pi-file-protection.test.mjs",
+        "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d"
+      },
+      {
+        "file": "tests/pi-guard.test.mjs",
+        "sha256": "67a1727601a65c037571958eb9a3f3ee52ddf397ce687aa85aff6499100a531a"
+      },
+      {
+        "file": "tests/pi-model-presets.test.mjs",
+        "sha256": "5cd65bbaf128f22a83c9f4e6c53368879e26b907446811f22e71b8071e6159f1"
+      },
+      {
+        "file": "tests/pi-settings.test.mjs",
+        "sha256": "7d4501d799b3cb74a091d5213aa40c448f844fd040dcb6714d8101f6b79221bb"
+      },
+      {
+        "file": "tests/pi-skill-commands.test.mjs",
+        "sha256": "cbdcd50b6dcd4595becadd0c980e950ad9066c72c530cd00b3d4cd1aa7316659"
+      },
+      {
+        "file": "tests/pi-subagent-apply.test.mjs",
+        "sha256": "970441d5745cf336159b7607fd8acb3803ff421c446042313b0584b8e20144c8"
+      },
+      {
+        "file": "tests/pi-subagent-overlay.test.mjs",
+        "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8"
+      },
+      {
+        "file": "tests/pi-subagent-storage.test.mjs",
+        "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs",
+        "sha256": "0d50ae3a919dc78c8430b9f1b5e74064a1f79e7ddaa534621c1b29a75099017e"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "0272ee552e284738b6a54b9ac566526b19f290c37401caec5db8ffe93e7c01d1"
+      },
+      {
+        "file": "tests/run-pi-tests.js",
+        "sha256": "db6946d94858e7f88123d455c76dad8c89015e88818ec2cc0bbfd79577836fad"
+      },
+      {
+        "file": "tests/skill-quality.test.mjs",
+        "sha256": "d9f5f174634fa98c360b6f0a24acf648eb98951f70171e5330512aa591108a23"
+      },
+      {
+        "file": "tests/subagent-delegation.test.mjs",
+        "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91"
+      },
+      {
+        "file": "tests/task-evidence.test.mjs",
+        "sha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7"
+      },
+      {
+        "file": "tests/task-files.test.mjs",
+        "sha256": "241324cef86c708234c153e6d978661269eb838750912fea95078a72bf0db8ad"
+      },
+      {
+        "file": "tests/task-mode.test.js",
+        "sha256": "d25ae192029533a311a40ec413038e2fc966cb720b750ed45f33cb99ef90460f"
+      },
+      {
+        "file": "tests/task-progress-e2e.mjs",
+        "sha256": "a01a95d6355eb3726298a7598dc754750cc7a27f0353d577980392590c27dc70"
+      },
+      {
+        "file": "tests/task-storage-migration.test.mjs",
+        "sha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69"
+      },
+      {
+        "file": "tests/third-party-skills.test.js",
+        "sha256": "eab661ae795810dc79e3be1be31eeedb2f542b65d5c2b0288010ea45e85f51cc"
+      },
+      {
+        "file": "tests/topics.test.mjs",
+        "sha256": "7897ffbace541712d5ee56286b3dd551bda8e6796f7b0bdb4cca868204057d7d"
+      },
+      {
+        "file": "pi/lib/subagent-memory.ts",
+        "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "48efc03fd2f44038ba77197968688c90c47a0a7ab311d404f31753cc98af7e07"
+      },
+      {
+        "file": "pi/lib/review-activity.ts",
+        "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T15:26:12.606Z",
+    "evidence": "Completion checks passed for snapshot:advisory-review:dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c (passed)."
+  },
+  "completedAt": "2026-12-27T15:26:12.606Z"
+}

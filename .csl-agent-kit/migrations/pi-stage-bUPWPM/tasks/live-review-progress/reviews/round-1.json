@@ -1,0 +1,122 @@
+{
+  "taskId": "live-review-progress",
+  "snapshot": "snapshot:live-review-progress:f5ac7e893a4e4960717f876a62f0254f4543ac0c6685a87bb4051f4ebc40094e",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "f5ac7e893a4e4960717f876a62f0254f4543ac0c6685a87bb4051f4ebc40094e",
+  "files": [
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/review-activity.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/task-status.ts",
+    "pi/lib/workspace-preview.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "单行展示可选公开进展，不读取内部推理",
+        "location": "pi/lib/subagent-runtime.ts:177；pi/lib/review-activity.ts:3；pi/lib/task-status.ts:33",
+        "observed": "仅将 text_delta 传入采集器；采集器只接受消息第一行的显式 @progress 标记，限制长度并清理控制字符。未标记正文、后续行和 thinking 事件不会成为进展。展示将工具与首句组合为同一行，并通过 columns 裁剪。"
+      },
+      {
+        "requirement": "实际入口显示工具及无工具计时",
+        "location": "pi/extensions/csl-subagent.ts:66；pi/extensions/csl-panel.ts:151；pi/lib/task-status.ts:25",
+        "observed": "实际发布路径将活动快照传到面板，面板把 agents 传入 taskStatus。活动工具按调用 ID 保存，结束时删除；无工具时仍由 since 计算秒数。实际面板的动画定时器持续请求重绘，因此计时不依赖后续工具事件。准备和排队阶段尚未创建 reviewActivity，此时显示等待反馈。"
+      },
+      {
+        "requirement": "自定义 reviewer 预设使用同一进展路径",
+        "location": "pi/lib/subagent-registry.ts:166；pi/lib/subagent-registry.ts:193；pi/lib/subagent-runtime.ts:831",
+        "observed": "预设继承基础 reviewer 的 profile 和 plan；活动初始化判断 role.profile，而非自定义 role.id。task 模式继承 plan.taskId、进展提示和报告清理函数，因此自定义名称不会绕过采集。预设准备前后重新检查来源和摘要，变更会使准备失败。"
+      },
+      {
+        "requirement": "正常报告与进度隔离",
+        "location": "pi/lib/subagent-registry.ts:414；pi/lib/review-activity.ts:4；pi/lib/subagent-roles.ts:74",
+        "observed": "最终文本先移除合法的可选进展首行，再进入正常报告解析、完整性检查和反馈登记。进展采集自身不登记报告，也不触发任务通过。未提供进展时原有 JSON 路径保持可用；格式错误仍进入失败路径。"
+      },
+      {
+        "requirement": "失败、取消和结束后不继续展示陈旧进展",
+        "location": "pi/lib/subagent-runtime.ts:121；pi/lib/subagent-runtime.ts:223；pi/extensions/csl-subagent.ts:74",
+        "observed": "取消通过运行控制器终止执行；执行 finally 取消订阅并释放 session。finish 设置 finishedAt，发布端对结束运行移除 reviewActivity；shutdown 清除计时器和运行集合。报告领取时另有漂移检查，进展不会替代该检查。受限 session 明确禁用自动重试。"
+      },
+      {
+        "requirement": "快照与权限仍由宿主约束",
+        "location": "bin/tasks/lifecycle.js:226；pi/lib/subagent-roles.ts:22；pi/lib/subagent-session.ts:32",
+        "observed": "快照标识由任务及文件摘要生成；reviewScope 检查当前任务、快照、已读文件摘要和额外访问证据。受限 session 固定可用工具并核对实际工具集合。本次新增活动路径没有扩展权限或绕过快照检查。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者称 TypeScript 通过，内置与预设直接渲染均显示进展和 2s，分片与计时预览正常，尚未在重载 Pi 后实测。这些是继承的观察，本次未运行或独立复现；静态调用链与这些声明一致。",
+    "limits": "本次为只读静态审查，已从头读完 review.files 所列七个文件及其全部续页，并检查相关差异、实际面板入口、预设继承、受限 session 和报告校验。未运行测试或启动 Pi，无法证明重载后的实际事件时序。项目文本搜索工具返回范围错误，改为目录列举和直接读取相关依赖。快照身份采用题述宿主 reviewScope 核验，本次未独立重算指纹。账本为空，因此没有可逐项复核的既有 TR-1 记录；已核对其所指的自定义 reviewer 继承路径。"
+  },
+  "runId": "39e9de15-7927-468e-8b71-5ad87ba546f1",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/lib/task-renderer.ts",
+      "sha256": "d68d7c1f136b0b06f788492bdf765c1ab63247f462de4e5088d4c59617c2599b"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+    },
+    {
+      "file": "pi/lib/task-progress.ts",
+      "sha256": "870c1dd19bb1c920cc21d368be204b240865dbaff4c2896b88f7604d8c912959"
+    },
+    {
+      "file": "pi/lib/task-steps.ts",
+      "sha256": "d186ddeb7d263ac945c3e38d128f8fa1a08e9f866d8a036803b6ffd2a93a6792"
+    },
+    {
+      "file": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+    },
+    {
+      "file": "pi/extensions/csl-panel.ts",
+      "sha256": "a147c7f532b420e065a0e14f220be5c0ee10fba6ef68d192da17d05ae9dce8e7"
+    },
+    {
+      "file": "pi/lib/task-projection.ts",
+      "sha256": "610fd062723a29f51058800abfc5785b0bc0736969abd82b94c36e358a07310b"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "b6c5cee7d285f9d8772535cef0fb2eed2daf6a8112d400d73953bdde83b774a7"
+    },
+    {
+      "file": "pi/extensions/csl-task-session.ts",
+      "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "单行展示可选公开进展，不读取内部推理 (pi/lib/subagent-runtime.ts:177；pi/lib/review-activity.ts:3；pi/lib/task-status.ts:33): 仅将 text_delta 传入采集器；采集器只接受消息第一行的显式 @progress 标记，限制长度并清理控制字符。未标记正文、后续行和 thinking 事件不会成为进展。展示将工具与首句组合为同一行，并通过 columns 裁剪。\n实际入口显示工具及无工具计时 (pi/extensions/csl-subagent.ts:66；pi/extensions/csl-panel.ts:151；pi/lib/task-status.ts:25): 实际发布路径将活动快照传到面板，面板把 agents 传入 taskStatus。活动工具按调用 ID 保存，结束时删除；无工具时仍由 since 计算秒数。实际面板的动画定时器持续请求重绘，因此计时不依赖后续工具事件。准备和排队阶段尚未创建 reviewActivity，此时显示等待反馈。\n自定义 reviewer 预设使用同一进展路径 (pi/lib/subagent-registry.ts:166；pi/lib/subagent-registry.ts:193；pi/lib/subagent-runtime.ts:831): 预设继承基础 reviewer 的 profile 和 plan；活动初始化判断 role.profile，而非自定义 role.id。task 模式继承 plan.taskId、进展提示和报告清理函数，因此自定义名称不会绕过采集。预设准备前后重新检查来源和摘要，变更会使准备失败。\n正常报告与进度隔离 (pi/lib/subagent-registry.ts:414；pi/lib/review-activity.ts:4；pi/lib/subagent-roles.ts:74): 最终文本先移除合法的可选进展首行，再进入正常报告解析、完整性检查和反馈登记。进展采集自身不登记报告，也不触发任务通过。未提供进展时原有 JSON 路径保持可用；格式错误仍进入失败路径。\n失败、取消和结束后不继续展示陈旧进展 (pi/lib/subagent-runtime.ts:121；pi/lib/subagent-runtime.ts:223；pi/extensions/csl-subagent.ts:74): 取消通过运行控制器终止执行；执行 finally 取消订阅并释放 session。finish 设置 finishedAt，发布端对结束运行移除 reviewActivity；shutdown 清除计时器和运行集合。报告领取时另有漂移检查，进展不会替代该检查。受限 session 明确禁用自动重试。\n快照与权限仍由宿主约束 (bin/tasks/lifecycle.js:226；pi/lib/subagent-roles.ts:22；pi/lib/subagent-session.ts:32): 快照标识由任务及文件摘要生成；reviewScope 检查当前任务、快照、已读文件摘要和额外访问证据。受限 session 固定可用工具并核对实际工具集合。本次新增活动路径没有扩展权限或绕过快照检查。",
+  "authorEvidence": "作者称 TypeScript 通过，内置与预设直接渲染均显示进展和 2s，分片与计时预览正常，尚未在重载 Pi 后实测。这些是继承的观察，本次未运行或独立复现；静态调用链与这些声明一致。",
+  "limits": "本次为只读静态审查，已从头读完 review.files 所列七个文件及其全部续页，并检查相关差异、实际面板入口、预设继承、受限 session 和报告校验。未运行测试或启动 Pi，无法证明重载后的实际事件时序。项目文本搜索工具返回范围错误，改为目录列举和直接读取相关依赖。快照身份采用题述宿主 reviewScope 核验，本次未独立重算指纹。账本为空，因此没有可逐项复核的既有 TR-1 记录；已核对其所指的自定义 reviewer 继承路径。"
+}

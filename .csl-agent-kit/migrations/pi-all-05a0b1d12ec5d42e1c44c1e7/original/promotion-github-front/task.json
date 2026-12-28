@@ -1,0 +1,297 @@
+{
+  "schema": "task/v2",
+  "id": "promotion-github-front",
+  "title": "P8 优先优化 GitHub 仓库展示和推广资料",
+  "version": 14,
+  "updatedAt": "2026-12-27T12:07:28.879Z",
+  "status": "completed",
+  "proposalId": "public-promotion",
+  "createdAt": "2026-12-27T12:03:22.173Z",
+  "scope": "GitHub 公开资料、分享封面、仓库推广文案与展示，不推送并行代码",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对线上资料，优化 GitHub 展示并验证可用物料与生效状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核对线上版本及维护权限"
+    },
+    {
+      "id": "assets",
+      "description": "完善 GitHub 宣发资产和仓库信息"
+    },
+    {
+      "id": "verify",
+      "description": "核验线上和本地交付"
+    }
+  ],
+  "startedAt": "2026-12-27T12:03:44.184Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:04:01.033Z",
+      "result": "SSBun 管理员，远程 main 5d353ee9，旧 About 且无 Topics。",
+      "finishedAt": "2026-12-27T12:04:14.416Z"
+    },
+    "assets": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:04:14.552Z",
+      "result": "GitHub About、12 Topics 和分享图片已更新，新增双语推广资料与十语链接。",
+      "finishedAt": "2026-12-27T12:07:07.347Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:07:07.483Z",
+      "result": "GitHub API 回读描述及 12 Topics、usesCustomOpenGraphImage=true，公开 OG 与 Twitter URL 相同且下载图片与本地逐字节一致。十语和推广资料相对文件路径无缺失，ZIP 10项完整。未推送 README。",
+      "finishedAt": "2026-12-27T12:07:26.556Z"
+    }
+  },
+  "results": {
+    "t1": "GitHub API 回读描述及 12 Topics、usesCustomOpenGraphImage=true，公开 OG 与 Twitter URL 相同且下载图片与本地逐字节一致。十语和推广资料相对文件路径无缺失，ZIP 10项完整。未推送 README。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "item0",
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item1",
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item2",
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item3",
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item4",
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item5",
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item6",
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item7",
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item8",
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item9",
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item10",
+      "kind": "file",
+      "path": "docs/press-kit.md",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item11",
+      "kind": "file",
+      "path": "docs/assets/github-preview.png",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item12",
+      "kind": "file",
+      "path": "docs/assets/github-preview.svg",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item13",
+      "kind": "file",
+      "path": "docs/assets/logo-512.png",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "item14",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/promotion-github-front/artifacts/CSL-Agent-Kit-Media.zip",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "url",
+      "url": "https://github.com/SSBun/csl-agent-kit",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "GitHub API 回读描述及 12 Topics、usesCustomOpenGraphImage=true，公开 OG 与 Twitter URL 相同且下载图片与本地逐字节一致。十语和推广资料相对文件路径无缺失，ZIP 10项完整。未推送 README。",
+  "required": false,
+  "review": {
+    "reason": "仅限可恢复的公开描述、主题、封面与本地素材。管理员及目标已确认，无权限或产品变更，公开读回和文件比对直接覆盖，影响限访客展示，无强制审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/promotion-github-front/artifacts/CSL-Agent-Kit-Media.zip",
+        "sha256": "14d81b2a9e6865fa18d627490576d5266f8585bda449d6ffa55c020b58515692",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "README.md",
+        "sha256": "00f3ee15a63b3043edb5df49828b9b0797978abb8bd09556ec225dffde9928cd",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "docs/assets/github-preview.png",
+        "sha256": "f10ca837e68737270f63a427e7597fd703a21b9cc1361a8f865772c5f7e3be57",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/assets/github-preview.svg",
+        "sha256": "ec61fff5c390b2a8a1f0c817a801ea3516a67e1eec5d8d8d0cc8777c6e841bb7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/assets/logo-512.png",
+        "sha256": "054a3d3684d7a785d422d85365918a4958084a3b050f8507b6418e36c81703af",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "1f5b76702c8ffcc63c981a678e6a94bdc8939f5e8defbed8c5cee0e58672746d",
+        "git": "ed36e2f7f72ce0aab56b3b95113ea3e152bfb6c724cc37d2e47f06f21dfdc1d8"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "9f9cf19b9669c46f5beb141667e216dee166f16d9623c8b9c61d6af8c03ebfc5",
+        "git": "c88f0ddbb7a94acfdcc13d449c44b019190d5cb1c5f269bd8d0766f261adfcf5"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "09f48f5674194249c0e97d28ac7bdcaa75e38976f67f04c0748e10ccc2211ae7",
+        "git": "a4968735def1ca8e5c1135e9488c4852ee907acde2eefa87394970a20d50d08e"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "c23d74e88cae1b29284a68c5537b54534b5d32dd4a3881f4bfefc383569ffcdf",
+        "git": "57311ec263b827aeb4c7c122adb1d8f8c9ccf28ebc708730d45fb6334fd608f8"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "986618b340f40553707aa45dd1c4bf5893023f00c7fab36b54184fdada2a9115",
+        "git": "bc5d423d720a48ef0149997807e34ae773e7ac31a9460ec9d4d2078baf2eeb90"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "c42ce550119ab8a5220957557238c9cd4924e70506e0827321a569116267cf4a",
+        "git": "bc6461a1733760297e525a03c1d9f34ead66dc4711407a56aa9b420f26b1c214"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "6bbd11e46c0ba371a045be81afbcf5412560aaccdb18f1bf31d9cff061a806cc",
+        "git": "d840ff361bcea481eb82fbc1964f05da531f1164cd74ffe5fddf923cd46eebf5"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "e1b9f23b0d839f5720d818d41e0a1b5c5770337b01720281c619fd644cacdf76",
+        "git": "ce92a32350edfde6f7b280b6966d5c2dfae04c3c5139ec069e9006ad939d5829"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "c466adf70a5e7b43a5f69fea26875942147a362e66eb245fdf5b54005f0b5c3a",
+        "git": "c371914a6ab1eb92d0399db209f539f97f3f2834346e3fc405daf8dcd0a26de9"
+      },
+      {
+        "file": "docs/press-kit.md",
+        "sha256": "6ac4e11b541d8286d94479e44eca79786beb87986669418584ba57b912a8f4b9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b7ee60f9dc3b6009b70bd527c74fa9b226adede4b17af93c48022b55dbaa3961",
+    "snapshot": "snapshot:promotion-github-front:b7ee60f9dc3b6009b70bd527c74fa9b226adede4b17af93c48022b55dbaa3961"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "GitHub API 回读描述及 12 Topics、usesCustomOpenGraphImage=true，公开 OG 与 Twitter URL 相同且下载图片与本地逐字节一致。十语和推广资料相对文件路径无缺失，ZIP 10项完整。未推送 README。",
+    "at": "2026-12-27T12:07:28.142Z"
+  },
+  "completedAt": "2026-12-27T12:07:28.879Z"
+}

@@ -1,0 +1,16 @@
+{"id":"hard-review","version":1,"type":"task.created","at":"2026-12-16T16:40:58.446Z","change":{"status":"pending","planRevision":1}}
+{"id":"hard-review","version":2,"type":"task.start","at":"2026-12-16T16:40:58.514Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"hard-review","version":3,"type":"task.node","at":"2026-12-16T16:40:58.628Z","change":{"status":"in_progress","planRevision":1,"nodeId":"design","nodeStatus":"in_progress"}}
+{"id":"hard-review","version":4,"type":"task.node","at":"2026-12-16T16:42:28.220Z","change":{"status":"in_progress","planRevision":1,"nodeId":"design","nodeStatus":"completed"}}
+{"id":"hard-review","version":5,"type":"task.node","at":"2026-12-16T16:42:28.330Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"in_progress"}}
+{"id":"hard-review","version":6,"type":"task.node","at":"2026-12-16T17:18:13.070Z","change":{"status":"in_progress","planRevision":1,"nodeId":"collect","nodeStatus":"completed"}}
+{"id":"hard-review","version":7,"type":"task.node","at":"2026-12-16T17:18:13.183Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"in_progress"}}
+{"id":"hard-review","version":8,"type":"task.node","at":"2026-12-16T17:18:59.443Z","change":{"status":"in_progress","planRevision":1,"nodeId":"score","nodeStatus":"completed"}}
+{"id":"hard-review","version":9,"type":"task.describe","at":"2026-12-16T17:18:59.613Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"hard-review","version":10,"type":"task.result","at":"2026-12-16T17:18:59.809Z","change":{"status":"in_progress","planRevision":1,"targetId":"bench"}}
+{"id":"hard-review","version":11,"type":"task.note","at":"2026-12-16T17:18:59.998Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"hard-review","version":12,"type":"task.assess","at":"2026-12-16T17:19:00.167Z","change":{"status":"in_review","planRevision":1}}
+{"id":"hard-review","version":13,"type":"task.feedback","at":"2026-12-16T17:20:44.598Z","change":{"status":"in_review","planRevision":1}}
+{"id":"hard-review","version":14,"type":"task.report","at":"2026-12-16T17:20:55.198Z","change":{"status":"in_review","planRevision":1}}
+{"id":"hard-review","version":15,"type":"task.verify","at":"2026-12-16T17:20:55.904Z","change":{"status":"in_review","planRevision":1}}
+{"id":"hard-review","version":16,"type":"task.complete","at":"2026-12-16T17:20:56.627Z","change":{"status":"completed","planRevision":1}}

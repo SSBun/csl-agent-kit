@@ -19,7 +19,7 @@ const scenes: Scene[] = [
 	["Integration", "02:44", "Selection rechecked. Combining the two worker outputs.", "S4", ["completed", "completed", "completed", "running", "cancelled", "completed"]],
 	["Self-check", "03:10", "Preview passed. Checking the default application arguments.", "check", ["completed", "completed", "completed", "completed", "cancelled", "completed"]],
 	["Review", "03:38", "Both targets have evidence. Independent review is running.", "review", ["completed", "completed", "completed", "completed", "cancelled", "completed"]],
-	["Verification", "04:12", "Review passed. Comparing the delivered files with the snapshot.", "verify", ["completed", "completed", "completed", "completed", "cancelled", "completed"]],
+	["Verification", "04:12", "Feedback processed. Checking both delivery targets.", "verify", ["completed", "completed", "completed", "completed", "cancelled", "completed"]],
 	["Completed", "04:26", "Preview verified. Default app invocation simulated, no app launched.", "finish", ["completed", "completed", "completed", "completed", "cancelled", "completed"]],
 ];
 const steps = [
@@ -65,8 +65,8 @@ function sample(index: number) {
 	const coverage = index >= 10 ? 2 : index === 9 ? 1 : 0;
 	add("check", "Self-check", phase(9), `${coverage}/2 targets`, "T1  Select and preview both Markdown documents, then return.", "T2  Verify the path argument and handle missing files.");
 	if (index >= 9) add("desktop", "Launch desktop app", "skipped", "Skipped · optional", "The opener is intercepted. No external application is launched in this sample.");
-	add("review", "Independent review", phase(10), index > 10 ? "Passed" : index === 10 ? "Reviewer" : "", "Scope  4 files · Resource access, selection and return paths", index > 10 ? "Report  No blocking findings." : "Check   Inspect the delivery snapshot independently.");
-	add("verify", "Final verification", phase(11), index > 11 ? "Passed" : "", "Compare file hashes with the reviewed snapshot and recheck both targets.");
+	add("review", "Independent review", phase(10), index > 10 ? "Reviewed" : index === 10 ? "Reviewer" : "", "Scope  4 files · Resource access, selection and return paths", index > 10 ? "Report  No blocking findings." : "Check   Inspect the delivery snapshot independently.");
+	add("verify", "Final verification", phase(11), index > 11 ? "Passed" : "", "Verify both targets and record any remaining limitations.");
 	add("finish", "Completed", index === 12 ? "completed" : "pending", index === 12 ? "14:36:26" : "", index === 12 ? "Delivered  Preview and opener integration · simulated evidence only" : "Requires current evidence, review and final verification.");
 	return { rows, coverage, revised };
 }

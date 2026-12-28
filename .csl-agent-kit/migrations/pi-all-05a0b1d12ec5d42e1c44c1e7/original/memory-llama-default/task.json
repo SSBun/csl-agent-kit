@@ -1,0 +1,946 @@
+{
+  "schema": "task/v2",
+  "id": "memory-llama-default",
+  "title": "第24轮：默认 llama.cpp 与插件首次自动启用",
+  "version": 16,
+  "updatedAt": "2026-12-16T11:28:27.759Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:47:17.529Z",
+  "scope": "CSL Agent Kit 插件安装与 Pi Memory 产品路径，隔离验证",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "默认 llama.cpp Q8_0，新安装自动开始下载模型，自动启用 Memory，保留关闭选择和离线检索"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "接入托管推理和校验下载"
+    },
+    {
+      "id": "plugin",
+      "description": "接入安装与会话默认值及关闭入口"
+    },
+    {
+      "id": "verify",
+      "description": "隔离核验和文档"
+    }
+  ],
+  "startedAt": "2026-12-16T10:47:17.622Z",
+  "states": {
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:47:44.379Z",
+      "result": "隔离下载通过哈希校验，Metal 托管服务返回维度有效向量，检索显示 hybrid",
+      "finishedAt": "2026-12-16T11:10:46.128Z"
+    },
+    "plugin": {
+      "status": "completed",
+      "startedAt": "2026-12-16T11:11:10.094Z",
+      "result": "npm postinstall、CLI 安装和 Pi session_start 已接入，显式关闭通过队列持久化",
+      "finishedAt": "2026-12-16T11:12:21.558Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T11:12:22.014Z",
+      "result": "本地包断点续传、Metal 推理、模拟会话初始化与关闭、FTS5 降级和历史离线复算通过",
+      "finishedAt": "2026-12-16T11:15:49.821Z"
+    }
+  },
+  "results": {
+    "t1": "M4 Node 22.22.3 本地包补齐第77分段并进入 idle。模拟 Pi session_start 新项目默认开启，索引生成。真实 Metal 推理 1024 维，单查询向量命中、停用 FTS5 回退和重启保留关闭。未运行完整 Pi 宿主或跨平台测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "README.md"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "package.json"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "package-lock.json"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/csl-agent-kit.js"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/core.js"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/retrieval.js"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/providers/local.js"
+    },
+    {
+      "id": "f7",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/providers/lifecycle.js"
+    },
+    {
+      "id": "f8",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/providers/llama-install.js"
+    },
+    {
+      "id": "f9",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/providers/llama-service.js"
+    },
+    {
+      "id": "f10",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/defaults.js"
+    },
+    {
+      "id": "f11",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/control.js"
+    },
+    {
+      "id": "f12",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/queue.js"
+    },
+    {
+      "id": "f13",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/bridge.js"
+    },
+    {
+      "id": "f14",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/providers/README.md"
+    },
+    {
+      "id": "f15",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-memory.ts"
+    },
+    {
+      "id": "f16",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-memory/SKILL.md"
+    },
+    {
+      "id": "f17",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-memory/references/cli.md"
+    },
+    {
+      "id": "f18",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "evals/memory/graph-history.js"
+    },
+    {
+      "id": "f19",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "evals/memory/round23-source.patch"
+    },
+    {
+      "id": "f20",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md"
+    }
+  ],
+  "summary": "默认 llama.cpp Q8_0。安装或首次项目启动自动准备，Pi 默认开启项目学习，保留关闭选择。已隔离验证，未发布。",
+  "review": {
+    "grade": "R2",
+    "reason": "默认采集和模型下载涉及隐私、对外网络及多进程状态",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+        "sha256": "ad03cc4eb90a293f65f9a6fa2e457cdbcc9097eaf6822a47b99e590498e81d97",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "README.md",
+        "sha256": "d133b71c0caad180bee1d193b74f269ee4f31315568e5cb359ac10b9563e2b18",
+        "git": "d276de5014d9fdabd1a529ed4c234f87fa9fdfa2549b9320caa8aab984edf58a"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961",
+        "git": "1ae4ebb366d8e82d15605ad48c1c79ea4bfbaf194a7388b3ec16b42c90fcaf82"
+      },
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "57ee30ba122a0e0094908018ddf5f2bfc0ce0680ae747c86af7bde61fdad8c05",
+        "git": "c1d938b75b91a6f75349fc50f697af8635ecfe74c5e5791d56d0674a779c20e2"
+      },
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "4bbc7e8250c9afdcb5e6ccda7ada8fcc92a0a8ecc69539df064f6608cb42e5c9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "29aef95bbe270afa4ad52a868ec14378f91d5a9cbe123d70201f17da86998bf0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/defaults.js",
+        "sha256": "7ea7221eeb5adbd869fb18f2fbf537ec540c4ffc617818caf24f3e114b1c7372",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/README.md",
+        "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/lifecycle.js",
+        "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/llama-install.js",
+        "sha256": "5203afa3673660ed72138fec6cf48655d707e830820655bda81260252b3abbcc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/llama-service.js",
+        "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/local.js",
+        "sha256": "b0c94fdb5812b198ce99d03226f40c261a375ac4d635fca814a685d17ef0e8f2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/memory/graph-history.js",
+        "sha256": "8c8f9900700719d3f80eb5ccbd7b4f03dfdc4b81b61e6045bec778b424510402",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/memory/round23-source.patch",
+        "sha256": "cfbaf02c565472c82635aa212898057f0c0094d296275c25125604d359b65a34",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "package-lock.json",
+        "sha256": "661e8bc467ccd7fc405bae129afde9ff729d92981ce3fac6af02f3af86a0148a",
+        "git": "6a7e724e2ebf8471e7ece6974ec1d44493e0438c5da0afb6ac41f099120ee0f3"
+      },
+      {
+        "file": "package.json",
+        "sha256": "632c8449375d796b5687a9709892bc7428fbc4624934a05c4b37ed93c26aa248",
+        "git": "eb3971f902c63d4a83734e5aa8057001b1e67d496dae8eb752178e2b3b79bd8d"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "b2eb3c57d4baa61a37733e2c0fc322efa3ef274c78136a7b00d87d6a637a4907",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-memory/SKILL.md",
+        "sha256": "a52ecc24cdd99fce1e483b168d56880ebeb7a741ed93ff6c01f9fbba418209b5",
+        "git": "64c837ff01f7a5f76b099dabe420ea8f64c13e95cacca1e32b7b3e455642ca84"
+      },
+      {
+        "file": "skills/meta/agent-memory/references/cli.md",
+        "sha256": "6ccf03b42cede0b46b96763f1116495cdabeefcc3dfa2b28172d53d8cc30d4a3",
+        "git": "fa8f96b5692f84675e6017e9efa4b94c1bdb6788490e541d8c2b8937ef0c949d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1137980730c0ea202599a25dc26717e0ca51b5612624c6207d2fc6513b71611d",
+    "snapshot": "snapshot:memory-llama-default:1137980730c0ea202599a25dc26717e0ca51b5612624c6207d2fc6513b71611d",
+    "extra": [
+      {
+        "file": "AGENTS.md",
+        "sha256": "cf67bbfd7fa453e3420ccc8f2b29c17a5eec4d4ecff6fdffc0c003498372d5bf"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "4be14b99f2a903a6ffdd4bdba4e234323bbc7a9723bd90c4715d627789977527"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "7202bd76dae24051c10fe12f5dd351c4e799a5e715e1871da1527eb4376a6148"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/evaluator/LlamaEmbeddingContext.js",
+        "sha256": "db98a0a12ed5bb99d93160c29d0be1bcd49bfadf7950bbfb6720729caae8f70d"
+      },
+      {
+        "file": "bin/memory/graph-search.js",
+        "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/package.json",
+        "sha256": "ed1ee1d853f08eafee2ebcbe2e8e227c7bdf1a6eb785a40101b7ce431be3fff9"
+      },
+      {
+        "file": "bin/memory/formation/sync-index.js",
+        "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+      },
+      {
+        "file": "bin/memory/cli.js",
+        "sha256": "7744d22a0ab895a626c84dca62f5e69b2005737de4953eb45b0715c1d1b63fb6"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/cli.d.ts",
+        "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/cli.js",
+        "sha256": "87c4356e6eea031dfac3d2e4d1601cc699eea21337d03acad6e33403b67a6aa9"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/cli.js.map",
+        "sha256": "2eaf75d3eeaa0038fb17b35ff9d1e5f1c3b45aa0f6f12cb03c74bca7fa306b9f"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/ChatCommand.d.ts",
+        "sha256": "79d836567ae1210d3277444edeb173e4fb1e468cb4a744d4330ffe5bc6716b65"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/ChatCommand.js",
+        "sha256": "f8fdb0c32d14cb0063fcbbe867250572ccad422d939b4ed1db22213069099f79"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/ChatCommand.js.map",
+        "sha256": "60dbd2280f8888d66fd3ffcfffd5cbc956f75a6d52ee189d1cd4585a304b636c"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/CompleteCommand.d.ts",
+        "sha256": "07b4fe7480a6df093e510c93717891776eab07e590a4ef658bc3f0f4c8a2853a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/CompleteCommand.js",
+        "sha256": "afbbbece82a5da60125e964a53f6fad00395ed4ceda647f60c77be3b38a0ae0c"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/CompleteCommand.js.map",
+        "sha256": "70b011760a26ba3c93277ca88d317df34bb23919ab4fd6ed753e63649ad23ebb"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/DebugCommand.d.ts",
+        "sha256": "1be405f13d6b760d0d68fe8ca56e507835230dcc4d7ef93ff5e8aac29c5ce075"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/DebugCommand.js",
+        "sha256": "353d3bf1e66373f1033272a7b3bb1e17c8a8b73de50e00d0d9bebf82349e7233"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/DebugCommand.js.map",
+        "sha256": "17490aadc204a68943004d301dffe6ef2d38dbb18e4acca1c8f74ede1e5b0b7e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InfillCommand.d.ts",
+        "sha256": "a93987b84d7c45a72482d97f30b88895ed21bc321adc4455b8cb7eeddd4e22ef"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InfillCommand.js",
+        "sha256": "f36bc8f4708d233682d4b7e58255a38c81a31c55571597bd5ac1b9238302b667"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InfillCommand.js.map",
+        "sha256": "07d772d1e1e74dd6076c2d3cc9808df870a404457e3dd6a5fc463f3e6576c5f8"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InitCommand.d.ts",
+        "sha256": "657013d2226edb97ca49f4eb154afbec4140c3a07bc31eb9831ea201d0b2f804"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InitCommand.js",
+        "sha256": "fba77ab53edbbb1df7a1af1e1578dfb4ef3f8b84811fa3e19955786e78baf674"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/InitCommand.js.map",
+        "sha256": "eb4d4037d7a1e2ace8cb793babe7b9f734508f86e50de87a24e515b63d5c2608"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/OnPostInstallCommand.d.ts",
+        "sha256": "e04f80a296959304332540ad734a924a935960eb1fcd2347260c6a0a215527a7"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/OnPostInstallCommand.js",
+        "sha256": "6b2b225c3207975bdb5efcc1af969953cf1a49d24878ddbb4d29c7486f715f1e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/OnPostInstallCommand.js.map",
+        "sha256": "d368eb00f05b9b3656141604e04c7e2d865f200af23c1caa51ff130e567691a5"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/PullCommand.d.ts",
+        "sha256": "64d154cd4ead83b58d30605597e0e91fd94577e2fc2c7f34a5ac17ae5bbb14ba"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/PullCommand.js",
+        "sha256": "476d04d574bb5104133f49ef75dc52334500a6f1c46dc96942c01edb95e0a181"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/PullCommand.js.map",
+        "sha256": "ecbccabf2b1066838317894abbf7526f610769e7eebd2e9f27523d645c7b9016"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/InspectCommand.d.ts",
+        "sha256": "3593d5a0dc2b7235ea8f4c1812541148c7383b8b1f73c8051172ec69ff3f0064"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/InspectCommand.js",
+        "sha256": "7eeab694515bd1fe68233095d52e8cf2783a38da363fc9c4a297be0dcb2e095e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/InspectCommand.js.map",
+        "sha256": "0355d4418bbf9be9a7cfa231ec5fbd441238f24eb033f360cc78027cb1d1a602"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectEstimateCommand.d.ts",
+        "sha256": "46e7c769b31cbf02aac1be25c0ef1f0ea86ff4c74fa9bb88f12cd74c6b2ccea1"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectEstimateCommand.js",
+        "sha256": "82e38c957c0c8f7ce1a31ee82f64a19574876b29c7508747ae1bcada123fdc1c"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectEstimateCommand.js.map",
+        "sha256": "6f284fa2122dc9d93dfcb976b2384a910b9733eda79fddae19bbc7dcf725ee66"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGgufCommand.d.ts",
+        "sha256": "81585ae0f9f7d2bf75418c97108c8fda7df44afbc81326bbb011c0fc07e4f998"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGgufCommand.js",
+        "sha256": "0ccb985d8de90296d1dea42f1e6b636b2b03e06d4962a851c6fc945421679570"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGgufCommand.js.map",
+        "sha256": "e7b32ca6c4317e662a447436dd300cc54c8512a14ad84ea94fe8f80fdaa66209"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGpuCommand.d.ts",
+        "sha256": "ca2d711ce310f74076b69d44cabb0ceb5bf09bdefeeaaac81da8fee8f5d0e6cc"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGpuCommand.js",
+        "sha256": "a9d15a1dfcad20509614b148dd9e87054928a7247294ffd7844a79eb84bf9411"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectGpuCommand.js.map",
+        "sha256": "108e8c2b5eb410bca357b18c84f72d926aaa2a04033c87321c950080158dc0c5"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectMeasureCommand.d.ts",
+        "sha256": "1754ad37c9d39b50f7b828634527ef7fd81549d28a1366e03a251580a36510c8"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectMeasureCommand.js",
+        "sha256": "32a0662925088f47e34ca772793031564118560ffab8ca14a9894d9985becea2"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/inspect/commands/InspectMeasureCommand.js.map",
+        "sha256": "7a558000e7e5ede9a3283534750a0a11c637362328380ab5d8a7063ffc07cc31"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/SourceCommand.d.ts",
+        "sha256": "2d85e1846a45ff9dd8189081d0d277e760367c9b9ff9e7512c30e5c53a055aae"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/SourceCommand.js",
+        "sha256": "0ea0ebdf1d048b7970f06829e78e079e08372a28b86714dab42a2844b17d651e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/SourceCommand.js.map",
+        "sha256": "75aa26dfb2840801b35c59542074e17127da7dab640cda5a84c0766a778715dd"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/BuildCommand.d.ts",
+        "sha256": "7e5b41b85e52ca0ebe0b91832f596f2561381afd7d32094bacc68b80f37ec040"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/BuildCommand.js",
+        "sha256": "ccef5c392b08817fbeb7c8adecfe94f930a81e2df5fc176c236ac2b10710f764"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/BuildCommand.js.map",
+        "sha256": "5d41c4ffae1100418682884c9f0b96e0a4cc12f4a77644784edda0be3acfc896"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/ClearCommand.d.ts",
+        "sha256": "831006fad318d9f3014f06d6823bf2217f3e395feac334c2d8e038d7746d9286"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/ClearCommand.js",
+        "sha256": "b8fa562bf29fb703fca4c566eb327e851aa68d72ce42eecafc0ee21b01290b12"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/ClearCommand.js.map",
+        "sha256": "ed2e1c6d8c65ee2b03cbea4ea260fe92a3b3fda26e4323e0c79fda4f56e7dadc"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/DownloadCommand.d.ts",
+        "sha256": "b78e4fa8933d47144753afcf046a4169965276a7f55233f4eacf2f1abd6519cf"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/DownloadCommand.js",
+        "sha256": "79ed8e16f8fd70a70c866394af631a4e56699da37a12aaceed5b290777408ca0"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/commands/source/commands/DownloadCommand.js.map",
+        "sha256": "26e130e92d1ef4e5eee50beaaeeb0ec5b1213a7717c5ad34900864009ef6a1ef"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/projectTemplates.d.ts",
+        "sha256": "5ab5379b07993de7af20c38fa3df9e788a7cbe080e720277c409bfe415f4213b"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/projectTemplates.js",
+        "sha256": "0ec1d9207ed765684d7aadb40105e6c53b749b5d677e3a752ebf98b84be5ce9a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/projectTemplates.js.map",
+        "sha256": "b6e44989492c67e4358e7997405e20294dd5db36e771106fc3adf9be9ef44a9b"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/recommendedModels.d.ts",
+        "sha256": "fa73a09125638df46731770ee99e19bb36d1ef2d86e0d6add41e5fae8dbb3df3"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/recommendedModels.js",
+        "sha256": "f20d268dbdd17d3d346c9a1a63ecb189f2810e764c753e7c0edb2daca67f042e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/recommendedModels.js.map",
+        "sha256": "af851ee04f91383275d60d0b34484ff9d8357d778eae470822c0144e3778cfd7"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/startCreateCli.d.ts",
+        "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/startCreateCli.js",
+        "sha256": "065ea1d7c2483d813a92287b4859ab057ad280fe235b21d05a62692f6bb542dc"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/startCreateCli.js.map",
+        "sha256": "b2eb3e3b1ab9df3c38392f661ad61de938001adf1a71f0c751bcded118932725"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleInteraction.d.ts",
+        "sha256": "47307d0da6bdee7112efcf7e193b7ad0123595dd2751715752d29a9f3ecde441"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleInteraction.js",
+        "sha256": "e400d05978b6bf834fe7e24cd6c9578cc1dbc46135ad524acb8a014feb84b3ce"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleInteraction.js.map",
+        "sha256": "91b1470f5dfaaa8823c775c10f12a9d0fc92ca5629c8e77c8e1cc5a683ef4548"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleTable.d.ts",
+        "sha256": "93fcbfaf0d6bb0f72e5432274dec76e2c610b4a494a3cc18aa439ce1617be47f"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleTable.js",
+        "sha256": "9958adda7c7f4c00cdd0a7c0eed9c110045ef48fd942826c9c1a73d471b47d2b"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/ConsoleTable.js.map",
+        "sha256": "c3d1976438a2e2bdc3cd9b64f8d5339efe1131e2c196e84aa25809923cb671c0"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/basicChooseFromListConsoleInteraction.d.ts",
+        "sha256": "8ff292a4a22c4ba7f73d23b940e58462b889bab7182ec18b781c0354682032dd"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/basicChooseFromListConsoleInteraction.js",
+        "sha256": "653ebe84d4f540b0b6b6c56865dc62d1550842920932d296725dac9ee2941ba0"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/basicChooseFromListConsoleInteraction.js.map",
+        "sha256": "34ef75db53e0037250f404d3d8b466e47233323789be37a0ec09d36db08ca838"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/consolePromptQuestion.d.ts",
+        "sha256": "544b01c0f1237106ad554869fd373b6fd9bed74b126f7e4f5f4b777eb3676e28"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/consolePromptQuestion.js",
+        "sha256": "6824d53cd7fb036473bdb99b2beda2ebca5fca7f53fdfa3b1fa742fe90e02544"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/consolePromptQuestion.js.map",
+        "sha256": "ab4349af956a3f3f5b1bb01084a4a1bb3329e94945eb0e7a678c422d6efe6475"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/getReadablePath.d.ts",
+        "sha256": "dfdcdb5b1933eb36f70c0fa1ba391180cc08591ccb7524a686865cd061f6187a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/getReadablePath.js",
+        "sha256": "15a118fb3f72d0522a5a18f44deac0d0075bb039084b67ece166a7bf58b5b648"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/getReadablePath.js.map",
+        "sha256": "89e94b334a874b50a05c6a935271e3886aaf3484c840aef1d0beb38aed6c0338"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/interactivelyAskForModel.d.ts",
+        "sha256": "206b83387573ff288f505a1a36380303ecf39f4d3e4ce00b5569ff2031adeb3a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/interactivelyAskForModel.js",
+        "sha256": "722c832dbf956070287d55790dcd7bd8461f51baf788cd3d1af5a4e80bfd41c0"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/interactivelyAskForModel.js.map",
+        "sha256": "f5595d6acbcca7e117e069b9c984fa6b4a81cd60ed6ba0c4ad9571f41a88461d"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/isRunningUnderRosetta.d.ts",
+        "sha256": "28fb8bd341ba9f9c52facf8d2ffea7574533050cb18eb135e12b1c0b6e37c551"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/isRunningUnderRosetta.js",
+        "sha256": "fc2689024db2f20e1232228ceabe980c6960b22e16b269f31e75ae246777488a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/isRunningUnderRosetta.js.map",
+        "sha256": "f85577e6c269b7323f8b8c9f6814ab06181aa23293d06acf5affb0fa9648507f"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/logUsedGpuTypeOption.d.ts",
+        "sha256": "8da4667d5596b5a5d71efcd0f437783c9e80cc709d2d02ff80864e5976fd91a4"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/logUsedGpuTypeOption.js",
+        "sha256": "d125e072b9a920bee244e920cb9121960448be4a6f47cf64999097b8317c4712"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/logUsedGpuTypeOption.js.map",
+        "sha256": "d6d46384e926c3418b332b998efe95bdac88d8ede54aa38f7de2956b44c522e0"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageJsonConfig.d.ts",
+        "sha256": "28580c88c0c987c70340b13607619172a0fbfac50cef7eba9c8aff9d79e087cc"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageJsonConfig.js",
+        "sha256": "9af985f45eaa4b214cbb86639ac3a5294cdc4ec0d2f385140ee03d2873ed7162"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageJsonConfig.js.map",
+        "sha256": "f13fdc93c52e4e7d8c6c8cccd5f7696eea9cff30a9bef7a91af9d0776b2bfbff"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageManager.d.ts",
+        "sha256": "b52eeb2ef785a32183e1688f78715457cd1e3cc19da872e4f9f00c79b657e3e8"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageManager.js",
+        "sha256": "89f6fdd697ab3a99fa0b088a7e99b14bcc2d3e20ff4d3090e99a7a28c80e103c"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/packageManager.js.map",
+        "sha256": "fe4162d571f83dca2be20c14f9ff24752b5bb4dce0ee0430b94c13adcd4c0bfa"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/parseXtcArg.d.ts",
+        "sha256": "4dd39bd92679257b725572151d2dfa515acf3ce4d6627949c6aafeab3ab04ddd"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/parseXtcArg.js",
+        "sha256": "d5593aef7ceecc9a3aacf311582a32fdcb050770851a251b886ae03c8bbf05e6"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/parseXtcArg.js.map",
+        "sha256": "4f4482d3de733a255a767ec80c6f1a4b4ebae41484afb79d1e47ab34345c9718"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printCommonInfoLines.d.ts",
+        "sha256": "0ad3c1dedb1ee042ced6f6b4411e374fe397e2701ccaeee37471d88d712273c6"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printCommonInfoLines.js",
+        "sha256": "a4e6bcc855f5e08fd960ba939e05c72518870f39aa54632b5b181737abed7cda"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printCommonInfoLines.js.map",
+        "sha256": "8dc92923644ed8c1fd763af9decaaffb5ff348a177c5b3c1c5cfbe1eddb6f7af"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printInfoLine.d.ts",
+        "sha256": "4ef0763abbe7d789f316dc1f1a09a69645b031842b7f28d59429db8b7ff743d3"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printInfoLine.js",
+        "sha256": "5f7765cee9477194dfb908c1a9bd044ba30bf5c090a96b3e124803345a2e1406"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printInfoLine.js.map",
+        "sha256": "96105cb3bea991d3a8ef5036820c80e90fd3027918bcb516784a25f82230a2cb"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printModelDestination.d.ts",
+        "sha256": "d97256316cdd8b18ad349c82493f0276f1bb4ac93f9888ab74d197a6ce49a4a7"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printModelDestination.js",
+        "sha256": "96274c17e53b3ef9e78a8f99114fd06f0ea4dda1a49be64cf07d585250c05570"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/printModelDestination.js.map",
+        "sha256": "8a7410ba992a9780f4986fc8a39a5c5a9d42eb841030f7c6d63685c4e47cc025"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/projectTemplates.d.ts",
+        "sha256": "d2f652666af99a816dd9c27e9f96576395c51b82749b08f18d1e5a27faadade9"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/projectTemplates.js",
+        "sha256": "1a2830847263e65fb7ebab951b7bd3d7454fd55d07655267ec4d68b4f6116bad"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/projectTemplates.js.map",
+        "sha256": "6948dbaddd7965befab1c8c2f9ea7e8d9989a3db48c26b5818fc91559bae0c0a"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/renderModelCompatibilityPercentageWithColors.d.ts",
+        "sha256": "524c5a77190479dbb8ece9d7b61998ebc49399a19de5cfabe262da6e5fcc2077"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/renderModelCompatibilityPercentageWithColors.js",
+        "sha256": "61802f0b3c4095e014553acc17bbd574b81a415a27c2e1c1855a212da378d1f8"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/renderModelCompatibilityPercentageWithColors.js.map",
+        "sha256": "4108910208318213ed087f180e0c5b1b7094c7b8b3a2a4f6cab4c3cd1597d818"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveCommandGgufPath.d.ts",
+        "sha256": "731b8590a7faa149ef4d3399408f3d8b0ae99aca95d7a2c62b18e021f7defc85"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveCommandGgufPath.js",
+        "sha256": "001c8ceca28e4ebbb559676db0c8854c71f0318e5247f499c7820a129b19f628"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveCommandGgufPath.js.map",
+        "sha256": "76c6305a2c6b14d16b120602e5033bc79c698c54c5310a61a2e4536581ba62c7"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveHeaderFlag.d.ts",
+        "sha256": "45e7a07ea740ac81239333a51139303ccdbe8e2348795f3bb4027d07bf7fe5e1"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveHeaderFlag.js",
+        "sha256": "0f30e394a594a941c52ce6ec1309d6721cfbb024fcd0db2f76da6372cf926e1c"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveHeaderFlag.js.map",
+        "sha256": "172d855e352eb8c9ac34023b45cb8586601f10addfe693072f6d7bc85524555d"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveModelRecommendationFileOptions.d.ts",
+        "sha256": "96ec7209afbe243cb79d62fff9dadf01bac948f0876f90e4fb2262ff491136aa"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveModelRecommendationFileOptions.js",
+        "sha256": "72bffc91eab7aba74b988993e76a3e6c4f47c1bf6c37d359a420d0b34d854e97"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveModelRecommendationFileOptions.js.map",
+        "sha256": "900472ca1fcc8c580c48ced3cd3c3c0c745d74bf5b13eeace274c08aba4da741"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveNpmrcConfig.d.ts",
+        "sha256": "6cc013f72aa34a474f3b871bfedfbc9ae467879deda01d3a3f9ceb3bbb58153e"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveNpmrcConfig.js",
+        "sha256": "e0893cc1b50e866d371fdc81d8882dff929fbaf4cd6c8fc68e2f431aa5bdba52"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/resolveNpmrcConfig.js.map",
+        "sha256": "c10b93bc21591511c49d1fd7ee4bb9b1b0a39a68ebbe7546ef6874239b04eae8"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/splitAnsiToLines.d.ts",
+        "sha256": "47290299ded801c7ccf01b7f1510dd561e7c9b967f96509e654f21eda13ff3f6"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/splitAnsiToLines.js",
+        "sha256": "03a63564d507394f7742a21bf1c4788fda2170985c8892b0c54c32273a909ddb"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/splitAnsiToLines.js.map",
+        "sha256": "954e40ca236041e639614c20b078a0036ee1d749e68be685133ef510521564c6"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/toBytes.d.ts",
+        "sha256": "0d588096e78aae606c92988ed94dcee814fd5d3d6d1d6b71bb01c1acd72693ee"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/toBytes.js",
+        "sha256": "a29dbda8fa14c7d4174d516bb7fb8cb56bd505be2950cd7d0e37a86e0db0a49d"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/toBytes.js.map",
+        "sha256": "49547668c5c5c4a2cf490cec346a440a6f4907dc6138721d43cc9d41492e02bb"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/withCliCommandDescriptionDocsUrl.d.ts",
+        "sha256": "d9e716a73edf864476455f6247ece152a9df58724b85fd6744582ad6c0d25224"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/withCliCommandDescriptionDocsUrl.js",
+        "sha256": "00a6fc6d73210f00d29d0a2899fe5be267c43f59778a8ea5e5ffe3e0687f6527"
+      },
+      {
+        "file": "node_modules/node-llama-cpp/dist/cli/utils/withCliCommandDescriptionDocsUrl.js.map",
+        "sha256": "f265585fdbdf552cb39f101bbbdc148fe89b64d81631e149a503799bd42b0a72"
+      },
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "1049482a1613b3ae8be22cf6958b2ca06e45dda8d97212aea4f6d118d4249f1b"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "1d50b4288a1518561be80af02ca4648b61100640e882dd5ec030d03d858c89e0"
+      },
+      {
+        "file": "bin/memory/formation/graph-contract.js",
+        "sha256": "c875032fed532b16e572a919a557a86cde599c82069d2252d6f5aa721bb08b52"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T11:28:25.206Z",
+      "kind": "review",
+      "text": "复核下载锁、校验发布、首次 epoch 与禁用优先、向量降级，独立审查覆盖全部21文件无阻塞。仅在 M4 隔离包实际验证，未覆盖真实 Pi 新安装与 Linux。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "9e7f69d6-3ad8-401b-8344-176dc60e1b7d",
+      "snapshot": "snapshot:memory-llama-default:1137980730c0ea202599a25dc26717e0ca51b5612624c6207d2fc6513b71611d",
+      "outcome": "no blocking findings",
+      "archiveHash": "95645c621e6599a4a4a07eb31d8105fd23de77c54b809691b33096422aa71c4a"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "快照复核通过，隔离安装、续传、Metal、三并发共享PID 62544、开关和离线回退通过。TS、JS、技能门禁及六组历史分数通过。未运行全仓测试或发布。",
+    "at": "2026-12-16T11:28:26.672Z"
+  },
+  "completedAt": "2026-12-16T11:28:27.759Z"
+}

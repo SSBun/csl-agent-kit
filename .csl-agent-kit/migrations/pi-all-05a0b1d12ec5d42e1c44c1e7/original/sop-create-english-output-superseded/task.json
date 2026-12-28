@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "sop-create-english-output-superseded",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Create English Output (Superseded)",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "曾尝试在 `sop-manager create` 指令中加入 SOP 文件正文语言规则。"
+    },
+    {
+      "id": "s2",
+      "description": "保持模板结构不变，只补充语言约束，避免扩大改动。"
+    },
+    {
+      "id": "s3",
+      "description": "用搜索和 diff 校验规则位置与格式。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-create-english-output-superseded.md",
+    "sha256": "5872165b46a3728033eb5772fb59d505888f94186fb17073b68dab821a45b1b5",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 曾尝试在 `sop-manager create` 指令中加入 SOP 文件正文语言规则。\n- [x] 保持模板结构不变，只补充语言约束，避免扩大改动。\n- [x] 用搜索和 diff 校验规则位置与格式。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

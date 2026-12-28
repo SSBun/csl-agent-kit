@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-session-explorer",
   "title": "P5 统一会话第二阶段：Explorer 迁移",
   "version": 13,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "engine",
-      "description": "复用会话工厂，绑定精确工具集合"
+      "description": "复用会话工厂，绑定精确工具集合",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核验授权、父子通信、历史及清理"
+      "description": "核验授权、父子通信、历史及清理",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:04:11.745Z",
@@ -49,9 +55,8 @@
   "childVersions": {},
   "summary": "内置 Explorer 试点可选，默认 Core。",
   "review": {
-    "grade": "R2",
     "reason": "工具授权与会话生命周期",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -119,6 +124,12 @@
       "kind": "review",
       "text": "独立审查无阻塞问题，复核宿主授权读取与会话恢复。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T09:11:04.280Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

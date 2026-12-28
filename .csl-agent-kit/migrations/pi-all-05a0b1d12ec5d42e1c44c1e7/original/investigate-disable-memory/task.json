@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "investigate-disable-memory",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "检查 Memory 临时停用方式与影响",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对当前 Memory 配置、服务与宿主入口，给出保留数据且影响范围明确的临时关闭和恢复方法，不执行停用"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/investigate-disable-memory.md",
+    "sha256": "96953443d12946453241db98474cb113a0296ce639d1946211dd1cc1e5b8e54c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 15:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已核对 Pi 独立 bridge、两个 Memory Hook、service 自动启动和 ifIdle 停止路径；现有停服务或禁用 Hook 不能构成无副作用的完整关闭，建议统一开关覆盖所有入口并保留数据与队列。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 结论限定当前检查的入口；未执行停服务、配置修改或测试；服务状态仅为检查时快照。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "subagent-spec"
+    },
+    {
+      "id": "n2",
+      "taskId": "pi-readonly-subagents"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

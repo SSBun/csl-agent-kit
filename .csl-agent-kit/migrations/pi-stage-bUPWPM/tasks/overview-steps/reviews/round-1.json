@@ -1,0 +1,299 @@
+{
+  "taskId": "overview-steps",
+  "snapshot": "snapshot:overview-steps:f3aff3385a594dff4c5a764561d70bbe732defe6459cef56b10a6a6878a5430f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "f3aff3385a594dff4c5a764561d70bbe732defe6459cef56b10a6a6878a5430f",
+  "files": [
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-steps.ts",
+    "pi/lib/task-workflow.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Unified Overview Steps includes all planned nodes, children and associated runs.",
+        "location": "pi/lib/task-steps.ts:20; pi/lib/task-workflow.ts:35; pi/lib/current-plan.ts:96",
+        "observed": "Independent static inspection: stepRows traverses every node, recursively visits accepted child snapshots, attaches current-plan node executions, and retains unmatched or older executions. Recorded reports and current-session agents associated with each visited task are also included. Workflow puts these rows under one Steps group. Child read failures preserve the parent row with an unavailable-details message; identity, status and version checks prevent mixing inconsistent child snapshots."
+      },
+      {
+        "requirement": "Use current-session activity and recorded links; show unavailable when state is unknown.",
+        "location": "pi/extensions/csl-task-overlay.ts:30; pi/extensions/csl-task-overlay.ts:39; pi/extensions/csl-subagent.ts:50; pi/lib/task-steps.ts:27",
+        "observed": "Independent static inspection: the activity producer checks the owning session, and the overlay supplies agents only when the published session matches the current session. Run lookup rejects activity explicitly associated with a different task. Recorded executions and reports remain visible without matching activity and receive unavailable state rather than an inferred terminal result."
+      },
+      {
+        "requirement": "Retain copy behavior and Plan as the active-task default.",
+        "location": "pi/lib/task-detail.ts:28; pi/lib/task-detail.ts:78; pi/lib/task-browser.ts:146; pi/lib/task-browser.ts:157; pi/lib/task-copy.ts:70",
+        "observed": "Independent static inspection: Overview Markdown derives its step lines from the same workflow rows as the interactive display. Existing section and record copy paths consume that Markdown. Active tasks mark Plan initial, including an empty-plan fallback, and the browser selects the initial section. Clipboard errors are caught and copying state is cleared in finally."
+      },
+      {
+        "requirement": "Refresh displayed states and preserve recovery and cleanup behavior.",
+        "location": "pi/lib/task-detail.ts:79; pi/lib/task-browser.ts:24; pi/lib/task-browser.ts:127; pi/lib/task-browser.ts:479; pi/lib/task-workflow.ts:105",
+        "observed": "Independent static inspection: live Overview sections poll fresh sections, including terminal tasks with running, queued or needs-reply run rows. Refresh failures retain the previous view and expose a retry notice; subsequent polling can recover. Selection pauses refresh, removed selections fall back to Steps, and browser disposal clears timers. Overlay browsing state resets in finally."
+      },
+      {
+        "requirement": "Review the supplied five-file scope and distinguish inherited checks from independent inspection.",
+        "location": ".csl-agent-kit/tasks/artifacts/overview-steps/final.log:1; pi/lib/subagent-roles.ts:22; bin/tasks/lifecycle.js:185",
+        "observed": "Read all five review.files from the beginning through their continuations. final.log lists exactly those five paths and records two successful TypeScript checks plus demonstrations of Plan default, nested nodes, running-to-failed activity, queued and needs-reply states, unavailable links, and narrow rendering. These are inherited observations. Independently inspected host guards verify captured file evidence, review identity, task version and observed-file hashes before feedback registration; lifecycle feedback checks revalidate snapshot evidence."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined demo.mjs and final.log as inherited evidence. The demo constructs synthetic child and activity data and changes an agent from running to failed; final.log records the resulting output and two TypeScript checks. Their execution was not independently repeated. The owner-provided five-file SHA256 comparison and host-managed snapshot/drift verification were inherited.",
+    "limits": "Read-only static pass for the five review.files in snapshot:overview-steps:f3aff3385a594dff4c5a764561d70bbe732defe6459cef56b10a6a6878a5430f, with relevant callers and host guards inspected within grants. No live terminal, tests, suite, clipboard interaction or independent digest computation was performed. Git diffs were inspected where available; the overlay diff uses a substantially older baseline, so conclusions rely on the supplied current source. Findings: none."
+  },
+  "runId": "0f75624c-bee8-490b-9e19-25d6d0d6eb5c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/overview-steps/demo.mjs",
+      "sha256": "6216441bedf37a910660ec293ea5831d96f8f346ea1ad816a795a21fdbc3a636"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/overview-steps/final.log",
+      "sha256": "4a3a91a2d715ccf0acbbf1a9bfbe80e98f2a887e4818e7432a49dfa819a4d71e"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "161507f239a0093512a6dac0cb3744b95a44c47619317dfa97540cb2a717c052"
+    },
+    {
+      "file": "pi/lib/task-copy.ts",
+      "sha256": "bac64c17f77a1f367049a2cc2f431dc264706341a3b54807f64d51cc48fa715e"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "ec912247b62362321b00d876f99edf2cc11a4d9cd52847a16cd91c3f7065f6e9"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "caad745a78f48ee0d3d97e09886de2a7143227f7162d931c196904be05615d13"
+    },
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "bc298da67b7828c13813ab71b9a9936444f514f227eb55dec43039b65a115ef4"
+    },
+    {
+      "file": "pi/lib/guard-chat.ts",
+      "sha256": "15c9f65f626a9f799eb3395f9cd4fbe66f1249412379c45a1742e8782145e858"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "pi/lib/guard-messages.ts",
+      "sha256": "0c9f8d568d810af89d433353e4617acb03dd57b3f8a6bfed8e16652f1fad6735"
+    },
+    {
+      "file": "pi/lib/guard-model.ts",
+      "sha256": "474fd65dc15e5ee20685572eca3301e6882d60a1896f55af4cf58e4147a4df98"
+    },
+    {
+      "file": "pi/lib/guard-overlay.ts",
+      "sha256": "b414e0facc37e97ba8942f1b6b41fae569fb22067fae8c6360adcec973d9eadd"
+    },
+    {
+      "file": "pi/lib/guard-presentation.ts",
+      "sha256": "388fa3e051f1e8e3278e8fde1a7dd55c37218d39e4a41f59123f9b06e2959724"
+    },
+    {
+      "file": "pi/lib/guard-preview-messages.ts",
+      "sha256": "0675e089c4a3440f76b59f08adc4c4c444967abf0194dde30f8f482337ecf20b"
+    },
+    {
+      "file": "pi/lib/guard-state.ts",
+      "sha256": "5e784ae98f999f013c5c0665c4a2330bbe71bf4481f90b5a10f4b73af77849b0"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "6cbb8419ac0e3be087e68ce7cc9805b2328882ce32b9e7ccb4f810ef264c7857"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/run-detail.ts",
+      "sha256": "a1ffe66df16c78289cf42308bce1861e5064b4735c684ac60121715e581f6187"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "7202bd76dae24051c10fe12f5dd351c4e799a5e715e1871da1527eb4376a6148"
+    },
+    {
+      "file": "pi/lib/sop-discovery.ts",
+      "sha256": "25b5ff49342f993cc52ee6582a6d8e8574e43421bb77b5ba30bc43a728246de9"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+    },
+    {
+      "file": "pi/lib/subagent-inventory.ts",
+      "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4"
+    },
+    {
+      "file": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "af722e1a351175a71020579601b62463c31132171a758cca453f4a06f809be02"
+    },
+    {
+      "file": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "fb32db65f3c56643a0bf47f51b82eed3051173f25dbcf2edea3546052813caae"
+    },
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+    },
+    {
+      "file": "pi/lib/task-dag.ts",
+      "sha256": "2fddfe08058fb18c4f7b4847e71b6671504e0e7abd95979573f92d3dbf0902df"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "pi/lib/task-outcomes.ts",
+      "sha256": "3dd0b32e02941c1ddb56f9ac8f0b6a13170a63e7ed46716a933b80fee29de874"
+    },
+    {
+      "file": "pi/lib/task-status.ts",
+      "sha256": "749b59cd42ef08a2ab3f337d71f25f4bc51c88a207133e7701c07b006f532a80"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    },
+    {
+      "file": "pi/lib/workflow-preview.ts",
+      "sha256": "49689351bb517d12b1d01bf4133a05ae411a7161bfaeca401201258e84f6e5fa"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "40154cdb13c22d525ed67704296527e223b12c9ec323f8482cc377b3a13023aa"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "d93aa2ef0f1b34c4ec171d303770ac145258f46361f08180b323f2f0fb96c530"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "50241dccea0c53c34dd1be3ac1feb76a21a94a930b3fd85dbff13d93617567ca"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "4a80c0c205380f363557db4676ede6eabaa863b43313852324c36516aa4abb92"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "b728a1971c50666a7add5494740c4cca6cdc66ee32b2620d160c00be78003e4a"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "b3ddf71499e31904ab07174b2f12df79f4f87ecdaaa20c1064130c950a3dd2ee"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "66aa7901953f9360c486b382d174029dec3a137f11105b5be129c6fbca3821a6"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Unified Overview Steps includes all planned nodes, children and associated runs. (pi/lib/task-steps.ts:20; pi/lib/task-workflow.ts:35; pi/lib/current-plan.ts:96): Independent static inspection: stepRows traverses every node, recursively visits accepted child snapshots, attaches current-plan node executions, and retains unmatched or older executions. Recorded reports and current-session agents associated with each visited task are also included. Workflow puts these rows under one Steps group. Child read failures preserve the parent row with an unavailable-details message; identity, status and version checks prevent mixing inconsistent child snapshots.\nUse current-session activity and recorded links; show unavailable when state is unknown. (pi/extensions/csl-task-overlay.ts:30; pi/extensions/csl-task-overlay.ts:39; pi/extensions/csl-subagent.ts:50; pi/lib/task-steps.ts:27): Independent static inspection: the activity producer checks the owning session, and the overlay supplies agents only when the published session matches the current session. Run lookup rejects activity explicitly associated with a different task. Recorded executions and reports remain visible without matching activity and receive unavailable state rather than an inferred terminal result.\nRetain copy behavior and Plan as the active-task default. (pi/lib/task-detail.ts:28; pi/lib/task-detail.ts:78; pi/lib/task-browser.ts:146; pi/lib/task-browser.ts:157; pi/lib/task-copy.ts:70): Independent static inspection: Overview Markdown derives its step lines from the same workflow rows as the interactive display. Existing section and record copy paths consume that Markdown. Active tasks mark Plan initial, including an empty-plan fallback, and the browser selects the initial section. Clipboard errors are caught and copying state is cleared in finally.\nRefresh displayed states and preserve recovery and cleanup behavior. (pi/lib/task-detail.ts:79; pi/lib/task-browser.ts:24; pi/lib/task-browser.ts:127; pi/lib/task-browser.ts:479; pi/lib/task-workflow.ts:105): Independent static inspection: live Overview sections poll fresh sections, including terminal tasks with running, queued or needs-reply run rows. Refresh failures retain the previous view and expose a retry notice; subsequent polling can recover. Selection pauses refresh, removed selections fall back to Steps, and browser disposal clears timers. Overlay browsing state resets in finally.\nReview the supplied five-file scope and distinguish inherited checks from independent inspection. (.csl-agent-kit/tasks/artifacts/overview-steps/final.log:1; pi/lib/subagent-roles.ts:22; bin/tasks/lifecycle.js:185): Read all five review.files from the beginning through their continuations. final.log lists exactly those five paths and records two successful TypeScript checks plus demonstrations of Plan default, nested nodes, running-to-failed activity, queued and needs-reply states, unavailable links, and narrow rendering. These are inherited observations. Independently inspected host guards verify captured file evidence, review identity, task version and observed-file hashes before feedback registration; lifecycle feedback checks revalidate snapshot evidence.",
+  "authorEvidence": "Examined demo.mjs and final.log as inherited evidence. The demo constructs synthetic child and activity data and changes an agent from running to failed; final.log records the resulting output and two TypeScript checks. Their execution was not independently repeated. The owner-provided five-file SHA256 comparison and host-managed snapshot/drift verification were inherited.",
+  "limits": "Read-only static pass for the five review.files in snapshot:overview-steps:f3aff3385a594dff4c5a764561d70bbe732defe6459cef56b10a6a6878a5430f, with relevant callers and host guards inspected within grants. No live terminal, tests, suite, clipboard interaction or independent digest computation was performed. Git diffs were inspected where available; the overlay diff uses a substantially older baseline, so conclusions rely on the supplied current source. Findings: none."
+}

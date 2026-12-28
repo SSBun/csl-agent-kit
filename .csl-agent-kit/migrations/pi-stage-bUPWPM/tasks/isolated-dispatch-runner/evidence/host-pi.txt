@@ -1,0 +1,133 @@
+Pi 主机入口核对。下列为本机实际安装的只读源码片段，含原行号与文件摘要。未调用模型采样。
+1.10.0
+Pi RPC ready: solo, reviewed. No prompts sent.
+{
+  "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+  "manifest": {
+    "digest": "8543db5d0adc4eb361ec97a6dc9a0e39749ec9f25908f5405187d792b63fc4e4",
+    "model": "magpie/codex/gpt-6.1-sol",
+    "version": "1.10.0",
+    "node": "v22.22.3",
+    "thinking": "low",
+    "limits": {
+      "limit": 200000,
+      "childLimit": 120000,
+      "cap": 4,
+      "timeout": 300000
+    },
+    "code": "09fa992a7c869ef04af40238ef5acb56b47373a62f07d372ee06938770079de7",
+    "provider": "1567d8c1176ce8d85fee9ffbf078ff2c7d4c1fb828582831d931976d107a7f41",
+    "sdk": "1.4.0"
+  },
+  "prepared": 60
+}
+25acb952f7dacbf4a9d3f9a126dd5d754f20addb77358d8eff9ef63bf555b425  cli/args.js
+4351b7e992e1b55f41c8bfcdb155d7436b3e12db9cad4d0f5e3f8d022f220c43  main.js
+ac22c3fc51f351427a575a703706bc72a191271d736fdd213c55a7e4ca50e20e  modes/rpc/rpc-mode.js
+cli/args.js
+124         else if (arg === "--no-session") {
+125             result.noSession = true;
+151         else if ((arg === "--tools" || arg === "-t") && i + 1 < args.length) {
+152             const tools = args[++i]
+153                 .split(",")
+154                 .map((s) => s.trim())
+155                 .filter((name) => name.length > 0);
+156             const error = getToolListError(tools);
+157             if (error) {
+158                 result.diagnostics.push({ type: "error", message: `${arg}: ${error}` });
+159             }
+160             else {
+161                 result.tools = tools;
+162             }
+163         }
+197         else if (arg === "--no-extensions" || arg === "-ne") {
+198             result.noExtensions = true;
+199         }
+200         else if (arg === "--no-mcp") {
+201             result.noMcp = true;
+202         }
+225         else if (arg === "--no-skills" || arg === "-ns") {
+226             result.noSkills = true;
+227         }
+228         else if (arg === "--no-prompt-templates" || arg === "-np") {
+229             result.noPromptTemplates = true;
+230         }
+231         else if (arg === "--no-themes") {
+232             result.noThemes = true;
+233         }
+234         else if (arg === "--no-context-files" || arg === "-nc") {
+235             result.noContextFiles = true;
+236         }
+main.js
+706                 additionalSkillPaths: resolvedSkillPaths,
+707                 additionalPromptTemplatePaths: resolvedPromptTemplatePaths,
+708                 additionalThemePaths: resolvedThemePaths,
+709                 noExtensions: parsed.noExtensions,
+710                 disabledBuiltinExtensions: parsed.noMcp ? ["mcp"] : undefined,
+711                 noSkills: parsed.noSkills,
+712                 noPromptTemplates: parsed.noPromptTemplates,
+713                 noThemes: parsed.noThemes,
+714                 noContextFiles: parsed.noContextFiles,
+715                 systemPrompt: parsed.systemPrompt,
+716                 appendSystemPrompt: parsed.appendSystemPrompt,
+modes/rpc/rpc-mode.js
+240         unsubscribe = session.subscribe((event) => {
+241             output(toJsonEvent(event));
+242             if (event.type === "agent_settled") {
+243                 checkShutdownRequested();
+315             case "prompt": {
+316                 // Start prompt handling immediately, but emit the authoritative response only after
+317                 // prompt preflight succeeds. Queued and immediately handled prompts also count as success.
+318                 let preflightSucceeded = false;
+319                 // Extension commands run inside prompt(); defer shutdown requests until it settles.
+320                 activeCommands++;
+321                 void session
+322                     .prompt(command.message, {
+323                     images: command.images,
+324                     streamingBehavior: command.streamingBehavior,
+325                     source: "rpc",
+326                     preflightResult: (disposition) => {
+327                         preflightSucceeded = true;
+328                         output(success(id, "prompt", { disposition }));
+329                     },
+586     /** Dispose the runtime and exit. Runs once; later calls (stdin EOF after a signal) do nothing. */
+587     async function shutdown(exitCode = 0, signal) {
+588         if (shuttingDown)
+589             return;
+590         shuttingDown = true;
+591         unsubscribe?.();
+592         unsubscribeBackpressure?.();
+593         await runtimeHost.dispose();
+594         detachInput();
+595         process.stdin.pause();
+596         if (signal !== "SIGTERM") {
+597             await flushRawStdout();
+598         }
+599         // dispose() only starts killing a running `bash` command, which on Windows loses the race with
+600         // exit. After the last await, so it also catches a shell spawned after the abort.
+601         killTrackedDetachedChildren();
+602         process.exit(exitCode);
+603     }
+604     /**
+647             if (response) {
+648                 output(response);
+649                 await waitForRawStdoutBackpressure();
+650             }
+651             checkShutdownRequested();
+652         }
+653         catch (commandError) {
+654             output(error(command.id, command.type, commandError instanceof Error ? commandError.message : String(commandError)));
+655             await waitForRawStdoutBackpressure();
+656         }
+657     };
+658     const onInputEnd = () => {
+659         void shutdown();
+660     };
+661     process.stdin.on("end", onInputEnd);
+662     detachInput = (() => {
+663         const detachJsonl = attachJsonlLineReader(process.stdin, (line) => {
+664             void handleInputLine(line);
+665         });
+666         return () => {
+667             detachJsonl();
+668             process.stdin.off("end", onInputEnd);

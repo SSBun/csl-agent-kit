@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-09T09:13:17.225Z",
+  "functional": {
+    "count": 43,
+    "passed": true,
+    "evidence": "cli-observations.json"
+  },
+  "syntax": "五个修改或新增的 JavaScript 运行模块通过 node --check",
+  "skillQuality": "agent-memory：通过，零警告",
+  "diffCheck": "git diff --check 通过",
+  "packageFiles": [
+    {
+      "file": "bin/csl-agent-kit.js",
+      "included": true,
+      "sha256": "8f07fb81c4df6708d52d4b766a965474134db7f776569f5f647f63a6e40f00bc"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "included": true,
+      "sha256": "62033dfe5d75d18ee3ec99aab7468766fa6238613d07c79c012ffb84332c7dd8"
+    },
+    {
+      "file": "bin/memory/core.js",
+      "included": true,
+      "sha256": "1a87c29e58bcb5436232dc31a7f9860d146c7df5752bdb7d1528dc1e94cb7274"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "included": true,
+      "sha256": "228f1bc1e6ee86b9f28ec8ac4be5bdb582093c07e5524de4a06ce3795559ea8b"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "included": true,
+      "sha256": "cd9fceb6e7660c7e6ac4bd2e7a6f50427a5970ca8bcde1cee029f70e81f6d8e1"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "included": true,
+      "sha256": "9faedbe26f52765ac49a41334ea4ec3d062b0d2dfc56e6e1bfb06fcf6f901051"
+    },
+    {
+      "file": "skills/meta/agent-memory/SKILL.md",
+      "included": true,
+      "sha256": "447d6d0aab1542f7ce337f7acde58cc68b9547855105bb21bfe71bcb724ded6e"
+    },
+    {
+      "file": "skills/meta/agent-memory/references/cli.md",
+      "included": true,
+      "sha256": "62075ce07247839d1c36375e6d2c1733ce876935e184454b001bf1fc8b36c9b3"
+    },
+    {
+      "file": ".claude-plugin/plugin.json",
+      "included": true,
+      "sha256": "dc5900cddfb1f4edf36771ceaedf17803f5fc9a69890a36fde060ad94251cd9c"
+    }
+  ],
+  "hostDiscovery": {
+    "claudeExplicit": true,
+    "codexRoot": "./skills/",
+    "piRoots": [
+      "./skills"
+    ]
+  },
+  "limitations": [
+    "未运行单元测试或项目测试套件",
+    "未在真实 Claude Code/Codex/Pi 会话中验证 Skill 加载或调用",
+    "仅在本机 Node v22.22.3 与 SQLite 3.51.0 上执行功能检查",
+    "当前会话没有独立 Reviewer 调度工具，尚未完成必需的独立审查"
+  ]
+}

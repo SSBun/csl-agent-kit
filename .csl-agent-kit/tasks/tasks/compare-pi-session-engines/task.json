@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "compare-pi-session-engines",
   "title": "对照实测 Agent Core、极简和完整 Pi Session",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "bench",
-      "description": "构建隔离负载并测量三组运行时"
+      "description": "构建隔离负载并测量三组运行时",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "behavior",
-      "description": "验证权限、生命周期及跨会话状态"
+      "description": "验证权限、生命周期及跨会话状态",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T06:39:55.499Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "极简 Pi Session 值得试点。保留现有调度权限与审查，需显式处理扩展关闭并进一步验证长时内存。",
   "review": {
-    "grade": "R0",
     "reason": "仅实验与聊天反馈，临时探针和数据在仓库外，未修改产品或交付文件。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "f5e08d8562b6c3c0611ab854a01dfd9328d825e32f4adc2ccccafef7a77b26d6",
@@ -61,5 +66,13 @@
     "evidence": "核对 30 个条件各 3 次，0 串错，受控扩展启动次数与预期一致，检查生命周期及两个 SDK 输出。",
     "at": "2026-12-19T06:44:21.779Z"
   },
-  "completedAt": "2026-12-19T06:44:21.862Z"
+  "completedAt": "2026-12-19T06:44:21.862Z",
+  "notes": [
+    {
+      "at": "2026-12-19T06:44:21.779Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

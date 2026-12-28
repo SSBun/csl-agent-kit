@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "csl-agent-kit-renaming-plan",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CSL Agent Kit Renaming Plan",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "盘点所有命名表面：`package.json`、README、各平台 plugin / marketplace manifest、安装脚本、Pi extension、文档和示例命令。"
+    },
+    {
+      "id": "s2",
+      "description": "更新 canonical metadata：把 `csl-skills` 改为 `csl-agent-kit`，把 `CSL Skills` 改为 `CSL Agent Kit`，并把描述从“skill collection”改为“agent toolkit”。"
+    },
+    {
+      "id": "s3",
+      "description": "更新平台 manifest：Claude Code、Cursor、Codex、Pi 的 display name、short / long description、keywords，确保覆盖 skills、plugins、commands、hooks、extensions、多客户端支持。"
+    },
+    {
+      "id": "s4",
+      "description": "更新安装文档：README 中的标题、定位语、repository clone path、`npx skills` 示例、Claude plugin install 示例、Pi install 示例，以及 `scripts/install.sh` 输出提示。"
+    },
+    {
+      "id": "s5",
+      "description": "明确兼容策略：保留 `/CSL:*` 命令名；若 GitHub repo 从 `SSBun/skills` 改名为新路径，文档中说明旧路径依赖 GitHub redirect 或保留旧 install 示例一段时间。"
+    },
+    {
+      "id": "s6",
+      "description": "处理本地状态命名：只在必要时新增 `~/.ssbun-agent-kit/` 之类路径；默认不迁移 `~/.ssbun-skills/`，避免破坏已有 SOP / tips 数据。"
+    },
+    {
+      "id": "s7",
+      "description": "运行验证：JSON manifest 校验、安装脚本语法检查、`npm pack --dry-run --json`、README stale-name grep、workspace diff check。"
+    },
+    {
+      "id": "s8",
+      "description": "做对抗性 review：确认没有误改标准 `skills/` 目录、没有破坏 plugin id、没有把历史分析文档中的旧名当作当前文档误改。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/csl-agent-kit-renaming-plan.md",
+    "sha256": "c86e87f81e9e70c593d9016999647c56a8b7b7945c074f86211a561f847f6ef9",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed",
+      "s8": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 盘点所有命名表面：`package.json`、README、各平台 plugin / marketplace manifest、安装脚本、Pi extension、文档和示例命令。\n- [x] 更新 canonical metadata：把 `csl-skills` 改为 `csl-agent-kit`，把 `CSL Skills` 改为 `CSL Agent Kit`，并把描述从“skill collection”改为“agent toolkit”。\n- [x] 更新平台 manifest：Claude Code、Cursor、Codex、Pi 的 display name、short / long description、keywords，确保覆盖 skills、plugins、commands、hooks、extensions、多客户端支持。\n- [x] 更新安装文档：README 中的标题、定位语、repository clone path、`npx skills` 示例、Claude plugin install 示例、Pi install 示例，以及 `scripts/install.sh` 输出提示。\n- [x] 明确兼容策略：保留 `/CSL:*` 命令名；若 GitHub repo 从 `SSBun/skills` 改名为新路径，文档中说明旧路径依赖 GitHub redirect 或保留旧 install 示例一段时间。\n- [x] 处理本地状态命名：只在必要时新增 `~/.ssbun-agent-kit/` 之类路径；默认不迁移 `~/.ssbun-skills/`，避免破坏已有 SOP / tips 数据。\n- [x] 运行验证：JSON manifest 校验、安装脚本语法检查、`npm pack --dry-run --json`、README stale-name grep、workspace diff check。\n- [x] 做对抗性 review：确认没有误改标准 `skills/` 目录、没有破坏 plugin id、没有把历史分析文档中的旧名当作当前文档误改。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

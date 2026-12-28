@@ -1,18 +1,15 @@
 ---
 name: agent-guard
-description: Deploy and manage Pi Session Guards through chat. Use when the user asks to deploy a Guard, supervise the current task, check progress periodically, prompt authorized work to continue, or inspect, reschedule, pause, resume, stop, or restart a Session Guard. Requires the host's guard_manage tool. Excludes ordinary task execution, persistent Agent Hooks, and system cron jobs.
+description: Create and manage a single Pi Guard mission through main chat. Use for Goal supervision, recurring Loop runs, progress checks, scheduling, status, history, pause, resume, stop and reconciliation. Requires guard_manage. Excludes ordinary task execution, architecture discussion, persistent Agent Hooks and system cron.
 ---
 
 # Agent Guard
 
-Use the main conversation for all requests. The embedded controller runs in the main session. Goal assessments run a fresh read-only `evaluator` subagent through the session model registry. Do not launch a daemon or a replacement Agent.
+Use only the user's direct main chat request. Read the [tool contract](references/tool-contract.md) before management. Check for a persistent session and `guard_manage`. Report missing capabilities. Do not start workers or other sessions.
 
-1. Check for `guard_manage` and a persistent main session. Read the [tool contract](references/tool-contract.md) before using it. If the tool is absent, report the missing Pi extension.
-2. Use `list` and inspect matching records. Preserve pauses, unresolved deliveries, authorization boundaries and the user's original constraints. Never create a second plan to bypass a hold.
-3. Select `goal` for milestone and final assessment with automatic remediation. Select `loop` for independent scheduled tasks with or without a success quota. For explicit supervision requests, identify the final objective, each batch, schedule, stop conditions and a supported verification source. Ask only for material missing information. Refuse to weaken an unsupported verification requirement.
-4. Submit the plan as a JSON string. Use the full Guard ID for changes. Inspect the saved plan and status after changes. Report the ID, scope, next due time, limits and any hold. A created plan does not prove completion.
-5. During automatic work, follow the original authorization and task workflow. Do not change Guard settings. Record a hold with `guard_record_progress` if blocked. Do not repeat uncertain side effects.
-
-Keep routine monitoring and recovery in the runtime. Use normal independent task review when required. A successful tool call proves only that operation. Never report external success from a click or an Agent's own claim.
+1. Read `current`. Pending, running, paused and blocked missions all reserve the session. Do not replace or queue work. If a mission exists, explain its state. Stop only on explicit instruction. For an explicit replacement, confirm the previous mission has left the slot before creating the new one.
+2. Select Goal for one review-locked Task with independent milestone and final assessment. Select Loop for independent scheduled Tasks. Preserve user scope, schedule, limits and permissions. Choose a concise name unless supplied. Never require the user to manage IDs.
+3. Apply the requested change and inspect the saved result. Report the current status, next time, limits and any required intervention. Use history after termination. The `/guard` panel is read-only.
+4. During an automatic attempt, follow the Task workflow. Never manage Guard. Diagnose errors. For confirmed unrecoverable failure without uncertain effects, cancel the Loop Task or block the Goal Task with a reason. For uncertain effects or missing authorization, leave the Task open, call `guard_record_progress` with `blocked` true, then report impact and safe next steps without further tools. Never repeat uncertain writes.
 
 See [routing examples](evals/trigger_cases.json).

@@ -1,0 +1,120 @@
+{
+  "schema": "task/v2",
+  "id": "merge-plan-execution",
+  "title": "合并计划与执行标签",
+  "version": 12,
+  "updatedAt": "2026-12-17T07:27:15.860Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T07:23:55.773Z",
+  "scope": "Pi 任务详情",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "同一标签可查看计划和执行信息"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "merge",
+      "description": "整合详情展示和导航"
+    },
+    {
+      "id": "check",
+      "description": "核对渲染与类型"
+    }
+  ],
+  "startedAt": "2026-12-17T07:24:02.689Z",
+  "states": {
+    "merge": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:24:34.143Z",
+      "result": "合并导航、图表、执行记录和复制内容",
+      "finishedAt": "2026-12-17T07:26:11.499Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:26:11.705Z",
+      "result": "90 和 45 列渲染、滚动、历史切换、复制及类型检查通过",
+      "finishedAt": "2026-12-17T07:27:05.917Z"
+    }
+  },
+  "results": {
+    "t1": "使用当前源码和本任务数据调用 browseTasks，在模拟终端 90/45 列均显示计划 & 执行，向下滚动可见 Result 与运行中步骤，Tab 到历史。copySection 包含图与执行记录。未运行单元测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "detail",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts"
+    },
+    {
+      "id": "browse",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts"
+    },
+    {
+      "id": "copy",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-copy.ts"
+    },
+    {
+      "id": "plan",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts"
+    }
+  ],
+  "summary": "计划和执行共用一个标签，保留滚动、状态和复制。模拟终端检查通过，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标明确，仅合并 Pi 详情展示。影响限于标签、渲染和文本复制，复用现有图与执行数据，无存储或执行逻辑变化，易回退。已核对两种宽度、滚动切换和复制并通过类型检查。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1725632b82d8cd031a5182eaadad52eebb64baffe99e430a85c271f63f02d968",
+        "git": "3bddd6e2ff1b9ad37ad3961be51fe7b68f55261b97bf2a92574157d7730ccfac"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "de02d43e89a654ea1423a142211d413dbaeacaa69580075ca71e3bda9f25f863",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "25b0424c39b1b44431ff961f0e65142548a684730e1e29938672087f1ea9cada",
+        "git": "708a5ddcc78218a6c9784fcad6ec802077e104b90e61200914864931fb9dc30f"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "3d11b3344d405d33cc701af445078d7ee7387a442f20e7b2d4cbeb3a38dbd3c5",
+        "git": "84ecb69df355608054af1c77e76bd1e91cc12d7213968d3e89ff4cfd24df0600"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "925b9c6f6faacd8fab1fbb7afc766354137b36a782c89b562d481bd12d9ac8fe",
+    "snapshot": "snapshot:merge-plan-execution:925b9c6f6faacd8fab1fbb7afc766354137b36a782c89b562d481bd12d9ac8fe"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 diff --check 和 TypeScript 检查通过，已核对合并标签、滚动、切换和复制。",
+    "at": "2026-12-17T07:27:15.656Z"
+  },
+  "completedAt": "2026-12-17T07:27:15.860Z"
+}

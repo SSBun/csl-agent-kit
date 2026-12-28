@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "task-contract-dedup",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 Task 常驻契约重复细节",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "常驻 Contract 移除详细规则重复，保留稳定触发、顺序、停止边界和权威协议入口。"
+    },
+    {
+      "id": "t2",
+      "description": "Task、Queue、Plan 与审查流程完整一致，现有确认策略和质量保障保持不变。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-contract-dedup.md",
+    "sha256": "b8673f491e2d3ce4871501ee62df7dbc246c86e02f300a271cf646c5e7b8b8c6",
+    "kind": "task",
+    "parent": "optimize-task-workflow",
+    "status": "completed",
+    "original": "Completed (2026-10-22 21:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-contract-dedup/reviews/round-01.md",
+        "hash": "a111f94f101625dafce0559edf23baaa506dd5169ab94cf714765c18bfc93ced",
+        "snapshot": "artifacts/task-contract-dedup/evidence/d9170575cdb53e7cab2a4aa6318eb3edd60f4a4da5f328c3aeb93a21287de292.json",
+        "digest": "d9170575cdb53e7cab2a4aa6318eb3edd60f4a4da5f328c3aeb93a21287de292",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 精简常驻Contract中重复的格式与计数细节，保留稳定路由、执行和停止边界。\n2. 对照Task/Review/Target/Grading权威章节核对每条移除细节仍有归属，更新契约检查。\n3. 检查集成、质量与当前范围独立审查，保持并行Context改动。",
+    "result": "- T1: 常驻Contract从17274缩至15577bytes（-9.8%）；重复模式/ledger/assessment细节映射见evidence/authority-map.md，各权威原文仍在；并行Context区块逐字节不变。\n- T2: Task/Queue/Plan及Review权威与稳定gate对照通过，组合回归191/191（evidence/integration.log）。排除已核实旧maintenance断言及整组Hook预算失败案例；后者当前/HEAD隔离均通过，日志保留。agent-hooks质量0失败1621tokens长度warning，diff check通过；不声称真实Agent行为回放或全仓全绿。\n- Review gate: Passed — round-01独立复核无阻塞项，9项检查与前后快照匹配；按本次用户接受的隔离例外执行",
+    "verification": "- Passed: 最终源和18文件快照仍匹配，报告digest与归属通过，独立核对9/9及组合191/191支持T1/T2；保留两项已披露检查例外、长度warning与非真实行为回放边界。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

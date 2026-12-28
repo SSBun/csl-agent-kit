@@ -1,0 +1,12 @@
+{"id":"task-open-status","version":1,"type":"task.created","at":"2026-12-16T03:31:35.162Z","change":{"status":"pending","planRevision":1}}
+{"id":"task-open-status","version":2,"type":"task.start","at":"2026-12-16T03:31:35.213Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"task-open-status","version":3,"type":"task.node","at":"2026-12-16T03:31:35.305Z","change":{"status":"in_progress","planRevision":1,"nodeId":"route","nodeStatus":"in_progress"}}
+{"id":"task-open-status","version":4,"type":"task.node","at":"2026-12-16T03:33:58.479Z","change":{"status":"in_progress","planRevision":1,"nodeId":"route","nodeStatus":"completed"}}
+{"id":"task-open-status","version":5,"type":"task.node","at":"2026-12-16T03:33:58.593Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"task-open-status","version":6,"type":"task.node","at":"2026-12-16T03:35:29.329Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"task-open-status","version":7,"type":"task.describe","at":"2026-12-16T03:35:29.439Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"task-open-status","version":8,"type":"task.result","at":"2026-12-16T03:35:29.545Z","change":{"status":"in_progress","planRevision":1,"targetId":"nav"}}
+{"id":"task-open-status","version":9,"type":"task.note","at":"2026-12-16T03:35:29.664Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"task-open-status","version":10,"type":"task.assess","at":"2026-12-16T03:35:29.777Z","change":{"status":"in_review","planRevision":1}}
+{"id":"task-open-status","version":11,"type":"task.verify","at":"2026-12-16T03:35:35.486Z","change":{"status":"in_review","planRevision":1}}
+{"id":"task-open-status","version":12,"type":"task.complete","at":"2026-12-16T03:35:35.747Z","change":{"status":"completed","planRevision":1}}

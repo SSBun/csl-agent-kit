@@ -1,0 +1,90 @@
+{
+  "taskId": "memory-candidate-recheck",
+  "snapshot": "snapshot:memory-candidate-recheck:d0a1f642bc4d765e1a94ecd325373466edc423cee6fb2c71ea4d1b8dcf2e6b4b",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d0a1f642bc4d765e1a94ecd325373466edc423cee6fb2c71ea4d1b8dcf2e6b4b",
+  "files": [
+    "bin/memory/core.js",
+    "bin/memory/formation/agent.js",
+    "bin/memory/formation/graph-contract.js",
+    "bin/memory/formation/recheck.js",
+    "bin/memory/formation/worker.js",
+    "evals/memory/contract-boundaries.js",
+    "evals/memory/embedding-formation.js",
+    "evals/memory/fixture-review.js",
+    "evals/memory/graph-runner.js",
+    "evals/memory/isolated-agent.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：明确纠错目标不能被普通检索的反馈过滤阻断。",
+        "location": "bin/memory/core.js:487；bin/memory/formation/recheck.js:61",
+        "observed": "显式目标按范围、active 状态和 id 单独读取，允许当前版本带 incorrect/outdated 反馈或已过有效期，并将反馈交给代理。反例检查：被标记的 active 目标不会再因 eligible 过滤而缺席；目标不存在、版本变化或敏感内容仍会阻止暂存。"
+      },
+      {
+        "requirement": "新生成且可能写入的候选必须先经程序检索，再由代理判断。",
+        "location": "bin/memory/formation/worker.js:74；bin/memory/formation/recheck.js:50；bin/memory/formation/agent.js:80",
+        "observed": "实际入口依次执行候选提案、范围检索与排序、独立代理复核、决策校验和重新提案。复核代理禁用工具；缺少决策、索引不匹配或非法目标均拒绝。skip/duplicate 不进入复核，但没有写入计划；新批次暂存前另有 write 必须携带 review.version=1 的检查，未发现新候选绕过路径。"
+      },
+      {
+        "requirement": "TR-2：只约束新候选，保留原审批和历史暂存提案，不迁移。",
+        "location": "bin/memory/formation/worker.js:98；bin/memory/formation/decisions.js:103；bin/memory/formation/decisions.js:127",
+        "observed": "新批次将复核版本和动作纳入提案及其哈希后暂存；暂存与 payload 清空处于同一队列事务。payload=NULL 的历史任务继续恢复既有提案，decide 保留原审批入口。反例中的旧提案仍可不带复核标记执行，但这是本轮明确保留的范围，不再构成缺陷。"
+      },
+      {
+        "requirement": "复核等待、失败和恢复不能产生未校验写入或重复提交。",
+        "location": "bin/memory/formation/worker.js:84；bin/memory/formation/worker.js:123；bin/memory/core.js:155；bin/memory/store.js:110；bin/memory/graph.js:387",
+        "observed": "A 等待 reviewer 时，另一进程 B 可以提交；A 随后重新提案，未改目标的提案哈希变化会被拒绝。目标版本与 exact/identity 匹配条件在 Core 写事务内再次检查。复核异常发生于暂存前，重试保留原 payload；暂存后恢复复用提案哈希作为幂等键。图提交与 Core 同事务，异常回滚，回执支持重放。未把这些守卫解释为对所有语义相似并发新增的排他保证。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决。显式目标读取绕过普通反馈/有效期过滤，同时保留范围、active 状态和 revision 检查。",
+      "TR-2：按本轮明确修订的范围关闭。新提案具有复核标记和暂存守卫；历史暂存及审批提案明确保留，不要求迁移。"
+    ],
+    "authorEvidence": "未提供作者运行结果或独立自检报告。已读取全部所列文件及其续页；其中 fixture-review 和相关 eval 文件仅作为测试代码检查，未将断言视为已通过的证据。",
+    "limits": "本轮为只读静态审查，未运行测试。检查了所列文件、相关差异，以及获准访问的 queue.js、graph.js、store.js。未独立重算所给快照指纹，也未验证真实模型的判断质量；结论针对所读取代码中的入口、守卫和状态转换，不代表运行验证或完成授权。"
+  },
+  "runId": "70459889-c6df-4590-ac48-bf87482866d3",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318",
+      "git": "a05493ce3201e236c4b8a9619fa5e043a53cba54d953d77bd45e82a803072194"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决。显式目标读取绕过普通反馈/有效期过滤，同时保留范围、active 状态和 revision 检查。",
+    "TR-2：按本轮明确修订的范围关闭。新提案具有复核标记和暂存守卫；历史暂存及审批提案明确保留，不要求迁移。"
+  ],
+  "checks": "TR-1：明确纠错目标不能被普通检索的反馈过滤阻断。 (bin/memory/core.js:487；bin/memory/formation/recheck.js:61): 显式目标按范围、active 状态和 id 单独读取，允许当前版本带 incorrect/outdated 反馈或已过有效期，并将反馈交给代理。反例检查：被标记的 active 目标不会再因 eligible 过滤而缺席；目标不存在、版本变化或敏感内容仍会阻止暂存。\n新生成且可能写入的候选必须先经程序检索，再由代理判断。 (bin/memory/formation/worker.js:74；bin/memory/formation/recheck.js:50；bin/memory/formation/agent.js:80): 实际入口依次执行候选提案、范围检索与排序、独立代理复核、决策校验和重新提案。复核代理禁用工具；缺少决策、索引不匹配或非法目标均拒绝。skip/duplicate 不进入复核，但没有写入计划；新批次暂存前另有 write 必须携带 review.version=1 的检查，未发现新候选绕过路径。\nTR-2：只约束新候选，保留原审批和历史暂存提案，不迁移。 (bin/memory/formation/worker.js:98；bin/memory/formation/decisions.js:103；bin/memory/formation/decisions.js:127): 新批次将复核版本和动作纳入提案及其哈希后暂存；暂存与 payload 清空处于同一队列事务。payload=NULL 的历史任务继续恢复既有提案，decide 保留原审批入口。反例中的旧提案仍可不带复核标记执行，但这是本轮明确保留的范围，不再构成缺陷。\n复核等待、失败和恢复不能产生未校验写入或重复提交。 (bin/memory/formation/worker.js:84；bin/memory/formation/worker.js:123；bin/memory/core.js:155；bin/memory/store.js:110；bin/memory/graph.js:387): A 等待 reviewer 时，另一进程 B 可以提交；A 随后重新提案，未改目标的提案哈希变化会被拒绝。目标版本与 exact/identity 匹配条件在 Core 写事务内再次检查。复核异常发生于暂存前，重试保留原 payload；暂存后恢复复用提案哈希作为幂等键。图提交与 Core 同事务，异常回滚，回执支持重放。未把这些守卫解释为对所有语义相似并发新增的排他保证。",
+  "authorEvidence": "未提供作者运行结果或独立自检报告。已读取全部所列文件及其续页；其中 fixture-review 和相关 eval 文件仅作为测试代码检查，未将断言视为已通过的证据。",
+  "limits": "本轮为只读静态审查，未运行测试。检查了所列文件、相关差异，以及获准访问的 queue.js、graph.js、store.js。未独立重算所给快照指纹，也未验证真实模型的判断质量；结论针对所读取代码中的入口、守卫和状态转换，不代表运行验证或完成授权。"
+}

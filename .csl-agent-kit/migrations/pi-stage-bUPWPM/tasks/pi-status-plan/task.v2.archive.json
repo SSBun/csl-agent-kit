@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "pi-status-plan",
+  "title": "Pi 工具状态栏优化方案",
+  "version": 8,
+  "updatedAt": "2026-12-25T06:32:34.530Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T06:32:09.383Z",
+  "scope": "仅给出分隔、宽度和当前状态显示方案",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "可对照的中英文布局、宽度策略与实现边界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-25T06:32:09.469Z",
+  "notes": [
+    {
+      "at": "2026-12-25T06:32:33.875Z",
+      "kind": "plan",
+      "text": "Pi 状态栏方案：底栏常驻 ○ Guard 空闲 │ Mem ⚡ │ SOLO │ Git Δ107 │ MCP 12。等待时改为 ◷ Guard 等待，任务区只显示活动计划、进度与本地化执行时刻，完成和停止后移入历史。异常优先，窄屏逐步省略正常状态，保留点击和告警。先改自有模块，再核实第三方状态接口，避免解析文案。验收中英文、跨日、宽度、点击和状态切换。",
+      "planRevision": 1
+    }
+  ],
+  "summary": "Pi 状态栏方案：底栏常驻 ○ Guard 空闲 │ Mem ⚡ │ SOLO │ Git Δ107 │ MCP 12。等待时改为 ◷ Guard 等待，任务区只显示活动计划、进度与本地化执行时刻，完成和停止后移入历史。异常优先，窄屏逐步省略正常状态，保留点击和告警。先改自有模块，再核实第三方状态接口，避免解析文案。验收中英文、跨日、宽度、点击和状态切换。",
+  "results": {
+    "t1": "截图约76列，示例约48列。核对 Pi 1.10 footer 拼接和 Guard paint 空闲回退。方案已登记。"
+  },
+  "childVersions": {},
+  "required": false,
+  "review": {
+    "reason": "仅提供界面设计建议，无实现变动",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "b68929e07b55b13a7db0ef9273972b2a0e3ce04dbafaed967af9df95a7673e68",
+    "snapshot": "snapshot:pi-status-plan:b68929e07b55b13a7db0ef9273972b2a0e3ce04dbafaed967af9df95a7673e68"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "对照截图、现有状态来源和中英文宽度估算，注明第三方集成限制。",
+    "at": "2026-12-25T06:32:34.414Z"
+  },
+  "completedAt": "2026-12-25T06:32:34.530Z"
+}

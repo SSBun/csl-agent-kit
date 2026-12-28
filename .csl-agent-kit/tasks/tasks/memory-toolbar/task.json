@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-toolbar",
   "title": "在任务列表上方展示 Memory 运行状态和下载进度",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "bar",
-      "description": "接入只读状态及单行渲染"
+      "description": "接入只读状态及单行渲染",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "show",
-      "description": "验证进度、窄屏与清理"
+      "description": "验证进度、窄屏与清理",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T14:10:12.944Z",
@@ -82,9 +88,8 @@
   ],
   "summary": "任务上方新增只读 Memory 行，下载每秒刷新，其余五秒。窄屏优先百分比。",
   "review": {
-    "grade": "R1",
     "reason": "目标为固定单行展示；范围局限面板及已有分段计数，独立 Container 子项不改任务命中映射；探针只读且失败显示不可用，分段清单在校验结束清理不影响校验发布；实际组件五档宽度、状态变化与释放及类型检查均通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "bin/memory/panel-status.js",
@@ -116,5 +121,13 @@
     "evidence": "最终 JS 语法及 TS 无输出检查通过，模拟 TUI 与只读状态符合要求。未运行单元测试或真实终端鼠标验证。",
     "at": "2026-12-16T14:12:40.321Z"
   },
-  "completedAt": "2026-12-16T14:12:40.856Z"
+  "completedAt": "2026-12-16T14:12:40.856Z",
+  "notes": [
+    {
+      "at": "2026-12-16T14:12:40.321Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

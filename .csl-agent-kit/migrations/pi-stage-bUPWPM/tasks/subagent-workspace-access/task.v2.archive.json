@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-workspace-access",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P2 子代理按需探索授权工作区",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Explorer 和 Reviewer 按需分页读取及搜索授权工作区，取消预加载总量限制，保留只读权限和预算，独立核验快照及额外证据漂移。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "e144a44a3b2ac0e3bd387b7c99eaf6d2ceb7e740ce9733cd8930324d080a4912"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-workspace-access.md",
+    "sha256": "f404146a3517f629445814fb44f0334089798ab83989b8d725a3bbf40c58a704",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 21:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 更新 S5 权限与取证契约。\n2. 按需读取、受限检索及 Git 工具，保留 P1；在执行边界限制预算。\n3. 保存补充证据并核对登记、通过和完成时的失效路径。",
+    "result": "- T1: 两版 Pi SDK 离线会话均完成 20 轮分页审查，授权 10 文件、搜索 1201 行、Git 查看、越界拒绝、预算终止、额外证据变更失效和 P1 兼容行为见日志 003。\n- Review gate: Skipped — [no-subagent] 当前会话只加载 P1 无工具分析与配置工具，未暴露 csl_review_spawn 或其他合格的独立审查派发工具。",
+    "verification": "- Passed: 实现快照、Topic 版本、两版 Pi 严格类型与模拟会话、语法和技能检查无失败。未跑项目测试或真实模型。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

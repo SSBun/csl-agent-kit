@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "overview-steps",
   "title": "Overview 统一显示步骤与代理状态",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "合并重复步骤，展示子任务及代理状态"
+      "description": "合并重复步骤，展示子任务及代理状态",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对动态更新、缺失状态和复制"
+      "description": "核对动态更新、缺失状态和复制",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:14:56.578Z",
@@ -90,9 +96,8 @@
   ],
   "summary": "Overview 的 Steps 默认展开，按层级列出计划步骤、子任务与当前会话可关联的运行，未知状态标注 unavailable。",
   "review": {
-    "grade": "R2",
     "reason": "涉及跨会话状态来源、子任务层级和详情刷新",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-task-overlay.ts",
@@ -377,6 +382,12 @@
       "kind": "review",
       "text": "核对五项哈希、递归层级、关联运行与刷新。首轮无法独立计算指纹，复审核对宿主校验，无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:24:02.234Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

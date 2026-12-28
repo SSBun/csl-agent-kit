@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-colorful-terminal-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 极简彩色终端风格改版",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory Dashboard 呈现极简、带彩色语义强调的终端风格，形成清晰的服务器仪表盘布局。"
+    },
+    {
+      "id": "t2",
+      "description": "保留最新记忆变更置顶、默认仅有变更筛选、其他区块默认折叠、分页及文件变更浮窗等现有功能。"
+    },
+    {
+      "id": "t3",
+      "description": "页面在桌面与窄屏保持可读、可操作，颜色不作为状态的唯一表达。"
+    }
+  ],
+  "scope": "仅修改Memory Dashboard三个前端资源。保留所有查询、维护、授权及存储逻辑，不引入框架、字体下载、图像生成或模拟服务器指标。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-colorful-terminal-design.md",
+    "sha256": "19574cbb95601de054e51533f47fffa0c8d49544606a4aababc40e51470c18b6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 11:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 以终端配色与等宽字体统一服务摘要、列表、折叠区和浮窗。\n2. 用已有status返回值呈现真实全局服务快照，保留原始详细状态与现有入口。\n3. 在实际浏览器核验桌面、窄屏、筛选、分页、空状态、离线和键盘交互。",
+    "result": "- T1: 实际Chrome截图目检确认深色等宽终端布局、细线分区、彩色状态与真实服务摘要；四项摘要与status一致。\n- T2: 默认仅有变更及唯一展开记录区保留；实际分页1—20/42到21—40/42，全部记录重置1—20/176；默认文件浮窗及Esc焦点返回正常。\n- T3: 1440px桌面和390px窄屏无横向溢出，浮窗窄屏单列；状态有文字，文字对比度最低7.62:1；减少动态、空状态和离线提示正常。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终JS语法和git diff --check通过；截图及源码快照绑定当前内容，实际页面检查通过。会话绑定失败不冒充成功，规范任务记录已维护。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

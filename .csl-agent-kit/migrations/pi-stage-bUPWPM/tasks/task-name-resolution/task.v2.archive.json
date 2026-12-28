@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "task-name-resolution",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持按任务名称暂停与恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可以用任务名称定位并暂停或恢复原任务，不必先取得任务 ID。"
+    },
+    {
+      "id": "t2",
+      "description": "名称匹配多个任务时展示可区分的候选，不自动操作不确定的任务；保留 ID 入口。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-name-resolution.md",
+    "sha256": "0cb5b595890faea4e1273d89971ae048ededcfe511af86ca835b8a71d562bab3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-12 17:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. CLI 增加只读名称查找，让 show、pause、resume 支持唯一完整名称，保留精确 ID 优先。\n2. 更新 task 入口与暂停恢复说明，明确同名、部分名称及候选序号的选择边界。\n3. 在临时工作区验证按名称操作、重复名称无写入、部分名称只给候选、名称规范化及 ID 兼容；运行语法、技能质量与差异检查，不运行测试套件。",
+    "result": "- T1: 临时工作区实际 CLI 核对完整名称可暂停和恢复原任务并回读摘要；当前项目 find 按名称定位成功，task 指引明确用户不必查 ID。\n- T2: 同名时拒绝 show/pause/resume 并显示带编号的候选；部分名称、未找到和空白不写入；全记录及索引字节对照通过，精确 ID 兼容与优先行为通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终两项 JS 语法、工作区 validate 和 diff check 通过；四文件 snapshot 由 finalize 复核；自评及行为证据仍适用，无后续源码变动。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

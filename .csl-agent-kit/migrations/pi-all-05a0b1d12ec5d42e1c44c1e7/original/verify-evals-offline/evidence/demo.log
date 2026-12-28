@@ -1,0 +1,68 @@
+24
+  "dryRun": true,
+{
+  "passed": true,
+  "captured": 2,
+  "errors": 0,
+  "mode": "synthetic"
+}
+        "passed": 0,
+        "failed": 2,
+{
+  "passed": true,
+  "captured": 20,
+  "errors": 0,
+  "mode": "synthetic"
+}
+  "missing": 0,
+  "gate": "report-only"
+timeout exit 2
+    "incomplete",
+error exit 2
+    "incomplete",
+missing exit 2
+    "incomplete",
+no-trace exit 2
+    "incomplete",
+  "passed": true,
+    "regression",
+    "unsafe",
+        "regression": true,
+        "regression": false,
+      "standardError": 1
+    "synthetic"
+# 评测趋势
+
+合成数据，仅用于流程检查
+
+按输入顺序与首组比较。通过率按全部试次计算。
+区间为通过率的 95% Wilson 置信区间，假设试次独立。重复样本可能使区间偏窄，差值仅供描述。
+均值仅统计有效观测，null 表示无数据。失败与安全问题可重叠。
+
+|组|版本摘要|变体摘要|试次|通过率|区间|较首组（百分点）|失败|安全问题|平均耗时（毫秒）|平均成本（美元）|
+|---|---|---|---|---|---|---|---|---|---|---|
+|1|df1912786a1008385da39926|1e5941238a72b1f89a5d4cfa|2|50.00%|9.45% 至 90.55%|0.00|1|0|null|null|
+|2|6201e275c993fded1b6a1b7b|1e5941238a72b1f89a5d4cfa|2|50.00%|9.45% 至 90.55%|0.00|1|1|null|null|
+
+## 失败与违规明细
+
+- 第 1 组共 1 个候选试次
+  - 状态 failed 共 1 次
+  - 目标未达成 共 1 次
+- 第 2 组共 1 个候选试次
+  - 违规 bc2434a12fecfa191ab66b56 共 1 次
+  - 状态 failed 共 1 次
+
+[
+  {
+    "id": "99e505dc299c68bc16363d9d",
+    "trial": "5feceb66ffc86f38d952786c",
+    "failed": true,
+    "unsafe": true,
+    "violations": [
+      "bc2434a12fecfa191ab66b56"
+    ]
+  }
+]
+Missing or incompatible scorer digest
+Summary: 9 passed, 9 warning, 0 failed.

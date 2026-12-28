@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-language",
   "title": "通用面板语言设置",
   "version": 24,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "settings",
-      "description": "增加通用设置与语言保存"
+      "description": "增加通用设置与语言保存",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "panels",
-      "description": "接入面板并验证"
+      "description": "接入面板并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T06:36:10.282Z",
@@ -57,6 +63,12 @@
       "kind": "review",
       "text": "核实 TR-1 活动详情传入翻译函数、回退任务区及中文表头并用 145 列预览复核。无阻断发现，跨进程并发保存仍沿用原有文件替换策略。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:54:11.431Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -160,9 +172,8 @@
   ],
   "summary": "通用语言设置与各主要面板共用。修复 TR-1 活动详情。部分动态提示、错误和详情仍英文，未运行测试。",
   "review": {
-    "grade": "R2",
     "reason": "多个面板交互和保存，复核 TR-1",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",

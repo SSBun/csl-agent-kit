@@ -1,0 +1,85 @@
+{
+  "schema": "task/v2",
+  "id": "graph-status-badges",
+  "title": "修正分支图对齐并添加状态色块",
+  "version": 11,
+  "updatedAt": "2026-12-16T00:48:21.210Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T00:45:40.834Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "ui",
+      "description": "固定轨道列，状态使用矩形底色并紧随内容"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "render",
+      "description": "分离轨道和状态绘制"
+    },
+    {
+      "id": "check",
+      "description": "检查多宽度、动画和复制"
+    }
+  ],
+  "startedAt": "2026-12-16T00:45:48.401Z",
+  "states": {
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:46:15.018Z",
+      "result": "轨道只绘制制表线，状态和动画移到矩形反色标签。",
+      "finishedAt": "2026-12-16T00:47:44.421Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:47:44.508Z",
+      "result": "五档宽度均有 17 个底色标签，13 个节点动画前后列一致，Plan 有 6 个标签，内存复制无 ANSI。",
+      "finishedAt": "2026-12-16T00:48:19.997Z"
+    }
+  },
+  "results": {
+    "ui": "32、38、72、120、180 列组件检查标签完整及列宽。首尾与汇合列相同，动画不移动图形。类型检查通过。"
+  },
+  "childVersions": {},
+  "summary": "固定制表线节点，状态和转动符号移至主题反色矩形标签。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅变更只读组件排版及样式，复用原有节点、颜色、事件和动画，数据与路由不变。模拟覆盖多宽度、复制、详情及动画，可退出恢复。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "647d3441d96fc64d5dce091abc86c3f0263522acad204edc9956ee56d1af7485",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "c2fb2ee7073b808ee747da044325039dda751d0dae3b4b0a1e2d6c43c62281a7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "2fddfe08058fb18c4f7b4847e71b6671504e0e7abd95979573f92d3dbf0902df",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "b8f3546d92afd7cb424e628da685cb05492dbfcb4cebf2723ebccc3b690bb79d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "73237c6c089154afdbeb758dc263eabf9559d3533844264abc11beda9d4f983a",
+    "snapshot": "snapshot:graph-status-badges:73237c6c089154afdbeb758dc263eabf9559d3533844264abc11beda9d4f983a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "重跑组件验证通过。未实测 Rex 字体像素或运行单元测试。",
+    "at": "2026-12-16T00:48:21.019Z"
+  },
+  "completedAt": "2026-12-16T00:48:21.210Z"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-037",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "关键词化 Tips 按需注入",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "审查现有 tips 存储、Codex/Pi 生命周期、SOP candidate 实现及回归测试。"
+    },
+    {
+      "id": "s2",
+      "description": "确定 JSON 存储、关键词匹配、`\"*\"` 全局关键词及 6 条本地 tip 的候选映射。"
+    },
+    {
+      "id": "s3",
+      "description": "将 tips 改为按 prompt 关键词匹配，只把命中的 tip 注入对应 turn 的上下文。"
+    },
+    {
+      "id": "s4",
+      "description": "更新跨客户端实现、诊断、文档与回归测试。"
+    },
+    {
+      "id": "s5",
+      "description": "按用户确认的 150 字符单条上限迁移本地数据，并重装本地 Codex plugin。"
+    },
+    {
+      "id": "s6",
+      "description": "完成全量静态、打包与 `skill-quality` 审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-037.md",
+    "sha256": "287f6c47a7bdc55832c5c9c9193541c25223e6917ef393ec7c7ff4b94c1a907a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 审查现有 tips 存储、Codex/Pi 生命周期、SOP candidate 实现及回归测试。\n- [x] 确定 JSON 存储、关键词匹配、`\"*\"` 全局关键词及 6 条本地 tip 的候选映射。\n- [x] 将 tips 改为按 prompt 关键词匹配，只把命中的 tip 注入对应 turn 的上下文。\n- [x] 更新跨客户端实现、诊断、文档与回归测试。\n- [x] 按用户确认的 150 字符单条上限迁移本地数据，并重装本地 Codex plugin。\n- [x] 完成全量静态、打包与 `skill-quality` 审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

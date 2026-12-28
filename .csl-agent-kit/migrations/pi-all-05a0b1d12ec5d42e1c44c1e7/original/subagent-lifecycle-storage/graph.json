@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "subagent-archive-restore"
+    },
+    {
+      "id": "n2",
+      "taskId": "subagent-storage-cleanup"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

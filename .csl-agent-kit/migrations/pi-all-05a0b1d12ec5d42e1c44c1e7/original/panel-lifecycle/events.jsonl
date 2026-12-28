@@ -1,0 +1,12 @@
+{"id":"panel-lifecycle","version":1,"type":"task.created","at":"2026-12-19T09:26:55.227Z","change":{"status":"pending","planRevision":1}}
+{"id":"panel-lifecycle","version":2,"type":"task.start","at":"2026-12-19T09:27:00.798Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"panel-lifecycle","version":3,"type":"task.node","at":"2026-12-19T09:27:17.044Z","change":{"status":"in_progress","planRevision":1,"nodeId":"render","nodeStatus":"in_progress"}}
+{"id":"panel-lifecycle","version":4,"type":"task.node","at":"2026-12-19T09:29:09.272Z","change":{"status":"in_progress","planRevision":1,"nodeId":"render","nodeStatus":"completed"}}
+{"id":"panel-lifecycle","version":5,"type":"task.node","at":"2026-12-19T09:29:09.475Z","change":{"status":"in_progress","planRevision":1,"nodeId":"preview","nodeStatus":"in_progress"}}
+{"id":"panel-lifecycle","version":6,"type":"task.node","at":"2026-12-19T09:29:27.026Z","change":{"status":"in_progress","planRevision":1,"nodeId":"preview","nodeStatus":"completed"}}
+{"id":"panel-lifecycle","version":7,"type":"task.describe","at":"2026-12-19T09:29:27.149Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"panel-lifecycle","version":8,"type":"task.result","at":"2026-12-19T09:29:27.271Z","change":{"status":"in_progress","planRevision":1,"targetId":"steps"}}
+{"id":"panel-lifecycle","version":9,"type":"task.note","at":"2026-12-19T09:29:27.390Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"panel-lifecycle","version":10,"type":"task.assess","at":"2026-12-19T09:29:27.508Z","change":{"status":"in_review","planRevision":1}}
+{"id":"panel-lifecycle","version":11,"type":"task.verify","at":"2026-12-19T09:29:30.708Z","change":{"status":"in_review","planRevision":1}}
+{"id":"panel-lifecycle","version":12,"type":"task.complete","at":"2026-12-19T09:29:30.951Z","change":{"status":"completed","planRevision":1}}

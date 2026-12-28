@@ -1,0 +1,99 @@
+{
+  "taskId": "guard-task-attention",
+  "snapshot": "snapshot:guard-task-attention:b810de2058279df438c186ca37f8e5745a4d91e0548ea4ade025d54f1bcc4474",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b810de2058279df438c186ca37f8e5745a4d91e0548ea4ade025d54f1bcc4474",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "类别：异常恢复与报告；严重性：中。Goal 发生不可恢复错误并阻塞 Task 后，应允许主代理向用户报告，并以 Needs Attention 暂停。",
+        "location": "pi/extensions/csl-guard.ts:215–218；pi/lib/embedded-guard.ts:252–255、436–447、536–554",
+        "trigger": "自动 Goal 回合按照提示先执行 Task block，随后调用工具记录 summary、读取诊断信息或请求 guard_record_progress。此路径可行：bin/tasks/lifecycle.js:141–148 将 Task 改为 blocked，207–211 明确允许对 blocked Task 写入 summary；但下一次 tool_call 会先调用 eligible()，this.task() 因 blocked 状态抛错，继而 interrupt() 清除 pending，扩展再调用 context.abort()。",
+        "impact": "Task 已成功阻塞，但主代理的后续报告流程被强制中止，无法继续生成约定的最终错误、影响与下一步说明。Guard 同时进入 unknown，而不是 settled() 中为已知 Task blocked 状态准备的 blocked 分支；用户需要额外进行不确定交付协调。现有 pending.blocked 门禁只覆盖先调用 guard_record_progress 的路径，不能保护直接阻塞 Task 的规定流程。",
+        "fix": "对已知 Task blocked/paused 等异常状态，禁止后续工具时保留当前回合并返回可供模型处理的阻止结果，让主代理完成最终报告，再由 settled() 记录已知暂停状态。保留真正失效或不确定交付路径的中断保护。补充静态对应的扩展用例：Task block 成功后再次请求工具，验证不 abort、仍可最终回复，结算为 blocked。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Goal 与普通 Loop 允许主代理处理普通工具错误。",
+        "location": "pi/lib/embedded-guard.ts:34–36、474–518；tests/guard-controller.test.mjs:76–104、253–277",
+        "observed": "monitorsTask 对 Goal 和无 tool 的 Loop 生效，toolStart 不为它们创建旧工具收据，因此普通错误不会进入基于收据的立即 interrupt 分支；提示也要求诊断和安全恢复。用例静态覆盖错误后仍 eligible 的情况。反向检查：保存的 tool-bound Loop 不满足 monitorsTask，仍保留原先的错误收据保护。未运行用例。"
+      },
+      {
+        "requirement": "任务异常暂停、显示 Needs Attention，并保留最终报告机会。",
+        "location": "pi/extensions/csl-guard.ts:211–218、231–234；pi/lib/embedded-guard.ts:521–554；pi/lib/guard-label.ts:10–18、61–62；pi/lib/guard-runtime-preview.ts:119、142",
+        "observed": "显式 blocked note 保留 pending，后续工具返回 block 而不直接 abort，settled 后暂停；blocked、unknown、exhausted 均显示 Needs Attention，并在面板呈现原因。反例检查发现直接 Task block 后的工具请求仍会触发 abort，详见 TR-1。"
+      },
+      {
+        "requirement": "普通 Loop 以 Task 完成或取消结算；取消后暂停，显式恢复。",
+        "location": "pi/lib/guard-loop.ts:7–40、100–133；pi/lib/embedded-guard.ts:338–341、531–561；tests/guard-controller.test.mjs:59–104",
+        "observed": "普通 Loop 接受 completed/cancelled，均增加 finished；取消增加 failed，设置 blocked，删除已结算 round，阻止自动继续。最后一轮取消后的 resume 转为 completed。反向检查：旧 tool-bound Loop 在 roundTask 中仍拒绝 cancelled，并继续检查原有目标与验收证据。"
+      },
+      {
+        "requirement": "不确定交付防重、过期唤醒拒绝与恢复保持原任务。",
+        "location": "pi/lib/embedded-guard.ts:123–138、287–329、363–421、450–472、481–499；pi/lib/guard-delivery.ts:5–8；tests/guard-controller.test.mjs:402–575",
+        "observed": "unknown 阻止计时调度及创建新计划；接收唤醒检查 guardId、attempt、seen 和完整提示；旧交付在执行前持久化 reservation，结果凭证跨回合检查复用，迟到结果只更新原记录。resolve 校验原 Task、attempt 及 reservation，并保留显式恢复边界。相关用例包含旧唤醒、重复凭证、重启和迟到结果，但这些仅为静态覆盖证据。"
+      },
+      {
+        "requirement": "保留旧计划合约，并支持普通 Loop 的新配置。",
+        "location": "pi/lib/embedded-guard.ts:56–77、115–120；pi/lib/guard-controller.ts:67–109；pi/lib/guard-loop.ts:7–40；skills/meta/agent-guard/references/tool-contract.md:9–16",
+        "observed": "恢复使用 plan(..., true)，允许读取旧 tool-bound Loop；新建 Loop 拒绝 tool、match 和 minimumDeliverySeconds。未指定 mode 的计划仍使用旧验收源规则。普通 Loop 可缺省 criteria；旧绑定工具的 Loop 保留目标描述、criteria、独立验收及交付凭证检查。"
+      }
+    ],
+    "risks": [
+      "Target guard-task-attention：快照身份与漂移校验由宿主负责，本次未独立验证 fingerprint；宿主若检测到漂移，需要重新核对对应代码位置。",
+      "Target guard-task-attention：Pi 1.4.0 外部事件转发与非 terminate 工具阻止行为仅采用用户提供的接口参考，未直接读取工作区外实现，亦未验证运行时行为。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自查报告或运行记录。已将指定测试文件作为静态用例材料完整读取；用例名称中的 E2E 不视为执行证明。用户提供的外部依赖行号仅作为接口参考，与本次直接检查分开。",
+    "limits": "本次为独立、只读静态审查。已从头按续读顺序读取 review.files 的全部八个文件，并检查相关 Git diff、目录、调用辅助模块，以及 Task 状态写入和 context 消费路径。未运行测试、未修改文件、未执行外部依赖或声明运行效果。绝对路径首次读取被工具拒绝，改用授权相对路径后完成读取。审查范围为本需求相关仓库路径，未全面审计无关模块。"
+  },
+  "runId": "3803257c-2973-4608-9a05-8ef69cc4e8fb",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/guard-controller.ts",
+      "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 类别：异常恢复与报告；严重性：中。Goal 发生不可恢复错误并阻塞 Task 后，应允许主代理向用户报告，并以 Needs Attention 暂停。 at pi/extensions/csl-guard.ts:215–218；pi/lib/embedded-guard.ts:252–255、436–447、536–554. 自动 Goal 回合按照提示先执行 Task block，随后调用工具记录 summary、读取诊断信息或请求 guard_record_progress。此路径可行：bin/tasks/lifecycle.js:141–148 将 Task 改为 blocked，207–211 明确允许对 blocked Task 写入 summary；但下一次 tool_call 会先调用 eligible()，this.task() 因 blocked 状态抛错，继而 interrupt() 清除 pending，扩展再调用 context.abort()。 → Task 已成功阻塞，但主代理的后续报告流程被强制中止，无法继续生成约定的最终错误、影响与下一步说明。Guard 同时进入 unknown，而不是 settled() 中为已知 Task blocked 状态准备的 blocked 分支；用户需要额外进行不确定交付协调。现有 pending.blocked 门禁只覆盖先调用 guard_record_progress 的路径，不能保护直接阻塞 Task 的规定流程。. 对已知 Task blocked/paused 等异常状态，禁止后续工具时保留当前回合并返回可供模型处理的阻止结果，让主代理完成最终报告，再由 settled() 记录已知暂停状态。保留真正失效或不确定交付路径的中断保护。补充静态对应的扩展用例：Task block 成功后再次请求工具，验证不 abort、仍可最终回复，结算为 blocked。"
+  ],
+  "risks": [
+    "Target guard-task-attention：快照身份与漂移校验由宿主负责，本次未独立验证 fingerprint；宿主若检测到漂移，需要重新核对对应代码位置。",
+    "Target guard-task-attention：Pi 1.4.0 外部事件转发与非 terminate 工具阻止行为仅采用用户提供的接口参考，未直接读取工作区外实现，亦未验证运行时行为。"
+  ],
+  "previous": [],
+  "checks": "Goal 与普通 Loop 允许主代理处理普通工具错误。 (pi/lib/embedded-guard.ts:34–36、474–518；tests/guard-controller.test.mjs:76–104、253–277): monitorsTask 对 Goal 和无 tool 的 Loop 生效，toolStart 不为它们创建旧工具收据，因此普通错误不会进入基于收据的立即 interrupt 分支；提示也要求诊断和安全恢复。用例静态覆盖错误后仍 eligible 的情况。反向检查：保存的 tool-bound Loop 不满足 monitorsTask，仍保留原先的错误收据保护。未运行用例。\n任务异常暂停、显示 Needs Attention，并保留最终报告机会。 (pi/extensions/csl-guard.ts:211–218、231–234；pi/lib/embedded-guard.ts:521–554；pi/lib/guard-label.ts:10–18、61–62；pi/lib/guard-runtime-preview.ts:119、142): 显式 blocked note 保留 pending，后续工具返回 block 而不直接 abort，settled 后暂停；blocked、unknown、exhausted 均显示 Needs Attention，并在面板呈现原因。反例检查发现直接 Task block 后的工具请求仍会触发 abort，详见 TR-1。\n普通 Loop 以 Task 完成或取消结算；取消后暂停，显式恢复。 (pi/lib/guard-loop.ts:7–40、100–133；pi/lib/embedded-guard.ts:338–341、531–561；tests/guard-controller.test.mjs:59–104): 普通 Loop 接受 completed/cancelled，均增加 finished；取消增加 failed，设置 blocked，删除已结算 round，阻止自动继续。最后一轮取消后的 resume 转为 completed。反向检查：旧 tool-bound Loop 在 roundTask 中仍拒绝 cancelled，并继续检查原有目标与验收证据。\n不确定交付防重、过期唤醒拒绝与恢复保持原任务。 (pi/lib/embedded-guard.ts:123–138、287–329、363–421、450–472、481–499；pi/lib/guard-delivery.ts:5–8；tests/guard-controller.test.mjs:402–575): unknown 阻止计时调度及创建新计划；接收唤醒检查 guardId、attempt、seen 和完整提示；旧交付在执行前持久化 reservation，结果凭证跨回合检查复用，迟到结果只更新原记录。resolve 校验原 Task、attempt 及 reservation，并保留显式恢复边界。相关用例包含旧唤醒、重复凭证、重启和迟到结果，但这些仅为静态覆盖证据。\n保留旧计划合约，并支持普通 Loop 的新配置。 (pi/lib/embedded-guard.ts:56–77、115–120；pi/lib/guard-controller.ts:67–109；pi/lib/guard-loop.ts:7–40；skills/meta/agent-guard/references/tool-contract.md:9–16): 恢复使用 plan(..., true)，允许读取旧 tool-bound Loop；新建 Loop 拒绝 tool、match 和 minimumDeliverySeconds。未指定 mode 的计划仍使用旧验收源规则。普通 Loop 可缺省 criteria；旧绑定工具的 Loop 保留目标描述、criteria、独立验收及交付凭证检查。",
+  "authorEvidence": "未提供独立作者自查报告或运行记录。已将指定测试文件作为静态用例材料完整读取；用例名称中的 E2E 不视为执行证明。用户提供的外部依赖行号仅作为接口参考，与本次直接检查分开。",
+  "limits": "本次为独立、只读静态审查。已从头按续读顺序读取 review.files 的全部八个文件，并检查相关 Git diff、目录、调用辅助模块，以及 Task 状态写入和 context 消费路径。未运行测试、未修改文件、未执行外部依赖或声明运行效果。绝对路径首次读取被工具拒绝，改用授权相对路径后完成读取。审查范围为本需求相关仓库路径，未全面审计无关模块。"
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "task/v3",
+  "id": "guard-task-execution",
+  "title": "Guard 对齐 Task v3 执行和恢复",
+  "version": 11,
+  "updatedAt": "2026-12-28T06:46:23.078Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T06:39:50.420Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "sync",
+      "description": "按 Task 实际进度、阻塞与审查状态安全续跑并验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "integrate",
+      "description": "对齐执行协议和运行时状态",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "验证注册、恢复和结算",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T06:39:59.104Z",
+  "states": {
+    "integrate": {
+      "status": "completed",
+      "startedAt": "2026-12-28T06:39:59.213Z",
+      "result": "按 Task v3 识别无计数进展、审查、计划阻塞与可执行分支，更新续跑提示。",
+      "finishedAt": "2026-12-28T06:43:03.416Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-28T06:43:03.622Z",
+      "result": "隔离运行验证同 Task 恢复、开放式进展及暂停阻止恢复。类型与语法检查通过。",
+      "finishedAt": "2026-12-28T06:43:03.849Z"
+    }
+  },
+  "results": {
+    "sync": "当前工作树 Guard 入口 tsc 无报错。临时 v3 工作区实际创建 Loop，首次 planning_blocked，恢复原 Task 后开放步骤记录发现，noProgressCount=0；暂停该步骤后拒绝 resume，显示 scan: Missing file。静态检查并行分支和审查逻辑。未运行项目测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-execution.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-delivery.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "sync"
+      ],
+      "kind": "file",
+      "path": "tests/pi-guard.test.mjs",
+      "change": "modified"
+    }
+  ],
+  "summary": "Guard 根据 Task 上下文续跑，识别开放式发现、审查进度及受阻节点，保留 Run 绑定。已验证隔离恢复和类型检查。",
+  "review": {
+    "reason": "跨 Task 和 Guard 的执行与恢复协议",
+    "files": [
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/lib/guard-delivery.ts"
+      },
+      {
+        "file": "pi/lib/guard-execution.ts"
+      },
+      {
+        "file": "pi/lib/guard-runtime.ts"
+      },
+      {
+        "file": "tests/pi-guard.test.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "457afbc623767d6dbfe45ecc792eacb1a4471906352c650e9598643041941aba",
+    "snapshot": "snapshot:guard-task-execution:457afbc623767d6dbfe45ecc792eacb1a4471906352c650e9598643041941aba",
+    "unavailable": "独立审查 b618a29d-8225-456f-aa68-1870652db057 报告未通过宿主登记，无有效审查结论。核实并修正两项反馈，按 reports 长度计数返修及后续审查，识别带固定数量的新开放式发现。直接调用结算得到无进展计数 0,0,1,0,0,0,1；并行分支可用且同级完成后识别暂停。最终类型、语法及差异检查通过，未跑完整测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T06:46:23.078Z",
+      "kind": "review",
+      "text": "独立审查 b618a29d-8225-456f-aa68-1870652db057 报告未通过宿主登记，无有效审查结论。核实并修正两项反馈，按 reports 长度计数返修及后续审查，识别带固定数量的新开放式发现。直接调用结算得到无进展计数 0,0,1,0,0,0,1；并行分支可用且同级完成后识别暂停。最终类型、语法及差异检查通过，未跑完整测试。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T06:46:23.078Z",
+    "evidence": "Completion checks passed for snapshot:guard-task-execution:457afbc623767d6dbfe45ecc792eacb1a4471906352c650e9598643041941aba (no report).",
+    "limitations": [
+      "独立审查 b618a29d-8225-456f-aa68-1870652db057 报告未通过宿主登记，无有效审查结论。核实并修正两项反馈，按 reports 长度计数返修及后续审查，识别带固定数量的新开放式发现。直接调用结算得到无进展计数 0,0,1,0,0,0,1；并行分支可用且同级完成后识别暂停。最终类型、语法及差异检查通过，未跑完整测试。"
+    ]
+  },
+  "completedAt": "2026-12-28T06:46:23.078Z"
+}

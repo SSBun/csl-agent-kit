@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-012",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将审查 skill 扩展为通用 adversarial review",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "迁移目录与所有运行时、规则和文档引用。"
+    },
+    {
+      "id": "s2",
+      "description": "扩展 artifact 审查维度与路由评测，验证代码和非代码场景。"
+    },
+    {
+      "id": "s3",
+      "description": "运行全量检查、local quality gate 审计和最终独立 adversarial review。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-012.md",
+    "sha256": "fa8c9f1975c43d293bfed980feeb2ab114a75e4b77a3569dc3ee2349a6a07719",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 迁移目录与所有运行时、规则和文档引用。\n- [x] 扩展 artifact 审查维度与路由评测，验证代码和非代码场景。\n- [x] 运行全量检查、local quality gate 审计和最终独立 adversarial review。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

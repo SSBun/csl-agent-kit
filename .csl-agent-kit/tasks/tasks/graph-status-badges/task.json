@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "graph-status-badges",
   "title": "修正分支图对齐并添加状态色块",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "render",
-      "description": "分离轨道和状态绘制"
+      "description": "分离轨道和状态绘制",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "检查多宽度、动画和复制"
+      "description": "检查多宽度、动画和复制",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T00:45:48.401Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "固定制表线节点，状态和转动符号移至主题反色矩形标签。",
   "review": {
-    "grade": "R1",
     "reason": "仅变更只读组件排版及样式，复用原有节点、颜色、事件和动画，数据与路由不变。模拟覆盖多宽度、复制、详情及动画，可退出恢复。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -81,5 +86,13 @@
     "evidence": "重跑组件验证通过。未实测 Rex 字体像素或运行单元测试。",
     "at": "2026-12-16T00:48:21.019Z"
   },
-  "completedAt": "2026-12-16T00:48:21.210Z"
+  "completedAt": "2026-12-16T00:48:21.210Z",
+  "notes": [
+    {
+      "at": "2026-12-16T00:48:21.019Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

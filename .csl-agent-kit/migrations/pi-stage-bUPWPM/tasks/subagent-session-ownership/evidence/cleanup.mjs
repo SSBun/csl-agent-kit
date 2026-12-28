@@ -1,0 +1,26 @@
+import { mkdtempSync, utimesSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+const lib = name => import(pathToFileURL(join(process.cwd(), 'pi/lib',name+'.ts')));
+const {sessionStore} = await lib('subagent-store');
+const {inventory} = await lib('subagent-inventory');
+const root = process.env.CSL_AGENT_KIT_HOME = mkdtempSync(join(tmpdir(),'ownership-'));
+const open = id => sessionStore({ cwd: root, sessionManager: {getSessionId:()=>id,getSessionFile:()=>join(root,id+'.jsonl')} });
+const old = Date.now()-45*86400000;
+const first=open('old');
+first.save({conversations:[{id:'one',owner:'old',options:{},history:[],reads:[],lastActivity:old,archivedAt:old}],runs:[]});
+const path=join(root,'sessions','pi-subagents',first.key+'.json');
+first.close();utimesSync(path,old/1000,old/1000);
+const preview=inventory('current');
+const owner=open('old'), other=open('other'), reader=open('old');
+console.log('same process reader',reader.readOnly,'other key writable',!other.readOnly);
+reader.close();other.close();
+const child = `import { inventory } from './pi/lib/subagent-inventory.ts'; console.log('cross-process cleanup',inventory('current').commit());`;
+execFileSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',child],{stdio:'inherit'});
+console.log('busy after preview',preview.commit(),'preserved',existsSync(path));
+owner.close();console.log('after release',inventory('current').commit(),'preserved',existsSync(path));
+const malformed=open('bad');const bad=join(root,'sessions','pi-subagents',malformed.key+'.json');malformed.close();writeFileSync(bad,'invalid',{mode:0o600});
+try {open('bad')} catch {console.log('corruption rejected')}
+const {acquireArchive}=await lib('subagent-lock');const release=acquireArchive(join(root,'sessions','pi-subagents'),malformed.key);console.log('released after failed load',!!release);release();

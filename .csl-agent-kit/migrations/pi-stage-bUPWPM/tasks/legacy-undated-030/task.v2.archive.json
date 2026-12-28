@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-030",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Swift 规则按需加入代码块",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "在 enum 注释、MARK、功能 extension、protocol conformance extension 和多参数方法规则下加入最小代码块。"
+    },
+    {
+      "id": "s2",
+      "description": "明确主 SOP 中代码块只在规则需要精确语法参考时使用。"
+    },
+    {
+      "id": "s3",
+      "description": "更新 workspace context，并验证 Markdown、路由、差异格式与技能规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-030.md",
+    "sha256": "6407e309e8c000787e476a453c331c7efe7d12bd678135cdce4d220f6dd79c37",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 在 enum 注释、MARK、功能 extension、protocol conformance extension 和多参数方法规则下加入最小代码块。\n- [x] 明确主 SOP 中代码块只在规则需要精确语法参考时使用。\n- [x] 更新 workspace context，并验证 Markdown、路由、差异格式与技能规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

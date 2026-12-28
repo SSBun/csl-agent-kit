@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "toggle-implementation",
   "title": "展开实施步骤和子任务",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "toggle",
-      "description": "接入展开与收起交互"
+      "description": "接入展开与收起交互",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对交互与显示"
+      "description": "核对交互与显示",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:45:05.199Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "Overview 支持点击和快捷键，未跑测试套件",
   "review": {
-    "grade": "R1",
     "reason": "两个直接关联的只读视图，局部开关逻辑明确，无写入或权限变化，易撤销，已预览点击、刷新和键盘并通过类型检查",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",
@@ -92,5 +97,13 @@
     "evidence": "最终类型检查通过，展开状态限当前任务",
     "at": "2026-12-16T06:48:31.507Z"
   },
-  "completedAt": "2026-12-16T06:48:31.662Z"
+  "completedAt": "2026-12-16T06:48:31.662Z",
+  "notes": [
+    {
+      "at": "2026-12-16T06:48:31.507Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

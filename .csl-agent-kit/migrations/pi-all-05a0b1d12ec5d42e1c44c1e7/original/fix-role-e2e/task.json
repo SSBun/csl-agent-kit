@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "fix-role-e2e",
+  "title": "修复角色端到端脚本断言",
+  "version": 10,
+  "updatedAt": "2026-12-27T15:36:16.530Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T15:35:28.148Z",
+  "scope": "只修改候选审查覆盖不足场景并运行原脚本",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "script",
+      "description": "断言运行完成且限制明确，原脚本通过"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "update",
+      "description": "更新断言"
+    },
+    {
+      "id": "run",
+      "description": "执行原脚本"
+    }
+  ],
+  "startedAt": "2026-12-27T15:35:46.006Z",
+  "states": {
+    "update": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:35:56.650Z",
+      "result": "检查完成状态、限制说明与原始反馈",
+      "finishedAt": "2026-12-27T15:36:07.639Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:36:07.783Z",
+      "result": "仓库脚本退出 0，差异检查通过",
+      "finishedAt": "2026-12-27T15:36:16.172Z"
+    }
+  },
+  "results": {
+    "script": "node --experimental-strip-types evals/role-e2e.mjs 退出 0，覆盖限制和原反馈均通过断言，后续任务审查及漂移拒绝通过。"
+  },
+  "childVersions": {},
+  "summary": "修正候选覆盖不足断言及输出，原脚本通过。",
+  "required": false,
+  "review": {
+    "reason": "仅更新局部测试预期，不改变权限或运行时行为，原脚本已完整验证。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "evals/role-e2e.mjs",
+        "sha256": "84743b5e35ab3383084771f726a64c7de5800161f1f4564f6bb35b160b2af4e6",
+        "git": "a14149ccd006be9e80cf47725a2f4c29738ca3c48a061d0218415df54593ac5b"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3c3ee791cb8f0bdbd61f7d4c837ac0b04e3b86d1a7cbb462c6cbba8685132062",
+    "snapshot": "snapshot:fix-role-e2e:3c3ee791cb8f0bdbd61f7d4c837ac0b04e3b86d1a7cbb462c6cbba8685132062"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T15:36:16.530Z",
+    "evidence": "Completion checks passed for snapshot:fix-role-e2e:3c3ee791cb8f0bdbd61f7d4c837ac0b04e3b86d1a7cbb462c6cbba8685132062 (not_required)."
+  },
+  "completedAt": "2026-12-27T15:36:16.530Z"
+}

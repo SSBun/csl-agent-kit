@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "compact-memory-agent-output",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "压缩 Memory Agent 输出",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "后台提示词限制输出并仅提取核心信息，避免套话"
+    },
+    {
+      "id": "t2",
+      "description": "核对耗时机制及输出预算的实际生效范围"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-memory-agent-output.md",
+    "sha256": "29debb931fe47abd8456c6939e1281ca58d879adb53b0989b5bf4cdecd2d7937",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-24 14:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 提示词要求直接保留核心事实，最终总结最多 128 个输出 token，保留必要条件。\n- T2: 已核对五分钟覆盖模型与工具交互，预算仅为总结的提示词约束。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对当前提示词和读取位置；服务仍有活动批次，未重启或回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

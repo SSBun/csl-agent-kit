@@ -1,0 +1,83 @@
+{
+  "sdkVersion": "1.8.0",
+  "modelRequests": 0,
+  "observations": [
+    {
+      "operation": "change current Guard model",
+      "returned": {
+        "model": {
+          "provider": "magpie",
+          "id": "auto/gpt-6-astra"
+        },
+        "thinkingLevel": "low"
+      },
+      "runtime": {
+        "provider": "magpie",
+        "id": "auto/gpt-6-astra",
+        "thinkingLevel": "low"
+      },
+      "saved": {
+        "provider": "magpie",
+        "id": "auto/gpt-6-astra"
+      },
+      "supervisionBefore": {
+        "phase": "starting",
+        "enabled": false,
+        "nextWakeAt": null
+      },
+      "supervisionAfter": {
+        "phase": "starting",
+        "enabled": false,
+        "nextWakeAt": null
+      }
+    },
+    {
+      "operation": "read-only viewer",
+      "code": "READ_ONLY"
+    },
+    {
+      "operation": "invalid thinking value",
+      "code": "INVALID_THINKING"
+    },
+    {
+      "operation": "unsupported thinking and rollback",
+      "code": "INVALID_THINKING",
+      "runtimeModel": "auto/gpt-6-astra",
+      "savedModel": "auto/gpt-6-astra"
+    },
+    {
+      "operation": "global defaults",
+      "before": null,
+      "saved": {
+        "model": {
+          "provider": "magpie",
+          "id": "auto/gpt-6-astra"
+        },
+        "thinkingLevel": "low"
+      },
+      "readBack": {
+        "model": {
+          "provider": "magpie",
+          "id": "auto/gpt-6-astra"
+        },
+        "thinkingLevel": "low"
+      }
+    },
+    {
+      "operation": "no model generation",
+      "messages": 0
+    },
+    {
+      "operation": "restore saved Guard configuration",
+      "model": "auto/gpt-6-astra",
+      "thinkingLevel": "low"
+    },
+    {
+      "operation": "change thinking independently",
+      "before": "low",
+      "returned": "medium",
+      "runtime": "medium",
+      "saved": "medium"
+    }
+  ]
+}

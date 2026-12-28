@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "delegation-ab-extension",
   "title": "新增六题委派决策对照",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "collect",
-      "description": "复核原提示采集新增题"
+      "description": "复核原提示采集新增题",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "合并复算和报告"
+      "description": "合并复算和报告",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T09:12:20.681Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "仅决策层，未启动被测子代理。",
   "review": {
-    "grade": "R1",
     "reason": "固定输入、原评分器的只读对照，交付仅脱敏记录和结果表；没有代码和运行路径变更。报告可重算，逐行核对了来源、调用数、指标和用量，不含凭据或原始会话。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/delegation-ab-extension/artifacts/baseline.json",
@@ -106,5 +111,13 @@
     "evidence": "复算38条记录与报告一致，两个组各19题，未改写原记录。",
     "at": "2026-12-20T09:16:06.146Z"
   },
-  "completedAt": "2026-12-20T09:16:06.381Z"
+  "completedAt": "2026-12-20T09:16:06.381Z",
+  "notes": [
+    {
+      "at": "2026-12-20T09:16:06.146Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

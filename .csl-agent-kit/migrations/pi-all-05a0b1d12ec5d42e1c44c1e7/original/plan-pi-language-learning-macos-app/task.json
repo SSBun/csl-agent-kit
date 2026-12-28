@@ -1,0 +1,77 @@
+{
+  "schema": "task/v2",
+  "id": "plan-pi-language-learning-macos-app",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现 Perch macOS 语言学习应用",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "方案基于当前安装的 Pi 本地语言学习插件源码，明确可提取的核心能力、依赖与独立应用边界。"
+    },
+    {
+      "id": "t2",
+      "description": "方案定义可实现的 macOS 架构与 MVP，使持久悬浮在屏幕上的 panel 只观察用户输入内容与确认信号，并执行与 Pi 插件一致的翻译和语言解析。"
+    },
+    {
+      "id": "t3",
+      "description": "方案明确“适配所有编辑场景”的可达范围、系统权限与平台限制，并给出兼容策略和可验证的验收边界。"
+    },
+    {
+      "id": "t4",
+      "description": "方案保证应用不消费、抑制、重写、注入或重新提交源应用的文本与输入事件，源应用的焦点、编辑和确认逻辑保持不变。"
+    },
+    {
+      "id": "t5",
+      "description": "用户指定目录中存在可由 Xcode 构建并启动的原生 macOS MVP，应用启动后显示单实例持久悬浮 panel，并可从菜单栏管理显示、暂停、设置与退出。"
+    },
+    {
+      "id": "t6",
+      "description": "Panel 在自动观察和结果更新期间不激活应用、不抢占源应用焦点、不随输入跳动；用户位置与显隐状态可恢复，并在屏幕拓扑变化后保持可达。"
+    },
+    {
+      "id": "t7",
+      "description": "应用通过只读、有界 Accessibility 路径观察当前 focused editable control，并通过固定 listen-only event tap 观察显式确认及已验证 profile 的 Enter；安全输入与不支持控件不会发送文本。"
+    },
+    {
+      "id": "t8",
+      "description": "OpenAI-compatible 后端可配置且凭据存入 Keychain；确认后的输入按 0.4.1 bounded-snapshot 合同产生 check、tutor 或 skip，旧请求结果不能覆盖新快照。"
+    },
+    {
+      "id": "t9",
+      "description": "可复现验证证明监听开启前后源应用的文本、selection、undo、换行、提交、快捷键和焦点行为不变，且实现不存在 AX 写入、事件注入/抑制或剪贴板路径。"
+    }
+  ],
+  "scope": "- 包含：依据已确认 RFC，在用户指定的 Perch 目录中实现并验证独立原生 macOS MVP；以已安装的 `pi-language-tutor` 0.4.1 为行为基线，覆盖跨应用文本获取、混合确认触发、持久悬浮面板、OpenAI-compatible 模型接入、权限、隐私和验收矩阵。\n- MVP 包含对已确认输入执行 Writing check、Writing tutor 与翻译；面板持续悬浮在屏幕上，应用只观察当前 focused editable control 暴露的输入内容与确认信号，并保持“请求不阻塞当前编辑、check/tutor 互斥、失败不影响源应用”的产品语义。\n- MVP 不包含 FSRS 记忆卡片、assistant 输出监控、Pi 会话上下文复放、逐键文本重建、OCR、InputMethodKit 输入法、剪贴板改写、合成按键、自动改写源文本、Mac App Store 分发或插件源码修改；这些边界可在核心闭环验证后另行规划。\n- 密码框、Secure Event Input 和拒绝暴露文本的自绘控件不做捕获；无法只读取得输入时显示“不支持当前控件”，不通过复制、粘贴、AX 写入或事件注入绕过。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/plan-pi-language-learning-macos-app.md",
+    "sha256": "16ce73659b9e3ba78c865aa38a4118f0a993f7a77eef23a56aeffbbec56fb3e3",
+    "kind": "plan",
+    "status": "in_progress",
+    "original": "In Progress (2026-09-08 13:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending",
+      "t4": "pending",
+      "t5": "pending",
+      "t6": "pending",
+      "t7": "pending",
+      "t8": "pending",
+      "t9": "pending"
+    },
+    "reports": [],
+    "plan": "1. 以 [持久悬浮语言学习 Panel RFC](../artifacts/plan-pi-language-learning-macos-app/specs/2026-09-04-persistent-language-panel-rfc.md) 为执行依据，冻结 0.4.1 commit、源码/测试哈希、bounded-snapshot parity、超长边界空白差异、trim/skip/JSON 解析 fixture 与 MIT notice。\n2. 建立原生应用壳与单一状态所有者：完成 menu bar、Settings、accessory activation policy、权限 onboarding，以及单实例、位置/显隐持久、跨 Space、nonactivating 的 `NSPanel` 生命周期。\n3. 实现只读有界输入观察结果：Accessibility 层在读取前确定 selection/range 与 1,500 字符上限，定义 AX error taxonomy、一次 transient retry、element invalidation 和 notification fallback；代码路径不存在 AX 写入、剪贴板或合成事件。\n4. 实现两种旁路确认结果：按固定 location/placement/options/mask/run-loop 创建 listen-only event tap，显式组合键和 panel control 承担稳定入口；自动 `Return/Enter` 只有通过最后字符、清空、IME 与 callback 延迟验证的 profile 才能启用。\n5. 等价移植语言领域核心：完成 Swift 数据模型、跳过策略、prompt builders、宽容但有边界的 response decoder、Markdown 分段和双语卡片组装，并以 0.4.1 fixture 做差异验证。\n6. 实现 OpenAI-compatible 模型边界：完整 endpoint URL、Keychain 凭据、HTTPS/loopback policy、固定 wire contract、拒绝所有 HTTP redirect、请求取消、超时与错误分类；使用可控 mock server 验证唯一请求目的地，不依赖真实消费型 API 做确定性检查。\n7. 串联非阻塞协调器与持久 panel：每个确认信号冻结当前 input snapshot，再按插件输入侧语义路由到 check/tutor/skip，其中 tutor sentence 承担翻译；monitoring、loading、结果与错误均按 snapshot ID 原位更新，旧请求不能覆盖新输入。\n8. 完成设置与安全边界：语言、模型、旁路组合键、自动 Enter 应用列表、暂停开关、panel display/位置可发现；不加入 OCR、输入法、手动复制粘贴捷径或自动替换文本。\n9. 按控件技术而非只按品牌验收：覆盖 `NSTextField`、`NSTextView`、浏览器 input/textarea/contenteditable、Electron/Monaco、IDE editor、Terminal、长文档、自绘 canvas、远程桌面、密码框、中文/日文 IME、多个显示器和全屏空间；同时比对源应用启用/停用监听前后的文本、焦点、换行、提交和快捷键行为，记录每类为自动、旁路组合键或明确不支持。\n10. 通过 parity fixtures、provider mock、权限状态、焦点保持、剪裁边界、过期响应、网络 payload 与人工窗口矩阵后再决定第二阶段；第二阶段候选仅包括 FSRS/旧卡导入、更多应用配置、本地模型和显式同意的短上下文。",
+    "result": "- Review gate: Required — 修复 Chatwise 可见清空但 AX range 状态滞后的判定：新增受 1,500 字符上限、secure role、editable 和精确 focus 约束的只读 AXValue 空值检查，作为提交确认第二证据；build/analyze/静态禁止 API 与文本检查通过，运行 event-tap 线程存在，待用户在真实 Chatwise 重试。",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

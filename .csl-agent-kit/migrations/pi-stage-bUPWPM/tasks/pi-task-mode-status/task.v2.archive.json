@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "pi-task-mode-status",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在 Pi 底部状态栏显示 Task 模式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 底部状态栏显示当前会话实际生效的 Task 模式及来源。"
+    },
+    {
+      "id": "t2",
+      "description": "模式切换、会话恢复或重载后显示正确状态，配置异常时不误报SOLO。"
+    },
+    {
+      "id": "t3",
+      "description": "不改写用户模式配置，不影响已有状态栏信息和Task确认行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-task-mode-status.md",
+    "sha256": "864ca0c03eabb48514695f88fb8e5f8d6b53915b0e3b5c63194a5c18b1f5b074",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 15:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 在设置扩展中使用共享解析器渲染独立状态项，并接入现有生命周期和设置入口。\n2. 补充状态、异常、清理和非TUI回归源码，更新使用说明。\n3. 完成允许的检查、风险分类和最终验证。",
+    "result": "- T1: 实现独立setStatus键，current cwd＋真实session ID解析后显示MODE/source；已核对SDK和默认footer实际实现，语法及模块加载检查通过。未实测当前TUI。\n- T2: 命令／面板finally和session_start/tree、before_agent_start、agent_end刷新，异常显示CONFIRM config error，shutdown清本键；回归源码已补充，未执行测试。\n- T3: 新增函数只有resolve和setStatus，没有保存模式或修改确认逻辑；未setFooter，宿主按独立键合并状态。Context验证和diff检查通过。\n- Review gate: Skipped — R1四项依据成立；只读状态显示无显式或既有独立审查义务，保留最终验证。",
+    "verification": "- Passed: 最终语法/Context/diff检查通过，4/4内容身份一致；默认footer独立状态API已核对。未运行测试和实际TUI，文档披露自定义footer与刷新边界。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

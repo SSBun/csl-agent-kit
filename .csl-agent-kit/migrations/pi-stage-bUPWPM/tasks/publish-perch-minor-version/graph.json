@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "commit-perch-current-changes"
+    },
+    {
+      "id": "n2",
+      "taskId": "publish-perch-0-2-0"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

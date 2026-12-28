@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "cab-luna-protected",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CAB-001 写入保护复跑",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "相同 Luna Low 预算启用文件保护，核对隐藏验收、补丁、工具轨迹和成本。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/cab-luna-protected.md",
+    "sha256": "abfeb9a48d46a1529fd28e6488b028fb25869566581528b9bebe6cc3b206407d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 22:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 实测拦截三次，重读成功，外部补丁保留。首次41/41，五次复验四次发现重复审计。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 冻结摘要、预算、提示、种子与验收条件已核验。第一次复验仅保留数据库证据。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

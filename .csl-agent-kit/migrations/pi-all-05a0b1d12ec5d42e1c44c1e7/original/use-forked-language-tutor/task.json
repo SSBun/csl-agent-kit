@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "use-forked-language-tutor",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Pi 语言插件切换到个人 fork",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 的语言学习插件来源切换为 SSBun/pi-language-tutor，原来源不再重复加载。"
+    },
+    {
+      "id": "t2",
+      "description": "保留现有语言设置与闪卡数据，不修改插件功能。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/use-forked-language-tutor.md",
+    "sha256": "352d4c20ba571d3973b1c9f55fcd4493ac2807cf93443b172bbe40c74669acbb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 16:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T2: language-learn.json、flashcards.json、flashcards-settings.json 的 SHA256 前后完全一致；本地 fork git status --short 为空。\n- T1: 用户已 reload 本地 fork；修复依赖缺失的 glimpse 原生程序，build:macos 成功；通过 open(hidden) 收到 native host ready，随后正常关闭。完整 flashcards UI 待用户重试。\n- Review gate: Skipped — R1 原生依赖构建及启动已直接验证。",
+    "verification": "- Passed: Glimpse native host ready 和 closed 均已观察；Git 工作树干净；未验证完整闪卡交互。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

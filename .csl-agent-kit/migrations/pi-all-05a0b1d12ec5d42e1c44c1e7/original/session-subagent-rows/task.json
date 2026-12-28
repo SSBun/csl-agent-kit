@@ -1,0 +1,71 @@
+{
+  "schema": "task/v2",
+  "id": "session-subagent-rows",
+  "title": "会话任务下方显示全部活跃子代理",
+  "version": 11,
+  "updatedAt": "2026-12-16T14:08:33.620Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T14:07:19.574Z",
+  "scope": "Pi 会话面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务下方不限行数显示本会话活跃子代理，保留提案和原有导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入实时事件与不限行数布局"
+    },
+    {
+      "id": "check",
+      "description": "核对状态切换、导航和高度"
+    }
+  ],
+  "startedAt": "2026-12-16T14:07:19.617Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:07:19.704Z",
+      "result": "面板按会话事件输出所有未结束子代理。",
+      "finishedAt": "2026-12-16T14:08:07.414Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:08:07.499Z",
+      "result": "16 条活跃记录在四档宽度全部显示。",
+      "finishedAt": "2026-12-16T14:08:33.196Z"
+    }
+  },
+  "results": {
+    "t1": "核对 SessionRuns.list 和事件发布，无切片。模拟 16 活跃及 1 结束、跨会话、空任务、32/87/88/160 列和左右栏点击。活跃项完整，结束清空。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "任务下方显示全部未结束子代理，按事件刷新，支持点击详情。未运行单元测试及真实终端。",
+  "review": {
+    "grade": "R1",
+    "reason": "明确的单面板展示改动，限于既有会话事件和详情入口，不写数据、不改调度，易回退。直接追踪事件发布、会话筛选与布局，模拟验证状态、无上限、点击及清空。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "b0a42e5a271737715e710b2bdbc42ae3c31a7c51a61feb474d4705ab08b1f931",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2a43d0690e9115462cceb555bb0cc8b5587004c5ef85cf776d36e4c2ef7c25cb",
+    "snapshot": "snapshot:session-subagent-rows:2a43d0690e9115462cceb555bb0cc8b5587004c5ef85cf776d36e4c2ef7c25cb"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核所有未结束记录逐行输出，无行数限制，窄屏和两栏模拟与类型检查通过。",
+    "at": "2026-12-16T14:08:33.522Z"
+  },
+  "completedAt": "2026-12-16T14:08:33.620Z"
+}

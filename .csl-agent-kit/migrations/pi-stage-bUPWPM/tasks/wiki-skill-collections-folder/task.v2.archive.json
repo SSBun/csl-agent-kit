@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "wiki-skill-collections-folder",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Wiki Skill Collections Folder",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Create a dedicated local wiki folder for future skill collection docs."
+    },
+    {
+      "id": "s2",
+      "description": "Move the existing `baoyu-skills` collection doc into that folder."
+    },
+    {
+      "id": "s3",
+      "description": "Verify the new path and open the moved document."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/wiki-skill-collections-folder.md",
+    "sha256": "7fe5b68fc86e37ad63adf52cac8398d25986a42498ad7f589036866a5031548a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Create a dedicated local wiki folder for future skill collection docs.\n- [x] Move the existing `baoyu-skills` collection doc into that folder.\n- [x] Verify the new path and open the moved document.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

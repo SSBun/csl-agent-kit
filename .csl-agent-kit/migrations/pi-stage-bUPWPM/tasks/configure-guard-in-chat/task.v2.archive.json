@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "configure-guard-in-chat",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "简化 Guard 创建并在会话内配置监督",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交互式 /guard create 仅收集名称并提供内置角色默认值，随后进入该 Guard 的会话，无需在创建前填写监督细节。"
+    },
+    {
+      "id": "t2",
+      "description": "用户能在 Guard 会话中通过对话设置和核对目标、职责、完成条件及可选检查间隔。这些配置可继续编辑。"
+    },
+    {
+      "id": "t3",
+      "description": "Guard 只有在完成必要配置后经用户显式启动才开始自动监督，既有 Guard 与完整 JSON 创建入口仍兼容。"
+    },
+    {
+      "id": "t4",
+      "description": "交互创建的 Guard 在普通对话中可核对和修改配置；询问继续或核对进度不会误停已开启的监督，自动唤醒仍可报告并投递。"
+    }
+  ],
+  "scope": "用户确认交互创建只填名称，使用内置 Session Guard 角色。配置和启动在同一个 Guard 对话中完成，默认五分钟。保留既有 Guard 与完整 JSON 创建入口。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/configure-guard-in-chat.md",
+    "sha256": "76650a9792ea345c2615269a53483c12c748848573c333754b43db0aa0554004",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 19:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/configure-guard-in-chat/reviews/round-01.md",
+        "hash": "f0fb7505a976165dba9db4b201a00fc51520a1084ac8ba1dba5cd02a341f2093",
+        "snapshot": "artifacts/configure-guard-in-chat/evidence/e508f1b74119bf14a5e01ca6be586f178915a34f857818a19d34ff7de3d98f9c.json",
+        "digest": "e508f1b74119bf14a5e01ca6be586f178915a34f857818a19d34ff7de3d98f9c",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/configure-guard-in-chat/reviews/round-02.md",
+        "hash": "4a17c9fe45db19ed241eea704e24b492cdf0159b813043041427a764e9522e84",
+        "snapshot": "artifacts/configure-guard-in-chat/evidence/995a3076e050482ad643e05af50c1272e656d03728c8630d396b51cc3c995858.json",
+        "digest": "995a3076e050482ad643e05af50c1272e656d03728c8630d396b51cc3c995858",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/configure-guard-in-chat/reviews/round-03.md",
+        "hash": "21ba1975f17dbcbfc7cb9c83f68e4b09fb43de01b550abc377e4b1e9ee93c824",
+        "snapshot": "artifacts/configure-guard-in-chat/evidence/da3f93a64900b54aea885ce79c9ddcbc0ef52c017ed682728b52a1b3c3400cec.json",
+        "digest": "da3f93a64900b54aea885ce79c9ddcbc0ef52c017ed682728b52a1b3c3400cec",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/configure-guard-in-chat/reviews/round-04.md",
+        "hash": "7a54938e56b78787e278ac7d008d57f861da559f50518ff81f5f7ad1dd807f42",
+        "snapshot": "artifacts/configure-guard-in-chat/evidence/1ed813e96a99b91e69a37f6d7f6e7f7be79969d4113bc8645a1737a2d76c2ee3.json",
+        "digest": "1ed813e96a99b91e69a37f6d7f6e7f7be79969d4113bc8645a1737a2d76c2ee3",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 复用真实 Guard 会话和直接用户对话工具，在未完成配置时关闭自动唤醒与继续提示。\n2. 交互命令进入待配置会话，用户在会话中保存细节后显式启动。同步指南及技能契约。\n3. 用隔离 Pi SDK、客户端和本机模型替身验证配置、保护、重连及旧路径，完成独立复核。",
+    "result": "- T1: Pi 1.8.0 原生 TUI 收到名称即打开待配置会话，角色 Session Guard，默认 300 秒，取消名称未创建。证据 .csl-agent-kit/tasks/artifacts/configure-guard-in-chat/evidence/revised-setup-observation.json。\n- T2: 经真实 Guard 工具分轮设置，启动后继续编辑目标和完成条件，读回保存值，下一次计时轮次使用新配置，暂停时修订保持暂停，恢复待配置的 Guard 复用原会话。证据 .csl-agent-kit/tasks/artifacts/configure-guard-in-chat/evidence/revised-setup-observation.json。\n- T3: 待配置状态跳过主会话事件，拒绝只读或未齐配置的启动。用户启动才安排计时，浮窗等待内到期未调用模型，返回主会话后下一次计时调用本机模拟模型。完整 JSON 直接启动且旧浮窗、CLI 和职责更新行为已验证。证据位于 ��\n- T4: 现场及隔离基线复现人工错误停机。修复后人工询问和期限触发均保留监督计时，失败输入记为 unknown，后续自动轮次能报告，原自动轮次超时保护继续。证据 chat-deadline-observation.json、automatic-deadline-observation.json。\n- Review gate: Passed — 独立复核无确认发现，主会话核对复核前后快照，并在当前相同实现补做人工超时后下一轮自动报告、隔离投递和 settled 回执。真实模型减少翻页的效果尚未验证。",
+    "verification": "- Passed: 通过 Node 语法、严格 TypeScript、技能质量和空白检查。隔离 Pi 1.8.0 确认人工超时计时保留、下轮自动报告与投递、自动超时停止、原有 JSON 及职责兼容。使用加速超时与本机模型模拟，未重启现场 Guard 或运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

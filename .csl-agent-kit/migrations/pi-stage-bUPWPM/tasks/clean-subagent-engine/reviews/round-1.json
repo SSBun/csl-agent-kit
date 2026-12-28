@@ -1,0 +1,139 @@
+{
+  "taskId": "clean-subagent-engine",
+  "snapshot": "snapshot:clean-subagent-engine:448a31796bb2b91778c55acecc42a763c1b3805ae016f25fe61a850e5147c699",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "448a31796bb2b91778c55acecc42a763c1b3805ae016f25fe61a850e5147c699",
+  "files": [
+    ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+    "docs/guide.md",
+    "evals/faux-registry.mjs",
+    "evals/reviewer/access.mjs",
+    "evals/reviewer/offline.mjs",
+    "evals/role-e2e.mjs",
+    "pi/agents/agent.md",
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/agents/reviewer.md",
+    "pi/agents/worker.md",
+    "pi/lib/subagent-definitions.ts",
+    "pi/lib/subagent-runtime.ts",
+    "tests/fixtures/worker-session.mjs",
+    "tests/pi-subagent-worker.test.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] 高：迁移后仍须支持受信任的 TypeScript 注册角色及其现有离线调用方；docs/guide.md:171 明确保留此扩展方式。",
+        "location": "pi/lib/subagent-runtime.ts:598；pi/lib/subagent-session.ts:31；evals/role-e2e.mjs:43",
+        "trigger": "evals/role-e2e.mjs 注册 id='audience'、profile='analysis'、capability='attachments' 的角色，并在第 101 行通过正式 csl_subagent_spawn 入口派发。注册表成功解析角色，但 runtime 使用 sessionRole(resolved.preset?.extends ?? role.id)，传入 audience；sessionRole 只接受五个内置名称，因此立即抛出 Session requires a supported role and Pi ModelRegistry。",
+        "impact": "已有注册角色无法运行，调用方拿不到 runId。role-e2e 在 audience 首次派发处终止，其后的 Explorer、Worker、候选审查及任务审查场景也无法执行。该失败不涉及异步竞争：检查发生在创建运行记录和首次 await 之前。反证是 Markdown 派生角色有 preset.extends，因此不会触发同一问题；这不能保护公开的 TypeScript 注册路径。",
+        "fix": "为已注册角色建立明确、经过能力校验的会话基础类型映射，避免以自定义角色 ID 直接查询内置会话类型。保留工具能力交集检查，并验证现有 audience 注册、派发及续聊场景能够通过受限 AgentSession 执行。"
+      },
+      {
+        "id": "TR-2",
+        "requirement": "[Requirement Gap] 中：清理失效设计时保持历史可读，并明确当前有效契约，避免仍被指定为规范的资源要求已移除接口。",
+        "location": ".csl-agent-kit/tasks/proposals/subagent/proposal.md:11；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:24；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49",
+        "trigger": "按提案的 Normative Resources 阅读架构 S3/S5 时，文档仍要求独立审查必须先调用 csl_review_config，再调用 csl_review_spawn，并传入 launch.model。提案仅明确废止旧引擎选型和迁移开关，未标记这套接口约束已被替代。",
+        "impact": "当前扩展实际注册的是 csl_subagent_spawn，Reviewer 模型自动解析；注册表还会拒绝顶层 model。遵循仍标为规范的旧流程会请求不存在的工具，或构造被当前入口拒绝的参数。docs/guide.md:173、178 已说明统一入口，构成当前行为的反证，但没有消除规范资源中的强制性冲突。",
+        "fix": "保留旧设计正文，在提案及历史架构入口明确列出 S3/S5 旧审查协议的替代关系，并指向当前 role='reviewer'、input.mode 和自动模型解析契约；将历史要求与继续有效的授权、完整读取、证据及主代理验收约束区分清楚。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "移除旧执行分支，旧配置和存档不再选择引擎",
+        "location": "pi/lib/subagent-definitions.ts:36；pi/lib/subagent-runtime.ts:272；pi/lib/subagent-runtime.ts:728",
+        "observed": "旧角色 engine 字段校验后删除；恢复的 engine 统一设为 session；实际执行仅调用 createRestrictedSession，再通过 session.prompt 发起请求。初始化失败进入失败处理，没有发现回退到 agent.prompt 或自动重放分支。旧 engine 字段仍作为兼容数据保留，不构成第二执行路径。"
+      },
+      {
+        "requirement": "子会话隔离项目资源，并在发送前核对工具",
+        "location": "pi/lib/subagent-session.ts:35；pi/lib/subagent-runtime.ts:689",
+        "observed": "会话工厂使用内存 SessionManager，资源加载器返回空扩展、Skills、模板和项目指令；baseToolsOverride 保留受限实现，并核对全部工具、活动工具和 Agent 工具名称集合。Analysis 准备路径明确返回空工具。所列测试包含隔离断言，但本次没有执行这些测试，不能将断言视为已通过的运行证据。"
+      },
+      {
+        "requirement": "续聊保持所属父会话、模型、角色、预算和授权范围",
+        "location": "pi/lib/subagent-runtime.ts:423；pi/lib/subagent-runtime.ts:611；pi/lib/subagent-runtime.ts:657；pi/lib/subagent-registry.ts:287",
+        "observed": "send 检查 owner、cwd 和原父模型，并从保存的 options 创建后续请求；提交时核对原角色解析模型及 thinking。Explorer 在准备阶段重新创建 workspaceTools 并调用 reauthorize。相同身份的后续运行通过 pending 顺序和 drain 守卫串行启动；begin 在首次 await 前占用名额，不能假设同一 JS 线程上的这些同步步骤交错。底层路径复核实现不在本次已检查范围内。"
+      },
+      {
+        "requirement": "工具撤销和 Agent 宿主调用仍受用户授权约束",
+        "location": "pi/lib/subagent-exposure.ts:57；pi/lib/subagent-delegation.ts:26；pi/lib/subagent-delegation.ts:70",
+        "observed": "restrictTools 在准备时过滤工具，并在每次执行时重新读取 disabledTools。host_call 要求名称属于本次 request.tools，调用前重新检查 exposure、宿主工具可用性和父会话归属。调用方 A 等待用户确认期间，B 若撤销工具或切换会话，A 在确认返回后的 checkGrant 会阻止实际 executeTool；若 B 在外部操作发出后撤销，操作可能已生效，指南已披露取消不会撤回外部效果。"
+      },
+      {
+        "requirement": "Reviewer 使用独立上下文，完成与审查通过分离",
+        "location": "pi/lib/subagent-registry.ts:358；pi/lib/subagent-runtime.ts:657；pi/lib/subagent-runtime.ts:894",
+        "observed": "Reviewer 不可续聊，创建 Agent 时没有 conversation 历史；工具限定为只读工作区工具和 request_access。任务模式 finalize 调用 reviewReport，返回 incomplete 时执行状态失败；已完成结果取回时再次 validation.check，漂移会清除输出并标记失败。候选完整读取和任务报告登记的底层实现未在本次检查中完整验证。"
+      },
+      {
+        "requirement": "失败、取消及恢复不自动重放，结果仍有显式领取路径",
+        "location": "pi/lib/subagent-runtime.ts:262；pi/lib/subagent-runtime.ts:733；pi/lib/subagent-runtime.ts:855；pi/lib/subagent-runtime.ts:907",
+        "observed": "恢复将未结束运行转换为 interrupted，将未确认投递转换为 unclaimed，不启动模型；会话执行 finally 释放 session。取消信号在终态中优先于迟到成功；wait 中断只移除等待者并恢复投递调度。存储初始化、跨进程锁和原子保存未独立核实，不能由这些运行时守卫推断其正确性。"
+      },
+      {
+        "requirement": "离线调用方适配新 AgentSession",
+        "location": "evals/faux-registry.mjs:4；evals/role-e2e.mjs:58；tests/fixtures/worker-session.mjs:20",
+        "observed": "fauxRegistry 补充 hasConfiguredAuth、getAvailableOfType 和 isUsingOAuth；Worker fixture 使用本地 ModelRuntime 与 ModelRegistry。普通内置角色具有相应适配材料，但 role-e2e 的自定义注册角色仍被运行时拒绝，见 TR-1。本次只检查源码，未调用供应商或运行评估。"
+      },
+      {
+        "requirement": "历史设计与当前有效接口一致且可追溯",
+        "location": ".csl-agent-kit/tasks/proposals/subagent/proposal.md:13；docs/guide.md:173；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49",
+        "observed": "提案明确所有角色统一 AgentSession，并保留旧规范中的授权与审查约束；指南明确改用统一 Reviewer 入口。历史架构仍以强制措辞要求专用审查工具，且缺少该协议的替代标记，见 TR-2。"
+      }
+    ],
+    "risks": [
+      "[Verification Gap] Target clean-subagent-engine：已从首行按续页完整读取 review.files 的全部 16 个文件，并读取额外授予的 session、registry、扩展入口、exposure、delegation 和架构资源；未执行测试，离线脚本及 SDK 实际运行结果未验证。",
+      "[Evidence Gap] Target clean-subagent-engine：未提供作者自检输出及其版本，不能确认声称的验证是否覆盖本次快照，尤其是 role-e2e 的自定义注册角色路径。",
+      "[Verification Gap] Target clean-subagent-engine：未完整检查 subagent-store、workspace、candidate、review-report、presets 及路线图，因此跨进程重叠打开、旧空存档初始化、路径授权复核和报告底层校验仍有覆盖限制；这些限制不作为已证实缺陷。",
+      "[Evidence Gap] 宿主提供快照标识 snapshot:clean-subagent-engine:448a31796bb2b91778c55acecc42a763c1b3805ae016f25fe61a850e5147c699。本次 Git 状态确认 runtime 为工作区修改，并完整检查其差异，但可用工具未独立重算整个快照指纹，无法证明检查期间所有文件均无漂移。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自检记录或执行日志。测试与 eval 源码仅作为待审实现和预期断言检查，未将其当作已通过的作者证据。",
+    "limits": "实际模式为一次只读源码审查；未修改文件、任务状态或授权，未运行测试。发现两项有具体触发路径的阻塞问题。建议单列：无额外非阻塞建议。报告不构成审批；覆盖限于已读取源码及宿主提供的快照身份。"
+  },
+  "runId": "172a4444-00c6-4eba-99a4-c1f75eb25b63",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "af84c77ec8bcc3df14c94d9134d56048f5a574ef8169d3e532e0c7e82bbb344c"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "fb0661d86d841ecd32d328ebc261112834452759244a9902aecdaacb906ef968"
+    },
+    {
+      "file": "pi/lib/subagent-delegation.ts",
+      "sha256": "ef3c1cd83b33d6c87df03ee15aaedadbb9207c317d61faf99a29bb4bb9fb63c8"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] 高：迁移后仍须支持受信任的 TypeScript 注册角色及其现有离线调用方；docs/guide.md:171 明确保留此扩展方式。 at pi/lib/subagent-runtime.ts:598；pi/lib/subagent-session.ts:31；evals/role-e2e.mjs:43. evals/role-e2e.mjs 注册 id='audience'、profile='analysis'、capability='attachments' 的角色，并在第 101 行通过正式 csl_subagent_spawn 入口派发。注册表成功解析角色，但 runtime 使用 sessionRole(resolved.preset?.extends ?? role.id)，传入 audience；sessionRole 只接受五个内置名称，因此立即抛出 Session requires a supported role and Pi ModelRegistry。 → 已有注册角色无法运行，调用方拿不到 runId。role-e2e 在 audience 首次派发处终止，其后的 Explorer、Worker、候选审查及任务审查场景也无法执行。该失败不涉及异步竞争：检查发生在创建运行记录和首次 await 之前。反证是 Markdown 派生角色有 preset.extends，因此不会触发同一问题；这不能保护公开的 TypeScript 注册路径。. 为已注册角色建立明确、经过能力校验的会话基础类型映射，避免以自定义角色 ID 直接查询内置会话类型。保留工具能力交集检查，并验证现有 audience 注册、派发及续聊场景能够通过受限 AgentSession 执行。",
+    "TR-2: [Requirement Gap] 中：清理失效设计时保持历史可读，并明确当前有效契约，避免仍被指定为规范的资源要求已移除接口。 at .csl-agent-kit/tasks/proposals/subagent/proposal.md:11；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:24；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49. 按提案的 Normative Resources 阅读架构 S3/S5 时，文档仍要求独立审查必须先调用 csl_review_config，再调用 csl_review_spawn，并传入 launch.model。提案仅明确废止旧引擎选型和迁移开关，未标记这套接口约束已被替代。 → 当前扩展实际注册的是 csl_subagent_spawn，Reviewer 模型自动解析；注册表还会拒绝顶层 model。遵循仍标为规范的旧流程会请求不存在的工具，或构造被当前入口拒绝的参数。docs/guide.md:173、178 已说明统一入口，构成当前行为的反证，但没有消除规范资源中的强制性冲突。. 保留旧设计正文，在提案及历史架构入口明确列出 S3/S5 旧审查协议的替代关系，并指向当前 role='reviewer'、input.mode 和自动模型解析契约；将历史要求与继续有效的授权、完整读取、证据及主代理验收约束区分清楚。"
+  ],
+  "risks": [
+    "[Verification Gap] Target clean-subagent-engine：已从首行按续页完整读取 review.files 的全部 16 个文件，并读取额外授予的 session、registry、扩展入口、exposure、delegation 和架构资源；未执行测试，离线脚本及 SDK 实际运行结果未验证。",
+    "[Evidence Gap] Target clean-subagent-engine：未提供作者自检输出及其版本，不能确认声称的验证是否覆盖本次快照，尤其是 role-e2e 的自定义注册角色路径。",
+    "[Verification Gap] Target clean-subagent-engine：未完整检查 subagent-store、workspace、candidate、review-report、presets 及路线图，因此跨进程重叠打开、旧空存档初始化、路径授权复核和报告底层校验仍有覆盖限制；这些限制不作为已证实缺陷。",
+    "[Evidence Gap] 宿主提供快照标识 snapshot:clean-subagent-engine:448a31796bb2b91778c55acecc42a763c1b3805ae016f25fe61a850e5147c699。本次 Git 状态确认 runtime 为工作区修改，并完整检查其差异，但可用工具未独立重算整个快照指纹，无法证明检查期间所有文件均无漂移。"
+  ],
+  "previous": [],
+  "checks": "移除旧执行分支，旧配置和存档不再选择引擎 (pi/lib/subagent-definitions.ts:36；pi/lib/subagent-runtime.ts:272；pi/lib/subagent-runtime.ts:728): 旧角色 engine 字段校验后删除；恢复的 engine 统一设为 session；实际执行仅调用 createRestrictedSession，再通过 session.prompt 发起请求。初始化失败进入失败处理，没有发现回退到 agent.prompt 或自动重放分支。旧 engine 字段仍作为兼容数据保留，不构成第二执行路径。\n子会话隔离项目资源，并在发送前核对工具 (pi/lib/subagent-session.ts:35；pi/lib/subagent-runtime.ts:689): 会话工厂使用内存 SessionManager，资源加载器返回空扩展、Skills、模板和项目指令；baseToolsOverride 保留受限实现，并核对全部工具、活动工具和 Agent 工具名称集合。Analysis 准备路径明确返回空工具。所列测试包含隔离断言，但本次没有执行这些测试，不能将断言视为已通过的运行证据。\n续聊保持所属父会话、模型、角色、预算和授权范围 (pi/lib/subagent-runtime.ts:423；pi/lib/subagent-runtime.ts:611；pi/lib/subagent-runtime.ts:657；pi/lib/subagent-registry.ts:287): send 检查 owner、cwd 和原父模型，并从保存的 options 创建后续请求；提交时核对原角色解析模型及 thinking。Explorer 在准备阶段重新创建 workspaceTools 并调用 reauthorize。相同身份的后续运行通过 pending 顺序和 drain 守卫串行启动；begin 在首次 await 前占用名额，不能假设同一 JS 线程上的这些同步步骤交错。底层路径复核实现不在本次已检查范围内。\n工具撤销和 Agent 宿主调用仍受用户授权约束 (pi/lib/subagent-exposure.ts:57；pi/lib/subagent-delegation.ts:26；pi/lib/subagent-delegation.ts:70): restrictTools 在准备时过滤工具，并在每次执行时重新读取 disabledTools。host_call 要求名称属于本次 request.tools，调用前重新检查 exposure、宿主工具可用性和父会话归属。调用方 A 等待用户确认期间，B 若撤销工具或切换会话，A 在确认返回后的 checkGrant 会阻止实际 executeTool；若 B 在外部操作发出后撤销，操作可能已生效，指南已披露取消不会撤回外部效果。\nReviewer 使用独立上下文，完成与审查通过分离 (pi/lib/subagent-registry.ts:358；pi/lib/subagent-runtime.ts:657；pi/lib/subagent-runtime.ts:894): Reviewer 不可续聊，创建 Agent 时没有 conversation 历史；工具限定为只读工作区工具和 request_access。任务模式 finalize 调用 reviewReport，返回 incomplete 时执行状态失败；已完成结果取回时再次 validation.check，漂移会清除输出并标记失败。候选完整读取和任务报告登记的底层实现未在本次检查中完整验证。\n失败、取消及恢复不自动重放，结果仍有显式领取路径 (pi/lib/subagent-runtime.ts:262；pi/lib/subagent-runtime.ts:733；pi/lib/subagent-runtime.ts:855；pi/lib/subagent-runtime.ts:907): 恢复将未结束运行转换为 interrupted，将未确认投递转换为 unclaimed，不启动模型；会话执行 finally 释放 session。取消信号在终态中优先于迟到成功；wait 中断只移除等待者并恢复投递调度。存储初始化、跨进程锁和原子保存未独立核实，不能由这些运行时守卫推断其正确性。\n离线调用方适配新 AgentSession (evals/faux-registry.mjs:4；evals/role-e2e.mjs:58；tests/fixtures/worker-session.mjs:20): fauxRegistry 补充 hasConfiguredAuth、getAvailableOfType 和 isUsingOAuth；Worker fixture 使用本地 ModelRuntime 与 ModelRegistry。普通内置角色具有相应适配材料，但 role-e2e 的自定义注册角色仍被运行时拒绝，见 TR-1。本次只检查源码，未调用供应商或运行评估。\n历史设计与当前有效接口一致且可追溯 (.csl-agent-kit/tasks/proposals/subagent/proposal.md:13；docs/guide.md:173；.csl-agent-kit/tasks/topics/subagent/resources/architecture.md:49): 提案明确所有角色统一 AgentSession，并保留旧规范中的授权与审查约束；指南明确改用统一 Reviewer 入口。历史架构仍以强制措辞要求专用审查工具，且缺少该协议的替代标记，见 TR-2。",
+  "authorEvidence": "未提供独立作者自检记录或执行日志。测试与 eval 源码仅作为待审实现和预期断言检查，未将其当作已通过的作者证据。",
+  "limits": "实际模式为一次只读源码审查；未修改文件、任务状态或授权，未运行测试。发现两项有具体触发路径的阻塞问题。建议单列：无额外非阻塞建议。报告不构成审批；覆盖限于已读取源码及宿主提供的快照身份。"
+}

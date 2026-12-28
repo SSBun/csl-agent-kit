@@ -1,0 +1,330 @@
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-tui/dist/tui-alt-screen.js 621-781 sha256 7c3074e2f083e65664d50375c472aa5fa7df611356d937f8076cebdc8db8e303
+                this.scrollToBottom();
+            return { consume: true };
+        }
+        return undefined;
+    }
+    decodeMouseButton(button) {
+        switch (button & 3) {
+            case 0:
+                return "left";
+            case 1:
+                return "middle";
+            case 2:
+                return "right";
+            default:
+                return "none";
+        }
+    }
+    createMouseEvent(type, button, x, y, extra = {}) {
+        return {
+            type,
+            button: type === "wheel" ? "none" : this.decodeMouseButton(button),
+            x,
+            y,
+            screenX: x,
+            screenY: y,
+            width: Math.max(1, this.terminal.columns),
+            height: Math.max(1, this.terminal.rows),
+            shift: (button & 4) !== 0,
+            alt: (button & 8) !== 0,
+            ctrl: (button & 16) !== 0,
+            ...(extra.wheelDelta === undefined ? {} : { wheelDelta: extra.wheelDelta }),
+            ...(extra.clickCount === undefined ? {} : { clickCount: extra.clickCount }),
+        };
+    }
+    dispatchMouseToLayout(event) {
+        if (!this.currentLayout)
+            return undefined;
+        const visited = new Set();
+        const boxes = getLayoutBoxesAt(this.currentLayout, event.screenX, event.screenY);
+        for (const box of boxes) {
+            if (visited.has(box.component))
+                continue;
+            if (getLayoutNode(box.component) && box.component.handleMouse === Container.prototype.handleMouse)
+                continue;
+            visited.add(box.component);
+            const result = dispatchMouseEvent(box.component, {
+                ...event,
+                x: event.screenX - box.rect.x,
+                y: event.screenY - box.rect.y,
+                width: box.rect.width,
+                height: box.rect.height,
+            });
+            if (result)
+                return result;
+        }
+        return undefined;
+    }
+    applyMouseDispatchResult(event, result) {
+        const focusTarget = this.resolveMouseFocusTarget(result.focusTarget ?? result.target.component);
+        const focusChanged = result.focus === true && this.getFocusedComponent() !== focusTarget;
+        if (result.focus)
+            this.setFocus(focusTarget);
+        if (result.capture)
+            this.mouseCapture = result.target;
+        return (result.render ??
+            (focusChanged ||
+                event.type === "press" ||
+                event.type === "click" ||
+                event.type === "drag" ||
+                event.type === "wheel"));
+    }
+    dispatchMouseToTarget(event, target) {
+        return dispatchMouseEvent(target.component, retargetMouseEvent(event, target));
+    }
+    getComponentClickCount(target, x, y) {
+        const now = Date.now();
+        const previous = this.lastComponentClick;
+        const count = previous &&
+            now - previous.timestamp <= DOUBLE_CLICK_INTERVAL_MS &&
+            previous.component === target.component &&
+            previous.x === x &&
+            previous.y === y
+            ? (previous.count % 3) + 1
+            : 1;
+        this.lastComponentClick = { timestamp: now, count, component: target.component, x, y };
+        return count;
+    }
+    clearTextSelection() {
+        this.stopSelectionAutoScroll();
+        this.selectionPressActive = false;
+        this.selectionAnchor = undefined;
+        this.selectionFocus = undefined;
+        this.selectionGranularity = "character";
+        this.selectionInitialRange = undefined;
+        this.pressedUrl = undefined;
+        this.selectionDragged = false;
+    }
+    handleMouseEvent(raw) {
+        const isMotion = (raw.button & 32) !== 0;
+        const type = raw.release
+            ? "release"
+            : isMotion
+                ? this.decodeMouseButton(raw.button) === "none"
+                    ? "move"
+                    : "drag"
+                : "press";
+        const event = this.createMouseEvent(type, raw.button, raw.x, raw.y);
+        if (this.mouseCapture || this.mousePressTarget) {
+            const target = this.mouseCapture ?? this.mousePressTarget;
+            if (this.mousePressPoint && (raw.x !== this.mousePressPoint.x || raw.y !== this.mousePressPoint.y)) {
+                this.mousePressMoved = true;
+                this.lastComponentClick = undefined;
+            }
+            let render = false;
+            const targetResult = this.dispatchMouseToTarget(event, target);
+            if (targetResult)
+                render = this.applyMouseDispatchResult(event, targetResult);
+            if (raw.release) {
+                if (!this.mousePressMoved && this.mousePressPoint?.x === raw.x && this.mousePressPoint.y === raw.y) {
+                    const clickEvent = this.createMouseEvent("click", raw.button, raw.x, raw.y, {
+                        clickCount: this.getComponentClickCount(target, raw.x, raw.y),
+                    });
+                    const clickResult = this.dispatchMouseToTarget(clickEvent, target);
+                    if (clickResult)
+                        render = this.applyMouseDispatchResult(clickEvent, clickResult) || render;
+                }
+                this.clearComponentMouseGesture();
+            }
+            if (render)
+                this.requestRender();
+            return;
+        }
+        if (this.handleSearchMouseEvent(raw))
+            return;
+        const overlay = this.dispatchMouseToOverlay(event);
+        if (!overlay.hit) {
+            if (this.handleScrollToEndIndicatorMouseEvent(raw))
+                return;
+            const scrollbarHandled = this.handleScrollbarMouseEvent(raw);
+            if (!this.scrollbarDrag)
+                this.updateScrollbarHover(raw.x, raw.y);
+            if (scrollbarHandled)
+                return;
+        }
+        else {
+            this.stopScrollbarHover();
+        }
+        const result = overlay.result ?? (overlay.hit ? undefined : this.dispatchMouseToLayout(event));
+        if (result) {
+            const render = this.applyMouseDispatchResult(event, result);
+            if (type === "press") {
+                this.clearTextSelection();
+                this.mousePressTarget = result.target;
+                this.mousePressPoint = { x: raw.x, y: raw.y };
+                this.mousePressMoved = false;
+            }
+            if (render)
+                this.requestRender();
+            return;
+        }
+        if (this.handleRightClickPaste(raw))
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-tui/dist/tui.js 1-32 sha256 90583355b8e777c654fc02a12003a9c950f41354e253431ad0a495c535c91fb6
+/**
+ * Minimal TUI implementation with differential rendering
+ */
+import { performance } from "node:perf_hooks";
+import { isKeyRelease, matchesKey } from "./keys.js";
+import { parseOscColorResponse, parseTerminalColorSchemeReport, } from "./terminal-colors.js";
+import { getCapabilities, getImageLineExtent, getMaxKittyImageRows, isImageLine, setCellDimensions, stripImageSequences, } from "./terminal-image.js";
+import { extractSegments, normalizeTerminalOutput, sliceByColumn, sliceWithWidth, visibleWidth } from "./utils.js";
+/**
+ * Dispatch an event to a component and retain the exact target and coordinate
+ * transform. Containers use this when forwarding events to nested children.
+ */
+export function dispatchMouseEvent(component, event) {
+    const result = component.handleMouse?.(event);
+    if (!result)
+        return undefined;
+    if ("target" in result) {
+        // The component forwarded the event to a child it hosts. Like a delegating container, it routes
+        // keys to that child itself, so it keeps keyboard focus. Focusing the child directly would leave
+        // focus on a detached component once the host removes it, e.g. a closed settings submenu.
+        const forwarded = result;
+        return forwarded.focus && component.handleInput ? { ...forwarded, focusTarget: component } : forwarded;
+    }
+    if (!result.handled && !result.capture && !result.focus)
+        return undefined;
+    return {
+        ...result,
+        handled: true,
+        ...(result.focus ? { focusTarget: component } : {}),
+        target: {
+            component,
+            originX: event.screenX - event.x,
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-tui/dist/tui.js 584-640 sha256 90583355b8e777c654fc02a12003a9c950f41354e253431ad0a495c535c91fb6
+    }
+    /** Check if the focused component is a visible overlay */
+    isOverlayFocused() {
+        return this.overlayStack.some((entry) => entry.component === this.focusedComponent && this.isOverlayVisible(entry));
+    }
+    /** Keep overlay containers as keyboard focus owners when a nested control is clicked. */
+    resolveMouseFocusTarget(component) {
+        for (let index = this.overlayStack.length - 1; index >= 0; index--) {
+            const overlay = this.overlayStack[index];
+            if (this.isOverlayVisible(overlay) && this.containsComponent(overlay.component, component)) {
+                return overlay.component;
+            }
+        }
+        return component;
+    }
+    /** Dispatch to the visually topmost overlay under the pointer. */
+    dispatchMouseToOverlay(event) {
+        for (let index = this.renderedOverlayLayouts.length - 1; index >= 0; index--) {
+            const layout = this.renderedOverlayLayouts[index];
+            if (event.screenX < layout.col ||
+                event.screenX >= layout.col + layout.width ||
+                event.screenY < layout.row ||
+                event.screenY >= layout.row + layout.height) {
+                continue;
+            }
+            const result = dispatchMouseEvent(layout.entry.component, {
+                ...event,
+                x: event.screenX - layout.col,
+                y: event.screenY - layout.row,
+                width: layout.width,
+                height: layout.height,
+            });
+            return result
+                ? {
+                    hit: true,
+                    result: result.focus ? { ...result, focusTarget: layout.entry.component } : result,
+                }
+                : { hit: true };
+        }
+        return { hit: false };
+    }
+    /** Check if an overlay entry is currently visible */
+    isOverlayVisible(entry) {
+        if (entry.hidden)
+            return false;
+        if (entry.options?.visible) {
+            return entry.options.visible(this.terminal.columns, this.terminal.rows);
+        }
+        return true;
+    }
+    /** Find the visual-frontmost visible capturing overlay, if any */
+    getTopmostVisibleOverlay() {
+        let topmost;
+        for (const overlay of this.overlayStack) {
+            if (overlay.options?.nonCapturing || !this.isOverlayVisible(overlay))
+                continue;
+            if (!topmost || overlay.focusOrder > topmost.focusOrder) {
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/dist/utils/clipboard.js 87-162 sha256 827e4cd774a522ffa6d2ccb74c0ca912614c49f1470c1a438bd51d4f7b3b6eef
+export async function copyToClipboard(text) {
+    const p = platform();
+    const env = process.env;
+    let copied = false;
+    // Direct writes precede OSC 52 so the terminal cannot race the native writer.
+    // Linux tools retain clipboard selection ownership after this call returns.
+    if (p !== "linux") {
+        try {
+            const clipboard = getNativeClipboard();
+            if (clipboard?.setText) {
+                await clipboard.setText(text);
+                copied = true;
+            }
+        }
+        catch {
+            // Try platform commands next.
+        }
+    }
+    if (!copied) {
+        const commands = [];
+        if (p === "darwin")
+            commands.push(["pbcopy", []]);
+        else if (p === "win32")
+            commands.push(["clip", []]);
+        else {
+            if (env.TERMUX_VERSION)
+                commands.push(["termux-clipboard-set", []]);
+            if (env.WAYLAND_DISPLAY)
+                commands.push(["wl-copy", ["-t", "text/plain"]]);
+            if (env.DISPLAY) {
+                commands.push(["xclip", ["-selection", "clipboard"]], ["xsel", ["--clipboard", "--input"]]);
+            }
+        }
+        for (const [command, args] of commands) {
+            if ((await runClipboardCommand(command, args, { input: text, timeoutMs: 5000 })) !== undefined) {
+                copied = true;
+                break;
+            }
+        }
+    }
+    let osc52Emitted = false;
+    if (!copied && isWSL(p, env)) {
+        // Windows Terminal supports OSC 52; prefer it over the slower PowerShell round trip.
+        if (env.WT_SESSION)
+            osc52Emitted = emitOsc52(text);
+        copied = osc52Emitted || (await copyViaWindowsClipboard(text));
+    }
+    // OSC 52 cannot be verified, so a desktop session with a display reports the failure
+    // instead (#9618). Without a display the terminal is the only clipboard route (containers,
+    // WSL without WSLg), and remote sessions always emit it to reach the client clipboard.
+    const headless = p === "linux" && !env.DISPLAY && !env.WAYLAND_DISPLAY && !env.TERMUX_VERSION;
+    let oversized = false;
+    if (!osc52Emitted && (isRemoteSession(env) || (!copied && headless))) {
+        if (emitOsc52(text))
+            copied = true;
+        else
+            oversized = true;
+    }
+    if (copied)
+        return;
+    if (oversized)
+        throw new Error("Clipboard unavailable: text exceeds the OSC 52 size limit");
+    if (env.TERMUX_VERSION) {
+        throw new Error("Clipboard unavailable: install the Termux:API app and `termux-api` package");
+    }
+    if (p === "linux") {
+        if (env.WAYLAND_DISPLAY) {
+            throw new Error("Clipboard unavailable: install `wl-clipboard` (`wl-copy`) or check Wayland access");
+        }
+        if (env.DISPLAY) {
+            throw new Error("Clipboard unavailable: install `xclip` or `xsel`, or check X11 access");
+        }
+    }
+    throw new Error("Clipboard unavailable");
+}
+//# sourceMappingURL=clipboard.js.map

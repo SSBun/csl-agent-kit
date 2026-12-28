@@ -1,0 +1,66 @@
+1.4.0
+TypeScript strict OK
+read false 
+read false 
+read false 
+read false 
+read false 
+read false 
+views [ 'src/input.txt', 'src/new.txt' ] [ 'src/input.txt' ] [ 'src/' ] [ 'input.txt', 'new.txt' ] [
+  { file: 'src/input.txt', line: 256, text: 'alpha draft' },
+  { file: 'src/new.txt', line: 1, text: 'alpha only' }
+] [ { file: 'src/input.txt', line: 256, text: 'beta draft' } ]
+diff 2 [
+  [
+    'modify',
+    'src/input.txt',
+    '7b185251b56ad36514a9fe9c59900f399ac6d4193ce4f605ce801277bd92f4f6',
+    true
+  ],
+  [ 'create', 'src/new.txt', undefined, true ]
+] exact true independent true
+rejected stale Stale draft revision
+rejected duplicate Draft creation not allowed
+rejected outside File outside the draft view
+read true 
+rejected host denied Host denied access or returned non-text
+rejected traversal Invalid draft path
+rejected symlink Symbolic links are not allowed
+after external edit true true
+rejected cancelled This operation was aborted
+rejected discarded This operation was aborted
+probe false done
+disk intact true true
+1.10.0
+TypeScript strict OK
+read false 
+read false 
+read false 
+read false 
+read false 
+read false 
+views [ 'src/input.txt', 'src/new.txt' ] [ 'src/input.txt' ] [ 'src/' ] [ 'input.txt', 'new.txt' ] [
+  { file: 'src/input.txt', line: 256, text: 'alpha draft' },
+  { file: 'src/new.txt', line: 1, text: 'alpha only' }
+] [ { file: 'src/input.txt', line: 256, text: 'beta draft' } ]
+diff 2 [
+  [
+    'modify',
+    'src/input.txt',
+    '7b185251b56ad36514a9fe9c59900f399ac6d4193ce4f605ce801277bd92f4f6',
+    true
+  ],
+  [ 'create', 'src/new.txt', undefined, true ]
+] exact true independent true
+rejected stale Stale draft revision
+rejected duplicate Draft creation not allowed
+rejected outside File outside the draft view
+read true 
+rejected host denied Host denied access or returned non-text
+rejected traversal Invalid draft path
+rejected symlink Symbolic links are not allowed
+after external edit true true
+rejected cancelled This operation was aborted
+rejected discarded This operation was aborted
+probe false done
+disk intact true true

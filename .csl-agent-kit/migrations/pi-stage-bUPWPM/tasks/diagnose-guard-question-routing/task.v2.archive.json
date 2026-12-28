@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-question-routing",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查明 Guard 没有回答追问的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图所示 Guard 的实际进程、公开会话记录与入口代码解释问句变成派发提案、追问没有提交给 Guard、自动回复单独出现的原因，说明可核验的提示词内容及版本限制。"
+    }
+  ],
+  "scope": "只读核对截图、目标 Guard、公开回执和工作区源码。交付为聊天诊断。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-question-routing.md",
+    "sha256": "32cd48f76c5b796c376177ebbc9611a689fb83133e5d37da8179f5c0c0325c5c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 23:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 在后台输入账本及会话中均找不到两条问句。第一句的确认提案和第二句的降级文案来自浮窗意图路由。已核对同代旧进程仍监督，中文回复对应 23:00:15 的 timer，工具返回 blocked、计数 0。完整历史系统提示未存储。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 目标 Guard、定时唤醒与回执一致。已用源码核对路由条件及历史提示边界。未改变运行状态。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

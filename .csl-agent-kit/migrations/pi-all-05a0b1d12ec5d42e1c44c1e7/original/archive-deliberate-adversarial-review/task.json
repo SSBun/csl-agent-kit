@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "archive-deliberate-adversarial-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "停用并归档 deliberate 和 adversarial-review",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "deliberate 与 adversarial-review 已停用，不再作为活动技能被发现或分发"
+    },
+    {
+      "id": "t2",
+      "description": "deliberate、adversarial-review 与已停用的 analyze-project、release、zhihu 均完整保留在现有 deprecated 目录，必要的活动引用已处理；不新建 archive 目录"
+    }
+  ],
+  "scope": "仅调整当前仓库的技能归档、发现入口和必要引用；保留 task-review 与普通审查机制，不修改历史任务、历史报告或仓库外技能。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/archive-deliberate-adversarial-review.md",
+    "sha256": "b020051977c2eebafa6996af1dc127f8522e53d78146b3c420fd51562e75e932",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对现有 deprecated 技能和各宿主的发现、分发入口。\n2. 将两个活动技能移至 deprecated，修复必要的清单和路径引用。\n3. 运行 Skill Quality、静态发现与分发检查和 diff 检查；不运行测试套件。",
+    "result": "- T1: Pi实际命令发现无五个停用技能且保留task-review；Claude有效清单无两个停用入口，npm分发预览无deprecated。\n- T2: 五包统一位于现有deprecated；36个原文件经摘要校验保留，只有声明的标记、说明和链接修复；没有新建archive，活动引用已同步。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终diff检查通过，60路径内容身份由托管快照核对；已核实完成条件及Self Assessment，披露质量警告和当前会话缓存限制。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

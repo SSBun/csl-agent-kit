@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-yunxiao-mqtt-subscription-failure",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "诊断云效 MQTT 订阅失败",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "以守护进程状态、日志或运行配置证据定位 MQTT subscription-failed 的具体根因。"
+    },
+    {
+      "id": "t2",
+      "description": "给出与根因对应的最小恢复步骤，并明确调查中未执行重启、重装或远端审批。"
+    },
+    {
+      "id": "t3",
+      "description": "MQTT 订阅出现 error、空 grant 或 QoS 128 时不会永久停留在 subscription-failed；连接仍可用时按现有 30 秒周期重新订阅，成功后恢复 connected 并执行现有通知补扫。"
+    },
+    {
+      "id": "t4",
+      "description": "Dashboard 可观察到最近一次订阅失败的时间及实际 error/grant 详情，且现有审批资格复核、去重、写后验证和通知行为保持不变。"
+    },
+    {
+      "id": "t5",
+      "description": "当前任务的全部且仅相关改动经 status 和 diff 检查后，使用简洁的 conventional-style message 提交为一个聚焦 Git commit。"
+    },
+    {
+      "id": "t6",
+      "description": "提交后相关路径无遗留改动，所有无关本地改动保持未暂存且未进入该 commit。"
+    }
+  ],
+  "scope": "- 包含：保留已完成的只读诊断与永久修复，并将当前任务的全部相关本地改动提交为一个聚焦 Git commit。\n- 不包含：重装守护进程，手动执行任何远端审批、合并及元数据写入，或暂存、提交其他任务及无关工作树改动。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-yunxiao-mqtt-subscription-failure.md",
+    "sha256": "499b30940d60dfda7581851ce95b19856e4a68ffa5f8249205030059a7ac5a20",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-09-02 13:40)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done",
+      "t6": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查完整 Git status、未暂存／已暂存 diff 和当前分支，划分当前任务与无关改动。\n2. 仅暂存 Yunxiao MQTT 修复及其 canonical task 记录和精确索引更新，复核 staged diff。\n3. 使用一个简洁 conventional-style message 创建 commit，再检查 commit 内容和工作树，确认无关改动仍未暂存。",
+    "result": "- T1: Dashboard、launchd、TCP 与同 Topic QoS 0 探测共同确认：瞬时 SUBACK 拒绝后源码未重试，是监听持续卡住的直接根因。\n- T2: 调查阶段保持只读；恢复步骤记录为安全确认后的 stop/start，未重装且未手动执行远端审批或合并。\n- T3: 源码已覆盖 error、空 grant、QoS 128 的 30 秒单计时器重订阅，成功后复用补扫；新进程 PID 48024 加载修复并持续报告 connected。\n- T4: Dashboard API 已暴露最近订阅失败时间、error 与 grants 字段；源码 diff 未触及审批资格、去重、写后验证或通知路径，启动补扫未新增记录。\n- T5: 检查完整 status、未暂存与 staged diff 后，仅将 Yunxiao 源码、当前 canonical task 记录及其索引条目提交，message 为 fix(yunxiao): retry failed MQTT subscriptions。\n- T6: 提交内容仅含 3 个当前任务路径；Yunxiao 源码与当前 task record 无遗留 diff，CLI 帮助源码、测试、任务记录及其索引 hunk 保持未暂存。\n- Review gate: Skipped — 用户未要求独立 adversarial review。",
+    "verification": "- Passed: git diff --cached --check、git show、diff-tree 和提交后 status 证明 commit 聚焦且无关改动未进入；本提交未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-runtime-preview",
   "title": "复用 Guard Preview 预览新运行时",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入预览面板"
+      "description": "接入预览面板",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对渲染与隔离"
+      "description": "核对渲染与隔离",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-23T13:18:49.057Z",
@@ -106,5 +112,13 @@
     "evidence": "宿主 1.10 类型检查通过，git diff --check 通过，组件渲染与按键验证通过。仓库本地旧版 TUI 不匹配。",
     "at": "2026-12-23T13:22:29.187Z"
   },
-  "completedAt": "2026-12-23T13:22:29.452Z"
+  "completedAt": "2026-12-23T13:22:29.452Z",
+  "notes": [
+    {
+      "at": "2026-12-23T13:22:29.187Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

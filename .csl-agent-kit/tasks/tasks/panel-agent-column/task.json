@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-agent-column",
   "title": "任务右侧显示子代理详情与分区留白",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "调整布局与点击区域"
+      "description": "调整布局与点击区域",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "检查不同宽度和状态"
+      "description": "检查不同宽度和状态",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T03:48:36.455Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "任务提案留白，代理宽屏右列。未跑单元测试或真实客户端。",
   "review": {
-    "grade": "R1",
     "reason": "单组件布局和重绘，复用现有事件，仅读取状态，没有存储和调度影响，可单独撤回。模拟验证宽度分界、点击区域、状态切换、时间更新和关闭，类型通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -67,5 +72,13 @@
     "evidence": "核对宽窄屏输出，修正模拟订阅返回函数后确认组件关闭正常。",
     "at": "2026-12-17T03:50:00.749Z"
   },
-  "completedAt": "2026-12-17T03:50:00.852Z"
+  "completedAt": "2026-12-17T03:50:00.852Z",
+  "notes": [
+    {
+      "at": "2026-12-17T03:50:00.749Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

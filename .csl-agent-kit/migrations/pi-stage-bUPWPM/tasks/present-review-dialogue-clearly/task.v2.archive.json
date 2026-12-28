@@ -1,0 +1,29 @@
+{
+  "schema": "task/v2",
+  "id": "present-review-dialogue-clearly",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "以简洁对话呈现审查思考过程",
+  "targets": [],
+  "scope": "- 对象：`adversarial-review` 的最终报告格式。\n- 包含：报告 frontmatter、Editor–Reviewer 对话正文和最终决定。\n- 包含：报告 contract cases 和用户指定的现有报告样例。\n- 包含：新格式的确定性契约检查。\n- 排除：修改 Reviewer–Editor 审查循环本身。\n- 排除：重命名 task 或 report 文件。\n- 排除：批量迁移其他历史报告。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/present-review-dialogue-clearly.md",
+    "sha256": "56ea8c1f5f7468bf0214afbd084837fff1abb9f43e25d72a72440e38573cf91a",
+    "status": "completed",
+    "original": "Completed (2026-07-21)",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 重写最终报告格式契约。\n2. 更新报告 contract cases。\n3. 转换用户指定的现有报告。\n4. 添加新格式契约检查。\n5. 运行 Skill 校验、报告验证和规则审计。\n6. 将最终差异提交 adversarial review。",
+    "result": "- 交付：报告 frontmatter 使用 `created`、可选 `task` 和累计 `review_cycles`。\n- 交付：正文按 Topic 使用 E/R 引用对话，并以 `Conclusion` 收束。\n- 交付：单一观点同行表达，多个独立观点改用引用块内列表。\n- 交付：Final decision、Outcome、Remaining 保留在正文。\n- 交付：用户指定报告已转换为新格式，原有三轮实质讨论和批准结论保持不变。\n- 边界：其他历史报告和现有 task/report 文件名未修改。\n- 验证：Skill 结构校验、JSON contract 校验、定向样例测试和 `git diff --check` 通过。\n- 验证：`skill-quality` 规则审计通过。\n- 限制：local quality gate 通用 `output-eval` 只接受 JSONL，项目 report contract 为结构化 JSON；本次由定向 Node 测试执行该契约验证。\n- 审查：APPROVED — [Adversarial review report](../artifacts/present-review-dialogue-clearly/reports/adversarial-review.md)",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-014",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 adversarial review 实现默认三轮与 OPEN 模式",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "更新预算模式、decision consensus 与最终报告契约。"
+    },
+    {
+      "id": "s2",
+      "description": "验证默认三轮终止、显式 OPEN 继续和停滞升级行为。"
+    },
+    {
+      "id": "s3",
+      "description": "运行 skill 校验、local quality gate 审计与最终独立 adversarial review。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-014.md",
+    "sha256": "85b1744a8c67feff0b22045bc1e8da558e4351192228fe72836b7ff3d8489a9d",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 更新预算模式、decision consensus 与最终报告契约。\n- [x] 验证默认三轮终止、显式 OPEN 继续和停滞升级行为。\n- [x] 运行 skill 校验、local quality gate 审计与最终独立 adversarial review。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

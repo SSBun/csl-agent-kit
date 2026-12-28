@@ -1,0 +1,79 @@
+{
+  "taskId": "implement-plan-tab",
+  "snapshot": "snapshot:implement-plan-tab:36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d",
+  "files": [
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-copy.ts",
+    "pi/lib/task-dag.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-execution.ts",
+    "pi/lib/task-plan-view.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Plan 与 Execution 合并，每步骤出现一次，并保留依赖关系。",
+        "location": "pi/lib/current-plan.ts:106；pi/lib/task-detail.ts:80；pi/lib/task-execution.ts:19；pi/lib/task-dag.ts:102",
+        "observed": "当前入口将拓扑排序后的节点传给 executionData，recordSections 只创建一个 Plan section，不再创建 Execution section；每节点生成一个 block。窄布局隐藏图形轨道时，flowLines 仍保留 incoming 中具名的依赖关系，未发现因紧凑布局丢失依赖的路径。"
+      },
+      {
+        "requirement": "TR-1：显示整体状态、按既有优先级选取的一项 warning，以及节点阻塞原因。",
+        "location": "pi/lib/current-plan.ts:25；pi/lib/task-execution.ts:24；pi/lib/task-plan-view.ts:28；pi/lib/task-plan-view.ts:51；pi/lib/task-plan-view.ts:142",
+        "observed": "warning 保持 hold、主题变化、stale、reason 的既有优先级，并传入 PlanData。整体状态在页头显示，有 notice 时也进入正文。节点 waiting 始终显示；阻塞节点默认展开，其 reason 通过 Markdown 渲染。手动折叠会截短 reason，但可重新展开读取全文，因此该截短不构成不可恢复的信息丢失。"
+      },
+      {
+        "requirement": "TR-2：窄屏和低高度下可以发现并读完长提示。",
+        "location": "pi/lib/task-plan-view.ts:28；pi/lib/task-plan-view.ts:92；pi/lib/task-plan-view.ts:108；pi/lib/task-plan-view.ts:149；pi/lib/task-browser.ts:517",
+        "observed": "notice 按正文宽度换行，所有行使用 :notice 标识并参与游标滚动；即使 header 被压缩为零行，正文仍至少保留一行。! 将游标和滚动位置归零；页脚优先列出 ! Notice。首次出现 notice 时自动关闭跟随并定位提示开头。此前单行截断及低高度丢弃 notice 的路径已被替换。"
+      },
+      {
+        "requirement": "保留状态、进度、执行详情和历史，支持折叠及运行定位。",
+        "location": "pi/lib/task-execution.ts:14；pi/lib/task-execution.ts:26；pi/lib/task-plan-view.ts:33；pi/lib/task-plan-view.ts:69；pi/lib/task-plan-view.ts:100",
+        "observed": "当前节点包含时间、等待原因、结果、子任务进度、checkpoint、review 和 execution 引用；旧版本或非节点执行进入 Additional executions，计划修订进入可展开的 Previous plans。Space、e、c 修改展开状态，f 在运行节点间定位；没有运行节点时可回退到 blocked 节点。"
+      },
+      {
+        "requirement": "刷新保留手动焦点和折叠状态，并可从刷新失败恢复。",
+        "location": "pi/lib/task-browser.ts:168；pi/lib/task-plan-view.ts:92；pi/lib/task-plan-view.ts:125；pi/lib/task-browser.ts:32",
+        "observed": "手动移动和折叠关闭自动跟随。刷新复用 PlanView，并按节点 ID、节点内部行偏移和屏幕行恢复位置；同一 revision 保留 expanded，revision 改变时清除。读取失败保留旧 sections、标记 Refresh failed，轮询继续；文本选择期间暂停刷新，关闭浏览器时清理两个定时器。"
+      },
+      {
+        "requirement": "折叠仍完整复制。",
+        "location": "pi/lib/task-browser.ts:201；pi/lib/task-copy.ts:71",
+        "observed": "Y 和整条记录复制直接遍历 execution.blocks，包含等待、原因、结果、进度、checkpoint、review、执行引用及 appendix，不读取 PlanView 的 expanded 或当前可见切片。剪贴板失败显示提示，finally 清除 copying，允许重试。"
+      },
+      {
+        "requirement": "子任务跳转及返回保留父页面位置。",
+        "location": "pi/lib/task-browser.ts:137；pi/lib/task-browser.ts:327；pi/lib/task-browser.ts:365",
+        "observed": "o 从当前行关联的 child ID 查找 Workspace 记录；记录不存在时只显示不可用提示。成功跳转前保存父 PlanView，返回时恢复该实例及 section，再由 render 按节点 ID 对齐更新后的内容，保留父页面的折叠与手动焦点。"
+      },
+      {
+        "requirement": "45/80/120 列布局可阅读。",
+        "location": "pi/lib/task-dag.ts:102；pi/lib/task-plan-view.ts:18；pi/lib/task-plan-view.ts:125；pi/lib/task-browser.ts:406",
+        "observed": "静态检查确认布局按实际可用宽度计算，标题、具名依赖、waiting 和 notice 换行；详情展开后使用内部宽度渲染，正文游标滚动可访问超出视口的行。最终面板仍会截断超宽行，因此真实终端的字符宽度与 Markdown 渲染效果依赖主会话提供的运行观察，本次未独立运行验证。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-2：已解决。pi/lib/task-plan-view.ts:28-31 将完整 notice 纳入换行正文，:108-111 提供 ! 返回开头，:149-151 在低高度保留正文空间；pi/lib/task-browser.ts:517 提供页脚发现入口。静态路径支持修复，主会话另提供了45列、7/10/25行下读到长 hold 结尾及 f 后通过 ! 返回提示的观察。"
+    ],
+    "authorEvidence": "已阅读用户提供的主会话运行观察：45列、7/10/25行长 hold 可滚动读到结尾，f 后页脚可见 ! Notice，! 返回开头；45/80/120列检查过并行节点、折叠、刷新、复制和子任务返回。这些属于继承证据，本次未复跑。快照标识由主机校验，指定为 snapshot:implement-plan-tab:36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d。",
+    "limits": "实际模式为独立只读静态复核；已从头完整读取指定七个文件及全部读取续页，并检查六个受跟踪文件的 Git diff（含续页）。task-plan-view.ts 为未跟踪文件，已检查其完整当前内容，未将空 Git diff 当作无实现。遵照要求未运行测试、未修改文件或任务状态。检查范围为所供七文件中的 Plan 合并及相关调用、错误恢复、复制和导航路径；未扩展审计无关的 Memory/Artifacts 功能。未发现有可行触发路径及可观察后果支持的阻塞缺陷；本报告不构成完成授权。"
+  },
+  "runId": "395f351c-ee74-4492-8ca7-3abe1cc32c23",
+  "mode": "independent subagent",
+  "workspaceEvidence": [],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-2：已解决。pi/lib/task-plan-view.ts:28-31 将完整 notice 纳入换行正文，:108-111 提供 ! 返回开头，:149-151 在低高度保留正文空间；pi/lib/task-browser.ts:517 提供页脚发现入口。静态路径支持修复，主会话另提供了45列、7/10/25行下读到长 hold 结尾及 f 后通过 ! 返回提示的观察。"
+  ],
+  "checks": "Plan 与 Execution 合并，每步骤出现一次，并保留依赖关系。 (pi/lib/current-plan.ts:106；pi/lib/task-detail.ts:80；pi/lib/task-execution.ts:19；pi/lib/task-dag.ts:102): 当前入口将拓扑排序后的节点传给 executionData，recordSections 只创建一个 Plan section，不再创建 Execution section；每节点生成一个 block。窄布局隐藏图形轨道时，flowLines 仍保留 incoming 中具名的依赖关系，未发现因紧凑布局丢失依赖的路径。\nTR-1：显示整体状态、按既有优先级选取的一项 warning，以及节点阻塞原因。 (pi/lib/current-plan.ts:25；pi/lib/task-execution.ts:24；pi/lib/task-plan-view.ts:28；pi/lib/task-plan-view.ts:51；pi/lib/task-plan-view.ts:142): warning 保持 hold、主题变化、stale、reason 的既有优先级，并传入 PlanData。整体状态在页头显示，有 notice 时也进入正文。节点 waiting 始终显示；阻塞节点默认展开，其 reason 通过 Markdown 渲染。手动折叠会截短 reason，但可重新展开读取全文，因此该截短不构成不可恢复的信息丢失。\nTR-2：窄屏和低高度下可以发现并读完长提示。 (pi/lib/task-plan-view.ts:28；pi/lib/task-plan-view.ts:92；pi/lib/task-plan-view.ts:108；pi/lib/task-plan-view.ts:149；pi/lib/task-browser.ts:517): notice 按正文宽度换行，所有行使用 :notice 标识并参与游标滚动；即使 header 被压缩为零行，正文仍至少保留一行。! 将游标和滚动位置归零；页脚优先列出 ! Notice。首次出现 notice 时自动关闭跟随并定位提示开头。此前单行截断及低高度丢弃 notice 的路径已被替换。\n保留状态、进度、执行详情和历史，支持折叠及运行定位。 (pi/lib/task-execution.ts:14；pi/lib/task-execution.ts:26；pi/lib/task-plan-view.ts:33；pi/lib/task-plan-view.ts:69；pi/lib/task-plan-view.ts:100): 当前节点包含时间、等待原因、结果、子任务进度、checkpoint、review 和 execution 引用；旧版本或非节点执行进入 Additional executions，计划修订进入可展开的 Previous plans。Space、e、c 修改展开状态，f 在运行节点间定位；没有运行节点时可回退到 blocked 节点。\n刷新保留手动焦点和折叠状态，并可从刷新失败恢复。 (pi/lib/task-browser.ts:168；pi/lib/task-plan-view.ts:92；pi/lib/task-plan-view.ts:125；pi/lib/task-browser.ts:32): 手动移动和折叠关闭自动跟随。刷新复用 PlanView，并按节点 ID、节点内部行偏移和屏幕行恢复位置；同一 revision 保留 expanded，revision 改变时清除。读取失败保留旧 sections、标记 Refresh failed，轮询继续；文本选择期间暂停刷新，关闭浏览器时清理两个定时器。\n折叠仍完整复制。 (pi/lib/task-browser.ts:201；pi/lib/task-copy.ts:71): Y 和整条记录复制直接遍历 execution.blocks，包含等待、原因、结果、进度、checkpoint、review、执行引用及 appendix，不读取 PlanView 的 expanded 或当前可见切片。剪贴板失败显示提示，finally 清除 copying，允许重试。\n子任务跳转及返回保留父页面位置。 (pi/lib/task-browser.ts:137；pi/lib/task-browser.ts:327；pi/lib/task-browser.ts:365): o 从当前行关联的 child ID 查找 Workspace 记录；记录不存在时只显示不可用提示。成功跳转前保存父 PlanView，返回时恢复该实例及 section，再由 render 按节点 ID 对齐更新后的内容，保留父页面的折叠与手动焦点。\n45/80/120 列布局可阅读。 (pi/lib/task-dag.ts:102；pi/lib/task-plan-view.ts:18；pi/lib/task-plan-view.ts:125；pi/lib/task-browser.ts:406): 静态检查确认布局按实际可用宽度计算，标题、具名依赖、waiting 和 notice 换行；详情展开后使用内部宽度渲染，正文游标滚动可访问超出视口的行。最终面板仍会截断超宽行，因此真实终端的字符宽度与 Markdown 渲染效果依赖主会话提供的运行观察，本次未独立运行验证。",
+  "authorEvidence": "已阅读用户提供的主会话运行观察：45列、7/10/25行长 hold 可滚动读到结尾，f 后页脚可见 ! Notice，! 返回开头；45/80/120列检查过并行节点、折叠、刷新、复制和子任务返回。这些属于继承证据，本次未复跑。快照标识由主机校验，指定为 snapshot:implement-plan-tab:36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d。",
+  "limits": "实际模式为独立只读静态复核；已从头完整读取指定七个文件及全部读取续页，并检查六个受跟踪文件的 Git diff（含续页）。task-plan-view.ts 为未跟踪文件，已检查其完整当前内容，未将空 Git diff 当作无实现。遵照要求未运行测试、未修改文件或任务状态。检查范围为所供七文件中的 Plan 合并及相关调用、错误恢复、复制和导航路径；未扩展审计无关的 Memory/Artifacts 功能。未发现有可行触发路径及可观察后果支持的阻塞缺陷；本报告不构成完成授权。"
+}

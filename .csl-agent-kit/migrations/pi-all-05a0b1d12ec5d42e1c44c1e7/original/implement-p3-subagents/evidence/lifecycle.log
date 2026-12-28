@@ -1,0 +1,39 @@
+1.4.0
+106:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+136:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+286:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+297:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+299:            reason: "quit",
+3001:        await emitSessionShutdownEvent(oldRunner, { type: "session_shutdown", reason: "reload" });
+] Subagents · 4/4 active · 3 queued · retained: 0 tokens · cost n/a
+promoted outputs admitted next
+    retained: 6,
+    omitted: null
+notifications 8 8 36 undefined
+resume cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+reload cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+quit cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+1.10.0
+125:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+155:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+314:        await this.teardownCurrent("resume", sessionManager.getSessionFile());
+331:        await emitSessionShutdownEvent(this.session.extensionRunner, {
+333:            reason: "quit",
+3168:        await emitSessionShutdownEvent(oldRunner, { type: "session_shutdown", reason: "reload" });
+] Subagents · 4/4 active · 3 queued · retained: 0 tokens · cost n/a
+promoted outputs admitted next
+    retained: 6,
+    omitted: null
+notifications 8 8 36 undefined
+resume cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+reload cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+quit cancelled,cancelled,cancelled,cancelled,cancelled notifications 0 widget undefined retained 0
+8694831759aab4d74542d322e71b3f6b1ac0cbf4979689e890e375caa1f03961  pi/lib/subagent-runtime.ts
+35d077ec875c779d6c392c2f77685ba7b82f7a0fca2762945787b692617ebad4  pi/lib/subagent-roles.ts
+ddfe7dbb6bbcfafdb9e2cfdf4eef42289e6791c50212ae52f8798ce739885ed9  pi/lib/subagent-workspace.ts
+4eb9ca9eaa85f04b762cf18c295db2c494b78188d7c9b8185900830b27a8ed15  pi/extensions/csl-subagent.ts
+d37e9aa73b5c29de5493542e868752a1a73418c5e620602eed25239c467f41b7  tests/pi-subagent.test.mjs
+7ad89128669afaec76f50cd1929efee0566ef4214ea720d84d0ee6a5bee18cd6  docs/guide.md
+89bf3c4619dd928d800f4fee9ba36226d47b03e953fe4f44b40502e0cb9e237e  .csl-agent-kit/tasks/topics/subagent/resources/architecture.md
+36bbeb5691c739d2999388bc94d1f89229ed9e67b99d5e9ce7ff691bd8f990f9  .csl-agent-kit/tasks/topics/subagent/resources/roadmap.md
+34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff  .csl-agent-kit/tasks/artifacts/implement-p3-subagents/evidence/34fd73b97ec74b14dfd827b80f931d21727504695174425254f9fdd6e3e824ff.json

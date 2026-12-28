@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "initial-test-triage-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Initial Test Triage Skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Define what `test-triage` does and when it should trigger."
+    },
+    {
+      "id": "s2",
+      "description": "Create `skills/test-triage/SKILL.md` with a minimal diagnostic workflow."
+    },
+    {
+      "id": "s3",
+      "description": "Add `test-triage` to the README skill table."
+    },
+    {
+      "id": "s4",
+      "description": "Validate skill frontmatter and workspace diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/initial-test-triage-skill.md",
+    "sha256": "22f83827dd7dcdafb19fb539b4d7f4e231a4a469273cfe85b42f949bb88db5d1",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Define what `test-triage` does and when it should trigger.\n- [x] Create `skills/test-triage/SKILL.md` with a minimal diagnostic workflow.\n- [x] Add `test-triage` to the README skill table.\n- [x] Validate skill frontmatter and workspace diff.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

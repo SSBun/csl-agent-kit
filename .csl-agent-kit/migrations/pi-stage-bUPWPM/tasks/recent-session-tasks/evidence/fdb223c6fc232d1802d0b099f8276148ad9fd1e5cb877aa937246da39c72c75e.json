@@ -1,0 +1,40 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "recent-session-tasks",
+  "files": [
+    {
+      "path": "pi/extensions/csl-panel.ts",
+      "sha256": "f326132817cd10dd3f5625f69b0af467e0ddc31c27119ebef20a3ed34692e23f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "14c633cd949ca5fd26abde74de919edcb248cd19"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "14c633cd949ca5fd26abde74de919edcb248cd19",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "65f77565ac8ecd75a4221737abddc246a268ce7a43483e74cf33c6cecb3409ff",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

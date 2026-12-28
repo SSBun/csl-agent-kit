@@ -1,0 +1,292 @@
+{
+  "schema": "task/v2",
+  "id": "flash-multipass",
+  "title": "DeepSeek V4 Flash 多轮审查复测",
+  "version": 17,
+  "updatedAt": "2026-12-16T10:24:37.432Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:00:28.110Z",
+  "scope": "相同合成项目、策略和评分，与 Luna 对比",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "核验模型与真实多轮结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "核对模型参数和样本一致性"
+    },
+    {
+      "id": "run",
+      "description": "复跑与判分"
+    }
+  ],
+  "startedAt": "2026-12-16T10:00:28.187Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:10:03.478Z",
+      "result": "用户改用 V4.1 Flash，工具调用探测成功，96 次预览。",
+      "finishedAt": "2026-12-16T10:10:41.072Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:10:41.268Z",
+      "result": "V4.1 Flash 96+37+49 份，21 份首轮无效；已对照 Luna。",
+      "finishedAt": "2026-12-16T10:22:34.221Z"
+    }
+  },
+  "results": {
+    "bench": "用户确认 V4.1 Flash；预览相符，75份通过正式校验，失败保留。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-16T10:01:33.179Z",
+      "kind": "block",
+      "text": "32 次样本行为验证及采集脚本语法核对通过。精确 V4 Flash 请求被 OpenCode Go 拒绝，其他已配置路由只列 V4.1 Flash。等待用户指定 V4.1 或提供 V4 可用接入。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:24:35.817Z",
+      "kind": "review",
+      "text": "独立复核无阻塞，校对配对、失败分支与案例判分。",
+      "planRevision": 1
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/bench.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/cases.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/rubric.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/score.py",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/scores.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/claims.csv",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels.txt",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-labels.txt",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/verify.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/reconcile.mjs",
+      "targetIds": [
+        "bench"
+      ]
+    }
+  ],
+  "summary": "V4.1 Flash 75份有效发现，无已交付的根因级误报。14 份截断，3 份契约拒绝。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨模型配对及无效分支计分",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-labels.txt",
+        "sha256": "60745549414d700536df5c80ef9332380a6282899eaa0649a752ffe704814501",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/bench.mjs",
+        "sha256": "2a878ae5feedc3c60584ddec8ddd4388d3da917b1f1fba9cc21167d83e50e75b",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/cases.mjs",
+        "sha256": "4b4046ae7cb6a8d7146e6b85bbd76529ba5c8ecb35f1952e114ddab73cd51dda",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/claims.csv",
+        "sha256": "80b7a7b3ee5b7bad25b62a6906f71bd07b023a65d8ad09c7eeaaae59349ce709",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels.txt",
+        "sha256": "5c66bef8ad435a1198ea5fd547682567a3ce6c24ec5e74323bec190ced121d64",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/reconcile.mjs",
+        "sha256": "5425611fab1f78070cc208ca6ab0f5e2289081a6dbdbb0500d076411d62b267f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/report.md",
+        "sha256": "e9810a1c94b1cee448e0ec9e4f5d4f3c7aee8d31dbca1689549ad8c942fde7b6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/rubric.md",
+        "sha256": "e664591972a652669cfd2857c77d8fb931e2511fca085d9ad9ab0aecbd0512e5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/score.py",
+        "sha256": "0240cf4eb95855f78f6d74bb4de565681f4b817033526a1608639e25e5dddee1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/scores.csv",
+        "sha256": "c26ed7e407c9c3bedb5b3418ae61005b1f8bd18ae5d926c5fee1d2bf42eda497",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/verify.mjs",
+        "sha256": "b00b243ef6beee2f157fcf4a384f596ab3aecd124106915247475b7a9772f8ff",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6e473b724d144a6e9171a3ffc8362edb5a7255fcf74d43f0d1c835aee6bf9f4a",
+    "snapshot": "snapshot:flash-multipass:6e473b724d144a6e9171a3ffc8362edb5a7255fcf74d43f0d1c835aee6bf9f4a",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+        "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/bench.mjs",
+        "sha256": "aa7eba28acbec1ba65b3c72fe40b3f3fcc2e5076c73087cfee62fba24e2b1e99"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/discovery.log",
+        "sha256": "fc7e8ef9711e58fac5694d6e0eedf693dfa6e78e89e2d7a57577eb38fdcc4470"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels00-1H.json",
+        "sha256": "ec6d11f78bfd011dcb22b27bb8809efb0d7d6dc2250e6972f5abfbd4c624be4e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/messages01-1G.json",
+        "sha256": "39f99fe8cfd6a5011cfc06a6c3daa6f53d63801252019fe1dd38add7d0c5388c"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/preview.log",
+        "sha256": "94049e64755548ebe3bb6ccc2b04d3c622dbffc903a7d82c7ed85e58b2804de5"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/preview.log",
+        "sha256": "73e5001a7e6dd8c9d8ad1fc5d954ccd022db000592d137637557b5226ddfea63"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels10-2G.json",
+        "sha256": "9b89c668bb5217e0cd823f5eeb285136adcec05f90175d9e085c3048724bdfa8"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/publish11-1H.json",
+        "sha256": "f2f8f2294489ef69068722577022954325aa2f005c42331696fdb086205a4b59"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-publish11-1H.json",
+        "sha256": "6ece4b75b73821ecf7b01f97b5e8bde59e2c19c05d5882c5940d83328e3a533c"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/verify-labels10-2G.json",
+        "sha256": "b99f5dcd8be75d3317363a6ac2ac005462fb507a099790e7ecc5525268dfb398"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "47f1419b-4633-4fdd-b280-b6e1bcaf36e4",
+      "snapshot": "snapshot:flash-multipass:6e473b724d144a6e9171a3ffc8362edb5a7255fcf74d43f0d1c835aee6bf9f4a",
+      "outcome": "no blocking findings",
+      "archiveHash": "86644439e6e5ee61b533ceb04499f88356e1d325c0bf446b6b3642cd514705b3"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复跑32次见证、核对96组预览和182份原始模型记录，345次调用尝试、819491 Token。未执行项目单元测试。",
+    "at": "2026-12-16T10:24:36.629Z"
+  },
+  "completedAt": "2026-12-16T10:24:37.432Z"
+}

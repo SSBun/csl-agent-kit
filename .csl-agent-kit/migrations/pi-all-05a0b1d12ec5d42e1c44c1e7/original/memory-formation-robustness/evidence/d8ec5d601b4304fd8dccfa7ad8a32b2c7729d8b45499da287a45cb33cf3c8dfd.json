@@ -1,0 +1,94 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-formation-robustness",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "8b7ab5f1591c6ddd539e937dfd01fc05ad812496b6f3f783774a7916b9578643",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/agent.js",
+      "sha256": "79aca152f0c487e85a118736a22c4af1748337fd2865cd3a18e99ef502b2cde0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/formation/decisions.js",
+      "sha256": "4cbaed445e75775e6a1c0905541a7ae56d600ed9937b0986013b13998509b92c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "107a6966624e18cd2d9f9dcf27cccc921c3c4d6542ef3f0eb54e4b4cdfae7f18",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-after.json",
+      "sha256": "4e878d05d7b91ef8da6c25c3cd7e49ac9931aba2ab74d8aaec3d07e8a769c9d3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-baseline-prompt.txt",
+      "sha256": "c9bd30a61d45992f5a0449d030e61d288cbc4ceb3982506ff4fda8f14e706f7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/real-before.json",
+      "sha256": "0ccfed7fd8376ebdac638f122f66fa1806094d6cdcf8815d7415f71d16a202bd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/robust-cases.js",
+      "sha256": "89f38b4d375c18a7083de4f8d784feeec4269e2b1a407efac5ce9d68a99753b7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/robust-lock.json",
+      "sha256": "cb9bfa2130752d964b5c22f97aa07b9ac7fd3041082aa5c53f4bfd278bdb75ac",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/robust-results.json",
+      "sha256": "a774505311e320ec2f82ded143ea2d6d96c4c3f8333220c0946f552448636247",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/robust.js",
+      "sha256": "fb75726d05ecdc95aebbefdf413507e627441e3885fa80b36db0d17a0e21884e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

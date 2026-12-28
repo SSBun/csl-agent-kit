@@ -1,0 +1,39 @@
+{
+  "taskId": "proposal-legacy-links",
+  "snapshot": "snapshot:proposal-legacy-links:eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89",
+  "files": [
+    ".csl-agent-kit/legacy-tasks/PROPOSALS.md",
+    "pi/lib/current-plan.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "72 条历史归属与 Pi 展示匹配",
+        "location": "[PROPOSALS.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/legacy-tasks/PROPOSALS.md)，第 1–99 行；[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 174–195 行",
+        "observed": "完整读取两文件。索引共有 7 个提案分组、72 条关联；全部条目的格式均符合解析表达式。解析按提案 ID 精确匹配分组，按文档 ID 去重，生成独立文档资源。未发现现有索引条目因格式或重复而被遗漏。"
+      },
+      {
+        "requirement": "历史文档独立展示，保留提案及正式统计",
+        "location": "[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 197–238 行",
+        "observed": "历史关联仅加入独立的 Legacy Tasks 分区。提案列表、正式任务数量、运行中数量及活动统计仍取自 store 返回的数据；历史文档未加入这些计数。Overview、Tasks、Resources、History 分区均保留。索引缺失时不显示历史分区，读取异常时显示 Document index unavailable；每次读取详情都会重新读取索引，可在文件恢复后重试。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已核对提供的作者摘要，其“独立 Markdown 索引展示”说法与所读代码一致。未独立复验原始备份的 71 条 topic 与 1 条显式归属、两次生成结果或提案目录无差异的说法。",
+    "limits": "本轮仅静态读取指定的两个文件，未检查其他依赖、链接目标文件、提案实际 ID 或运行时界面。因此无法确认每个文档均可打开，以及全部分组在当前提案列表中均可访问。未运行测试。"
+  },
+  "runId": "2cbf383a-97a6-4548-997f-fd4afbe9f913",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "72 条历史归属与 Pi 展示匹配 ([PROPOSALS.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/legacy-tasks/PROPOSALS.md)，第 1–99 行；[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 174–195 行): 完整读取两文件。索引共有 7 个提案分组、72 条关联；全部条目的格式均符合解析表达式。解析按提案 ID 精确匹配分组，按文档 ID 去重，生成独立文档资源。未发现现有索引条目因格式或重复而被遗漏。\n历史文档独立展示，保留提案及正式统计 ([current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 197–238 行): 历史关联仅加入独立的 Legacy Tasks 分区。提案列表、正式任务数量、运行中数量及活动统计仍取自 store 返回的数据；历史文档未加入这些计数。Overview、Tasks、Resources、History 分区均保留。索引缺失时不显示历史分区，读取异常时显示 Document index unavailable；每次读取详情都会重新读取索引，可在文件恢复后重试。",
+  "authorEvidence": "已核对提供的作者摘要，其“独立 Markdown 索引展示”说法与所读代码一致。未独立复验原始备份的 71 条 topic 与 1 条显式归属、两次生成结果或提案目录无差异的说法。",
+  "limits": "本轮仅静态读取指定的两个文件，未检查其他依赖、链接目标文件、提案实际 ID 或运行时界面。因此无法确认每个文档均可打开，以及全部分组在当前提案列表中均可访问。未运行测试。"
+}

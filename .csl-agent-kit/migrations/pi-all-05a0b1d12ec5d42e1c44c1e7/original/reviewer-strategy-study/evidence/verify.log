@@ -1,0 +1,13 @@
+reports 12 claims 16
+verify-10-1D.json [ 'keep' ]
+verify-40-2D.json [ 'keep' ]
+verify-30-1D.json [ 'keep' ]
+verify-40-1D.json [ 'keep' ]
+verify-20-1D.json [ 'keep', 'keep' ]
+verify-00-1D.json [ 'keep' ]
+verify-60-2D.json [ 'keep' ]
+verify-60-1D.json [ 'keep' ]
+verify-70-1D.json [ 'keep' ]
+verify-50-2D.json [ 'keep' ]
+verify-71-2D.json [ 'keep', 'keep', 'reject' ]
+verify-70-2D.json [ 'keep', 'reject' ]

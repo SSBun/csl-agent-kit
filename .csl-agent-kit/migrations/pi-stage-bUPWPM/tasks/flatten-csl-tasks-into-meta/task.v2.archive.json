@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "flatten-csl-tasks-into-meta",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "扁平化 Meta 任务技能目录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "csl-tasks 下的所有叶子技能与 task-grill、task-review 均直接位于 skills/meta，相关路径引用同步更新且技能校验通过"
+    }
+  ],
+  "scope": "- 将 `task`、`task-plan`、`task-queue`、`task-grill`、`task-review` 五个叶子 skill package 直接迁移到 `skills/meta/`。\n- `skills/meta/csl-tasks/shared/` 不是 skill package，继续作为三个 task workflow 共用的状态核心。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/flatten-csl-tasks-into-meta.md",
+    "sha256": "dc5058c97c169c742422e45588172a6f51be1c9fb4781fe2b35579d15e3ee6af",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-20 17:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 移动五个 skill package，不改写其无关内容。\n2. 同步共享核心解析、manifest、README、Context 与验证入口中的实时路径。\n3. 扫描旧路径并对每个迁移后的 skill package 执行适用校验。",
+    "result": "- T1: 五个叶子 skill package 均位于 skills/meta，旧实时路径扫描为空；Claude manifest 与 23 个项目叶子 skill 一致，local quality gate validate/lint 均通过，仅 workflow skill 出现规则明确允许的初始加载 token 预算超限。\n- Review gate: Skipped — 用户未要求 adversarial review 或独立 Reviewer 批准。",
+    "verification": "- Passed: 布局、共享核心解析、JSON/JS 语法、Context core/validate、task check/validate、manifest 枚举与 git diff --check 均通过；按用户规则未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

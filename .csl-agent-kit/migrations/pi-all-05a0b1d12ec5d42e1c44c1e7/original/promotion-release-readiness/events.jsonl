@@ -1,0 +1,14 @@
+{"id":"promotion-release-readiness","version":1,"type":"task.created","at":"2026-12-27T09:42:21.698Z","change":{"status":"pending","planRevision":1}}
+{"id":"promotion-release-readiness","version":2,"type":"task.start","at":"2026-12-27T09:42:40.236Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-release-readiness","version":3,"type":"task.node","at":"2026-12-27T09:42:51.031Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"in_progress"}}
+{"id":"promotion-release-readiness","version":4,"type":"task.node","at":"2026-12-27T09:43:47.368Z","change":{"status":"in_progress","planRevision":1,"nodeId":"audit","nodeStatus":"completed"}}
+{"id":"promotion-release-readiness","version":5,"type":"task.node","at":"2026-12-27T09:43:47.492Z","change":{"status":"in_progress","planRevision":1,"nodeId":"docs","nodeStatus":"in_progress"}}
+{"id":"promotion-release-readiness","version":6,"type":"task.node","at":"2026-12-27T09:45:59.715Z","change":{"status":"in_progress","planRevision":1,"nodeId":"docs","nodeStatus":"completed"}}
+{"id":"promotion-release-readiness","version":7,"type":"task.describe","at":"2026-12-27T09:45:59.930Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-release-readiness","version":8,"type":"task.result","at":"2026-12-27T09:46:00.158Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"promotion-release-readiness","version":9,"type":"task.note","at":"2026-12-27T09:46:00.363Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"promotion-release-readiness","version":10,"type":"task.assess","at":"2026-12-27T09:46:00.601Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promotion-release-readiness","version":11,"type":"task.feedback","at":"2026-12-27T10:01:04.135Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promotion-release-readiness","version":12,"type":"task.report","at":"2026-12-27T10:01:15.596Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promotion-release-readiness","version":13,"type":"task.verify","at":"2026-12-27T10:01:16.228Z","change":{"status":"in_review","planRevision":1}}
+{"id":"promotion-release-readiness","version":14,"type":"task.complete","at":"2026-12-27T10:01:16.781Z","change":{"status":"completed","planRevision":1}}

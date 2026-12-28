@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-ci-47792641414",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 GitHub Actions 47792641414 失败原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据指定运行的失败日志和对应提交解释 CI 失败原因，区分已证实原因和未验证项。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-ci-47792641414.md",
+    "sha256": "976f2c0e4a1dc6f761bae7a4d3e0dfc4c51fd19fdd90576521671014a703338f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 18:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已读取运行 47792641414 日志并对照 885d6edb 的源码，确认 tests/cli-install-output.test.js:223 要求 hooks 字段不存在，与 .codex-plugin/plugin.json 的 hooks 数组冲突；该字段由 42951a9 加入，文档提交未修改此处。Node 20 取消，后续检查未知。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对两个作业报错相同；当前本地仍有 hooks 字段与旧断言。未运行测试或改动产品；不将后续未执行检查视为通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

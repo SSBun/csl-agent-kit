@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "restore-task-target-goal-recheck",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "规划恢复 Task Target 的用户目标复核职责",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Task Target 协议与消费者落实首次及实质修订目标的用户复核，不以明确授权替代用户接受；完成本次限定的本地与模型策略验证，并明确保留真实主会话端到端未验证说明"
+    }
+  ],
+  "scope": "- 用户已明确要求执行本方案；实施结果是恢复用户目标复核，不是单纯提高提示出现率或让 Agent 更确信自己的理解。\n- 修复范围为主会话非平凡 Task Target 的首次复核、实质修订、有效确认复用，以及对应协议、注入摘要和评测的一致性。\n- 保留既有 L0／L1 适用范围、有效 delegated child 继承、Queue 分发图门禁、L3／L4、安全确认和规划不授权执行的边界。不把小 diff、低风险或请求详细当作新的 L1 豁免。\n- 不新增 Pi 专用拦截器、确认工具、全局确认数据库或 canonical task confirmation 字段；不修改任务状态机、R0／R1／R2 Review 协议及历史任务。若以后要求工具层不可绕过的保证，需要单独设计跨宿主执行门。\n- 本次实施已规划的协议、评测与必要说明修改；用户已授权本地聚焦测试／自检及六个子 Agent 的有限模型策略测试，均已执行。授权不包含完整模型 corpus 或真实主会话端到端回放，不扩大到全项目测试。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/restore-task-target-goal-recheck.md",
+    "sha256": "484f8082921855e9aad63f8e85a4427918be2853b51983cb75ffa5a3b2816e59",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-09-14 17:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 实施获明确授权后，沿用本记录和已核对的 T1；先重查相关源码与未提交修改，按上述核心决策修订共享协议，形成首次、确认、修订和复用的闭环，不改变其他安全与任务生命周期边界。\n2. 同步默认注入摘要、必要消费者措辞、当前说明及受影响 Context Packs；具体门禁只保留一个详细权威，避免三个 Skill 各自演化。不要回滚整次历史提交或改写无关任务。\n3. 将评测及静态契约升级到分离授权与用户接受的新语义，补齐正反例、修订／恢复时序与错误直行计分；保证同一候选数据能被所有新 reader／writer 一致消费。\n4. 完成允许的非测试检查；仅在当前另获明确授权后运行聚焦测试与真实交互回放。对照 T1 记录哪些证据证明规则一致、哪些证明实际等待与纠偏，未取得的行为证据不能标为通过。\n5. 按用户已确认的当前验收边界完成 owner 自检、R2 fresh task-review 与最终验证，核销已有 finding，保留未做端到端检查及其他已披露限制后完成任务。\n6. 复核全部未忽略本地改动与暂存内容，将本任务完成记录及其他现有改动一起本地提交；不推送远端，检查提交后无未提交的未忽略改动。",
+    "result": "- T1: 共享协议和消费者已落实首次/实质修订目标展示后等待及真实接受复用；目标相关本地契约4/4、110案例scorer自检通过，6个fresh子Agent的24个门禁动作全部匹配（完整参考字段21/24）。用户已明确将真实主会话端到端验证移出本次完成条件，仍保留未验证说明；无关maintenance基线断言失败未改。源文件和全部已用证据22项哈希复核无漂移\n- Review gate: Passed — Fresh只读Reviewer b83fc642-b015-4c31-8870-5d86d9094e29 的Pass 2报告无新增finding；TR-1 resolved，TR-2依据用户明确移出端到端前置条件的验收调整解除阻塞但仍未验证。报告 tasks/artifacts/restore-task-target-goal-recheck/reports/task-review-pass-2.md；owner在接收时重算22项文件及证据哈希无漂移",
+    "verification": "- Passed: 最终复审后语法、110案例fixture validate、Context validate、diff检查通过；22项文件/证据身份未变，复用已运行的4项相关契约、自检和24条实际模型预测。按用户确认的限定验收完成；保留端到端未验证、21/24字段一致及无关maintenance基线断言失败说明",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

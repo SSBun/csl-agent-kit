@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "remove-guard-refocus",
   "title": "取消 Guard 轮次结束后的焦点回退",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "remove",
-      "description": "移除旧焦点保存与恢复"
+      "description": "移除旧焦点保存与恢复",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对入口和类型"
+      "description": "核对入口和类型",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-27T09:31:20.178Z",
@@ -133,5 +139,13 @@
     "evidence": "两个扩展通过 tsc --noEmit，git diff --check 通过，静态核对无残余 Guard 回退。",
     "at": "2026-12-27T09:32:19.426Z"
   },
-  "completedAt": "2026-12-27T09:32:19.660Z"
+  "completedAt": "2026-12-27T09:32:19.660Z",
+  "notes": [
+    {
+      "at": "2026-12-27T09:32:19.426Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

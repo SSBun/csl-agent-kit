@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "clarify-caveman-and-ponytail-roles",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Clarify Caveman And Ponytail Roles",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Stop the proposed Caveman disablement before making any configuration changes."
+    },
+    {
+      "id": "s2",
+      "description": "Record the distinct responsibility of each plugin for future recommendations."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/clarify-caveman-and-ponytail-roles.md",
+    "sha256": "80512765a570a6dde65b48321264e959eb4f0b5f8debd37ee5ae0faa33cfb986",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Stop the proposed Caveman disablement before making any configuration changes.\n- [x] Record the distinct responsibility of each plugin for future recommendations.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

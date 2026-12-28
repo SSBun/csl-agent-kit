@@ -4,7 +4,7 @@ import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import { store } from "./task-store.ts";
 
-type Resource = { kind: string; id: string; label?: string; path?: string; url?: string; taskId?: string; deliverableId?: string; proposalId?: string; version?: number };
+type Resource = { kind: string; id: string; label?: string; path?: string; url?: string; taskId?: string; deliverableId?: string; proposalId?: string };
 export type ResourceAction = { label: string; preview(): string; open(): Promise<void> };
 const run = promisify(execFile);
 const maxBytes = 256 * 1024;
@@ -41,9 +41,8 @@ export function resourceAction(cwd: string, raw: Resource | string): ResourceAct
 			return { url: url.href };
 		}
 		if (item?.proposalId) {
-			const p = store(cwd, item.version ? "version" : "show", "proposal", item.proposalId, item.version);
-			const name = item.version && store(cwd, "show", "proposal", p.id).version !== item.version ? `revisions/proposal-${item.version}.json` : "proposal.md";
-			return { body: p.body as string, path: `.csl-agent-kit/tasks/proposals/${p.id}/${name}` };
+			const p = store(cwd, "show", "proposal", item.proposalId);
+			return { body: p.body as string, path: `.csl-agent-kit/tasks/proposals/${p.id}/proposal.md` };
 		}
 		if (!item?.path) throw new Error("Missing resource");
 		return { path: item.path };

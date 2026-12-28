@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-legacy-cleanup",
   "title": "清理旧 Guard 残留代码",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "clean",
-      "description": "核查并清理旧依赖"
+      "description": "核查并清理旧依赖",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证新版入口和面板"
+      "description": "验证新版入口和面板",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T05:27:56.069Z",
@@ -115,5 +121,13 @@
     "evidence": "新版调用点无实验依赖。宿主类型检查、git diff --check 和实际组件模拟终端验证通过。未运行单元测试和项目套件。",
     "at": "2026-12-25T05:30:53.807Z"
   },
-  "completedAt": "2026-12-25T05:30:54.033Z"
+  "completedAt": "2026-12-25T05:30:54.033Z",
+  "notes": [
+    {
+      "at": "2026-12-25T05:30:53.807Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

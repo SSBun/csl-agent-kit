@@ -1,0 +1,91 @@
+{
+  "schema": "task/v3",
+  "id": "legacy-document-search",
+  "title": "旧任务归档文档检索",
+  "version": 10,
+  "updatedAt": "2026-12-28T09:09:45.295Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T09:05:44.964Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "docs",
+      "description": "归档可通过 Markdown 和独立 Pi 命令检索"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "export",
+      "description": "生成并核对旧任务文档",
+      "tracking": {
+        "mode": "count",
+        "unit": "records",
+        "total": 809
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T09:05:55.010Z",
+  "progressGeneration": 3,
+  "states": {
+    "export": {
+      "status": "completed",
+      "startedAt": "2026-12-28T09:05:55.156Z",
+      "attempt": 3,
+      "result": "809 份文档逐一核对索引、legacy 标记和原始哈希。",
+      "finishedAt": "2026-12-28T09:07:54.133Z"
+    }
+  },
+  "results": {
+    "docs": "迁移清单 809 条归档均匹配，Pi Loader 调用 legacy-docs 已生成，archive 按 ID 和正文检索成功。未重跑真实迁移。"
+  },
+  "childVersions": {},
+  "summary": "旧记录导出至独立 Markdown 目录。历史 777 条、无计划已完成 32 条。",
+  "review": {
+    "reason": "Bulk historical documentation and migration policy",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/legacy-tasks/README.md"
+      },
+      {
+        "file": ".csl-agent-kit/legacy-tasks/activate-iso-memory-prompt.md"
+      },
+      {
+        "file": ".csl-agent-kit/legacy-tasks/adjacent-proposals.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d",
+    "snapshot": "snapshot:legacy-document-search:0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T09:09:45.221Z",
+      "kind": "review",
+      "text": "独立检查索引和两份样本，无阻塞发现。主代理已核对 809 项与命令行为。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "6ca210fd-edc8-4901-83a7-02f106f568a9",
+      "snapshot": "snapshot:legacy-document-search:0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d",
+      "outcome": "no blocking findings",
+      "archiveHash": "d431b77a289be8afbc4e87ac9220bbb77accc063a8fc178f0f42fb1a8857823b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T09:09:45.295Z",
+    "evidence": "Completion checks passed for snapshot:legacy-document-search:0c5aa8fafa4ff88bc442cf801ae10b12e1ca5f6d4c1f746fddba97dfe7cfc57d (reviewed)."
+  },
+  "completedAt": "2026-12-28T09:09:45.295Z"
+}

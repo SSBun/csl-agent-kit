@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "add-task-status-minute-timestamps",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为任务状态增加分钟级时间戳",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-task-status-minute-timestamps.md",
+    "sha256": "2f2f3e41b20e9b4636603c04890299da15f88c1165dc6839b2552225c9580cdd",
+    "status": "aborted",
+    "original": "Aborted (2026-07-26 16:30)",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

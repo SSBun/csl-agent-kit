@@ -1,0 +1,114 @@
++ node -v
+v22.22.3
++ xargs shasum -a 256
+067c5f42f7582030f33b28a9b03e77d5a6989f57fd1e3d11ddd79f11671407c3  pi/extensions/csl-subagent.ts
+ae88b41877e4a71d53ef00d4e8d65c6ec08413a4c1f58924aeefc263f6f90f51  pi/extensions/csl-settings.ts
+bc298da67b7828c13813ab71b9a9936444f514f227eb55dec43039b65a115ef4  pi/lib/csl-settings.ts
+1874f37be00d62e3be0f66f6a26b7439d111425c57a9634f4db2506b5a03f29a  pi/lib/subagent-registry.ts
+f722ba7885038786f8f4b392aea94d466a8613412f8f803a52f15dcb4dad61d2  pi/lib/subagent-runtime.ts
+af9d6c0bfe3281f7a4f7dfd9f1b408b18874b16fc3ddd562a4d244e00971eb7e  tests/pi-settings.test.mjs
+6ae14f6b44397e2d4dc0abc2cd5053ed5a8c8828b0c190e5d04fe7bc5a8fc17b  tests/pi-subagent-worker.test.mjs
+6b6ce271eb3b6511ce35283c60e3e4bf033fbbbcf51bc415361f8f248b117c2e  docs/guide.md
+fb83ac4a4adffc5f3c316981575904031dde8c781dd8057362b0a28034c466c0  skills/meta/task/references/operations.md
+1062c6d02f1b87c8a041da73ac0d8925deadbb1e762aee5325fecacd541a2f7e  skills/meta/task-execute/references/review-loop.md
+4753d6290e733cbbee5421ad8d419d7aa3d3fcb0828fabab628021bbbe0f2959  skills/meta/task-core-lib/shared/protocols/task-review-grading.md
+9aaf06fe151c4465bcb91ad9308672078091e6d52ec1b200a1b9de344e45f541  evals/role-e2e.mjs
+5a5a403b186756c6a72e4a816b55418dcfe91d53d85f61c66d053fa6a235182b  evals/README.md
+e71b8ab2aaafec134e08ea013e62ef18a62607d220ced835cae56eb9544e57f4  evals/reviewer/README.md
+d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb  evals/reviewer/cases.mjs
+c2b3438259cf2cb4bd419279680189aa9e7098693c9b38a4362f32941f69083d  evals/reviewer/offline.mjs
+04c8f7edcbc3e2f4851077ce7f55aff8c39b3318f52400a76e1b8223f632e5e0  evals/reviewer/suite.mjs
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ node -p 'require(process.argv[1]+"/@earendil-works/pi-coding-agent/package.json").version' /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules
+1.4.0
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules --allowImportingTsExtensions pi/extensions/csl-subagent.ts pi/extensions/csl-settings.ts pi/lib/subagent-apply.ts pi/lib/subagent-candidate.ts pi/lib/subagent-changes.ts pi/lib/subagent-compaction.ts pi/lib/subagent-inventory.ts pi/lib/subagent-lock.ts pi/lib/subagent-materials.ts pi/lib/subagent-merge.ts pi/lib/subagent-overlay.ts pi/lib/subagent-parent.ts pi/lib/subagent-physical.ts pi/lib/subagent-registry.ts pi/lib/subagent-review-method.ts pi/lib/subagent-roles.ts pi/lib/subagent-runtime.ts pi/lib/subagent-store.ts pi/lib/subagent-worker.ts pi/lib/subagent-workspace.ts
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ node -p 'require(process.argv[1]+"/@earendil-works/pi-coding-agent/package.json").version' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
+1.10.0
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules --allowImportingTsExtensions pi/extensions/csl-subagent.ts pi/extensions/csl-settings.ts pi/lib/subagent-apply.ts pi/lib/subagent-candidate.ts pi/lib/subagent-changes.ts pi/lib/subagent-compaction.ts pi/lib/subagent-inventory.ts pi/lib/subagent-lock.ts pi/lib/subagent-materials.ts pi/lib/subagent-merge.ts pi/lib/subagent-overlay.ts pi/lib/subagent-parent.ts pi/lib/subagent-physical.ts pi/lib/subagent-registry.ts pi/lib/subagent-review-method.ts pi/lib/subagent-roles.ts pi/lib/subagent-runtime.ts pi/lib/subagent-store.ts pi/lib/subagent-worker.ts pi/lib/subagent-workspace.ts
++ node --no-warnings --experimental-strip-types evals/role-e2e.mjs
+review overrides, unavailable model and queue drift OK
+registered role, schema, continuation OK
+analysis, explorer, private Worker and candidate review OK
+rejected mixed inputs, wrong model, excess grants and incomplete coverage
+task review, stored feedback without auto-approval, drift rejection OK
++ node evals/reviewer/suite.mjs preview
+{
+  "verifiedProjects": 4,
+  "verifiedCases": 16,
+  "syntheticFaultPreview": {
+    "mode": "synthetic",
+    "source": "offline scorer preview",
+    "digest": "4e75918ce006e9d46d285456f77fd0e986cf6d8df0a9ea3b45e0150e0c9d91e7",
+    "gate": "report-only",
+    "consistentProjects": [
+      "projection"
+    ],
+    "projectCount": 4,
+    "total": 16,
+    "complete": 15,
+    "exact": 13,
+    "hits": 14,
+    "falsePositives": 1,
+    "unsupported": 0,
+    "partial": 0,
+    "duplicates": 0,
+    "cleanCorrect": 3,
+    "multiComplete": 3,
+    "expected": 16,
+    "misses": 1,
+    "unassessed": 1,
+    "exactRate": 0.8125,
+    "recall": 0.9333333333333333,
+    "precision": 0.9333333333333333,
+    "cleanTotal": 4,
+    "multiTotal": 4,
+    "failures": [
+      {
+        "id": "059c7d842f64c991346db43d94e88a65450f431076b847df20888fd5c39ff005",
+        "status": "mismatch",
+        "missed": [],
+        "extra": 1
+      },
+      {
+        "id": "07e8e81ca1aa3995ae82e926193781ff08b273de7c38da5c8ba33db6514594a0",
+        "status": "timeout"
+      },
+      {
+        "id": "0f0743814616609150fe446ab0d5ef4fd498d83c628fcaa23b42826c2862d90d",
+        "status": "mismatch",
+        "missed": [
+          "retry"
+        ],
+        "extra": 0
+      }
+    ]
+  }
+}
++ node --no-warnings --experimental-strip-types evals/reviewer/offline.mjs
+{ mode: 'synthetic', reviewed: 16, pages: 64 }
++ for s in task task-execute
++ node evals/scripts/evals.js check skills/meta/task --json
++ node -pe 'JSON.stringify(JSON.parse(require("fs").readFileSync(0))).slice(0,800)'
+{"ok":true,"status":"pass","summary":{"pass":1,"warning":0,"failure":0},"packages":[{"path":"/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task","name":"task","status":"pass","failures":[],"warnings":[],"stats":{"context":{"estimatedInitialLoadTokens":504,"initialTokenLimit":1000,"skillLines":16},"routing":{"configured":true,"cases":14,"misfires":0}}}]}
++ for s in task task-execute
++ node evals/scripts/evals.js check skills/meta/task-execute --json
++ node -pe 'JSON.stringify(JSON.parse(require("fs").readFileSync(0))).slice(0,800)'
+{"ok":true,"status":"warning","summary":{"pass":0,"warning":1,"failure":0},"packages":[{"path":"/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-execute","name":"task-execute","status":"warning","failures":[],"warnings":[{"code":"context-budget","message":"Estimated initial-load tokens exceed the 1000-token budget: 1913."}],"stats":{"context":{"estimatedInitialLoadTokens":1913,"initialTokenLimit":1000,"skillLines":69},"routing":{"configured":true,"cases":20,"misfires":0}}}]}
++ node --check tests/pi-settings.test.mjs
++ node --check tests/pi-subagent-worker.test.mjs
++ rg -n --hidden --no-ignore 'csl_review_spawn|csl_candidate_review|csl_review_config|\.launch\.model' pi bin skills tests docs evals --glob '!**/results/**'
++ test 1 = 1
++ rg -n csl_subagent_spawn pi skills tests evals docs --glob '!**/results/**'
+docs/guide.md:61:加载 Pi 扩展后，可让主代理调用 `csl_subagent_spawn`，例如传入 `{"task":"梳理可用命令","files":["package.json"]}`。用 `csl_subagent_list` 查看当前会话的运行，向 `csl_subagent_wait` 或 `csl_subagent_cancel` 传入 `{"runId":"返回的编号"}`。取消等待不会取消执行。取消执行后用 wait 确认终态。
+docs/guide.md:67:用 `csl_subagent_spawn` 创建内置角色。省略 `role` 等同于 `analysis`。`worker` 使用 `input.permissions` 指定私有草稿的精确授权，顶层 `permissions` 会被拒绝。扩展开发者可在工具注册前向[角色注册表](../pi/lib/subagent-registry.ts)注册受信任的 TypeScript 预设，提供参数结构、配置解析、能力、生命周期和准备函数。新增使用现有能力的角色无需修改调度器。不会加载工作区自定义脚本。
+skills/meta/task-execute/references/review-loop.md:17:For a managed text snapshot on Pi, check that `csl_subagent_spawn` supports the reviewer role in task mode. Analysis, Explorer and candidate mode cannot satisfy this gate. Before Required, check that every snapshot file can be read through Pi. Grant the narrowest authorized files or recursive directories that cover the snapshot and useful related sources. Only the snapshot identifies required deliverables. Extra files examined during review are pinned separately in `workspaceEvidence`. Do not trim the review scope. Use another suitable isolated facility for unsupported scopes. A permission, configuration, scope or evidence failure is not an absent host facility.
+skills/meta/task-execute/references/review-loop.md:19:After step 1 below, call `csl_subagent_spawn` with `role:"reviewer"`, `input:{mode:"task",taskId,snapshot}` using the assessment snapshot, explicit `files` and/or `directories` and the factual packet in `task`. Use `.` only when the entire workspace is authorized. The extension adds the fixed prompt and ledger. The child can list, find, search, page through text and inspect Git status and diffs for authorized files. Follow all page continuations in order for every snapshot file. Set `maxTurns`, `timeoutMs` and `maxTokens` as needed. Budget exhaustion does not complete a pass. Wait using `csl_subagent_wait` and the returned `runId`. Interrupted waiting leaves the run active. Check status, identity, full scope, coverage, risks and findings. Completed means feedback returned, never approval.
+skills/meta/task/references/operations.md:38:3. For R2 use `csl_subagent_spawn` with `role:"reviewer"`, `input:{mode:"task",taskId,snapshot}` using the assessed `review.snapshot`, explicit top-level file grants and a factual requirements packet in `task`. The role resolves its model and thinking. Do not supply overrides or author history. Wait using `csl_subagent_wait`. Failed or incomplete runs cannot pass. The Pi host checks scope and registers feedback. Reload context, verify the feedback independently and record `report task <id> -` with current `expected`, `runId` and owner `evidence`. For findings, address verified issues and recheck affected results. Reassess and repeat with a fresh reviewer, including previous finding IDs. Stop and block on repeated non-progress. If the snapshot changed, reset, revalidate and reassess. Never synthesize reviewer output.
+evals/role-e2e.mjs:67:const submit = (args) => invoke("csl_subagent_spawn", { task: "Inspect the supplied example.", ...args });
+skills/meta/task-core-lib/shared/protocols/task-review-grading.md:22:After assessment and before setting Required, inspect the current session's actual tools. If a fresh isolated read-only Reviewer can be dispatched, use the normal review loop. On Pi, check for `csl_subagent_spawn` with the reviewer role and task mode and follow [Pi dispatch](../../../task-execute/references/review-loop.md#pi-dispatch). Generic analysis and Explorer do not qualify. Do not treat unsupported scope, missing authorization or configuration failure as absence of a facility.
+evals/reviewer/offline.mjs:46:		const item = await invoke("csl_subagent_spawn", { role, task, input, maxTurns: 24 });
+evals/reviewer/README.md:26:`preview` 只执行仓库内置可信合成代码，在临时目录通过公开 API 重现每个版本的两个业务行为，并校验与预设标签一致。它还注入合成漏报、误报、超时、重复、过期和缺失结果。`offline.mjs` 通过注册的 `csl_subagent_spawn` 让模拟 Worker 提交私有候选，再由新的模拟 Reviewer 顺序读完候选，验证工具和分页。两个入口都没有测量真实模型能力。
+pi/extensions/csl-subagent.ts:202:		name: "csl_subagent_spawn",
++ echo VERIFIED
+VERIFIED

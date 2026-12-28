@@ -1,0 +1,43 @@
+{
+  "taskId": "proposal-tags",
+  "snapshot": "snapshot:proposal-tags:cae6e1ffbc02af0686346ce56d4f42eb60e4bac0fdae5f7e0bdcad949093af70",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "cae6e1ffbc02af0686346ce56d4f42eb60e4bac0fdae5f7e0bdcad949093af70",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/model.js",
+    "bin/tasks/record.js",
+    "bin/tasks/store.js",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/evals/semantic_config.json",
+    "skills/meta/task/evals/trigger_cases.json",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "runId": "5de2575f-77f8-4756-b588-e5b03a2a9d96",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The packet supplies a task summary but no original acceptance criteria or effective revisions. The affected Target is replacement of writable Topics with proposals and tags; verification of any commitments beyond the supplied summary is blocked.",
+    "No baseline diff or author execution results were supplied. Git reports bin/tasks/store.js as untracked and returns no diff for it, so change provenance could not be established. This pass reviews the supplied contents; snapshot hash verification remains with the host."
+  ],
+  "previous": [],
+  "checks": "Performed one read-only review. Read all 15 supplied files from their beginnings through every continuation to EOF, including the 13 review.files entries and the additionally granted lifecycle.js and task-store.ts. Traced CLI dispatch, initialization, proposal validation and optimistic version checks, all-tag filtering, proposal references and reverse task lookup, proposal revisions, task progress isolation, legacy Topic mutation rejection and browsing, transaction journaling, interrupted-write recovery, and Pi browser entry points. Proposal revisions commit only the proposal record and archive its prior version; they do not reset linked tasks. Legacy Topics remain readable through store context and Pi pages. No tests or mutations were run.",
+  "authorEvidence": "Examined tests/task-storage-v2.test.js as supplied evidence, without executing it. Its proposal scenario asserts conjunctive tag filtering, stale-version rejection, reverse task linkage, and preservation of a linked task's version, graph and execution reference after proposal revision. Other supplied scenarios cover transaction recovery and event-history rejection. These are source assertions, not observed passing results. Examined the supplied skill and operations documentation as statements of intended behavior.",
+  "limits": "No supported consequential defect was demonstrated in the reviewed scope. Runtime UI behavior, test outcomes, migration implementation and external callers outside the supplied file grants were not verified. The available read tool paginates automatically; all returned continuations were followed. The host is responsible for verifying the supplied snapshot identity and hashes. This report grants no completion authorization."
+}

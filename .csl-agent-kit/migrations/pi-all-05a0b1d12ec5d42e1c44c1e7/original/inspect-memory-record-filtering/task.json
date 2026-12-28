@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "inspect-memory-record-filtering",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核查指定记忆记录的筛选与抽象",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "定位指定记录并以正文和来源说明实际保存内容、筛选与抽象是否充分"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inspect-memory-record-filtering.md",
+    "sha256": "720d888f87299da4e140de314d78c1da7e6172dbf9efbe0e9384d3d883b684f2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 15:01)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已交叉核对指定session的30事件、78消息、17完成及13排队批次；8批9笔committed写入影响3项目条目，9完成批无变更。正文有归并但混入确认经过和任务验证历史。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 统计与committed审计对应一致；两级generation保持所读代际且pending不存在；结论限定本次快照及已完成批次，未运行测试或修改记忆",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

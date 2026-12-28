@@ -1,0 +1,39 @@
+{
+  "algorithm": "floor(JavaScript UTF-16 string length / 4), summed per file; not model tokenization",
+  "beforeMain": {
+    "bytes": 57941,
+    "characters": 55469,
+    "lines": 338,
+    "estimatedTokens": 13867
+  },
+  "afterMain": {
+    "bytes": 2947,
+    "characters": 2947,
+    "lines": 36,
+    "estimatedTokens": 736
+  },
+  "beforeInitial": 13916,
+  "afterInitial": 788,
+  "startupBefore": {
+    "files": [
+      "skills/meta/task/SKILL.md",
+      "skills/meta/task/agents/openai.yaml",
+      "skills/meta/csl-tasks/shared/protocols/task-target-alignment.md",
+      "skills/meta/csl-tasks/shared/protocols/task-state-transitions.md"
+    ],
+    "estimate": 25229
+  },
+  "startupAfter": {
+    "files": [
+      "skills/meta/task/SKILL.md",
+      "skills/meta/task/agents/openai.yaml",
+      "skills/meta/task-execute/SKILL.md",
+      "skills/meta/task-execute/agents/openai.yaml",
+      "skills/meta/csl-tasks/shared/protocols/task-target-alignment.md",
+      "skills/meta/csl-tasks/shared/protocols/task-state-transitions.md",
+      "skills/meta/task-execute/references/record-contract.md"
+    ],
+    "estimate": 8768
+  },
+  "limit": "Startup set models a single task through activation/record edits, excludes host injection, live task data, optional Topic and later review/self-assessment. It is a static prescribed-load estimate, not an observed conversation cost."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "remove-legacy-project-memory-files",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "删除旧版项目记忆文件",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前仓库中的旧版项目记忆文件已全部删除，新版记忆系统及其数据保持可用。"
+    }
+  ],
+  "scope": "清理当前仓库的旧版 Markdown 项目记忆目录，涵盖索引及所有条目。删除在本地工作树中进行。新版项目身份、SQLite 数据库、用户级旧记忆和历史任务证据均在范围之外。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-legacy-project-memory-files.md",
+    "sha256": "ecb4e6e26227e687f038776f0ec960c4c61df596aacf6866b8751cdc791d928f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 12:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对旧版项目目录的实际文件与 Git 清单，确认文件可恢复。\n2. 删除确认范围内的文件和空目录，核对 Git 差异并运行新版项目记忆查询。",
+    "result": "- T1: 旧记忆目录已不存在，Git 显示十一份 Markdown 删除。删除前后项目身份和 SQLite 摘要一致，删除后仅项目范围的新版 CLI 查询成功。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核旧目录不存在、十一份删除、身份文件在位及范围内 git diff --check 通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

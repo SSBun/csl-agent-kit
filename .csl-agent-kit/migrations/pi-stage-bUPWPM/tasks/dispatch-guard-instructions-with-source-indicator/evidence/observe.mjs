@@ -1,0 +1,140 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import {createRequire} from 'node:module';
+import {stripVTControlCharacters} from 'node:util';
+const kit='/Users/caishilin/Desktop/personal/csl-agent-kit';
+const evidence=path.dirname(new URL(import.meta.url).pathname);
+const temp=fs.mkdtempSync('/tmp/gui-');
+process.env.CSL_AGENT_KIT_HOME=temp;
+process.env.PI_CODING_AGENT_DIR=path.join(temp,'agent');
+process.env.PI_OFFLINE='1';
+delete process.env.REX_BLOCK;
+const require=createRequire(import.meta.url),r=require(path.join(kit,'bin/guards/runtime.js'));
+const root='/Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent';
+const sdk=await import(root+'/dist/index.js');
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const observations={sdk:sdk.VERSION,checks:[],testsRun:false,productionGuardTouched:false};
+const observe=(value,label)=>{if(!value)throw Error(label);observations.checks.push(label)};
+async function until(read,accept,label){const end=Date.now()+15000;while(Date.now()<end){const v=await read();if(accept(v))return v;await pause(40)}throw Error(label)}
+let runtime, mode, input;
+const sent = [];
+let slowTargetStarted = false;
+const server = http.createServer(async (req, res) => {
+ let bytes = '';
+ for await (const chunk of req) bytes += chunk;
+ const { messages } = JSON.parse(bytes);
+ const user = messages.findLast(message => message.role === 'user');
+ const text = typeof user.content === 'string' ? user.content : user.content.map(item => item.text).join('\n');
+ const last = messages.at(-1);
+ const guard = text.startsWith('Carry out the next step of this task.');
+ if (last.role === 'user') sent.push({ role: user.role, text, guard });
+ if (text === 'Observe explicit stop') { slowTargetStarted = true; return; }
+ res.writeHead(200, { 'Content-Type': 'text/event-stream' });
+ const emit = (delta, finish_reason = null) => res.write(`data: ${JSON.stringify({id:'sample',object:'chat.completion.chunk',created:1,model:'overlay',choices:[{index:0,delta,finish_reason}]})}\n\n`);
+ if (guard && last.role === 'user' && text.includes('Write the isolated receipt')) {
+  emit({role:'assistant',tool_calls:[{ index:0,id:'write_receipt',type:'function',function:{name:'write',arguments:JSON.stringify({path:path.join(temp,'receipt.txt'),content:'Executed task.'})}}]}); emit({},'tool_calls');
+ } else if (guard && last.role === 'tool' && last.tool_call_id === 'write_receipt') {
+  emit({role:'assistant',tool_calls:[{ index:0,id:'guard_progress',type:'function',function:{name:'guard_record_progress',arguments:JSON.stringify({completedUnits:1,evidence:'receipt.txt contains Executed task.'})}}]}); emit({},'tool_calls');
+ } else {
+  emit({role:'assistant',content:guard ? 'Task instruction processed.' : 'Ordinary user message processed.'}); emit({},'stop');
+ }
+ res.end('data: [DONE]\n\n');
+});
+try {
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const agentDir=r.privateDir(process.env.PI_CODING_AGENT_DIR);
+ const allowPrompt=path.join(temp,'prompt.ts');
+ fs.writeFileSync(allowPrompt, `export default function(pi){pi.registerCommand('observe-confirm',{handler:async(_args,ctx)=>{await ctx.ui.confirm('Real confirmation','Wait for the user');}});}`);
+ r.write(path.join(agentDir,'models.json'),{providers:{'overlay-local':{baseUrl:`http://127.0.0.1:${server.address().port}/v1`,api:'openai-completions',apiKey:'local-only',models:[{id:'overlay',name:'Overlay observation',reasoning:false,input:['text'],cost:{input:0,output:0,cacheRead:0,cacheWrite:0},contextWindow:32000,maxTokens:500}]}}});
+ const modelRuntime=await sdk.ModelRuntime.create({authPath:path.join(agentDir,'auth.json'),modelsPath:path.join(agentDir,'models.json'),allowModelNetwork:false});
+ const settingsManager=sdk.SettingsManager.inMemory({quietStartup:true,compaction:{enabled:false},retry:{enabled:false},tuiMode:'fullscreen'});
+ const factory=async({sessionManager})=>{
+  const services=await sdk.createAgentSessionServices({cwd:temp,agentDir,modelRuntime,settingsManager,resourceLoaderOptions:{noExtensions:true,noContextFiles:true,noSkills:true,noPromptTemplates:true,noThemes:true,additionalExtensionPaths:[path.join(kit,'pi/extensions/csl-guard.ts'),allowPrompt]}});
+  const created=await sdk.createAgentSessionFromServices({services,sessionManager,model:modelRuntime.getModel('overlay-local','overlay'),thinkingLevel:'off'});
+  return {...created,services,diagnostics:services.diagnostics};
+ };
+ runtime=await sdk.createAgentSessionRuntime(factory,{cwd:temp,agentDir,sessionManager:sdk.SessionManager.create(temp,path.join(temp,'sessions'))});
+ const terminal={start(onInput){input=onInput},stop(){},write(){},columns:140,rows:46,kittyProtocolActive:true,moveBy(){},hideCursor(){},showCursor(){},clearLine(){},clearFromCursor(){},clearScreen(){},setTitle(){},setProgress(){},setProgramStatus(){}};
+ mode=new sdk.InteractiveMode(runtime,{tuiMode:'fullscreen',terminal}); await mode.init();
+ const screen=()=>{mode.ui.renderNow(true);return(mode.renderer.previousScreen||mode.renderer.previousLines).map(stripVTControlCharacters).join('\n')};
+ const command=text=>runtime.session.prompt(text);
+ const target = r.hash(`${runtime.session.sessionFile}\n${runtime.session.sessionId}`);
+ const location=r.location(target);
+ const ledger=()=>r.read(path.join(location,'inbox.json')).entries;
+ const inspect=config=>r.request(r.credentials(config),'inspect',{},1000).catch(()=>null);
+ const wake=(config,reason)=>r.request(r.credentials(config),'wake',{reason},2000);
+ const targetCall=(config,method,params)=>{
+  const auth=r.credentials(config,'target'); auth.identity.guardId=config.guardId;auth.identity.generation=config.generation;
+  return r.request(auth,method,params,2000);
+ };
+ const setup=(name,goal,extra={})=>command('/guard create '+JSON.stringify({name,role:'Observer',goal,responsibilities:['Verify the result.'],completionCriteria:['Evidence recorded.'],schedule:{intervalSeconds:600},...extra}));
+ await setup('Timer Guard','Write the isolated receipt.',{schedule:{intervalSeconds:10}});
+ const timer=r.list(target).find(config=>config.name==='Timer Guard');
+ await until(()=>inspect(timer),s=>s?.phase==='sleeping','Timer Guard ready');
+ observe((await inspect(timer)).dispatchHooks.join(',')==='timer','Scheduler with timer defaults to timer dispatch');
+ await command('Ordinary target turn');
+ await pause(120);
+ observe(ledger().length===0,'Finishing an ordinary target turn only observes when timer dispatch is configured');
+ const first=await until(()=>ledger().find(item=>item.guardId===timer.guardId),item=>item?.state==='settled','Scheduled instruction settled');
+ await command(`/guard schedule ${timer.guardId} {"intervalSeconds":600}`);
+ observe(first.supervision?.outcome?.completedUnits===1&&fs.readFileSync(path.join(temp,'receipt.txt'),'utf8')==='Executed task.','Clean user-role instruction executed a real tool and recorded progress without a wake ID');
+ const body = sent.find(item=>item.guard).text;
+ observe(sent.find(item=>item.guard).role==='user'&& body===first.prompt&&!body.includes(first.wakeId)&&!body.includes(timer.guardId)&&!body.includes('🛡'),'Provider gets user role and only the instruction body');
+ const entry=runtime.session.sessionManager.getEntries().find(e=>e.type==='custom_message'&&e.customType==='csl-guard-instruction');
+ observe(entry.content===body&&entry.details.wakeId===first.wakeId&&entry.details.guardId===timer.guardId,'Session persistence stores source and wake ID separately');
+ const history = await targetCall(timer,'history',{supervisionStartedAt:first.created - 1});
+ observe(history.items.some(item=>item.id===entry.id&&item.role==='user'&&item.text===body),'Guard public history presents the persisted instruction as a user turn');
+ observe(screen().includes('🛡 Carry out the next step of this task.'),'Terminal renders the shield at the start of the instruction');
+ const duplicate=await targetCall(timer,'propose',{wakeId:first.wakeId,reason:'timer',supervision:true});
+ observe(duplicate.state==='settled'&&ledger().length===1,'Retrying the exact delivery ID returns the existing receipt');
+ mode.rebuildChatFromMessages();
+ observe(screen().includes('🛡 Carry out the next step of this task.'),'Rebuilding the transcript renders the shield from persisted message details');
+ const ordinary='🛡 Just an ordinary message';
+ await command(ordinary);
+ observe(runtime.session.sessionManager.getEntries().some(e=>e.type==='message'&&e.message.role==='user'&&e.message.content.some(part=>part.text===ordinary))&&ledger().length===1,'A user typing the same shield remains an ordinary user message');
+ const hold=command('/observe-confirm');
+ await until(()=>targetCall(timer,'status',{}),s=>s?.phase==='waiting_user','Real Pi confirmation is active');
+ await wake(timer,'timer');
+ await pause(120);
+ observe(ledger().length===1,'An actual Pi confirmation prevents a new timed delivery');
+ input('\x1b'); await hold;
+ await command(`/guard configure ${timer.guardId} ${JSON.stringify({dispatchHooks:[]})}`);
+ await until(()=>inspect(timer),s=>s?.dispatchHooks.length===0,'Observation-only settings saved');
+ await wake(timer,'timer');
+ await pause(150);
+ observe(ledger().length===1,'An explicitly observation-only timer does not dispatch');
+ const manual='Record this local sample without extra headers.';
+ const chat=command(`/guard chat ${timer.guardId}`);
+ const ui=await until(()=>mode.ui.getFocusedComponent(),c=>c?.viewer && c.state.controller,'Guard overlay ready');
+ await ui.viewer.submit(`/send ${manual}`);
+ const manualEntry=await until(()=>ledger().find(item=>item.source==='manual'),item=>item?.state==='settled','Manual instruction settled');
+ observe(manualEntry.prompt===manual&&sent.some(item=>item.role==='user'&&item.text===manual),'The explicit /send path delivers its instruction verbatim');
+ input('\x1b'); await chat;
+ await setup('Event Guard','Observe the isolated target result.',{hooks:['target_settled'],dispatchHooks:['target_settled']});
+ const event=r.list(target).find(config=>config.name==='Event Guard');
+ await until(()=>inspect(event),s=>s?.phase==='watching','Event-only Guard ready');
+ await command('Trigger one explicitly enabled event');
+ await until(()=>ledger().filter(item=>item.guardId===event.guardId),list=>list.length===1&&list[0].state==='settled','Event instruction settled');
+ await pause(350);
+ observe(ledger().filter(item=>item.guardId===event.guardId).length===1,'An explicit settled hook dispatches once and never feeds its own reply back into another instruction');
+ const slow=command('Observe explicit stop');
+ await until(()=>slowTargetStarted,Boolean,'Model requested slow direct turn');
+ await runtime.session.abort(); await slow;
+ await until(()=>targetCall(event,'status',{}),s=>s?.phase==='stopped','Main session stopped');
+ observe((await inspect(event)).enabled===false&&ledger().length===3,'Main session stop still pauses supervision without new deliveries');
+ observations.body=body;
+ observations.status='passed';
+} catch(error) {
+ if(mode?.renderer) console.error((mode.renderer.previousScreen||mode.renderer.previousLines||[]).map(stripVTControlCharacters).slice(-24).join('\n'));
+ throw error;
+} finally {
+ await runtime?.dispose();
+ mode?.ui.stop({preserveScreen:true});mode?.footerDataProvider.dispose();
+ for(const cleanup of mode?.signalCleanupHandlers||[])cleanup();
+ server.closeAllConnections();await new Promise(resolve=>server.close(resolve));
+ fs.rmSync(temp,{recursive:true,force:true});
+}
+fs.writeFileSync(path.join(evidence,'observations.json'),JSON.stringify(observations,null,2)+'\n');
+console.log(JSON.stringify(observations,null,2));

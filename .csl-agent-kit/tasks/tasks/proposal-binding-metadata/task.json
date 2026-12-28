@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "proposal-binding-metadata",
   "title": "已完成任务的提案归属与内容版本解耦",
   "version": 20,
@@ -25,11 +25,17 @@
   "steps": [
     {
       "id": "store",
-      "description": "实现归属和审计分离，更新 CLI 指引"
+      "description": "实现归属和审计分离，更新 CLI 指引",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "validate",
-      "description": "验证完成补绑、历史恢复和内容版本"
+      "description": "验证完成补绑、历史恢复和内容版本",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:55:23.933Z",
@@ -69,6 +75,12 @@
       "kind": "review",
       "text": "复审无阻塞发现。TR-1 已通过合成旧 Topic 场景核对，归属变更不会让 stale 任务执行。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:04:45.227Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v19: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -87,9 +99,8 @@
   ],
   "summary": "Proposal 归属可以在任务完成后调整。内容版本和验收保留。旧 Topic 执行约束仍有效。未运行单元测试。",
   "review": {
-    "grade": "R2",
     "reason": "核对任务事务、兼容历史、执行约束与归属分离。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/cli.js",

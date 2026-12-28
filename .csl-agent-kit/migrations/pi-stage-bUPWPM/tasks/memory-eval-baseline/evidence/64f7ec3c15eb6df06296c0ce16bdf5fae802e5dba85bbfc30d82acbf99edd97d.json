@@ -1,0 +1,38 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-eval-baseline",
+  "files": [
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "2114ff96d3557b6fdd88627b56acb2e2582ac21b79efffa1102b6d6b8673558f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/baseline.json",
+      "sha256": "695c4e1cfbca983626ca043e24226c145ca90b6ae91d4932b2270c7b438bfe3c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/compare.js",
+      "sha256": "b457b735738b13fce7bad6a7e8de877a00b90d1eba43d8b622509cd501c62e48",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/run.js",
+      "sha256": "b8c6929e690319a494a5691dd9a3759819a554fdadc5e9bed4245b236206e73b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "taskId": "subagent-reliability",
+  "snapshot": "snapshot:subagent-reliability:3af5aa9a4b02dacec46a24bcd5f1ba0cc351a2d455388bf3c448683263e9a7e9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "3af5aa9a4b02dacec46a24bcd5f1ba0cc351a2d455388bf3c448683263e9a7e9",
+  "files": [
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/run-detail.ts",
+    "pi/lib/subagent-changes.ts",
+    "pi/lib/subagent-compaction.ts",
+    "pi/lib/subagent-health.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-runtime.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1: task-scoped candidate reminders survive merge, revision and restart.",
+        "location": "pi/lib/subagent-changes.ts:7; pi/lib/subagent-runtime.ts:733; pi/lib/subagent-runtime.ts:910; pi/lib/subagent-runtime.ts:983",
+        "observed": "Worker submission seals taskId into candidate metadata. Merge copies that ownership, including checkpoint fallback for older source candidates. Revision preserves the rejected candidate's taskId or inherits the replacement's. Snapshot and restore retain and validate this metadata; attention resolves candidate ownership from it before consulting checkpoints. Rejecting, discarding or reconciling the original run therefore does not hide a new merged replacement. Concurrent source rejection, discard or revision during merge's awaits is rejected by the post-await source lookup and status check; the subsequent save and book replacement are synchronous."
+      },
+      {
+        "requirement": "Health and queue supervision remain advisory.",
+        "location": "pi/lib/subagent-health.ts:5; pi/lib/subagent-runtime.ts:496; pi/lib/subagent-runtime.ts:664",
+        "observed": "Health transitions emit notices and wake observers without stopping or restarting runs. Pending questions suppress stall classification. Queue dispatch reserves capacity synchronously through begin before asynchronous preparation and respects per-agent ordering. Fault-test source covers a queued alert followed by normal execution."
+      },
+      {
+        "requirement": "Communication recovery is inert and repeated questions have no ask cap.",
+        "location": "pi/lib/subagent-health.ts:21; pi/lib/subagent-parent.ts:72; pi/lib/subagent-runtime.ts:282; pi/lib/subagent-runtime.ts:571",
+        "observed": "Recovery restores data records, not ParentChannel instances or callable grants. Active saved runs become interrupted; reply requires a matching active run, channel and owner. Abort removes pending requests, and access reply checks cancellation after its awaited read. ParentChannel restricts simultaneous pending requests but has no cumulative question quota. Failed sends receive one retry; ambiguous receipts remain inspectable."
+      },
+      {
+        "requirement": "Budgets, metrics and compaction retain bounded execution and accounting.",
+        "location": "pi/lib/subagent-runtime.ts:158; pi/lib/subagent-runtime.ts:523; pi/lib/subagent-runtime.ts:694; pi/lib/subagent-runtime.ts:803; pi/lib/subagent-compaction.ts:51",
+        "observed": "Explicit execution budgets are validated and enforced at turn boundaries, with a separate execution timer. Summary usage is charged before summary acceptance, cancellation is checked after summary generation, and budget exhaustion prevents continuation. Compaction projects history while retaining the original transcript, preserves the newest exchange and falls back after failure. Metrics derive from retained records and execution counters; test source covers limits, capacity, backpressure and repeated bursts."
+      },
+      {
+        "requirement": "Group waits and outstanding-work checks preserve actionable work.",
+        "location": "pi/lib/subagent-runtime.ts:889; pi/lib/subagent-runtime.ts:918; pi/lib/subagent-runtime.ts:1028; skills/meta/task/references/operations.md:55",
+        "observed": "Group waits reserve all targets before awaiting, release reservations in finally and return remaining IDs for any mode. Request and urgent-notice interrupts retain waitingOn and mode. Abort rejects the wait without cancelling execution. Candidate reminders are independent of terminal-run reconciliation, and application journals remain visible. Record reclamation excludes active waiters and unclaimed results."
+      },
+      {
+        "requirement": "Panel inspection does not claim results; no Guard coupling or get_context is introduced in reviewed execution paths.",
+        "location": "pi/lib/run-detail.ts:10; pi/lib/subagent-runtime.ts:858; pi/extensions/csl-subagent.ts:66; pi/lib/subagent-registry.ts:60; pi/lib/subagent-session.ts:32",
+        "observed": "The detail viewer uses inspect through panelDetail, with no wait or receipt mutation, and hides review output. Restricted sessions fix their tool set, disable native retry and compaction, and validate active tools after construction. Reviewed runtime and extension paths contain no Guard integration or get_context tool. Test source includes deadline, restart, failed-send, queue, group-wait and candidate-ownership scenarios."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 resolved in the inspected code: durable candidate taskId survives submission, merge, revision and archive restoration. tests/pi-subagent.test.mjs:518 adds a regression scenario covering merged and revised reminders after restart; its execution was not independently verified."
+    ],
+    "authorEvidence": "No separate author execution evidence was supplied. Inspected test source, including the new TR-1 regression, as coverage intent only; no test success is claimed.",
+    "limits": "Read-only static re-review. Read all 13 supplied files completely and obtained and read pi/lib/subagent-registry.ts to trace role preparation. Inspected runtime and candidate metadata diffs. No tests were run; available tools do not provide test execution. Review applies to the workspace contents returned by the tools under the supplied snapshot identity; the aggregate fingerprint was not independently recomputed. External Pi internals and unrelated repository behavior were not audited."
+  },
+  "runId": "7a52e342-917b-4db2-b1bd-d0be172a6af7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 resolved in the inspected code: durable candidate taskId survives submission, merge, revision and archive restoration. tests/pi-subagent.test.mjs:518 adds a regression scenario covering merged and revised reminders after restart; its execution was not independently verified."
+  ],
+  "checks": "TR-1: task-scoped candidate reminders survive merge, revision and restart. (pi/lib/subagent-changes.ts:7; pi/lib/subagent-runtime.ts:733; pi/lib/subagent-runtime.ts:910; pi/lib/subagent-runtime.ts:983): Worker submission seals taskId into candidate metadata. Merge copies that ownership, including checkpoint fallback for older source candidates. Revision preserves the rejected candidate's taskId or inherits the replacement's. Snapshot and restore retain and validate this metadata; attention resolves candidate ownership from it before consulting checkpoints. Rejecting, discarding or reconciling the original run therefore does not hide a new merged replacement. Concurrent source rejection, discard or revision during merge's awaits is rejected by the post-await source lookup and status check; the subsequent save and book replacement are synchronous.\nHealth and queue supervision remain advisory. (pi/lib/subagent-health.ts:5; pi/lib/subagent-runtime.ts:496; pi/lib/subagent-runtime.ts:664): Health transitions emit notices and wake observers without stopping or restarting runs. Pending questions suppress stall classification. Queue dispatch reserves capacity synchronously through begin before asynchronous preparation and respects per-agent ordering. Fault-test source covers a queued alert followed by normal execution.\nCommunication recovery is inert and repeated questions have no ask cap. (pi/lib/subagent-health.ts:21; pi/lib/subagent-parent.ts:72; pi/lib/subagent-runtime.ts:282; pi/lib/subagent-runtime.ts:571): Recovery restores data records, not ParentChannel instances or callable grants. Active saved runs become interrupted; reply requires a matching active run, channel and owner. Abort removes pending requests, and access reply checks cancellation after its awaited read. ParentChannel restricts simultaneous pending requests but has no cumulative question quota. Failed sends receive one retry; ambiguous receipts remain inspectable.\nBudgets, metrics and compaction retain bounded execution and accounting. (pi/lib/subagent-runtime.ts:158; pi/lib/subagent-runtime.ts:523; pi/lib/subagent-runtime.ts:694; pi/lib/subagent-runtime.ts:803; pi/lib/subagent-compaction.ts:51): Explicit execution budgets are validated and enforced at turn boundaries, with a separate execution timer. Summary usage is charged before summary acceptance, cancellation is checked after summary generation, and budget exhaustion prevents continuation. Compaction projects history while retaining the original transcript, preserves the newest exchange and falls back after failure. Metrics derive from retained records and execution counters; test source covers limits, capacity, backpressure and repeated bursts.\nGroup waits and outstanding-work checks preserve actionable work. (pi/lib/subagent-runtime.ts:889; pi/lib/subagent-runtime.ts:918; pi/lib/subagent-runtime.ts:1028; skills/meta/task/references/operations.md:55): Group waits reserve all targets before awaiting, release reservations in finally and return remaining IDs for any mode. Request and urgent-notice interrupts retain waitingOn and mode. Abort rejects the wait without cancelling execution. Candidate reminders are independent of terminal-run reconciliation, and application journals remain visible. Record reclamation excludes active waiters and unclaimed results.\nPanel inspection does not claim results; no Guard coupling or get_context is introduced in reviewed execution paths. (pi/lib/run-detail.ts:10; pi/lib/subagent-runtime.ts:858; pi/extensions/csl-subagent.ts:66; pi/lib/subagent-registry.ts:60; pi/lib/subagent-session.ts:32): The detail viewer uses inspect through panelDetail, with no wait or receipt mutation, and hides review output. Restricted sessions fix their tool set, disable native retry and compaction, and validate active tools after construction. Reviewed runtime and extension paths contain no Guard integration or get_context tool. Test source includes deadline, restart, failed-send, queue, group-wait and candidate-ownership scenarios.",
+  "authorEvidence": "No separate author execution evidence was supplied. Inspected test source, including the new TR-1 regression, as coverage intent only; no test success is claimed.",
+  "limits": "Read-only static re-review. Read all 13 supplied files completely and obtained and read pi/lib/subagent-registry.ts to trace role preparation. Inspected runtime and candidate metadata diffs. No tests were run; available tools do not provide test execution. Review applies to the workspace contents returned by the tools under the supplied snapshot identity; the aggregate fingerprint was not independently recomputed. External Pi internals and unrelated repository behavior were not audited."
+}

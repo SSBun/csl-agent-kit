@@ -1,0 +1,230 @@
+{
+  "taskId": "implement-role-review-core",
+  "snapshot": "snapshot:implement-role-review-core:b60673a18c62050bf3b07212067c8d3c16cf0bf0a4d3b4d2bf136c786de2e451",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b60673a18c62050bf3b07212067c8d3c16cf0bf0a4d3b4d2bf136c786de2e451",
+  "files": [
+    "docs/reviewer.md",
+    "pi/agents/reviewer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-presets.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-review-method.ts",
+    "pi/lib/subagent-review-report.ts",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/subagent-runtime.ts"
+  ],
+  "runId": "c8b38c89-3958-4080-9c79-86dd29283ca2",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12",
+      "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "file": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457",
+      "git": "881cf6ac8e2d3d688192f229a0602fc1a0787b01370fc101ab83b23e6305c155"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "13ccbd80a49b196f36bee38cb94a3ad10be7f306a1aa8fc30c71a3ce74f4ce69"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "62b83a1a290530d13021ed3359344bdaa87f83c200b831546ef5423dd7a7dc87"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "fc8f6e70de10c52cf1eae8a4956d44067f478db665df98a7dd9bad315f54f0ce"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "3c5056015d689a9608439fd794f54e9140eff3c731696d3a9f277ef3ff3c8974"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "5df64dc29af1c4614a5aa0702c493f8767401781f02b0473e34383784951e483"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "edd9f84e25cfbc8945dfea7d2b28d2bcc101a84e2e7139ffb99d09307cec3a65"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "caad745a78f48ee0d3d97e09886de2a7143227f7162d931c196904be05615d13"
+    },
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "bc298da67b7828c13813ab71b9a9936444f514f227eb55dec43039b65a115ef4"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "6fc7f3284183136d62931ab5befab6787b8576b44dd2aa9b6646f3b8a167342d"
+    },
+    {
+      "file": "pi/lib/guard-chat.ts",
+      "sha256": "15c9f65f626a9f799eb3395f9cd4fbe66f1249412379c45a1742e8782145e858"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "pi/lib/guard-messages.ts",
+      "sha256": "0c9f8d568d810af89d433353e4617acb03dd57b3f8a6bfed8e16652f1fad6735"
+    },
+    {
+      "file": "pi/lib/guard-model.ts",
+      "sha256": "474fd65dc15e5ee20685572eca3301e6882d60a1896f55af4cf58e4147a4df98"
+    },
+    {
+      "file": "pi/lib/guard-overlay.ts",
+      "sha256": "b414e0facc37e97ba8942f1b6b41fae569fb22067fae8c6360adcec973d9eadd"
+    },
+    {
+      "file": "pi/lib/guard-presentation.ts",
+      "sha256": "388fa3e051f1e8e3278e8fde1a7dd55c37218d39e4a41f59123f9b06e2959724"
+    },
+    {
+      "file": "pi/lib/guard-preview-messages.ts",
+      "sha256": "0675e089c4a3440f76b59f08adc4c4c444967abf0194dde30f8f482337ecf20b"
+    },
+    {
+      "file": "pi/lib/guard-state.ts",
+      "sha256": "5e784ae98f999f013c5c0665c4a2330bbe71bf4481f90b5a10f4b73af77849b0"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "6cbb8419ac0e3be087e68ce7cc9805b2328882ce32b9e7ccb4f810ef264c7857"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/lib/run-detail.ts",
+      "sha256": "a1ffe66df16c78289cf42308bce1861e5064b4735c684ac60121715e581f6187"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "f2a06b605c58024445ef41525df1ac5a425a71fd20aa82dc42df4410f016c1cd"
+    },
+    {
+      "file": "pi/lib/sop-discovery.ts",
+      "sha256": "25b5ff49342f993cc52ee6582a6d8e8574e43421bb77b5ba30bc43a728246de9"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "a278b9553c2281a085a559f4256f0ab499cce7089ca7e794b2046922b74c8bf2"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+    },
+    {
+      "file": "pi/lib/subagent-inventory.ts",
+      "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4"
+    },
+    {
+      "file": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "af722e1a351175a71020579601b62463c31132171a758cca453f4a06f809be02"
+    },
+    {
+      "file": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5"
+    },
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bf2d48a8d04f38ad06a6ac5790f28fb87892bf4a7eaa31fd920aea77956f5dbf"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "46f3f24146f828662d399acec3a037ac7b3c4636b8ff03fd87d52835a8e029c8"
+    },
+    {
+      "file": "pi/lib/task-copy.ts",
+      "sha256": "6be879a24c9323737f948d1ffdd002e31c62c5569a3a79f66c9081969a45917e"
+    },
+    {
+      "file": "pi/lib/task-dag.ts",
+      "sha256": "2fddfe08058fb18c4f7b4847e71b6671504e0e7abd95979573f92d3dbf0902df"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "4dedee537fc35054b4f2b92fe4b7d31f6cccb2b63fd425759e0ee5b65acf4bdf"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "pi/lib/task-status.ts",
+      "sha256": "749b59cd42ef08a2ab3f337d71f25f4bc51c88a207133e7701c07b006f532a80"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "40154cdb13c22d525ed67704296527e223b12c9ec323f8482cc377b3a13023aa"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Performed one read-only static review of the supplied working-file snapshot, including untracked sources. Read every review.files file fully from the beginning through all continuations, plus both additional supplied files. Phase 1 discovery and trust: pi/extensions/csl-subagent.ts:200-225 exposes explicit catalog and spawn entry points; pi/lib/subagent-presets.ts:49-88 reloads definitions, reserves built-in names, gives user definitions precedence, and requires project trust bound to workspace real path, name and content. Counterexample checked: editing or revoking a project preset after resolution; pi/lib/subagent-registry.ts:166-174 rechecks its source and digest before and after preparation. Base capabilities and permissions: subagent-registry.ts:152-181 retains the base input schema, plan and validation, rejects tools outside the base capability, and filters tools to the selected subset; required task/candidate readers cannot be removed. subagent-runtime.ts:635 independently enforces capability tool names. Traced workspace operations through subagent-workspace.ts:80-104 to scoped resolution and host executeTool authorization; choosing tools does not itself grant paths. Budgets: subagent-runtime.ts:561-573 clamps preset budgets against requested and configured limits. Isolation: subagent-registry.ts:154-159 makes presets nonresumable; subagent-runtime.ts:607-644 creates fresh message state for them and reviewers. Phase 2 methods: subagent-review-method.ts:12-21 composes shared requirements, relevant specialized checks and the common report contract; registry task and candidate entry points both include it. Candidate validation: subagent-registry.ts:312-335 retains candidate coverage and freshness checks before parsing feedback; subagent-candidate.ts:19-51 tracks complete sequential coverage and verifies candidate/base freshness. Task validation: subagent-roles.ts:22-73 retains task identity, snapshot, version, required-file coverage, additional workspace evidence and previous-ledger checks before registration. Compatibility: subagent-review-report.ts:31-52 preserves legacy task fields, projects structured findings/evidence into existing findings/checks strings, and retains candidate feedback. Traced the task consumer in bin/tasks/lifecycle.js:201-226: identity, evidence and outcome are checked before feedback registration; updateLedger at lines 69-86 enforces unique and successive finding IDs and previous dispositions. Error and recovery paths: inspected preparation failures, cancellation, deadlines, output limits, malformed/incomplete finalization, delivery receipt failures, wait collection and delivery-time drift validation in subagent-runtime.ts. These paths do not automatically approve or complete tasks. Inspected available Git status/diff results; the core Pi files are untracked, so their full current contents, rather than an empty Git diff, supplied the implementation evidence. Snapshot hashes and end-of-pass read coverage are validated by the host as specified in the delegation.",
+  "authorEvidence": "No author self-check results, executed-test observations or versioned author evidence references were supplied. Documentation was examined as design and scope material, not as proof that checks ran. All evidence observations in checks come from this pass's source reads and Git inspections.",
+  "limits": "Static review only; no tests, live model calls, filesystem mutations, task-state changes or nested host CLIs were performed. Reviewed snapshot: snapshot:implement-role-review-core:b60673a18c62050bf3b07212067c8d3c16cf0bf0a4d3b4d2bf136c786de2e451. Supplemental dependency reads were limited to relevant dispatch, permissions, candidate and task-ledger paths. Host-provided snapshot/hash validation is relied upon; this report does not independently establish runtime behavior or model review quality. Documentation explicitly deferred stronger evidence sufficiency gates, recovery presentation and quality evaluation, so those were not treated as completed deliverables."
+}

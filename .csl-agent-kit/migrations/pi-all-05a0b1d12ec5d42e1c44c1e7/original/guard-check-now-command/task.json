@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-check-now-command",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "新增 Guard 立即监督命令",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 Guard 会话中执行 /check，跳过计划等待并立即请求一轮监督；命令提供补全和文档说明，保留既有检查计划及监督保护。"
+    }
+  ],
+  "scope": "仅增加已创建 Guard 会话的 `/check` 命令、浮窗补全及命令说明。监督必须已开启；不恢复暂停、停止或完成的监督，不改变检查计划、业务授权和投递保护。本任务不承担同一工作区此前 `/resume` 及其他 Guard 任务的改动或未完成审查。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-check-now-command.md",
+    "sha256": "6e599fd0e9fc7f1f1ad199ea95b3368c60baf151e30fb49ac1cd17c2de0e4c13",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 20:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 沿用查看端的浮窗退出回调，将立即检查交给现有 Guard 串行监督队列。\n2. 核对身份、启用状态、目标状态、重复排队和计时器路径，完成语法及转译检查。\n3. 保存本任务增量和当前内容身份，按实际风险完成最终核验。",
+    "result": "- T1: 当前增量经入口至消费路径逐分支检查：/check 在浮窗关闭后向 daemon 提交精确请求；当前 writer、enabled、epoch、初始化、目标 idle 与未知投递检查后调用 enqueue(manual_check)，由既有 drain 串行消费。补全、反馈、命令表已加入，未调用计划或恢复操作。JavaScript 语法、TypeScript 转译与 diff 格式检查通过；未做真实模型或 GUI 运行验证。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终两个 JavaScript 语法及 diff 格式检查通过，TypeScript 转译文件与已检查内容一致，check-evidence 当前快照匹配；未运行测试套件或真实模型，未修改现有运行会话。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

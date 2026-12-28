@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "warn-legacy-agent-rules"
+    },
+    {
+      "id": "n2",
+      "taskId": "english-execution-evidence-rules"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "compact-memory-before-budget-rejection",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "记忆超限时先压缩再更新",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "普通记忆更新触及5000词上限时先压缩合并内容并继续更新，不因长度直接拒绝更新"
+    },
+    {
+      "id": "t2",
+      "description": "压缩保留有效知识、必要条件与未变case日期；temp继续免词数预算"
+    }
+  ],
+  "scope": "调整普通记忆超词数后的保存与压缩流程，承接已确认的普通文件5000词、项目temp免词数预算要求。不批量改写真实记忆、不重试历史失败队列、不运行单元或项目测试，不创建worktree。底层读写、格式、日期、hash与文件数量校验保留。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-memory-before-budget-rejection.md",
+    "sha256": "862ff055653228017869f9575086c0fe033280843c37ee5d8842e8e04190bfd3",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-12 17:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/compact-memory-before-budget-rejection/reviews/round-01.md",
+        "hash": "07afe6e484054ec05e26c66f3d66f908dddadc842c744d981dca9d508aa6f242",
+        "snapshot": "artifacts/compact-memory-before-budget-rejection/evidence/bb89b15d51b3d407c8a4e57d1fb5d1ee1876b0c8666f61071dc8af2c760440e3.json",
+        "digest": "bb89b15d51b3d407c8a4e57d1fb5d1ee1876b0c8666f61071dc8af2c760440e3",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 完整保存超阈值更新并返回待压缩状态。\n2. Memory Agent在当前批次继续压缩；无法保真收敛时保留更新并报告待处理。\n3. 完成非测试验证和独立只读审查；后台空闲时安全重启，无法重启则明确记录加载限制。",
+    "result": "- T1: 当前源码将5000词改为压缩阈值；隔离两级5503词完整保存并返回compaction.required，agent同批追加压缩并保留未收敛状态。真实模型批次未执行，运行中后台尚待安全重启。\n- T2: 压缩提示明确保留有效知识、条件和未变日期；隔离读写核对temp不触发压缩、过期日期仍拒绝、旧hash仍CONFLICT。语义保真仅有规则约束，未以真实模型端到端核验。\n- Review gate: Required — Task left In Review; rerun the applicable review after revisions",
+    "verification": "",
+    "block": "- Reason: 源码独立审查无阻断finding，报告已归档，check-evidence机械重核快照及报告通过；但再次安全重启仍返回SERVICE_BUSY，运行中的后台未加载新行为。本任务不能宣称部署完成。\n- Unblock when: 后台active为空，安全重启成功并确认新实例运行；重新核对源码快照、既有审查及最终证据。真实模型保真仍为未执行的验证，不得冒称已验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

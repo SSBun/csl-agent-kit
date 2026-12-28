@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "pi-status-colors-memory-queue",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "改善 Pi 状态栏配色并解释 Memory 待处理队列",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 状态栏以清晰一致的颜色区分正常、待处理和失败状态。"
+    },
+    {
+      "id": "t2",
+      "description": "查明截图中 Memory 35 批待处理及 2 批失败的统计含义和原因，并说明当前处理状态。"
+    }
+  ],
+  "scope": "修改 Memory、Task 与本机 Git 状态栏展示；MCP 保持现有紫色。队列仅诊断，不重试、不清空、不删除记忆，不改变调度策略。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-status-colors-memory-queue.md",
+    "sha256": "ab76e26378cb205597526634904545744717b0ccbeadca9c27e8b9766d9944ad",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 14:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对服务全局计数、失败记录与项目调度顺序。\n2. 使用 Pi 主题语义色调整状态栏，区分排队、处理、失败和中断。\n3. 检查语法、展示分支及改动范围，交付加载方式与诊断结果。",
+    "result": "- T1: 三个 TS 文件通过 node --experimental-strip-types --check；逐分支核对主题着色，Memory 区分全局排队/运行/失败/中断，Task 与 Git 使用主题语义色；已展示 ANSI 示意。前台需 /reload，未运行测试套件或获取重载截图。\n- T2: 2026-11-05T06:25:19Z 服务运行、active=[]、failed=2、queued=37、schedulerError=null。队列和 daemon.js 证明同项目失败会话批次阻塞后续事件；两处错误为五分钟 MODEL_TIMEOUT（已有一条事务）及读取不存在主题文件的 ENOENT。未重试或清理。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终重读相关改动并核对三文件 SHA256，服务实时检查仍为运行但无 active；范围和现有证据一致。当前 Pi 需要 /reload 加载颜色，未声称已有重载后的界面验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

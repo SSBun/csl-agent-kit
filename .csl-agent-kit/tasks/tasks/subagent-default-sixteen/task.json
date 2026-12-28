@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-default-sixteen",
   "title": "更新子代理默认并发与范围",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "change",
-      "description": "调整配置、文档及回归用例"
+      "description": "调整配置、文档及回归用例",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核验边界及调度"
+      "description": "核验边界及调度",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T06:08:32.584Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "默认 16，并发范围 1–64。默认记录容量随高并发增加，保留已有显式配置。未运行单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "仅调整明确的两个配置常量及其默认记录容量，现有调度和存储边界不变，可通过显式设置恢复。全范围配置、运行时默认指标和类型已核验。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "docs/guide.md",
@@ -77,5 +82,13 @@
     "evidence": "确认新运行时报告 16/32，64 可单独配置，文档和压力用例同步更新。",
     "at": "2026-12-19T06:09:49.888Z"
   },
-  "completedAt": "2026-12-19T06:09:50.175Z"
+  "completedAt": "2026-12-19T06:09:50.175Z",
+  "notes": [
+    {
+      "at": "2026-12-19T06:09:49.888Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,37 @@
+[39m[2m╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮[22;39m
+[39m[2m│[22;39m[49m [38;2;170;178;255m[1m SESSION GUARD / Engagement [22m[39m[39m[2m  DESIGN PREVIEW[22;39m                                                                         [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m [39m[2mcsl-agent-kit / sample session · No live connection[22;39m                                                                  [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m [38;5;3m? Waiting for you[39m[39m[2m · Next check: on resume[22;39m                                                                            [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m [39m[2mSupervision is on hold until you resume.[22;39m                                                                             [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m [38;2;170;178;255m[1mMODEL[22m[39m                     [39m[2m │ [22;39m[38;2;120;198;237m[1mSCHEDULE[22m[39m                  [39m[2m │ [22;39m[38;5;2mROLE[39m                      [39m[2m │ [22;39m[38;5;3mCOMPLETION[39m                    [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m openai / gpt-6            [39m[2m │ [22;39mEvery 120s                [39m[2m │ [22;39mTask supervisor           [39m[2m │ [22;39mTarget verified               [49m[39m[2m│[22;39m
+[39m[2m│[22;39m[49m Thinking: high            [39m[2m │ [22;39mAutomatic supervision     [39m[2m │ [22;39mObserve · assess · prompt [39m[2m │ [22;39mKeep approval boundaries      [49m[39m[2m│[22;39m
+[39m[2m│[22;39m [38;5;5m[Resume][39m [38;5;2m[Check][39m [38;5;3m[Config][39m [38;5;1m[Stop][39m                                                                                     [39m[2m│[22;39m
+[39m[2m├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤[22;39m
+[39m[2m│[22;39m [38;5;5m● Conversation[39m   [39m[2m○ Activity[22;39m   [39m[2m○ Configuration[22;39m                                                                        [39m[2m│[22;39m
+[39m[2m├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤[22;39m
+[39m[2m│[22;39m [38;5;5mEngagement · GUARD[39m                                                                                                   [39m[2m│[22;39m
+[39m[2m│[22;39m I'm watching the current session. I'll check progress every 2 minutes and help keep the work moving toward the       [39m[2m│[22;39m
+[39m[2m│[22;39m agreed target.                                                                                                       [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m [38;5;2mYou[39m                                                                                                                  [39m[2m│[22;39m
+[39m[2m│[22;39m Keep an eye on this task. If the agent is idle, prompt it to continue the authorized work.                           [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m [38;5;5mEngagement · OBSERVATION[39m                                                                                             [39m[2m│[22;39m
+[39m[2m│[22;39m The session is waiting for your input. Automatic supervision is on hold. Resuming the Guard does not approve a       [39m[2m│[22;39m
+[39m[2m│[22;39m pending task decision.                                                                                               [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m [38;5;5mEngagement · SYSTEM[39m                                                                                                  [39m[2m│[22;39m
+[39m[2m│[22;39m Connection restored. Current state: waiting_user. You can still send messages or update the configuration.           [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m│[22;39m                                                                                                                      [39m[2m│[22;39m
+[39m[2m├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤[22;39m
+[39m[2m│[22;39m [39m[2mMESSAGE YOUR GUARD · / for commands[22;39m                                                                                  [39m[2m│[22;39m
+[39m[2m│[22;39m [39m[2m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[22;39m [39m[2m│[22;39m
+[39m[2m│[22;39m _pi:c_pi:fc _pi:/fc                                                                                                                    [39m[2m│[22;39m
+[39m[2m│[22;39m [39m[2m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[22;39m [39m[2m│[22;39m
+[39m[2m│[22;39m [39m[2mEnter send · Tab views · PgUp/PgDn scroll · Esc close[22;39m                                                                [39m[2m│[22;39m
+[39m[2m│[22;39m [39m[2mCtrl+R resume/pause · Ctrl+K check · Ctrl+S stop[22;39m                                                                     [39m[2m│[22;39m
+[39m[2m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[22;39m

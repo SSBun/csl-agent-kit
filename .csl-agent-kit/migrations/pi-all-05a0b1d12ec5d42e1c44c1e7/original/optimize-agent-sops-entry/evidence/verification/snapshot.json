@@ -1,0 +1,14 @@
+{
+  "files": {
+    "skills/meta/agent-sops/SKILL.md": "ac0245261a126e6504daa23c7b609fc3d46c429d09ee6ece8057064f15053d03",
+    "skills/meta/agent-sops/references/sop-maintenance.md": "d051f0b2fe8a3912a1e3cb9409ca78168f8d3121cff1b7dd019c2ba96c9ddd97"
+  },
+  "identity": "da481897c763f1ac031207c3c184899c65c83be935757f10f970897626d9cb0d",
+  "checks": [
+    "入口保留排除条件与显式选择",
+    "入口保留优先级和身份",
+    "入口保留确认协议和权限",
+    "入口指向维护指南"
+  ],
+  "estimated_tokens": 689
+}

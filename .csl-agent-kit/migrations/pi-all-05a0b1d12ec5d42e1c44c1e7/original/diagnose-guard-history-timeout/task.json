@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-history-timeout",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查明 Guard 重启后的历史读取超时",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对新截图对应 Guard 的实际运行轮次、历史读取和超时记录，确认停机原因及当前可恢复条件。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-history-timeout.md",
+    "sha256": "0597d6a122002884a09515ed2587fe45436480f99e85a23e30e2d79fea3ec9cf",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 18:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 重启后的下一轮为人工对话，读状态 3 次、历史 19 次，达到两分钟期限后退出，输入结果 unknown，自动计时被停。现场无投递，主会话仍在浮窗等待。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 同一 Guard 的实时 needs_attention、deadline 报错、输入 unknown 和无投递一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

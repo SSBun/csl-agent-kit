@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "test-triage-skill-subagent-audit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Test Triage Skill Subagent Audit",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Spawn an independent subagent to audit `skills/test-triage/SKILL.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Review the audit findings."
+    },
+    {
+      "id": "s3",
+      "description": "Apply focused fixes if the audit identifies actionable issues."
+    },
+    {
+      "id": "s4",
+      "description": "Re-run validation and document the outcome."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/test-triage-skill-subagent-audit.md",
+    "sha256": "eb3ed80cc1cbee08e23394ef40c5e8362e5f37d1eecca964a21be7f04eba5ec6",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Spawn an independent subagent to audit `skills/test-triage/SKILL.md`.\n- [x] Review the audit findings.\n- [x] Apply focused fixes if the audit identifies actionable issues.\n- [x] Re-run validation and document the outcome.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -28,7 +28,7 @@ function files(dir) {
 function fingerprint() {
   const paths = ['pi','bin/tasks'].flatMap(p=>files(join(root,p)).map(f=>`${p}/${f}`));
   paths.push('evals/subagent/runner.mjs','evals/subagent/dispatch-gate.ts','evals/subagent/observe.mjs',
-    'skills/meta/task-review/references/review_workflow.md','skills/meta/task-core-lib/shared/lib/workspace-evidence.js');
+    'skills/meta/task/references/operations.md','skills/meta/task-core-lib/shared/lib/workspace-evidence.js');
   return hash(paths.map(p=>[p,hash(readFileSync(join(root,p),'base64'))]));
 }
 const manifest = {digest,model,version,node:process.version,thinking:'low',limits,code:fingerprint(),
@@ -50,7 +50,7 @@ function prepare(home,row) {
   let snapshot;
   if (row.mode==='reviewed') {
     tasks.store(cwd,'init');
-    store('create',{title:'Independent source review',targets:[{id:'source',description:'Inspect supplied modules'}]});
+    store('create',{title:'Independent source review',steps:[],atomicReason:'Assess one review packet',targets:[{id:'source',description:'Inspect supplied modules'}]});
     store('start',{expected:1});
     store('result',{expected:2,targetId:'source',evidence:'Read-only input files prepared for independent inspection.'});
     snapshot=store('assess',{expected:3,required:true,reason:task,files:paths}).review.snapshot;

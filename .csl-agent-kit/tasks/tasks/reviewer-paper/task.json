@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-paper",
   "title": "Reviewer System Design 论文大纲",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "map",
-      "description": "核对架构和证据"
+      "description": "核对架构和证据",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "draft",
-      "description": "撰写并验证提纲"
+      "description": "撰写并验证提纲",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T02:50:47.574Z",
@@ -58,9 +64,8 @@
   ],
   "summary": "交付论文大纲，正式参考文献与正文尚未撰写。",
   "review": {
-    "grade": "R2",
     "reason": "跨批次实验数据与证据边界综合",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/reviewer-paper-outline.md",
@@ -101,6 +106,12 @@
       "kind": "review",
       "text": "独立静态复核无阻塞。开篇数据另查原记录，固定源码追踪留待正式稿。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T02:55:33.757Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

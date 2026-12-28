@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: P4 stage verification, reopen a completed task and finish after reassessment
+ok 1 - P4 stage verification, reopen a completed task and finish after reassessment
+  ---
+  duration_ms: 1580.633709
+  type: 'test'
+  ...
+# Subtest: P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+ok 2 - P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+  ---
+  duration_ms: 1407.322459
+  type: 'test'
+  ...
+# Subtest: P4 E2E blocked evaluation holds the task lock through durable acceptance
+ok 3 - P4 E2E blocked evaluation holds the task lock through durable acceptance
+  ---
+  duration_ms: 643.588083
+  type: 'test'
+  ...
+# Subtest: P4 E2E progress-only advances invalidate an in-flight assessment without exhausting retries
+ok 4 - P4 E2E progress-only advances invalidate an in-flight assessment without exhausting retries
+  ---
+  duration_ms: 1163.590208
+  type: 'test'
+  ...
+# Subtest: P4 stale assessments cannot close a changed task
+ok 5 - P4 stale assessments cannot close a changed task
+  ---
+  duration_ms: 325.080125
+  type: 'test'
+  ...
+# Subtest: P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+ok 6 - P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+  ---
+  duration_ms: 797.4595
+  type: 'test'
+  ...
+# Subtest: P5 loss after goal repair commit recovers the original running task
+ok 7 - P5 loss after goal repair commit recovers the original running task
+  ---
+  duration_ms: 825.797291
+  type: 'test'
+  ...
+# Subtest: Evaluator rejects incomplete, stale and contradictory final reports
+ok 8 - Evaluator rejects incomplete, stale and contradictory final reports
+  ---
+  duration_ms: 1.932792
+  type: 'test'
+  ...
+# Subtest: E2E Pi Goal dispatches fresh read-only Evaluators, repairs gaps across restart and persists all decisions
+ok 9 - E2E Pi Goal dispatches fresh read-only Evaluators, repairs gaps across restart and persists all decisions
+  ---
+  duration_ms: 2562.61725
+  type: 'test'
+  ...
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 10 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+  ---
+  duration_ms: 670.336333
+  type: 'test'
+  ...
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+ok 11 - Explorer session uses scoped tools even for Pi built-in names
+  ---
+  duration_ms: 30.083083
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9916.500166

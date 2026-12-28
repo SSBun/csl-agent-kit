@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-knowledge-properties",
   "title": "知识详情展示关键属性",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "按记录结构呈现详情"
+      "description": "按记录结构呈现详情",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对项目和用户级条目及终端渲染"
+      "description": "核对项目和用户级条目及终端渲染",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-18T03:54:37.695Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "知识详情按需显示属性、时间版本、来源摘录。未跑项目测试或实机窗口操作。",
   "review": {
-    "grade": "R1",
     "reason": "仅本地两文件只读格式化，使用已有get范围和原生详情，无权限及存储变化，影响可回退，91条及模拟界面可直接验证。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/memory-permission.ts",
@@ -92,5 +97,13 @@
     "evidence": "来源标题调整后复核滚动、返回、类型及差异检查通过。",
     "at": "2026-12-18T03:57:17.016Z"
   },
-  "completedAt": "2026-12-18T03:57:17.175Z"
+  "completedAt": "2026-12-18T03:57:17.175Z",
+  "notes": [
+    {
+      "at": "2026-12-18T03:57:17.016Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

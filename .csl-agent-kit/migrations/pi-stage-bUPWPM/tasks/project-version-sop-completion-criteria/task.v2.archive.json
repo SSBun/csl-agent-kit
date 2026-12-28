@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "project-version-sop-completion-criteria",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Project Version SOP Completion Criteria",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update `/Users/caishilin/.ssbun-skills/sops/project-version-update.md` to separate execution checks from completion criteria."
+    },
+    {
+      "id": "s2",
+      "description": "Remove the `Lessons` section and merge its intent into the SOP body."
+    },
+    {
+      "id": "s3",
+      "description": "Align frontmatter with lightweight SOP metadata."
+    },
+    {
+      "id": "s4",
+      "description": "Validate YAML, section structure, and SOP summary loading."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/project-version-sop-completion-criteria.md",
+    "sha256": "1947d57040119b5d7ac26e998dfbee4f52d629e4102e532ed30578b9d320977e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update `/Users/caishilin/.ssbun-skills/sops/project-version-update.md` to separate execution checks from completion criteria.\n- [x] Remove the `Lessons` section and merge its intent into the SOP body.\n- [x] Align frontmatter with lightweight SOP metadata.\n- [x] Validate YAML, section structure, and SOP summary loading.\n- [x] Audit the SOP change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

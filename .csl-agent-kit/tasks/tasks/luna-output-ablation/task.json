@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "luna-output-ablation",
   "title": "Luna 五组审查方法与输出消融",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "构造与验证五组及真值"
+      "description": "构造与验证五组及真值",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "collect",
-      "description": "采集配对数据"
+      "description": "采集配对数据",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "audit",
-      "description": "核对记录与分析"
+      "description": "核对记录与分析",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:22:29.144Z",
@@ -108,9 +117,8 @@
   ],
   "summary": "JSON 未观察到召回下降，D 组误报增加。只测两项目，不推断普遍优劣。",
   "review": {
-    "grade": "R2",
     "reason": "多组方法与交付判分需独立核对",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/bench.mjs",
@@ -212,6 +220,12 @@
       "kind": "review",
       "text": "独立复核无阻塞项。已核对矛盾报告、未完成与交付差异，以及五组配对统计。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T08:36:41.599Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "isolated-dispatch-runner",
   "title": "隔离运行 Pi 调度评测",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "实现执行和恢复"
+      "description": "实现执行和恢复",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核查离线准备和输出"
+      "description": "核查离线准备和输出",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T04:30:12.251Z",
@@ -86,9 +92,8 @@
   ],
   "summary": "新增单项采集和离线检查。只有显式 --live 发送题目；未在线验证。",
   "review": {
-    "grade": "R2",
     "reason": "隔离与额度控制",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/subagent/dispatch-gate.ts",
@@ -188,6 +193,12 @@
       "kind": "review",
       "text": "两次审查要求补主机证据。已核实 Pi 1.10.0 的 RPC 和嵌套读取权限钩子，最终独立审查无阻塞。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T04:45:40.440Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

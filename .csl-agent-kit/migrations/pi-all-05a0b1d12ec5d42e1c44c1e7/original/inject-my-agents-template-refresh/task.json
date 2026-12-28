@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "inject-my-agents-template-refresh",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Inject My Agents Template Refresh",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Read `/Users/caishilin/.codex/AGENTS.md` as the source template."
+    },
+    {
+      "id": "s2",
+      "description": "Replace `skills/inject-may-agents/references/AGENTS.template.md` with that source content."
+    },
+    {
+      "id": "s3",
+      "description": "Verify the copied template matches the source exactly."
+    },
+    {
+      "id": "s4",
+      "description": "Validate the updated skill and run a light local quality gate audit."
+    },
+    {
+      "id": "s5",
+      "description": "Record results and unresolved risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inject-my-agents-template-refresh.md",
+    "sha256": "d4939d84fae870bf47fa136ec598773aedac53ab774b1a68b80a62c451b64153",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Read `/Users/caishilin/.codex/AGENTS.md` as the source template.\n- [x] Replace `skills/inject-may-agents/references/AGENTS.template.md` with that source content.\n- [x] Verify the copied template matches the source exactly.\n- [x] Validate the updated skill and run a light local quality gate audit.\n- [x] Record results and unresolved risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

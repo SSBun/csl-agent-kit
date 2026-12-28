@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "trim-readme-badge-groups",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d8004840c4f0cfe97becd84ec3fb7d701935b9ffbee25ce88fdee374b9d3caad",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

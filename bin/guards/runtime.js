@@ -18,10 +18,9 @@ function privateDir(dir) {
   fs.chmodSync(dir, 0o700);
   return dir;
 }
-function location(targetId, guardId) {
-  if (!ID.test(targetId) || guardId !== undefined && !ID.test(guardId)) fail("INVALID_ID", "Invalid Guard or target identity");
-  const base = path.join(root(), "targets", targetId);
-  return guardId ? path.join(base, "guards", guardId) : base;
+function location(targetId) {
+  if (!ID.test(targetId)) fail('INVALID_ID', 'Invalid session');
+  return privateDir(path.join(privateDir(path.join(privateDir(root()), 'sessions')), targetId));
 }
 function read(file) {
   try {
@@ -64,7 +63,7 @@ function acquire(file, owner) {
       if (error.code !== "EEXIST") throw error;
       const existing = read(file);
       if (alive(existing) !== false) fail("LOCKED", "This target or Guard already has a live or unverifiable owner");
-      // Keep the first fence at the legacy path. If a reaper died, claim its
+      // If a recovery owner died, claim its
       // generation without unlinking a concurrent winner's fence.
       let fence = `${file}.reaper`;
       for (;;) {
@@ -88,10 +87,4 @@ function acquire(file, owner) {
   } finally { if (fs.existsSync(candidate)) fs.unlinkSync(candidate); }
   return () => { if (fs.existsSync(file) && JSON.stringify(read(file)) === bytes.trim()) fs.unlinkSync(file); };
 }
-function list(targetId) {
-  const dir = path.join(location(targetId), "guards");
-  try { return fs.readdirSync(dir).filter(name => ID.test(name)).map(name => read(path.join(dir, name, "config.json"))).filter(Boolean); }
-  catch (error) { if (error.code === "ENOENT") return []; throw error; }
-}
-
-module.exports = { fail, hash, id, location, read, write, processIdentity, acquire, list };
+module.exports = { fail, hash, id, location, read, write, processIdentity, acquire, privateDir };

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "artifact-reading-study",
   "title": "任务产物阅读检索与长期管理现状",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "核实入口及样本"
+      "description": "核实入口及样本",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "advise",
-      "description": "按阅读和检索场景提出建议"
+      "description": "按阅读和检索场景提出建议",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T06:17:34.021Z",
@@ -49,9 +55,8 @@
   "deliverables": [],
   "summary": "只读分析现有产物，建议按任务和主题提供索引。",
   "review": {
-    "grade": "R0",
     "reason": "仅聊天答复，无交付文件改动",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "d3d41086b42c09b110d338020782c212845103d3e9cd291e6a7539d127d7917a",
@@ -62,5 +67,13 @@
     "evidence": "核对入口代码、hard-review 实际记录和Git跟踪状态。未操作TUI。",
     "at": "2026-12-17T06:18:17.388Z"
   },
-  "completedAt": "2026-12-17T06:18:17.798Z"
+  "completedAt": "2026-12-17T06:18:17.798Z",
+  "notes": [
+    {
+      "at": "2026-12-17T06:18:17.388Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

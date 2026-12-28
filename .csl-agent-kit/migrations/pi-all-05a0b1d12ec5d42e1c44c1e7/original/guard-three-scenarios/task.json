@@ -1,0 +1,95 @@
+{
+  "schema": "task/v2",
+  "id": "guard-three-scenarios",
+  "title": "设计统一 Guard 的目标与循环验收机制",
+  "version": 23,
+  "updatedAt": "2026-12-26T09:14:25.896Z",
+  "status": "blocked",
+  "createdAt": "2026-12-26T09:09:47.480Z",
+  "scope": "架构分析与离线推演，不修改运行时",
+  "intent": "plan",
+  "required": true,
+  "targets": [
+    {
+      "id": "design",
+      "description": "覆盖同步开发、天气通知和限量发布，明确验收、恢复、停止与验证方案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "model",
+      "description": "比较模型并推演故障边界"
+    },
+    {
+      "id": "report",
+      "description": "形成可评审设计"
+    }
+  ],
+  "startedAt": "2026-12-26T09:09:47.557Z",
+  "states": {
+    "model": {
+      "status": "completed",
+      "startedAt": "2026-12-26T09:12:55.265Z",
+      "result": "重新核算上限11与10，固定启动1100分钟与延迟1280分钟",
+      "finishedAt": "2026-12-26T09:12:55.401Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-26T09:12:55.513Z",
+      "result": "核对阶段验收、两类循环与离线假设",
+      "finishedAt": "2026-12-26T09:12:55.625Z"
+    }
+  },
+  "results": {
+    "design": "复核阶段反例、过期窗口及第十次写入。离线推演实际11与10上限差异，未接入平台。"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-26T09:12:37.840Z",
+      "kind": "reset",
+      "text": "审查记录事件漂移，重验设计",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-26T09:14:25.896Z",
+      "kind": "block",
+      "text": "两次独立审查因运行时改写任务元数据导致证据漂移。待评审能稳定核对文档后重新评估。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "820fbab7-76e6-48cf-9ee6-266fe48d7bdd",
+      "snapshot": "snapshot:guard-three-scenarios:5f3209f7f3dc52f0df4bd18846c6f447264ee67345ce05f38afc260d528502a0",
+      "outcome": "no blocking findings",
+      "archiveHash": "c48d74139a612dd17ad56378b8ef26d4f27906aa4290c0ac87377e487485d871"
+    },
+    {
+      "runId": "01db35f7-d7b6-4310-a474-d3d21d4abc31",
+      "snapshot": "snapshot:guard-three-scenarios:0ea74b553077353dbc71f063050701823c539af86834f3bf0f49e0581600cd80",
+      "outcome": "no blocking findings",
+      "archiveHash": "1bc75581a6a1dbe0c3b0783ea828d26e7cdb5d417500a760f3d274c4976e5938"
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "plan",
+      "kind": "report",
+      "targetIds": [
+        "design"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-three-scenarios/artifacts/design.md",
+      "change": "created"
+    }
+  ],
+  "summary": "统一控制器，两类工作，限量独立配置。离线推演仅验证简化模型。",
+  "reason": "两次独立审查因运行时改写任务元数据导致证据漂移。待评审能稳定核对文档后重新评估。"
+}

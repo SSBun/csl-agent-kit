@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-safety-confirmation-output",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简安全确认的阻断说明",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Safety Confirmation 可阻断执行并请求确认，无需附带内部阻断原因或规则来源，同时保留用户判断动作、对象和后果所需的信息"
+    }
+  ],
+  "scope": "只调整安全确认的展示提示，不取消安全门禁、必要权限或输入，不修改运行时代码。更高优先级明确披露要求仍适用。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-safety-confirmation-output.md",
+    "sha256": "33d7acf6c7e8504bef6f622d0b4ed8cdb10c561e121a8fb8f98cf932176ac73f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 14:51)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 三处展示文案已一致：S1 规则仅在内部记录；安全确认保留动作、对象、后果和一句确认问题，无需附带阻断原因或来源。等待、权限、SOLO 和委派限制保留。格式检查及消费者质量检查无错误。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终协议快照已固定，三处措辞一致，相关维护技能及注入合同无需同步修改；真实模型遵循效果未验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

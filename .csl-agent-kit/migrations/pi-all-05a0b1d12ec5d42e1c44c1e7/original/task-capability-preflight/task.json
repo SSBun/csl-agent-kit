@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "task-capability-preflight",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提前核对 Task 验证与审查能力",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "明显依赖独立审查、特定检查或宿主操作的任务在准备阶段核对能力与授权。"
+    },
+    {
+      "id": "t2",
+      "description": "预检不授予权限或预判最终风险，不降低实际审查与验证要求，并提供明确恢复条件。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-capability-preflight.md",
+    "sha256": "4a37ac0dfc818b088e6c5dfb8fb317be38a53dd663923c56d6e51b6cc4fab4e0",
+    "kind": "task",
+    "parent": "optimize-task-workflow",
+    "status": "completed",
+    "original": "Completed (2026-10-22 20:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 将必要能力与授权核对提前到对齐后的准备阶段。\n2. 单任务、计划和队列共享同一预检说明，明确缺项恢复和规划边界。\n3. 对照现有授权、判级及审查门槛检查语义并验证修改包。",
+    "result": "- T1: 对齐后的准备阶段新增必要runtime、验证授权、fresh/read-only宿主能力和证据保存条件检查；Task-plan/Queue引用同一入口。直接语义对照及引用/边界断言通过，文档回归22/22。\n- T2: 明确保留已有授权与例外范围、不占位review、不提前判级、不降低要求；缺项记录Plan/Block和恢复条件，只允许当前child独立工作，未来执行前提不阻断完整计划。三个Skill质量0失败，接受10132/1916/2485tokens长度warning；辅助只读核对无具体问题。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前snapshot与diff check匹配，准备/授权/规划/队列边界对照满足T1/T2；没有把文档断言当实际Agent行为回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

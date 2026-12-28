@@ -1,0 +1,78 @@
+{
+  "schema": "task/v3",
+  "id": "public-promotion-audit",
+  "title": "公开推广内容缺口调研",
+  "version": 11,
+  "updatedAt": "2026-12-25T08:53:33.479Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T08:50:46.479Z",
+  "scope": "只读盘点、对标与建议",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "给出有出处的宣发缺口和优先级"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "audit",
+      "description": "核对项目与公开素材",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "compare",
+      "description": "对照同类项目并排序",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-25T08:53:13.210Z",
+  "states": {
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:53:31.735Z",
+      "result": "公开 main 5d353ee9、本地 84a706ef、npm 5.0.0 实包与 Pi 页面已核对。十语版安装披露不一致，OG 为默认图。",
+      "finishedAt": "2026-12-25T08:53:31.940Z"
+    },
+    "compare": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:53:32.143Z",
+      "result": "核查 Superpowers 工作流、OpenCode 实图、Aider 教程和用户引用。优先修复安装一致性，再补实录与案例。",
+      "finishedAt": "2026-12-25T08:53:32.346Z"
+    }
+  },
+  "results": {
+    "t1": "npm 5.0.0 仅五个 Pi 扩展，缺少当前 Guard、Memory、Subagent 入口。公开 README 有模拟图，本地已撤下。九种译本未列记忆开关。对照三个官方 README 后按可复现、可理解、可转发排序。未进行运行验证。"
+  },
+  "childVersions": {},
+  "summary": "建议先统一版本、隐私说明、公开资料，随后以真实任务证据演示配合十语首页、分享图、Release 和社区渠道。仅调研。",
+  "required": false,
+  "review": {
+    "reason": "仅对公开宣发资料提出可逆的内容排序建议，范围限维护者参考，无产品或发布变更，版本与页面差异由实包及原文直接确认，未确认事项明确排除。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "1f87334ad4316cfe60d9574a77ace7f91b4f05c22f2060f876bf77f2d5411c58",
+    "snapshot": "snapshot:public-promotion-audit:1f87334ad4316cfe60d9574a77ace7f91b4f05c22f2060f876bf77f2d5411c58"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核 npm 包清单、公开 main 差异、十语相对路径及三份上游 README。仅静态核查。",
+    "at": "2026-12-25T08:53:33.259Z"
+  },
+  "completedAt": "2026-12-25T08:53:33.479Z",
+  "notes": [
+    {
+      "at": "2026-12-25T08:53:33.259Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+--- a/bin/guards/client.js
++++ b/bin/guards/client.js
+@@ -15,27 +15,39 @@
+   return chinese ? { 暂停: "pause", 恢复: "resume", 停止: "stop", 重启: "restart" }[chinese[1]] : null;
+ }
+ 
+-async function main(targetId = process.argv[2], guardId = process.argv[3]) {
++async function main(targetId = process.argv[2], guardId = process.argv[3], options = {}) {
+   const configFile = path.join(r.location(targetId, guardId), "config.json");
+   let config = r.read(configFile);
+   if (!config) r.fail("NOT_FOUND", "Guard definition does not exist");
+   let peer, ownerPeer, ownerAuth, cursor = 0, reconnectTimer, ping, closed = false;
+   let writable = false, controller = false, controlToken, connecting = false, ended = false, stream = 0, ownerStream = 0, lastPhase;
+-  const input = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: !!process.stdin.isTTY });
+-  const print = text => { process.stdout.write(r.clean(text, 12000)); };
++  const block = Object.hasOwn(options, "block") ? options.block : process.env.REX_BLOCK || null;
++  const input = options.input === false ? null : readline.createInterface({ input: process.stdin, output: process.stdout, terminal: !!process.stdin.isTTY });
++  const print = text => { const value = r.clean(text, 12000); if (options.print) options.print(value); else process.stdout.write(value); };
++  const changed = () => options.onState?.({ writable, controller, phase: lastPhase || "connecting" });
+   const detach = () => {
+     if (closed) return;
+     closed = true; stream++; ownerStream++;
+     clearTimeout(reconnectTimer); clearInterval(ping);
+-    peer?.close(); ownerPeer?.close(); input.close();
++    peer?.close(); ownerPeer?.close(); input?.close();
++    options.signal?.removeEventListener("abort", detach);
++    options.onClose?.();
+   };
+   const show = snapshot => {
+     lastPhase = snapshot.phase;
+-    print(`\nGuard ${snapshot.name} · ${snapshot.role}\n目标：${snapshot.targetSessionId}\n状态：${snapshot.phase}；下次唤醒：${snapshot.nextWakeAt ? new Date(snapshot.nextWakeAt).toLocaleString() : "无"}\n${snapshot.lastAction || ""}\n`);
++    options.onSnapshot?.(snapshot); changed();
++    if (!options.onSnapshot) print(`\nGuard ${snapshot.name} · ${snapshot.role}\n目标：${snapshot.targetSessionId}\n状态：${snapshot.phase}；下次唤醒：${snapshot.nextWakeAt ? new Date(snapshot.nextWakeAt).toLocaleString() : "无"}\n${snapshot.lastAction || ""}\n`);
++    if (options.history) for (const item of snapshot.history || []) {
++      const label = { user: "你", assistant: "Guard", toolResult: "工具结果" }[item.role] || item.role;
++      const text = item.role === "user" ? item.text.replace(/^\[Guard 用户直接输入 \| input=[a-f0-9]{20}\]\n/, "") : item.text;
++      print(`\n${label}: ${text}\n`);
++    }
+     if (snapshot.error) print(`错误：${snapshot.error}\n`);
+   };
+   const help = () => {
+-    print(`\n${writable ? "可输入消息" : "当前不可输入模型消息"}；${controller ? "控制：暂停 / 恢复 / 停止 / 重启" : "生命周期控制不可用或只读"}；/schedule JSON /configure JSON /guard back /detach\n`);
++    changed();
++    const controls = !controller ? "生命周期控制不可用或只读" : options.input === false ? "控制：暂停 / 停止；恢复或重启请返回主会话" : "控制：暂停 / 恢复 / 停止 / 重启";
++    print(`\n${writable ? "可输入消息" : "当前不可输入模型消息"}；${controls}；/schedule JSON /configure JSON /guard back /detach\n`);
+   };
+   const reconnect = () => {
+     clearTimeout(reconnectTimer);
+@@ -44,7 +56,7 @@
+   const event = message => {
+     if (closed) return;
+     if (message.type === "disconnected") {
+-      writable = false; clearInterval(ping);
++      writable = false; clearInterval(ping); changed();
+       print(ended ? "\nGuard 已停止；此窗口保留控制入口，可输入“重启”或“恢复”。\n" : "\n查看连接断开；将重连同一实例，不自动重启或重发输入。\n");
+       if (!ended) reconnect();
+       return;
+@@ -65,10 +77,16 @@
+     else if (message.kind === "state") {
+       lastPhase = message.value.phase;
+       if (message.value.phase === "stopped") ended = true;
++      changed();
+       print(`\n状态：${message.value.phase}\n`);
++      if (options.history && !["thinking", "tool_running"].includes(lastPhase)) {
++        const version = stream;
++        void peer.request("inspect").then(snapshot => { if (!closed && version === stream && snapshot.seq >= cursor) { show(snapshot); cursor = snapshot.seq; } }, () => {});
++      }
+     }
+   };
+   async function registerController(controlToken) {
++    if (closed) r.fail("DETACHED", "Guard viewer was closed");
+     if (!ownerPeer) {
+       const owner = r.read(path.join(r.location(targetId), "owner.json"));
+       if (!owner) r.fail("OWNER_GONE", "Main-session lifecycle controller is unavailable");
+@@ -81,7 +99,7 @@
+         print("\n主会话控制连接已断开，当前不能执行生命周期操作。\n");
+       });
+     }
+-    const response = await ownerPeer.request("viewer_attach", { guardToken: config.token, controlToken, block: process.env.REX_BLOCK || null });
++    const response = await ownerPeer.request("viewer_attach", { guardToken: config.token, controlToken, block });
+     controller = response.writable;
+   }
+   async function attach() {
+@@ -103,13 +121,15 @@
+       const version = ++stream;
+       peer?.close();
+       peer = r.connect(r.credentials(config), message => { if (version === stream) event(message); });
+-      const response = await peer.request("attach", { after: cursor, block: process.env.REX_BLOCK || null });
++      const response = await peer.request("attach", { after: cursor, block });
++      if (closed || version !== stream) return false;
+       writable = response.writable; controlToken = response.controlToken; ended = response.snapshot.phase === "stopped"; show(response.snapshot);
+       if (writable) {
+         try { await registerController(response.controlToken); }
+         catch (error) { controller = false; print(`\n生命周期控制未连接：${error.message}。请确认主会话扩展与 Guard 均已加载更新。\n`); }
+       } else controller = false;
+-      if (response.gap) {
++      if (options.history) cursor = response.snapshot.seq;
++      else if (response.gap) {
+         print("\n输出游标已过期，显示当前会话公开摘要。\n");
+         for (const item of response.snapshot.history || []) print(`\n${item.role}: ${item.text}\n`);
+         cursor = response.snapshot.seq;
+@@ -155,12 +175,12 @@
+     }
+   }
+   let inputQueue = Promise.resolve();
+-  input.on("line", line => {
+-    inputQueue = inputQueue.then(async () => {
++  const submit = line => {
++    const operation = inputQueue.then(async () => {
+       const text = line.trim();
+       if (!text || closed) return;
+       if (text === "/detach" || text === "/guard detach") { detach(); return; }
+-      if (text === "/guard back" || text === "/back") { await navigation.back(config.targetBlock); return; }
++      if (text === "/guard back" || text === "/back") { if (options.input === false) detach(); else await navigation.back(config.targetBlock); return; }
+       const action = lifecycleAction(text);
+       if (action) { await control(action); return; }
+       if (!writable) r.fail("READ_ONLY", "Current client cannot chat; use restart or resume if lifecycle control is available");
+@@ -170,11 +190,17 @@
+       }
+       await peer.request("chat", { text });
+       print("\n消息已接收，将由 Guard 按顺序处理。\n");
+-    }).catch(error => print(`\n${error.code ? `${error.code}: ` : ""}${error.message}；请求结果未知时不要重复提交。\n`));
+-  });
+-  input.on("close", detach);
+-  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, detach);
++    });
++    inputQueue = operation.catch(error => print(`\n${error.code ? `${error.code}: ` : ""}${error.message}；请求结果未知时不要重复提交。\n`));
++    return operation;
++  };
++  input?.on("line", line => { void submit(line).catch(() => {}); });
++  input?.on("close", detach);
++  if (options.input !== false) for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, detach);
++  options.signal?.addEventListener("abort", detach, { once: true });
++  if (options.signal?.aborted) detach();
+   await attach();
++  return { submit, close: detach };
+ }
+ if (require.main === module) main().catch(error => { console.error(r.clean(error.message)); process.exitCode = 1; });
+ module.exports = { main };
+--- a/pi/extensions/csl-guard.ts
++++ b/pi/extensions/csl-guard.ts
+@@ -3,10 +3,11 @@
+ import { getAgentDir, getPackageDir, VERSION, type ExtensionAPI, type ExtensionContext, type Theme } from "@earendil-works/pi-coding-agent";
+ import { truncateToWidth } from "@earendil-works/pi-tui";
+ import { bindGuardStatus } from "../lib/guard-status.ts";
++import { showGuardChat } from "../lib/guard-chat.ts";
+ import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
+ 
+ const require = createRequire(import.meta.url);
+-for (const name of ["bridge", "deployment", "navigation", "schedule", "runtime"]) {
++for (const name of ["bridge", "deployment", "navigation", "schedule", "runtime", "client"]) {
+ 	const file = require.resolve(`../../bin/guards/${name}.js`);
+ 	delete require.cache[file];
+ }
+@@ -58,6 +59,8 @@
+ 	let panelReady = false;
+ 	let statusLabel = "🛡 Guard · idle";
+ 	let entryOpening: Promise<unknown> | undefined;
++	let chatOpening: Promise<void> | undefined;
++	let chatAbort: AbortController | undefined;
+ 	const notify = (error: unknown) => context?.ui.notify(runtime.clean(error instanceof Error ? error.message : error), "error");
+ 	const paint = (rows: GuardSummary[]) => {
+ 		if (!context?.hasUI) return;
+@@ -101,6 +104,28 @@
+ 		entryOpening = operation().finally(() => { entryOpening = undefined; });
+ 		return entryOpening;
+ 	};
++	const openChat = (ctx: ExtensionContext, guardId?: string): Promise<void> => {
++		if (ctx.mode !== "tui") return Promise.reject(new Error("/guard chat 需要 Pi 交互界面。"));
++		if (chatOpening) return chatOpening;
++		const abort = new AbortController();
++		chatAbort = abort;
++		const operation = async () => {
++			const current = getBridge(ctx);
++			const rows: GuardSummary[] = current.summaries();
++			if (guardId) current.guard(guardId);
++			else if (rows.length === 1) guardId = rows[0].guardId;
++			else if (rows.length > 1) {
++				const labels = rows.map(row => `${row.name} · ${row.phase} · ${row.guardId}`);
++				const selected = await ctx.ui.select("选择 Guard 聊天", labels, { signal: abort.signal });
++				if (!selected) return;
++				guardId = rows[labels.indexOf(selected)].guardId;
++			}
++			if (guardId) await current.start();
++			if (!abort.signal.aborted) await showGuardChat(ctx, current.targetId, guardId, abort.signal);
++		};
++		chatOpening = operation().finally(() => { if (chatAbort === abort) chatAbort = undefined; chatOpening = undefined; });
++		return chatOpening;
++	};
+ 	const wizard = async (ctx: ExtensionContext) => {
+ 		if (!ctx.hasUI) throw new Error("非交互模式请使用 /guard create <JSON>。");
+ 		const name = await ctx.ui.input("Guard 名称"); if (!name?.trim()) return;
+@@ -143,12 +168,17 @@
+ 	};
+ 
+ 	pi.registerCommand("guard", {
+-		description: "创建、查看和管理独立 Session Guard；/guard create [JSON] 或 /guard <操作> <ID>",
++		description: "管理 Session Guard；/guard chat [ID] 在当前 Pi 中打开聊天浮窗，/guard open <ID> 打开 Rex 窗口",
+ 		handler: async (args, ctx) => {
+ 			try {
+ 				const text = args.trim();
+ 				if (!text) { await openEntry(ctx); return; }
+ 				if (text === "manage") { await choose(ctx); return; }
++				if (/^chat(?:\s|$)/.test(text)) {
++					const parts = text.split(/\s+/);
++					if (parts.length > 2) throw new Error("用法：/guard chat [完整ID]");
++					await openChat(ctx, parts[1]); return;
++				}
+ 				const [action, rest = ""] = [text.split(/\s/, 1)[0], text.slice(text.split(/\s/, 1)[0].length).trim()];
+ 				const guardId = action === "create" ? undefined : rest.split(/\s/, 1)[0];
+ 				const json = action === "create" ? rest : rest.slice((guardId || "").length).trim();
+@@ -206,6 +236,7 @@
+ 	});
+ 	pi.on("session_tree", async (_event, ctx) => { context = ctx; if (bridge?.closeServer) await bridge.event("tree"); });
+ 	pi.on("session_shutdown", async event => {
++		chatAbort?.abort();
+ 		unsubscribe();
+ 		try { await bridge?.shutdown(event.reason); } finally {
+ 			pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: undefined });
+--- /dev/null
++++ b/pi/lib/guard-chat.ts
+@@ -0,0 +1,158 @@
++import { createRequire } from "node:module";
++import { getMarkdownTheme, getSelectListTheme, type ExtensionContext, type KeybindingsManager, type Theme } from "@earendil-works/pi-coding-agent";
++import { CURSOR_MARKER, Editor, Markdown, ScrollView, matchesKey, truncateToWidth, visibleWidth, type TUI, type TuiMouseEvent } from "@earendil-works/pi-tui";
++
++const require = createRequire(import.meta.url);
++type ViewerState = { phase: string; writable: boolean; controller: boolean };
++type Viewer = { submit(text: string): Promise<unknown>; close(): void };
++type Snapshot = { name: string; phase: string; inputReceipts?: { state: string }[] };
++
++export class GuardChat {
++	readonly capturesViewportInput = true;
++	private clean: (text: unknown, max?: number) => string = require("../../bin/guards/runtime.js").clean;
++	private editor: Editor;
++	private markdown = new Markdown("", 0, 0, getMarkdownTheme());
++	private scroll = new ScrollView(this.markdown, { follow: "end", overscroll: "contain" });
++	private viewer?: Viewer;
++	private connection = new AbortController();
++	private state: ViewerState = { phase: "connecting", writable: false, controller: false };
++	private text = "";
++	private name = "Guard";
++	private disposed = false;
++	private finished = false;
++	private submitting = false;
++	private width = 0;
++	private editorTop = 0;
++	private editorOffset = 0;
++	private editorHeight = 0;
++
++	constructor(private tui: TUI, private theme: Theme, private keys: KeybindingsManager, private done: () => void,
++		private signal: AbortSignal, targetId: string, guardId?: string) {
++		this.editor = new Editor(tui, { borderColor: line => theme.fg("borderMuted", line), selectList: getSelectListTheme() }, { paddingX: 0 });
++		this.editor.onChange = () => this.tui.requestRender();
++		this.editor.disableSubmit = true;
++		this.editor.onSubmit = text => this.submit(text);
++		this.signal.addEventListener("abort", this.close, { once: true });
++		if (signal.aborted) { this.close(); return; }
++		if (!guardId) {
++			this.state.phase = "idle";
++			this.append("尚未部署 Guard。\n\n关闭浮窗后可用 /guard create 配置并显式创建。打开聊天不会启动监督。");
++			return;
++		}
++		const { main } = require("../../bin/guards/client.js");
++		void main(targetId, guardId, {
++			input: false, block: null, history: true, signal: this.connection.signal,
++			print: (text: string) => this.append(text),
++			onSnapshot: (snapshot: Snapshot) => {
++				if (this.disposed) return;
++				this.name = this.clean(snapshot.name, 100);
++				this.text = "";
++				this.markdown.setText("");
++				if (snapshot.inputReceipts?.some(input => input.state === "unknown")) this.append("有输入结果未确认，请先检查历史，勿直接重复提交。\n");
++			},
++			onState: (state: ViewerState) => { if (!this.disposed) { this.state = state; this.tui.requestRender(); } },
++			onClose: this.close,
++		}).then((viewer: Viewer) => {
++			if (this.disposed) viewer.close();
++			else { this.viewer = viewer; this.editor.disableSubmit = false; this.tui.requestRender(); }
++		}).catch((error: Error) => { this.state.phase = "error"; this.append(`\n无法连接 Guard：${error.message}\n`); });
++	}
++
++	get focused(): boolean { return this.editor.focused; }
++	set focused(value: boolean) { this.editor.focused = value; }
++
++	private append(text: string): void {
++		if (this.disposed) return;
++		this.text += this.clean(text, 48000);
++		if (this.text.length > 48000) this.text = "较早显示内容已截取；重新打开可载入最近公开历史。\n" + this.text.slice(-40000);
++		this.markdown.setText(this.text);
++		this.tui.requestRender();
++	}
++
++	private submit(text: string): void {
++		if (!text.trim()) return;
++		if (!this.viewer) { this.append("\n当前没有可用的 Guard 连接。\n"); return; }
++		this.editor.disableSubmit = true;
++		this.submitting = true;
++		this.append(`\n\n你（待确认）：${text}\n`);
++		void this.viewer.submit(text).then(() => {
++			if (!this.disposed) this.editor.addToHistory(text);
++		}).catch(() => {
++			if (!this.disposed && !this.editor.getExpandedText()) this.editor.setText(text);
++		}).finally(() => {
++			this.editor.disableSubmit = false;
++			this.submitting = false;
++			if (!this.disposed) this.tui.requestRender();
++		});
++	}
++
++	close = (): void => {
++		if (this.finished) return;
++		this.finished = true;
++		this.dispose();
++		this.done();
++	};
++
++	dispose(): void {
++		if (this.disposed) return;
++		this.disposed = true;
++		this.signal.removeEventListener("abort", this.close);
++		this.connection.abort();
++		this.viewer?.close();
++	}
++
++	handleInput(data: string): void {
++		if (this.keys.matches(data, "tui.select.cancel") || matchesKey(data, "ctrl+c")) { this.close(); return; }
++		if (this.submitting && this.keys.matches(data, "tui.input.submit")) { this.append("\n上一次请求仍在确认，当前草稿尚未发送。\n"); return; }
++		if (matchesKey(data, "pageUp")) this.scroll.scrollBy(-Math.max(1, this.scroll.viewportHeight - 1));
++		else if (matchesKey(data, "pageDown")) this.scroll.scrollBy(Math.max(1, this.scroll.viewportHeight - 1));
++		else this.editor.handleInput(data);
++		this.tui.requestRender();
++	}
++
++	handleMouse(event: TuiMouseEvent) {
++		if (event.type === "wheel") { this.scroll.scrollBy(event.wheelDelta || 0); this.tui.requestRender(); return { handled: true }; }
++		if (event.type === "click" && event.button === "left" && event.y === 0 && event.x >= this.width - 3) this.close();
++		else if (event.y >= this.editorTop && event.y < this.editorTop + this.editorHeight) {
++			return this.editor.handleMouse({ ...event, x: event.x - 2, y: event.y - this.editorTop + this.editorOffset }) || { handled: true };
++		}
++		return { handled: true };
++	}
++
++	render(width: number): string[] {
++		this.width = width;
++		const height = Math.max(1, Math.min(this.tui.terminal.rows - 2, Math.floor(this.tui.terminal.rows * 0.8)));
++		if (width < 20 || height < 10) return [truncateToWidth("Guard · 窗口过小，请增大终端；Esc 关闭", Math.max(0, width), "")];
++		const inner = width - 2;
++		const contentWidth = inner - 2;
++		const border = (text: string) => this.theme.fg("accent", text);
++		const row = (text: string) => {
++			const value = truncateToWidth(` ${text}`, inner, "");
++			return border("│") + value + " ".repeat(Math.max(0, inner - visibleWidth(value))) + border("│");
++		};
++		const input = this.editor.render(contentWidth);
++		this.editorHeight = Math.min(input.length, Math.max(3, Math.min(8, height - 7)));
++		const cursor = input.findIndex(line => line.includes(CURSOR_MARKER));
++		this.editorOffset = Math.max(0, Math.min(input.length - this.editorHeight, cursor - this.editorHeight + 1));
++		const bodyHeight = height - this.editorHeight - 5;
++		const body = this.scroll.render(contentWidth);
++		this.scroll.updateLayout(body.length, bodyHeight, () => this.tui.requestRender());
++		const visible = body.slice(this.scroll.scrollTop, this.scroll.scrollTop + bodyHeight);
++		while (visible.length < bodyHeight) visible.push("");
++		this.editorTop = 3 + bodyHeight;
++		const name = this.name.replace(/[\r\n]/g, " ");
++		const mode = this.state.phase === "idle" ? "未部署" : this.state.phase === "error" ? "连接失败" : !this.viewer ? "连接中" : this.submitting ? "请求处理中" : this.state.writable ? "可对话" : this.state.controller ? "可控制 · 模型输入未连接" : "只读 / 未连接";
++		return [border(`╭${"─".repeat(width - 4)}×─╮`), row(this.theme.bold(`🛡 ${name}`)),
++			row(this.theme.fg("muted", `${this.clean(this.state.phase, 100)} · ${mode}`)), ...visible.map(row),
++			...input.slice(this.editorOffset, this.editorOffset + this.editorHeight).map(row),
++			row(this.theme.fg("dim", "Enter 发送 · Shift+Enter 换行 · PgUp/PgDn 历史 · Esc 返回")), border(`╰${"─".repeat(inner)}╯`)];
++	}
++
++	invalidate(): void { this.markdown.invalidate(); this.editor.invalidate(); }
++}
++
++export async function showGuardChat(ctx: ExtensionContext, targetId: string, guardId: string | undefined, signal: AbortSignal): Promise<void> {
++	await ctx.ui.custom<void>((tui, theme, keys, done) => new GuardChat(tui, theme, keys, () => done(), signal, targetId, guardId), {
++		overlay: true, overlayOptions: { anchor: "center", width: "90%", maxHeight: "85%", margin: 1 },
++	});
++}
+--- a/pi/GUARDS.md
++++ b/pi/GUARDS.md
+@@ -2,7 +2,7 @@
+ 
+ Session Guard 监督一个正在运行的 Pi 工作会话。每个 Guard 有独立的 daemon、持久 Agent 会话、角色、目标和计时器。它先检查目标状态与公开证据，再决定是否发送继续提示。提示带有 Guard 来源，沿用目标已有授权。
+ 
+-这是首版 macOS/Rex 实现。需要 Node.js 22.19 或更高版本、提供 `ModelRuntime` 和 `agent_settled` 的 Pi SDK，以及可运行的 `rex` CLI。daemon 使用当前 Pi 安装的 SDK，版本不匹配时拒绝连接；不会静默换模型。Bun 编译单文件宿主未验证。
++当前验证环境为 macOS。需要 Node.js 22.19 或更高版本，以及提供 `ModelRuntime` 和 `agent_settled` 的 Pi SDK。Pi 内聊天浮窗不需要 Rex；独立终端窗口的打开、复用和返回需要可运行的 `rex` CLI。daemon 使用当前 Pi 安装的 SDK，版本不匹配时拒绝连接；不会静默换模型。Bun 编译单文件宿主未验证。
+ 
+ ## 通过对话部署和管理
+ 
+@@ -25,6 +25,23 @@
+ 部署回执与业务完成分开核验：初始化中的 Guard 只报告已提交创建；尚未观察到运行时，不声称已经部署成功。当前 Guard 检查主会话的公开状态与证据，提示主 Agent 推进已有授权的工作；实际业务操作由主 Agent 执行。主会话退出后 Guard 停止，不能作为脱离主会话运行的通用作业执行器。
+ 
+ 自然语言入口需要宿主已提供 `guard_manage`。当前由完整 Pi 包中的扩展提供；单独安装 Skill、或在未提供该工具的其他宿主加载 Skill，不能启动 Guard。更新后需要宿主重新加载技能和扩展；Agent 不会因此自动为已有任务部署 Guard。
++
++## Pi 内聊天浮窗
++
++在当前 Pi 交互界面运行：
++
++```text
++/guard chat
++/guard chat <完整ID>
++```
++
++命令在原工作画面上打开独立浮窗，不新建终端，也不依赖 Rex。只有一个 Guard 时直接连接，多个时先选择，也可提供完整 ID。未部署时显示 idle 说明，不创建 Guard、不调用模型或启动监督；可关闭后用 `/guard create` 显式配置并创建。
++
++浮窗连接同一个 Guard 的实际会话，显示最近公开历史与流式回复。历史摘要最多 20 条，每条最多 1000 字符；窗口内的较早显示内容也有长度上限。输入只交给 Guard，不进入主 Agent 的对话上下文。Enter 发送，Shift+Enter 换行，PgUp/PgDn 查看历史；Esc、Ctrl+C、顶部关闭按钮或 `/guard back` 返回原工作画面。关闭只断开查看，已接收的对话继续处理，Guard 与计时器保留；重新打开可查看其结果。请求未确认或被拒绝时保留输入草稿，不自动重发。
++
++regular 与 fullscreen 均支持键盘操作，fullscreen 还支持窗口内鼠标操作。已有其他可写查看窗口时，浮窗为只读；关闭原查看窗口，再重新打开浮窗可取得输入权。打开已停止的 Guard 只显示状态和控制提示，不自动恢复它；恢复后可重新连接历史。
++
++Pi 将浮窗计为等待用户，自动监督遵守该等待状态。浮窗内可暂停或停止 Guard；恢复、重启请先 Esc 返回主会话，再运行 `/guard resume <ID>` 或 `/guard restart <ID>`。已有停止、等待及未知投递保护继续生效。现有 `/guard`、`/guard open` 和状态栏的 Rex 窗口入口保留。
+ 
+ ## 状态栏入口与会话内部署
+ 

@@ -1,0 +1,40 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "separate-sop-content-from-maintenance",
+  "files": [
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "sha256": "1f82323fda4cdd8c3e12d569f31ba3c8fe406171be41331c2c78388e2810dcda",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3cb9766ea49ba01ce0a82a7da750c00ca489323e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3cb9766ea49ba01ce0a82a7da750c00ca489323e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-sops/references/sop-maintenance.md",
+      "sha256": "72bb811e3d3c96e8afaae49909e3dace813914edf4a70ba5b94f53222376eb79",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e8147c7fc95ffc38f197e7253a01bd3dd421f26d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e8147c7fc95ffc38f197e7253a01bd3dd421f26d",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

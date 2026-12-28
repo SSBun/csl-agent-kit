@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-multipass",
   "title": "新项目多轮审查优化对照",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "design",
-      "description": "冻结设计与验证场景"
+      "description": "冻结设计与验证场景",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "run",
-      "description": "真实模型对照"
+      "description": "真实模型对照",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "复核结果并汇总"
+      "description": "复核结果并汇总",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T09:12:25.805Z",
@@ -148,9 +157,8 @@
   ],
   "summary": "四个新双缺陷项目，预读和按条复核有效，样本有限。",
   "review": {
-    "grade": "R2",
     "reason": "独立核对多轮和误报拆分",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/audit-labels.txt",
@@ -274,6 +282,12 @@
       "kind": "review",
       "text": "独立核对无阻塞项，抽查混合告警及漏报。人工标注与小样本限制已记录。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:26:14.070Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

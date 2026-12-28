@@ -1,0 +1,48 @@
+{
+  "taskId": "guard-concurrency-e2e-design",
+  "snapshot": "snapshot:guard-concurrency-e2e-design:a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247",
+  "files": [
+    "experiments/guard-runtime/concurrency-e2e.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "并发子代理、Loop 子任务失败及主链可复现",
+        "location": "[测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 9–34、46–52 行；guard-execution.ts 第 28–85、112–146 行；subagent-runtime.ts 第 1032–1082 行",
+        "observed": "设计要求真实加载扩展、预检并发容量、三个子代理到达事件屏障后再释放，并区分子代理失败、节点受阻和子 Task 取消。G01 给出 A 完成、B 失败、C 保持运行的顺序及恢复后的执行次数。代码中的 nodeHold 允许独立可执行分支继续；wait 的中断清理只减少等待者并移除监听器，不调用 cancel。未发现与所查代码相矛盾的主链断言。"
+      },
+      {
+        "requirement": "真实 Esc 中断与中断后的状态检查",
+        "location": "[测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 12、30–32、53–58 行；csl-guard.ts 第 279–286 行；guard-runtime.ts 第 179–204 行",
+        "observed": "设计将 SDK abort 与 PTY 输入 0x1b 分开，要求核实焦点、实际 abort 事件和 agent_settled.aborted，并明确禁止用 SIGINT 或模拟标志替代。扩展将 settled 的 aborted 值传入 Runtime；Runtime 对注册前和注册后的中断分别保存 planning_interrupted 与 outcome_unconfirmed。设计也覆盖面板焦点、空闲按键及迟到 settled。"
+      },
+      {
+        "requirement": "迟到结果、重启及外部效果不确定时的恢复",
+        "location": "[测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 31–38、59–64 行；guard-runtime.ts 第 34–57、112–150、314–343 行",
+        "observed": "G01 要求中断后释放 C，跨两个调度窗口检查无重派和无越权执行，再核对原身份、版本并显式恢复。G02 在提交落盘与 HTTP 应答之间设置屏障，分别检查停止和继续两条恢复路径。代码要求 reconcile 的 runId、attemptId、taskId 和 Task version 匹配；未决状态阻止直接 resume，stop 保留核对义务，旧执行身份不能通过当前工具门控。设计明确检查这些可观察结果。"
+      },
+      {
+        "requirement": "交付为测试设计，证据不得冒充已执行结果",
+        "location": "[测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 3、7、66–78 行；embedded-smoke.mjs 第 95–114、125–139 行",
+        "observed": "全文已读取。设计包含两条主链和 19 个矩阵场景，规定超时、原始证据、失败判定和清理结果。现有冒烟脚本确实只加载 Guard，并由夹具直接更新 Task；设计明确说明其不能证明多代理或 Esc 行为，要求新场景通过真实主代理工具执行，未把冒烟结果当作新场景已通过。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者提供的是静态核对摘要，明确声明未执行。本轮独立读取完整设计，并抽查 Guard 注册、中断、恢复、工具门控、子代理等待及 Task 依赖代码；这些检查支持上述设计覆盖结论。没有收到运行日志或终端记录。",
+    "limits": "本轮为只读设计审查，未运行测试或项目测试套件，未修改文件。没有直接读取安装版 Pi 的编辑器按键实现，也未验证 PTY、真实子代理模型路由、跨进程存储锁或故障注入装置；其实际可运行性仍需后续实现和执行确认。其余依赖只读取了相关片段，未逐项证明全部 19 个场景的产品行为。当前结论仅适用于所读设计及上述代码范围；未发现确定的问题，不构成执行验收或完成授权。"
+  },
+  "runId": "520f0ccc-7add-496c-b144-628291f67dd9",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "并发子代理、Loop 子任务失败及主链可复现 ([测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 9–34、46–52 行；guard-execution.ts 第 28–85、112–146 行；subagent-runtime.ts 第 1032–1082 行): 设计要求真实加载扩展、预检并发容量、三个子代理到达事件屏障后再释放，并区分子代理失败、节点受阻和子 Task 取消。G01 给出 A 完成、B 失败、C 保持运行的顺序及恢复后的执行次数。代码中的 nodeHold 允许独立可执行分支继续；wait 的中断清理只减少等待者并移除监听器，不调用 cancel。未发现与所查代码相矛盾的主链断言。\n真实 Esc 中断与中断后的状态检查 ([测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 12、30–32、53–58 行；csl-guard.ts 第 279–286 行；guard-runtime.ts 第 179–204 行): 设计将 SDK abort 与 PTY 输入 0x1b 分开，要求核实焦点、实际 abort 事件和 agent_settled.aborted，并明确禁止用 SIGINT 或模拟标志替代。扩展将 settled 的 aborted 值传入 Runtime；Runtime 对注册前和注册后的中断分别保存 planning_interrupted 与 outcome_unconfirmed。设计也覆盖面板焦点、空闲按键及迟到 settled。\n迟到结果、重启及外部效果不确定时的恢复 ([测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 31–38、59–64 行；guard-runtime.ts 第 34–57、112–150、314–343 行): G01 要求中断后释放 C，跨两个调度窗口检查无重派和无越权执行，再核对原身份、版本并显式恢复。G02 在提交落盘与 HTTP 应答之间设置屏障，分别检查停止和继续两条恢复路径。代码要求 reconcile 的 runId、attemptId、taskId 和 Task version 匹配；未决状态阻止直接 resume，stop 保留核对义务，旧执行身份不能通过当前工具门控。设计明确检查这些可观察结果。\n交付为测试设计，证据不得冒充已执行结果 ([测试设计](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/concurrency-e2e.md)，第 3、7、66–78 行；embedded-smoke.mjs 第 95–114、125–139 行): 全文已读取。设计包含两条主链和 19 个矩阵场景，规定超时、原始证据、失败判定和清理结果。现有冒烟脚本确实只加载 Guard，并由夹具直接更新 Task；设计明确说明其不能证明多代理或 Esc 行为，要求新场景通过真实主代理工具执行，未把冒烟结果当作新场景已通过。",
+  "authorEvidence": "作者提供的是静态核对摘要，明确声明未执行。本轮独立读取完整设计，并抽查 Guard 注册、中断、恢复、工具门控、子代理等待及 Task 依赖代码；这些检查支持上述设计覆盖结论。没有收到运行日志或终端记录。",
+  "limits": "本轮为只读设计审查，未运行测试或项目测试套件，未修改文件。没有直接读取安装版 Pi 的编辑器按键实现，也未验证 PTY、真实子代理模型路由、跨进程存储锁或故障注入装置；其实际可运行性仍需后续实现和执行确认。其余依赖只读取了相关片段，未逐项证明全部 19 个场景的产品行为。当前结论仅适用于所读设计及上述代码范围；未发现确定的问题，不构成执行验收或完成授权。"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-delivery",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.2–P5.8 逐阶段实现、测试与修订",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依次完成 Worker、变更集、安全应用、并行协调、审查、合并和实体隔离，逐阶段测试修订，验证整体权限与恢复边界。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "scope": "按 S11 推进 P5 剩余阶段，隔离测试。未获明确许可不创建 Worktree。",
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-delivery.md",
+    "sha256": "ca61cda94405d19fb86a7b0f122789d47e55398a10e155211c0c9a75dfae04f2",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-15 12:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. `subagent-p5-2` 在草稿上提供运行授权。\n2. `subagent-p5-3` 保存版本化产物。\n3. `subagent-p5-4` 基于产物受控应用。\n4. `subagent-p5-5` 补足跨运行依赖协调。\n5. `subagent-p5-6` 绑定候选内容的审查。\n6. `subagent-p5-7` 生成待复核合并候选。\n7. `subagent-p5-8` 接入明确许可的实体隔离与命令边界。",
+    "result": "- T1: 七阶段报告、集成恢复演示和限制见日志001。\n- Review gate: Skipped — 七项独立审查通过，父级仅协调和临时验证",
+    "verification": "- Passed: 28/28 与双 SDK 通过；跨阶段中断恢复复跑一致。完整 Pi 套件其他两项失败，未实建 Worktree。",
+    "block": ""
+  },
+  "graphHash": "3fc8a0f287e50d1f8282e4d9f73e13bca23fe66f93f36098b7dcc6ea28e95222",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

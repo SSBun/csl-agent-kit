@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "save-concept-metro-mywiki",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Concept Metro 文章保存到 MyWiki",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将上一条已交付文章完整保存为 MyWiki 主题目录中的 Markdown，附完整元数据和来源，不覆盖已有内容。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/save-concept-metro-mywiki.md",
+    "sha256": "ae2d6eae9a9c3fd708a214ec94287336b78e79effeadf869f9808351044a94cb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 13:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新增 MyWiki/技术文档/AI Agent/Concept Metro（概念地铁）：从认识概念到理解系统.md；全文回读确认原文章章节及提示词完整，元数据和来源齐全；Python 检查规范化路径在库内、Markdown 扩展名、字段和章节通过，写前无同名文件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 保存文件已回读检查，元数据、正文、提示词与来源完整；未更新局部索引；未运行测试，未确认 iCloud 远端同步。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

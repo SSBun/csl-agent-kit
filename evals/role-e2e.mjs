@@ -160,12 +160,14 @@ try {
 	])
 		await assert.rejects(submit(args));
 	provider.setResponses([use("search", { query: "new" }), answer("unchecked")]);
-	assert.equal((await wait(await submit({ role: "reviewer", input, files: [file] }))).status, "failed");
-	console.log("rejected mixed inputs, wrong model, excess grants and incomplete coverage");
+	const partial = await wait(await submit({ role: "reviewer", input, files: [file] }));
+	assert.equal(partial.status, "failed");
+	assert.match(partial.error, /No candidate material read/i);
+	console.log("rejected mixed inputs, wrong model, excess grants and unchecked candidate OK");
 	store(cwd, "init");
 	const taskId = "demo";
 	const mutate = (action, payload) => store(cwd, action, "task", taskId, payload);
-	mutate("create", { title: "Demo", targets: [{ id: "t", description: "Inspect sample" }] });
+	mutate("create", { title: "Demo", steps: [], atomicReason: "Inspect the sample", targets: [{ id: "t", description: "Inspect sample" }] });
 	mutate("start", { expected: 1 });
 	mutate("result", { expected: 2, targetId: "t", evidence: "local sample" });
 	mutate("assess", { expected: 3, files: [file], required: true, reason: "integration" });
@@ -176,7 +178,7 @@ try {
 		findings: [],
 		risks: [],
 		previous: [],
-		checks: "sample line 1",
+		evidence: [{ requirement: "Inspect sample", location: `${file}:1`, observed: "Read sample" }],
 		authorEvidence: "none",
 		limits: "sample only",
 	};
@@ -192,6 +194,7 @@ try {
 		files: [file],
 		input: { mode: "task", taskId, snapshot },
 	};
+	fs.appendFileSync(join(cwd, file), "before read");
 	const run = await submit(request);
 	assert(!run.agentId);
 	const result = await wait(run);
@@ -199,13 +202,16 @@ try {
 	assert.equal(context().review.feedback.model, `${model.provider}/${model.id}:off`);
 	assert.equal(context().review.feedback.runId, run.runId);
 	assert.equal(context().status, "in_review");
+	fs.appendFileSync(join(cwd, file), "after feedback");
 	mutate("report", { expected: context().version, runId: run.runId, evidence: "Verified sample feedback" });
-	assert.equal(context().review.status, "passed");
+	assert.equal(context().review.status, "reviewed");
 	assert.equal((await invoke("csl_subagent_reconcile", { runId: run.runId })).checked, true);
 	assert.equal((await wait(run)).status, "completed");
 	fs.appendFileSync(join(cwd, file), "changed");
-	assert.equal((await wait(run)).status, "failed");
-	console.log("task review, stored feedback without auto-approval, drift rejection OK");
+	assert.equal((await wait(run)).status, "completed");
+	mutate("complete", { expected: context().version });
+	assert.equal(context().status, "completed");
+	console.log("task review survives file edits and requires owner disposition OK");
 } finally {
 	fs.rmSync(home, { recursive: true, force: true });
 }

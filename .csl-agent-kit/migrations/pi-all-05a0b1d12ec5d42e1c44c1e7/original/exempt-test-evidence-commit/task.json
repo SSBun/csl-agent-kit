@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "exempt-test-evidence-commit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "豁免测试证据审查标记并提交全部改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仓库根目录 .csl-agent-kit/ 下的全部内容豁免审查标记检查，保留原文；该目录外继续执行原有检查"
+    },
+    {
+      "id": "t2",
+      "description": "全部本地改动连同 .csl-agent-kit/ 成功提交，不推送"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/exempt-test-evidence-commit.md",
+    "sha256": "fce07ea81a83a3a7f2307b2916ab906b3af201b3410241c34d8ae7af0d67c4d4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 19:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 修改检查范围及配套说明，验证豁免和目录外阻断。\n2. 提交全部本地改动，验证提交范围及工作区状态。",
+    "result": "- T1: Git 顶层 pathspec 排除 .csl-agent-kit 全目录；临时仓库边界检查、语法、skill-quality 及 scoped diff --check 通过\n- T2: 61ead79 已提交全部 579 个文件变化，提交后 git status --short 为空，未推送；仅结项记录将补入同一提交\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已检查 61ead79 提交成功，工作区为空，豁免规则与说明均在提交内；未运行测试套件或推送",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

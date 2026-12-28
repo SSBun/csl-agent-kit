@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "add-triggerify-description",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Add descriptions to Triggerify rules",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Valid rules may store an optional single-line `description` without changing qualified-ID semantics."
+    },
+    {
+      "id": "t2",
+      "description": "CLI create/update/show/list operations preserve and display descriptions, while rules without one remain valid."
+    },
+    {
+      "id": "t3",
+      "description": "Focused runtime, CLI, route, and skill validation checks pass."
+    }
+  ],
+  "scope": "- Add one optional human-readable description field to Triggerify rules and CLI output.\n- Do not add duplicate naming, title, tags, owner, priority, or other speculative metadata.\n- Preserve unrelated worktree changes.",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-triggerify-description.md",
+    "sha256": "2f87c7927164ab70ee0ed407502a8ce3929a77b8b4d9d39a1030d37a31ec9803",
+    "status": "completed",
+    "original": "Completed (2026-07-23 16:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. Extend the schema, serialization, CLI options, and status projection with `description`.\n2. Display descriptions in human-readable and JSON list/show output.\n3. Add focused compatibility and validation tests, then run required skill audit and independent review.",
+    "result": "- T1: Added optional `description` validation as one trimmed, non-empty, control-free line up to 160 characters; qualified IDs remain filename-derived. Adversarial finding R1 added coverage for tabs, escape/control characters, NEL, and Unicode line/paragraph separators.\n- T2: Added create/update/clear support, JSON/status projection, `show` display, and a human-readable `list` header with `DESCRIPTION`; updated `global:open-todo-in-typora` to `Open changed task records in Typora.`\n- T3: Triggerify tests passed 18/18, CLI tests 26/26, route eval 11/11, local quality gate validation passed, and `git diff --check` passed. local quality gate reports 998/1000 initial-load tokens.\n- Review: `APPROVED` after two Reviewer passes; report: [add-triggerify-description](../artifacts/add-triggerify-description/reports/adversarial-review.md)",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

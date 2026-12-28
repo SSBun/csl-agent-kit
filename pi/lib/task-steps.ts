@@ -1,4 +1,4 @@
-import { checkpointDetails, checkpointQuantity } from "./task-checkpoint.ts";
+import { progressDetails, progressQuantity } from "./task-progress.ts";
 import type { Task } from "./current-plan.ts";
 import type { AgentActivity } from "./workspace-preview.ts";
 
@@ -59,7 +59,7 @@ export function stepRows(
 					? duration(n.startedAt, n.finishedAt)
 					: "";
 			const meta = [previous && !prior.has(n.id) && "+ Added", n.status.replaceAll("_", " "),
-				n.checkpoint && checkpointQuantity(n.checkpoint.progress, n.checkpoint.unit), elapsed]
+				n.progress && progressQuantity(n.progress, n.progress.unit), elapsed]
 				.filter(Boolean)
 				.join(" · ");
 			const details = [
@@ -69,14 +69,14 @@ export function stepRows(
 				n.reason,
 				n.waitingFor?.length && `Waiting for ${n.waitingFor.join(", ")}`,
 				n.result || (child && child.summary),
-				...(n.checkpoint ? checkpointDetails(n.checkpoint) : []),
+				...(n.progress ? progressDetails(n.progress) : []),
 				n.startedAt && `Started ${n.startedAt}`,
 				n.finishedAt && `Finished ${n.finishedAt}`,
 			].filter((s): s is string => !!s);
 			rows.push({
 				id: t === root ? `node:${n.id}` : `node:${t.id}:${n.id}`,
 				depth, nodeId: parentNode ?? n.id,
-				activity: n.reason || n.checkpoint?.activity || n.checkpoint?.summary,
+				activity: n.reason || n.progress?.activity || n.progress?.summary,
 				title: text(title),
 				state: n.status,
 				meta,

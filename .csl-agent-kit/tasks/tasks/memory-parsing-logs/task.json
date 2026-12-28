@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-parsing-logs",
   "title": "自动记忆解析诊断日志",
   "version": 28,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "capture",
-      "description": "记录受限诊断"
+      "description": "记录受限诊断",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "inspect",
-      "description": "接入查询并验证"
+      "description": "接入查询并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:51:20.297Z",
@@ -63,6 +69,12 @@
       "kind": "review",
       "text": "TR-1 已复核，暂停任务仅保留同次阶段，未恢复队列。独立复审无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T04:59:04.267Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v27: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -133,9 +145,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "TR-1 停用时受限的非文本阶段日志，检查租约和暂停边界。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/formation/agent.js",

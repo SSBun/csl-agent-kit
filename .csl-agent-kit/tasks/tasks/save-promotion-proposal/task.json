@@ -1,0 +1,110 @@
+{
+  "schema": "task/v3",
+  "id": "save-promotion-proposal",
+  "title": "保存以开发者掌控为核心的长期推广提案",
+  "version": 12,
+  "updatedAt": "2026-12-25T09:42:09.966Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T09:40:12.010Z",
+  "scope": "仅保存提案并核验",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提案包含用户定位和上一轮推广计划，可由 CLI 读回"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "save",
+      "description": "整合并保存长期提案",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "check",
+      "description": "读回核对定位与推广清单",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-25T09:40:29.054Z",
+  "states": {
+    "save": {
+      "status": "completed",
+      "startedAt": "2026-12-25T09:40:35.841Z",
+      "result": "public-promotion v1 草稿已创建并关联五项提案",
+      "finishedAt": "2026-12-25T09:42:08.048Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-25T09:42:08.259Z",
+      "result": "show 读回 4404 字符、4 阶段、15 项物料、5 项关联，search 命中",
+      "finishedAt": "2026-12-25T09:42:08.470Z"
+    }
+  },
+  "results": {
+    "t1": "已用 show 和 search 核验草稿定位、跨会话场景、4 阶段和 15 项清单。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "proposal",
+      "kind": "proposal",
+      "proposalId": "public-promotion",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "长期提案 public-promotion v1 已保存为草稿，以开发者掌控为主线。",
+  "required": false,
+  "review": {
+    "reason": "仅保存本地可修订提案，未改变产品、发布状态或权限，读回和检索直接证实内容与范围，影响限于后续阅读，无其他审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/proposals/public-promotion/events.jsonl",
+        "sha256": "a5bd27ceea93de98839dcabf33b05048199b5b30f4b543a5b6c88f709147025f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/proposals/public-promotion/proposal.json",
+        "sha256": "fb0f29557912f2d6b42086c5079a4831a2f1d610b8700ddce4360b63d12c890e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/proposals/public-promotion/proposal.md",
+        "sha256": "9f23d1ca324c4c89870bfbe409a006eb31421c732fefa7fc3ba13d73c681f092",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "268d2ceef09da2ea7764d2f5f66d534c2658842bd9815c01d41163db6470acb6",
+    "snapshot": "snapshot:save-promotion-proposal:268d2ceef09da2ea7764d2f5f66d534c2658842bd9815c01d41163db6470acb6"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "CLI 已读回草稿并按标题检索成功，四阶段十五项及五项关联可见。",
+    "at": "2026-12-25T09:42:09.688Z"
+  },
+  "completedAt": "2026-12-25T09:42:09.966Z",
+  "notes": [
+    {
+      "at": "2026-12-25T09:42:09.688Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    },
+    {
+      "at": "2026-12-25T09:42:09.966Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] public-promotion v1"
+    }
+  ]
+}

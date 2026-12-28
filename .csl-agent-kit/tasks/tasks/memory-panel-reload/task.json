@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-panel-reload",
   "title": "修复重载后记忆权限栏并排查四条失败",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "核对加载路径和失败记录"
+      "description": "核对加载路径和失败记录",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "fix",
-      "description": "修复并核验重载显示"
+      "description": "修复并核验重载显示",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T05:23:47.793Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "启动直接读取审批队列，事件中断时轮询；只读核对四条失败，未重试或审批。",
   "review": {
-    "grade": "R2",
     "reason": "跨扩展重载和轮询生命周期",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -120,6 +125,12 @@
       "kind": "review",
       "text": "复核启动只读状态、缺失事件轮询与关停清理，无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:28:34.763Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

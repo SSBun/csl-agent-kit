@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-markdown-roles",
   "title": "统一内置、用户和项目子代理 Markdown 定义",
   "version": 19,
@@ -21,15 +21,24 @@
   "steps": [
     {
       "id": "schema",
-      "description": "统一定义和解析"
+      "description": "统一定义和解析",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "runtime",
-      "description": "连接运行时、发现和文档"
+      "description": "连接运行时、发现和文档",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对旧格式、授权、安装和双版本"
+      "description": "核对旧格式、授权、安装和双版本",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T11:22:17.104Z",
@@ -208,12 +217,17 @@
       "kind": "review",
       "text": "核对 17 个文件的审查范围及审批和能力过滤路径，与双 SDK 加载记录一致，无阻塞发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T11:58:30.888Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "涉及角色权限和审查协议，用户已重新加载扩展。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

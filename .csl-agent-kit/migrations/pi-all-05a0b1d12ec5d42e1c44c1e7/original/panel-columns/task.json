@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "panel-columns",
+  "title": "Pi 面板三栏布局",
+  "version": 12,
+  "updatedAt": "2026-12-19T09:11:03.818Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T09:07:59.826Z",
+  "scope": "Pi 底部面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "layout",
+      "description": "左栏会话任务优先，空时项目任务，中栏当前会话运行子代理，右栏项目提案为空隐藏"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "layout",
+      "description": "调整面板和点击区域"
+    },
+    {
+      "id": "preview",
+      "description": "核对渲染和空状态"
+    }
+  ],
+  "startedAt": "2026-12-19T09:08:05.887Z",
+  "states": {
+    "layout": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:08:23.313Z",
+      "result": "已调整任务来源、三栏布局和鼠标坐标",
+      "finishedAt": "2026-12-19T09:10:00.595Z"
+    },
+    "preview": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:10:00.795Z",
+      "result": "120 列预览项目与会话切换、三栏按下命中和无提案双栏，70 列堆叠。类型检查通过。",
+      "finishedAt": "2026-12-19T09:10:53.825Z"
+    }
+  },
+  "results": {
+    "layout": "用当前工作区两个扩展和模拟 Pi 事件预览，空会话显示项目任务 102 条的前六条，恢复两个会话任务后只列会话任务，运行、排队、完成三种输入仅显示运行项，项目提案 6 条在右侧。移除提案数据后仅两栏。120 列三处按下均命中，70 列最大宽 70。未在真实终端交互。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "panel",
+      "targetIds": [
+        "layout"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "tasks",
+      "targetIds": [
+        "layout"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    },
+    {
+      "id": "text",
+      "targetIds": [
+        "layout"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "Pi 面板分栏展示任务、运行子代理和提案，窄屏纵排。已预览并通过类型检查，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "任务来源和分栏规则明确，仅调整现有只读预览及坐标，复用已有打开入口，无数据写入或权限变化，显示问题可恢复。扩展预览覆盖来源切换、状态筛选、宽窄布局、空提案及三个命中区，类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "adb522665acfbec8bce95fc3d43fb543b361347f2aadc742085327f5abe99c59",
+        "git": "2cd9b46527596d4a3eaa2265b3e528a2cc669ebcadf5fbe1aaebca4880bed691"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "fc999a0cb3e5a598e962ccfc75420b7532c16ced8508b4ed739721266ce2c381",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "77e946f6a40dba6771197feddda1b2e882d75d12dff6d902020075efee01b54c",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "72299a78295b510cfb74dfd4abaa75ee684174604b251e4d6bc3cca86bfbbb08",
+    "snapshot": "snapshot:panel-columns:72299a78295b510cfb74dfd4abaa75ee684174604b251e4d6bc3cca86bfbbb08"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终三文件差异检查和 TypeScript 检查通过，核对任务首行展开及两侧列偏移与预览一致。",
+    "at": "2026-12-19T09:11:03.601Z"
+  },
+  "completedAt": "2026-12-19T09:11:03.818Z"
+}

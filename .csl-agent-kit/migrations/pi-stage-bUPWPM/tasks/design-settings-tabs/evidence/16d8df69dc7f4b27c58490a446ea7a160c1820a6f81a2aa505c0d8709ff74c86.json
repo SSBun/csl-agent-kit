@@ -1,0 +1,157 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "design-settings-tabs",
+  "files": [
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "cb87fefefdf205ec9756a927fece5bc4b71dc6037b76dd7bbfa6136d40544f1f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ef0e66d235c6c517a66292414fdd4c1f3afc5e79"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ef0e66d235c6c517a66292414fdd4c1f3afc5e79",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/deployment.js",
+      "sha256": "1bbb23e4c0862cbf511aabdce5f2f7c05494b69fb24fa83dc09471a6447f128a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a5630cb899fe01191178ee955107d81f2cb759c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a5630cb899fe01191178ee955107d81f2cb759c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/model-settings.js",
+      "sha256": "cc839dacb4828e6efff7ba8cb6304dab6871b200b3274a602c41449dc896cd5a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "86b60fa897cb3a318bf87e73d6e16487971ab491"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "86b60fa897cb3a318bf87e73d6e16487971ab491",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-settings.ts",
+      "sha256": "4fd8045dee6545f1fcc203fb4834db1d7459066567b5e54a18fec21ab1cbbaaa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c005012ebe9759940861df008fa2187c0347c69d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c005012ebe9759940861df008fa2187c0347c69d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "42aa907c83937c9ce97bde9bfb3cd082a23155bac843b3f27d4dbca565712051",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/csl-settings.ts",
+      "sha256": "5212460e4b74ece2cb5e055e13c0420a5560fb5dcbc2990f8d4b0cd0ce655cc7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ed131b70d2a328d769dbfa29e0ff2176939a1e06"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ed131b70d2a328d769dbfa29e0ff2176939a1e06",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-model.ts",
+      "sha256": "474fd65dc15e5ee20685572eca3301e6882d60a1896f55af4cf58e4147a4df98",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f81383b84b12ffffaf6078cc0bb178d2d387996b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f81383b84b12ffffaf6078cc0bb178d2d387996b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/settings-overlay.ts",
+      "sha256": "f2a06b605c58024445ef41525df1ac5a425a71fd20aa82dc42df4410f016c1cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "c6655db8065631a6ca0183767bf5ea0c67ff7d7867d89edd832ecfcafcea2f53",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-settings.test.mjs",
+      "sha256": "c83db15dc153d4a595e7999f2ce93dbe16a1dc109d5129148c4e2b39b9044b71",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "af83c2a01a1322117db51a29bd4b79a0c034049e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "af83c2a01a1322117db51a29bd4b79a0c034049e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "0cc22cb72fcd4c4540cd92e7ecf995b1b82962cdd6d8334a4c12a9c9578f2ea4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

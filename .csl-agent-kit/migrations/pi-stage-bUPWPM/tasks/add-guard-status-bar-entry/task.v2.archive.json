@@ -1,0 +1,67 @@
+{
+  "schema": "task/v2",
+  "id": "add-guard-status-bar-entry",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "新增 Guard 状态栏入口与会话内部署",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移除 Guard 快捷键，在截图所示 Pi 底部状态行提供 Guard 图标和状态；未创建时默认显示 idle，不自动部署或启动监督。"
+    },
+    {
+      "id": "t2",
+      "description": "点击状态栏 Guard 图标可以进入 Guard 会话；未部署时可在该会话中配置职责并下达启动命令，显式启动后才开始监督。"
+    },
+    {
+      "id": "t3",
+      "description": "已有 Guard 时可进入对应会话并显示其实际状态，避免重复创建；保留当前其他状态栏内容及 Guard 管理能力。"
+    },
+    {
+      "id": "t4",
+      "description": "修复用户 fullscreen 会话中点击 Guard 无响应，使用真实宿主的加载、布局及鼠标入口复现并验证，保留既有状态与部署边界。"
+    }
+  ],
+  "scope": "将 Guard 入口移至截图红线标出的底部状态行。保留其他状态项、已有 Guard 配置与生命周期能力。不操作真实业务 Guard，不运行单元测试或项目测试，不提交或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-guard-status-bar-entry.md",
+    "sha256": "d946c9603d2ac4ab0d4cc169ec8a4ced5fe809972a87e0c07211e5b705c8f025",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 13:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/add-guard-status-bar-entry/reviews/round-01.md",
+        "hash": "215743ba3f05b2d7719d9eb4f92d355656d5b2c1d2e6f4d049ff15d1b0898ec1",
+        "snapshot": "artifacts/add-guard-status-bar-entry/evidence/f5ba7d4b72771cfe6282a1f70e66b4f649cdea016981576d6d0aa4d6f7c3d666.json",
+        "digest": "f5ba7d4b72771cfe6282a1f70e66b4f649cdea016981576d6d0aa4d6f7c3d666",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/add-guard-status-bar-entry/reviews/round-02.md",
+        "hash": "e90ea771b503da1048d01e911df5f8966564afba4afecd74bf25c76074ff5541",
+        "snapshot": "artifacts/add-guard-status-bar-entry/evidence/e4ed60c177f07edfceb397b9dc5eeb1b61c4dbca52d2e7b98beb59469cbf3f77.json",
+        "digest": "e4ed60c177f07edfceb397b9dc5eeb1b61c4dbca52d2e7b98beb59469cbf3f77",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 按用户当前 fullscreen 会话检查入口加载、控制桥接是否触达，以及真实宿主的布局/鼠标分发。\n2. 先保存可复现的失败观察，再作最小修复，验证同一入口和相关生命周期。\n3. 更新证据、自评与独立只读复审；保留前一轮结果作为历史观察，不再用其替代本轮验收。",
+    "result": "- T1: 当前八文件版本：真实 Pi 1.8.0 SDK 加载无错误、快捷键零项，原生 Footer 与视口经 SGR 鼠标派发触发入口；idle 和配置阶段无 Guard 或模型调用。见 evidence/footer-smoke-result.json、entry-smoke-result.json；硬件鼠标未验证。\n- T2: 真实 Rex 隔离窗口显示 idle 与 /setup、/start，连接窗口可复用、关闭后可重开；真实 SDK/IPC/部署客户端覆盖向导、取消、idle reload、显式启动与同进程 viewer 交接、只读/旧 owner/目标 hold/未知投递拒绝及关闭竞态。见 evidence/rex-entry-result.json、entry-smoke-result.json。\n- T3: 原 Footer 输出和其他状态保留、替换 Footer 及其他点击处理通过；交接后原 pause/resume/stop/restart 可用，重复启动复用同一停止实例且不恢复。多实例选择和 summary 状态映射已静态追踪；未运行真实业务模型或单元/项目测试。详见 evidence/self-check.md、static-check.json。\n- T4: 实际 Pi/Rex GUI 坐标点击已显示 idle 部署页，零 Guard/模型调用；后端并发去重、复用和重开通过。详见 evidence/click-fix/self-check.md 和结果文件；中断的第二次 GUI 复用观察不计通过，需主会话 reload，未跑单元或项目测试。\n- Review gate: Passed — Fresh 独立只读复审 8cda57ed-6292-4f3d-9954-8d18342a6606 无确认缺陷或 Target 阻断证据缺口；round-02 原文逐字节保留且摘要核对一致，44 文件快照 check-evidence verified。未改受审内容，保留 GUI 复用中断等非阻断限制。",
+    "verification": "- Passed: 最终 check-evidence 核实 44 文件实际内容和 Git 身份、两份托管报告摘要；round-02 与实际返回原文一致，无审查后漂移。真实 Pi/Rex 首次 GUI 点击显示 idle，后端并发去重/复用/关闭重开、严格类型/语法/文档检查通过；重核三维自评仍适用。探针已清理，未跑单元/项目测试、物理鼠标或真实业务模型，未启动用户 Guard；主 Pi 需 reload。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

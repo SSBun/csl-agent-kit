@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "subagent-p5-2"
+    },
+    {
+      "id": "n2",
+      "taskId": "subagent-p5-3"
+    },
+    {
+      "id": "n3",
+      "taskId": "subagent-p5-4"
+    },
+    {
+      "id": "n4",
+      "taskId": "subagent-p5-5"
+    },
+    {
+      "id": "n5",
+      "taskId": "subagent-p5-6"
+    },
+    {
+      "id": "n6",
+      "taskId": "subagent-p5-7"
+    },
+    {
+      "id": "n7",
+      "taskId": "subagent-p5-8"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "kind": "after"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "kind": "after"
+    },
+    {
+      "from": "n5",
+      "to": "n6",
+      "kind": "after"
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "kind": "after"
+    }
+  ]
+}

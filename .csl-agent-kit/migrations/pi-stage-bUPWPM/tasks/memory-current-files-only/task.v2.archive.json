@@ -1,0 +1,83 @@
+{
+  "schema": "task/v2",
+  "id": "memory-current-files-only",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Memory仅保留当前知识文件并移除历史恢复体系",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory文件仅保留title、summary及带日期case正文，文件名作为身份，必要索引只描述当前有效知识。"
+    },
+    {
+      "id": "t2",
+      "description": "Memory不再保存来源、历史版本、审查记录、墓碑或恢复副本，移除历史浏览和恢复能力；读写、检索及界面适配当前内容模式。"
+    },
+    {
+      "id": "t3",
+      "description": "清理当前skills项目的Memory内部历史及其历史来源、审查和恢复副本，保留全部当前有效知识，不把被移除资料转存到其他位置；不扩大删除用户级或其他项目数据。"
+    }
+  ],
+  "scope": "仅永久清理当前项目的Memory数据及其专属历史副本。用户级与其他项目旧库继续只读，不自动转换或删除；共享服务协调状态不作为知识历史。无推送，无单元测试或项目测试套件执行授权。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-current-files-only.md",
+    "sha256": "090881e3f22b2ae44e7bb1e6e1ed51725df9ec7e9176882789fe7f9f1c7becd5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 18:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-current-files-only/reviews/round-01.md",
+        "hash": "257e81de79af36f38f785ed9e3f57ff7bd4f92414d7c8ca64e8de5aaea5fe84a",
+        "snapshot": "artifacts/memory-current-files-only/evidence/48619e3a156cbf538e53a2f2b979175198978f24b3fb10cdd1c77346a6044357.json",
+        "digest": "48619e3a156cbf538e53a2f2b979175198978f24b3fb10cdd1c77346a6044357",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-current-files-only/reviews/round-02.md",
+        "hash": "b47979c5cde971f2ef9fd7de4676e9d193207d857f549cff59147cbb82110f40",
+        "snapshot": "artifacts/memory-current-files-only/evidence/49924895c75d3fadc8919c78146558f35171068f38fa80cdccecb9356c34b814.json",
+        "digest": "49924895c75d3fadc8919c78146558f35171068f38fa80cdccecb9356c34b814",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-current-files-only/reviews/round-03.md",
+        "hash": "8158d701bedc0a66bae5bb5349cf13b21ab067b1b52a4c14f1fb4d2585ffd129",
+        "snapshot": "artifacts/memory-current-files-only/evidence/47c7590e1f6d56932b79310c866b15600cc3e9924bc85f9b6237617db2ea048f.json",
+        "digest": "47c7590e1f6d56932b79310c866b15600cc3e9924bc85f9b6237617db2ea048f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-current-files-only/reviews/round-04.md",
+        "hash": "506694fe1faa1e00ebeed52893ba2c256e3cc093dbe7dbdf98aed37f0df78d42",
+        "snapshot": "artifacts/memory-current-files-only/evidence/871d57e7aa8d837da2593cddf1319aa36ca7a765656699ee195346ed59c56217.json",
+        "digest": "871d57e7aa8d837da2593cddf1319aa36ca7a765656699ee195346ed59c56217",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-current-files-only/reviews/round-05.md",
+        "hash": "7d2162939f449db9613d390e68072342c105847d90519add2fe0c52912268515",
+        "snapshot": "artifacts/memory-current-files-only/evidence/963145a808a0ed8257adfc4afec1dff30deea13ee4297eb96b3b68e756c56044.json",
+        "digest": "963145a808a0ed8257adfc4afec1dff30deea13ee4297eb96b3b68e756c56044",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 完成当前文件存储、索引、后台、CLI、Dashboard和宿主入口的一致适配。\n2. 校验当前知识内容，转换当前项目并清理其Memory专属历史、来源和恢复副本。\n3. 完成语法、实际文件与入口检查、独立审查和最终核验；不创建知识正文的证据副本。",
+    "result": "- T2: 已移除历史/提案/恢复CLI及HTTP和UI；ego-browser正文可读、历史控件0，7个旧接口均404，协议5；19个JS语法和TS桥接加载通过，3个Skill无质量失败。旧scope只读，未运行测试套件或模型实验；当前Pi需完整重启。\n- T3: 当前Memory根仅entries/index.md；清理54个项目历史附件/旧Context/Lessons/导入副本、4个项目临时文件及2个混合JSON中各19条project记录，未转存。user 259文件聚合SHA256保持273af2fedc2ed974daedaede69199c428aac41b4bbdfd36dc253b4e4d1dc241f；混合文件6条user各保留。未删除其他项目或无关Task，未重写Git历史。\n- T1: 真实转换8份88条case的title/summary/body逐项一致；3主题13条旧机制按新实现纠正；随后保留后台并发新增2条有效知识。当前8份90条，只有title/summary字段及case正文，index published，20片/1000词预算通过。\n- Review gate: Passed — 独立fresh/read-only第05轮确认TR-1—5全部resolved且无阻塞发现；结束快照及前4份报告机械检查通过，第05轮只登记最终反馈。",
+    "verification": "- Passed: 第05轮独立审查无阻塞，TR-1—5全部解决；447项快照结束校验通过。最终8主题90条格式/预算合规、index published且根仅entries/index.md；33个退休路径及项目临时目录仍不存在，两个混合JSON各保留6条user且project为0，5份报告无知识正文标记。用户scope只读。后台已重新启动，PID95867、协议5、空闲且schedulerError为null。自评依据与等级复核维持；测试/模型/崩溃实验未运行，前台Pi仍需完整重启。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

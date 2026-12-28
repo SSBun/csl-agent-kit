@@ -1,0 +1,86 @@
+{
+  "taskId": "memory-parsing-logs",
+  "snapshot": "snapshot:memory-parsing-logs:d8d97472451ec3e67fe8f6a945ae3ba97578acf4c665b2a165120b2ddecf5e68",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d8d97472451ec3e67fe8f6a945ae3ba97578acf4c665b2a165120b2ddecf5e68",
+  "files": [
+    "bin/memory/formation/agent.js",
+    "bin/memory/formation/control.js",
+    "bin/memory/formation/decisions.js",
+    "bin/memory/formation/diagnostics.js",
+    "bin/memory/formation/worker.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Interrupted work should retain available diagnostics where possible.",
+        "location": "bin/memory/formation/worker.js:83; bin/memory/formation/queue.js:65",
+        "trigger": "Disable formation while a job is awaiting extraction. toggle() changes the epoch, clears the owner, and pauses the job. The worker heartbeat then aborts extraction, but the interruption handler saves the trace through lock(), whose active() check rejects the old epoch.",
+        "impact": "Severity: medium. The available phase trace is discarded even though the database remains writable. The job stays paused, so recordRecovery(), which selects only running jobs, never supplies an interruption record. Showing the job exposes no diagnostics for that interrupted attempt.",
+        "fix": "Allow a narrowly scoped, best-effort append of the interrupted attempt after disable invalidates ownership, without permitting job or service state changes. Preserve the attempt identity and avoid attributing subsequent retry activity to the old attempt."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Record local automatic memory parsing phases.",
+        "location": "bin/memory/formation/worker.js:38; bin/memory/formation/agent.js:92; bin/memory/formation/diagnostics.js:42",
+        "observed": "Direct inspection traced capture through pending/running jobs, extraction callbacks, proposal validation, staging, application, indexing, and terminal trace saves. Phase events are persisted in the local queue database and exposed by control show. Setup failures retain preceding workspace, payload, or model events. Counterevidence: disable interrupts the save path described in TR-1."
+      },
+      {
+        "requirement": "Provide diagnostic failure context.",
+        "location": "bin/memory/formation/decisions.js:19; bin/memory/formation/diagnostics.js:24; bin/memory/formation/worker.js:87",
+        "observed": "Candidate validation updates the current rule and citation context before decisive checks. Failure records include bounded excerpts, redaction checks, a sanitized error code, and allowlisted messages. Retry and failed outcomes are saved after job state commits. Exceptions and raw model responses are not serialized."
+      },
+      {
+        "requirement": "Bound retained diagnostic record count.",
+        "location": "bin/memory/formation/diagnostics.js:42",
+        "observed": "Each append deletes records at or below the 201st newest ID, retaining at most 200 records across the database after a successful append. Recovery records use the same append path."
+      },
+      {
+        "requirement": "Keep legacy jobs readable.",
+        "location": "bin/memory/formation/control.js:40; bin/memory/formation/diagnostics.js:56",
+        "observed": "Showing a job checks whether formation_logs exists before querying it, returning an empty logs array for older databases. Existing job and change queries do not require diagnostic columns. Malformed individual log records become INVALID_LOG entries."
+      },
+      {
+        "requirement": "Recovered stale jobs identify an unknown phase.",
+        "location": "bin/memory/formation/worker.js:10; bin/memory/formation/diagnostics.js:48",
+        "observed": "Claim rejects an unexpired owner. On stale ownership, it records each running job as interrupted with empty events and lastPhase='unknown' before moving those jobs to pending or failed. Recovery logging is best effort and does not prevent state recovery."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1: substantive progress. Signal-driven interruption can save a live trace while ownership remains valid, and stale-job recovery explicitly records an unknown phase. The disable path still discards an available trace, as documented in the retained finding. The supplied ledger is empty; this ID is preserved from the user's prior-issue reference."
+    ],
+    "authorEvidence": "None supplied. No author test results or self-check claims were used.",
+    "limits": "Read-only direct inspection of every supplied review file from its beginning through all continuations, plus knowledge.js and relevant queue.js and bridge.js callers. No tests or Git checks were run, as requested. Snapshot identity is supplied by the host and host validation is relied upon."
+  },
+  "runId": "5141d129-0edd-4e64-b8af-8f4c15be070b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "388f793bd0cab3296df8bec8f6c49ce7b7541a7daab9d718126cdb0dc0d45fee"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Interrupted work should retain available diagnostics where possible. at bin/memory/formation/worker.js:83; bin/memory/formation/queue.js:65. Disable formation while a job is awaiting extraction. toggle() changes the epoch, clears the owner, and pauses the job. The worker heartbeat then aborts extraction, but the interruption handler saves the trace through lock(), whose active() check rejects the old epoch. → Severity: medium. The available phase trace is discarded even though the database remains writable. The job stays paused, so recordRecovery(), which selects only running jobs, never supplies an interruption record. Showing the job exposes no diagnostics for that interrupted attempt.. Allow a narrowly scoped, best-effort append of the interrupted attempt after disable invalidates ownership, without permitting job or service state changes. Preserve the attempt identity and avoid attributing subsequent retry activity to the old attempt."
+  ],
+  "risks": [],
+  "previous": [
+    "TR-1: substantive progress. Signal-driven interruption can save a live trace while ownership remains valid, and stale-job recovery explicitly records an unknown phase. The disable path still discards an available trace, as documented in the retained finding. The supplied ledger is empty; this ID is preserved from the user's prior-issue reference."
+  ],
+  "checks": "Record local automatic memory parsing phases. (bin/memory/formation/worker.js:38; bin/memory/formation/agent.js:92; bin/memory/formation/diagnostics.js:42): Direct inspection traced capture through pending/running jobs, extraction callbacks, proposal validation, staging, application, indexing, and terminal trace saves. Phase events are persisted in the local queue database and exposed by control show. Setup failures retain preceding workspace, payload, or model events. Counterevidence: disable interrupts the save path described in TR-1.\nProvide diagnostic failure context. (bin/memory/formation/decisions.js:19; bin/memory/formation/diagnostics.js:24; bin/memory/formation/worker.js:87): Candidate validation updates the current rule and citation context before decisive checks. Failure records include bounded excerpts, redaction checks, a sanitized error code, and allowlisted messages. Retry and failed outcomes are saved after job state commits. Exceptions and raw model responses are not serialized.\nBound retained diagnostic record count. (bin/memory/formation/diagnostics.js:42): Each append deletes records at or below the 201st newest ID, retaining at most 200 records across the database after a successful append. Recovery records use the same append path.\nKeep legacy jobs readable. (bin/memory/formation/control.js:40; bin/memory/formation/diagnostics.js:56): Showing a job checks whether formation_logs exists before querying it, returning an empty logs array for older databases. Existing job and change queries do not require diagnostic columns. Malformed individual log records become INVALID_LOG entries.\nRecovered stale jobs identify an unknown phase. (bin/memory/formation/worker.js:10; bin/memory/formation/diagnostics.js:48): Claim rejects an unexpired owner. On stale ownership, it records each running job as interrupted with empty events and lastPhase='unknown' before moving those jobs to pending or failed. Recovery logging is best effort and does not prevent state recovery.",
+  "authorEvidence": "None supplied. No author test results or self-check claims were used.",
+  "limits": "Read-only direct inspection of every supplied review file from its beginning through all continuations, plus knowledge.js and relevant queue.js and bridge.js callers. No tests or Git checks were run, as requested. Snapshot identity is supplied by the host and host validation is relied upon."
+}

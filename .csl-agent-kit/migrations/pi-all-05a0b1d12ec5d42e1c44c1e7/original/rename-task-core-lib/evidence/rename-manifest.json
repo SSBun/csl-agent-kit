@@ -1,0 +1,348 @@
+{
+  "files": [
+    {
+      "beforePath": "PRINCIPLE.md",
+      "afterPath": "PRINCIPLE.md",
+      "beforeSha256": "1540bbd0937a8ac13a17a09a1df5148ca140c3720fd401adbd335a60ebb8047a",
+      "afterSha256": "9edcdde81b0e141f75f5d9dc7bfe585c482c3db27c6b32fc4d8559f35db77810",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "docs/guide.md",
+      "afterPath": "docs/guide.md",
+      "beforeSha256": "fa1ca78164273c91e301cff09a65d7e98dcbcb9328fc0b537bb0f452a2e85032",
+      "afterSha256": "90ce4f6abcdc8bcb794b79a1de9dd0cd877654449a9304cce0081435be8484a8",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "evals/scripts/evaluate-task-target-alignment.js",
+      "afterPath": "evals/scripts/evaluate-task-target-alignment.js",
+      "beforeSha256": "2a8502254df917e428a49c5026bea4c930a7b870f4da1970371ee7376bd9971c",
+      "afterSha256": "f1844cb67b2311e0c9a867053e6fafaf3c84e75d81251d662b953619e1f1c246",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "evals/skills/task-target-alignment-eval/SKILL.md",
+      "afterPath": "evals/skills/task-target-alignment-eval/SKILL.md",
+      "beforeSha256": "3f2bf4461d860c2dd9567aa5881adb0f3a57ca484b56530c41add71fb5a31b07",
+      "afterSha256": "d3156295bcfde483d243cb8a5197aae5813d5f356a85cf7fe4035f5005e86b67",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "pi/extensions/csl-task-overlay.ts",
+      "afterPath": "pi/extensions/csl-task-overlay.ts",
+      "beforeSha256": "86caa8599744f878ab5dedbbbcdfd2461ae577db2da7e7183bbc3280231a0f8a",
+      "afterSha256": "7919a3cda511c0a707d1bbf5bc914c7cb65e4f793049bf798fc3b27ab2bb0d19",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "pi/lib/csl-settings.ts",
+      "afterPath": "pi/lib/csl-settings.ts",
+      "beforeSha256": "1c8df252b9dee14fb858a7a38ab72db71a164c792d95f26dfb81881689b9e4e0",
+      "afterSha256": "cd51ed712231cbc01003a469b51c2533ffa381067ce03f7e5b0f2ad6e7f8ccc2",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "afterPath": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "beforeSha256": "3c0ff2b2687712cfd81467b3688e75e1d7080ce304d7d8a0b7917ff855e88d57",
+      "afterSha256": "ee93c0faf3b5004d89f5c334abf7013cf0e82f270d27f72a178fe6a5a9d35c56",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/agent-migration/references/task-storage-migration.md",
+      "afterPath": "skills/meta/agent-migration/references/task-storage-migration.md",
+      "beforeSha256": "70c5e0d9fb4d974643293988aebc8f88956679d391a3e8f51dfd2c610f345b9a",
+      "afterSha256": "68c670e446d2ed4cbca2f230458bec441a5d04a2a88c0ee83e0478f037d49943",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/agent-sops/SKILL.md",
+      "afterPath": "skills/meta/agent-sops/SKILL.md",
+      "beforeSha256": "dfed4b24509fb36fad3587526deacff4addebbae3d264c8a31b09ce6d05396aa",
+      "afterSha256": "3af4d97f4a09008a988404bd6b4c27caae97ab0ddc446ba6be9da611a039878d",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/archive/scripts/archive-session.mjs",
+      "afterPath": "skills/meta/archive/scripts/archive-session.mjs",
+      "beforeSha256": "a99bde2dce0075bd220e53478f25091423a0356325a904ebf4424c437156b191",
+      "afterSha256": "a7772d63182d21f6b1e585f54edf4e08c6cfdc458e8988c5a4b32f34889659fc",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/task-core.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "beforeSha256": "a71cdeef11093d5ebda74ac8e62957d8f139faa8a67be1a4e9cba2a6c1542a43",
+      "afterSha256": "a71cdeef11093d5ebda74ac8e62957d8f139faa8a67be1a4e9cba2a6c1542a43",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/task-evidence.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/task-evidence.js",
+      "beforeSha256": "7980b2c3cfbdd1f83255be952e52f78d6d0ca6c393686da8aa1c86a0a680c1c9",
+      "afterSha256": "7980b2c3cfbdd1f83255be952e52f78d6d0ca6c393686da8aa1c86a0a680c1c9",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/task-mode.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "beforeSha256": "bd896d94c39aec016a812da4e2f77b80a00b4d78825e33e1043c21e9a16c3c51",
+      "afterSha256": "bd896d94c39aec016a812da4e2f77b80a00b4d78825e33e1043c21e9a16c3c51",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/task-reports.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/task-reports.js",
+      "beforeSha256": "4b212442e347184c859228caa2e87b23db3663bf4f1086337dff4cacc174259b",
+      "afterSha256": "4b212442e347184c859228caa2e87b23db3663bf4f1086337dff4cacc174259b",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/task-storage.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "beforeSha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603",
+      "afterSha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/topic-cli.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/topic-cli.js",
+      "beforeSha256": "34604461e38e1bcd80ffdaef01abbd5cfd3cc860924506426ff54c79d1cc2019",
+      "afterSha256": "34604461e38e1bcd80ffdaef01abbd5cfd3cc860924506426ff54c79d1cc2019",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/lib/topic-core.js",
+      "afterPath": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "beforeSha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e",
+      "afterSha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/protocols/task-alignment-evaluation.md",
+      "afterPath": "skills/meta/task-core-lib/shared/protocols/task-alignment-evaluation.md",
+      "beforeSha256": "f0cecc8bf244d497dfa5556419a8c1c80ace3af99b34c9dca7b10aba394c24e3",
+      "afterSha256": "f0cecc8bf244d497dfa5556419a8c1c80ace3af99b34c9dca7b10aba394c24e3",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/protocols/task-review-grading.md",
+      "afterPath": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "beforeSha256": "1227a031c2344344215fe6c0be6bcc98270727cec30d27054668210579ba74a7",
+      "afterSha256": "1227a031c2344344215fe6c0be6bcc98270727cec30d27054668210579ba74a7",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/protocols/task-state-transitions.md",
+      "afterPath": "skills/meta/task-core-lib/shared/protocols/task-state-transitions.md",
+      "beforeSha256": "2c8f71fc8b935933f41b8703cb10aed85d3d09c2ab16cead3fac68c1b6047b75",
+      "afterSha256": "2c8f71fc8b935933f41b8703cb10aed85d3d09c2ab16cead3fac68c1b6047b75",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/protocols/task-target-alignment.md",
+      "afterPath": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+      "beforeSha256": "48b8598ebd41f1ae88099651ccdf0bab7c7507f5625f84a9ab59e25f80b83be7",
+      "afterSha256": "48b8598ebd41f1ae88099651ccdf0bab7c7507f5625f84a9ab59e25f80b83be7",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/protocols/task-target-presentation.md",
+      "afterPath": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+      "beforeSha256": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc",
+      "afterSha256": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/scripts/csl-tasks.js",
+      "afterPath": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "beforeSha256": "04fd73e1c03df9f8a73b62140dce481b26729ee70e557619d6134ca5257f4bf3",
+      "afterSha256": "04fd73e1c03df9f8a73b62140dce481b26729ee70e557619d6134ca5257f4bf3",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/scripts/migrate-task-storage.js",
+      "afterPath": "skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js",
+      "beforeSha256": "be70bb90fa3110198ff47d5ae309a59d7ad6b38296a3101e9b7049a76ed093d3",
+      "afterSha256": "be70bb90fa3110198ff47d5ae309a59d7ad6b38296a3101e9b7049a76ed093d3",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/csl-tasks/shared/scripts/task-mode.js",
+      "afterPath": "skills/meta/task-core-lib/shared/scripts/task-mode.js",
+      "beforeSha256": "f7fa87d6af7b783e66e188d90b9db1569087192765a8188657508177cd89ca3a",
+      "afterSha256": "f7fa87d6af7b783e66e188d90b9db1569087192765a8188657508177cd89ca3a",
+      "kind": "byte-identical move",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-execute/SKILL.md",
+      "afterPath": "skills/meta/task-execute/SKILL.md",
+      "beforeSha256": "c2ef427c43702e77a5edd99cc8fcc68fbdbf8c717540f19ac781ebb59c60151b",
+      "afterSha256": "c5f33a1eaab542f5d082b8f85da7831816121b4b1337bafb8b3a27f48c63a662",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-execute/references/pause-resume.md",
+      "afterPath": "skills/meta/task-execute/references/pause-resume.md",
+      "beforeSha256": "1dd126dadd77c211214f69463f1b3e2c7d0935ba8cc440593c52cf2eb706700f",
+      "afterSha256": "087a54173748d8713d3b901e6938760d2cf5275d7d648d4e273c65b5b35911d1",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-execute/references/review-loop.md",
+      "afterPath": "skills/meta/task-execute/references/review-loop.md",
+      "beforeSha256": "2277ee93fe934387f4755cd6e477857a179f855dcee91037797638903dbc4463",
+      "afterSha256": "3cdadd72e25d0b31ed41ef36436f23f3edfa4250963f0cb8ec49183dbf011e64",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-mode/SKILL.md",
+      "afterPath": "skills/meta/task-mode/SKILL.md",
+      "beforeSha256": "bcefbb594bc87184b6f97068785e1cff68d7cefe242aa222cf6ae2f9466242d6",
+      "afterSha256": "7bd895095b341e0f8a22db7454d8eee5e5300b8cccb11720c759495ac5aad498",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-mode/references/configuration.md",
+      "afterPath": "skills/meta/task-mode/references/configuration.md",
+      "beforeSha256": "ed4fad7b5afcbea09df7afc0d33778365ed032cc4a73d7f9d03cc22e6c22cf0e",
+      "afterSha256": "8dbdce624f6f2a0e7fa16c22ec98c44241ca3977d342a99d4287280d409ec955",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-plan/SKILL.md",
+      "afterPath": "skills/meta/task-plan/SKILL.md",
+      "beforeSha256": "d95c8f0107363f76a06798818cd1372c082c4c488348bc35c4c1fdaeb5c53a0b",
+      "afterSha256": "1d932367e11865647ffa445fcb6a23b452623311c11cb3879e1789f01d6acc88",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-queue/SKILL.md",
+      "afterPath": "skills/meta/task-queue/SKILL.md",
+      "beforeSha256": "48f29b5a557d26587d9c3eda6c32b3658e722cccca97b2f4baafd5588ddf8ebd",
+      "afterSha256": "fac7efb850921bfd3e8c3736486a53f6e2a53cc3556f44af38a0f5558c750fa6",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-topic/SKILL.md",
+      "afterPath": "skills/meta/task-topic/SKILL.md",
+      "beforeSha256": "4c4158eb1e92e76e235a0cf0ce14dbd2114189945708784a08897db6bd1f3e79",
+      "afterSha256": "76bb50602bff099369311366adf5549738ecc225705939c2eeb61880dfc1ecb6",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "skills/meta/task-topic/references/topic-contract.md",
+      "afterPath": "skills/meta/task-topic/references/topic-contract.md",
+      "beforeSha256": "ed26bddb39e46ad1d36f56cfdfbb1c820e3aea3e5114c11c9409e33a4596e413",
+      "afterSha256": "9b5f26a74baba929cb09563bb9274c18a2d6fb2fb7f9097cfa6655e6e3732be9",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/csl-tasks-core.test.mjs",
+      "afterPath": "tests/csl-tasks-core.test.mjs",
+      "beforeSha256": "e5deb7e9d845bbe776eb8bdd17e39856e0d441cb4273b65dfcb29b6ee4c6536e",
+      "afterSha256": "804fb8ef47d5b5186f3baa6c578a4ad049064a9abd6400f61d4d65dcfd5c2bee",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/pi-settings.test.mjs",
+      "afterPath": "tests/pi-settings.test.mjs",
+      "beforeSha256": "1189f798e6a1438673e80fd9328f2d7d2aa9834824737256a9c07de5581e88dc",
+      "afterSha256": "fd6ed368b229853cc8e64f4fbb1ebb5fff76b5f82d64aee1cbc8b555acca8236",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/pi-task-overlay.test.mjs",
+      "afterPath": "tests/pi-task-overlay.test.mjs",
+      "beforeSha256": "d1ea5d4c20c85366bcdcfbf62de94c8ae93041bad1178a4ab0e55e8d3ab87cb9",
+      "afterSha256": "7f665fde40eace6f4df9453f277ba51c6303fabd6972bd889050b270b36bf285",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/task-evidence.test.mjs",
+      "afterPath": "tests/task-evidence.test.mjs",
+      "beforeSha256": "ea3569270d6b5cddd41698df1a9219effb91d1a94c62840f5f28ffdd8a03e733",
+      "afterSha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/task-files.test.mjs",
+      "afterPath": "tests/task-files.test.mjs",
+      "beforeSha256": "27798e724c6ff3385af8273f4924f4b239c0ed3bfa6c09a678993a2b41c67ba1",
+      "afterSha256": "c9e661d63ace0681a75198018e8483769bd8a3012631ed2d16aeb5ddccf5a989",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/task-mode.test.js",
+      "afterPath": "tests/task-mode.test.js",
+      "beforeSha256": "8170aa934d7bd6807612c8b589b5d6f1f8fffd1ad179e2a1d815e1121f2ca584",
+      "afterSha256": "0af8f2c84fbb7ba7145b500a0c6b37dca2f4573d7a527139d82f248997158a25",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/task-storage-migration.test.mjs",
+      "afterPath": "tests/task-storage-migration.test.mjs",
+      "beforeSha256": "16340c37b4cd8c41a54d8ba1455e0e8435483b1051346ae2a92607626d837dc8",
+      "afterSha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    },
+    {
+      "beforePath": "tests/topics.test.mjs",
+      "afterPath": "tests/topics.test.mjs",
+      "beforeSha256": "62df212525fbdc3d60acca6b23e4126c9927c1e8475514b56daad09cb7a6d3df",
+      "afterSha256": "e9def365dcfe04e777a7eac094f4b5333d5479b32939912b7e4fbb5670c9c920",
+      "kind": "exact mechanical reference update",
+      "verified": true
+    }
+  ],
+  "issues": [],
+  "oldRootExists": false,
+  "replacementRules": [
+    "csl-tasks/shared -> task-core-lib/shared",
+    "escaped path equivalent",
+    "path.join csl-tasks/shared segment",
+    "current component label"
+  ]
+}

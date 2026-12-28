@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "complete-record-structure",
   "title": "完善结构化任务记录与 Pi 详情导航",
   "version": 16,
@@ -22,15 +22,24 @@
   "steps": [
     {
       "id": "core",
-      "description": "任务记录、交付物、证据及历史"
+      "description": "任务记录、交付物、证据及历史",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "ui",
-      "description": "接入 Pi 与操作协议"
+      "description": "接入 Pi 与操作协议",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "隔离验证和复核"
+      "description": "隔离验证和复核",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "states": {
@@ -70,12 +79,17 @@
       "kind": "review",
       "text": "已核对 13 文件快照与 4 个额外消费者，独立复核无阻断；运行演练由主会话执行。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T15:29:40.817Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "涉及记录校验、复核报告归档、事务、完成门禁与 Pi 展示。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/cli.js",

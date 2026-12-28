@@ -48,23 +48,6 @@ export function taskInteraction(pi: ExtensionAPI, refresh: () => void) {
 		} catch (error) { ctx.ui.notify(clean(String(error)), "warning"); }
 		finally { browsing = false; }
 	}
-	pi.registerCommand("proposals", {
-		description: "Browse proposals or filter by tags, e.g. /proposals memory,pi",
-		async handler(args, ctx) {
-			const tags = args.trim() || undefined;
-			if (ctx.mode === "tui") return show(ctx, true, undefined, tags);
-			const rows = list(ctx.cwd, "proposal", tags);
-			ctx.ui.notify(rows.map(row => `${clean(row.title)} · ${status(row)}`).join("\n") || "No proposals", "info");
-		},
-	});
-	pi.registerCommand("memory-review", {
-		description: "Open the Memory tab in Tasks",
-		async handler(_args, ctx) { if (ctx.mode === "tui") await show(ctx, "memory"); },
-	});
-	pi.registerCommand("sops", {
-		description: "Open the SOPs tab in Tasks",
-		async handler(_args, ctx) { if (ctx.mode === "tui") await show(ctx, "sops"); },
-	});
 	pi.registerCommand("tasks", {
 		description: "Browse tasks, /tasks memory, /tasks sops, /tasks artifacts [query] or /tasks proposals [tag,tag]",
 		async handler(args, ctx) {
@@ -77,7 +60,8 @@ export function taskInteraction(pi: ExtensionAPI, refresh: () => void) {
 				return ctx.ui.notify(docs.map(doc => doc.label).join("\n") || (query ? "No matching artifacts" : "No artifacts"), "info");
 			}
 			const [view, tags] = args.trim().split(/\s+/);
-			const proposals = view === "proposals" || view === "topics";
+			const proposals = view === "proposals";
+			if (view && !proposals) return ctx.ui.notify("Use /tasks, /tasks proposals, /tasks artifacts, or open memory and sops in the TUI.", "warning");
 			if (ctx.mode === "tui") return show(ctx, proposals, undefined, proposals ? tags : undefined);
 			if (proposals) {
 				const rows = list(ctx.cwd, "proposal", tags);

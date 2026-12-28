@@ -1,0 +1,279 @@
+{
+  "schema": "task/v3",
+  "id": "guard-runtime-pi-e2e",
+  "title": "隔离 Guard P2–P5 与 Pi 端到端验证",
+  "version": 14,
+  "updatedAt": "2026-12-23T09:26:21.596Z",
+  "status": "completed",
+  "proposalId": "guard-runtime-continuity",
+  "createdAt": "2026-12-23T09:15:06.339Z",
+  "scope": "仅实验目录，真实 Pi 执行、自然语言配置、工具验收、后台运行和控制",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "独立实现 P2–P5，真实 Pi E2E 覆盖恢复和验收"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "实现 Pi 执行、配置、回执、后台与用户控制",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "check",
+      "description": "端到端验证与说明",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-23T09:15:13.887Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-23T09:15:44.708Z",
+      "result": "Pi SDK 配置与执行、工具回执、调度进程和恢复控制已实现",
+      "finishedAt": "2026-12-23T09:22:46.341Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-23T09:22:46.593Z",
+      "result": "真实本地模型两轮通过，脚本化故障 E2E 通过，P1 五个场景输出符合预期",
+      "finishedAt": "2026-12-23T09:24:11.877Z"
+    }
+  },
+  "results": {
+    "t1": "Node 22.22.3 Pi SDK 1.4.0。live.mjs 本机 Ollama qwen3.5:2b 中文请求配置成功，两个实际 Pi 会话提交两份报告。e2e.mjs 脚本化推理端点验证错误配置纠正、假完成拒绝、杀调度进程自动续跑、暂停恢复、执行中停止。见 evidence/live.log 和 e2e.log。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "experiments/guard-runtime/runtime.mjs",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "experiments/guard-runtime/pi.mjs",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "experiments/guard-runtime/guard.mjs",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "experiments/guard-runtime/live.mjs",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "experiments/guard-runtime/e2e.mjs",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": "experiments/guard-runtime/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "隔离实验版 P2–P5 以本地报告为首个支持场景，验收写入与格式，不验证内容语义。旧 Guard 未改动。",
+  "review": {
+    "reason": "跨进程调度和回执一致性",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/README.md",
+        "sha256": "546241fe59678106ffebb28542d39c6fa3ac2630608ae4e77dfb5b567fbc4b0d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/e2e.mjs",
+        "sha256": "97e8bb2f0ddf9530b0fcb1b426c04703ebff9be86c5082c3196cf8ace91972ab",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/guard.mjs",
+        "sha256": "a759f1192fd0d7e40cb7af2f0751d90c0a12f5bdb81c278e27f306b8789b18b0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/live.mjs",
+        "sha256": "88d634699d44b54044e5bc85307a13ce958c2ca4a7e2bbf8ba117ad5ada2ea02",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/pi.mjs",
+        "sha256": "2a8812f94d52bcbd99c4338f25d1ee7b1f6d6b9885006b5c4adb4b89da0b0602",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "experiments/guard-runtime/runtime.mjs",
+        "sha256": "2685da4cc67dab30364732dff4787e0294ef6fcf19a5ea0df9167b484e825b8d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d",
+    "snapshot": "snapshot:guard-runtime-pi-e2e:2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-runtime-pi-e2e/evidence/live.log",
+        "sha256": "955e69c8b915f75fd2f12d3a023f1a7a7a2bb8384ca28f82cfee067b5b6a4177"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-runtime-pi-e2e/evidence/e2e.log",
+        "sha256": "fe04db869f7213d3e7919b448f290a22de5806aae1519c83cb26a639e12a0dea"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
+        "sha256": "f951bb4417b6bf5e1a405089508ecf011d11de655902b928666243365813ed1c"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts.map",
+        "sha256": "dcdffd7a35ff7f3296d93a03a984b416fac68ce55e9d5a023c13242789770518"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js",
+        "sha256": "a73f6318c5b972c3d7cf56da950a90a0920ae6b8677ad769a9b6e9fe2ec9d627"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js.map",
+        "sha256": "2ea5910b89896df5cc200c675b9d130f0f48f6f6379918035e275405d24782b3"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts",
+        "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts.map",
+        "sha256": "3c9188f9b5186b435a1b44710922eeb5cea85e03b1ca6dc4a387953f4732a504"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js",
+        "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js.map",
+        "sha256": "cd23faf3b2c8a702f4b17b78bc34243e88f89b1172d3fd851e97162c8fac0a85"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts",
+        "sha256": "e3e54b8e709e711e0f78170d36847402c8a7adfabfb8b03a4298cce7715837fe"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts.map",
+        "sha256": "4dec73eed10ef683af75921917cf8b72e43a09864a13a4bb90065535e9b7fcaf"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js",
+        "sha256": "f1f423fa8b2ea7951747cce308c32cf2b932df5aee9bb76b260272ae343eee5f"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js.map",
+        "sha256": "504bd36733be4191cbd61bafb0b5d7c0633c3be5d8659c863e2ead43906135ea"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts",
+        "sha256": "24031cfccd184dbb6a79aa3023eb998ac6a3d8597ca2dd366df3eb48e6becc22"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
+        "sha256": "5d8a29d1090832d0cac88042df437601369cdbfbc62129eef29bfc306e785f08"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
+        "sha256": "8c975b87a65a2193fe32f4661d2f3a5b94da4a430865e30520906c2ae33f119d"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
+        "sha256": "41a2de9742f8f056cab790dc8f606800b128dcf256be8b850c313266e31d9082"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-5FHV3XZG.js",
+        "sha256": "6bc2c44ea94245b62a7eb249933bbae30d4237ac4af7b77011c1f7bdc0540d9a"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
+        "sha256": "f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-KLTRI2FU.js",
+        "sha256": "ba8f3f5a565b4b29cdad06a2eb2f1d7da005b0681454eb287d8ed372ac0f14a3"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
+        "sha256": "4444844370053c1f52b4fe381f4336b1e1a1255791c9fe737931eb6687edaa90"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/sdk.js",
+        "sha256": "992a539079e42f9dc577064e971afa9972a01dbffedb035f7cb68ab204d36964"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-23T09:26:07.128Z",
+      "kind": "review",
+      "text": "复核 SDK 工具范围，真实模型日志与本地 SQLite 两条不同会话记录相符。脚本验证调度崩溃、轮间暂停和执行中停止。无阻塞项。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-23T09:26:21.268Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ],
+  "reports": [
+    {
+      "runId": "f87219ab-2f17-48f3-8c73-fe373fd1d4dd",
+      "snapshot": "snapshot:guard-runtime-pi-e2e:2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d",
+      "outcome": "no blocking findings",
+      "archiveHash": "940a653194a7eba0f8ea03c14dd8f63b8f85157b94e1acd5996df0cfd2b8810e"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核全部 mjs 语法，真实 Qwen 2/2 报告及工具会话 ID、脚本故障 E2E 与 P1 演示输出。旧 pi/bin 无 diff。仅实验报告范围，未跑完整项目套件。",
+    "at": "2026-12-23T09:26:21.268Z"
+  },
+  "completedAt": "2026-12-23T09:26:21.596Z"
+}

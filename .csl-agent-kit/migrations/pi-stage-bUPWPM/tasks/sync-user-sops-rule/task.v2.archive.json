@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "sync-user-sops-rule",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "添加用户级 SOP 更新同步规则并同步现有 SOP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户级规则要求新增、修改、移动或删除用户级 SOP 及其依赖后，使用 restore-cli 同步并核验结果，保留其他规则。"
+    },
+    {
+      "id": "t2",
+      "description": "检查 restore-cli 已配置存储与范围，同步本次迁移后的用户级 SOP，并报告实际结果及限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sync-user-sops-rule.md",
+    "sha256": "f8fa976f5a7f1686c72f8fb067047477a8abbc77b6d8e98b3b80557954ac924b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 18:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 原子追加一条英文规则并保留原有八条；加载器已读取；覆盖SOP与参考文件增改移动删除后的预览、同步、核验和失败报告。\n- T2: restore-cli backup成功，status drift=0；全部用户SOP、参考及规则共34个文件与iCloud本地镜像逐字节相同；云端上传状态未独立核验。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 规则SHA256已核对，34文件镜像一致；status成功且drift=0，iCloud服务端状态不在已验证范围。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

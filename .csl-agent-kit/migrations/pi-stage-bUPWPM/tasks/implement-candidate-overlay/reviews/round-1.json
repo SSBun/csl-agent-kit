@@ -1,0 +1,62 @@
+{
+  "taskId": "implement-candidate-overlay",
+  "snapshot": "snapshot:implement-candidate-overlay:17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/scores.json",
+    "docs/reviewer.md",
+    "evals/role-e2e.mjs",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-candidate.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-workspace.ts"
+  ],
+  "runId": "cf7df2c9-fff8-45c5-90a2-720343a488f6",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "fb32db65f3c56643a0bf47f51b82eed3051173f25dbcf2edea3546052813caae"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/rubric.md",
+      "sha256": "919ea793515474059a533aef06da8ae44ce83be46c1ed299201500bc19ebdd71"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/followup.mjs",
+      "sha256": "38d0bece359e2acd90b77f0655f24b29c762a3e171dcb78abd172487b8742934"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/bench.mjs",
+      "sha256": "9ad117f4263b054a855edc1dc4d0cf7009c2750cf0a5d95fcd827afa546ce426"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Benchmark reproducibility remains limited: report.md states that the scripts import live workspace source and skip existing result files. The historical first-round implementation and prompts cannot be reconstructed from those scripts alone. This limits attribution of the reported improvement to a particular code change; the report explicitly acknowledges the confounding prompt/input changes and lack of holdout or repeated trials.",
+    "Git reports the three core implementation files as untracked, so an empty git_diff does not establish an unchanged historical baseline. Current-file review was possible; snapshot and file-hash identity verification remains with the host as specified."
+  ],
+  "previous": [],
+  "checks": "Performed one read-only static review; no tests or scripts were run and no files or task state were changed. Read all eight review.files from their beginnings, sequentially, following every continuation through EOF, including all 1,796 lines of scores.json. Traced supplemental implementation dependencies and runtime consumers. Explicit grants and candidate-only behavior: subagent-registry.ts:310-328 passes file/directory grants into candidateReview, supplies workspace tools only when grants exist, and distinguishes candidate files from authorized workspace context. subagent-workspace.ts:81-104 enforces exact-file or recursive-directory scope; workspace-evidence.js:9-22 rejects traversal, symbolic links and .git paths while explicitly supporting directory '.'. Overlay behavior: subagent-workspace.ts:89-92 restricts proposed content to granted paths; page at 180-187 serves proposed lines; list at 149-156 merges added candidate files into existing directory listings; targets/walk and search at 158-179 and 269-288 consume that merged view. Baseline Git: 290-301 forces disk reads and labels results as excluding candidate changes; gitPage disables external diff/text conversion and optional locks. Mandatory candidate coverage: subagent-candidate.ts:13-19 constructs frozen sections and cursors, 41-51 enforces page progression, and 54-59 rejects incomplete coverage independently of workspace reads. Identity and drift: candidateReview.current at 20-28 checks parent/root, exact candidate retrieval/status, dependencies and disk baselines; check at 54-59 verifies observed files and traversed directory versions. Runtime finalization at subagent-runtime.ts:188-194 rejects invalid reports; result at 827-835 rechecks completed review validation and removes output on drift. Fresh-run restrictions and preset tool subsets are enforced in subagent-registry.ts:158-179. Candidate revision/discard invalidates exact references through ChangeBook.get/update at subagent-changes.ts:36-55. Inspected structured report parsing separately from the active legacy host protocol: parseReport checks schema, unique IDs and outcome/evidence consistency, while taskReport preserves legacy text consumers. Reviewed role-e2e.mjs as source evidence only: it exercises candidate-only review, overlay reads, unchanged disk, unauthorized inputs, mandatory coverage failure and task drift, but was not executed. No supported consequential defect was demonstrated.",
+  "authorEvidence": "Examined evidence/report.md, the complete scores.json, benchmark rubric.md, and the bench.mjs and followup.mjs scripts without execution. The scripts define eight paired synthetic cases, instantiate the registered candidate reviewer and workspace tools, and compare plain/CSL with changes-only/granted views. The recorded followup scores show all eight broken cases verified in both granted-view arms, one safe-case alert for plain review, and no safe-case alerts or invalid reports for CSL. These are inherited recorded observations, not independently rerun results. The report appropriately limits its conclusion to this sample and identifies simultaneous prompt/input changes, live-source scripts, no independent holdout, no repeated stability assessment and no repair-completion measurement.",
+  "limits": "Scope was the supplied current snapshot snapshot:implement-candidate-overlay:17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd, with supplemental reads limited to relevant granted dependencies and benchmark evidence. No tests, model calls, filesystem mutations or completion authorization were performed. Raw model logs and every individual benchmark transcript were not independently audited; aggregate benchmark results are therefore author evidence. Host-provided snapshot/hash validation was not duplicated. Findings: none."
+}

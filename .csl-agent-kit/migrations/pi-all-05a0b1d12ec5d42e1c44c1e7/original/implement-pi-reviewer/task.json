@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "implement-pi-reviewer",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Pi 角色和快照只读审查接入",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "P2 角色和只读检索可用，R2 配置、报告与快照关联并保留现有审查边界。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "2fe32e817c3a7703e378b6846bbbae957b927602de0965e955d8aa02024be6df"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-pi-reviewer.md",
+    "sha256": "2843c4a7b8a32dc562a3817e7081bcafab6381dea3f55fa3852c0df20f9879dd",
+    "kind": "task",
+    "parent": "subagent-review-integration",
+    "status": "completed",
+    "original": "Completed (2026-12-14 20:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "先通过角色和受限工具建立上下文，再核对模型与快照，最后验证报告登记和失效。",
+    "result": "- T1: 两版 SDK 离线派发、角色检索、受管报告登记与失效观察，类型及技能检查无失败，见日志 002。\n- Review gate: Skipped — [no-subagent] 当前 Pi 会话只有 P1 无工具分析与配置查询，未加载独立审查入口。",
+    "verification": "- Passed: 双版本离线集成和类型检查、快照与主题复核通过，未执行真实 P2 审查。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

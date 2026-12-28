@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "artifacts-tab",
   "title": "将产物整合到任务面板标签",
   "version": 28,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "build",
-      "description": "整合三个标签"
+      "description": "整合三个标签",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证命令和切换"
+      "description": "验证命令和切换",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T09:03:07.057Z",
@@ -63,6 +69,12 @@
       "kind": "review",
       "text": "核对第三标签与导航、筛选及原有标签位置，独立审查无阻断发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:12:42.982Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v27: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -94,9 +106,8 @@
   ],
   "summary": "产物作为任务浏览器第三个标签，保留 /tasks artifacts 筛选直达。",
   "review": {
-    "grade": "R2",
     "reason": "共享浏览器的键盘与鼠标导航",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

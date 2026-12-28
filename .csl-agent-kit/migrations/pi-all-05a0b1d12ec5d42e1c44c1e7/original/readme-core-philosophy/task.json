@@ -1,0 +1,207 @@
+{
+  "schema": "task/v2",
+  "id": "readme-core-philosophy",
+  "title": "在 README 首屏呈现开发者掌控项目的核心理念",
+  "version": 12,
+  "updatedAt": "2026-12-25T10:47:23.752Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T10:46:21.544Z",
+  "scope": "只改十语 README 首屏",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保留英文原句并同步译文"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "copy",
+      "description": "同步首屏引言"
+    },
+    {
+      "id": "verify",
+      "description": "核对十语差异"
+    }
+  ],
+  "startedAt": "2026-12-25T10:46:37.429Z",
+  "states": {
+    "copy": {
+      "status": "completed",
+      "startedAt": "2026-12-25T10:46:49.697Z",
+      "result": "十语标题下新增引言",
+      "finishedAt": "2026-12-25T10:47:20.961Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-25T10:47:21.199Z",
+      "result": "核对十份第七行及英文原文，移除新增两行后均与 HEAD 一致，git diff --check 通过。",
+      "finishedAt": "2026-12-25T10:47:21.674Z"
+    }
+  },
+  "results": {
+    "t1": "核对十份第七行及英文原文，移除新增两行后均与 HEAD 一致，git diff --check 通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc0",
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc1",
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc2",
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc3",
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc4",
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc5",
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc6",
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc7",
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc8",
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc9",
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "十语首页加入开发者第一人称引言。未发布。",
+  "required": false,
+  "review": {
+    "reason": "仅在文档首屏加入用户指定引言与译文，读者范围清晰，原文可直接比对，其他内容不变，排版易恢复，无强制审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "44ee9cf35b654122bf2eb4cde397944a37d3af12ac7f4cb6ac18ccfe06f795d5",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "904878d0aeb78022edf64a54325c8dd2b8e19bbde4ac93a2516651e8a37de80d",
+        "git": "ed36e2f7f72ce0aab56b3b95113ea3e152bfb6c724cc37d2e47f06f21dfdc1d8"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "69dddaa5e9717e79e489aeda4bf7d1278beb142af6e8988c5a8624aacf583c63",
+        "git": "c88f0ddbb7a94acfdcc13d449c44b019190d5cb1c5f269bd8d0766f261adfcf5"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "00cc89b26e5d4d28ff41f9534afda886cea58b0b57760fac06b04c6d7f82e0de",
+        "git": "a4968735def1ca8e5c1135e9488c4852ee907acde2eefa87394970a20d50d08e"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "49190fb78a8fa42bc76c9dbcbf8dacead61da06c5c76fdea590470301cea26c5",
+        "git": "57311ec263b827aeb4c7c122adb1d8f8c9ccf28ebc708730d45fb6334fd608f8"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "269d405c233abf406e6e9e87d3b0629c035d99af4e1ca1f91e34290040f15eca",
+        "git": "bc5d423d720a48ef0149997807e34ae773e7ac31a9460ec9d4d2078baf2eeb90"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "e26f16e3e3c468372fee867edcce981bd3dfa53ada69d13cfc81ae80832bbf85",
+        "git": "bc6461a1733760297e525a03c1d9f34ead66dc4711407a56aa9b420f26b1c214"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "310adddf9ab9e96b3dac972a025c68192cbed38584140bf0070191119b685cb1",
+        "git": "d840ff361bcea481eb82fbc1964f05da531f1164cd74ffe5fddf923cd46eebf5"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "01fb8df85cdb7917c80e44c5183712f33bd27d55da74f471e7a55048a6a2ba35",
+        "git": "ce92a32350edfde6f7b280b6966d5c2dfae04c3c5139ec069e9006ad939d5829"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "d1c1690dfa4bfb7d3d8ce8578e26213e7a9b1e276b0fcd62ab45c32887a7f216",
+        "git": "c371914a6ab1eb92d0399db209f539f97f3f2834346e3fc405daf8dcd0a26de9"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "08e6f471d54fffdd301a1adc7644d208a8496915f03cb31c9b6ab63d6a1b79db",
+    "snapshot": "snapshot:readme-core-philosophy:08e6f471d54fffdd301a1adc7644d208a8496915f03cb31c9b6ab63d6a1b79db"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对十份第七行及英文原文，移除新增两行后均与 HEAD 一致，git diff --check 通过。",
+    "at": "2026-12-25T10:47:23.240Z"
+  },
+  "completedAt": "2026-12-25T10:47:23.752Z"
+}

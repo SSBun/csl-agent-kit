@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "local-markdown-link-style-three",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一内置 SOP 的本地 Markdown 链接格式",
+  "targets": [
+    {
+      "id": "t2",
+      "description": "本地文件与目录链接目标使用完整绝对 file:// URL 且不加尖括号；标签内容不受此规则限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/local-markdown-link-style-three.md",
+    "sha256": "6d29d3ff666de9d5a96e96013c4c78c9870567c27a42c40729c9e6208e27ed3b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 16:31)",
+    "steps": {},
+    "targetStates": {
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已通过 SOP 正文回读及 Python 结构断言确认仅第3种链接格式，覆盖目录、编码和优先级例外\n- T2: 静态断言确认正文与完成条件不限制标签，完整绝对 file URL 和无目标尖括号要求保留\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最新SOP快照确认不再强制短标签或禁止完整路径标签",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

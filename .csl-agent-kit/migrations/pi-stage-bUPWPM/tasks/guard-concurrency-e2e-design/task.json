@@ -1,0 +1,83 @@
+{
+  "schema": "task/v3",
+  "id": "guard-concurrency-e2e-design",
+  "title": "设计并发子代理、Loop 失败和 Esc 中断 E2E",
+  "version": 10,
+  "updatedAt": "2026-12-28T07:45:56.505Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T07:42:02.980Z",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "design",
+      "description": "可复现的跨系统故障场景和验收断言"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "交付一份统一的端到端测试设计",
+  "steps": [],
+  "startedAt": "2026-12-28T07:42:12.455Z",
+  "notes": [
+    {
+      "at": "2026-12-28T07:42:12.565Z",
+      "kind": "decision",
+      "text": "跨会话中断及并发状态交互",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-28T07:45:56.382Z",
+      "kind": "review",
+      "text": "已复核中断链、等待与取消差异、故障矩阵及实际运行边界。无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "required": true,
+  "results": {
+    "design": "核对 Pi 编辑器 Esc、子代理 wait、Guard interrupt/settled、Task 节点及注册路径，检查 2 条主链、19 个场景与本地链接。仅设计，未执行。"
+  },
+  "deliverables": [
+    {
+      "id": "matrix",
+      "targetIds": [
+        "design"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/concurrency-e2e.md",
+      "change": "created"
+    }
+  ],
+  "childVersions": {},
+  "summary": "设计并发、故障、真实 Esc 和重启恢复测试。区分执行者失败、Task 状态和 Mission 结算。未执行。",
+  "review": {
+    "reason": "核对多个运行时交互的可复现性",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/concurrency-e2e.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247",
+    "snapshot": "snapshot:guard-concurrency-e2e-design:a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "520f0ccc-7add-496c-b144-628291f67dd9",
+      "snapshot": "snapshot:guard-concurrency-e2e-design:a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247",
+      "outcome": "no blocking findings",
+      "archiveHash": "e5374d7c800992672ffa2851d6b2e0f5286f1ae9ec5f9fa724f9fea11787dd0d"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T07:45:56.505Z",
+    "evidence": "Completion checks passed for snapshot:guard-concurrency-e2e-design:a1b0b23499ee90b95a881d12af51f475eb1dff6a9ec9a6d8cfa2a43dee373247 (reviewed)."
+  },
+  "completedAt": "2026-12-28T07:45:56.505Z"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "open-guard-overlay-from-status",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "点击 Pi 的 Guard 状态在原会话中打开浮窗",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "点击 Pi 底部 Guard 状态时，有一个 Guard 就打开与 /guard chat 相同的浮窗；有多个时可选择后在浮窗打开。"
+    },
+    {
+      "id": "t2",
+      "description": "没有 Guard 时，点击状态在 Pi 内打开可取消的创建表单；填写名称后使用内置角色进入配置对话，并沿用显式启动监督。"
+    },
+    {
+      "id": "t3",
+      "description": "状态栏点击不新建或切换终端；显式 Rex 打开命令继续可用。"
+    }
+  ],
+  "scope": "用户确认只修改 Pi 底部 Guard 状态的点击入口。无实例时用 Pi 名称表单，复用内置角色和显式启动步骤。保留已有键盘命令、面板实例行和 Rex 入口。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/open-guard-overlay-from-status.md",
+    "sha256": "a515457e0151e068fc76b5afba43ee82afb262dc0095580d8b1188ee4dcc8a08",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 10:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 让底部状态、Pi 聊天命令和名称表单共用同一个弹窗入口，统一防止重复打开。\n2. 用真实 Pi 交互模式和本机模拟模型核对鼠标、取消、已有单个及多个实例和 Rex 显式入口。\n3. 更新使用说明，记录验证与评估。",
+    "result": "- T1: Pi 1.8.0 原生交互模式接收真实格式鼠标事件，单实例打开同一聊天，多实例显示可取消选择并打开选定实例；主会话草稿保留。证据 footer-interaction.json。\n- T2: 零实例打开名称输入框，取消后无 Guard 或模型请求。填写后仅创建一个待配置实例，角色 Session Guard，未启用监督、没有计时。证据 footer-interaction.json。\n- T3: 点击各分支没有调用 Rex 导航，显式 `/guard open` 和裸命令仍到达原导航出口，键盘聊天及生命周期回归通过。证据 footer-interaction.json、keyboard-chat-regression.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终内容与验证范围一致，类型、空白及两轮隔离观察通过，未操作实际 Rex 或运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

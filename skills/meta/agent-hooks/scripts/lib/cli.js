@@ -32,6 +32,7 @@ function parseOptions(args) {
       continue;
     }
     const name = argument.slice(2);
+    if (name === "host") throw new Error("Unknown option: --host");
     if (boolean.has(name)) options[name] = true;
     else {
       index += 1;
@@ -46,8 +47,7 @@ function runCli(args, io = console) {
   try {
     const [command = "help", ...rest] = args;
     const options = parseOptions(rest);
-    if (options.host !== undefined && options.host !== "pi") throw new Error("Only Pi is supported");
-    if (command === "help" || options.help) return printAgentHooksHelp(io);
+    if (["help", "--help", "-h"].includes(command) || options.help) return printAgentHooksHelp(io);
     if (command === "list") return listCommand(options, io);
     if (command === "show") return showCommand(options, io);
     if (command === "create") return createCommand(options, io);

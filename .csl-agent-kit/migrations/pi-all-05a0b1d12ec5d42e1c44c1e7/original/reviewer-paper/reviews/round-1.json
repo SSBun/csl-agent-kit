@@ -1,0 +1,79 @@
+{
+  "taskId": "reviewer-paper",
+  "snapshot": "snapshot:reviewer-paper:c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102",
+  "files": [
+    "docs/reviewer-paper-outline.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "按详细中文论文提纲审阅，覆盖研究问题、系统设计、实验、局限与后续验证，不以成稿要求判定缺陷。",
+        "location": "docs/reviewer-paper-outline.md:1–235",
+        "observed": "已从头读完提纲全部两页。提纲覆盖定义、六个研究问题、权限与版本边界、报告契约、证据核查、并行与恢复、评分、实验结果和有效性威胁，并安排相关工作检索及复现附录。未把尚待完成的文献核验、源码追踪或生产实验宣称为已完成。未发现有证据支持的阻塞遗漏。"
+      },
+      {
+        "requirement": "复杂任务的主表、推荐与反例应忠实于所供实验报告。",
+        "location": "docs/reviewer-paper-outline.md:148–165；.csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md:5–35",
+        "observed": "逐格核对第12章六行主表，三个模型的完全正确报告数均与报告一致；输入重放的23、19、18分别对应报告的16+7、13+6、12+6。8.59秒与10.16秒、35次aborted、24配置和32变化位置也一致。提纲保留单跑A答对settle这一反证，没有据并行补回n=6推导并行普遍优越，也没有把事后重放计作线上端到端测量。"
+      },
+      {
+        "requirement": "预算恢复与多轮复核的收益应保留分母、失败路径及因果限制。",
+        "location": "docs/reviewer-paper-outline.md:120–145；.csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md:7–28；.csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md:7–33",
+        "observed": "110/128首轮完全正确、恢复后125/128及16K恢复后32/32与预算报告一致；提纲明确上下文、提示和预算同时变化，不能分离贡献。G+V的31/32与多轮报告一致，并安排解释GG分母减半、共享结果不能视为独立重复、混合告警、复核误删和事后探索。有效但语义错误的报告不进入自动恢复这一失败路径也得到覆盖。"
+      },
+      {
+        "requirement": "区分现有实现、在线实测、离线重放和拟议设计，保留权限来源、范围与验收责任。",
+        "location": "docs/reviewer-paper-outline.md:13、62–116、169–191；docs/reviewer.md:7–100",
+        "observed": "提纲明确四种证据标签，Candidate绑定id/revision/digest，Task绑定taskId/snapshot，候选反馈不能抵扣任务审查，最终验收由主代理负责。拟覆盖项目角色信任、权限上限、授权依赖、证据失效及权限缺失；整体截止时间、原子告警和更细匹配均作为提案。对照设计文档，未将其中下一版恢复规则或待实现的验收展示机制直接表述为已验证实现。"
+      },
+      {
+        "requirement": "限制结论外推，区分发现正确、证据正确、交付有效和修复成功。",
+        "location": "docs/reviewer-paper-outline.md:25–43、98–106、122–138、181–208",
+        "observed": "提纲单列错误反例、观察时点、输出位置与根因计分差异，要求同时报告V/N、E/N和E/V，保留无效报告于端到端分母。另列修复交付失败、人工分组可见、追加项目受早期结果影响、重复样本相关、路由负载和合成项目外推限制。对于重放，明确未提出输入便没有探针，且未复现不能直接证明无缺陷。"
+      }
+    ],
+    "risks": [
+      "第10章及第11章部分历史实验数字依赖材料索引中未获本次读取授权的报告，例如Basic 12/12、CSL 10/12、格式消融和Flash 75/96。本次无法独立确认这些数值及原始分母；影响Target的历史证据核验，不构成已证实错误。",
+      "开篇12.95秒和15.08秒的精确时延未出现在所供汇总报告中，原始会话不在本次授权文件范围内，因此未验证这两个数值。",
+      "本次仅核对提纲与所供设计、实验报告，未获源码授权，不能确认现有实现描述与当前代码完全一致。提纲已将固定源码版本下的真实入口追踪列为正式稿工作；实现层权限撤销、错误恢复及版本失效机制仍需届时验证。"
+    ],
+    "previous": [],
+    "authorEvidence": "已完整读取作者提供的docs/reviewer.md，以及hard-review、flash-budget、reviewer-multipass三份evidence/report.md；将其作为设计说明和继承的实验观察，与本次静态逐项对照分开。未重算评分、运行实验或读取原始会话，未将报告中的执行记录表述为本次独立实测。",
+    "limits": "实际模式为只读静态审阅。已按顺序读完review.files中的提纲全部续页，并完整读取其余四个授权文件。审阅对象为详细论文提纲，非成稿或实现验收。快照标识为snapshot:reviewer-paper:c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102；哈希及漂移核验由宿主负责，本次未独立验证。未运行测试、修改文件或改变任务状态。账本为空，无历史TR-ID需处置；无阻塞发现。"
+  },
+  "runId": "5b9ecab8-a3bc-4279-81b3-e93c3cacc6c6",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "docs/reviewer.md",
+      "sha256": "8d826d8d967eb342ecf315f4ba8d7cef3fa599d430b980dd68713b5d4e0b9fbe"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+      "sha256": "78fbc65f62ab0d8a8ec292104516555f6de2efba6d6498cd2f155fe7d5023db3"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+      "sha256": "6882a638f0bf06c91b155a5ceca4751f35f2358efe3b7ff173cca0e13c91b9b7"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+      "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "第10章及第11章部分历史实验数字依赖材料索引中未获本次读取授权的报告，例如Basic 12/12、CSL 10/12、格式消融和Flash 75/96。本次无法独立确认这些数值及原始分母；影响Target的历史证据核验，不构成已证实错误。",
+    "开篇12.95秒和15.08秒的精确时延未出现在所供汇总报告中，原始会话不在本次授权文件范围内，因此未验证这两个数值。",
+    "本次仅核对提纲与所供设计、实验报告，未获源码授权，不能确认现有实现描述与当前代码完全一致。提纲已将固定源码版本下的真实入口追踪列为正式稿工作；实现层权限撤销、错误恢复及版本失效机制仍需届时验证。"
+  ],
+  "previous": [],
+  "checks": "按详细中文论文提纲审阅，覆盖研究问题、系统设计、实验、局限与后续验证，不以成稿要求判定缺陷。 (docs/reviewer-paper-outline.md:1–235): 已从头读完提纲全部两页。提纲覆盖定义、六个研究问题、权限与版本边界、报告契约、证据核查、并行与恢复、评分、实验结果和有效性威胁，并安排相关工作检索及复现附录。未把尚待完成的文献核验、源码追踪或生产实验宣称为已完成。未发现有证据支持的阻塞遗漏。\n复杂任务的主表、推荐与反例应忠实于所供实验报告。 (docs/reviewer-paper-outline.md:148–165；.csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md:5–35): 逐格核对第12章六行主表，三个模型的完全正确报告数均与报告一致；输入重放的23、19、18分别对应报告的16+7、13+6、12+6。8.59秒与10.16秒、35次aborted、24配置和32变化位置也一致。提纲保留单跑A答对settle这一反证，没有据并行补回n=6推导并行普遍优越，也没有把事后重放计作线上端到端测量。\n预算恢复与多轮复核的收益应保留分母、失败路径及因果限制。 (docs/reviewer-paper-outline.md:120–145；.csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md:7–28；.csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md:7–33): 110/128首轮完全正确、恢复后125/128及16K恢复后32/32与预算报告一致；提纲明确上下文、提示和预算同时变化，不能分离贡献。G+V的31/32与多轮报告一致，并安排解释GG分母减半、共享结果不能视为独立重复、混合告警、复核误删和事后探索。有效但语义错误的报告不进入自动恢复这一失败路径也得到覆盖。\n区分现有实现、在线实测、离线重放和拟议设计，保留权限来源、范围与验收责任。 (docs/reviewer-paper-outline.md:13、62–116、169–191；docs/reviewer.md:7–100): 提纲明确四种证据标签，Candidate绑定id/revision/digest，Task绑定taskId/snapshot，候选反馈不能抵扣任务审查，最终验收由主代理负责。拟覆盖项目角色信任、权限上限、授权依赖、证据失效及权限缺失；整体截止时间、原子告警和更细匹配均作为提案。对照设计文档，未将其中下一版恢复规则或待实现的验收展示机制直接表述为已验证实现。\n限制结论外推，区分发现正确、证据正确、交付有效和修复成功。 (docs/reviewer-paper-outline.md:25–43、98–106、122–138、181–208): 提纲单列错误反例、观察时点、输出位置与根因计分差异，要求同时报告V/N、E/N和E/V，保留无效报告于端到端分母。另列修复交付失败、人工分组可见、追加项目受早期结果影响、重复样本相关、路由负载和合成项目外推限制。对于重放，明确未提出输入便没有探针，且未复现不能直接证明无缺陷。",
+  "authorEvidence": "已完整读取作者提供的docs/reviewer.md，以及hard-review、flash-budget、reviewer-multipass三份evidence/report.md；将其作为设计说明和继承的实验观察，与本次静态逐项对照分开。未重算评分、运行实验或读取原始会话，未将报告中的执行记录表述为本次独立实测。",
+  "limits": "实际模式为只读静态审阅。已按顺序读完review.files中的提纲全部续页，并完整读取其余四个授权文件。审阅对象为详细论文提纲，非成稿或实现验收。快照标识为snapshot:reviewer-paper:c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102；哈希及漂移核验由宿主负责，本次未独立验证。未运行测试、修改文件或改变任务状态。账本为空，无历史TR-ID需处置；无阻塞发现。"
+}

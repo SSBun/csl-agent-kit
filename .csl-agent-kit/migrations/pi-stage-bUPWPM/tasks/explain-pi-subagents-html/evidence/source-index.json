@@ -1,0 +1,115 @@
+{
+  "version": "0.89.1",
+  "packageRoot": "/Users/caishilin/.pi/agent/npm/node_modules/pi-subagents",
+  "sources": {
+    "package.json": {
+      "sha256": "6df5a7b35bc937e7c31313e2001f8253f55fefe901fa06714f5719bc2e982060",
+      "lines": 138
+    },
+    "index.js": {
+      "sha256": "ce413b7cb2e174f76d21a29a95704dcdfdbcb3c95049833dd4009d233e5f1b01",
+      "lines": 14
+    },
+    "agents/reviewer.md": {
+      "sha256": "6cc1e874eebfb97d2273d9432aa84e8ecf10295d6002853c3a404e4c8959fd63",
+      "lines": 48
+    },
+    "src/extension/index.js": {
+      "sha256": "f00c00e0592e90e1b2d9eba059aa936e0da0ebae0cf4f99eca81772dfaa8ca74",
+      "lines": 1250
+    },
+    "src/extension/schemas.js": {
+      "sha256": "18da7fe99ff9c0d5d7e5e9d6792c0692070310395f58180bd40034fd66c44bde",
+      "lines": 315
+    },
+    "src/extension/subagent-options.js": {
+      "sha256": "76b1ac503a900a0f8cea9ce87667db18142c47977e93c77dd0599e24ff162ec2",
+      "lines": 69
+    },
+    "src/extension/public-execution.js": {
+      "sha256": "165439791a7494f005f03136a201907d505698f970dacb4f7f4dac6251238ad0",
+      "lines": 218
+    },
+    "src/agents/agents.js": {
+      "sha256": "3af055961b4fd3eebbdd61bb64b840cc1ecb0848e721795f0edc2c01e29a895b",
+      "lines": 2788
+    },
+    "src/agents/agent-selection.js": {
+      "sha256": "ea62e346e3b9ff534955787c295e5a102b46e824c92eff875efecbbf54c88646",
+      "lines": 22
+    },
+    "src/runs/shared/effective-system-prompt.js": {
+      "sha256": "00d33307a71ca4a2c7858b868acb7915293b84bf3e2b5272aaf8123bc21b9827",
+      "lines": 23
+    },
+    "src/runs/shared/child-launch.js": {
+      "sha256": "5f022fa3d2bbd12e005eeb7563e83433b011b2e0465d7c3f6d6736e68beb0fb4",
+      "lines": 257
+    },
+    "src/runs/shared/child-session.js": {
+      "sha256": "9bdd77e48456bac70341129d90c655012e0d781d7f7720c78128938aee842432",
+      "lines": 732
+    },
+    "src/runs/shared/child-tool-plan.js": {
+      "sha256": "3f44a3fd4ed1f10dc953c946bbc6727d2c867ef14ee9657d58a2ede456e6a4a8",
+      "lines": 399
+    },
+    "src/runs/shared/capability-ceiling.js": {
+      "sha256": "89662382e7d6ebab265199678c6feee9e25610e482a55eb6a55ffdc16d4059b6",
+      "lines": 179
+    },
+    "src/runs/shared/permissions.js": {
+      "sha256": "5386e6c6e4a533667b0b47e421ea15cea33626ee420e91a6d36ad3bb0f672806",
+      "lines": 94
+    },
+    "src/runs/shared/subagent-prompt-runtime.js": {
+      "sha256": "bf22f1484a4c39f1d890aeccc01183995e63ee53e54c0e0e8374705e691435e9",
+      "lines": 824
+    },
+    "src/runs/foreground/subagent-executor.js": {
+      "sha256": "6479b92079bb85eb0d44f327a3b4ba3e494a7f5658a96edc207e6e30be135aa9",
+      "lines": 8039
+    },
+    "src/runs/foreground/execution.js": {
+      "sha256": "f712e0f7b52d05147107e19c034739bc9fc68aad5790fb37e51d14a0ef21376c",
+      "lines": 2274
+    },
+    "src/runs/background/async-execution.js": {
+      "sha256": "3c1e6ee254d339a4a538b9d257a8582dbfd9983552d7fbfed8d981aa2e6cf4af",
+      "lines": 2186
+    },
+    "src/runs/background/runner-child-launch.js": {
+      "sha256": "d7f26350525f754fb5a398cd25eafd39f525f14001946a8c1f1e7fecf870c5fe",
+      "lines": 71
+    },
+    "src/runs/background/runner-child-sessions.js": {
+      "sha256": "d515a9e25da8f53d119a19d693e23d4f5c87760e9b90d702a6cc064dcc82365e",
+      "lines": 34
+    },
+    "src/workflows/workflow-script-worker.js": {
+      "sha256": "6a36234b0016116b42d7d2af8205016f4b5854afd110359840e394c685797b65",
+      "lines": 81
+    },
+    "workflow-script-worker.cjs": {
+      "sha256": "b9448836ea3030ea9e7002c35bc2437f19e33f6eb9d3a58837c97dde70ca2a3d",
+      "lines": 1345
+    },
+    "src/workflows/scripted-workflow.js": {
+      "sha256": "b8b99480061a09f4e828e07ce24d88dc7fd5cc537e8c19dfcd1f74b19e41524d",
+      "lines": 1958
+    },
+    "src/runs/shared/parallel-utils.js": {
+      "sha256": "efb5346b83ebcd700bda522ae325fe3d40ecda79bd5a7c5bd1b4abb6a9bfc247",
+      "lines": 125
+    },
+    "src/shared/artifacts.js": {
+      "sha256": "788564bec94f92bf1f61471de3c3c9709f1da93e3b08280212c835acead4cfc3",
+      "lines": 382
+    }
+  },
+  "htmlBytes": 69574,
+  "htmlSha256": "7a66ba595f51008c586966ff1cf618ef8092f87dc1239e17dcad6642a8f8e72a",
+  "structuralIssues": 0,
+  "externalAssets": 0,
+  "projectTestSuitesRun": false
+}

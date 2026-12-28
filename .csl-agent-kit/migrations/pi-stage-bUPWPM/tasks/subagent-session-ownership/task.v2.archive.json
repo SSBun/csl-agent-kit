@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-ownership",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.3.3 子代理存档单写者锁",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "同一主会话存档跨进程只允许一个写者，其余实例只读，正常退出或崩溃后可安全接管，批量清理遵守同一锁。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "6ea49c7417b08cfe0035785f15e7d3f4b3758a86262d8a2b45defa3a26949c6d"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-session-ownership.md",
+    "sha256": "17ab5f8aaa4d7476caed2119797061e7da095dab234b901e1b6064874ff6e7b6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-session-ownership/reviews/round-01.md",
+        "hash": "97a0bc582c33c709df2baac800bbcbf5273488baf76c0db30cb83d146f4cbab9",
+        "snapshot": "artifacts/subagent-session-ownership/evidence/eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57.json",
+        "digest": "eb9f78b33cdc735cc01d7c6884aedb5c4204eea16323b063ca64a460cda6ea57",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-session-ownership/reviews/round-02.md",
+        "hash": "d2e8d4904e0cc4898dd634ee972472b4b45bcf429aada9d3267507ac45703a9d",
+        "snapshot": "artifacts/subagent-session-ownership/evidence/bcaa527ec6c6bdbe1c4c8a12ee02e1eeddd8bf237da5a1c39c3f4d173cc88f88.json",
+        "digest": "bcaa527ec6c6bdbe1c4c8a12ee02e1eeddd8bf237da5a1c39c3f4d173cc88f88",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "每个存档使用独立的本机 SQLite 事务。打开前竞争所有权，竞争失败仅展示快照。批量删除在同一事务锁下复核。隔离目录模拟并发和异常退出。",
+    "result": "- T1: 日志 001 双 SDK 进程验证，002 只读归档统计写入前后保持 146 字节。\n- Review gate: Passed — TR-1 经统计缓存、写者更新前后隔离观察和复审解决。无剩余阻断。",
+    "verification": "- Passed: 两版 SDK 严格类型检查、跨进程隔离演示、只读归档统计、用例语法、两轮报告与快照验证通过。未跑测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

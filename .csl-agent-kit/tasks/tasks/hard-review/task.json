@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "hard-review",
   "title": "复杂单模型审查对照",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "design",
-      "description": "构造并验证任务"
+      "description": "构造并验证任务",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "collect",
-      "description": "盲评与并行实验"
+      "description": "盲评与并行实验",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "核验结果和推荐"
+      "description": "核验结果和推荐",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T16:40:58.514Z",
@@ -140,9 +149,8 @@
   ],
   "summary": "默认一次契约追踪，可验证时试组合提示加重放。仅合成任务。",
   "review": {
-    "grade": "R2",
     "reason": "实际模型比较与行为判定",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/bench.mjs",
@@ -240,6 +248,12 @@
       "kind": "review",
       "text": "核实独立静态审查，无阻塞。非生产链路，未实施配置。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T17:20:55.904Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

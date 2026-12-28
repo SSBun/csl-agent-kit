@@ -1,0 +1,51 @@
+    ╭──────────────────────────────────────────────────────────────────────────────────────────╮
+    │ Overview  Plan  [Execution]  Results  Review  History                                3/6
+    ├──────────────────────────────────────────────────────────────────────────────────────────┤
+    │ 修正分支图对齐并添加状态色块
+    │ 2 nodes · 2 completed
+    │ ▌ Step 1  分离轨道和状态绘制   completed
+    │ ▌ 08:46:15 → 08:47:44 · 1m 29s
+    │ ▌
+    │ ▌ Result
+    │ ▌ 轨道只绘制制表线，状态和动画移到矩形反色标签。
+    │ ▌ Step 2  检查多宽度、动画和复制   completed
+    │ ▌ 08:47:44 → 08:48:19 · 35s
+    │ ▌
+    │ ▌ Result
+    │ ▌ 五档宽度均有 17 个底色标签，13 个节点动画前后列一致，Plan 有 6 个标签，内存复制无
+    │ ▌ ANSI。
+    │ y Line · Y Tab · m Markdown · Tab Sections · Esc Back · ↑↓ / Ctrl+P/N Scroll
+    ╰──────────────────────────────────────────────────────────────────────────────────────────╯
+OK graph-status-badges
+    ╭──────────────────────────────────────────────────────────────────────────────────────────╮
+    │ Overview  Plan  [Execution]  Results  History                                        3/5
+    ├──────────────────────────────────────────────────────────────────────────────────────────┤
+    │ Build the evaluation pipeline · Preview
+    │ 6 nodes · 1 completed · 2 in progress · 1 blocked · 2 pending
+    │ ▌ Step 1  Validate 240 evaluation cases   completed
+    │ ▌ 10:23:46 → 10:26:46 · 3m 0s
+    │ ▌
+    │ ▌ Result
+    │ ▌ Validated 240 cases. All inputs match the shared schema.
+    │ ▌ Plan 1 · input · worker · demo-validation
+    │ ▌ Task 2  Calculate quality scores   ⠋ in progress
+    │ ▌ Started 10:27:46 · 16m 0s
+    │ ▌
+    │ ▌ Progress
+    │ ▌ ██████░░░░░░░░░░░░  1/3 steps
+    │ ▌ Task 3  Build comparison report   ⠋ in progress
+    │ ▌ Started 10:27:46 · 16m 0s
+    │ ▌
+    │ ▌ Progress
+    │ ▌ █████████░░░░░░░░░  1/2 steps
+    │ ▌ Step 4  Compare timing   blocked
+    │ ▌
+    │ ▌ Blocker
+    │ ▌ No baseline
+    │ ▌ Step 5  Merge results   pending
+    │ ▌ Waiting for metrics, report, latency
+    │ ▌ Step 6  Review the final report   pending
+    │ ▌ Waiting for merge
+    │ y Line · Y Tab · m Markdown · Tab Sections · Esc Back · ↑↓ / Ctrl+P/N Scroll
+    ╰──────────────────────────────────────────────────────────────────────────────────────────╯
+OK pipeline

@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "scope-review-and-task-records",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "收窄 adversarial review 与任务记录边界",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/scope-review-and-task-records.md",
+    "sha256": "fdc94ac98535f5cb855d3e33c2581fce51cc050a6fb6d38981acdb3d0c0e57eb",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 收窄默认 agent 规则和当前项目规则中的任务记录触发条件。\n2. 收窄 adversarial review 的适用范围，并列出可机械验证的豁免项。\n3. 更新纠错经验与工作区约定，执行规则审计和独立复核。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

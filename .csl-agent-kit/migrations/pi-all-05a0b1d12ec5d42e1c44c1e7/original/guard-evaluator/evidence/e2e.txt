@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: P3 bounded loop sends ten times, distinct tasks, no eleventh
+ok 1 - P3 bounded loop sends ten times, distinct tasks, no eleventh
+  ---
+  duration_ms: 4974.873792
+  type: 'test'
+  ...
+# Subtest: P3 weather coalesces missed windows, preserves anchor and resumes same task
+ok 2 - P3 weather coalesces missed windows, preserves anchor and resumes same task
+  ---
+  duration_ms: 542.04
+  type: 'test'
+  ...
+# Subtest: P3 no-progress limit ignores notes and resets only on a new receipt
+ok 3 - P3 no-progress limit ignores notes and resets only on a new receipt
+  ---
+  duration_ms: 598.621708
+  type: 'test'
+  ...
+# Subtest: P4 stage verification, reopen a completed task and finish after reassessment
+ok 4 - P4 stage verification, reopen a completed task and finish after reassessment
+  ---
+  duration_ms: 2376.583208
+  type: 'test'
+  ...
+# Subtest: P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+ok 5 - P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+  ---
+  duration_ms: 2374.880458
+  type: 'test'
+  ...
+# Subtest: P4 stale assessments cannot close a changed task
+ok 6 - P4 stale assessments cannot close a changed task
+  ---
+  duration_ms: 429.559541
+  type: 'test'
+  ...
+# Subtest: P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+ok 7 - P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+  ---
+  duration_ms: 1105.517125
+  type: 'test'
+  ...
+# Subtest: P5 timed out unreceived wake retries the same Task and rejects the old wake
+ok 8 - P5 timed out unreceived wake retries the same Task and rejects the old wake
+  ---
+  duration_ms: 211.270959
+  type: 'test'
+  ...
+# Subtest: P5 confirmed non-delivery after restart, bounded=true
+ok 9 - P5 confirmed non-delivery after restart, bounded=true
+  ---
+  duration_ms: 523.564417
+  type: 'test'
+  ...
+# Subtest: P5 confirmed non-delivery after restart, bounded=false
+ok 10 - P5 confirmed non-delivery after restart, bounded=false
+  ---
+  duration_ms: 944.839583
+  type: 'test'
+  ...
+# Subtest: P5 late result after stop and restart only updates the receipt ledger
+ok 11 - P5 late result after stop and restart only updates the receipt ledger
+  ---
+  duration_ms: 520.499334
+  type: 'test'
+  ...
+# Subtest: P5 loss after goal repair commit recovers the original running task
+ok 12 - P5 loss after goal repair commit recovers the original running task
+  ---
+  duration_ms: 1737.869458
+  type: 'test'
+  ...
+# Subtest: P5 persisted last slot cannot replay, verified reconciliation closes once
+ok 13 - P5 persisted last slot cannot replay, verified reconciliation closes once
+  ---
+  duration_ms: 1158.2035
+  type: 'test'
+  ...
+# Subtest: P5 restart before wake, stop fence, UI and stale event rejection
+ok 14 - P5 restart before wake, stop fence, UI and stale event rejection
+  ---
+  duration_ms: 457.329625
+  type: 'test'
+  ...
+# Subtest: P5 duplicate delivery ID in a later round is held
+ok 15 - P5 duplicate delivery ID in a later round is held
+  ---
+  duration_ms: 1152.630125
+  type: 'test'
+  ...
+# Subtest: Evaluator rejects incomplete, stale and contradictory final reports
+ok 16 - Evaluator rejects incomplete, stale and contradictory final reports
+  ---
+  duration_ms: 5.410791
+  type: 'test'
+  ...
+# Subtest: E2E Pi Goal dispatches fresh read-only Evaluators, repairs every gap and persists both decisions
+ok 17 - E2E Pi Goal dispatches fresh read-only Evaluators, repairs every gap and persists both decisions
+  ---
+  duration_ms: 3121.273375
+  type: 'test'
+  ...
+# Subtest: P5 Pi extension dispatch, tool admission, external receipt and settlement
+ok 18 - P5 Pi extension dispatch, tool admission, external receipt and settlement
+  ---
+  duration_ms: 1799.916542
+  type: 'test'
+  ...
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 19 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+  ---
+  duration_ms: 559.563333
+  type: 'test'
+  ...
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+ok 20 - Explorer session uses scoped tools even for Pi built-in names
+  ---
+  duration_ms: 20.354042
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24544.409583

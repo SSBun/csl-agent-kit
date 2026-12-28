@@ -1,0 +1,172 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-memory-access",
+  "title": "Full Agent 按需读取当前项目记忆",
+  "version": 17,
+  "updatedAt": "2026-12-19T10:07:39.000Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T09:59:17.393Z",
+  "scope": "只读检索和证据回读，不继承 Task 或完整合同",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "memory",
+      "description": "Agent 能原生检索项目经验并回读对应版本，隔离其他作用域及角色"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "wire",
+      "description": "接入项目记忆读取"
+    },
+    {
+      "id": "verify",
+      "description": "验证范围、版本和角色隔离"
+    }
+  ],
+  "startedAt": "2026-12-19T09:59:24.908Z",
+  "states": {
+    "wire": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:59:25.021Z",
+      "result": "仅 Agent 注册原生项目检索和命中回读，提供单次和全局关闭选项。",
+      "finishedAt": "2026-12-19T10:01:22.778Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T10:01:22.900Z",
+      "result": "两个 SDK 在临时项目和隔离记忆库验证检索、证据、旧版本拒绝、用户及复制项目隔离、禁用和角色隔离。",
+      "finishedAt": "2026-12-19T10:02:28.166Z"
+    }
+  },
+  "results": {
+    "memory": "TR-1 重新检索带来源的关系，四个真实关系均返回 URI。TR-2 比较含来源的关系摘要，双 SDK 模拟实体改名后拒绝旧命中并重新检索成功。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T10:04:47.325Z",
+      "kind": "review",
+      "text": "确认关系命中的来源和版本缺口。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T10:07:38.527Z",
+      "kind": "review",
+      "text": "TR-1 与 TR-2 已复核解决，关系来源和变更拒绝已验证。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "ad8c8917-64f9-4cc3-a19b-3ac799bde933",
+      "snapshot": "snapshot:subagent-memory-access:32b63f26dbf00ff3cce7f62f410393f8b228d1b3d6f67bbae581515c5eebf249",
+      "outcome": "findings",
+      "archiveHash": "b6e40f29aa6785c3f0504dfcfa231892228d18ba2f82c31d00f71a74d6a9a0a0"
+    },
+    {
+      "runId": "4039a99c-aadd-4fb0-b2f0-5fb0794f6c3d",
+      "snapshot": "snapshot:subagent-memory-access:e11d07fb63432bb011a2e315de16d141510cb5b9565d69f55ffe46cc5fed2a4b",
+      "outcome": "no blocking findings",
+      "archiveHash": "806c5925f0e353b9e4ab50055d0d2be7668fb06461c95adbc21017e14cb5eff3"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "复审版本和来源",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "cfd414ef8736de2061afec3e43738a4abfe40814f3e568ce8c910326dab86272",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "2a14673a6538ed0d8ece617287785b4ba31486afea37a258c9a073f38881e9d2",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "75ec934fe83ceb7f26f32b152471a12331627ca20e977441d7a637ab6de35c77",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-memory.ts",
+        "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "b2bdc038fd63951c3853d6137daf3885d20a3f6dd81ab307f54a9b22650ad98d",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "tests/fixtures/agent-memory-session.mjs",
+        "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "d9aa37c33559067212635b7424aec0e20c66274f73a4755f59ac0f5e7e3c7d3c",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e11d07fb63432bb011a2e315de16d141510cb5b9565d69f55ffe46cc5fed2a4b",
+    "snapshot": "snapshot:subagent-memory-access:e11d07fb63432bb011a2e315de16d141510cb5b9565d69f55ffe46cc5fed2a4b",
+    "extra": [
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "c7f34760fa5c7783c3da78ac4fb3532bd971c7bf1c9e591af45cb2236aee6746"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-memory-access/evidence/sdk.log",
+        "sha256": "d796c9218ec88bd766f6db01bde64a6fa671cb912fac221eb4327a3862ccd70d"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+      },
+      {
+        "file": "bin/memory/graph-search.js",
+        "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "fa842abe710d2cd717903b3f2e8de717302672bc8e21f72d53c36517081eb97e"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "9f4831d644d1ae8b3c53634d3e0624ccb9c0facacab26a8d1b9f38bed90e9e02"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "双版本独立探针、真实关系来源抽查、类型和语法及 diff 检查通过。未运行单元套件。",
+    "at": "2026-12-19T10:07:38.772Z"
+  },
+  "completedAt": "2026-12-19T10:07:39.000Z"
+}

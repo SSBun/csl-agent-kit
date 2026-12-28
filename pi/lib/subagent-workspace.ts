@@ -66,14 +66,17 @@ async function gitPage(root: string, file: string, diff: boolean, staged: boolea
 	return value.length > outputLimit ? `${value.slice(0, outputLimit)}\nContinue at offset ${offset + outputLimit}` : value || "No changes";
 }
 
-export async function workspaceTools(ctx: ExtensionToolContext, files: string[], directories: string[], signal: AbortSignal, review: boolean, reads?: string[], overlay?: ReadonlyMap<string, string>) {
+export async function workspaceTools(ctx: ExtensionToolContext, files: string[], directories: string[], signal: AbortSignal, review: boolean | "task", reads?: string[], overlay?: ReadonlyMap<string, string>) {
 	const root = await realpath(ctx.cwd);
 	const session = ctx.sessionManager.getSessionId();
 	const explicit = new Set(files);
 	const approvedReads = new Set<string>();
 	const observed = new Map<string, Observation>();
 	const inspected = new Set<string>();
-	const covered = new Map<string, { line: number; column: number; hash: Hash }>();
+	const readFiles = new Set<string>();
+	// Task reviews track sequential reads only. Candidate and evaluator evidence stays pinned.
+	const pinned = review === true;
+	const covered = new Map<string, { line: number; column: number; hash?: Hash }>();
 	const versions = new Map<string, string>();
 	async function version(path: string) {
 		const s = await stat(path, { bigint: true });
@@ -187,7 +190,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 			return { rows: lines.slice(start - 1, end), next: end < lines.length ? end + 1 : undefined };
 		}
 		const path = resolve(file, false, !diskOnly);
-		const before = review ? await version(path) : undefined;
+		const before = pinned ? await version(path) : undefined;
 		const { value, truncation } = await host("read", { path, offset: start, limit: pageSize });
 		remember("read", file);
 		if (truncation?.firstLineExceedsLimit) throw new Error("Line exceeds Pi read limit");
@@ -213,6 +216,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 				try {
 					const result = await fn(args);
 					if (result.length > outputLimit + 256) throw new Error("Output exceeds page budget");
+					if (name === "read") readFiles.add((args as { file: string }).file);
 					return text(result);
 				} catch { throw new Error("Scoped operation failed. Check authorization, range and file type."); }
 			},
@@ -221,7 +225,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 	}
 	add("read", "Read numbered lines. Follow the returned start and column to continue.", Type.Object({ file: pathArg, start: Type.Optional(Type.Integer({ minimum: 1 })), column: offsetArg }), async ({ file, start = 1, column = 0 }) => {
 		const { rows, next } = await page(file, start);
-		const cursor = covered.get(file) ?? { line: 1, column: 0, hash: createHash("sha256") };
+		const cursor = covered.get(file) ?? { line: 1, column: 0, hash: pinned ? createHash("sha256") : undefined };
 		const track = review && !proposed.has(file) && !inspected.has(file) && cursor.line === start && cursor.column === column;
 		let result = "", end = next;
 		for (const [i, row] of rows.entries()) {
@@ -233,7 +237,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 				const part = chunk.slice(0, length);
 				if (part.length < chunk.length) {
 					if (track) {
-						cursor.hash.update(part);
+						cursor.hash?.update(part);
 						cursor.column += length;
 						covered.set(file, cursor);
 					}
@@ -242,8 +246,8 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 			}
 			result += line;
 			if (track) {
-				cursor.hash.update(chunk);
-				if (i + 1 < rows.length || next) cursor.hash.update("\n");
+				cursor.hash?.update(chunk);
+				if (i + 1 < rows.length || next) cursor.hash?.update("\n");
 				cursor.line++;
 				cursor.column = 0;
 			}
@@ -252,7 +256,7 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 			covered.set(file, cursor);
 			if (!end) {
 				const hash = observed.get(file)?.sha256;
-				if (cursor.hash.copy().digest("hex") === hash || cursor.hash.copy().update("\n").digest("hex") === hash) inspected.add(file);
+				if (!cursor.hash || cursor.hash.copy().digest("hex") === hash || cursor.hash.copy().update("\n").digest("hex") === hash) inspected.add(file);
 				else throw new Error("Host content differs from file");
 			}
 		}
@@ -359,5 +363,5 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 		}
 		return { content, sha256, mode: current.mode & 0o7777 };
 	}
-	return { tools, inspected, observed, checkDirectories, resolve, reauthorize, excerpt, approveFile, baseline };
+	return { tools, inspected, readFiles, observed, checkDirectories, resolve, reauthorize, excerpt, approveFile, baseline };
 }

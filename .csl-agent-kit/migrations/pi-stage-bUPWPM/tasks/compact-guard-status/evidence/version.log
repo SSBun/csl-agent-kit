@@ -1,0 +1,148 @@
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/footer.js 1.10.0 55b8492fb4ccda5e8f53a3a1882f091157dd85e08c9577db2f05e36020b22b88
+253         const extensionStatuses = this.footerData.getExtensionStatuses();
+254         if (extensionStatuses.size > 0) {
+255             const sortedStatuses = Array.from(extensionStatuses.entries())
+256                 .sort(([a], [b]) => a.localeCompare(b))
+257                 .map(([, text]) => sanitizeStatusText(text));
+258             const statusLine = sortedStatuses.join(" ");
+259             // Truncate to terminal width with dim ellipsis for consistency with footer style
+260             lines.push(truncateToWidth(statusLine, width, theme.fg("dim", "...")));
+261         }
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/interactive-mode.js 1.10.0 68afc9835bcebaf433b56222ac8ee5f6405312140b4bf13576c56a0ba786607f
+505         this.footer = new FooterComponent(this.session, this.footerDataProvider);
+506         this.footer.setAutoCompactEnabled(this.session.autoCompactionEnabled);
+507         this.footerContainer = new Container();
+508         this.footerContainer.addChild(this.footer);
+780         const viewport = createChatViewport({
+781             document: this.documentContainer,
+782             pendingMessages: this.pendingMessagesContainer,
+783             status: this.statusContainer,
+784             widgetsAbove: this.widgetContainerAbove,
+785             editor: this.editorContainer,
+786             widgetsBelow: this.widgetContainerBelow,
+787             footer: this.footerContainer,
+788             scrollbar: this.settingsManager.getFullscreenScrollbar(),
+789             scrollbarTrackStyle: (text) => theme.fg("scrollbarTrack", text),
+790             scrollbarThumbStyle: (text) => theme.fg("scrollbarThumb", text),
+791         });
+792         this.transcriptScrollView = viewport.transcript;
+793         this.fullscreenLayoutRoot = viewport.root;
+794         this.mountInteractiveTui(this.renderer, [
+795             this.documentContainer,
+796             this.pendingMessagesContainer,
+797             this.statusContainer,
+798             this.widgetContainerAbove,
+799             this.editorContainer,
+800             this.widgetContainerBelow,
+801             this.footerContainer,
+802         ]);
+803         // Accept text while startup completes, but only enable interrupt, exit, and submission feedback.
+804         this.defaultEditor.onAction("app.clear", () => this.handleCtrlC());
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-tui/dist/tui-alt-screen.js 1.10.0 7c3074e2f083e65664d50375c472aa5fa7df611356d937f8076cebdc8db8e303
+657             return undefined;
+658         const visited = new Set();
+659         const boxes = getLayoutBoxesAt(this.currentLayout, event.screenX, event.screenY);
+660         for (const box of boxes) {
+661             if (visited.has(box.component))
+662                 continue;
+663             if (getLayoutNode(box.component) && box.component.handleMouse === Container.prototype.handleMouse)
+664                 continue;
+665             visited.add(box.component);
+666             const result = dispatchMouseEvent(box.component, {
+667                 ...event,
+668                 x: event.screenX - box.rect.x,
+669                 y: event.screenY - box.rect.y,
+670                 width: box.rect.width,
+671                 height: box.rect.height,
+672             });
+673             if (result)
+674                 return result;
+675         }
+676         return undefined;
+677     }
+678     applyMouseDispatchResult(event, result) {
+679         const focusTarget = this.resolveMouseFocusTarget(result.focusTarget ?? result.target.component);
+680         const focusChanged = result.focus === true && this.getFocusedComponent() !== focusTarget;
+681         if (result.focus)
+682             this.setFocus(focusTarget);
+683         if (result.capture)
+684             this.mouseCapture = result.target;
+685         return (result.render ??
+686             (focusChanged ||
+687                 event.type === "press" ||
+688                 event.type === "click" ||
+689                 event.type === "drag" ||
+690                 event.type === "wheel"));
+691     }
+692     dispatchMouseToTarget(event, target) {
+693         return dispatchMouseEvent(target.component, retargetMouseEvent(event, target));
+694     }
+695     getComponentClickCount(target, x, y) {
+723                 ? this.decodeMouseButton(raw.button) === "none"
+724                     ? "move"
+725                     : "drag"
+726                 : "press";
+727         const event = this.createMouseEvent(type, raw.button, raw.x, raw.y);
+728         if (this.mouseCapture || this.mousePressTarget) {
+729             const target = this.mouseCapture ?? this.mousePressTarget;
+730             if (this.mousePressPoint && (raw.x !== this.mousePressPoint.x || raw.y !== this.mousePressPoint.y)) {
+731                 this.mousePressMoved = true;
+732                 this.lastComponentClick = undefined;
+733             }
+734             let render = false;
+735             const targetResult = this.dispatchMouseToTarget(event, target);
+736             if (targetResult)
+737                 render = this.applyMouseDispatchResult(event, targetResult);
+738             if (raw.release) {
+739                 if (!this.mousePressMoved && this.mousePressPoint?.x === raw.x && this.mousePressPoint.y === raw.y) {
+740                     const clickEvent = this.createMouseEvent("click", raw.button, raw.x, raw.y, {
+741                         clickCount: this.getComponentClickCount(target, raw.x, raw.y),
+742                     });
+743                     const clickResult = this.dispatchMouseToTarget(clickEvent, target);
+744                     if (clickResult)
+745                         render = this.applyMouseDispatchResult(clickEvent, clickResult) || render;
+746                 }
+747                 this.clearComponentMouseGesture();
+748             }
+749             if (render)
+750                 this.requestRender();
+1134                 this.selectionFocus = undefined;
+1135                 try {
+1136                     this.openUrl(clickedUrl);
+1137                 }
+1138                 catch {
+1139                     // URL activation is best-effort.
+1140                 }
+1141                 this.requestRender();
+1142                 return;
+1143             }
+1144             if (isClick) {
+1145                 const clickEvent = this.createMouseEvent("click", event.button, event.x, event.y, {
+1146                     clickCount: this.lastClick?.count ?? 1,
+1147                 });
+1148                 const overlay = this.dispatchMouseToOverlay(clickEvent);
+1149                 const result = overlay.result ?? (overlay.hit ? undefined : this.dispatchMouseToLayout(clickEvent));
+1150                 if (result) {
+1151                     const render = this.applyMouseDispatchResult(clickEvent, result);
+1152                     this.clearTextSelection();
+1153                     if (render)
+1154                         this.requestRender();
+1155                     return;
+/Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules/@earendil-works/pi-tui/dist/tui.js 1.10.0 90583355b8e777c654fc02a12003a9c950f41354e253431ad0a495c535c91fb6
+13 export function dispatchMouseEvent(component, event) {
+14     const result = component.handleMouse?.(event);
+15     if (!result)
+16         return undefined;
+17     if ("target" in result) {
+18         // The component forwarded the event to a child it hosts. Like a delegating container, it routes
+19         // keys to that child itself, so it keeps keyboard focus. Focusing the child directly would leave
+20         // focus on a detached component once the host removes it, e.g. a closed settings submenu.
+127 export function dispatchMouseToChildLines(layout, event) {
+128     let childY = 0;
+129     for (let index = 0; index < layout.children.length; index++) {
+130         const childHeight = layout.parts[index].length;
+131         if (event.y >= childY && event.y < childY + childHeight) {
+132             return dispatchMouseEvent(layout.children[index], { ...event, y: event.y - childY, height: childHeight });
+133         }
+134         childY += childHeight;
+135     }

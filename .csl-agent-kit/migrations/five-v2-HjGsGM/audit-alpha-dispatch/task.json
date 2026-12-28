@@ -1,0 +1,90 @@
+{
+  "schema": "task/v2",
+  "id": "audit-alpha-dispatch",
+  "title": "Alpha 全量更新分发与废弃代码审计",
+  "version": 11,
+  "updatedAt": "2026-12-28T05:24:02.403Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T05:20:17.300Z",
+  "scope": "静态审计及替代方案，不修改实现",
+  "intent": "plan",
+  "required": true,
+  "targets": [
+    {
+      "id": "audit",
+      "description": "按优先级列出分发依赖、删除与替换项、切换与测试"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "map",
+      "description": "追踪当前读写和消费入口"
+    },
+    {
+      "id": "report",
+      "description": "形成全量更新审计与验证矩阵"
+    }
+  ],
+  "startedAt": "2026-12-28T05:20:17.380Z",
+  "states": {
+    "map": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:20:26.551Z",
+      "result": "确认任务准入、事件、计划、进度与 UI 消费路径，发现 Mission 接口与旧调用端不同步。",
+      "finishedAt": "2026-12-28T05:21:18.428Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:21:18.546Z",
+      "result": "交付 P0/P1/P2 清单，补入并行 Mission 改造交接点。",
+      "finishedAt": "2026-12-28T05:23:42.089Z"
+    }
+  },
+  "results": {
+    "audit": "静态核对协议、create/revise、context/transition、进度事件、Guard 两套入口及测试清单，明确未落盘模块与未运行测试限制。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "audit",
+      "targetIds": [
+        "audit"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/audit-alpha-dispatch/artifacts/alpha-audit.md",
+      "change": "created"
+    }
+  ],
+  "summary": "Alpha 单契约切换审计，列明删除与保留条件、执行顺序及风险。",
+  "review": {
+    "reason": "涉及核心分发、存储及调度变化的审计建议",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/audit-alpha-dispatch/artifacts/alpha-audit.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "122f4d99856094a73c489f52720dd2e56efd652e12cbe411d07dc0e5e86f71c8",
+    "snapshot": "snapshot:audit-alpha-dispatch:122f4d99856094a73c489f52720dd2e56efd652e12cbe411d07dc0e5e86f71c8",
+    "unavailable": "独立审查初始化未通过，零轮无报告。已通过源码追踪复核新旧 Guard、Task 事件及契约路径，记录并行改造限制。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T05:24:02.403Z",
+      "kind": "review",
+      "text": "独立审查初始化未通过，零轮无报告。已通过源码追踪复核新旧 Guard、Task 事件及契约路径，记录并行改造限制。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T05:24:02.403Z",
+    "evidence": "Completion checks passed for snapshot:audit-alpha-dispatch:122f4d99856094a73c489f52720dd2e56efd652e12cbe411d07dc0e5e86f71c8 (no report).",
+    "limitations": [
+      "独立审查初始化未通过，零轮无报告。已通过源码追踪复核新旧 Guard、Task 事件及契约路径，记录并行改造限制。"
+    ]
+  },
+  "completedAt": "2026-12-28T05:24:02.403Z"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "task/v3",
+  "id": "guard-live-e2e",
+  "title": "执行 Guard 并发与中断 E2E",
+  "version": 13,
+  "updatedAt": "2026-12-28T08:00:20.783Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T07:48:04.214Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "run",
+      "description": "运行隔离测试并记录各场景的实际覆盖"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "base",
+      "description": "运行 Guard 基线及双 SDK",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "live",
+      "description": "执行多代理和中断场景并记录结果",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T07:48:15.699Z",
+  "states": {
+    "base": {
+      "status": "completed",
+      "startedAt": "2026-12-28T07:48:15.906Z",
+      "result": "43/43，两个 Pi SDK 冒烟通过",
+      "finishedAt": "2026-12-28T07:48:40.550Z"
+    },
+    "live": {
+      "status": "completed",
+      "startedAt": "2026-12-28T07:48:40.669Z",
+      "result": "完成双版本 PTY 实测与记录，G01 失败，完整恢复链未通过。",
+      "finishedAt": "2026-12-28T07:58:35.703Z"
+    }
+  },
+  "results": {
+    "run": "60 项 Node 检查通过，双版本 PTY G01 迟到通知回合写入成功，失败可复现。详情和未覆盖项见 results.md。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f-0",
+      "targetIds": [
+        "run"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/interrupt.py",
+      "change": "created"
+    },
+    {
+      "id": "f-1",
+      "targetIds": [
+        "run"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/boundaries.test.mjs",
+      "change": "created"
+    },
+    {
+      "id": "f-2",
+      "targetIds": [
+        "run"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/results.md",
+      "change": "created"
+    },
+    {
+      "id": "f-3",
+      "targetIds": [
+        "run"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/repo-final-G01.log",
+      "change": "created"
+    },
+    {
+      "id": "f-4",
+      "targetIds": [
+        "run"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/installed-final-G01.log",
+      "change": "created"
+    }
+  ],
+  "summary": "已执行 Guard 隔离验证并记录结果。两版均复现 Esc 后通知触发写入，产品未通过该验收。",
+  "review": {
+    "reason": "验证并发与中断证据的解释",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/installed-final-G01.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/repo-final-G01.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-live-e2e/evidence/results.md"
+      },
+      {
+        "file": "experiments/guard-runtime/boundaries.test.mjs"
+      },
+      {
+        "file": "experiments/guard-runtime/interrupt.py"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1",
+    "snapshot": "snapshot:guard-live-e2e:660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T08:00:20.646Z",
+      "kind": "review",
+      "text": "核对两版通知与 write 成功事件，原始隔离终态检查点及标记文件。确认结论仅针对脚本化通知回合，非完整业务验收。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "d63b1cbd-3f94-4126-81b7-5334fa779608",
+      "snapshot": "snapshot:guard-live-e2e:660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1",
+      "outcome": "no blocking findings",
+      "archiveHash": "081998146baa4e295f9046a69783b698137928719ca2e463bf2276d228fa5c4e"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T08:00:20.783Z",
+    "evidence": "Completion checks passed for snapshot:guard-live-e2e:660428bda7efcccf8d9f2e0260a4b0d538ace235605c9ac0b82c82bac632dcc1 (reviewed)."
+  },
+  "completedAt": "2026-12-28T08:00:20.783Z"
+}

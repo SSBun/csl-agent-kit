@@ -250,7 +250,7 @@ test("overlay uses real TUI keys, persists scoped settings, resizes and reopens"
     assert.equal(limits("analysis").maxTurns, 10);
     p.press(clear, "8", enter, down, enter, clear, "4", "2", enter, down, enter, "9", "9", enter);
     assert.deepEqual(limits("analysis"), { maxTurns: 8, timeoutMs: 42000, maxTokens: 99 });
-    p.press("r", esc, down, down, down, down, down, enter, clear, "6", "0", enter);
+    p.press("r", esc, down, down, down, down, down, down, enter, clear, "6", "0", enter);
     assert.equal(limits("analysis").maxTokens, Number.MAX_SAFE_INTEGER);
     assert.equal(retention(), 60);
     p.press(tab, enter, ..."other", enter);
@@ -349,7 +349,7 @@ test("reloading the settings helper evicts only its stale native task-mode depen
   const require = createRequire(import.meta.url);
   const sharedPath = require.resolve("../skills/meta/task-core-lib/shared/lib/task-mode.js");
   const previous = require.cache[sharedPath];
-  const unrelatedPath = require.resolve("../skills/meta/task-core-lib/shared/lib/task-core.js");
+  const unrelatedPath = require.resolve("../skills/meta/task-core-lib/shared/lib/task-storage.js");
   require(unrelatedPath);
   const unrelated = require.cache[unrelatedPath];
   try {

@@ -1,0 +1,151 @@
+{
+  "schema": "task/v3",
+  "id": "remove-guard-refocus",
+  "title": "取消 Guard 轮次结束后的焦点回退",
+  "version": 12,
+  "updatedAt": "2026-12-27T09:32:19.660Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T09:31:20.102Z",
+  "scope": "仅移除 Guard 自动回退，保留显式聚焦和任务排序",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "focus",
+      "description": "结算或中断不再写入旧焦点"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "remove",
+      "description": "移除旧焦点保存与恢复",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核对入口和类型",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T09:31:20.178Z",
+  "states": {
+    "remove": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:31:39.116Z",
+      "result": "删除轮次旧焦点字段、回调和事件订阅",
+      "finishedAt": "2026-12-27T09:32:01.951Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:32:02.069Z",
+      "result": "类型检查及 diff 检查通过，确认结算及中断路径不再恢复旧焦点。",
+      "finishedAt": "2026-12-27T09:32:18.704Z"
+    }
+  },
+  "results": {
+    "focus": "Guard 轮次不再读写 previousFocus，结算、记录及中断路径不再追加焦点。显式聚焦和 Goal 焦点校验保留。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-session.ts",
+      "targetIds": [
+        "focus"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "focus"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/guard-controller.ts",
+      "targetIds": [
+        "focus"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts",
+      "targetIds": [
+        "focus"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/lib/guard-loop.ts",
+      "targetIds": [
+        "focus"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "移除 Guard 的自动焦点回退。未改写会话历史，未运行测试。",
+  "required": false,
+  "review": {
+    "reason": "仅删除局部焦点写入路径及无用事件，目标明确，调用和中断路径已逐一核对。普通聚焦保留，焦点可手动恢复，影响低，无独立审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "46e8bcfbec1882b2e44310961af753e5c64d5e8196dc81125f46f3ab80c0f9c1",
+        "git": "0ddbb34c765942db77de2a4eb3d0ba1f2b8af89017859fcad1d610d2ebf119af"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts",
+        "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d",
+        "git": "159824a47b899cffd23b67333e16491e414a9a1287bd40166fb7035ac134362b"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "41fbee9a1718add864c2441bc4e6de7ecde12adf84bbb0f60c47d9aa3748e761",
+        "git": "21b7df6e4c690522776c909ed56201cb566b1a89c038976a786db77b4739e185"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "9bd4114e33c74c096c11d890b844318a1e9e95b6b63dd3f6ec5ab839c830e016",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "82295a0e60df0531ee68102d43594864fdb5c86708bf344c1a762e9ccc1b4c8d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6a51652d31ca8d5102f497193979a2ff8a6af75f3ce53391aaeab4b9a070c2eb",
+    "snapshot": "snapshot:remove-guard-refocus:6a51652d31ca8d5102f497193979a2ff8a6af75f3ce53391aaeab4b9a070c2eb"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "两个扩展通过 tsc --noEmit，git diff --check 通过，静态核对无残余 Guard 回退。",
+    "at": "2026-12-27T09:32:19.426Z"
+  },
+  "completedAt": "2026-12-27T09:32:19.660Z",
+  "notes": [
+    {
+      "at": "2026-12-27T09:32:19.426Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

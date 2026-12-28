@@ -1,0 +1,97 @@
+{
+  "taskId": "improve-parent-channel",
+  "snapshot": "snapshot:improve-parent-channel:5ca5f4a05a5f30af3b286b45b88d9591f4b039961048fcf8c2d0c6f95d8c8327",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "5ca5f4a05a5f30af3b286b45b88d9591f4b039961048fcf8c2d0c6f95d8c8327",
+  "files": [
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "No question count cap or get_context tool",
+        "location": "pi/lib/subagent-parent.ts:61; pi/lib/subagent-registry.ts:60; pi/agents/analysis.md:7",
+        "observed": "ask() limits concurrent pending requests but has no cumulative question quota. Replies clear pending state, permitting repeated questions. Role capability lists expose no get_context tool. Existing run deadlines and turn budgets still apply."
+      },
+      {
+        "requirement": "Typed notifications and receipt recovery",
+        "location": "pi/lib/subagent-parent.ts:35; pi/lib/subagent-parent.ts:113; pi/lib/subagent-runtime.ts:535; pi/extensions/csl-subagent.ts:138",
+        "observed": "Progress replaces prior progress; finding, warning and blocked notices remain individually observable. Batch IDs isolate receipts. message_start confirms delivery; a rejected send permits one retry, while timeout marks delivery unknown and preserves the batch for late acknowledgement."
+      },
+      {
+        "requirement": "Observation must not claim communication",
+        "location": "pi/lib/subagent-runtime.ts:807; pi/extensions/csl-subagent.ts:248",
+        "observed": "inspect() and list() expose progress, notices, request delivery and activity without calling claim(). wait() explicitly claims returned communication or terminal results."
+      },
+      {
+        "requirement": "Cross-run waits and TR-1 aborted dedicated waiter recovery",
+        "location": "pi/lib/subagent-runtime.ts:895",
+        "observed": "Wait A excludes run Y while dedicated wait B reserves Y. If Y posts a request and B aborts before resuming, B removes its listener, decrements Y.waiters, and wakes remaining listeners at lines 934–935. A then reevaluates blocked(), sees Y without a dedicated waiter, and returns Y's request with waitingOn identifying A's original run. Synchronous predicate evaluation and listener registration contain no await gap."
+      },
+      {
+        "requirement": "TR-2 receipt timeout returning urgency must wake existing waits",
+        "location": "pi/lib/subagent-runtime.ts:553; pi/lib/subagent-runtime.ts:581; pi/lib/subagent-parent.ts:35",
+        "observed": "If A waits on X while Y's warning is sending, Y initially lacks urgent eligibility. The receipt timer calls receipt(batch, false, true), first changes Y's notice to unknown, then synchronously wakes requestListeners. A's predicate now sees Y as urgent and returns attention. Failed receipts also wake listeners; accepted receipts do not spuriously restore urgency."
+      },
+      {
+        "requirement": "Non-review steering and reviewer isolation",
+        "location": "pi/lib/subagent-runtime.ts:425; pi/lib/subagent-runtime.ts:685; pi/lib/subagent-registry.ts:355; pi/lib/subagent-session.ts:32",
+        "observed": "Non-review runs receive requestOwner and accept steering only from the matching parent session and cwd while active and accepting. Review capabilities receive no requestOwner, so direct steering is rejected even during preparation. Reviewers are nonresumable, expose only scoped workspace tools and request_access, and use an in-memory session with no discovered extensions, skills or workspace instructions."
+      },
+      {
+        "requirement": "Run-local access approval, cancellation and failure handling",
+        "location": "pi/lib/subagent-parent.ts:80; pi/lib/subagent-runtime.ts:508; pi/lib/subagent-workspace.ts:311",
+        "observed": "Replies require the current request ID and matching active run owner. Reviewer approvals add one exact read grant; failed or aborted approval rolls back a newly added grant. Explorer access uses a temporary excerpt scope. Run cancellation clears the pending request and makes its ID unusable; restricted tools recheck configured disablement when invoked."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1: Resolved by static inspection. Category: concurrency/liveness. Although absent from the supplied ledger, the user explicitly requested this recheck; wait() now releases the dedicated reservation before waking other waits on abort.",
+      "TR-2: Resolved by static inspection. Category: concurrency/liveness. receipt() now wakes existing waits after failed or uncertain delivery transitions restore urgent eligibility."
+    ],
+    "authorEvidence": "No separate author execution evidence was supplied. Read tests/pi-subagent.test.mjs as assertions of intended behavior, not proof of execution. No tests were run.",
+    "limits": "Read-only static review of all 12 supplied files, from beginning through every continuation, plus the runtime Git diff and parent-channel status. Reviewed communication scope and the two requested recovery paths. The supplied snapshot fingerprint was not independently recomputed; external Pi runtime behavior and separate-process store ownership were not executed or independently verified."
+  },
+  "runId": "b364d897-b482-4066-b95c-ed2e91cc5000",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+    },
+    {
+      "file": "pi/agents/reviewer.md",
+      "sha256": "0c4bcb5644b0e147d8ff79970e46b51e783dc357a8b516b1475d4f1e2dce1cfc"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1: Resolved by static inspection. Category: concurrency/liveness. Although absent from the supplied ledger, the user explicitly requested this recheck; wait() now releases the dedicated reservation before waking other waits on abort.",
+    "TR-2: Resolved by static inspection. Category: concurrency/liveness. receipt() now wakes existing waits after failed or uncertain delivery transitions restore urgent eligibility."
+  ],
+  "checks": "No question count cap or get_context tool (pi/lib/subagent-parent.ts:61; pi/lib/subagent-registry.ts:60; pi/agents/analysis.md:7): ask() limits concurrent pending requests but has no cumulative question quota. Replies clear pending state, permitting repeated questions. Role capability lists expose no get_context tool. Existing run deadlines and turn budgets still apply.\nTyped notifications and receipt recovery (pi/lib/subagent-parent.ts:35; pi/lib/subagent-parent.ts:113; pi/lib/subagent-runtime.ts:535; pi/extensions/csl-subagent.ts:138): Progress replaces prior progress; finding, warning and blocked notices remain individually observable. Batch IDs isolate receipts. message_start confirms delivery; a rejected send permits one retry, while timeout marks delivery unknown and preserves the batch for late acknowledgement.\nObservation must not claim communication (pi/lib/subagent-runtime.ts:807; pi/extensions/csl-subagent.ts:248): inspect() and list() expose progress, notices, request delivery and activity without calling claim(). wait() explicitly claims returned communication or terminal results.\nCross-run waits and TR-1 aborted dedicated waiter recovery (pi/lib/subagent-runtime.ts:895): Wait A excludes run Y while dedicated wait B reserves Y. If Y posts a request and B aborts before resuming, B removes its listener, decrements Y.waiters, and wakes remaining listeners at lines 934–935. A then reevaluates blocked(), sees Y without a dedicated waiter, and returns Y's request with waitingOn identifying A's original run. Synchronous predicate evaluation and listener registration contain no await gap.\nTR-2 receipt timeout returning urgency must wake existing waits (pi/lib/subagent-runtime.ts:553; pi/lib/subagent-runtime.ts:581; pi/lib/subagent-parent.ts:35): If A waits on X while Y's warning is sending, Y initially lacks urgent eligibility. The receipt timer calls receipt(batch, false, true), first changes Y's notice to unknown, then synchronously wakes requestListeners. A's predicate now sees Y as urgent and returns attention. Failed receipts also wake listeners; accepted receipts do not spuriously restore urgency.\nNon-review steering and reviewer isolation (pi/lib/subagent-runtime.ts:425; pi/lib/subagent-runtime.ts:685; pi/lib/subagent-registry.ts:355; pi/lib/subagent-session.ts:32): Non-review runs receive requestOwner and accept steering only from the matching parent session and cwd while active and accepting. Review capabilities receive no requestOwner, so direct steering is rejected even during preparation. Reviewers are nonresumable, expose only scoped workspace tools and request_access, and use an in-memory session with no discovered extensions, skills or workspace instructions.\nRun-local access approval, cancellation and failure handling (pi/lib/subagent-parent.ts:80; pi/lib/subagent-runtime.ts:508; pi/lib/subagent-workspace.ts:311): Replies require the current request ID and matching active run owner. Reviewer approvals add one exact read grant; failed or aborted approval rolls back a newly added grant. Explorer access uses a temporary excerpt scope. Run cancellation clears the pending request and makes its ID unusable; restricted tools recheck configured disablement when invoked.",
+  "authorEvidence": "No separate author execution evidence was supplied. Read tests/pi-subagent.test.mjs as assertions of intended behavior, not proof of execution. No tests were run.",
+  "limits": "Read-only static review of all 12 supplied files, from beginning through every continuation, plus the runtime Git diff and parent-channel status. Reviewed communication scope and the two requested recovery paths. The supplied snapshot fingerprint was not independently recomputed; external Pi runtime behavior and separate-process store ownership were not executed or independently verified."
+}

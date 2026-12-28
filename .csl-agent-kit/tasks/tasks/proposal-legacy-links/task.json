@@ -1,0 +1,88 @@
+{
+  "schema": "task/v3",
+  "id": "proposal-legacy-links",
+  "title": "补全提案历史文档关联",
+  "version": 10,
+  "updatedAt": "2026-12-28T09:24:29.529Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T09:18:54.851Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "links",
+      "description": "72 条历史归属可查，独立展示，保留提案及正式统计"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "index",
+      "description": "导出、接入并逐条验证历史关联",
+      "tracking": {
+        "mode": "count",
+        "unit": "links",
+        "total": 72
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T09:19:09.174Z",
+  "progressGeneration": 3,
+  "states": {
+    "index": {
+      "status": "completed",
+      "startedAt": "2026-12-28T09:19:09.290Z",
+      "attempt": 3,
+      "result": "Pi pages 中 7 个分组 72 条预览全部匹配。",
+      "finishedAt": "2026-12-28T09:23:53.204Z"
+    }
+  },
+  "results": {
+    "links": "从原始备份核对 71 条 topic 与 1 条显式归属。两次 legacy-docs 均输出 72 条关联。diff -qr 提案目录无差异。"
+  },
+  "childVersions": {},
+  "summary": "提案历史任务通过独立 Markdown 索引展示，无运行时 v2 读取。",
+  "review": {
+    "reason": "Bulk document metadata and Pi proposal UI",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/legacy-tasks/PROPOSALS.md"
+      },
+      {
+        "file": "pi/lib/current-plan.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89",
+    "snapshot": "snapshot:proposal-legacy-links:eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T09:24:29.454Z",
+      "kind": "review",
+      "text": "独立检查无阻塞发现，隔离样本两种归属均自动生成，第二次执行 mtime 不变。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "2cbf383a-97a6-4548-997f-fd4afbe9f913",
+      "snapshot": "snapshot:proposal-legacy-links:eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89",
+      "outcome": "no blocking findings",
+      "archiveHash": "a46fbede6d166ece6c6e1d54434f90e3df892b719ddb57216c462c9fbaa8aeeb"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T09:24:29.529Z",
+    "evidence": "Completion checks passed for snapshot:proposal-legacy-links:eabb3ec641c39ec206899752e9937b476abe7ea5ab4be1fad2441536fc24fd89 (reviewed)."
+  },
+  "completedAt": "2026-12-28T09:24:29.529Z"
+}

@@ -1,0 +1,251 @@
+{
+  "taskId": "guard-task-attention",
+  "snapshot": "snapshot:guard-task-attention:5877f03ec8da208e4adbd00028c77418053ec6c14e0ae4f74c0b634d59ebc49f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "5877f03ec8da208e4adbd00028c77418053ec6c14e0ae4f74c0b634d59ebc49f",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "类别：异常恢复与报告；严重性：中。Goal Task block 后再次调用工具，应返回可处理的阻止结果，允许最终报告，并结算为 Needs Attention 的已知 blocked 状态。",
+        "location": "pi/lib/embedded-guard.ts:440；pi/lib/embedded-guard.ts:451；pi/extensions/csl-guard.ts:217",
+        "trigger": "带 durationSeconds 的 Goal 已接收自动回合；主代理成功执行 Task block，随后在 deadline 到达后请求另一个工具。eligible() 先检查 deadline 并抛错，尚未执行第 444 行的已知 Task 状态保护。",
+        "impact": "异常被转换为 interrupt()，pending 被清除且 Guard 进入 unknown；toolGate() 返回 abort，扩展调用 context.abort()。因此仍存在 Task 已明确 blocked、最终报告却被中止并要求不确定交付协调的可行路径。",
+        "fix": "让已接收回合的已知 Task blocked/paused/cancelled 状态在期限检查之前进入 report 门禁，保留 pending，待最终报告后结算已知暂停状态；继续保留真正失效或不确定交付路径的中断保护。增加 Goal block 后期限到达再调用工具的扩展静态对应用例。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Task block 后再次调用工具允许最终报告，不主动 abort。",
+        "location": "pi/lib/embedded-guard.ts:436；pi/extensions/csl-guard.ts:212；tests/guard-controller.test.mjs:253",
+        "observed": "普通未到期路径已修复：eligible() 对已知暂停状态返回 false 且保留 pending，toolGate() 返回 report，扩展仅返回 block 结果，不调用 abort。settled() 先 record 清除 pending，再 hold，得到 blocked。反证是期限检查先于状态保护，仍可进入 TR-1 所述中断路径。新增用例静态覆盖运行时门禁与 blocked 结算，但未覆盖该期限边界。"
+      },
+      {
+        "requirement": "Goal 与普通 Loop 允许主代理处理工具错误，并对异常暂停显示 Needs Attention。",
+        "location": "pi/lib/embedded-guard.ts:485；pi/lib/embedded-guard.ts:532；pi/lib/embedded-guard.ts:547；pi/lib/guard-label.ts:10；pi/lib/guard-loop.ts:124",
+        "observed": "monitorsTask 路径不收集用于自动中断的工具收据，普通工具错误可返回主代理；blocked 进度备注保留当前回合，后续工具被 report 门禁阻止。最终代理失败或不确定效果进入 unknown；已知 Task 暂停进入 blocked；普通 Loop cancellation 计入轮次并阻塞调度。blocked、unknown、exhausted 均映射为 Needs Attention。"
+      },
+      {
+        "requirement": "保留不确定交付防重、恢复限制与旧合约。",
+        "location": "pi/lib/embedded-guard.ts:118；pi/lib/embedded-guard.ts:287；pi/lib/embedded-guard.ts:476；pi/lib/embedded-guard.ts:492；pi/lib/guard-loop.ts:7",
+        "observed": "旧 tool-bound Loop 在恢复时允许读取原计划，taskOnly 排除该路径；交付仍受 reservation、参数匹配、receipt 去重及显式 resolve 限制。unknown 阻止自动调度与直接 resume；迟到成功结果只更新匹配的交付账本。普通 Loop 的已关闭 Task 可在重启时结算，开放 Task 的已接收中断仍进入 unknown。"
+      }
+    ],
+    "risks": [
+      "TR-1 的新增用例仅直接调用 EmbeddedGuard.toolGate() 和 settled()；现有扩展用例未模拟 Task block、再次 tool_call、最终 message_end、agent_settled 的完整事件序列，因此该事件组合的用例覆盖仍有缺口。静态代码已可确认普通路径，期限边界仍受阻。"
+    ],
+    "previous": [
+      "TR-1：实质进展，尚未解决。普通 Task block 后工具调用已改为 report 门禁，已知 blocked 结算顺序正确；Goal deadline 到达时仍先 interrupt 再 abort，保留原问题的可行触发路径。"
+    ],
+    "authorEvidence": "未提供作者运行结果或独立自检记录。已单独静态检查所列测试源码；测试断言不作为已运行成功的证据。宿主接口摘录仅用于理解事件及 block 合约，未检查外部依赖实现。",
+    "limits": "本次为只读独立静态复核。已从头读取 review.files 的全部八个文件及其续页，并检查相关仓库依赖、调用路径和 Git 差异；未运行测试，未修改文件，不声明运行效果。快照身份与漂移校验按要求由宿主执行，本报告不独立证明快照一致性。"
+  },
+  "runId": "abd7bbd3-3abb-47a4-8d23-9c325ea74fe1",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/guard-controller.ts",
+      "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+    },
+    {
+      "file": "tests/agent-hooks.test.js",
+      "sha256": "9efd125a1d942de3a0622217ae5de3caf83583eec9acaaa3b04633311d2eaf91"
+    },
+    {
+      "file": "tests/archive-session.test.mjs",
+      "sha256": "54c81b99814cc1b186b92830484f3b1a86f2e8b55c778f81eaef05373a99b285"
+    },
+    {
+      "file": "tests/cli-install-output.test.js",
+      "sha256": "16e6ddbf557f4f1b42d3bc4dc0c5d448ba3cd238a3cf62dfc59babaa9186f396"
+    },
+    {
+      "file": "tests/csl-tasks-core.test.mjs",
+      "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec"
+    },
+    {
+      "file": "tests/evals.test.mjs",
+      "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e"
+    },
+    {
+      "file": "tests/fixtures/agent-memory-session.mjs",
+      "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c"
+    },
+    {
+      "file": "tests/fixtures/agent-session.mjs",
+      "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f"
+    },
+    {
+      "file": "tests/fixtures/worker-session.mjs",
+      "sha256": "a74c781ef23b15e29b6aecda8277fd54cc1e8fb77a4a95970bd62d5dfd0bbe21"
+    },
+    {
+      "file": "tests/memory-update.test.js",
+      "sha256": "c58ca0deb306e599210f3af91174034e32dad597f2aab7d9bbd980d6a6b6d77e"
+    },
+    {
+      "file": "tests/pi-context-hooks.test.mjs",
+      "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3"
+    },
+    {
+      "file": "tests/pi-file-protection.test.mjs",
+      "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d"
+    },
+    {
+      "file": "tests/pi-guard.test.mjs",
+      "sha256": "67a1727601a65c037571958eb9a3f3ee52ddf397ce687aa85aff6499100a531a"
+    },
+    {
+      "file": "tests/pi-model-presets.test.mjs",
+      "sha256": "5cd65bbaf128f22a83c9f4e6c53368879e26b907446811f22e71b8071e6159f1"
+    },
+    {
+      "file": "tests/pi-settings.test.mjs",
+      "sha256": "7d4501d799b3cb74a091d5213aa40c448f844fd040dcb6714d8101f6b79221bb"
+    },
+    {
+      "file": "tests/pi-skill-commands.test.mjs",
+      "sha256": "cbdcd50b6dcd4595becadd0c980e950ad9066c72c530cd00b3d4cd1aa7316659"
+    },
+    {
+      "file": "tests/pi-subagent-apply.test.mjs",
+      "sha256": "970441d5745cf336159b7607fd8acb3803ff421c446042313b0584b8e20144c8"
+    },
+    {
+      "file": "tests/pi-subagent-overlay.test.mjs",
+      "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8"
+    },
+    {
+      "file": "tests/pi-subagent-storage.test.mjs",
+      "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0"
+    },
+    {
+      "file": "tests/pi-subagent-worker.test.mjs",
+      "sha256": "0d50ae3a919dc78c8430b9f1b5e74064a1f79e7ddaa534621c1b29a75099017e"
+    },
+    {
+      "file": "tests/pi-subagent.test.mjs",
+      "sha256": "57af4fd42deba50911c7a6f1f0a76d8972f51838f49949102719f8a3d2b25c33"
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "sha256": "0272ee552e284738b6a54b9ac566526b19f290c37401caec5db8ffe93e7c01d1"
+    },
+    {
+      "file": "tests/run-pi-tests.js",
+      "sha256": "db6946d94858e7f88123d455c76dad8c89015e88818ec2cc0bbfd79577836fad"
+    },
+    {
+      "file": "tests/skill-quality.test.mjs",
+      "sha256": "d9f5f174634fa98c360b6f0a24acf648eb98951f70171e5330512aa591108a23"
+    },
+    {
+      "file": "tests/subagent-delegation.test.mjs",
+      "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91"
+    },
+    {
+      "file": "tests/task-evidence.test.mjs",
+      "sha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7"
+    },
+    {
+      "file": "tests/task-files.test.mjs",
+      "sha256": "33a70701f71323c814469e784daa3b03b526ccbdd2fc3ecc9705a52e1ed8c2e8"
+    },
+    {
+      "file": "tests/task-mode.test.js",
+      "sha256": "d25ae192029533a311a40ec413038e2fc966cb720b750ed45f33cb99ef90460f"
+    },
+    {
+      "file": "tests/task-progress-e2e.mjs",
+      "sha256": "a01a95d6355eb3726298a7598dc754750cc7a27f0353d577980392590c27dc70"
+    },
+    {
+      "file": "tests/task-storage-migration.test.mjs",
+      "sha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69"
+    },
+    {
+      "file": "tests/task-storage-v2.test.js",
+      "sha256": "a75453e777729d14d05cb0c2b6ff5ad70a19c29909bfb89e5fcb390d96d6418e"
+    },
+    {
+      "file": "tests/third-party-skills.test.js",
+      "sha256": "eab661ae795810dc79e3be1be31eeedb2f542b65d5c2b0288010ea45e85f51cc"
+    },
+    {
+      "file": "tests/topics.test.mjs",
+      "sha256": "7897ffbace541712d5ee56286b3dd551bda8e6796f7b0bdb4cca868204057d7d"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "1cea399e635426876ec0ef7b88b577f0df8b8e80a950b4de4d9fcc6bb6f37781"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "ddd89cf5e7ee55bf4bafda4b93fc5d1630dd8d94dd46ca62f5abb35163d044c2"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "13cdf0d5f733ff4e88e344e1448688dd25064d302a22094dc6c60409cbabe8ee"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 类别：异常恢复与报告；严重性：中。Goal Task block 后再次调用工具，应返回可处理的阻止结果，允许最终报告，并结算为 Needs Attention 的已知 blocked 状态。 at pi/lib/embedded-guard.ts:440；pi/lib/embedded-guard.ts:451；pi/extensions/csl-guard.ts:217. 带 durationSeconds 的 Goal 已接收自动回合；主代理成功执行 Task block，随后在 deadline 到达后请求另一个工具。eligible() 先检查 deadline 并抛错，尚未执行第 444 行的已知 Task 状态保护。 → 异常被转换为 interrupt()，pending 被清除且 Guard 进入 unknown；toolGate() 返回 abort，扩展调用 context.abort()。因此仍存在 Task 已明确 blocked、最终报告却被中止并要求不确定交付协调的可行路径。. 让已接收回合的已知 Task blocked/paused/cancelled 状态在期限检查之前进入 report 门禁，保留 pending，待最终报告后结算已知暂停状态；继续保留真正失效或不确定交付路径的中断保护。增加 Goal block 后期限到达再调用工具的扩展静态对应用例。"
+  ],
+  "risks": [
+    "TR-1 的新增用例仅直接调用 EmbeddedGuard.toolGate() 和 settled()；现有扩展用例未模拟 Task block、再次 tool_call、最终 message_end、agent_settled 的完整事件序列，因此该事件组合的用例覆盖仍有缺口。静态代码已可确认普通路径，期限边界仍受阻。"
+  ],
+  "previous": [
+    "TR-1：实质进展，尚未解决。普通 Task block 后工具调用已改为 report 门禁，已知 blocked 结算顺序正确；Goal deadline 到达时仍先 interrupt 再 abort，保留原问题的可行触发路径。"
+  ],
+  "checks": "Task block 后再次调用工具允许最终报告，不主动 abort。 (pi/lib/embedded-guard.ts:436；pi/extensions/csl-guard.ts:212；tests/guard-controller.test.mjs:253): 普通未到期路径已修复：eligible() 对已知暂停状态返回 false 且保留 pending，toolGate() 返回 report，扩展仅返回 block 结果，不调用 abort。settled() 先 record 清除 pending，再 hold，得到 blocked。反证是期限检查先于状态保护，仍可进入 TR-1 所述中断路径。新增用例静态覆盖运行时门禁与 blocked 结算，但未覆盖该期限边界。\nGoal 与普通 Loop 允许主代理处理工具错误，并对异常暂停显示 Needs Attention。 (pi/lib/embedded-guard.ts:485；pi/lib/embedded-guard.ts:532；pi/lib/embedded-guard.ts:547；pi/lib/guard-label.ts:10；pi/lib/guard-loop.ts:124): monitorsTask 路径不收集用于自动中断的工具收据，普通工具错误可返回主代理；blocked 进度备注保留当前回合，后续工具被 report 门禁阻止。最终代理失败或不确定效果进入 unknown；已知 Task 暂停进入 blocked；普通 Loop cancellation 计入轮次并阻塞调度。blocked、unknown、exhausted 均映射为 Needs Attention。\n保留不确定交付防重、恢复限制与旧合约。 (pi/lib/embedded-guard.ts:118；pi/lib/embedded-guard.ts:287；pi/lib/embedded-guard.ts:476；pi/lib/embedded-guard.ts:492；pi/lib/guard-loop.ts:7): 旧 tool-bound Loop 在恢复时允许读取原计划，taskOnly 排除该路径；交付仍受 reservation、参数匹配、receipt 去重及显式 resolve 限制。unknown 阻止自动调度与直接 resume；迟到成功结果只更新匹配的交付账本。普通 Loop 的已关闭 Task 可在重启时结算，开放 Task 的已接收中断仍进入 unknown。",
+  "authorEvidence": "未提供作者运行结果或独立自检记录。已单独静态检查所列测试源码；测试断言不作为已运行成功的证据。宿主接口摘录仅用于理解事件及 block 合约，未检查外部依赖实现。",
+  "limits": "本次为只读独立静态复核。已从头读取 review.files 的全部八个文件及其续页，并检查相关仓库依赖、调用路径和 Git 差异；未运行测试，未修改文件，不声明运行效果。快照身份与漂移校验按要求由宿主执行，本报告不独立证明快照一致性。"
+}

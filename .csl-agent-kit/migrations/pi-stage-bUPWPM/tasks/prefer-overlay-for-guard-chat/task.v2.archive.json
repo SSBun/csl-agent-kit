@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "prefer-overlay-for-guard-chat",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Pi 的 Guard 默认入口统一打开聊天浮窗",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "点击统一面板里的 Guard 行时，在当前 Pi 会话打开该 Guard 的聊天浮窗，不创建或切换到 Rex 终端。"
+    },
+    {
+      "id": "t2",
+      "description": "Pi 底部 Guard 状态和无参数 /guard 都使用浮窗流程。有多个 Guard 时可选，没有 Guard 时可进入现有的名称配置流程。"
+    },
+    {
+      "id": "t3",
+      "description": "默认界面不提供打开独立 Guard 终端的入口。保留显式调用的 Rex 兼容命令及现有 Guard 会话、配置和监督逻辑。"
+    },
+    {
+      "id": "t4",
+      "description": "截图所示 Guards 区块的标题和内置操作提示显示英文，用户配置的名称和角色按原文显示。"
+    },
+    {
+      "id": "t5",
+      "description": "Guards 区块采用用户选定的 A 方案，青色标题，琥珀色表示等待，绿色表示定时检查，粉红色表示需要关注，状态同时用文字标明。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/prefer-overlay-for-guard-chat.md",
+    "sha256": "7e53f08e6b4fdb182b1679fea3bbf205736759e3c41ba1992ac56cd28f7ac35e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 17:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done"
+    },
+    "reports": [],
+    "plan": "1. 将面板、状态栏、无参数命令和管理菜单的默认聊天动作接入同一个浮窗。\n2. 实现选定配色与英文展示，保留现有 Rex 兼容指令。\n3. 用隔离 Pi 验证实际点击、键盘、终端调用和渲染结果。",
+    "result": "- T1: fullscreen 实际点击第二个 Guard 行，直接打开对应的原浮窗。默认入口零 Rex 调用。\n- T2: 无参数 /guard 在零实例时显示可取消的名称输入，在单实例时进入原聊天，多实例时打开选择器。底部状态在 fullscreen 也经过相同流程。\n- T3: 管理菜单默认使用 chat。显式 open 和 attach 路由到既有 Rex 启动器替身。打开当前已运行 Guard 后原会话文件和下次唤醒不变。\n- T4: fullscreen 显示 Click a Guard to chat，regular 显示 Use /guard to chat。英文状态和更多行提示正常显示，中文名称、角色和最近行动保持原文。\n- T5: 验证实际 ANSI 标题青色、等待琥珀色、定时绿色、需关注粉红色。浅色主题使用同色系深色，52 列宽度仍保留长名称行的状态。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对快照的代码、指南、HTML 和观测证据。Node 语法、严格 TS 类型与 Git 空白检查通过。Rex 兼容命令以替身验证，未运行项目测试套件，也未重新加载业务 Pi 会话。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

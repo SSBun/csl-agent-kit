@@ -1,0 +1,16 @@
+{"id":"isolated-guard-runtime","version":1,"seq":1,"type":"task.created","at":"2026-12-23T07:56:14.568Z","change":{"status":"pending","planRevision":1}}
+{"id":"isolated-guard-runtime","version":2,"seq":2,"type":"task.start","at":"2026-12-23T07:56:20.703Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-guard-runtime","version":3,"seq":3,"type":"task.node","at":"2026-12-23T07:57:03.439Z","change":{"status":"in_progress","planRevision":1,"nodeId":"proposal","nodeStatus":"in_progress"}}
+{"id":"isolated-guard-runtime","version":3,"seq":4,"type":"task.assign","at":"2026-12-23T07:57:12.614Z","change":{"status":"in_progress","planRevision":1,"ownershipRevision":1,"proposalId":"guard-runtime-continuity","previousProposalId":null}}
+{"id":"isolated-guard-runtime","version":4,"seq":5,"type":"task.node","at":"2026-12-23T07:57:12.701Z","change":{"status":"in_progress","planRevision":1,"nodeId":"proposal","nodeStatus":"completed"}}
+{"id":"isolated-guard-runtime","version":5,"seq":6,"type":"task.node","at":"2026-12-23T07:57:12.968Z","change":{"status":"in_progress","planRevision":1,"nodeId":"runtime","nodeStatus":"in_progress"}}
+{"id":"isolated-guard-runtime","version":6,"seq":7,"type":"task.node","at":"2026-12-23T07:58:29.621Z","change":{"status":"in_progress","planRevision":1,"nodeId":"runtime","nodeStatus":"completed"}}
+{"id":"isolated-guard-runtime","version":7,"seq":8,"type":"task.describe","at":"2026-12-23T07:58:29.912Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-guard-runtime","version":8,"seq":9,"type":"task.result","at":"2026-12-23T07:58:30.523Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"isolated-guard-runtime","version":9,"seq":10,"type":"task.result","at":"2026-12-23T07:58:30.934Z","change":{"status":"in_progress","planRevision":1,"targetId":"t2"}}
+{"id":"isolated-guard-runtime","version":10,"seq":11,"type":"task.note","at":"2026-12-23T07:58:31.350Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-guard-runtime","version":11,"seq":12,"type":"task.assess","at":"2026-12-23T07:58:31.490Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-guard-runtime","version":12,"seq":13,"type":"task.feedback","at":"2026-12-23T08:02:11.297Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-guard-runtime","version":13,"seq":14,"type":"task.report","at":"2026-12-23T08:02:30.766Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-guard-runtime","version":14,"seq":15,"type":"task.note","at":"2026-12-23T08:02:31.413Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-guard-runtime","version":15,"seq":16,"type":"task.complete","at":"2026-12-23T08:02:32.875Z","change":{"status":"completed","planRevision":1}}

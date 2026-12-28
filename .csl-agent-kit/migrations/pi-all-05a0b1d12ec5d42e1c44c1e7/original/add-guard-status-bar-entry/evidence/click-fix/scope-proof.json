@@ -1,0 +1,16 @@
+{
+  "unchangedProductFiles": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/guard-status.ts",
+    "bin/guards/bridge.js",
+    "bin/guards/deployment.js",
+    "bin/guards/deployment-client.js",
+    "bin/guards/client.js"
+  ],
+  "comparedToSnapshot": "f5ba7d4b72771cfe6282a1f70e66b4f649cdea016981576d6d0aa4d6f7c3d666",
+  "guideBaselineMatchesReviewedHash": true,
+  "fixProductFiles": [
+    "bin/guards/navigation.js",
+    "pi/GUARDS.md"
+  ]
+}

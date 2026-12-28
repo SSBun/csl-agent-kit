@@ -1,0 +1,15 @@
+{"id":"subagent-session-rollout","version":1,"type":"task.created","at":"2026-12-19T09:22:02.356Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-session-rollout","version":2,"type":"task.start","at":"2026-12-19T09:22:10.108Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-session-rollout","version":3,"type":"task.node","at":"2026-12-19T09:22:10.281Z","change":{"status":"in_progress","planRevision":1,"nodeId":"reviewer","nodeStatus":"in_progress"}}
+{"id":"subagent-session-rollout","version":4,"type":"task.node","at":"2026-12-19T09:23:51.313Z","change":{"status":"in_progress","planRevision":1,"nodeId":"reviewer","nodeStatus":"completed"}}
+{"id":"subagent-session-rollout","version":5,"type":"task.node","at":"2026-12-19T09:23:51.402Z","change":{"status":"in_progress","planRevision":1,"nodeId":"agent","nodeStatus":"in_progress"}}
+{"id":"subagent-session-rollout","version":6,"type":"task.node","at":"2026-12-19T09:33:05.031Z","change":{"status":"in_progress","planRevision":1,"nodeId":"agent","nodeStatus":"completed"}}
+{"id":"subagent-session-rollout","version":7,"type":"task.node","at":"2026-12-19T09:33:05.126Z","change":{"status":"in_progress","planRevision":1,"nodeId":"rollout","nodeStatus":"in_progress"}}
+{"id":"subagent-session-rollout","version":8,"type":"task.node","at":"2026-12-19T09:36:45.029Z","change":{"status":"in_progress","planRevision":1,"nodeId":"rollout","nodeStatus":"completed"}}
+{"id":"subagent-session-rollout","version":9,"type":"task.result","at":"2026-12-19T09:36:45.141Z","change":{"status":"in_progress","planRevision":1,"targetId":"system"}}
+{"id":"subagent-session-rollout","version":10,"type":"task.note","at":"2026-12-19T09:36:45.231Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-session-rollout","version":11,"type":"task.assess","at":"2026-12-19T09:36:45.342Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-rollout","version":12,"type":"task.feedback","at":"2026-12-19T09:41:50.879Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-rollout","version":13,"type":"task.report","at":"2026-12-19T09:42:05.150Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-rollout","version":14,"type":"task.verify","at":"2026-12-19T09:42:05.841Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-session-rollout","version":15,"type":"task.complete","at":"2026-12-19T09:42:06.416Z","change":{"status":"completed","planRevision":1}}

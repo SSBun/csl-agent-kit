@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "delegation-ab",
   "title": "调度指导改动前后决策对照",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "sample",
-      "description": "核对输入并采集两组决策"
+      "description": "核对输入并采集两组决策",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "复算并报告"
+      "description": "复算并报告",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T08:43:00.664Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "未观察到委派选择变化。第10题角色判定存疑，原分保留。",
   "review": {
-    "grade": "R1",
     "reason": "仅生成既定实测结果表，边界清楚；不改变运行路径或评分规则；报告可校正且无敏感信息；原评分器和独立求和核对全部样本及限制。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/delegation-ab/artifacts/report.md",
@@ -78,5 +83,13 @@
     "evidence": "报告13行，核对26个请求和两组输入输出、缓存、时延及评分，无缺失。",
     "at": "2026-12-20T08:49:13.275Z"
   },
-  "completedAt": "2026-12-20T08:49:13.430Z"
+  "completedAt": "2026-12-20T08:49:13.430Z",
+  "notes": [
+    {
+      "at": "2026-12-20T08:49:13.275Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

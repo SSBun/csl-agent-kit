@@ -1,0 +1,20 @@
+analysis completed 1 0 4371 undefined
+agent completed 2 1 9757 undefined
+explorer completed 2 1 9987 undefined
+worker completed 4 3 20206 undefined
+file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/csl-settings.ts:201
+		throw new Error(`Review model ${resolved.model} does not support ${level}. Adjust /csl-settings; no automatic fallback is applied.`);
+		      ^
+
+Error: Review model magpie/codex/gpt-6.1-sol does not support off. Adjust /csl-settings; no automatic fallback is applied.
+    at validateResolvedReview (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/csl-settings.ts:201:9)
+    at Object.resolveConfig (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts:333:18)
+    at resolve (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts:192:42)
+    at AgentRegistry.resolve (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts:197:18)
+    at SessionRuns.submit (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts:591:29)
+    at SessionRuns.spawn (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts:584:15)
+    at run (file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:10:46)
+    at file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:15:16
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.22.3

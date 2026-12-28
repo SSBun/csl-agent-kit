@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-running-spinner",
   "title": "面板运行图标动画",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "animate",
-      "description": "接入运行帧与刷新时钟"
+      "description": "接入运行帧与刷新时钟",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "inspect",
-      "description": "检查帧宽与停止刷新"
+      "description": "检查帧宽与停止刷新",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:42:04.281Z",
@@ -82,9 +88,8 @@
   ],
   "summary": "Pi 运行图标以每秒十帧转动，共享刷新时钟。未在真实终端观察，未跑单测。",
   "review": {
-    "grade": "R1",
     "reason": "仅替换面板运行符号并复用面板时钟，状态与操作不变，影响限定在显示层，可通过重载恢复。实测十帧等宽且空闲停止，类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -116,5 +121,13 @@
     "evidence": "差异检查通过，复核关闭和会话切换清除时钟，审查标题保留。",
     "at": "2026-12-19T09:43:48.034Z"
   },
-  "completedAt": "2026-12-19T09:43:48.550Z"
+  "completedAt": "2026-12-19T09:43:48.550Z",
+  "notes": [
+    {
+      "at": "2026-12-19T09:43:48.034Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

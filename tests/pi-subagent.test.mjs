@@ -60,21 +60,28 @@ test("role tools read only on demand, track pagination and invalidate changed ev
   assert.throws(() => evidence.verifyAccess(cwd, [...observed.values()]), /changed/);
 });
 
-test("report identity comes from the owner and incomplete output cannot clear review", { skip }, async () => {
+test("partial review records limits while an unchecked report has no verdict", { skip }, async () => {
   const { reviewReport } = await import("../pi/lib/subagent-roles.ts");
   const registrations = [];
   const scope = { taskId: "example", files: ["a"], snapshot: "original", check() { return []; }, register(report) { registrations.push(report); }, ledger: null };
   const feedback = JSON.stringify({ snapshot: "forged", outcome: "no blocking findings", findings: [], previous: [], risks: [], checks: "a:1", authorEvidence: "none", limits: "only a" });
   const inspected = new Set(["a"]);
-  assert.throws(() => reviewReport(scope, new Set(), "id", feedback), /Incomplete/);
+  const limited = JSON.parse(reviewReport(scope, new Set(), "partial", JSON.stringify({
+    outcome: "no blocking findings", findings: [], previous: [], risks: [], authorEvidence: "none", limits: "page one",
+    evidence: [{ requirement: "identity", location: "a:1", observed: "read" }],
+  }), new Set(["a"])));
+  assert.equal(limited.outcome, "no blocking findings");
+  assert.match(limited.limits, /Files not fully read: a/);
+  assert.equal(limited.structured.limits, limited.limits);
   assert.throws(() => reviewReport(scope, inspected, "id", "{}"), /Invalid reviewer report/);
   const { snapshot, checks, ...base } = JSON.parse(feedback);
   const structured = { ...base, evidence: [{ requirement: "identity", location: "a:1", observed: "read" }] };
   assert.throws(() => reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, snapshot })), /Invalid reviewer report/);
-  reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, outcome: "incomplete" }));
-  assert.equal(registrations.length, 0);
-  reviewReport(scope, inspected, "id", JSON.stringify(structured));
-  assert.equal(JSON.parse(reviewReport(scope, inspected, "id", feedback)).snapshot, "original");
+  assert.throws(() => reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, outcome: "incomplete" })), /Invalid reviewer report/);
+  assert.throws(() => reviewReport(scope, new Set(), "id", JSON.stringify(structured)), /No review material/);
+  assert.throws(() => reviewReport(scope, inspected, "id", JSON.stringify({ ...structured, evidence: [] })), /Inconsistent/);
+  assert.equal(registrations.length, 1);
+  assert.equal(JSON.parse(reviewReport(scope, inspected, "id", JSON.stringify(structured))).snapshot, "original");
   scope.check = () => { throw new Error("drift"); };
   assert.throws(() => reviewReport(scope, inspected, "id", feedback), /drift/);
   assert.deepEqual(registrations.map(report => report.snapshot), ["original", "original"]);

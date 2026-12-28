@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "recover-legacy-auto-review",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "兼容旧版缺少子代理而阻塞的自动审查",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "允许仅因缺少子代理且未启动审查的旧自动 R2 任务恢复，保留明确审查、失败审查和未解决问题的约束，恢复记忆队列。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/recover-legacy-auto-review.md",
+    "sha256": "fb3bc1dc09e2cca678155f00cec33898bc2e189f6798f1491a02f0c3f42e521e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对旧记录、绑定摘要、恢复并验证基线。",
+    "result": "- T1: 旧任务恢复并通过原快照，普通 Required 路径未修改，next 指向优化。\n- Review gate: Skipped — [no-subagent] Pi 无子代理调度工具",
+    "verification": "- Passed: 核对源码与快照，已恢复基线且原评估通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

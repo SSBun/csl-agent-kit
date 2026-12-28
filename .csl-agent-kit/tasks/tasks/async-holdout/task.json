@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "async-holdout",
   "title": "异步作业隔离审查盲测",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "fixture",
-      "description": "构建并验证隔离项目和判分规则"
+      "description": "构建并验证隔离项目和判分规则",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "live",
-      "description": "采集并核对多次审查"
+      "description": "采集并核对多次审查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T07:59:34.676Z",
@@ -90,9 +96,8 @@
   ],
   "summary": "新异步队列四配置三轮，普通组全对，CSL 两次误报。单任务不能推断总体优劣。",
   "review": {
-    "grade": "R2",
     "reason": "多条件合成行为及盲测判分需要交叉核对",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/bench.mjs",
@@ -169,6 +174,12 @@
       "kind": "review",
       "text": "审查未发现阻塞项。复核单独目录、授权和轨迹，不据此声称底层权限已全面审计。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T08:06:01.764Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

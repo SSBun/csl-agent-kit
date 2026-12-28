@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-layer-refactor",
   "title": "分离任务会话、投影和展示",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "split",
-      "description": "拆分会话和展示"
+      "description": "拆分会话和展示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "架构约束、用例和验证"
+      "description": "架构约束、用例和验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T09:31:03.286Z",

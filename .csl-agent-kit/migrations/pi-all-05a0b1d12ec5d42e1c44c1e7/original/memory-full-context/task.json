@@ -1,0 +1,534 @@
+{
+  "schema": "task/v2",
+  "id": "memory-full-context",
+  "title": "长回应全文优先记忆处理",
+  "version": 29,
+  "updatedAt": "2026-12-25T08:29:38.873Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T07:49:58.254Z",
+  "scope": "自动记忆采集、上下文预算、来源复核",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "长消息无损入队，按模型预算优先整轮处理，避免错误归属和队列阻塞"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对模型与存储路径"
+    },
+    {
+      "id": "change",
+      "description": "改动并验证采集和提取"
+    }
+  ],
+  "startedAt": "2026-12-25T07:50:04.894Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:17:53.449Z",
+      "result": "确认整轮拆窗未标记 partial，会允许提前自动写入。",
+      "finishedAt": "2026-12-25T08:17:53.579Z"
+    },
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:17:53.805Z",
+      "result": "所有窗口都带 partial，只有完整批次保留自动写入；断言覆盖末尾完整轮次。",
+      "finishedAt": "2026-12-25T08:18:22.173Z"
+    }
+  },
+  "results": {
+    "t1": "7 个 JS 的 node --check 和 git diff --check 通过。context.js 取 CSL_MEMORY_INPUT_TOKENS（默认32768）与剩余窗口的最小值，分段上界可扩展。所有分窗候选待确认。未运行测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-25T08:17:41.145Z",
+      "kind": "reset",
+      "text": "复核未完成，已核实 TR-1 跨窗口撤回风险，补充防护后重新评估",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:22:37.288Z",
+      "kind": "review",
+      "text": "已核实 TR-1。批准方案明确以 min(配置的单次输入预算，模型剩余容量) 控制成本，32K 是建议初值。将其改为可配置，允许大窗口调高。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:29:24.660Z",
+      "kind": "review",
+      "text": "核对 context.js 15-17 已支持调高预算，33、42 行标记全部跨窗候选。无阻断发现；语义正确率未实测。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/agent.js",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/context.js",
+      "change": "created"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/decisions.js",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/queue.js",
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/recheck.js",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/worker.js",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "evals/memory/isolated-agent.js",
+      "change": "modified"
+    },
+    {
+      "id": "file7",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "package.json",
+      "change": "modified"
+    },
+    {
+      "id": "file8",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "package-lock.json",
+      "change": "modified"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "reports": [
+    {
+      "runId": "fcd0bad0-ec4f-45b8-b2a2-5ed0c311c845",
+      "snapshot": "snapshot:memory-full-context:d2e648060695f2f672dada0d999c8e81a548426d9a1ae3db361785c523f9833d",
+      "outcome": "findings",
+      "archiveHash": "ad4437f54f15e031580dc8d11925469103d49c35dbcd84fa09ead4d4119b657d"
+    },
+    {
+      "runId": "579a79d7-3908-4a42-9579-26b5c051a1f3",
+      "snapshot": "snapshot:memory-full-context:f792bd890b256a5dccd02b73bf8157ab35d6466bdbae43064ff821e2dd5b241d",
+      "outcome": "no blocking findings",
+      "archiveHash": "cdd32c356c60e8115cad4b4b430a4b46adec6746ae5f3a0af91555287428e43e"
+    }
+  ],
+  "summary": "TR-1已处理，32K 为可配置的成本初值。全量入队、按预算整轮优先、超长连续分段与来源复核。未实测模型。",
+  "review": {
+    "reason": "核对可配置预算及跨窗口安全",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "526c659e2e1da71a3fb86ea6eac35c5f8bfc39984a6548e0348b431ad87c098b",
+        "git": "60a8cb1c8db353caef624b5b890c674646dcb37c7cbf1dd799a5931f51790b8c"
+      },
+      {
+        "file": "bin/memory/formation/context.js",
+        "sha256": "55c68c15e5b4a9249cfd4626a6b48de8bb724f0ac33056bee7241ed4983150c5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "ddb7808f3afc8bb8abf261d57b90e073ff9d306eb0633fc6e7063f013af76d52",
+        "git": "9f2545024f64d77a3492dde32b36c543d06eacedc75b1786fca737c04410df95"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "6c0efb806ce2212e2dfc3d95bff81f319cc27a507b53e10a3182d3b67ac047ac",
+        "git": "f81a36a00c8920ef93b6867cec0107fa3f0bbe258d4ca21c07901b39da36f387"
+      },
+      {
+        "file": "bin/memory/formation/recheck.js",
+        "sha256": "d763f6ab643db0292305cc2d8e7e2f6f984e0719644aad0f68c855203ac11edb",
+        "git": "4ac59fd4c541b76cb4d5b325ebc5021290adb2a039e232dae606120a671e6efb"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "053837c712ef55cf889ab5fc33498ea27e7568efa5b11d9c1434079a2a324c39",
+        "git": "26dd7b34611ea4070b16dcfec387e21992cceab73e4e27a5d1377c5195b6abca"
+      },
+      {
+        "file": "evals/memory/isolated-agent.js",
+        "sha256": "578f5c33c6256c67a239cc0b35929be2f5c40b36dd7943ce12dc482bc0003557",
+        "git": "fbfdac9bceb0b509b3e48988f18ba5238c12b0b98067598439745a51953e9493"
+      },
+      {
+        "file": "package-lock.json",
+        "sha256": "0d8e29bb93970a42e20b2b2e4de752061eed22f349be2155b2957ea866470f56",
+        "git": "251db4c822a21c7c76496737ab09796af13f477032fc091d21f8bad44fa4ddaf"
+      },
+      {
+        "file": "package.json",
+        "sha256": "c0525e91fbc00638503f1382cac2b94c168b440f03168ed1bcc6d31f2570c237",
+        "git": "299ac46096e1d82a88b0a4b993fe8ddfa3a03c52ac18f6a3d1f97985f97538d2"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f792bd890b256a5dccd02b73bf8157ab35d6466bdbae43064ff821e2dd5b241d",
+    "snapshot": "snapshot:memory-full-context:f792bd890b256a5dccd02b73bf8157ab35d6466bdbae43064ff821e2dd5b241d",
+    "extra": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6"
+      },
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "7a5ef274735357e3bca5aad3a7e0d0f0845155a8093a1361dd35a6e50fdfd7c4"
+      },
+      {
+        "file": "bin/memory/formation/graph-contract.js",
+        "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+      },
+      {
+        "file": "bin/memory/formation/control.js",
+        "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+      },
+      {
+        "file": "bin/check-skill-tree.js",
+        "sha256": "cef4caa6d4a4aa9c1616cfee6ed8fbae8fd7362bca65c46279f122f39de5c3ab"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+      },
+      {
+        "file": "bin/experimental/auto-facts.js",
+        "sha256": "43c71c6cc243310907b81977fc800254368e504265e8072781babfe4c74d2257"
+      },
+      {
+        "file": "bin/experimental/bitemporal.js",
+        "sha256": "51533e9994ec881f0fd58230bd73b6a79ee2e177f6168fd2896bb1f6befec7a8"
+      },
+      {
+        "file": "bin/experimental/bitemporal.sql",
+        "sha256": "597bafd8e1e68d01eb421925006b6a02bbc175d17e5981753703f12acac4b1e4"
+      },
+      {
+        "file": "bin/experimental/formation-contract.js",
+        "sha256": "089c81145d0e7f4bdc5dfd7a5342ed872755522ff6f4b79def4edae1956e4183"
+      },
+      {
+        "file": "bin/experimental/memory-graph.js",
+        "sha256": "68ab2f7748f6aa412e3605680566b38cd1e4abd7dd9113f55128f5541cae3492"
+      },
+      {
+        "file": "bin/experimental/sqlite-lpg.js",
+        "sha256": "888e942e0092e347417a37227536477e3270e23119c351e5c9949c9a1dd2b4f9"
+      },
+      {
+        "file": "bin/experimental/sqlite-lpg.sql",
+        "sha256": "100dfd7de768eb434ab90ff7d39af0cdb914fc2e6816dcc3ade9221f69da2922"
+      },
+      {
+        "file": "bin/experimental/temporal-cli.js",
+        "sha256": "d7b7300caf30509d7ca559a634a8db74b041e81fd70026d6babd219b37121e60"
+      },
+      {
+        "file": "bin/experimental/temporal-form.js",
+        "sha256": "564a3ce701ac2ff37848b179b1312d3ddd6995bf2ecb82f2511d5b0ad4d04cd2"
+      },
+      {
+        "file": "bin/experimental/unified-cli.js",
+        "sha256": "902fc9dec35c74d9bbf9461319f4d18b86e7706d4b2d1252f49279d585d49ad0"
+      },
+      {
+        "file": "bin/experimental/unified.js",
+        "sha256": "2d609730631bc999aea8ca76eae8df61a7381b9706f2c4c900c87299cc9ffd43"
+      },
+      {
+        "file": "bin/experimental/unified.sql",
+        "sha256": "9d1fd9288fed5fbf4cc5a610310fde00797e03599b4737eedf2842fa2f0870fc"
+      },
+      {
+        "file": "bin/guards/runtime.js",
+        "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+      },
+      {
+        "file": "bin/guards/schedule.js",
+        "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+      },
+      {
+        "file": "bin/memory/cli.js",
+        "sha256": "a544921851ac6c85637eac510c10d700732e58bd2c2c7554a4e330d68a2b8f73"
+      },
+      {
+        "file": "bin/memory/formation/defaults.js",
+        "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+      },
+      {
+        "file": "bin/memory/formation/diagnostics.js",
+        "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+      },
+      {
+        "file": "bin/memory/formation/sync-index.js",
+        "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+      },
+      {
+        "file": "bin/memory/graph-search.js",
+        "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+      },
+      {
+        "file": "bin/memory/graph.js",
+        "sha256": "44c839e88c67c5d7294d8ae0a3f733efb374cacf5e60031b3fc60cd0b3385111"
+      },
+      {
+        "file": "bin/memory/graph.sql",
+        "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+      },
+      {
+        "file": "bin/memory/index-outbox.sql",
+        "sha256": "cbef97a441b8020beb98cc0368a0b54c75a8386e6ee7d5814b5b478caaea7aae"
+      },
+      {
+        "file": "bin/memory/knowledge.js",
+        "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+      },
+      {
+        "file": "bin/memory/panel-status.js",
+        "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/providers/README.md",
+        "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+      },
+      {
+        "file": "bin/memory/providers/example.ts",
+        "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+      },
+      {
+        "file": "bin/memory/providers/index.d.ts",
+        "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+      },
+      {
+        "file": "bin/memory/providers/index.js",
+        "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+      },
+      {
+        "file": "bin/memory/providers/launch.py",
+        "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+      },
+      {
+        "file": "bin/memory/providers/lifecycle.js",
+        "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+      },
+      {
+        "file": "bin/memory/providers/llama-install.js",
+        "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+      },
+      {
+        "file": "bin/memory/providers/llama-service.js",
+        "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+      },
+      {
+        "file": "bin/memory/providers/local.js",
+        "sha256": "a704cebe81e8c142ad65ed1a34083e64322d78a5aac2f0a0c39793e5d0f4a0ab"
+      },
+      {
+        "file": "bin/memory/providers/qwen_local.py",
+        "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+      },
+      {
+        "file": "bin/memory/schema.sql",
+        "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "d3d22ed2b8241448504a1044b1ce2d8656a911cc8314f7801a3a024ac4ffa00c"
+      },
+      {
+        "file": "bin/memory/update-links.js",
+        "sha256": "c0d174308c732562b9714ca4bddd8b8f78c4796c180f3dd9a12b7124bacb86c7"
+      },
+      {
+        "file": "bin/tasks/checkpoint.js",
+        "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "e70a61613af3e020bf1590db13901216f5792d2918313863ba17777ac322eb81"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "eb126f185881290f84acc9989aa03b145ebe9541c9d5175a3ec586c1092ea41e"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932"
+      },
+      {
+        "file": "node_modules/gpt-tokenizer/package.json",
+        "sha256": "68076da914ce7d06845d8cdaee3a4d519b048d1540fb6191a2eb8ce2db52667f"
+      },
+      {
+        "file": "node_modules/gpt-tokenizer/cjs/encoding/o200k_base.js",
+        "sha256": "2a36a6267508d04016fcb8ff71e3f8b1a941e96ffe64cece7cd1854d7baa082a"
+      },
+      {
+        "file": "pi/extensions/csl-ansi.ts",
+        "sha256": "9ac6d02170eb569d2fd1ba71d179e1f8a6f809612753a8feebc6126b06f3c02d"
+      },
+      {
+        "file": "pi/extensions/csl-context-hooks.ts",
+        "sha256": "7ef4e5dda7b14ce1b725e2a92528c3650e8b03c66d59d6d8841789f8d17ce0a8"
+      },
+      {
+        "file": "pi/extensions/csl-file-protection.ts",
+        "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+      },
+      {
+        "file": "pi/extensions/csl-guard-preview.ts",
+        "sha256": "54fcaf2c9be2342193366ec154daa1494c5d4ab7aa7e223cffc6f237ba42d3a6"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "42a9bc7ecd6e0345e16aa7d88dfe675255654047449a64688b7e7c02592e39a5"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c"
+      },
+      {
+        "file": "pi/extensions/csl-model-presets.ts",
+        "sha256": "4e18d1ab1a66eefbaa3b58e3e1bce3a78f8b4d75d25d39ecc9162a1d1d23c034"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "44f29d9fcc1bc461ce91c5ae8d79d4ea6769a33eca7bda26cd71baeb8008f80d"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "0046c56b3b3b9592be3755fafe8191dafba3970d7999e53eaef8ded1d23140ca"
+      },
+      {
+        "file": "pi/extensions/csl-skill-commands.ts",
+        "sha256": "5487bb55d7e7a98107a75857512df68ba025603867b83052b694651f3b458a3b"
+      },
+      {
+        "file": "pi/extensions/csl-subagent-storage.ts",
+        "sha256": "6de256f87277b9a3ce11474538cda2206307ca653f14f19a797dea1c001e72b3"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "cd01c12307f18c1bc7b27077d562dc7230ca1aa1ebae69805c1b59c2f318972b"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts",
+        "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+      },
+      {
+        "file": "pi/extensions/openai-codex-fast.ts",
+        "sha256": "647d6600d4999107c35c47f53cd29834aa5e1ce715de35d3b686d3031411a4c9"
+      },
+      {
+        "file": "node_modules/gpt-tokenizer/cjs/GptEncoding.js",
+        "sha256": "d64eb7e8c465df2cb8189e6023775c0695a08d7cbc6be15a82173319b8e3bda6"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终七项 JS 语法、git diff --check、npm ls gpt-tokenizer 通过，独立静态复审无阻断。未运行测试及模型。",
+    "at": "2026-12-25T08:29:38.364Z"
+  },
+  "completedAt": "2026-12-25T08:29:38.873Z"
+}

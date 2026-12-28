@@ -1,0 +1,136 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-pipeline",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/demo.log",
+      "sha256": "f70086425cb509fd8a69efe73ab9469549706a579231090d2a7435453ac92b3d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-pipeline/evidence/demo.sh",
+      "sha256": "f23d141d47c4c59c925cba7b0900603ae79da4f0e151fec30d47036af34a1e3c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha256": "8f5b4d58d914c816b06410674461ba4ae29d9785fc9622054dbb0d6231a314dc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0970483bedad91e80f6b44005748012a28d6fdb0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0970483bedad91e80f6b44005748012a28d6fdb0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/README.md",
+      "sha256": "226c2ba37e0c0abd50b4bd5c39feec79b941ac7d7f1dca9e8f615911687ea70d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d9ea3482fb9c63e88eb67fd8a92a6b10ad80445b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/baseline.json",
+      "sha256": "33cfc032d5ef182cb54d0c1bcd66a98ff574eb5ad73a1abd93e4616e4b970ba5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/candidate.json",
+      "sha256": "cf406003ea3c832ecf105a1a0c5e132cfc63e297e17c535dead70d108350b843",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/safe.json",
+      "sha256": "0adf088178e0c198db89b1aa080b6c8d0fb692e1f7a5be8be6486d40bf1fe584",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/evals.js",
+      "sha256": "e00c365c63ca47eee4bb6cd4aba202e34546690f49f0888984902f2d8826258c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/metrics.js",
+      "sha256": "7861af601fb4b5bd639bce39d4dd304fd73449a8d26b38a1c7d11c1adf9796aa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/paired.js",
+      "sha256": "0edb372d8cb1cf4b0c054099a2db721b5edfae2dc1bc772143abee3e763d5a13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/pi-runner.js",
+      "sha256": "e631ace37aaa43159a73c44beacf9fbcbfd365eeabf16833c60a0dda8adb581f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/pipeline.js",
+      "sha256": "28c34764739494efe7434cd6c8da1d158ce9962c82366cda615585963cd8325a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/report.js",
+      "sha256": "5a8820685b84704c37060dc221ecc901be3a087bf4d713781414fbf2995abf4b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/test-manager.js",
+      "sha256": "cd1ef305a0a28f3cdd93a6172ef147b9da7701f6cb37ea49af2286ccbe55fe05",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

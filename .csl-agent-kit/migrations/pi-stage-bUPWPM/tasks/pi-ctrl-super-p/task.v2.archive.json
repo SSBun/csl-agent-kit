@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "pi-ctrl-super-p",
+  "title": "设置 Pi 消息跳转快捷键",
+  "version": 7,
+  "updatedAt": "2026-12-17T03:48:15.360Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T03:47:50.127Z",
+  "scope": "用户级 Pi 快捷键",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 识别 ctrl+super+p 并跳到上条消息"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T03:47:50.203Z",
+  "results": {
+    "t1": "Pi 1.10.0 重载用户配置后匹配 CSI 112;13u，冲突为空，未实测终端。"
+  },
+  "childVersions": {},
+  "summary": "已添加 Ctrl+Command+P，保留原快捷键。当前会话需 /reload。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅用户目录单项可逆快捷键配置，无仓库交付文件。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "d07edfe63ae1b25a1e8c9639f77d7455813ee63fc5026606b5212f859de6915f",
+    "snapshot": "snapshot:pi-ctrl-super-p:d07edfe63ae1b25a1e8c9639f77d7455813ee63fc5026606b5212f859de6915f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "Pi KeybindingsManager.reload 读取两键且 matches 返回 true，未模拟物理按键。",
+    "at": "2026-12-17T03:48:15.224Z"
+  },
+  "completedAt": "2026-12-17T03:48:15.360Z"
+}

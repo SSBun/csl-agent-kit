@@ -1,0 +1,141 @@
+{
+  "taskId": "guard-cycle-reconnect",
+  "snapshot": "snapshot:guard-cycle-reconnect:0bb6b4533ec16be1459717dac76e2921b4ab21b6d466e23155c7d0632161ae54",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "0bb6b4533ec16be1459717dac76e2921b4ab21b6d466e23155c7d0632161ae54",
+  "files": [
+    "bin/guards/client.js",
+    "bin/guards/daemon.js",
+    "pi/lib/guard-chat.ts",
+    "pi/lib/guard-cycles.ts",
+    "pi/lib/guard-overlay.ts"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Category: reconnect reliability. Valid bounded IPC responses must not cause reconnect loops.",
+        "location": "bin/guards/runtime.js:135-145; bin/guards/daemon.js:81-90, 522-536",
+        "trigger": "Severity: high. A daemon sends an individually valid near-limit snapshot response and another valid event or response on the same connection. If the socket delivers their bytes together, receive() checks the combined pending buffer against MAX_FRAME before extracting newline-delimited frames. For example, a 125 KiB response followed by an 8 KiB event exceeds the aggregate check although both frames satisfy the sender's limit. Socket reads may combine separate writes; no concurrent execution within synchronous JavaScript is required.",
+        "impact": "The receiver destroys a healthy connection and rejects pending requests. client.js then reconnects after two seconds. Under repeated snapshot/event traffic this can repeatedly display Reconnecting despite the new attach-envelope size guards.",
+        "fix": "Parse complete newline-delimited frames before applying the size limit to the remaining partial frame, and validate each complete frame individually. Retain a bounded-buffer rule for an oversized frame without a delimiter."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Avoid the oversized attach replay envelope recorded in the incident.",
+        "location": "bin/guards/client.js:339; bin/guards/daemon.js:81-90, 530-536; bin/guards/runtime.js:129-132",
+        "observed": "The history viewer requests an out-of-range cursor, causing snapshot-only attachment. The daemon trims snapshot events and history to MAX_FRAME minus 1024 bytes, then drops replay events if the attach response exceeds that budget. These guards address the supplied 136504-byte replay envelope against the 131072-byte limit. Counterevidence: receive() still applies its limit to aggregate socket data, as described in TR-1."
+      },
+      {
+        "requirement": "Reconnect without replaying user input or silently changing Guard generation.",
+        "location": "bin/guards/client.js:194-197, 210-224, 312-387, 441-458",
+        "observed": "Disconnect schedules attach rather than chat submission. Attach reads configuration and ends automatic retries when the generation changes. Explicit restart recovery accepts a new generation only after checking the returned generation and owner identity. Source inspection found no automatic input replay in these paths."
+      },
+      {
+        "requirement": "Show a task-style execution block for each retained automatic delivery.",
+        "location": "pi/lib/guard-cycles.ts:15-50; pi/lib/guard-chat.ts:250-255, 584-586; pi/lib/guard-overlay.ts:223-258",
+        "observed": "Metadata updates load the local inbox ledger and select supervision deliveries for the Guard created since execution.startedAt. Execution renders those entries newest first with separate bordered blocks containing state, reason, time, instruction, reported units and result. Details expand instruction and report evidence. This is static source coverage; the exact required parity with task-plan-view.ts was not supplied."
+      },
+      {
+        "requirement": "Distinguish connection failure from supervision needing attention.",
+        "location": "pi/lib/guard-chat.ts:193-231, 482-504; bin/guards/core.js:8-18, 59-66",
+        "observed": "Connection notices temporarily take precedence in the heading and are cleared by successful snapshots or ordinary phase metadata. need_attention can independently arise from execution.blocked or worker failure. The incident measurements record a missing cited excerpt and no wake, so the screenshot alone does not establish that reconnect caused the supervision blocker."
+      }
+    ],
+    "risks": [
+      "Target guard-cycle-reconnect: the original detailed requirements and accepted revisions for task-style execution blocks were not supplied. Exact interaction and visual parity with the task plan cannot be verified; that portion of acceptance coverage is blocked.",
+      "Target guard-cycle-reconnect: the sanitized incident measurements omit the target history and cited excerpt. Whether need_attention correctly rejected the citation or reflects a separate evaluation defect remains unverified.",
+      "Snapshot identity is delegated to the host as requested. This pass did not independently establish the fingerprint or exclude concurrent drift."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json. It reports a 71675-byte snapshot, 136504-byte response with replay, 71820 bytes after the change, four settled deliveries, and a missing-excerpt blocker. These are inherited measurements, not checks rerun by this reviewer; the sanitized file does not independently establish their source version.",
+    "limits": "Read-only source review. Read every supplied file from the beginning through all continuations, inspected relevant diffs, and traced the additional runtime transport and core state mapping within the granted bin/guards directory. No tests, live actions, file changes, task-state changes or approval were performed. Ledger entries were empty; new findings start at TR-1. Runtime packet delivery and terminal rendering were not executed."
+  },
+  "runId": "e214aaa8-2e09-4817-8b4e-7a696134816c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json",
+      "sha256": "01a88cca2cafce29aa3fa3129fe555c099bce2827608274315ef5a40cff4f196"
+    },
+    {
+      "file": "pi/lib/guard-messages.ts",
+      "sha256": "0c9f8d568d810af89d433353e4617acb03dd57b3f8a6bfed8e16652f1fad6735"
+    },
+    {
+      "file": "pi/lib/task-plan-view.ts",
+      "sha256": "24af6e0737bc649fa7496ef8c25b10d9b1c8df4a0d6f27fd86ad7a5ded80119e"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "4eeaa33db90178af40f9b33cdc8aaa6477651a0f2c92e29c7a71b10d96a64860"
+    },
+    {
+      "file": "bin/guards/bridge.js",
+      "sha256": "cb87fefefdf205ec9756a927fece5bc4b71dc6037b76dd7bbfa6136d40544f1f"
+    },
+    {
+      "file": "bin/guards/combined-dispatches.js",
+      "sha256": "ac37778b742d1b8648eecf609bd9a8fefddc953617b733c2b0901f8043b944b3"
+    },
+    {
+      "file": "bin/guards/combined-request.js",
+      "sha256": "62c1c29e16c7ca47da2f6fced870b1a21242f1f95014dd1d5e8e7dfec3e0f11a"
+    },
+    {
+      "file": "bin/guards/core.js",
+      "sha256": "b26cba727f2906944865d3996dd89570e3c6cdc7728db3de9e871853d5a31d5a"
+    },
+    {
+      "file": "bin/guards/deployment-client.js",
+      "sha256": "22e846a3d2a5e097f0dc93f1369fe998763eeed926b73a199923869a817e971d"
+    },
+    {
+      "file": "bin/guards/deployment.js",
+      "sha256": "1bbb23e4c0862cbf511aabdce5f2f7c05494b69fb24fa83dc09471a6447f128a"
+    },
+    {
+      "file": "bin/guards/goal.js",
+      "sha256": "6152ddf7b25cceea5005d1101debb42bdf6a55836ae18f007121c1df392c13e7"
+    },
+    {
+      "file": "bin/guards/intent.js",
+      "sha256": "7c8b1c9863600d3dec1b3f248154ffff9aa1120cf6c1663ecd0a4a9c4ba45e59"
+    },
+    {
+      "file": "bin/guards/lifecycle.js",
+      "sha256": "ec99150fe0e76d671c74f88ea354d50eabfb52301ac0263c1e91dd7ecc99e5df"
+    },
+    {
+      "file": "bin/guards/messages.js",
+      "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0"
+    },
+    {
+      "file": "bin/guards/model-settings.js",
+      "sha256": "cc839dacb4828e6efff7ba8cb6304dab6871b200b3274a602c41449dc896cd5a"
+    },
+    {
+      "file": "bin/guards/navigation.js",
+      "sha256": "e52a35170d6cf9025829d19129cb93e6571e787723732483e12bc847273486ac"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Category: reconnect reliability. Valid bounded IPC responses must not cause reconnect loops. at bin/guards/runtime.js:135-145; bin/guards/daemon.js:81-90, 522-536. Severity: high. A daemon sends an individually valid near-limit snapshot response and another valid event or response on the same connection. If the socket delivers their bytes together, receive() checks the combined pending buffer against MAX_FRAME before extracting newline-delimited frames. For example, a 125 KiB response followed by an 8 KiB event exceeds the aggregate check although both frames satisfy the sender's limit. Socket reads may combine separate writes; no concurrent execution within synchronous JavaScript is required. → The receiver destroys a healthy connection and rejects pending requests. client.js then reconnects after two seconds. Under repeated snapshot/event traffic this can repeatedly display Reconnecting despite the new attach-envelope size guards.. Parse complete newline-delimited frames before applying the size limit to the remaining partial frame, and validate each complete frame individually. Retain a bounded-buffer rule for an oversized frame without a delimiter."
+  ],
+  "risks": [
+    "Target guard-cycle-reconnect: the original detailed requirements and accepted revisions for task-style execution blocks were not supplied. Exact interaction and visual parity with the task plan cannot be verified; that portion of acceptance coverage is blocked.",
+    "Target guard-cycle-reconnect: the sanitized incident measurements omit the target history and cited excerpt. Whether need_attention correctly rejected the citation or reflects a separate evaluation defect remains unverified.",
+    "Snapshot identity is delegated to the host as requested. This pass did not independently establish the fingerprint or exclude concurrent drift."
+  ],
+  "previous": [],
+  "checks": "Avoid the oversized attach replay envelope recorded in the incident. (bin/guards/client.js:339; bin/guards/daemon.js:81-90, 530-536; bin/guards/runtime.js:129-132): The history viewer requests an out-of-range cursor, causing snapshot-only attachment. The daemon trims snapshot events and history to MAX_FRAME minus 1024 bytes, then drops replay events if the attach response exceeds that budget. These guards address the supplied 136504-byte replay envelope against the 131072-byte limit. Counterevidence: receive() still applies its limit to aggregate socket data, as described in TR-1.\nReconnect without replaying user input or silently changing Guard generation. (bin/guards/client.js:194-197, 210-224, 312-387, 441-458): Disconnect schedules attach rather than chat submission. Attach reads configuration and ends automatic retries when the generation changes. Explicit restart recovery accepts a new generation only after checking the returned generation and owner identity. Source inspection found no automatic input replay in these paths.\nShow a task-style execution block for each retained automatic delivery. (pi/lib/guard-cycles.ts:15-50; pi/lib/guard-chat.ts:250-255, 584-586; pi/lib/guard-overlay.ts:223-258): Metadata updates load the local inbox ledger and select supervision deliveries for the Guard created since execution.startedAt. Execution renders those entries newest first with separate bordered blocks containing state, reason, time, instruction, reported units and result. Details expand instruction and report evidence. This is static source coverage; the exact required parity with task-plan-view.ts was not supplied.\nDistinguish connection failure from supervision needing attention. (pi/lib/guard-chat.ts:193-231, 482-504; bin/guards/core.js:8-18, 59-66): Connection notices temporarily take precedence in the heading and are cleared by successful snapshots or ordinary phase metadata. need_attention can independently arise from execution.blocked or worker failure. The incident measurements record a missing cited excerpt and no wake, so the screenshot alone does not establish that reconnect caused the supervision blocker.",
+  "authorEvidence": "Examined .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json. It reports a 71675-byte snapshot, 136504-byte response with replay, 71820 bytes after the change, four settled deliveries, and a missing-excerpt blocker. These are inherited measurements, not checks rerun by this reviewer; the sanitized file does not independently establish their source version.",
+  "limits": "Read-only source review. Read every supplied file from the beginning through all continuations, inspected relevant diffs, and traced the additional runtime transport and core state mapping within the granted bin/guards directory. No tests, live actions, file changes, task-state changes or approval were performed. Ledger entries were empty; new findings start at TR-1. Runtime packet delivery and terminal rendering were not executed."
+}

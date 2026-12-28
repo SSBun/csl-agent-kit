@@ -1,0 +1,120 @@
+{
+  "schema": "task/v2",
+  "id": "memory-toolbar",
+  "title": "在任务列表上方展示 Memory 运行状态和下载进度",
+  "version": 12,
+  "updatedAt": "2026-12-16T14:12:40.856Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T14:10:12.538Z",
+  "scope": "Pi TUI 本地状态栏，只读展示",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务列表上方一行展示 Memory 和模型实时进度"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "bar",
+      "description": "接入只读状态及单行渲染"
+    },
+    {
+      "id": "show",
+      "description": "验证进度、窄屏与清理"
+    }
+  ],
+  "startedAt": "2026-12-16T14:10:12.944Z",
+  "states": {
+    "bar": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:10:13.372Z",
+      "result": "独立工具栏组件和只读探针已接入，按成功写入的唯一范围累计，TS 检查通过",
+      "finishedAt": "2026-12-16T14:11:50.721Z"
+    },
+    "show": {
+      "status": "completed",
+      "startedAt": "2026-12-16T14:11:51.169Z",
+      "result": "实例化 csl-panel 和真实 TUI Container，140/72/40/20/10 列均单行。模拟分段 49%→校验 100%→校验失败，任务行保持在其下，关闭后组件释放",
+      "finishedAt": "2026-12-16T14:12:27.468Z"
+    }
+  },
+  "results": {
+    "t1": "真实面板组件与隔离分段模拟显示单行状态 318/639 MB、校验及错误，当前只读返回 disabled/not_installed。未实机点击。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "ui",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/extensions/csl-panel.ts"
+    },
+    {
+      "id": "bar",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/system-toolbar.ts"
+    },
+    {
+      "id": "probe",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "bin/memory/panel-status.js"
+    },
+    {
+      "id": "progress",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "bin/memory/providers/llama-install.js"
+    }
+  ],
+  "summary": "任务上方新增只读 Memory 行，下载每秒刷新，其余五秒。窄屏优先百分比。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标为固定单行展示；范围局限面板及已有分段计数，独立 Container 子项不改任务命中映射；探针只读且失败显示不可用，分段清单在校验结束清理不影响校验发布；实际组件五档宽度、状态变化与释放及类型检查均通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/panel-status.js",
+        "sha256": "22784ba096e9f347b9ad49430a65f43287fcbf86601e1b31476f1b56d030b8fe",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/providers/llama-install.js",
+        "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "b7c093a89dd337784e23d6a07a8c9a5938bde0dd466949aad3ff67d5811b1173",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/lib/system-toolbar.ts",
+        "sha256": "faa72b394210f351b48a773a7d1cb3137e6b90822f791dca2929251882582c3a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2e289a67c36aafe3c57becf6617d5c1ab962133ef570f7367223bcbd4aa4c10d",
+    "snapshot": "snapshot:memory-toolbar:2e289a67c36aafe3c57becf6617d5c1ab962133ef570f7367223bcbd4aa4c10d"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 JS 语法及 TS 无输出检查通过，模拟 TUI 与只读状态符合要求。未运行单元测试或真实终端鼠标验证。",
+    "at": "2026-12-16T14:12:40.321Z"
+  },
+  "completedAt": "2026-12-16T14:12:40.856Z"
+}

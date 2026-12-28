@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "guard-preview-command-completion",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Guard 预览输入框添加命令和场景补全",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "预览聊天框支持斜杠命令补全，/sample 和 /replay 后可筛选并补全场景，保留原有交互。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-preview-command-completion.md",
+    "sha256": "72d302b133d9667c0cacdd6e4379d53582879cd38460093c949430e4fb15e623",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 18:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "在预览输入框按命令上下文提供候选，核对键盘、窄屏和原有快捷键。",
+    "result": "- T1: GuardPreview 实际离屏渲染验证命令和场景筛选、双向选择、Tab 补全、回车提交和 Esc 后恢复切页。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 差异检查通过，未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

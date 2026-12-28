@@ -59,7 +59,7 @@ function layout(data: PlanData, appendix: string, width: number, theme: Theme, e
 		}
 		if (open) {
 			if (b.progress) add(progress(b.progress, inner, theme));
-			b.checkpoint.forEach(meta);
+			b.progressLines.forEach(meta);
 			if (b.result) { add(theme.bold("Result")); markdown(b.result, inner).forEach(add); }
 			if (b.review) meta(`Review  ${b.review}`);
 			b.refs.forEach(meta);
@@ -71,7 +71,7 @@ function layout(data: PlanData, appendix: string, width: number, theme: Theme, e
 		lines.push({ id, heading: true, open, text: theme.bold(`${open ? "▾" : "▸"} ${title}`) });
 		if (open) for (const text of rows()) lines.push({ id, text });
 	}
-	if (!data.blocks.length) lines.push({ id: ":empty", text: muted("No steps yet") });
+	if (!data.blocks.length) lines.push({ id: ":empty", text: muted(`Atomic · ${data.atomicReason}`) });
 	if (data.other.length) group(":refs", `Additional executions (${data.other.length})`, () => data.other.flatMap(s => wrap(s, width)));
 	if (appendix) group(":history", `Previous plans (${data.revisions})`, () => markdown(appendix, width));
 	return lines;

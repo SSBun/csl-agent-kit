@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-agent-sops-entry",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 agent-sops 入口精简与核心概念",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于当前 agent-sops 入口列明冗余、必要约束及可按需提取的内容，给出不修改源码的精简建议。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-agent-sops-entry.md",
+    "sha256": "72f55e1a1a6e6d4ba2beb0dd30a78afa54c698fec75265180dab1bfeb96b6491",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 阅读当前入口并按职责分组。\n2. 区分可合并重复、可外移细节与必须保留的规则。\n3. 交付核心概念和建议结构，不修改源码。",
+    "result": "- T1: 已完整读取148行入口，定位重复、可外移写入细节和必须保留的约束，交付六个核心概念与入口结构建议；未修改源码。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 建议逐项对应入口内容；保留排除条件、同名覆盖、共享确认协议和写入范围；未实现或声称token降幅。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

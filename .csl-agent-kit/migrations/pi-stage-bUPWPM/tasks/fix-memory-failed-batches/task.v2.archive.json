@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-memory-failed-batches",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Memory 失败批次并恢复队列处理",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前已发现的超时和索引读取失败得到修复或恢复，相关批次成功完成。"
+    },
+    {
+      "id": "t2",
+      "description": "两个受阻项目的后续 Memory 队列恢复推进，并核对恢复前已有变更，保留有效记忆。"
+    }
+  ],
+  "scope": "处理本次确认的两个失败会话批次及其队列阻塞；先用现有恢复入口，只有再次失败且证据支持时才修改实现。不清空或丢弃批次，不伪造完成，不放宽写入保护。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-memory-failed-batches.md",
+    "sha256": "90c0983611dc2718648dae3a3fcc6595765b447552145127a2e4d30c2ea16e4d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 14:36)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对失败事件、实际索引路径和已提交事务。\n2. 显式重试两个阻塞头，观察真实处理结果；若再次失败则据新证据修复。\n3. 核对完成凭据、已有记忆保留及两个项目后续事件推进。",
+    "result": "- T1: 两个原失败事件cbf76d…b802和fffb7e…83ff经各一次显式retry均completed、retired=true；不是手工完成或丢弃。路径误抄且实际索引可读，超时原事务完整保留，现有机制恢复成功，无代码修改。\n- T2: 2026-11-05T06:36:15Z两个项目的首个后续事件也均completed；全局running=2、queued=37、无failed/interrupted、schedulerError=null、maintenanceErrors=[]。原事务16f6e2b5与新事务3a513caa均committed且after/before hash连续，新内容与实际Swift源码相符。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 06:36:15Z再次读取两原批次与两后续批次完成凭据，核对两事务仍committed且hash连续；running=2 queued=37，后台继续处理。恢复已验证，不承诺未来模型请求不再失败。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

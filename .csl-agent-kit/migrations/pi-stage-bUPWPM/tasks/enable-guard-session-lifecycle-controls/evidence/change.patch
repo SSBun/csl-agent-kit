@@ -1,0 +1,589 @@
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/bridge.js b/bin/guards/bridge.js
+index 0f2fdd7..12cab2b 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/bridge.js
++++ b/bin/guards/bridge.js
+@@ -20,6 +20,9 @@ class TargetBridge {
+     this.ledger = [];
+     this.delivering = false;
+     this.opening = new Map();
++    this.controls = new Map();
++    this.viewers = new Map();
++    this.viewerBindings = new WeakMap();
+   }
+   configs() { return r.list(this.targetId); }
+   history(after = 0, limit = 20) {
+@@ -71,7 +74,7 @@ class TargetBridge {
+       fs.unlinkSync(this.owner.endpoint);
+     }
+     r.write(path.join(this.dir, "owner.json"), this.owner);
+-    this.closeServer = await r.listen({ endpoint: this.owner.endpoint, token: this.owner.token, identity: { targetId: this.targetId, ownerId: this.owner.instanceId } }, (method, params, _connection, envelope) => this.handle(method, params, envelope));
++    this.closeServer = await r.listen({ endpoint: this.owner.endpoint, token: this.owner.token, identity: { targetId: this.targetId, ownerId: this.owner.instanceId } }, (method, params, connection, envelope) => this.handle(method, params, envelope, connection));
+     this.tick();
+     this.timer = setInterval(() => { try { this.tick(); } catch (error) { this.adapter.error?.(error); } }, 1000);
+     this.timer.unref?.();
+@@ -124,9 +127,20 @@ class TargetBridge {
+     child.on("error", error => { r.write(path.join(dir, "state.json"), { generation: config.generation, phase: "stopped", spawnFailed: true, heartbeat: Date.now(), error: r.clean(error.message) }); this.adapter.changed?.(this.summaries()); });
+     child.unref(); fs.closeSync(log);
+   }
+-  handle(method, params, envelope) {
++  handle(method, params, envelope, client) {
+     const config = this.guard(envelope.guardId);
+-    if (config.owner.instanceId !== this.owner.instanceId || envelope.generation !== config.generation) r.fail("IDENTITY_MISMATCH", "Guard does not belong to the current main-session instance");
++    if (envelope.generation !== config.generation) r.fail("IDENTITY_MISMATCH", "Guard execution generation changed; reopen its viewer");
++    if (method === "viewer_attach") return this.attachViewer(config, params, client);
++    if (method === "viewer_control") {
++      const viewer = this.viewers.get(config.guardId);
++      if (!viewer || viewer.client !== client || viewer.generation !== config.generation) r.fail("READ_ONLY", "This viewer does not own lifecycle control");
++      if (!["pause", "resume", "stop", "restart"].includes(params.action)) r.fail("METHOD_DENIED", "Viewer control supports pause, resume, stop and restart");
++      return this.control(config.guardId, params.action, {}, { viewer, generation: config.generation, preserveTargetHold: true }).then(result => {
++        if (this.viewers.get(config.guardId) === viewer) viewer.generation = result.generation;
++        return result;
++      });
++    }
++    if (config.owner.instanceId !== this.owner.instanceId) r.fail("IDENTITY_MISMATCH", "Guard does not belong to the current main-session instance");
+     if (method === "status") {
+       const last = [...this.ledger].reverse().find(entry => entry.guardId === config.guardId && ["settled", "unknown"].includes(entry.state));
+       return { ...this.status(), lastIntervention: last ? { wakeId: last.wakeId, guardId: last.guardId, state: last.state, evidence: last.evidence || "" } : null };
+@@ -189,19 +203,73 @@ class TargetBridge {
+       } catch { /* A disconnected daemon is surfaced by heartbeat, never recreated here. */ }
+     }));
+   }
+-  async control(guardId, method, params = {}) {
+-    let config = this.guard(guardId);
++  async attachViewer(config, params, client) {
++    if (typeof params.guardToken !== "string" || params.guardToken !== config.token) r.fail("READ_ONLY", "Viewer credentials do not belong to this Guard");
++    const bound = this.viewerBindings.get(client);
++    if (bound && bound !== config.guardId) r.fail("IDENTITY_MISMATCH", "A viewer control connection is bound to one Guard");
++    this.viewerBindings.set(client, config.guardId);
++    const state = r.read(path.join(r.location(this.targetId, config.guardId), "state.json"));
++    const stopped = state && (state.spawnFailed === true || r.alive(state.process) === false);
++    const previous = this.viewers.get(config.guardId);
++    if (stopped && previous && previous.client !== client && previous.generation === config.generation) return { writable: false };
++    let block = /^block:[a-f0-9-]{36}$/.test(params.block || "") ? params.block : null;
++    if (!stopped) {
++      const verified = await r.request(r.credentials(config), "viewer_authorize", { controlToken: params.controlToken });
++      if (!verified.authorized) r.fail("READ_ONLY", "Only the writable Guard viewer can claim lifecycle control");
++      block = verified.block;
++    }
++    if (this.guard(config.guardId).generation !== config.generation) r.fail("IDENTITY_MISMATCH", "Guard changed while attaching lifecycle control");
++    this.viewers.set(config.guardId, { client, generation: config.generation, controlToken: params.controlToken, block });
++    client.onClose(() => { if (this.viewers.get(config.guardId)?.client === client) this.viewers.delete(config.guardId); });
++    return { writable: true };
++  }
++  control(guardId, method, params = {}, options = {}) {
++    const previous = this.controls.get(guardId) || Promise.resolve();
++    const operation = previous.catch(() => {}).then(() => this.controlOwned(guardId, method, params, options));
++    this.controls.set(guardId, operation);
++    return operation.finally(() => { if (this.controls.get(guardId) === operation) this.controls.delete(guardId); });
++  }
++  async waitForExit(process) {
++    const deadline = Date.now() + 8000;
++    for (;;) {
++      const alive = r.alive(process);
++      if (alive === false) return;
++      if (alive === null) r.fail("EXIT_UNCONFIRMED", "Cannot verify the previous Guard executor identity");
++      if (Date.now() >= deadline) r.fail("EXIT_UNCONFIRMED", "The previous Guard executor has not exited; no replacement was started");
++      await new Promise(resolve => setTimeout(resolve, 50));
++    }
++  }
++  async controlOwned(guardId, method, params = {}, options = {}) {
++    if (this.closed) r.fail("OWNER_GONE", "The main session no longer owns Guard execution");
+     await this.start();
++    if (this.closed) r.fail("OWNER_GONE", "The main session closed during lifecycle control");
++    let config = this.guard(guardId);
++    if (options.generation && config.generation !== options.generation) r.fail("IDENTITY_MISMATCH", "Guard execution changed before control was applied");
++    if (options.viewer && this.viewers.get(guardId) !== options.viewer) r.fail("READ_ONLY", "Viewer lifecycle ownership changed");
+     const state = r.read(path.join(r.location(this.targetId, guardId), "state.json"));
+     const stopped = !!state && (state.spawnFailed === true || r.alive(state.process) === false);
++    if (options.viewer && !stopped) {
++      const verified = await r.request(r.credentials(config), "viewer_authorize", { controlToken: options.viewer.controlToken });
++      if (!verified.authorized || this.viewers.get(guardId) !== options.viewer) r.fail("READ_ONLY", "Viewer no longer owns Guard input");
++    }
++    const activating = method === "restart" || options.preserveTargetHold && method === "resume";
++    if (activating && ["stopped", "closed", "waiting_user"].includes(this.status().phase)) r.fail("TARGET_HELD", "Target is held; lifecycle control cannot clear a user stop or pending decision");
++    if (activating && this.ledger.some(entry => entry.guardId === guardId && entry.state === "unknown")) r.fail("UNKNOWN_DELIVERY", "Inspect unknown delivery before activating the Guard");
++    if (activating && this.ledger.some(entry => entry.guardId === guardId && ["claimed", "observed"].includes(entry.state))) r.fail("PENDING_DELIVERY", "Wait for the pending target delivery before activating the Guard");
++    if (method === "restart") {
++      // Finish an accepted restart in the owner, even if its viewer detaches.
++      const accepted = { ...options, viewer: undefined, preserveTargetHold: true };
++      await this.controlOwned(guardId, "stop", {}, accepted);
++      return { ...await this.controlOwned(guardId, "resume", {}, accepted), restarted: true };
++    }
+     if (stopped) {
+       for (const entry of this.ledger) if (entry.guardId === guardId && ["claimed", "observed"].includes(entry.state)) { entry.state = "unknown"; entry.reason = "Guard executor exited before delivery was settled"; }
+       this.saveLedger();
+     }
+-    if ((method === "stop" || method === "delete") && stopped) {
++    if (["pause", "stop", "delete"].includes(method) && stopped) {
+       if (method === "delete") fs.unlinkSync(path.join(r.location(this.targetId, guardId), "config.json"));
+       this.adapter.changed?.(this.summaries());
+-      return { phase: "stopped" };
++      return { phase: "stopped", guardId, generation: config.generation };
+     }
+     if (method === "resume") {
+       await this.start();
+@@ -211,7 +279,7 @@ class TargetBridge {
+         r.write(path.join(r.location(this.targetId, guardId), "config.json"), config);
+         r.write(path.join(r.location(this.targetId, guardId), "state.json"), { ...state, phase: "starting", generation: config.generation, noProgress: 0, process: null, heartbeat: Date.now() });
+         this.stopped = false; this.revision++; this.tick(); this.spawn(config);
+-        return { phase: "starting", guardId, resumedSessionFile: state.sessionFile };
++        return { phase: "starting", guardId, generation: config.generation, resumedSessionFile: state.sessionFile };
+       }
+     }
+     if (config.owner.instanceId !== this.owner?.instanceId) r.fail("OLD_INSTANCE", "The previous Guard must be confirmed stopped before explicit resume");
+@@ -219,6 +287,11 @@ class TargetBridge {
+       this.stopped = false; this.revision++; this.tick();
+     }
+     const result = await r.request(r.credentials(config), method === "delete" ? "stop" : method, params);
++    if (["stop", "delete"].includes(method)) {
++      if (result.phase !== "stopped") r.fail("STOP_UNCONFIRMED", "Guard stop was not confirmed; no replacement was started");
++      const finalState = r.read(path.join(r.location(this.targetId, guardId), "state.json"));
++      if (!finalState?.spawnFailed) await this.waitForExit(finalState?.process);
++    }
+     if (method === "delete") {
+       if (result.phase !== "stopped") r.fail("STOP_UNCONFIRMED", "Guard stop was not confirmed; definition retained");
+       fs.unlinkSync(path.join(r.location(this.targetId, guardId), "config.json"));
+@@ -227,7 +300,7 @@ class TargetBridge {
+       for (const entry of this.ledger) if (entry.guardId === guardId && entry.state === "proposed") entry.state = "discarded";
+       this.saveLedger();
+     }
+-    this.tick(); return result;
++    this.tick(); return { ...result, guardId, generation: config.generation };
+   }
+   async shutdown(reason) {
+     clearInterval(this.timer); this.timer = null;
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/client.js b/bin/guards/client.js
+index 459fc2b..b669298 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/client.js
++++ b/bin/guards/client.js
+@@ -6,23 +6,48 @@ const readline = require("node:readline");
+ const r = require("./runtime.js");
+ const navigation = require("./navigation.js");
+ 
++function lifecycleAction(text) {
++  const command = /^\/(pause|resume|stop|restart)$/.exec(text.trim());
++  if (command) return command[1];
++  const english = /^(?:please\s+)?(pause|resume|stop|restart)(?:\s+(?:(?:the|this)\s+)?guard(?:\s+session)?|\s+yourself)?[.!]?$/i.exec(text.trim());
++  if (english) return english[1].toLowerCase();
++  const chinese = /^(?:请)?(暂停|恢复|停止|重启)(?:(?:这个|当前的?|此)?(?:guard(?:会话)?|守护会话|监督))?(?:一下)?[。！!]?$/i.exec(text.trim());
++  return chinese ? { 暂停: "pause", 恢复: "resume", 停止: "stop", 重启: "restart" }[chinese[1]] : null;
++}
++
+ async function main() {
+   const [targetId, guardId] = process.argv.slice(2);
+-  const config = r.read(path.join(r.location(targetId, guardId), "config.json"));
++  const configFile = path.join(r.location(targetId, guardId), "config.json");
++  let config = r.read(configFile);
+   if (!config) r.fail("NOT_FOUND", "Guard definition does not exist");
+-  let peer, cursor = 0, reconnectTimer, ping, closed = false, writable = false, connecting = false, ended = false;
++  let peer, ownerPeer, ownerAuth, cursor = 0, reconnectTimer, ping, closed = false;
++  let writable = false, controller = false, controlToken, connecting = false, ended = false, stream = 0, ownerStream = 0, lastPhase;
+   const input = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: !!process.stdin.isTTY });
+   const print = text => { process.stdout.write(r.clean(text, 12000)); };
+-  const detach = () => { if (closed) return; closed = true; clearTimeout(reconnectTimer); clearInterval(ping); peer?.close(); input.close(); };
++  const detach = () => {
++    if (closed) return;
++    closed = true; stream++; ownerStream++;
++    clearTimeout(reconnectTimer); clearInterval(ping);
++    peer?.close(); ownerPeer?.close(); input.close();
++  };
+   const show = snapshot => {
++    lastPhase = snapshot.phase;
+     print(`\nGuard ${snapshot.name} · ${snapshot.role}\n目标：${snapshot.targetSessionId}\n状态：${snapshot.phase}；下次唤醒：${snapshot.nextWakeAt ? new Date(snapshot.nextWakeAt).toLocaleString() : "无"}\n${snapshot.lastAction || ""}\n`);
++    if (snapshot.error) print(`错误：${snapshot.error}\n`);
++  };
++  const help = () => {
++    print(`\n${writable ? "可输入消息" : "当前不可输入模型消息"}；${controller ? "控制：暂停 / 恢复 / 停止 / 重启" : "生命周期控制不可用或只读"}；/schedule JSON /configure JSON /guard back /detach\n`);
++  };
++  const reconnect = () => {
++    clearTimeout(reconnectTimer);
++    if (!closed && !ended) reconnectTimer = setTimeout(() => void attach(), 2000);
+   };
+   const event = message => {
+     if (closed) return;
+     if (message.type === "disconnected") {
+       writable = false; clearInterval(ping);
+-      print(ended ? "\nGuard 已停止，查看连接已关闭。\n" : "\n连接断开；将连接同一 Guard，不会重新启动 daemon 或重发输入。\n");
+-      if (!ended) reconnectTimer = setTimeout(() => void attach(), 2000);
++      print(ended ? "\nGuard 已停止；此窗口保留控制入口，可输入“重启”或“恢复”。\n" : "\n查看连接断开；将重连同一实例，不自动重启或重发输入。\n");
++      if (!ended) reconnect();
+       return;
+     }
+     if (message.type !== "event" || !Number.isSafeInteger(message.seq) || message.seq <= cursor) return;
+@@ -34,58 +59,119 @@ async function main() {
+     else if (message.kind === "configuration") {
+       const labels = { role: "角色", goal: "监督目标", responsibilities: "职责", completionCriteria: "完成条件" };
+       for (const [key, value] of Object.entries(message.value)) {
+-        if (!labels[key]) continue;
+-        print(`\n${labels[key]}已更新：${Array.isArray(value) ? `\n${value.map(item => `- ${item}`).join("\n")}` : value}\n`);
++        if (labels[key]) print(`\n${labels[key]}已更新：${Array.isArray(value) ? `\n${value.map(item => `- ${item}`).join("\n")}` : value}\n`);
+       }
+       print("新配置已保存，后续监督轮次将使用它。\n");
++    } else if (message.kind === "error") print(`\n错误：${message.value}\n`);
++    else if (message.kind === "state") {
++      lastPhase = message.value.phase;
++      if (message.value.phase === "stopped") ended = true;
++      print(`\n状态：${message.value.phase}\n`);
+     }
+-    else if (message.kind === "error") print(`\n错误：${message.value}\n`);
+-    else if (message.kind === "state") { if (message.value.phase === "stopped") ended = true; print(`\n状态：${message.value.phase}\n`); }
+   };
++  async function registerController(controlToken) {
++    if (!ownerPeer) {
++      const owner = r.read(path.join(r.location(targetId), "owner.json"));
++      if (!owner) r.fail("OWNER_GONE", "Main-session lifecycle controller is unavailable");
++      ownerAuth = r.credentials({ ...config, owner }, "target");
++      ownerAuth.identity.guardId = guardId; ownerAuth.identity.generation = config.generation;
++      const version = ++ownerStream;
++      ownerPeer = r.connect(ownerAuth, message => {
++        if (closed || version !== ownerStream || message.type !== "disconnected") return;
++        controller = false; ownerPeer = null;
++        print("\n主会话控制连接已断开，当前不能执行生命周期操作。\n");
++      });
++    }
++    const response = await ownerPeer.request("viewer_attach", { guardToken: config.token, controlToken, block: process.env.REX_BLOCK || null });
++    controller = response.writable;
++  }
+   async function attach() {
+-    if (closed || connecting) return;
++    if (closed || connecting) return false;
+     connecting = true;
+     try {
+-      const current = r.read(path.join(r.location(targetId, guardId), "config.json"));
+-      if (!current || current.generation !== config.generation) { ended = true; r.fail("INSTANCE_CHANGED", "Guard instance changed; reopen explicitly from the main session"); }
+-      peer = r.connect(r.credentials(config), event);
++      const current = r.read(configFile);
++      if (!current || current.generation !== config.generation) {
++        ended = true; controller = false; writable = false;
++        r.fail("INSTANCE_CHANGED", "Guard instance changed outside this viewer; reopen it explicitly");
++      }
++      const state = r.read(path.join(r.location(targetId, guardId), "state.json"));
++      if (state && (state.spawnFailed === true || r.alive(state.process) === false)) {
++        ended = true; writable = false;
++        await registerController();
++        show({ ...config, ...state, phase: "stopped" }); help();
++        return true;
++      }
++      const version = ++stream;
++      peer?.close();
++      peer = r.connect(r.credentials(config), message => { if (version === stream) event(message); });
+       const response = await peer.request("attach", { after: cursor, block: process.env.REX_BLOCK || null });
+-      writable = response.writable; show(response.snapshot);
++      writable = response.writable; controlToken = response.controlToken; ended = response.snapshot.phase === "stopped"; show(response.snapshot);
++      if (writable) {
++        try { await registerController(response.controlToken); }
++        catch (error) { controller = false; print(`\n生命周期控制未连接：${error.message}。请确认主会话扩展与 Guard 均已加载更新。\n`); }
++      } else controller = false;
+       if (response.gap) {
+         print("\n输出游标已过期，显示当前会话公开摘要。\n");
+         for (const item of response.snapshot.history || []) print(`\n${item.role}: ${item.text}\n`);
+         cursor = response.snapshot.seq;
+       } else for (const item of response.events) event(item);
+       cursor = Math.max(cursor, response.snapshot.seq);
+-      print(`\n${writable ? "可输入消息" : "只读客户端"}；/pause /resume /schedule JSON /configure JSON /guard back /detach /stop\n`);
+-      clearInterval(ping);
+-      ping = setInterval(() => { void peer.request("ping").catch(() => {}); }, 5000);
++      help(); clearInterval(ping); clearTimeout(reconnectTimer);
++      ping = setInterval(() => {
++        void peer.request("ping").then(snapshot => {
++          if (!closed && !ended && version === stream && snapshot.seq >= cursor && snapshot.phase !== lastPhase) { lastPhase = snapshot.phase; print(`\n状态：${snapshot.phase}；下次唤醒：${snapshot.nextWakeAt ? new Date(snapshot.nextWakeAt).toLocaleString() : "无"}\n`); }
++        }).catch(() => {});
++      }, 5000);
++      return true;
+     } catch (error) {
+       print(`\n${error.message}\n`);
+-      const state = r.read(path.join(r.location(targetId, guardId), "state.json"));
+-      if (state?.phase === "stopped" || state?.process && r.alive(state.process) === false) ended = true;
+       peer?.close();
+-      if (ended) { clearTimeout(reconnectTimer); print("\nGuard 执行者已结束；请从目标终端显式检查或恢复。\n"); }
++      if (!ended && !closed) reconnect();
++      return false;
+     } finally { connecting = false; }
+   }
++  async function control(action) {
++    if (r.read(configFile)?.generation !== config.generation) r.fail("INSTANCE_CHANGED", "Guard changed outside this viewer; reopen it before controlling the new instance");
++    if (!controller || !ownerPeer) {
++      const state = r.read(path.join(r.location(targetId, guardId), "state.json"));
++      if (writable && controlToken) await registerController(controlToken);
++      else if (state && (state.spawnFailed === true || r.alive(state.process) === false)) await registerController();
++    }
++    if (!controller || !ownerPeer) r.fail("READ_ONLY", "Lifecycle control is unavailable for this viewer");
++    const result = await ownerPeer.request("viewer_control", { action }, 20000);
++    print(`\n${{ pause: "暂停", resume: "恢复", stop: "停止", restart: "重启" }[action]}请求完成；当前状态：${result.phase}。\n`);
++    if (action === "stop") { ended = true; writable = false; clearInterval(ping); clearTimeout(reconnectTimer); help(); }
++    if (result.generation !== config.generation) {
++      const current = r.read(configFile);
++      if (!current || current.guardId !== guardId || current.targetId !== targetId || current.generation !== result.generation || current.owner.instanceId !== ownerAuth.identity.ownerId) r.fail("INSTANCE_CHANGED", "Guard changed before the confirmed restart could reconnect");
++      config = current; ownerAuth.identity.generation = current.generation;
++      ended = false; writable = false; stream++; peer?.close(); clearInterval(ping); clearTimeout(reconnectTimer);
++      const deadline = Date.now() + 12000;
++      while (!closed && Date.now() < deadline) {
++        if (await attach()) return;
++        clearTimeout(reconnectTimer);
++        await new Promise(resolve => setTimeout(resolve, 100));
++      }
++      print("\n新实例已提交启动，查看连接尚未确认；不会重复重启。\n");
++    }
++  }
++  let inputQueue = Promise.resolve();
+   input.on("line", line => {
+-    void (async () => {
++    inputQueue = inputQueue.then(async () => {
+       const text = line.trim();
+-      if (!text) return;
++      if (!text || closed) return;
+       if (text === "/detach" || text === "/guard detach") { detach(); return; }
+       if (text === "/guard back" || text === "/back") { await navigation.back(config.targetBlock); return; }
+-      if (!writable) r.fail("READ_ONLY", "Current client is read-only or disconnected");
+-      if (text === "/pause" || text === "/resume" || text === "/stop") {
+-        if (text === "/resume") r.fail("MAIN_SESSION_REQUIRED", "Use /guard resume from the target session to clear its hold explicitly");
+-        print(`\n${JSON.stringify(await peer.request(text.slice(1)))}\n`); return;
+-      }
++      const action = lifecycleAction(text);
++      if (action) { await control(action); return; }
++      if (!writable) r.fail("READ_ONLY", "Current client cannot chat; use restart or resume if lifecycle control is available");
+       if (text.startsWith("/schedule ") || text.startsWith("/configure ")) {
+         const split = text.indexOf(" ");
+         print(`\n${JSON.stringify(await peer.request(text.slice(1, split), JSON.parse(text.slice(split + 1))))}\n`); return;
+       }
+       await peer.request("chat", { text });
+       print("\n消息已接收，将由 Guard 按顺序处理。\n");
+-    })().catch(error => print(`\n${error.message}；请求结果未知时不要重复提交。\n`));
++    }).catch(error => print(`\n${error.code ? `${error.code}: ` : ""}${error.message}；请求结果未知时不要重复提交。\n`));
+   });
+   input.on("close", detach);
+   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, detach);
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/daemon.js b/bin/guards/daemon.js
+index 469fd7e..794a90f 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/daemon.js
++++ b/bin/guards/daemon.js
+@@ -23,6 +23,7 @@ class GuardDaemon {
+     this.clients = new Set();
+     this.publicEvents = [];
+     this.writer = null;
++    this.writerToken = null;
+     this.lastContact = performance.now();
+     this.stopping = false;
+   }
+@@ -262,13 +263,20 @@ class GuardDaemon {
+     if (method === "attach") {
+       this.clients.add(client);
+       const writable = !this.writer || this.writer === client;
+-      if (writable) { this.writer = client; this.writerBlock = /^block:[a-f0-9-]{36}$/.test(params.block || "") ? params.block : null; }
+-      client.onClose(() => { this.clients.delete(client); if (this.writer === client) { this.writer = null; this.writerBlock = null; } });
++      if (writable) {
++        if (this.writer !== client || !this.writerToken) this.writerToken = r.id();
++        this.writer = client; this.writerBlock = /^block:[a-f0-9-]{36}$/.test(params.block || "") ? params.block : null;
++      }
++      client.onClose(() => { this.clients.delete(client); if (this.writer === client) { this.writer = null; this.writerToken = null; this.writerBlock = null; } });
+       const after = Number.isSafeInteger(params.after) ? params.after : 0;
+       const snapshot = this.snapshot();
+       const firstSequence = this.publicEvents[0]?.seq ?? this.state.seq + 1;
+       const gap = after > this.state.seq || after < firstSequence - 1 || after === 0 && this.publicEvents.length === 0 && snapshot.history.length > 0;
+-      return { writable, gap, snapshot, events: gap ? [] : this.publicEvents.filter(event => event.seq > after) };
++      return { writable, ...(writable ? { controlToken: this.writerToken } : {}), gap, snapshot, events: gap ? [] : this.publicEvents.filter(event => event.seq > after) };
++    }
++    if (method === "viewer_authorize") {
++      const authorized = !!this.writer && typeof params.controlToken === "string" && params.controlToken === this.writerToken;
++      return { authorized, block: authorized ? this.writerBlock : null };
+     }
+     if (method === "chat") {
+       if (client !== this.writer) r.fail("READ_ONLY", "Only the attached writer may send input");
+@@ -278,7 +286,7 @@ class GuardDaemon {
+     }
+     if (method === "pause") return this.pause(params.reason);
+     if (method === "resume") {
+-      if (this.stopping || this.busy) r.fail("BUSY", "Wait for the previous Guard run to stop before resuming");
++      if (this.stopping || this.busy || !this.session) r.fail("BUSY", "Wait for Guard initialization and the previous round before resuming");
+       const epoch = this.epoch;
+       const status = await this.target("status");
+       if (this.stopping || this.busy || epoch !== this.epoch) r.fail("CANCELLED", "Guard state changed during resume");
+@@ -329,7 +337,7 @@ class GuardDaemon {
+     await this.target("status");
+     await this.initialize();
+     if (this.stopping) return;
+-    this.arm(); this.state.phase = this.idlePhase(); this.save(); void this.drain();
++    this.arm(); if (this.state.enabled) this.state.phase = this.idlePhase(); this.save(); void this.drain();
+   }
+   async stop(reason, finish = true) {
+     if (this.stopPromise) { await this.stopPromise; if (finish) await this.finish(); return; }
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/navigation.js b/bin/guards/navigation.js
+index 798a657..c023a33 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/bin/guards/navigation.js
++++ b/bin/guards/navigation.js
+@@ -18,13 +18,16 @@ async function back(block) {
+ async function open(bridge, guardId) {
+   if (bridge.opening.has(guardId)) return bridge.opening.get(guardId);
+   const operation = (async () => {
++    await bridge.start();
+     const config = bridge.guard(guardId);
+-    const snapshot = await r.request(r.credentials(config), "inspect");
+-    if (snapshot.phase === "stopped") r.fail("STOPPED", "Guard is stopped; open does not restart a daemon");
++    const state = r.read(path.join(r.location(bridge.targetId, guardId), "state.json"));
++    const stopped = state && (state.spawnFailed === true || r.alive(state.process) === false);
++    const snapshot = stopped ? { phase: "stopped", viewerBlock: null } : await r.request(r.credentials(config), "inspect");
+     if (!BLOCK.test(config.targetBlock || "")) r.fail("NO_REX", "Guard viewing requires a Rex target block; the daemon can still be inspected from /guard inspect");
+     bridge.clientBlocks ||= new Map();
+     const cached = bridge.clientBlocks.get(guardId);
+-    const block = snapshot.viewerBlock || (cached?.generation === config.generation && Date.now() - cached.created < 5000 ? cached.block : null);
++    const viewer = bridge.viewers.get(guardId);
++    const block = snapshot.viewerBlock || (viewer?.generation === config.generation ? viewer.block : null) || (cached?.generation === config.generation && Date.now() - cached.created < 5000 ? cached.block : null);
+     if (BLOCK.test(block || "")) {
+       try { await rex(["block", "inspect", block, "--json"]); await back(block); return { blockId: block, reused: true }; }
+       catch { bridge.clientBlocks.delete(guardId); }
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/pi/extensions/csl-guard.ts b/pi/extensions/csl-guard.ts
+index b6c591d..35ceb10 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/pi/extensions/csl-guard.ts
++++ b/pi/extensions/csl-guard.ts
+@@ -98,7 +98,7 @@ export default function cslGuard(pi: ExtensionAPI): void {
+ 		const selected = await ctx.ui.select("选择 Guard", labels);
+ 		if (!selected) return;
+ 		const row = rows[labels.indexOf(selected)];
+-		const action = await ctx.ui.select(row.name, ["open", "inspect", "pause", "resume", "stop", "delete"]);
++		const action = await ctx.ui.select(row.name, ["open", "inspect", "pause", "resume", "stop", "restart", "delete"]);
+ 		if (action) {
+ 			const result = await manage(action, row.guardId, undefined, ctx);
+ 			if (result !== undefined && action === "inspect") ctx.ui.notify(JSON.stringify(result, null, 2), "info");
+@@ -117,8 +117,8 @@ export default function cslGuard(pi: ExtensionAPI): void {
+ 		if (action === "inspect") return current.summaries().find((row: GuardSummary) => row.guardId === guardId) || current.guard(guardId);
+ 		if (action === "open" || action === "attach") return navigation.open(current, guardId);
+ 		if (action === "back") return navigation.back(current.guard(guardId).targetBlock);
+-		if (["pause", "resume", "stop", "delete", "schedule", "configure"].includes(action)) return current.control(guardId, action, input || {});
+-		throw new Error("支持 create/list/inspect/open/back/pause/resume/stop/delete/schedule/configure。");
++		if (["pause", "resume", "stop", "restart", "delete", "schedule", "configure"].includes(action)) return current.control(guardId, action, input || {});
++		throw new Error("支持 create/list/inspect/open/back/pause/resume/stop/restart/delete/schedule/configure。");
+ 	};
+ 
+ 	pi.registerCommand("guard", {
+@@ -139,7 +139,7 @@ export default function cslGuard(pi: ExtensionAPI): void {
+ 	pi.registerTool({
+ 		name: "guard_manage", label: "Session Guard", exposure: "model-only", executionMode: "sequential",
+ 		description: "按用户要求管理绑定当前 Pi 会话的 Guard；创建不会扩大目标任务授权。配置使用JSON字符串。",
+-		parameters: { type: "object", properties: { action: { type: "string", enum: ["create", "list", "inspect", "open", "pause", "resume", "stop", "delete", "schedule", "configure"] }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
++		parameters: { type: "object", properties: { action: { type: "string", enum: ["create", "list", "inspect", "open", "pause", "resume", "stop", "restart", "delete", "schedule", "configure"] }, guardId: { type: "string" }, config: { type: "string" } }, required: ["action"], additionalProperties: false },
+ 		async execute(_id, params, _signal, _update, ctx) {
+ 			const input = params as unknown as { action: string; guardId?: string; config?: string };
+ 			const value = await manage(input.action, input.guardId, input.config ? JSON.parse(input.config) : undefined, ctx);
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/pi/GUARDS.md b/pi/GUARDS.md
+index 9f33b9f..425dc69 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/pi/GUARDS.md
++++ b/pi/GUARDS.md
+@@ -55,12 +55,19 @@ Agent 从当前任务和对话中提取目标、职责与完成条件，通过 `
+ 
+ `open` 创建或聚焦连接同一 daemon 的查看终端。再次打开会复用已连接客户端，不创建第二个 Agent 执行者。一个客户端可输入，其余客户端只读。Guard 不可达时显示 `disconnected`，普通打开不会重启它。
+ 
+-## 暂停、恢复与停止
++## 暂停、恢复、停止与重启
++
++在 Guard 查看窗口中直接输入完整的控制请求，例如“暂停Guard”“恢复Guard”“停止Guard”“重启Guard”；英文 `pause`、`resume`、`stop`、`restart` 和对应短命令也可使用。这些请求由查看窗口直接交给主会话控制器处理，不等待模型当前轮次结束。其他文字仍作为普通对话发送给 Guard，模型输出不会触发控制。
++
++停止后查看窗口保留控制连接，可在同一窗口输入“重启Guard”恢复同一个 Guard；关闭后重新打开已停止的 Guard 也会显示控制入口，不会自动启动。只有当前可写查看者能够控制；只读窗口、其他执行代次和未确认的连接不能控制新实例。
++
++主会话也提供相同操作：
+ 
+ ```text
+ /guard pause <完整ID>
+ /guard resume <完整ID>
+ /guard stop <完整ID>
++/guard restart <完整ID>
+ /guard delete <完整ID>
+ ```
+ 
+@@ -69,10 +76,11 @@ Agent 从当前任务和对话中提取目标、职责与完成条件，通过 `
+ | 关闭查看终端或 `/detach` | 仅断开查看，Guard 与 timer 继续运行 |
+ | pause | 停止自动唤醒与干预，保留 daemon；仍可人工对话 |
+ | resume | 用户显式恢复监督；重查目标并重设无进展计数 |
+-| stop | 取消 timer、终止当前 Guard 轮次、保存并退出 daemon |
++| stop | 取消 timer、终止当前 Guard 轮次、保存并确认执行进程退出；查看控制入口保留 |
++| restart | 确认旧进程退出后启动新执行者，保留原 Guard ID、职责、计划及会话；新实例可能仍在初始化 |
+ | delete | 确认停止后移除定义，保留会话和投递账本 |
+ 
+-主会话退出或切换到另一个会话时停止其全部 Guard。主进程异常消失后，Guard 通过父实例身份与控制通道租约退出；连续断线窗口为 20 秒，停止当前轮次的期限为 5 秒。`/reload` 允许同进程、同会话重连，保留 daemon 和 timer。
++主会话退出或切换到另一个会话时停止其全部 Guard，查看窗口不能在所属主会话退出后另行启动执行者。已由主会话控制器接受的重启会独立完成，关闭查看窗口只断开查看；如果主会话随后中止或产生新的等待条件，后续启动仍会被阻止。主进程异常消失后，Guard 通过父实例身份与控制通道租约退出；连续断线窗口为 20 秒，停止当前轮次的期限为 5 秒。`/reload` 允许同进程、同会话重连，保留 daemon 和 timer。
+ 
+ 重新进入旧工作会话只展示旧记录，不自动启动 Guard。显式 `resume` 可在旧执行进程已确认退出、目标绑定一致且无未知投递时恢复原 Guard 会话；恢复使用新的执行 generation。系统启动项、跨机器访问和递归 Guard 不在本版范围内。
+ 
+@@ -82,12 +90,14 @@ Agent 从当前任务和对话中提取目标、职责与完成条件，通过 `
+ /guard back
+ /detach
+ /pause
++/resume
+ /stop
++/restart
+ /schedule {"intervalSeconds":600}
+ /configure {"role":"交付复核","responsibilities":["检查约定的完成证据"]}
+ ```
+ 
+-普通文字发送给该 Guard。人工输入优先于尚未执行的自动唤醒，按串行队列处理，接收后先记录输入回执，终端显示“消息已接收”。崩溃后未确认的输入保留为 `unknown`，不会自动重放。恢复监督须从目标终端运行 `/guard resume`。从外部配置角色、目标、职责或完成条件需要等待 Guard 当前轮次结束。
++普通文字发送给该 Guard。人工输入优先于尚未执行的自动唤醒，按串行队列处理，接收后先记录输入回执，终端显示“消息已接收”。崩溃后未确认的输入保留为 `unknown`，不会自动重放。恢复和重启都需要用户明确请求；目标主会话已中止、等待用户、仍有未结投递或未知结果时，查看端会拒绝恢复，不替用户消除这些条件。从外部配置角色、目标、职责或完成条件需要等待 Guard 当前轮次结束。
+ 
+ 在 Guard 自己的查看终端中，也可以直接通过对话调整职责，例如：
+ 
+@@ -97,7 +107,7 @@ Guard 会保存完整的新职责列表，终端显示“职责已更新”和
+ 
+ 这个自身职责更新能力只在当前直接用户输入轮次开放，并校验该条输入的标识。自动唤醒、目标历史、旧输入及只读客户端不能借此更改职责。职责必须是 1～20 条非空文本；校验或保存失败时不能报告已更新。
+ 
+-更新运行时源码后，已经运行的 Guard daemon 不会热更新。要让旧 Guard 使用新代码，需要由主 Agent 检查未决状态，停止它，等待旧进程确认退出，再显式恢复同一 Guard 并重新打开查看终端。恢复保留原职责和会话；存在未知投递时应先核对结果，不能重建实例绕过保护。
++更新运行时源码后，已经运行的主会话扩展、Guard daemon 和查看客户端不会自动加载新协议。首次升级需先在 Pi 加载本地扩展更新，再让主 Agent 核对未决状态，重启同一 Guard 并重新打开查看窗口。此后可直接在新查看窗口重启 Guard，无需逐条手动停止／恢复。重启保留原职责和会话；存在未知投递时应先核对结果，不能重建实例绕过保护。
+ 
+ 主终端也支持 `/guard schedule <ID> <JSON>` 和 `/guard configure <ID> <JSON>`。
+ 
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/skills/meta/agent-guard/SKILL.md b/skills/meta/agent-guard/SKILL.md
+index bb53ba5..2b70570 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/skills/meta/agent-guard/SKILL.md
++++ b/skills/meta/agent-guard/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: agent-guard
+-description: Deploy and manage Pi Session Guards through chat. Use when the user asks to deploy a Guard, supervise the current task, check progress periodically, prompt authorized work to continue, or inspect, reschedule, pause, resume, or stop a Session Guard. Requires the host's guard_manage tool. Excludes ordinary task execution, persistent Agent Hooks, and system cron jobs.
++description: Deploy and manage Pi Session Guards through chat. Use when the user asks to deploy a Guard, supervise the current task, check progress periodically, prompt authorized work to continue, or inspect, reschedule, pause, resume, stop, or restart a Session Guard. Requires the host's guard_manage tool. Excludes ordinary task execution, persistent Agent Hooks, and system cron jobs.
+ ---
+ 
+ # Agent Guard
+@@ -26,9 +26,9 @@ Use `guard_manage` for the user's request. Do not require the user to enter Guar
+ 
+ Select the requested Guard from `list` and verify its full ID. Use the user's name or context; ask only if several candidates remain.
+ 
+-Map chat requests to `inspect`, `schedule`, `configure`, `pause`, `resume`, `stop`, `delete`, or `open`. Follow the tool contract for each action. Inspect the result after mutations. Do not replace a stop request with deletion. Open a viewing terminal only when requested.
++Map chat requests to `inspect`, `schedule`, `configure`, `pause`, `resume`, `stop`, `restart`, `delete`, or `open`. Follow the tool contract for each action. Inspect the result after mutations. Do not replace a stop request with deletion. Open a viewing terminal only when requested.
+ 
+-For responsibility changes in Guard's own conversation, use the contract's direct-chat path. Its restricted update tool belongs to Guard, not the main session. Running daemons need a controlled restart to load runtime source updates.
++For responsibility changes in Guard's own conversation, use the contract's direct-chat path. Its restricted update tool belongs to Guard. The viewer also accepts explicit pause, resume, stop, and restart requests without a model call. Follow the contract for upgrades and holds.
+ 
+ ## Boundaries
+ 
+diff --git a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/skills/meta/agent-guard/references/tool-contract.md b/skills/meta/agent-guard/references/tool-contract.md
+index d2c08ef..56e5c38 100644
+--- a/.csl-agent-kit/tasks/artifacts/enable-guard-session-lifecycle-controls/evidence/before/skills/meta/agent-guard/references/tool-contract.md
++++ b/skills/meta/agent-guard/references/tool-contract.md
+@@ -21,7 +21,8 @@ Arguments are `action`, optional `guardId`, and optional `config`. `config` must
+ | `configure` | Full ID | Only requested configuration fields | Inspect new values. An active turn may cause rejection. |
+ | `pause` | Full ID | None | Pause automatic supervision while retaining the daemon. |
+ | `resume` | Full ID | None | Require an explicit request and check actual state. Restart acknowledgement may still be `starting`. |
+-| `stop` | Full ID | None | Confirm stopping. Timers and the active turn stop, while definition and session remain. |
++| `stop` | Full ID | None | Stop timers and the active turn, save state, and confirm executor exit. Keep the definition and session. |
++| `restart` | Full ID | None | Confirm old executor exit, then start the same Guard with its configuration and session. Inspect initialization state. |
+ | `delete` | Full ID | None | Require an explicit deletion request. Confirm stopping, remove the definition, then list again. History and ledger remain. |
+ | `open` | Full ID | None | Open or focus the Rex viewer only when requested. This does not prove Guard is running. |
+ 
+@@ -88,7 +89,19 @@ In the Guard viewer, users can ask to add or replace responsibilities while reta
+ 
+ After a successful update, the viewer displays the saved responsibilities. Subsequent supervision uses the new configuration. Role, goal, completion criteria, model, schedule, and authorization stay unchanged. Updating responsibilities neither resumes supervision nor immediately sends a target prompt. Use the main Agent's existing `configure` path for other supported fields.
+ 
+-Runtime source updates do not replace running daemons. To load new code, check pending outcomes, stop the old executor, wait for confirmed exit, then explicitly resume the same Guard ID and reopen its viewer. Retain unknown-delivery protections. Do not create a replacement to bypass a hold.
++Runtime source updates do not replace running daemons or viewers. First load the updated main extension, then restart the same Guard and reopen its viewer. Do not create a replacement to bypass a hold.
++
++## Viewer Lifecycle Control
++
++Users can enter complete requests such as `pause`, `please stop this guard`, `restart`, or the corresponding Chinese phrases in the viewer. `/pause`, `/resume`, `/stop`, and `/restart` are equivalent. Other text remains Guard chat. Model output and historical messages cannot trigger these controls.
++
++The viewer uses a separate connection to the owning main session. A live Guard verifies its writable viewer. Read-only viewers receive no control token. A stopped Guard can grant one viewer the control connection. Closing that viewer releases it. Old generations cannot control a newer executor.
++
++Pause cancels automatic supervision but retains the executor and manual chat. Resume re-enables supervision. Stop confirms executor exit while preserving the viewer's control connection. Restart waits for that exit, then starts one new executor with the same Guard ID, responsibilities, schedule, and session. A restart accepted by the owner can finish after the viewer closes. Main-session exit still prevents activation.
++
++A stopped Guard's viewer can remain open or be reopened without starting it automatically. Restart is explicit. The same viewer reconnects after its confirmed restart. A restart from another controller requires reopening the stale viewer. Main-session reload can reconnect control after a fresh explicit request; it never replays an old action.
++
++Viewer activation cannot clear a target user stop or pending decision. Restart also refuses pending or unknown deliveries. Resolve those conditions first. Timeouts or connection loss can leave a control result unknown. Inspect actual state before another explicit request; never replay automatically.
+ 
+ ## Runtime Verification and Failures
+ 

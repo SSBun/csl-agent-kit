@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "release-skill-routing",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Release Skill Routing",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Replace the broad release skill with a thin release-orchestrator router."
+    },
+    {
+      "id": "s2",
+      "description": "Remove ecosystem-specific publish commands from the release skill."
+    },
+    {
+      "id": "s3",
+      "description": "Add built-in `release-orchestrator` SOP."
+    },
+    {
+      "id": "s4",
+      "description": "Make user SOPs override same-named built-in SOP summaries."
+    },
+    {
+      "id": "s5",
+      "description": "Remove built-in `npm-publish-tool-or-native-app` and keep it user-defined under `~/.ssbun-skills/sops`."
+    },
+    {
+      "id": "s6",
+      "description": "Update README wording for the release skill."
+    },
+    {
+      "id": "s7",
+      "description": "Verify release skill no longer contains direct publish commands."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/release-skill-routing.md",
+    "sha256": "00d1292d71b21243005f308a16efc6a5a2276169f29eba62382fcc75f0a322de",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Replace the broad release skill with a thin release-orchestrator router.\n- [x] Remove ecosystem-specific publish commands from the release skill.\n- [x] Add built-in `release-orchestrator` SOP.\n- [x] Make user SOPs override same-named built-in SOP summaries.\n- [x] Remove built-in `npm-publish-tool-or-native-app` and keep it user-defined under `~/.ssbun-skills/sops`.\n- [x] Update README wording for the release skill.\n- [x] Verify release skill no longer contains direct publish commands.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

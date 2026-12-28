@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "remove-release-orchestrator-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove Release Orchestrator SOP",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Delete the built-in `release-orchestrator` SOP shell."
+    },
+    {
+      "id": "s2",
+      "description": "Update `skills/release/SKILL.md` to route directly to concrete existing release SOPs."
+    },
+    {
+      "id": "s3",
+      "description": "Verify SOP summaries no longer list `release-orchestrator`."
+    },
+    {
+      "id": "s4",
+      "description": "Validate affected skills and audit with `skill-quality`."
+    },
+    {
+      "id": "s5",
+      "description": "Record changed files and unresolved risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-release-orchestrator-sop.md",
+    "sha256": "47bd34fff99225295d7f7bafc7e84f56106dc3639855ce5af2a9ae9f1fb1fe14",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Delete the built-in `release-orchestrator` SOP shell.\n- [x] Update `skills/release/SKILL.md` to route directly to concrete existing release SOPs.\n- [x] Verify SOP summaries no longer list `release-orchestrator`.\n- [x] Validate affected skills and audit with `skill-quality`.\n- [x] Record changed files and unresolved risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

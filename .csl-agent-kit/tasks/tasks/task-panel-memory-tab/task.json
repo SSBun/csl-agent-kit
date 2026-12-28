@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-panel-memory-tab",
   "title": "将 Memory 整合进任务面板",
   "version": 24,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "tab",
-      "description": "统一入口和页面"
+      "description": "统一入口和页面",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对切换、底栏和提案操作"
+      "description": "核对切换、底栏和提案操作",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T09:04:58.132Z",
@@ -57,6 +63,12 @@
       "kind": "review",
       "text": "复核入口、导航、确认检查，独立复审无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:13:05.413Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -100,9 +112,8 @@
   ],
   "summary": "移除独立窗口，记忆作为任务面板第四页，保留底栏和命令。",
   "review": {
-    "grade": "R2",
     "reason": "共享窗口及审批入口",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-memory.ts",

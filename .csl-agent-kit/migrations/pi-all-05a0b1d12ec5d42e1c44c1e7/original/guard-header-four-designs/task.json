@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-header-four-designs",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 顶部面板四种设计对比",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付一份可独立打开的英文单文件 HTML，展示四种明显不同的 Guard 顶部状态及配置面板设计，便于比较配色、层次及终端适配方向。"
+    }
+  ],
+  "scope": "单文件英文 HTML 设计对比，四种 Guard 顶部面板使用相同配置和消息；不修改 Pi 实现，不连接真实 Guard。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-header-four-designs.md",
+    "sha256": "1756fa2d4b48c1b1a881912ad56375be596d4d0e41cd2f5cbd75a155e47e0265",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 14:00)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 完成四种设计的单页对比。\n2. 浏览器核对桌面、窄屏与模拟状态切换。\n3. 交付可直接打开的文件。",
+    "result": "- T1: 单文件 HTML 在浏览器显示四种完整英文方案；桌面双列和390像素单列均无横向溢出，统一 Watching 及 Stop 状态更新四面板成功，已恢复等待状态。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对当前 HTML 哈希与四面板交付内容一致；状态已恢复 Waiting for you。未运行单元或项目测试，HTML 不代表四种方案已在 Pi 实现。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

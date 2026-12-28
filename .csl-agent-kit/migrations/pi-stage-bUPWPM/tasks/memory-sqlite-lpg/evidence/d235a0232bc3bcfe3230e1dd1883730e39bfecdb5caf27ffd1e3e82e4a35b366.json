@@ -1,0 +1,110 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-sqlite-lpg",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "7d1472fb3b4f3ce76d8a48c7585afa9ac7232760d991e43257bb2e2d72ca9888",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/sqlite-lpg.js",
+      "sha256": "888e942e0092e347417a37227536477e3270e23119c351e5c9949c9a1dd2b4f9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/sqlite-lpg.sql",
+      "sha256": "100dfd7de768eb434ab90ff7d39af0cdb914fc2e6816dcc3ade9221f69da2922",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "8651ae969c8652ff43a91d3ab9c0045abb9242707c66555eb1514d3a9b158f45",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-design.json",
+      "sha256": "ec22bbce3ecb93af1824933965c7eeae279fcdccad106975e4ae7164988aec5f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-dev.jsonl",
+      "sha256": "63776205871f9cd6386aca2fab4f6d542123f74cd2563b0d4820bed14c713687",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-lifecycle.js",
+      "sha256": "ab3758521b47b369871d94f1f48cdbef7bf7850750dfea3673684ac08d6e327b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-lifecycle.jsonl",
+      "sha256": "5c3d3f4fe0c2aa14a0a3197e329a94d3e968f3149ee7e6d688e4d765c13d29e1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-release.json",
+      "sha256": "e8010ffa66b2446d9bc08cb1483abd4950e437ad51fb6097b5d154dcc4f72baa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-results.jsonl",
+      "sha256": "33b3fa5756ec0e8edd6cd8942eac10b31b567efae69e2bc1d3ca19c4075cb9bd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-revision.js",
+      "sha256": "60c014571e3c42e3fd2733fac3a9fffd1dca8e4d751c3de65212ad63f1977467",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg-revision.jsonl",
+      "sha256": "dd5ea609f44bf801f413d7d2f45f6bea458dcb23a9db1797c0d151b75ab56852",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/lpg.js",
+      "sha256": "821f306eb3fd2c6d761c0b14af67eba3e5c1dd16048bea86c02869c8b9a2adde",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

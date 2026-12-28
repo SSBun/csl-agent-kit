@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "codex-agents-concept-contract-test",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Codex AGENTS Concept Contract Test",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a small script that checks the AGENTS rule contract."
+    },
+    {
+      "id": "s2",
+      "description": "Cover first-principles thinking, adversarial review, mandatory todo/lessons, unchanged verification section, and removed duplicate sections."
+    },
+    {
+      "id": "s3",
+      "description": "Run the script against `/Users/caishilin/.codex/AGENTS.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Record verification results."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/codex-agents-concept-contract-test.md",
+    "sha256": "4790006c5c6a8343ef497e3850b5eacb48d0f808772e01a582ab05013049a3cf",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a small script that checks the AGENTS rule contract.\n- [x] Cover first-principles thinking, adversarial review, mandatory todo/lessons, unchanged verification section, and removed duplicate sections.\n- [x] Run the script against `/Users/caishilin/.codex/AGENTS.md`.\n- [x] Record verification results.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

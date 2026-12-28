@@ -1,0 +1,395 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "optional-subagent-review",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "74a1a785d153dbd52cd85199f9087a5387e3a4cef94eccc421f0da792cc1714b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cc8072b77c67a010237885df6ffdd4924218c810"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cc8072b77c67a010237885df6ffdd4924218c810",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "ab7f39847fca0008b41227ba24f114c68f827e08cdd730276b3eb32b8af36087",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/de/README.md",
+      "sha256": "3bfdd49f9d638a84cc7ba6160d3ce774b1434a857fd21487818fab2369767972",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "70b6b34ee7289c016ff5ce9d47d677cd2c73bed8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "70b6b34ee7289c016ff5ce9d47d677cd2c73bed8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/es/README.md",
+      "sha256": "2f3d464514d80d106421609762b12d80a07cde120a5302bee381e1f41ba9eaa2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "df2a77516f232024e518e6701f39bb2c6177a777"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "df2a77516f232024e518e6701f39bb2c6177a777",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/fr/README.md",
+      "sha256": "9fd05542b5662642c2d4abf4db3f7834e212d164147718aad296d9b0b65b6e55",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c9cc9338fc6b3c95c72fcd1522f05282dead0a55"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c9cc9338fc6b3c95c72fcd1522f05282dead0a55",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ja/README.md",
+      "sha256": "918eea4c9e6a8bb69b585073a33da75e38d676c3d9330f6dbde8af104db48a3d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4e1329ef60f1698eaaef19128ae0e2d1da9b82f3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4e1329ef60f1698eaaef19128ae0e2d1da9b82f3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ko/README.md",
+      "sha256": "fbe91e7502c9e737a8030cddb41fb4c80ee81ff63c2d5d947ed7e38d470d3451",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3d115fc904ce39d32e47b3e0d35889e9bdff33dd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3d115fc904ce39d32e47b3e0d35889e9bdff33dd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/pt-BR/README.md",
+      "sha256": "8b8b186f38bb8b508c3d5e80e6fb7fc327276cdeb06c0ad30142446c80f2f108",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2d3d8afeec7f7f3741f4d1c7461aa189fc38e1b9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2d3d8afeec7f7f3741f4d1c7461aa189fc38e1b9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ru/README.md",
+      "sha256": "14553dda13d0c79ccebebc70d564e2ac63e570f8316da10bb1a2494f2efca2fa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9969843b6d18589a0741f006fc4d4a5b93b19429"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9969843b6d18589a0741f006fc4d4a5b93b19429",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-CN/README.md",
+      "sha256": "0ef252ddd3b9519cd535613f9508dab0bfbe2285802f342096e3bf4d0ec69f9b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5273d3d1f7d4353d391f4ea4b0bb11b48d5aeb1b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5273d3d1f7d4353d391f4ea4b0bb11b48d5aeb1b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-TW/README.md",
+      "sha256": "9ca49979b3a5c3e90589392ed07627c457ea30a81bf5338ed9ab65d8b2e33541",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7b1855f925e5817103bb90c3acd577d86eee9164"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7b1855f925e5817103bb90c3acd577d86eee9164",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "3b06ea8f80f35fbefd4440c5b98feaf347538c51ec2f066493101b64887f58da",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "sha256": "d71ee41e84e6731a01ea3a95843412e02d8e2ef57705419ef0efc0c909b39b1d",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md",
+      "sha256": "9eaf3b698a7bf19b0dd350ff2bc3c4f9fd2c335d4eb6ae9842379720cb178352",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+      "sha256": "a33a701d216a4eaacca7685b7a592ef1700995512d32d515d408f0e88a73bc53",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-state-transitions.md",
+      "sha256": "4dca7066de6b300b8e52fac706c97640eecded771fcbd62441cb63807987a0be",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "sha256": "a7068cc4ed9b113bb2322d6ceed7f1fcc41fa497db286b09b52d5afa8a329cea",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100755",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/SKILL.md",
+      "sha256": "22ea3522931ab5cf238e39945cda10821ce496dadd2b1e2ac2349c818a59427d",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/evals/review_gate_cases.json",
+      "sha256": "02e30d45ac3ca2e870e36a13d202579d69d54b02d2d765c3914857f0201562fd",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/references/finalize.md",
+      "sha256": "fb0f323b07ffca7759b79f0b6fe694d70aa9a246b9bc799463f9cd5da4d9bb06",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/references/review-loop.md",
+      "sha256": "baaa508d4e7de5d7f076b5e2540f748e9d9bf3c170b113dfe4a18a62e4c10b25",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-queue/SKILL.md",
+      "sha256": "0fe5eb3fec870fdf99c7c9bb6db9cee4c1b6bc5b24e777a93a6f888aa072fe3f",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-review/SKILL.md",
+      "sha256": "295ef73b6d7a3470a4a78fc77d2a5d2b828ff3ab558aeeefd42dd7e1c7fcb8c4",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/csl-tasks-core.test.mjs",
+      "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c7ca8093601daa57e864a30721f3be65b43ee56e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c7ca8093601daa57e864a30721f3be65b43ee56e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/task-files.test.mjs",
+      "sha256": "9c16dd95971bad53b911ccbd63b7ed1cb4435aef34f47a223cd883019a2a67e5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2ed2df91099309915b59409fdd890e331565876a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2ed2df91099309915b59409fdd890e331565876a",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

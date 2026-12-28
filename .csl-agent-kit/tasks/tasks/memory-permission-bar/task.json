@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-permission-bar",
   "title": "提案列表下方的记忆审批栏",
   "version": 18,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入待审提示和精确审批操作"
+      "description": "接入待审提示和精确审批操作",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证布局、数据和审批边界"
+      "description": "验证布局、数据和审批边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T05:06:21.990Z",
@@ -92,6 +98,12 @@
       "kind": "review",
       "text": "复核 TR-1 已解决，approved 可确认重试且不允许拒绝。独立复审无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T05:13:10.314Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v17: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -109,9 +121,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "记忆授权交互与重试",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/formation/bridge.js",

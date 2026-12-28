@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "complex-workspace-preview",
   "title": "复杂任务工作区预览",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "scene",
-      "description": "构建复杂任务示例并接入预览"
+      "description": "构建复杂任务示例并接入预览",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "检查渲染、交互和类型"
+      "description": "检查渲染、交互和类型",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T00:32:00.650Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "默认展示三层复杂任务，模拟数据在内存中，复用正式渲染器。",
   "review": {
-    "grade": "R1",
     "reason": "预览只读内存输入，现有生产调用保留 context 和 record 读取方式，局部可逆 UI 修改，五种调用和严格类型检查验证。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-workspace-preview.ts",
@@ -76,5 +81,13 @@
     "evidence": "再次验证预览入口、真实 Current 和详情读取。未运行单测或实机操作。",
     "at": "2026-12-16T00:34:16.435Z"
   },
-  "completedAt": "2026-12-16T00:34:16.583Z"
+  "completedAt": "2026-12-16T00:34:16.583Z",
+  "notes": [
+    {
+      "at": "2026-12-16T00:34:16.435Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

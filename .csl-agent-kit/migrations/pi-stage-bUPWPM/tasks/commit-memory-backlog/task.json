@@ -1,0 +1,78 @@
+{
+  "schema": "task/v3",
+  "id": "commit-memory-backlog",
+  "title": "按功能提交当前仓库全部积压改动",
+  "version": 11,
+  "updatedAt": "2026-12-25T08:35:43.811Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T08:34:24.435Z",
+  "scope": "仅本地提交，核验差异和任务记录",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "逐组审查并验证提交，检查剩余变更"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "group",
+      "description": "核对归属与敏感信息",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "commit",
+      "description": "分组提交并核验",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-25T08:34:32.209Z",
+  "states": {
+    "group": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:34:54.862Z",
+      "result": "初始索引为空，21 个路径归属两组，无混合文件、删除或重命名。已解析新增记录。",
+      "finishedAt": "2026-12-25T08:35:07.961Z"
+    },
+    "commit": {
+      "status": "completed",
+      "startedAt": "2026-12-25T08:35:08.181Z",
+      "result": "449f98f1 和 43e97902 的树与补丁哈希均与暂存区一致。",
+      "finishedAt": "2026-12-25T08:35:43.115Z"
+    }
+  },
+  "results": {
+    "t1": "初始 21 项已全部归入 8 + 13 项，git show --check 通过。剩余仅本次核验记录。"
+  },
+  "childVersions": {},
+  "summary": "本地提交 GitHub 追踪和 Memory，核对提交前后树与补丁一致，未推送，未运行测试。",
+  "required": false,
+  "review": {
+    "reason": "仅按已有功能归档本地可恢复改动，未改变内容、发布或改写历史，已直接核对各提交路径、树和补丁，无额外审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "a0d3e82b87ccb9c293ae9e2331069899b35f9328dfb19c9ebc796d45dfed01f8",
+    "snapshot": "snapshot:commit-memory-backlog:a0d3e82b87ccb9c293ae9e2331069899b35f9328dfb19c9ebc796d45dfed01f8"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "git status --short --untracked-files=all 仅显示本次归档记录；原有改动均已提交并核对。",
+    "at": "2026-12-25T08:35:43.692Z"
+  },
+  "completedAt": "2026-12-25T08:35:43.811Z",
+  "notes": [
+    {
+      "at": "2026-12-25T08:35:43.692Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
+}

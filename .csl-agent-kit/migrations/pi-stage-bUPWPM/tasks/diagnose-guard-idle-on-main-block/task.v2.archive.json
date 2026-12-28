@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-guard-idle-on-main-block",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "定位主 Agent 阻塞时 Guard 显示 idle 的原因",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依据截图、运行记录及代码说明 idle 的来源、何时应进入 need_attention，以及该会话实际走到的分支"
+    }
+  ],
+  "scope": "只读排查截图对应的 Guard、主会话和任务记录，说明状态来源及两者之间的信号路径。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/diagnose-guard-idle-on-main-block.md",
+    "sha256": "005a3a131395655e96d7415fa9339b4033da04a42c00dbc125b6340d39bbf15c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-13 09:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 以目标和画面事件定位 Guard，核对主会话收尾、Worker 停止及任务阻塞时间。\n2. 追踪 Guard 的状态映射及监督事件入口，以隔离的状态回放验证关键分支。",
+    "result": "- T1: 已匹配 Guard 的三条截图时间及目标。Worker 00:10 记录 Main session quit，phase=stopped、enabled=false、error=null；任务 04:44 记录业务阻塞，主 Agent 04:47 正常汇报。Guard 没有收到有效评估事件，execution.blocked 为空，状态落到 idle。实际 GuardCore 回放区分 idle、monitoring、need_attention；任务文件 Blocked 不进入该状态投影。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核截图事件、业务阻塞时间、Worker 状态、生命周期和代码行；实际 GuardCore 回放通过。当前相关代码无工作区差异。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

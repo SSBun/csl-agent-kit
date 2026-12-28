@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "implement-recall-first-memory-index",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现召回优先的 Memory 索引架构",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按新版架构实现chip权威正文、完整检索卡片库、动态多入口主题索引和薄总览，所有有效chip均可发现，包括未分类与待增强记录。"
+    },
+    {
+      "id": "t2",
+      "description": "接通普通文件工具检索、正文与反向关系代际复查、覆盖检查及失败降级，保留两级作用域与后台自动维护。"
+    },
+    {
+      "id": "t3",
+      "description": "实现可恢复、幂等的格式迁移和派生发布，保留现有知识、来源、审计及条件写入，防止旧writer破坏新格式。"
+    },
+    {
+      "id": "t4",
+      "description": "同步CLI/Web、Pi与Skill消费契约，完成授权范围内验证和独立审查；不以实现存在声称召回性能已改善。"
+    }
+  ],
+  "scope": "用户对完整实施Target明确回复yes。以已完成并经独立复审的召回优先架构稿为实施依据，保留当前工作区其他任务改动。不提交或发布，不删除原始知识，不运行未经当前请求明确授权的测试套件或新模型实验。先在隔离数据上完成允许的确定性检查，确认版本门禁后才考虑真实升级。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-recall-first-memory-index.md",
+    "sha256": "9b2cdc937b65bc0e12fbd527c4f56cfd8d8589f9bb28304d3ae247c2b173c87c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 17:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/implement-recall-first-memory-index/reviews/round-01.md",
+        "hash": "3dc9a477e4f35158adefd02d652e1f3dddf6066564ea867b8bbaf18d001d40d8",
+        "snapshot": "artifacts/implement-recall-first-memory-index/evidence/119b313aeeefda0d290af387ac4b35b559dfb1941d329f6d4273cae227f3a2a7.json",
+        "digest": "119b313aeeefda0d290af387ac4b35b559dfb1941d329f6d4273cae227f3a2a7",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-recall-first-memory-index/reviews/round-02.md",
+        "hash": "19d8e457957c478d8cd495c7634fb9220f8cda498fccf371e3e7e63bfce2fd8b",
+        "snapshot": "artifacts/implement-recall-first-memory-index/evidence/d1db56724068ebbc48ebbaf436e19becf2290e10f483cd51c222b298a13cdbd4.json",
+        "digest": "d1db56724068ebbc48ebbaf436e19becf2290e10f483cd51c222b298a13cdbd4",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-recall-first-memory-index/reviews/round-03.md",
+        "hash": "9e2064d63f63085c93b51a37055f002b167842ed4bf1aab85c37ed62a2e407de",
+        "snapshot": "artifacts/implement-recall-first-memory-index/evidence/398222230aa672689d45bcbaa5237a73deccea23328f56b2631774ef2ce259ba.json",
+        "digest": "398222230aa672689d45bcbaa5237a73deccea23328f56b2631774ef2ce259ba",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-recall-first-memory-index/reviews/round-04.md",
+        "hash": "c40949135648e73cf4f7760da686c07d9348feb418558834c6c870add5d6d600",
+        "snapshot": "artifacts/implement-recall-first-memory-index/evidence/397520067e3ac7a584c7860c96c197e26d62d3c29d204b95b2d0a9b9c43e59e9.json",
+        "digest": "397520067e3ac7a584c7860c96c197e26d62d3c29d204b95b2d0a9b9c43e59e9",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 保存当前Memory相关源码基线，核对当前schema、事务、迁移、服务与消费入口。\n2. 实现retrieval字段与关系校验、完整卡片和主题代际编译及健康信息，保留现有只读与审计能力。\n3. 实现可恢复格式升级和旧服务/旧writer保护，接通恢复、重建及墓碑/替代关系边界。\n4. 同步后台Prompt、Pi/bootstrap、CLI/Web与agent-memory规范及相关测试源码，不执行未授权测试。\n5. 运行允许的语法/类型/包质量和隔离数据观察，逐Target自检；完成R2独立审查、修正与最终验证。无法验证的真实升级边界不冒称完成。",
+    "result": "- T1: recall-index.js及store生成完整卡片/主题/薄总览；真实user/project的chip、manifest、cards分别为1/52且文件hash无差异；未分类基础条目全部覆盖。\n- T3: 隔离旧v2升级保真、重复升级current，旧writer写入和recover均LOCKED；pending事务和漏登记转换效果经正式CLI恢复且revision不重复增加。空闲共享服务切换protocol3后真实1+52条转换，正文byteMismatches为空、备份审计保留。\n- T2: 双路径检索/正文条件/代际复查契约及反向替代观察成立；授权retry后实际维护审计与后续队列成功。旧前台缓存不承诺/reload热更新，升级前加载模块的Pi须完整退出并重启进程；新Node进程加载store3/migration3及双级published已观察。\n- T4: CLI/API/Web/Pi/Skill同步；TR-1/2已独立确认解决；TR-3统一完整Pi进程重启指引，不提供跨版本热更新。最新tsc/Skill/diff通过；测试套件与召回评测未执行、完整Pi UI会话未验证。当前服务93 completed，无failed/queued/active；最终fresh复核待完成。\n- Review gate: Passed — round-04 fresh独立只读复审无阻断项、TR-1/2/3均resolved；owner已完成16文件字节、最新两级集合/hash及94 completed无失败/待处理的运行态核对。",
+    "verification": "- Passed: Log009：冻结快照当前字节一致；正常维护结束后protocol3、94 completed、无failed/queued/running/active及schedulerError；user1/project52有效chip=manifest=cards、hash差异0、pending=false且代际稳定。静态/质量检查及独立复审通过。完整Pi进程重启为用户激活步骤；未跑测试套件或召回评测，首次模型失败根因未知，接受Skill预算警告2849/1923。Self Assessment已据最终证据复核。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

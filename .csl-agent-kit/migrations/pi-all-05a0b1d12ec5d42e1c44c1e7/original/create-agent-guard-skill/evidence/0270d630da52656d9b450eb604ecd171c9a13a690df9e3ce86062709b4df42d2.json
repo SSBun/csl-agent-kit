@@ -1,0 +1,172 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "create-agent-guard-skill",
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "a3ee46ea3ec3024a23b1770a112f12bbf3799ae544f71eeedccd9748620ee3b5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "63321001495ac57672e9554b1b7faca3796ce7a8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "63321001495ac57672e9554b1b7faca3796ce7a8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "ffe5f1ed5026cd536bc9d03314a6bb374822fd94a97dffaacd84b7ffda2101cd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d6735d9a111c723e9252e3f1c48ac50b89d402cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d6735d9a111c723e9252e3f1c48ac50b89d402cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/create-agent-guard-skill/evidence/verification.json",
+      "sha256": "a6158e026ba3c5205b2392a07ba3e75a18b45ab9519b659a076b87a8ba2845e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "sha256": "7eb4ee8d012d5763bc18ca8d2bd91aacd20dda208e014895bf7e91df2ae104a3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bd1dc48a4cb6b8a23492e2aaa6f99354bcef5f04"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bd1dc48a4cb6b8a23492e2aaa6f99354bcef5f04",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "33b5d62a76dc8e8ea0eb670684e0ba0e332829dc806491ade748df8662a8014c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "e126d8cb84e0fca9fd0f5bae08a97b9e842f489999a95d9f7ead88c2f2f70565",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "d2be940b597cddf8fcbf5afa061563cd299b938408da5026180102772859255e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "30d8f4e20596e5cae09bbda4b8259a42b237b59a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "30d8f4e20596e5cae09bbda4b8259a42b237b59a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "848ea81015fa2a6689e78ac4f779891582bedf4733261403f9c5b338c080914d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "099e176496231cbce3da6017be958734151676cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "099e176496231cbce3da6017be958734151676cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "26785a897c4b453f77f1a3b8e903cc1002cfd4e66c015cd3558f84a0c40fb3ff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/extensions/csl-skill-commands.ts",
+      "sha256": "5487bb55d7e7a98107a75857512df68ba025603867b83052b694651f3b458a3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2d4480a6201184589a24589df5273b7d2f40409c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2d4480a6201184589a24589df5273b7d2f40409c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "69d7c50bf9fce4664bdadb932ac95b30f530405648fdca9a85fc84f99b47b05b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/evals/trigger_cases.json",
+      "sha256": "21ae46e7354acb0ee3274c7b83645e5ea5652e9e7df2e7614be568264c871ae6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "474cd17a004129c02f9edea348ec2cc714f74dec3b4d8eb758244c7e1ca38c5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

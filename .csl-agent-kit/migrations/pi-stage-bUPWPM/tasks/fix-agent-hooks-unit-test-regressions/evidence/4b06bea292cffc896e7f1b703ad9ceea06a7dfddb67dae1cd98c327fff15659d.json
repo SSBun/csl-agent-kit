@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-agent-hooks-unit-test-regressions",
+  "files": [
+    {
+      "path": "tests/agent-hooks.test.js",
+      "sha256": "0f054b77d0e5d83dd49a38e791e6c752bee4645461854b4b3fefe1cd951b58ea",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a0b633cd3f99b17720a68d4500025dc8a64c8ed"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a0b633cd3f99b17720a68d4500025dc8a64c8ed",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/commit-guard.test.js",
+      "sha256": "bc9e77e5e26c8986e98dc0672b7c1d03d8e15c40668bb955bd23009803cdb628",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8bd9666994d497a796e58367b4355fd07f174cda"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8bd9666994d497a796e58367b4355fd07f174cda",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/pi-context-hooks.test.mjs",
+      "sha256": "9b3ddb9dd3043589c06626411540c69e371a0b6f7d3a3f114d692876211c0744",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5f9aeae04f0f740e226f409e20d7fe0dbeccdf3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

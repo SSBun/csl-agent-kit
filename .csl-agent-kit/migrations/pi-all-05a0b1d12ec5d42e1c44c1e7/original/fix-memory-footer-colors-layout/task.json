@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fix-memory-footer-colors-layout",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Memory 数字颜色与底栏提前截断",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory 三个数字分别以清晰的运行中、待处理、失败状态颜色显示，并保留图标Dashboard链接。"
+    },
+    {
+      "id": "t2",
+      "description": "修复 Pi 底栏提前截断，使 Memory、Task、Git、MCP 在可用宽度内正常显示，窄窗口有合理布局。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-memory-footer-colors-layout.md",
+    "sha256": "6503ebfd6b447b3e956d9f7a4054364b7636c69b74f4a640db09c62c7779f658",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 15:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对实际加载的底栏实现并复现颜色与截断问题。\n2. 使用现有Pi终端排版函数完成最小修复。\n3. 用真实自定义底栏函数比较修改前后结果，记录宽窄窗口行为及验证限制。",
+    "result": "- T1: 真实自定义底栏重放确认修复后颜色与OSC8链接保留，原先触发截断时颜色被删除；Memory数字沿用accent/warning/error及零值success。\n- T2: 同一底栏120及80列显示完整76列状态，40列自动两行37/38列，无超宽且MCP保留；旧版三种宽度均缺失MCP。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 单文件2增15删，绑定当前快照；已知根因被替换消除，三种宽度结果符合目标。未跑测试套件，未截图验证/reload后界面；受影响会话需/reload。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

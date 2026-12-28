@@ -1,0 +1,77 @@
+{
+  "schema": "task/v2",
+  "id": "optimize-task-skill-context",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简 Task 主技能并统一英文的优化方案",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Task 主技能及其执行所需说明统一为英文。"
+    },
+    {
+      "id": "t2",
+      "description": "主技能只保留 CSL Agent Kit Task 系统的核心概念和必要技能选择信息，Agent 按操作场景读取其他独立 Skill 的详细规范，不弱化现有授权、恢复、审查及验证保障。"
+    },
+    {
+      "id": "t3",
+      "description": "以可复现长度统计、规则归属映射及检查结果证明精简效果和引用完整性。"
+    },
+    {
+      "id": "t4",
+      "description": "topic Skill 使用 task-topic 名称和目录，必要活动发现、加载及链接同步更新。"
+    },
+    {
+      "id": "t5",
+      "description": "task-maintenance 技能包及活动发现、分发、文档和调用引用移除，历史任务与报告保持原状。"
+    },
+    {
+      "id": "t6",
+      "description": "重构后的 Task 说明不包含旧 Memory 系统介绍，现有 Memory 运行时、服务、配置和记忆数据保持原状，重写另行处理。"
+    }
+  ],
+  "scope": "实施已获用户明确授权（“begin do optimization”），在原记录继续，不新建任务。范围为 Task 核心入口精简与英文统一、独立 task-execute、topic 改名 task-topic、移除 task-maintenance 和 Task 中的旧 Memory 介绍，并同步直接消费者、发现与校验。保留现有授权、暂停恢复、审查与证据门禁。Memory 运行时、服务、配置、schema 和记忆数据以及其他未提交工作不属于本次修改范围。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/optimize-task-skill-context.md",
+    "sha256": "d04ae07f6f045fd1bc5f2c04485301017ca25bacc214ab8621c4a019d0ea9102",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-12-07 17:01)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done",
+      "t6": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/optimize-task-skill-context/reviews/round-01.md",
+        "hash": "22790c5b16c4da5cbb4579fa024566181d42913fccc0788d54fabf955da9a09a",
+        "snapshot": "artifacts/optimize-task-skill-context/evidence/5cd6c9107ae5a65c70c5121ec3ed7d902543fe9c7220940141bb463350d087df.json",
+        "digest": "5cd6c9107ae5a65c70c5121ec3ed7d902543fe9c7220940141bb463350d087df",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/optimize-task-skill-context/reviews/round-02.md",
+        "hash": "9c82bf72133162c4c05350854f5c92e8ba45a1e6588b363c6baf2be0b38bc5be",
+        "snapshot": "artifacts/optimize-task-skill-context/evidence/8c1f30e29b8fb98628251ee51ddbb0928d13d1146c233d9f66e42f2911c7e93e.json",
+        "digest": "8c1f30e29b8fb98628251ee51ddbb0928d13d1146c233d9f66e42f2911c7e93e",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 冻结当前交付物与实际内容身份，记录逐 Target 证据及 R2 assessment，发起 fresh、只读、无 worktree 的 task-review。\n2. 核对反馈并修复确认的问题；刷新受影响证据、自评、assessment 和必要的新审查，保留稳定 finding ID 与停滞门禁。\n3. 审查通过后核对最终内容和已登记证据，执行获准最终检查，记录 Verification 并完成原任务。未获测试授权，不运行 npm run check/check:cli 或测试套件。",
+    "result": "- T1: 26 份 Task 运行说明的 Markdown 核对无汉字、132 个本地链接/锚点无缺失；见 evidence/reference-check.json，路由输入夹具保留原语言。\n- T2: task 主文件仅核心概念与技能映射，36 行、2,947 字节，含 agents 初始估算 788；执行及六份详细参考由 task-execute 按场景加载。\n- T4: task-topic frontmatter/目录、Claude 清单、README、Task 路由同步；npm pack dry-run 包含 task-topic，排除旧 meta/topic；CLI topic 子命令及数据模型未改。\n- T5: task-maintenance 五文件包删除，活动清单、README、调用夹具及依赖校验已移除；包预览排除该目录，历史任务和报告未改写。\n- T6: Task 核心/执行说明不介绍旧 Memory 系统，实际 Contract 输出无 Task and Memory 小节；本任务的精确改动清单不包含 Memory 运行时、服务、配置或数据路径。\n- T3: context-metrics.json 明列前后估算集合；九包 Quality 0 失败。review-02 任务差异与并行徽章删除已分离，scope-attribution-review-02.json 标注完整文件身份和归属；旧证据保留且更正，不将并行修改认证为本任务。\n- Review gate: Passed — fresh 只读复审 43868d8a-e59d-48a7-8277-4722003d7f8c 的 round-02 无新增问题与目标阻断风险，TR-1/2/3 均 resolved；主 Agent 当前 check-evidence 核对 65 路径身份与两份报告通过，按精确快照原子关闭账本。",
+    "verification": "- Passed: 复审后最终核对：65 命名路径快照 verified、两份 managed 审查报告验证通过，TR-1/2/3 已由 fresh 复审确认 resolved 并原子关闭账本；52 路径 scoped diff --check、三份测试文件及 CLI 的 node --check、任务全图 validate 通过。Self Assessment 与当前观察一致，无需改写。未运行单元/项目测试、全新安装或 Agent 行为回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

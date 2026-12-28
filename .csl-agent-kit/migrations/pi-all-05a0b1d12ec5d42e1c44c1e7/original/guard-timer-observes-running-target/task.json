@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "guard-timer-observes-running-target",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Guard 在目标运行时按计时执行观察轮次",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自动监督已启用且计时到期时，即使绑定目标正在运行，Guard 也执行一次观察轮次，可读目标状态与公开进展。"
+    },
+    {
+      "id": "t2",
+      "description": "目标正在运行时的观察不发送提示、不改动目标会话、不替用户确认。目标空闲后的正常投递仍经状态核验，真正等待用户、停止及未知投递的现有保护保持有效。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-timer-observes-running-target.md",
+    "sha256": "e72ee5172b7c2bb29584821c670666015a6adfa9163eedb090e3edfac384fc3a",
+    "kind": "task",
+    "status": "cancelled",
+    "original": "Cancelled (2026-12-08 21:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

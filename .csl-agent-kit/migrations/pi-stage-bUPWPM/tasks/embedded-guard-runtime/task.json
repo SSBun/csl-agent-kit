@@ -1,0 +1,431 @@
+{
+  "schema": "task/v3",
+  "id": "embedded-guard-runtime",
+  "title": "Guard 进程内运行时与主会话集成",
+  "version": 30,
+  "updatedAt": "2026-12-24T03:16:02.318Z",
+  "status": "completed",
+  "proposalId": "guard-runtime-continuity",
+  "createdAt": "2026-12-24T02:48:30.182Z",
+  "scope": "在 Pi 内实现确定性 Guard、验收、恢复、管理与面板，不迁移活动任务或重启用户会话",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "主会话内无独立监督进程，支持配置、调度、证据、恢复与用户控制"
+    },
+    {
+      "id": "t2",
+      "description": "正式入口与新面板、兼容处理及宿主验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "core",
+      "description": "实现进程内状态机与恢复策略",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "host",
+      "description": "接入 Pi、面板及管理说明",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "宿主验证与兼容性核对",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-24T02:48:37.481Z",
+  "states": {
+    "core": {
+      "status": "completed",
+      "startedAt": "2026-12-24T03:11:16.659Z",
+      "result": "独立状态机、单会话锁、单定时器、任务及工具验收和不确定投递保护已实现，已复核递归校验改动影响",
+      "finishedAt": "2026-12-24T03:11:16.779Z"
+    },
+    "host": {
+      "status": "completed",
+      "startedAt": "2026-12-24T03:11:16.904Z",
+      "result": "扩展、面板、工具和说明已接入；真实 Pi 1.10 主会话两轮读取通过，已复核递归校验改动影响",
+      "finishedAt": "2026-12-24T03:11:17.076Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-24T03:11:17.259Z",
+      "result": "Pi 1.10 同会话连续十轮、暂停重载、虚报与失败场景、类型和技能检查通过，已复核递归校验改动影响",
+      "finishedAt": "2026-12-24T03:11:17.391Z"
+    }
+  },
+  "results": {
+    "t1": "\"主会话事件、检查点和工具回执在 Pi 1.10 验证。虚报与失败耗尽预算，未知结果重载不重发。独立任务验收仅静态核查。\"；TR-1 使用与任务完成相同的递归子任务校验，静态核对，宿主复跑两轮。",
+    "t2": "\"真实 Pi 1.10 临时会话使用模拟模型完成十轮读取和暂停重载恢复，22 次推理。调整中止控制后复跑两轮。宿主类型和技能检查通过。未验证真实交互终端、旧数据切换和全部故障组合。\"；TR-1 使用与任务完成相同的递归子任务校验，静态核对，宿主复跑两轮。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-24T03:11:16.457Z",
+      "kind": "reset",
+      "text": "首次审查未完成。核实并修复 TR-1，改用递归子任务证据校验，重新核验快照。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-24T03:16:01.150Z",
+      "kind": "review",
+      "text": "核对递归校验和宿主日志，TR-1 已修复，复审无阻断项。真实交互终端及取消边界尚未全面运行验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-24T03:16:01.700Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v29: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "out0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts"
+    },
+    {
+      "id": "out1",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts"
+    },
+    {
+      "id": "out2",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts"
+    },
+    {
+      "id": "out3",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/GUARDS.md"
+    },
+    {
+      "id": "out4",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "README.md"
+    },
+    {
+      "id": "out5",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-guard/SKILL.md"
+    },
+    {
+      "id": "out6",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-guard/references/tool-contract.md"
+    },
+    {
+      "id": "out7",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/embedded-smoke.mjs"
+    },
+    {
+      "id": "out8",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/host.log"
+    },
+    {
+      "id": "out9",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/recovery.log"
+    },
+    {
+      "id": "out10",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/store.js"
+    },
+    {
+      "id": "out11",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/final.log"
+    }
+  ],
+  "summary": "Guard 在主 Pi 会话内执行和验收，保留旧计划。独立任务证据递归校验，未验真实交互终端和旧版迁移。",
+  "review": {
+    "reason": "主会话授权及恢复复核",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/final.log",
+        "sha256": "e7b83826747c2cb9d1ac530e7afa36abac2e63a821d2b17929bf0df94272de26",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/host.log",
+        "sha256": "0a7a1116921eaa3cf42c748a2affd7411796da5332337d74776d6e01eebfa6ce",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/embedded-guard-runtime/evidence/recovery.log",
+        "sha256": "4c00add2fd62adfb7b7a3235aed60a9987d270c35526f98652f8dd7b7f3013dd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "README.md",
+        "sha256": "dfd00e639da86abcf4bf7f29d2e95c3e8bdb99c02c444b277e62265ef9e0c61d",
+        "git": "837e24cfa625f1fd2637fd3dd1301fec9973abf61cd951edf0687a8cce9bbd75"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932",
+        "git": "9ff95224544423085f02b167446b4122f9cebdc174f6fe40a9cc0a3dadb829c0"
+      },
+      {
+        "file": "experiments/guard-runtime/embedded-smoke.mjs",
+        "sha256": "917f85e5b3fa2baba1ee4b6033c42574b434c543db43e7dd606bbd93f286a78e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/GUARDS.md",
+        "sha256": "1be606ad03a1def3896eaa2be3d921e6bdcfe1f53ee2145321b9ead205b4d477",
+        "git": "494247b4b68a1a6ffe6c1c3ca08513206bf89cd6754833671a58b2ad15f8c1cd"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "8997eb0ee249fc75aab82c481414361e4916cf2c6f68fafff8d4d1c14bc3d28b",
+        "git": "5dbc3a75e2849cfddaf64a5ac0a3ebeabe826784e2cf9a0834c32bb63c483f34"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "dffe3cb3758cb0dc2bf25cfa75ef871df9ccdbebd76de677ab858f75acbc6494",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "083003132e3a8675d4c278c50d03fd39283c92ac6df92c6a83b2cf0fda31661f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "43b1e88c6b883c1fde14639ad94214cf05da17329ded46ade9860c49bb2b2291",
+        "git": "ae6aedd05242b60a5de7672048e746dd5a3fa0e07070a6fe3c116fd0742a2e22"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "1e549ad96a0c40d4d9dc5a4d13cf853d785b61d8fcbc9d398bb588060750ef82",
+        "git": "e29aad6f863777101fb875b690136cdd9ebfa699e3d72459005af390eab32dbd"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f",
+    "snapshot": "snapshot:embedded-guard-runtime:f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "e70a61613af3e020bf1590db13901216f5792d2918313863ba17777ac322eb81"
+      },
+      {
+        "file": "package.json",
+        "sha256": "112d651ee2335bb29096184478cbe5d8edec5038a01ee6cbe4bd2a3a8483ca1f"
+      },
+      {
+        "file": "bin/guards/runtime.js",
+        "sha256": "3b99eeaf894b1344b303884d6a3c20b964ff9a7d5acfe9bb196456fb903880d3"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "bin/guards/schedule.js",
+        "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+      },
+      {
+        "file": "pi/lib/guard-delivery.ts",
+        "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/CHANGELOG.md",
+        "sha256": "b0eac55f99b20254f81cf925a52f054ec87c1320454a3fd7ee624683e585add6"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/README.md",
+        "sha256": "fbc7abec7d0829ac8bc4b217e950794e1ba4d8d1b3e0850f970da318ad72e863"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
+        "sha256": "f951bb4417b6bf5e1a405089508ecf011d11de655902b928666243365813ed1c"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts.map",
+        "sha256": "dcdffd7a35ff7f3296d93a03a984b416fac68ce55e9d5a023c13242789770518"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js",
+        "sha256": "a73f6318c5b972c3d7cf56da950a90a0920ae6b8677ad769a9b6e9fe2ec9d627"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js.map",
+        "sha256": "2ea5910b89896df5cc200c675b9d130f0f48f6f6379918035e275405d24782b3"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts",
+        "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts.map",
+        "sha256": "3c9188f9b5186b435a1b44710922eeb5cea85e03b1ca6dc4a387953f4732a504"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js",
+        "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js.map",
+        "sha256": "cd23faf3b2c8a702f4b17b78bc34243e88f89b1172d3fd851e97162c8fac0a85"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts",
+        "sha256": "e3e54b8e709e711e0f78170d36847402c8a7adfabfb8b03a4298cce7715837fe"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts.map",
+        "sha256": "4dec73eed10ef683af75921917cf8b72e43a09864a13a4bb90065535e9b7fcaf"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js",
+        "sha256": "f1f423fa8b2ea7951747cce308c32cf2b932df5aee9bb76b260272ae343eee5f"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js.map",
+        "sha256": "504bd36733be4191cbd61bafb0b5d7c0633c3be5d8659c863e2ead43906135ea"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts",
+        "sha256": "24031cfccd184dbb6a79aa3023eb998ac6a3d8597ca2dd366df3eb48e6becc22"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
+        "sha256": "5d8a29d1090832d0cac88042df437601369cdbfbc62129eef29bfc306e785f08"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
+        "sha256": "8c975b87a65a2193fe32f4661d2f3a5b94da4a430865e30520906c2ae33f119d"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
+        "sha256": "41a2de9742f8f056cab790dc8f606800b128dcf256be8b850c313266e31d9082"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-5FHV3XZG.js",
+        "sha256": "6bc2c44ea94245b62a7eb249933bbae30d4237ac4af7b77011c1f7bdc0540d9a"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
+        "sha256": "f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-KLTRI2FU.js",
+        "sha256": "ba8f3f5a565b4b29cdad06a2eb2f1d7da005b0681454eb287d8ed372ac0f14a3"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
+        "sha256": "4444844370053c1f52b4fe381f4336b1e1a1255791c9fe737931eb6687edaa90"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/package.json",
+        "sha256": "df6883685382d6a914e5797232744c26579fe7db5576ea0e9c859d018ca2d54e"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": "pi/lib/task-focus.ts",
+        "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/wrapper.js",
+        "sha256": "ea82999a05ca0af25ed31e76aaaba6e5ce6b99b5fcde3681f0d74766e4935247"
+      },
+      {
+        "file": "pi/lib/guard-status.ts",
+        "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+      },
+      {
+        "file": "pi/extensions/csl-guard-preview.ts",
+        "sha256": "3e390a203cbb7c521f530ced2032e184203bce38f2577e375c0737345de0fdaa"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.js",
+        "sha256": "0e659fb4338069d91c4d0a3b032b51bf8d179a99e6417bc3e39e59b672aaec76"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+        "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "f0b11d29-ab01-456e-868e-f6e8b4ce53ad",
+      "snapshot": "snapshot:embedded-guard-runtime:f0abe817503492c585eb5e30c1b1b5bc2c57066c9681891b4844ceadd3ec639f",
+      "outcome": "no blocking findings",
+      "archiveHash": "936957478ec993bafb1db56544bee0568c46312493d6c76f7efa30904c102364"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核主入口、运行时、任务库、验证脚本及 Pi 1.10 宿主文件摘要一致。类型检查、技能质量、差异检查通过。十轮和故障场景使用模拟模型，最终版本重跑两轮。未运行单元测试、项目套件、真实终端或旧配置迁移。",
+    "at": "2026-12-24T03:16:01.700Z"
+  },
+  "completedAt": "2026-12-24T03:16:02.318Z"
+}

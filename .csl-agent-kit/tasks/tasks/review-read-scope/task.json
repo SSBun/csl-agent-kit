@@ -1,0 +1,226 @@
+{
+  "schema": "task/v3",
+  "id": "review-read-scope",
+  "title": "按读取时内容审查",
+  "version": 13,
+  "updatedAt": "2026-12-27T15:58:28.398Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T15:40:13.411Z",
+  "scope": "Task Reviewer 与任务验收链路",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "审查后内容变化不阻断反馈、交付和完成，保留轮次与完整读取约束"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "解除内容复查并同步协议",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "检查生效路径与兼容性",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T15:40:13.522Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:40:41.379Z",
+      "result": "Task 审查按轮次标识，普通读取只记录分页覆盖，CLI 不再复核内容，更新指导和回归用例。",
+      "finishedAt": "2026-12-27T15:44:31.499Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:44:31.735Z",
+      "result": "语法、技能门禁、安装预演及差异检查通过，已追踪 CLI、Pi 和额外读取路径。",
+      "finishedAt": "2026-12-27T15:44:46.386Z"
+    }
+  },
+  "results": {
+    "t1": "本地工作区检查，task 模式跳过版本与摘要比对，scope 和 CLI 核对轮次、任务与读取范围，候选及 Evaluator 保留原有校验。node --check、技能检查、安装预演与 git diff --check 通过。未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "bin/tasks/lifecycle.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "bin/tasks/store.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/subagent-roles.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/lib/subagent-workspace.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-5",
+      "kind": "file",
+      "path": "pi/lib/reviewer-prompt.txt",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-6",
+      "kind": "file",
+      "path": "pi/agents/reviewer.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-7",
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-8",
+      "kind": "file",
+      "path": "docs/guide.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-9",
+      "kind": "file",
+      "path": "tests/task-storage-v2.test.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-10",
+      "kind": "file",
+      "path": "evals/role-e2e.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "审查只针对读取内容，保留轮次与问题处置。为兼容旧宿主记录一次摘要。新增回归用例未执行。",
+  "review": {
+    "reason": "变更任务审查核心规则和跨组件流程",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "2695804f5b4c0a015dfb3206aeed388dac974e8f04bec9a6ffd2dadf70c89e26"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "291eebface1985f1a927c5a1d3aef054cfa57ca81b54ddee13f4c11e41fdc8c5"
+      },
+      {
+        "file": "docs/guide.md",
+        "sha256": "3756c0f8019868119160f23a3eeba9d993e59f52e3a20bbc070a747fdea35cd1"
+      },
+      {
+        "file": "evals/role-e2e.mjs",
+        "sha256": "14da15470c312064cf924b5133d7ee7962321c7b6eeceadb61296bba53d0c836"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "cc9bf13684225cf549e594fb0ce0262b56632f4582364216d996afb42fdf6ad3"
+      },
+      {
+        "file": "pi/lib/reviewer-prompt.txt",
+        "sha256": "4156615b23615342cc78876422bb87fca31456ad18f31a15bfb3f2766c2adc98"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "4f709dbb97edf7f0d973c90c3db18747b286f5be4aba42ac019c568e4b74c4be"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "3a6306f88fb22a81e5710b2b068ff099ed3dd0bec0cbf67b704555f311a125b9"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "b8287b438d2bcfeca646c4038bedf9da91b9c34a6379257ee054b31baf8611ff"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "b17274b1081b1204ed500a9b6de68963c1dfa60ee2b2410fed060581e75ee0c5"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "d4a83d4bb2d64d066d1b4205cff2bddf76c97dd8b223d0fcca2175f2a5f1007d"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b",
+    "snapshot": "snapshot:review-read-scope:9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T15:58:16.591Z",
+      "kind": "review",
+      "text": "已独立核对 task 读取分支、轮次和 CLI 完成路径，与审查无阻断结论一致。前两轮受轮次和超时限制，第三轮覆盖全部文件。未运行测试。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "8d532a16-49e9-4119-8143-95afe047a3ee",
+      "snapshot": "snapshot:review-read-scope:9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b",
+      "outcome": "no blocking findings",
+      "archiveHash": "5c2c6f45b00b5fd6ba07bc09ddca12f9449b7faaf277bf3800529654338b6982"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T15:58:28.398Z",
+    "evidence": "Completion checks passed for snapshot:review-read-scope:9e3d158bfe64e5a4b1ffec22a3eba6680554b14894118c52033cee6d37efde7b (passed)."
+  },
+  "completedAt": "2026-12-27T15:58:28.398Z"
+}

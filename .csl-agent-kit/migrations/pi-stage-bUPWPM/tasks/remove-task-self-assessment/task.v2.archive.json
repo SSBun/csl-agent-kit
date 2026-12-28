@@ -1,0 +1,97 @@
+{
+  "schema": "task/v2",
+  "id": "remove-task-self-assessment",
+  "title": "移除任务自评要求",
+  "version": 7,
+  "updatedAt": "2026-12-15T15:04:16.785Z",
+  "status": "completed",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务协议和 Skill 不再要求自评，保留结果验证与独立复核"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "notes": [
+    {
+      "at": "2026-12-15T15:04:15.973Z",
+      "kind": "summary",
+      "text": "移除自评要求与两份专用资料，同步更新回归约束，保留验收证据和独立复核。",
+      "planRevision": 1
+    }
+  ],
+  "results": {
+    "t1": "技能和共享协议无自评残留，专用协议和用例已删除。四个 Skill 质量门禁无失败，三个旧包有长度警告。"
+  },
+  "childVersions": {},
+  "review": {
+    "grade": "R1",
+    "reason": "文本要求清理及对应静态断言，范围明确且无存储和运行时变更，影响可逆，扫描协议和保留命令并核对删除路径。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md",
+        "sha256": "ba568f2b615bc22abaeaf5bd557bded4c7c3097bfd14453c85333c3508ea3578",
+        "git": "cf832c4cc51b45888b6a55a8ff941589d4d103edb36f1665b53007f37fb2f621"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+        "sha256": "61f832cc945643d34824d2d5527aaba8b73e21fbfe8162e0dc52f2c9a949a755",
+        "git": "09913a265a36cec8b5665a73ba208bd57dd00f8ba54f8e99611399491caddc2a"
+      },
+      {
+        "file": "skills/meta/task-execute/SKILL.md",
+        "sha256": "31e0b02627f1efc01890e533f88f0a72803bd31e7ee4826d152fc2e218a72b29",
+        "git": "079cef059e4817ea0c72922f784833006a93aac59e4afb89c8b4cee4a62e109c"
+      },
+      {
+        "file": "skills/meta/task-execute/references/finalize.md",
+        "sha256": "244547b004e21c3c2fb90a2611ff6d42ffa9f62d7e7516a4cfb37e85f89f6092",
+        "git": "62aff18528b13d0d8eefec21a09071cf180f8b7ad7e4fb3e6aee565af4832e27"
+      },
+      {
+        "file": "skills/meta/task-execute/references/record-contract.md",
+        "sha256": "7e34fd0836b3fa554031b227061e697d9de105013bbdeb7805fb09e182a303b1",
+        "git": "e1dd60e98813846c63e9e6324f312be59e649ba53af765685f2944701b3e4bf5"
+      },
+      {
+        "file": "skills/meta/task-execute/references/review-loop.md",
+        "sha256": "ac1028b8ea0a6114aee92b62064aa8b8b60962e91b5509d7f4d58429609f2614",
+        "git": "c0736472f55bdf979751201e7c2b3456a0e78c5766590b2cac261713fcd108aa"
+      },
+      {
+        "file": "skills/meta/task-plan/SKILL.md",
+        "sha256": "1a26f4b78f13a485a58a3d5795c7ebc7d2b15f45700aad0b599a91fbe6a229da",
+        "git": "ccf5dc23a890b853a25ce07f09016864c53dba6df78f6b849912148525cfac94"
+      },
+      {
+        "file": "skills/meta/task-queue/SKILL.md",
+        "sha256": "61eed01ca375b83997b0bb6e99ca53d70b6f27c704bbbbcff056025c6f994779",
+        "git": "641cb8e7b72a8da42e0e068429fc2bb8f45242e12239bba8acd35df3b4671eca"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "62b214bc08b1d48863379e6202dbb45636c4e6c10db79e69adb7b2865f1e5be5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-files.test.mjs",
+        "sha256": "11ad38389985273c3911e6880dcb384828eeac21115560882b70ad6c7f79f730",
+        "git": "05d84ee8b408b9e6dee5b3a5860af702265490dcfcdb8163b49db0a0a352d9fb"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c87ddfb83e6ef416a3031049f6b78bb6a98e20a0a5ac1381e7f7aaa256ae64aa",
+    "snapshot": "snapshot:remove-task-self-assessment:c87ddfb83e6ef416a3031049f6b78bb6a98e20a0a5ac1381e7f7aaa256ae64aa"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "快照后复查文档和删除路径，验收与复核命令保留。测试文件语法与 diff 检查通过，未运行单测。",
+    "at": "2026-12-15T15:04:16.456Z"
+  },
+  "completedAt": "2026-12-15T15:04:16.785Z"
+}

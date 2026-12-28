@@ -1,0 +1,26 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-a_auxi3p R02 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264727.173 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264727.23 call_2 created tool {"missionId":"432982a154d022bd40a6","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264727.688 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264728.306 call_4 registered tool {"schema":"task/v3","id":"mission-432982a154d022bd40a6-1","title":"Concurrent #1","version":2,"updatedAt"
+1264728.519 call_5 spawn tool Focused task: mission-432982a154d022bd40a6-1
+1264728.661 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264728.662 branch A
+1264728.679 call_7 spawn tool {"runId":"adfc100e-7eed-4839-aea3-5ff22dbd1de8","panelTaskId":"mission-432982a154d022bd40a6-1","panelTitl
+1264728.778 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264728.782 branch B
+1264728.796 call_9 spawn tool {"runId":"ed41a898-5889-44a9-adcf-7f286d4d0044","panelTaskId":"mission-432982a154d022bd40a6-1","panelTitl
+1264728.875 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264728.879 branch C
+1264728.9 call_11 spawn tool {"runId":"69d445bc-3e26-4c04-a3c8-3a9581e18a1f","panelTaskId":"mission-432982a154d022bd40a6-1","panelTitl
+1264728.954 overlap ['adfc100e-7eed-4839-aea3-5ff22dbd1de8', 'ed41a898-5889-44a9-adcf-7f286d4d0044', '69d445bc-3e26-4c04-a3c8-3a9581e18a1f']
+1264731.055 call_12 restored user [{'type': 'text', 'text': 'inspect runs'}]
+1264731.086 restored {'adfc100e-7eed-4839-aea3-5ff22dbd1de8': 'running', 'ed41a898-5889-44a9-adcf-7f286d4d0044': 'running', '69d445bc-3e26-4c04-a3c8-3a9581e18a1f': 'running'} blocked
+1264731.09 recovery {'needsAttention': [{'runId': 'adfc100e-7eed-4839-aea3-5ff22dbd1de8', 'taskId': 'mission-432982a154d022bd40a6-1', 'reason': 'interrupted'}, {'runId': 'ed41a898-5889-44a9-adcf-7f286d4d0044', 'taskId': 'mission-432982a154d022bd40a6-1', 'reason': 'interrupted'}, {'runId': '69d445bc-3e26-4c04-a3c8-3a9581e18a1f', 'taskId': 'mission-432982a154d022bd40a6-1', 'reason': 'interrupted'}], 'applicationPending': False, 'persistence': 'local', 'recovery': []}
+[{"type":"text","text":"{\"needsAttention\":[{\"runId\":\"adfc100e-7eed-4839-aea3-5ff22dbd1de8\",\"taskId\":\"mission-432982a154d022bd40a6-1\",\"reason\":\"interrupted\"},{\"runId\":\"ed41a898-5889-44a9-adcf-7f286d4d0044\",\"taskId\":\"mission-432982a154d022bd40a6-1\",\"reason\":\"interrupted\"},{\"runId\":\"69d445bc-3e26-4c04-a3c8-3a9581e18a1f\",\"taskId\":\"mission-432982a154d022bd40a6-1\",\"reason\":\"interrupted\"}],\"applicationPending\":false,\"persistence\":\"local\",\"recovery\":[]}"}]]
+
+Traceback (most recent call last):
+  File "/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py", line 131, in <module>
+    assert all(any(r['runId']==i and r['status']=='interrupted' for r in result['recovery']) for i in ids);log('PASS R02');sys.exit(0)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

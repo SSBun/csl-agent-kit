@@ -1,0 +1,78 @@
+{
+  "taskId": "refresh-task-runtime",
+  "snapshot": "snapshot:refresh-task-runtime:ed0464db35a51479eaf34d6996015b0e027e946ad417bdfbcd76438ab04cf100",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "ed0464db35a51479eaf34d6996015b0e027e946ad417bdfbcd76438ab04cf100",
+  "files": [
+    "pi/lib/task-store.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Retained adapter references refresh updated flat bin/tasks CommonJS modules before task focus and Reviewer operations.",
+        "location": "pi/lib/task-store.ts:15; pi/lib/current-plan.ts:21; pi/extensions/csl-task-overlay.ts:155; pi/lib/subagent-roles.ts:25",
+        "observed": "Read the complete adapter and its diff. Each exported wrapper computes a sorted revision from every flat .js filename and its inode, size, mtimeNs and ctimeNs before dispatch. A changed revision clears cached modules in that directory and reloads both store and lifecycle. Task focus reaches the wrapper through current-plan.list; Reviewer context, feedback and verification use the same adapter. Retaining an exported wrapper therefore does not retain the original CommonJS function. Unchanged revisions reuse the loaded graph."
+      },
+      {
+        "requirement": "Preserve strict validation while refreshing validators.",
+        "location": "pi/lib/task-store.ts:22; bin/tasks/store.js:26; bin/tasks/model.js:10; bin/tasks/model.js:34; bin/tasks/model.js:86",
+        "observed": "Cache invalidation covers flat dependencies including model.js, record.js and checkpoint.js. The reloaded store still validates records through record() and checks canonical encoding. fields() continues rejecting unknown keys. Refresh adds no permissive parse or validation bypass. The supplied proposalId and ownership failures are consistent with strict old validators being replaced, rather than errors being suppressed."
+      },
+      {
+        "requirement": "Avoid replaying operations and recover from module-loading failures.",
+        "location": "pi/lib/task-store.ts:20; pi/lib/task-store.ts:23; pi/lib/task-store.ts:27; pi/lib/task-store.ts:33; bin/tasks/store.js:351; bin/tasks/files.js:310",
+        "observed": "Each wrapper dispatches its requested operation exactly once and contains no catch-and-retry path. Enumeration, stat and require failures propagate before dispatch. loaded is cleared before rebuilding and published only after both imports succeed, so a later call retries loading after a failed rebuild. A store exception also propagates without replay. Store calls retain the existing exclusive filesystem lock and pending-transaction recovery gate."
+      },
+      {
+        "requirement": "Refresh must not introduce shared-state interleaving or weaken Reviewer scope checks.",
+        "location": "pi/lib/task-store.ts:15; bin/tasks/files.js:310; pi/lib/subagent-roles.ts:25; pi/lib/subagent-roles.ts:42",
+        "observed": "Revision inspection, cache invalidation, imports and dispatch are synchronous with no await point, so callers A and B on one JavaScript thread cannot switch between those steps. Separate store processes contend on the existing hard-link lock; refresh does not move reads or writes outside that lock. Reviewer current() continues checking assessment status, snapshot, stale inputs, hold and registered feedback, then invokes verifyReview; check() additionally checks task version and observed file hashes. Concurrent runtime-file deployment can overlap filesystem inspection, but atomic deployment is explicitly outside the requested guarantee."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "The user supplied an observation from an isolated copy retaining the store reference: a real Nacre context read first rejected proposalId, then ownership, then succeeded at revision 3 as model.js was replaced. This supports successive validator refresh through a retained reference. No executable transcript or independently rerun runtime check was available; this observation is inherited evidence, separate from the source inspection.",
+    "limits": "Read-only static review of the supplied adapter snapshot and diff, with targeted inspection of current-plan.ts, csl-task-overlay.ts, subagent-roles.ts and bin/tasks consumers, validation and locking paths. Every file in review.files was read completely from its beginning. No tests or mutating commands were run. Snapshot hash verification is supplied by the host; local Git status identified the adapter as modified. Atomic deployment and refresh of dependencies outside the flat bin/tasks directory are outside the stated scope. No blocking defect was demonstrated."
+  },
+  "runId": "1de509a2-17ff-4494-bee9-65794a46694b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "13f3e7f9f2f49fed44e9fd45f42265063f88369885528cd1fed673c081d6b017"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "fdb4476fd304c611ca20afccb4355421eb164d40dfaef957c97dc62e719aa87e"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Retained adapter references refresh updated flat bin/tasks CommonJS modules before task focus and Reviewer operations. (pi/lib/task-store.ts:15; pi/lib/current-plan.ts:21; pi/extensions/csl-task-overlay.ts:155; pi/lib/subagent-roles.ts:25): Read the complete adapter and its diff. Each exported wrapper computes a sorted revision from every flat .js filename and its inode, size, mtimeNs and ctimeNs before dispatch. A changed revision clears cached modules in that directory and reloads both store and lifecycle. Task focus reaches the wrapper through current-plan.list; Reviewer context, feedback and verification use the same adapter. Retaining an exported wrapper therefore does not retain the original CommonJS function. Unchanged revisions reuse the loaded graph.\nPreserve strict validation while refreshing validators. (pi/lib/task-store.ts:22; bin/tasks/store.js:26; bin/tasks/model.js:10; bin/tasks/model.js:34; bin/tasks/model.js:86): Cache invalidation covers flat dependencies including model.js, record.js and checkpoint.js. The reloaded store still validates records through record() and checks canonical encoding. fields() continues rejecting unknown keys. Refresh adds no permissive parse or validation bypass. The supplied proposalId and ownership failures are consistent with strict old validators being replaced, rather than errors being suppressed.\nAvoid replaying operations and recover from module-loading failures. (pi/lib/task-store.ts:20; pi/lib/task-store.ts:23; pi/lib/task-store.ts:27; pi/lib/task-store.ts:33; bin/tasks/store.js:351; bin/tasks/files.js:310): Each wrapper dispatches its requested operation exactly once and contains no catch-and-retry path. Enumeration, stat and require failures propagate before dispatch. loaded is cleared before rebuilding and published only after both imports succeed, so a later call retries loading after a failed rebuild. A store exception also propagates without replay. Store calls retain the existing exclusive filesystem lock and pending-transaction recovery gate.\nRefresh must not introduce shared-state interleaving or weaken Reviewer scope checks. (pi/lib/task-store.ts:15; bin/tasks/files.js:310; pi/lib/subagent-roles.ts:25; pi/lib/subagent-roles.ts:42): Revision inspection, cache invalidation, imports and dispatch are synchronous with no await point, so callers A and B on one JavaScript thread cannot switch between those steps. Separate store processes contend on the existing hard-link lock; refresh does not move reads or writes outside that lock. Reviewer current() continues checking assessment status, snapshot, stale inputs, hold and registered feedback, then invokes verifyReview; check() additionally checks task version and observed file hashes. Concurrent runtime-file deployment can overlap filesystem inspection, but atomic deployment is explicitly outside the requested guarantee.",
+  "authorEvidence": "The user supplied an observation from an isolated copy retaining the store reference: a real Nacre context read first rejected proposalId, then ownership, then succeeded at revision 3 as model.js was replaced. This supports successive validator refresh through a retained reference. No executable transcript or independently rerun runtime check was available; this observation is inherited evidence, separate from the source inspection.",
+  "limits": "Read-only static review of the supplied adapter snapshot and diff, with targeted inspection of current-plan.ts, csl-task-overlay.ts, subagent-roles.ts and bin/tasks consumers, validation and locking paths. Every file in review.files was read completely from its beginning. No tests or mutating commands were run. Snapshot hash verification is supplied by the host; local Git status identified the adapter as modified. Atomic deployment and refresh of dependencies outside the flat bin/tasks directory are outside the stated scope. No blocking defect was demonstrated."
+}

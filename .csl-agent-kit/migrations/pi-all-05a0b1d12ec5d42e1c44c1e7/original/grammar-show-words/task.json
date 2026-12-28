@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-show-words",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在解析详情中展示原始词汇",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "/grammar 解析详情展示原始结果已有的 words，包括单词与解释，采用紧凑列表。"
+    },
+    {
+      "id": "t2",
+      "description": "没有 words 时不生成或虚构词汇；保留完整正确句置顶强调及原有语法、删除、闪卡行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-show-words.md",
+    "sha256": "478de4692b3dda76b7d7e7bd8df5b8f697fc02165aac5607a81cb5111f914cbd",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-16 10:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 真实隐藏Glimpse WebView验证单词解释完整显示、特殊字符纯文本渲染、词汇可搜索；类型检查与diff check通过。\n- T2: WebView验证无words不显示区块、check结果不变、完整句子仍在词汇之前；仅HTML展示变更，未改闪卡与删除实现。\n- Review gate: Skipped — R1 局部展示变更已验证，无独立审查义务。",
+    "verification": "- Passed: 原记录报告 HTML WebView、类型检查和 diff check 通过，未运行测试套件。\n- 记录修正：原 Verification 的 SHA256 字段含乱码，无法据此恢复原值；Review Assessment 保留了当时记录的 Snapshot，本次未重新核验历史文件或运行上述检查。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

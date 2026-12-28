@@ -1,0 +1,94 @@
+{
+  "taskId": "harden-subagent-load",
+  "snapshot": "snapshot:harden-subagent-load:170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+  "files": [
+    "bin/tasks/files.js",
+    "bin/tasks/store.js",
+    "docs/guide.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-worker.ts",
+    "pi/lib/task-store.ts",
+    "tests/pi-context-hooks.test.mjs",
+    "tests/pi-subagent-worker.test.mjs",
+    "tests/pi-subagent.test.mjs",
+    "tests/pi-task-overlay.test.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Retain unclaimed terminal runs under capacity pressure, including after capacity decreases.",
+        "location": "pi/lib/subagent-runtime.ts:256,581,831; tests/pi-subagent.test.mjs:348,431",
+        "observed": "Restore accepts up to the absolute 128-record ceiling independently of configured capacity. Submission reclaims only inactive records marked delivered or collected; pending, sending, failed and restored unclaimed results block admission instead. Admission and reclamation execute synchronously before preparation awaits, so another caller cannot interleave between the capacity read and insertion on the same JS thread. Wait claims results before returning. Tests cover busy and absent hosts, repeated retrieval, overflow rejection and restoration after shrinking capacity."
+      },
+      {
+        "requirement": "Retry only lock acquisition, with CLI 10-second and Pi 250-millisecond budgets.",
+        "location": "bin/tasks/files.js:288; bin/tasks/store.js:351; pi/lib/task-store.ts:15; tests/task-storage-v2.test.js:16",
+        "observed": "Only exclusive link creation is inside the retry loop, and only EEXIST retries. The action and journal recovery execute after acquisition, outside that loop. Pi supplies interactive=true; ordinary store calls retain the CLI default. Candidate cleanup and lock release use finally blocks. Across processes, B cannot enter normal store operations while A holds the lock. Tests cover short contention, an action throwing EEXIST without replay, preservation of an occupied lock, and candidate cleanup. Initialization occurs separately before locking; the concurrent creation test starts from an initialized store."
+      },
+      {
+        "requirement": "Expose the Worker's reserved candidate ID without implying confirmed submission, and retain reviewer isolation checks.",
+        "location": "pi/lib/subagent-registry.ts:260; pi/lib/subagent-worker.ts:11; pi/lib/subagent-overlay.ts:32,165; pi/lib/subagent-runtime.ts:120,620; tests/pi-subagent-worker.test.mjs:22,69",
+        "observed": "Worker preparation sends candidateId from the draft's stable UUID. The prompt distinguishes that reservation from the host's eventual changeSet. Completed, non-aborted workers produce their final diff before draft disposal. Tests compare the prompt ID with the returned changeSet and check fresh reviewer context, absence of Worker write tools, and invalidation after candidate rejection. Task reviewer tests also cover missing reads, malformed output, owner-controlled identity and drift."
+      },
+      {
+        "requirement": "Use structured task records in overlay and hook fixtures.",
+        "location": "tests/pi-task-overlay.test.mjs:12; tests/pi-context-hooks.test.mjs:267; pi/extensions/csl-task-overlay.ts:88",
+        "observed": "Overlay fixtures initialize the structured store and create records through the Pi adapter. The hook SOP fixture creates and starts its focused task through the structured store. Overlay tests exercise damaged-record recovery, ignored legacy indexes and symlinks, focus restoration, branch changes, timer cleanup and headless behavior. The overlay catches refresh errors and preserves the prior panel on busy-store errors."
+      },
+      {
+        "requirement": "Provide the 320-run regression and enforce default concurrency 4 and record capacity 32.",
+        "location": "pi/lib/csl-settings.ts:116; pi/lib/subagent-runtime.ts:563,604,657; tests/pi-subagent.test.mjs:386",
+        "observed": "Defaults are 4 concurrent runs and 32 retained records, with integer validation and a 128-record ceiling. Run.begin reserves a slot synchronously before asynchronous preparation; draining counts preparing and cancelling runs against capacity. The ten-burst regression submits 320 runs and asserts unique IDs, peak concurrency 4, routed outputs, 300 completions, 20 queued cancellations, overflow rejection and reclamation counters. These assertions were inspected, not executed."
+      },
+      {
+        "requirement": "Keep list metrics optional and preserve the default array response.",
+        "location": "pi/extensions/csl-subagent.ts:227; pi/lib/subagent-runtime.ts:443; docs/guide.md:132",
+        "observed": "The list tool returns owner.list() unless metrics is true, when it returns an object containing metrics and runs. Runtime counters distinguish queued and active work, count terminal results lacking collection or delivery confirmation, and calculate queue delay and lifetime throughput. Documentation describes the response shapes, defaults and counter reset behavior."
+      },
+      {
+        "requirement": "Inspect the complete supplied review.files snapshot in a read-only pass.",
+        "location": "review.files; snapshot:harden-subagent-load:170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13",
+        "observed": "Read all 14 review.files from line 1 through every continuation, in listed order. Also read the four additionally granted reviewer and overlay dependencies in full. No edits, tests, task-state changes or unrelated Git inspection were performed."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Owner-reported evidence: Pi 83/83, subagent 32/32, storage 13/13 including 8×8 concurrent creation/list operations, and Node type checking passed. No versioned execution logs were supplied; these results remain inherited observations, separate from this static review.",
+    "limits": "Fresh static review of the 14-file snapshot and four explicitly granted dependencies. Findings: none. Tests were not run, as requested. Runtime behavior of ungranted dependencies and simultaneous initialization of an empty store were not independently verified. Snapshot identity and drift detection rely on the host's stated file-hash checks; no independent hash facility was available in this pass."
+  },
+  "runId": "57111b7c-7d3d-4b16-884a-6755f52b5760",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "fdb4476fd304c611ca20afccb4355421eb164d40dfaef957c97dc62e719aa87e"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Retain unclaimed terminal runs under capacity pressure, including after capacity decreases. (pi/lib/subagent-runtime.ts:256,581,831; tests/pi-subagent.test.mjs:348,431): Restore accepts up to the absolute 128-record ceiling independently of configured capacity. Submission reclaims only inactive records marked delivered or collected; pending, sending, failed and restored unclaimed results block admission instead. Admission and reclamation execute synchronously before preparation awaits, so another caller cannot interleave between the capacity read and insertion on the same JS thread. Wait claims results before returning. Tests cover busy and absent hosts, repeated retrieval, overflow rejection and restoration after shrinking capacity.\nRetry only lock acquisition, with CLI 10-second and Pi 250-millisecond budgets. (bin/tasks/files.js:288; bin/tasks/store.js:351; pi/lib/task-store.ts:15; tests/task-storage-v2.test.js:16): Only exclusive link creation is inside the retry loop, and only EEXIST retries. The action and journal recovery execute after acquisition, outside that loop. Pi supplies interactive=true; ordinary store calls retain the CLI default. Candidate cleanup and lock release use finally blocks. Across processes, B cannot enter normal store operations while A holds the lock. Tests cover short contention, an action throwing EEXIST without replay, preservation of an occupied lock, and candidate cleanup. Initialization occurs separately before locking; the concurrent creation test starts from an initialized store.\nExpose the Worker's reserved candidate ID without implying confirmed submission, and retain reviewer isolation checks. (pi/lib/subagent-registry.ts:260; pi/lib/subagent-worker.ts:11; pi/lib/subagent-overlay.ts:32,165; pi/lib/subagent-runtime.ts:120,620; tests/pi-subagent-worker.test.mjs:22,69): Worker preparation sends candidateId from the draft's stable UUID. The prompt distinguishes that reservation from the host's eventual changeSet. Completed, non-aborted workers produce their final diff before draft disposal. Tests compare the prompt ID with the returned changeSet and check fresh reviewer context, absence of Worker write tools, and invalidation after candidate rejection. Task reviewer tests also cover missing reads, malformed output, owner-controlled identity and drift.\nUse structured task records in overlay and hook fixtures. (tests/pi-task-overlay.test.mjs:12; tests/pi-context-hooks.test.mjs:267; pi/extensions/csl-task-overlay.ts:88): Overlay fixtures initialize the structured store and create records through the Pi adapter. The hook SOP fixture creates and starts its focused task through the structured store. Overlay tests exercise damaged-record recovery, ignored legacy indexes and symlinks, focus restoration, branch changes, timer cleanup and headless behavior. The overlay catches refresh errors and preserves the prior panel on busy-store errors.\nProvide the 320-run regression and enforce default concurrency 4 and record capacity 32. (pi/lib/csl-settings.ts:116; pi/lib/subagent-runtime.ts:563,604,657; tests/pi-subagent.test.mjs:386): Defaults are 4 concurrent runs and 32 retained records, with integer validation and a 128-record ceiling. Run.begin reserves a slot synchronously before asynchronous preparation; draining counts preparing and cancelling runs against capacity. The ten-burst regression submits 320 runs and asserts unique IDs, peak concurrency 4, routed outputs, 300 completions, 20 queued cancellations, overflow rejection and reclamation counters. These assertions were inspected, not executed.\nKeep list metrics optional and preserve the default array response. (pi/extensions/csl-subagent.ts:227; pi/lib/subagent-runtime.ts:443; docs/guide.md:132): The list tool returns owner.list() unless metrics is true, when it returns an object containing metrics and runs. Runtime counters distinguish queued and active work, count terminal results lacking collection or delivery confirmation, and calculate queue delay and lifetime throughput. Documentation describes the response shapes, defaults and counter reset behavior.\nInspect the complete supplied review.files snapshot in a read-only pass. (review.files; snapshot:harden-subagent-load:170f0ffab829bb5a259d54a0396a7cf66de0486096063cc3bd0d87785549fc13): Read all 14 review.files from line 1 through every continuation, in listed order. Also read the four additionally granted reviewer and overlay dependencies in full. No edits, tests, task-state changes or unrelated Git inspection were performed.",
+  "authorEvidence": "Owner-reported evidence: Pi 83/83, subagent 32/32, storage 13/13 including 8×8 concurrent creation/list operations, and Node type checking passed. No versioned execution logs were supplied; these results remain inherited observations, separate from this static review.",
+  "limits": "Fresh static review of the 14-file snapshot and four explicitly granted dependencies. Findings: none. Tests were not run, as requested. Runtime behavior of ungranted dependencies and simultaneous initialization of an empty store were not independently verified. Snapshot identity and drift detection rely on the host's stated file-hash checks; no independent hash facility was available in this pass."
+}

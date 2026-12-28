@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "sop-manager-dynamic-user-sops",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Manager Dynamic User SOPs",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Rename `sop-creator` to `sop-manager` in the skill and docs."
+    },
+    {
+      "id": "s2",
+      "description": "Define `sop-manager list`, `create`, and `see` behavior in the skill."
+    },
+    {
+      "id": "s3",
+      "description": "Standardize SOP frontmatter on `name` and `description`."
+    },
+    {
+      "id": "s4",
+      "description": "Add a hook script that summarizes built-in SOPs and `~/.ssbun-skills/sops/*.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Update `SessionStart` hook to run the summary script."
+    },
+    {
+      "id": "s6",
+      "description": "Verify JSON, script output, references, and workspace status."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-manager-dynamic-user-sops.md",
+    "sha256": "7c01702f77d82120f82495d539a09bbc53220d79e936da903dc5dd92ef639fc6",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Rename `sop-creator` to `sop-manager` in the skill and docs.\n- [x] Define `sop-manager list`, `create`, and `see` behavior in the skill.\n- [x] Standardize SOP frontmatter on `name` and `description`.\n- [x] Add a hook script that summarizes built-in SOPs and `~/.ssbun-skills/sops/*.md`.\n- [x] Update `SessionStart` hook to run the summary script.\n- [x] Verify JSON, script output, references, and workspace status.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

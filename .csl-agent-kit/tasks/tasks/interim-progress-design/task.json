@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "interim-progress-design",
   "title": "长任务阶段性进度与成果设计",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "核对现有 Task、Pi 与 Guard 入口"
+      "description": "核对现有 Task、Pi 与 Guard 入口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "plan",
-      "description": "编写分步方案与验收条件"
+      "description": "编写分步方案与验收条件",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:18:27.142Z",
@@ -72,9 +78,8 @@
   ],
   "summary": "交付阶段进度和成果的七步实施设计，包含核验计数、原子检查点、中断恢复、Pi 和 Guard 接入。",
   "review": {
-    "grade": "R1",
     "reason": "交付物仅一份可逆设计文档。边界明确，未触及执行行为、存储协议与外部操作，拟议变更由后续实现单独验收。当前入口、示例口径、验收条件和文档链接已自查。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/interim-progress-design/plan.md",
@@ -91,5 +96,13 @@
     "evidence": "复核七个步骤均有可观察交付或验收，现有代码和拟议行为明确标注，示例 JSON 与计数及相对链接检查通过。",
     "at": "2026-12-17T04:20:38.645Z"
   },
-  "completedAt": "2026-12-17T04:20:38.748Z"
+  "completedAt": "2026-12-17T04:20:38.748Z",
+  "notes": [
+    {
+      "at": "2026-12-17T04:20:38.645Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

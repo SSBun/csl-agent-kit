@@ -1,0 +1,26 @@
+active [ 'read' ]
+active [ 'read', 'bash', 'edit', 'write' ]
+write Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+edit Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+read before
+
+[1 more lines in file. Use offset=2 t
+write Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+read line2
+write Successfully wrote to /private/var/folders/lr
+edit Successfully replaced 1 block(s) in /private/
+write Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+read after
+line3
+external
+active [ 'read', 'bash', 'edit', 'write' ]
+write Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+edit Write blocked. Read the current file again, preserve external changes, then retry. Read all pages be
+preserved "after\nline3\nexternal"
+read after
+line3
+external
+write Successfully wrote to /private/var/folders/lr
+write Successfully wrote to /private/var/folders/lr
+saved integrated
+external

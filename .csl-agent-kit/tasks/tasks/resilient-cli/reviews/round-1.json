@@ -1,0 +1,318 @@
+{
+  "taskId": "resilient-cli",
+  "snapshot": "snapshot:resilient-cli:c556b6f8d4d8247fd846223c1ed1524c4825e44cb3c567b0ce511e4d575ca6dd",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c556b6f8d4d8247fd846223c1ed1524c4825e44cb3c567b0ce511e4d575ca6dd",
+  "files": [
+    "bin/commands/csl-agent-kit",
+    "bin/csl-agent-kit.js",
+    "bin/launcher.js",
+    "pi/extensions/csl-context-hooks.ts",
+    "tests/cli-install-output.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "本地源码安装后，Node 22.22.2 切换到 22.22.3 仍可调用 CLI。",
+        "location": "bin/commands/csl-agent-kit:1；bin/launcher.js:5-28；bin/csl-agent-kit.js:107-112",
+        "observed": "用户级链接指向源码中的固定命令入口；入口通过 /usr/bin/env node 使用当前 PATH 中的 Node，并调用导出的 run()，未绑定安装时的 Node 版本目录。反例检查：切换 Node 后原全局 npm bin 消失，不影响 ~/.local/bin 中指向源码的链接，前提是该目录仍在 PATH 且源码保留。作者 cli.log 第 3-16 行分别记录两个指定版本下解析到同一入口并读取 resilient-cli；该运行记录属于作者证据，未由本次审查重跑。"
+      },
+      {
+        "requirement": "重复安装保持入口可用，不覆盖第三方命令；未知归属失效链接必须保留并报告 conflict。",
+        "location": "bin/launcher.js:15-36；tests/cli-install-output.test.js:47-70",
+        "observed": "安装前使用 lstatSync 检查目标，因此失效链接也会被识别为现有对象。只有 readlinkSync 的结果与本包入口完全相等才返回 current；其他链接、普通文件或目录均直接返回 conflict，没有删除操作或路径后缀归属推断。新建后重复调用走 current 分支。测试源码明确包含以 offline/bin/commands/csl-agent-kit 结尾的未知失效链接及普通文件保留断言；本次仅检查测试内容，未运行测试。"
+      },
+      {
+        "requirement": "Pi 注册时即使没有全局 CLI，仍提供会话入口。",
+        "location": "pi/extensions/csl-context-hooks.ts:259-261、361-375；bin/launcher.js:40-47；node_modules/@earendil-works/pi-coding-agent/dist/core/tools/bash.js:63-66、158-174、259-264；node_modules/@earendil-works/pi-coding-agent/dist/utils/shell.js:147-157",
+        "observed": "扩展注册函数立即调用 loadCli，将本包专用 commands 目录置于进程 PATH 首位，并去除该目录的重复项；不依赖 session_start 才建立入口。Pi 默认本地 shell 执行路径继承由 getShellEnv 构造的进程环境。before_agent_start 同时向会话上下文加入使用 process.execPath 和源码 CLI 绝对路径的提示，路径中的单引号经过 shell 引用处理。反例检查：移除全局 csl-agent-kit 后，专用目录中的入口仍可被搜索到；PATH 无法加入包含分隔符的源码目录时，绝对路径提示仍存在。"
+      },
+      {
+        "requirement": "安装预览、失败与重试路径保持可解释，且不破坏已有入口。",
+        "location": "bin/csl-agent-kit.js:36-62；bin/launcher.js:12-36；scripts/install.sh:3-8；bin/check-skill-tree.js:5-13",
+        "observed": "技能树检查失败或 Pi 安装失败时，不进入 launcher 创建步骤，并返回非零退出码。dry-run 跳过 Pi 安装、目录创建和链接写入。launcher 权限或文件系统错误转为 unavailable 与 warning；冲突返回 conflict 并保留原对象，JSON 输出携带该状态。可恢复错误消除后，再次安装会重新检查目标。并发创建导致 symlinkSync 失败时仅报告 unavailable，不删除竞争方创建的对象。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已读取 .csl-agent-kit/tasks/tasks/resilient-cli/evidence/cli.log 全文：记录用户级链接、入口执行权限、Node 22.22.2 和 22.22.3 下读取任务结果，以及五个文件的哈希。用户另提供受限 PATH 下调用扩展注册函数与 Pi createBashTool 成功读取 resilient-cli 的观察；本次以实际注册代码及本地 Pi shell 依赖交叉检查其机制，没有将该观察算作独立执行结果。日志未包含重复安装和冲突保留的运行输出，对这两项的结论来自代码路径与测试源码检查。",
+    "limits": "本次为一次只读审查，已从头完整读取 review.files 中全部五个文件，并检查相关 Git 差异、状态、包入口、兼容安装脚本及本地 Pi shell 依赖。未执行测试、安装或文件修改；当前工具仅提供读取和 Git 检查能力。审查范围为提供的本地源码 POSIX 安装及所列验收条件，不扩展到 Windows 或临时 npx 安装。快照标识为 snapshot:resilient-cli:c556b6f8d4d8247fd846223c1ed1524c4825e44cb3c567b0ce511e4d575ca6dd；按用户分工，内容哈希及审查前后快照一致性由宿主核对，本次未独立计算哈希。ledger.entries 为空，因此没有需继承或处置的历史 TR-ID；用户提及的 TR-1 约束已作为当前保留失效链接要求检查。未发现有可行触发路径及可观察后果的阻塞缺陷。"
+  },
+  "runId": "f1bfdeae-05f2-4a15-85fa-595b168064cb",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/resilient-cli/evidence/cli.log",
+      "sha256": "8ca4fea208082082dd815b79be07eb58fe369cb763eb88f11e6b5cdb757ba12b"
+    },
+    {
+      "file": "package.json",
+      "sha256": "c0525e91fbc00638503f1382cac2b94c168b440f03168ed1bcc6d31f2570c237"
+    },
+    {
+      "file": "scripts/install.sh",
+      "sha256": "23e740148a2dc7e393c938161a20f2bd02379ba36a90de99f2573efa47a93116"
+    },
+    {
+      "file": "bin/check-skill-tree.js",
+      "sha256": "cef4caa6d4a4aa9c1616cfee6ed8fbae8fd7362bca65c46279f122f39de5c3ab"
+    },
+    {
+      "file": "bin/experimental/auto-facts.js",
+      "sha256": "43c71c6cc243310907b81977fc800254368e504265e8072781babfe4c74d2257"
+    },
+    {
+      "file": "bin/experimental/bitemporal.js",
+      "sha256": "51533e9994ec881f0fd58230bd73b6a79ee2e177f6168fd2896bb1f6befec7a8"
+    },
+    {
+      "file": "bin/experimental/bitemporal.sql",
+      "sha256": "597bafd8e1e68d01eb421925006b6a02bbc175d17e5981753703f12acac4b1e4"
+    },
+    {
+      "file": "bin/experimental/formation-contract.js",
+      "sha256": "089c81145d0e7f4bdc5dfd7a5342ed872755522ff6f4b79def4edae1956e4183"
+    },
+    {
+      "file": "bin/experimental/memory-graph.js",
+      "sha256": "68ab2f7748f6aa412e3605680566b38cd1e4abd7dd9113f55128f5541cae3492"
+    },
+    {
+      "file": "bin/experimental/sqlite-lpg.js",
+      "sha256": "888e942e0092e347417a37227536477e3270e23119c351e5c9949c9a1dd2b4f9"
+    },
+    {
+      "file": "bin/experimental/sqlite-lpg.sql",
+      "sha256": "100dfd7de768eb434ab90ff7d39af0cdb914fc2e6816dcc3ade9221f69da2922"
+    },
+    {
+      "file": "bin/experimental/temporal-cli.js",
+      "sha256": "d7b7300caf30509d7ca559a634a8db74b041e81fd70026d6babd219b37121e60"
+    },
+    {
+      "file": "bin/experimental/temporal-form.js",
+      "sha256": "564a3ce701ac2ff37848b179b1312d3ddd6995bf2ecb82f2511d5b0ad4d04cd2"
+    },
+    {
+      "file": "bin/experimental/unified-cli.js",
+      "sha256": "902fc9dec35c74d9bbf9461319f4d18b86e7706d4b2d1252f49279d585d49ad0"
+    },
+    {
+      "file": "bin/experimental/unified.js",
+      "sha256": "2d609730631bc999aea8ca76eae8df61a7381b9706f2c4c900c87299cc9ffd43"
+    },
+    {
+      "file": "bin/experimental/unified.sql",
+      "sha256": "9d1fd9288fed5fbf4cc5a610310fde00797e03599b4737eedf2842fa2f0870fc"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "sha256": "a544921851ac6c85637eac510c10d700732e58bd2c2c7554a4e330d68a2b8f73"
+    },
+    {
+      "file": "bin/memory/core.js",
+      "sha256": "7a5ef274735357e3bca5aad3a7e0d0f0845155a8093a1361dd35a6e50fdfd7c4"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "526c659e2e1da71a3fb86ea6eac35c5f8bfc39984a6548e0348b431ad87c098b"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6"
+    },
+    {
+      "file": "bin/memory/formation/context.js",
+      "sha256": "55c68c15e5b4a9249cfd4626a6b48de8bb724f0ac33056bee7241ed4983150c5"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "ddb7808f3afc8bb8abf261d57b90e073ff9d306eb0633fc6e7063f013af76d52"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "6c0efb806ce2212e2dfc3d95bff81f319cc27a507b53e10a3182d3b67ac047ac"
+    },
+    {
+      "file": "bin/memory/formation/recheck.js",
+      "sha256": "d763f6ab643db0292305cc2d8e7e2f6f984e0719644aad0f68c855203ac11edb"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "053837c712ef55cf889ab5fc33498ea27e7568efa5b11d9c1434079a2a324c39"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "44c839e88c67c5d7294d8ae0a3f733efb374cacf5e60031b3fc60cd0b3385111"
+    },
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/index-outbox.sql",
+      "sha256": "cbef97a441b8020beb98cc0368a0b54c75a8386e6ee7d5814b5b478caaea7aae"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/local.js",
+      "sha256": "a704cebe81e8c142ad65ed1a34083e64322d78a5aac2f0a0c39793e5d0f4a0ab"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "d3d22ed2b8241448504a1044b1ce2d8656a911cc8314f7801a3a024ac4ffa00c"
+    },
+    {
+      "file": "bin/memory/update-links.js",
+      "sha256": "c0d174308c732562b9714ca4bddd8b8f78c4796c180f3dd9a12b7124bacb86c7"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "b644c5c49c66fec4f8331ae2c61bbd1c89cd8fbe7d6c85a53d5ba7363fc5d3a7"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "b5efebb7390e48164f1321cde40ee9142195f7a2a081cba43fa8f93b271b4dcd"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5f64351b39844fb74064633406d0597beb7661370a7e33c2ba2d7f0ccb589c55"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/tools/bash.js",
+      "sha256": "f32e87a42f66276b2eafaaf0848babf52523d37ab0fd448439586376747f03c4"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/utils/shell.js",
+      "sha256": "f1e61708c725a337882bb08abac995bafc7a42883558ea1c46cc1917aff5d778"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "本地源码安装后，Node 22.22.2 切换到 22.22.3 仍可调用 CLI。 (bin/commands/csl-agent-kit:1；bin/launcher.js:5-28；bin/csl-agent-kit.js:107-112): 用户级链接指向源码中的固定命令入口；入口通过 /usr/bin/env node 使用当前 PATH 中的 Node，并调用导出的 run()，未绑定安装时的 Node 版本目录。反例检查：切换 Node 后原全局 npm bin 消失，不影响 ~/.local/bin 中指向源码的链接，前提是该目录仍在 PATH 且源码保留。作者 cli.log 第 3-16 行分别记录两个指定版本下解析到同一入口并读取 resilient-cli；该运行记录属于作者证据，未由本次审查重跑。\n重复安装保持入口可用，不覆盖第三方命令；未知归属失效链接必须保留并报告 conflict。 (bin/launcher.js:15-36；tests/cli-install-output.test.js:47-70): 安装前使用 lstatSync 检查目标，因此失效链接也会被识别为现有对象。只有 readlinkSync 的结果与本包入口完全相等才返回 current；其他链接、普通文件或目录均直接返回 conflict，没有删除操作或路径后缀归属推断。新建后重复调用走 current 分支。测试源码明确包含以 offline/bin/commands/csl-agent-kit 结尾的未知失效链接及普通文件保留断言；本次仅检查测试内容，未运行测试。\nPi 注册时即使没有全局 CLI，仍提供会话入口。 (pi/extensions/csl-context-hooks.ts:259-261、361-375；bin/launcher.js:40-47；node_modules/@earendil-works/pi-coding-agent/dist/core/tools/bash.js:63-66、158-174、259-264；node_modules/@earendil-works/pi-coding-agent/dist/utils/shell.js:147-157): 扩展注册函数立即调用 loadCli，将本包专用 commands 目录置于进程 PATH 首位，并去除该目录的重复项；不依赖 session_start 才建立入口。Pi 默认本地 shell 执行路径继承由 getShellEnv 构造的进程环境。before_agent_start 同时向会话上下文加入使用 process.execPath 和源码 CLI 绝对路径的提示，路径中的单引号经过 shell 引用处理。反例检查：移除全局 csl-agent-kit 后，专用目录中的入口仍可被搜索到；PATH 无法加入包含分隔符的源码目录时，绝对路径提示仍存在。\n安装预览、失败与重试路径保持可解释，且不破坏已有入口。 (bin/csl-agent-kit.js:36-62；bin/launcher.js:12-36；scripts/install.sh:3-8；bin/check-skill-tree.js:5-13): 技能树检查失败或 Pi 安装失败时，不进入 launcher 创建步骤，并返回非零退出码。dry-run 跳过 Pi 安装、目录创建和链接写入。launcher 权限或文件系统错误转为 unavailable 与 warning；冲突返回 conflict 并保留原对象，JSON 输出携带该状态。可恢复错误消除后，再次安装会重新检查目标。并发创建导致 symlinkSync 失败时仅报告 unavailable，不删除竞争方创建的对象。",
+  "authorEvidence": "已读取 .csl-agent-kit/tasks/tasks/resilient-cli/evidence/cli.log 全文：记录用户级链接、入口执行权限、Node 22.22.2 和 22.22.3 下读取任务结果，以及五个文件的哈希。用户另提供受限 PATH 下调用扩展注册函数与 Pi createBashTool 成功读取 resilient-cli 的观察；本次以实际注册代码及本地 Pi shell 依赖交叉检查其机制，没有将该观察算作独立执行结果。日志未包含重复安装和冲突保留的运行输出，对这两项的结论来自代码路径与测试源码检查。",
+  "limits": "本次为一次只读审查，已从头完整读取 review.files 中全部五个文件，并检查相关 Git 差异、状态、包入口、兼容安装脚本及本地 Pi shell 依赖。未执行测试、安装或文件修改；当前工具仅提供读取和 Git 检查能力。审查范围为提供的本地源码 POSIX 安装及所列验收条件，不扩展到 Windows 或临时 npx 安装。快照标识为 snapshot:resilient-cli:c556b6f8d4d8247fd846223c1ed1524c4825e44cb3c567b0ce511e4d575ca6dd；按用户分工，内容哈希及审查前后快照一致性由宿主核对，本次未独立计算哈希。ledger.entries 为空，因此没有需继承或处置的历史 TR-ID；用户提及的 TR-1 约束已作为当前保留失效链接要求检查。未发现有可行触发路径及可观察后果的阻塞缺陷。"
+}

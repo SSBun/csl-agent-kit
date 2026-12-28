@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "pi-task-mode-status-brackets",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为 Pi 模式状态添加方括号",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi Task 模式状态文本（含配置错误）整体使用方括号包裹，不改变模式解析与刷新行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-task-mode-status-brackets.md",
+    "sha256": "9d1377562082d9a1318f0a36f8d9f5c4e7c542b4e699ff058d61d161a1551fba",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 15:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: setStatus单一输出点包裹方括号，正常及错误文本均覆盖；9处断言与4处示例同步，语法/diff检查通过，未运行测试。\n- Review gate: Skipped — R1机械格式变更，四项依据已记录，无独立审查义务。",
+    "verification": "- Passed: 最终语法/diff检查通过，3文件快照无漂移；字符串及错误分支覆盖已核对，未运行测试或实测TUI。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

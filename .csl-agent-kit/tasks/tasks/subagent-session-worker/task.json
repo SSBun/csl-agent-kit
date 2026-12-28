@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-session-worker",
   "title": "P5 第三阶段 Worker 受限会话与草稿隔离",
   "version": 13,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "engine",
-      "description": "接入 Worker 工具"
+      "description": "接入 Worker 工具",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "双版本验证草稿和候选边界"
+      "description": "双版本验证草稿和候选边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:15:58.505Z",
@@ -49,9 +55,8 @@
   "childVersions": {},
   "summary": "内置 Worker 可选 session，默认 Core，仍使用 Explorer 预算。未运行单元套件和真实模型。",
   "review": {
-    "grade": "R2",
     "reason": "Worker 写授权与草稿隔离",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -133,6 +138,12 @@
       "kind": "review",
       "text": "复核权限与候选冻结路径，独立审查无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T09:20:09.855Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

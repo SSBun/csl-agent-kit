@@ -1,0 +1,337 @@
++ xargs shasum -a 256
+8b233ff5e140596ac0407295e67b0195b8c198db367c88d9d8a23ea867a41cd9  pi/lib/current-plan.ts
+161507f239a0093512a6dac0cb3744b95a44c47619317dfa97540cb2a717c052  pi/lib/task-browser.ts
+bac64c17f77a1f367049a2cc2f431dc264706341a3b54807f64d51cc48fa715e  pi/lib/task-copy.ts
+e5ba4a8bc66d84ad77281d4a2918d597c02373ca79a21659824831b9066ef347  pi/lib/task-detail.ts
+3dd0b32e02941c1ddb56f9ac8f0b6a13170a63e7ed46716a933b80fee29de874  pi/lib/task-outcomes.ts
+53cbf83247d3e0b4cdec30ca7b695b47895af86753220bbaa3ca7ee5a0d86840  docs/guide.md
+ebe83ddfc31b3286508b88c573652b565333820e4d63fb9e7fb5b068880cd436  skills/meta/task/references/operations.md
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ for modules in '"$PWD/node_modules"' /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules
++ npm exec --offline --yes --package=typescript@5.9.3 -- tsc --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --baseUrl /Users/caishilin/.pi/agent/install/releases/1.10.0/node_modules --allowImportingTsExtensions pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts
++ echo OK
+OK
++ node --no-warnings --experimental-strip-types --input-type=module
+self / pending / open / closed / limitations / decisions OK
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- '# Delivery demo\n' +
+-   '\n' +
+-   '## Overview\n' +
+-   '\n' +
+-   'sample · completed · execute · v1 · Plan 1\n' +
+-   '\n' +
+-   '## Agent workflow\n' +
+-   '\n' +
+-   '┌─ ○ Start  \n' +
+-   '├─ ✓ Self-check · 1/1 targets with evidence  \n' +
+-   '├─ ✓ Review assessment · R2  \n' +
+-   '├─ ✓ Independent review · passed  \n' +
+-   '├─   ↳ Report 1 · findings  \n' +
+-   '├─   ↳ Report 2 · no blocking findings  \n' +
+-   '├─ ✓ Final verification · passed  \n' +
+-   '└─ ✓ Completed\n' +
+-   '\n' +
+-   'Updated 2026-04-01T00:00:00Z\n' +
+-   '\n' +
+-   '## Summary\n' +
+-   '\n' +
+-   'Readable report\n' +
+-   '\n' +
+-   '## Usage\n' +
+-   '\n' +
+-   'Run demo\n' +
+-   '\n' +
+-   '## Targets\n' +
+-   '\n' +
+-   '- ✓ **ui** Show outcome\n' +
+-   '\n' +
+-   '## Scope\n' +
+-   '\n' +
+-   'demo\n' +
+-   '\n' +
+-   '## Results\n' +
+-   '\n' +
+-   '## Outcome · Completed\n' +
+-   '\n' +
+-   'Readable report\n' +
+-   '\n' +
+-   '## Usage\n' +
+-   '\n' +
+-   'Run demo\n' +
+-   '\n' +
+-   '## Limitations & exceptions\n' +
+-   '\n' +
+-   '- Show outcome — No live preview\n' +
+-   '\n' +
+-   '## Deliverables · 1\n' +
+-   '\n' +
+-   '**Show outcome**\n' +
+-   '\n' +
+-   '- Guide · docs/guide.md\n' +
+-   '\n' +
+-   '## Acceptance · 1/1 targets with evidence\n' +
+-   '\n' +
+-   '**Evidence recorded** · Show outcome\n' +
+-   '\n' +
+-   'Available\n' +
+-   '\n' +
+-   '## Verification\n' +
+-   '\n' +
+-   'Rendered\n' +
+-   '\n' +
+-   '## Artifact references\n' +
+-   '\n' +
+-   '- readme · file · docs/guide.md · ui\n' +
+-   '\n' +
+-   '## Evidence\n' +
+-   '\n' +
+-   '**ui** · Show outcome\n' +
+-   '\n' +
+-   'command · demo --check · exit 0 · worked\n' +
+-   '\n' +
+-   '## Review\n' +
+-   '\n' +
+-   '## Independent review · Passed\n' +
+-   '\n' +
+-   'demo · 2 reports · 0 open · 1 closed\n' +
+-   '\n' +
+-   '## Findings\n' +
+-   '\n' +
+-   '**TR-1 · Closed** · First reported in round 1\n' +
+-   '\n' +
+-   'TR-1 Missing proof\n' +
+-   '\n' +
+-   'TR-1 verified\n' +
+-   '\n' +
+-   '## Latest report · risks\n' +
+-   '\n' +
+-   '- Scope limited\n' +
+-   '\n' +
+-   '## Coverage · latest report\n' +
+-   '\n' +
+-   'checked\n' +
+-   '\n' +
+-   '## Review limitations\n' +
+-   '\n' +
+-   'offline\n' +
+-   '\n' +
+-   '## Assessment\n' +
+-   '\n' +
+-   'R2 · passed · test\n' +
+-   '\n' +
+-   '**TR-1 · Changes**\n' +
+-   '\n' +
+-   '- Round 1 · TR-1 Missing proof\n' +
+-   '- Round 2 · TR-1 verified\n' +
+-   '\n' +
+-   '## Review history\n' +
+-   '\n' +
+-   '**Round 1** · findings\n' +
+-   '\n' +
+-   'demo · abc\n' +
+-   '\n' +
+-   '- TR-1 Missing proof\n' +
+-   '- Scope limited\n' +
+-   '\n' +
+-   'checked\n' +
+-   '\n' +
+-   'offline\n' +
+-   '\n' +
+-   '**Round 2** · no blocking findings\n' +
+-   '\n' +
+-   'demo · xyz\n' +
+-   '\n' +
+-   '- TR-1 verified\n' +
+-   '- Scope limited\n' +
+-   '\n' +
+-   'checked\n' +
+-   '\n' +
+-   'offline\n' +
+-   '\n' +
+-   '## History\n' +
+-   '\n' +
+-   '## Decisions\n' +
+-   '\n' +
+-   '**First**\n' +
+-   '\n' +
+-   '2026 · a · Superseded\n' +
+-   '\n' +
+-   '**Second**\n' +
+-   '\n' +
+-   '2027 · b · Supersedes a\n' +
+-   '\n' +
+-   '**Reason** — faster\n' +
+-   '\n' +
+-   '**Source** — feedback'
+
+    at full (file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:14:468)
+    at Object.custom (file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:14:546)
+    at async browseTasks (file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts:20:2)
+    at async file:///Users/caishilin/Desktop/personal/csl-agent-kit/[eval1]:15:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: '# Delivery demo\n' +
+    '\n' +
+    '## Overview\n' +
+    '\n' +
+    'sample · completed · execute · v1 · Plan 1\n' +
+    '\n' +
+    '## Agent workflow\n' +
+    '\n' +
+    '┌─ ○ Start  \n' +
+    '├─ ✓ Self-check · 1/1 targets with evidence  \n' +
+    '├─ ✓ Review assessment · R2  \n' +
+    '├─ ✓ Independent review · passed  \n' +
+    '├─   ↳ Report 1 · findings  \n' +
+    '├─   ↳ Report 2 · no blocking findings  \n' +
+    '├─ ✓ Final verification · passed  \n' +
+    '└─ ✓ Completed\n' +
+    '\n' +
+    'Updated 2026-04-01T00:00:00Z\n' +
+    '\n' +
+    '## Summary\n' +
+    '\n' +
+    'Readable report\n' +
+    '\n' +
+    '## Usage\n' +
+    '\n' +
+    'Run demo\n' +
+    '\n' +
+    '## Targets\n' +
+    '\n' +
+    '- ✓ **ui** Show outcome\n' +
+    '\n' +
+    '## Scope\n' +
+    '\n' +
+    'demo\n' +
+    '\n' +
+    '## Results\n' +
+    '\n' +
+    '## Outcome · Completed\n' +
+    '\n' +
+    'Readable report\n' +
+    '\n' +
+    '## Usage\n' +
+    '\n' +
+    'Run demo\n' +
+    '\n' +
+    '## Limitations & exceptions\n' +
+    '\n' +
+    '- Show outcome — No live preview\n' +
+    '\n' +
+    '## Deliverables · 1\n' +
+    '\n' +
+    '**Show outcome**\n' +
+    '\n' +
+    '- Guide · docs/guide.md\n' +
+    '\n' +
+    '## Acceptance · 1/1 targets with evidence\n' +
+    '\n' +
+    '**Evidence recorded** · Show outcome\n' +
+    '\n' +
+    'Available\n' +
+    '\n' +
+    '## Verification\n' +
+    '\n' +
+    'Rendered\n' +
+    '\n' +
+    '## Artifact references\n' +
+    '\n' +
+    '- readme · file · docs/guide.md · ui\n' +
+    '\n' +
+    '## Evidence\n' +
+    '\n' +
+    '**ui** · Show outcome\n' +
+    '\n' +
+    'command · demo --check · exit 0 · worked\n' +
+    '\n' +
+    '## Review\n' +
+    '\n' +
+    '## Independent review · Passed\n' +
+    '\n' +
+    'demo · 2 reports · 0 open · 1 closed\n' +
+    '\n' +
+    '## Findings\n' +
+    '\n' +
+    '**TR-1 · Closed** · First reported in round 1\n' +
+    '\n' +
+    'TR-1 Missing proof\n' +
+    '\n' +
+    'TR-1 verified\n' +
+    '\n' +
+    '## Latest report · risks\n' +
+    '\n' +
+    '- Scope limited\n' +
+    '\n' +
+    '## Coverage · latest report\n' +
+    '\n' +
+    'checked\n' +
+    '\n' +
+    '## Review limitations\n' +
+    '\n' +
+    'offline\n' +
+    '\n' +
+    '## Assessment\n' +
+    '\n' +
+    'R2 · passed · test\n' +
+    '\n' +
+    '**TR-1 · Changes**\n' +
+    '\n' +
+    '- Round 1 · TR-1 Missing proof\n' +
+    '- Round 2 · TR-1 verified\n' +
+    '\n' +
+    '## Review history\n' +
+    '\n' +
+    '**Round 1** · findings\n' +
+    '\n' +
+    'demo · abc\n' +
+    '\n' +
+    '- TR-1 Missing proof\n' +
+    '- Scope limited\n' +
+    '\n' +
+    'checked\n' +
+    '\n' +
+    'offline\n' +
+    '\n' +
+    '**Round 2** · no blocking findings\n' +
+    '\n' +
+    'demo · xyz\n' +
+    '\n' +
+    '- TR-1 verified\n' +
+    '- Scope limited\n' +
+    '\n' +
+    'checked\n' +
+    '\n' +
+    'offline\n' +
+    '\n' +
+    '## History\n' +
+    '\n' +
+    '## Decisions\n' +
+    '\n' +
+    '**First**\n' +
+    '\n' +
+    '2026 · a · Superseded\n' +
+    '\n' +
+    '**Second**\n' +
+    '\n' +
+    '2027 · b · Supersedes a\n' +
+    '\n' +
+    '**Reason** — faster\n' +
+    '\n' +
+    '**Source** — feedback',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

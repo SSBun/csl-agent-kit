@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-pi-subagents-pi-tui-resolution",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Pi 子 Agent 启动时 pi-tui 依赖解析失败",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 子 Agent 不再因无法解析 @earendil-works/pi-tui 而启动失败，并能通过原生 subagent 协议返回结果。"
+    },
+    {
+      "id": "t2",
+      "description": "修复仅影响此启动故障所需的本机依赖或配置，不修改无关项目代码或既有用户规则。"
+    }
+  ],
+  "scope": "- 诊断并修复本机 pi-subagents 原生后台 runner 的依赖解析错误；不通过切换前台、外部 CLI 或禁用扩展绕过故障。\n- 不运行单元测试或项目测试套件；使用只读模块加载探针与原生子 Agent 调用。\n- 不改用户 AGENTS、CSL Contract 或其他会话工作区改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-pi-subagents-pi-tui-resolution.md",
+    "sha256": "74e390489cfd09814278a3bbaeffb1e21f7a043b441daf01518e23a1bf83b6d4",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-09-11 16:02)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 复现报错并区分依赖缺失、宿主 peer 映射缺失、缓存或启动环境问题。\n2. 确定最小修复位置；优先复用已有宿主依赖映射，不引入重复 Pi 安装或修改第三方源码。\n3. 通过原生 subagent 后台调用验证实际启动与返回；若有配置/依赖文件变更，先记录主 Agent 自检，再做 fresh 只读 task-review。\n4. 核对变更边界与当前证据，完成任务并报告仍未验证的部分。",
+    "result": "- T2: npm实际只更新pi-subagents到0.67.0；managed root package.json除该声明外逐对象一致，package-lock仅根与该包条目变化；未安装重复Pi依赖；用户和仓库AGENTS前后SHA256一致。详见Preliminary Verification及checks.json；测试未运行。",
+    "verification": "",
+    "block": "- Reason: 修复版文件已安装并通过模块加载检查，但当前会话仍持有旧版插件的启动逻辑；需重新加载扩展后才能有效验证原生后台子 Agent 并进行 mandatory task-review。不能将模块探针当作端到端成功，也不再用旧版启动器启动新版 runner。\n- Unblock when: 用户在 Pi 执行 `/reload` 或重启并恢复会话，使 pi-subagents 0.67.0 加载。随后 resume 本任务并核对安装快照，执行一次原生后台探针；成功后记录 T1，执行 fresh 只读 task-review，再完成最终验证。基础设施恢复后，原 `deduplicate-user-agents-contract` 任务仍需补做其独立审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

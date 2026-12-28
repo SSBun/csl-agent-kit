@@ -1,0 +1,110 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-predicate-benchmark",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "8b48657e416310c199c3facbbe8821f907784ec0bdb50ee29d335632bd8227b4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "29335855611be2451c964cec80dfe0c30721db0dd10a030979a329e8539643fb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-audit.js",
+      "sha256": "43fc220149ffc62acde8a6146d33552b91c82c0a6b386ec9f7ba66b749e2c779",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-audit.json",
+      "sha256": "eb90c0e30b2ec63db31daab0a0b1ec59733164e787565bcfbbe796f04ba60175",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-design.json",
+      "sha256": "ab1cd8650939febf6e0aad49e9131eb189064f756481d705e66bf99410bfc2ac",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-dev.jsonl",
+      "sha256": "38da7a8a3b2e47bcef69ad3dbd6f021bf1d249a4c0e6f2e1fcfe00ea2805e7c7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-final.jsonl",
+      "sha256": "7b4d8595e3cbb9bcfcb911f9b65fdb253c6c6d556e4a029cb8a88413d2f38726",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-lock.json",
+      "sha256": "5743436b9e9b0fc5a5c2a14e7e8fdef3f30e624524ebc976fd80bb70e75504d5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-regression.jsonl",
+      "sha256": "0627301c333bffad8d0d99e0ebf888b302a298ed8d48d5617f024f79d852cce9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-role.js",
+      "sha256": "209e2341dec92426140ce5bb42d8977ee8c34a0abe2307d33642413d6a88ba7a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-role.json",
+      "sha256": "5efc311794bfac22946868e32083e41245af1f0564ee1226092652418dd56f8a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates-score.json",
+      "sha256": "3824a86c90badd8c0995106a1fd51ef0e91bdb2ee9edc1024881f0e8734f953e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/predicates.js",
+      "sha256": "aa2b7e75330a728a72c5c0b454e6056fdf87d7ab6f4fc930839f57210fe64dbb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

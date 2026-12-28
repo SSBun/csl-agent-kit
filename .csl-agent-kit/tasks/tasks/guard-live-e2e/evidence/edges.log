@@ -1,0 +1,98 @@
+TAP version 13
+# (node:6686) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-runtime.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: C03 child block preserves parent and independent branch
+ok 1 - C03 child block preserves parent and independent branch
+  ---
+  duration_ms: 2437.062625
+  type: 'test'
+  ...
+# Subtest: C03 child pause preserves parent and independent branch
+ok 2 - C03 child pause preserves parent and independent branch
+  ---
+  duration_ms: 1935.407667
+  type: 'test'
+  ...
+# Subtest: C03 child cancel preserves parent and independent branch
+ok 3 - C03 child cancel preserves parent and independent branch
+  ---
+  duration_ms: 1291.91
+  type: 'test'
+  ...
+# Subtest: R01 recover registration after create
+ok 4 - R01 recover registration after create
+  ---
+  duration_ms: 467.959542
+  type: 'test'
+  ...
+# Subtest: R01 recover registration after start
+ok 5 - R01 recover registration after start
+  ---
+  duration_ms: 514.062958
+  type: 'test'
+  ...
+# Subtest: E06 S02 late settlement cannot override a stop or a new mission
+ok 6 - E06 S02 late settlement cannot override a stop or a new mission
+  ---
+  duration_ms: 468.250458
+  type: 'test'
+  ...
+# Subtest: reject old storage without modifying the marker or accepting a partial root
+ok 7 - reject old storage without modifying the marker or accepting a partial root
+  ---
+  duration_ms: 36.399625
+  type: 'test'
+  ...
+# Subtest: reject incomplete plans on create and revise without publishing records
+ok 8 - reject incomplete plans on create and revise without publishing records
+  ---
+  duration_ms: 726.940375
+  type: 'test'
+  ...
+# Subtest: reserved child cannot run until the parent graph is registered and active
+ok 9 - reserved child cannot run until the parent graph is registered and active
+  ---
+  duration_ms: 699.477791
+  type: 'test'
+  ...
+# Subtest: completion requires current none evidence
+ok 10 - completion requires current none evidence
+  ---
+  duration_ms: 795.754667
+  type: 'test'
+  ...
+# Subtest: completion requires current count evidence
+ok 11 - completion requires current count evidence
+  ---
+  duration_ms: 817.441334
+  type: 'test'
+  ...
+# Subtest: completion requires current milestone evidence
+ok 12 - completion requires current milestone evidence
+  ---
+  duration_ms: 794.571541
+  type: 'test'
+  ...
+# Subtest: completion requires current open evidence
+ok 13 - completion requires current open evidence
+  ---
+  duration_ms: 500.934625
+  type: 'test'
+  ...
+# Subtest: restart fences a previously complete attempt and stale writers
+ok 14 - restart fences a previously complete attempt and stale writers
+  ---
+  duration_ms: 939.730417
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7527.832792

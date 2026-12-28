@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "panel-number-separator",
+  "title": "任务与提案编号改用冒号连接",
+  "version": 8,
+  "updatedAt": "2026-12-19T12:13:24.092Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T12:12:46.742Z",
+  "scope": "任务前缀",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "prefix",
+      "description": "T7:P5 双颜色，无提案不加冒号"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-19T12:12:55.282Z",
+  "results": {
+    "prefix": "直接调用前缀得到 T7:P5 和 T7，模拟主题保留 accent 与 warning，diff 检查通过。"
+  },
+  "deliverables": [
+    {
+      "id": "overlay",
+      "targetIds": [
+        "prefix"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "编号间使用冒号。",
+  "review": {
+    "grade": "R1",
+    "reason": "格式确定，仅共享前缀的一字符变化，纯显示可逆，风险低。直接调用前缀得到 T7:P5 和 T7，模拟主题保留 accent 与 warning，diff 检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "aa65dc814e25bddfa852ab49259de1eae00c7baf8bf183824fd47d06d4247b14",
+        "git": "cda08186e78b9d66f561e941c02890065fd5ef9e5cef880da8106d6fc76e9d2f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2d1a1b20caf17afb7c332be46a745a4ab0a2ff78ba908dff6052cf15cd9c30a3",
+    "snapshot": "snapshot:panel-number-separator:2d1a1b20caf17afb7c332be46a745a4ab0a2ff78ba908dff6052cf15cd9c30a3"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "直接调用前缀得到 T7:P5 和 T7，模拟主题保留 accent 与 warning，diff 检查通过。",
+    "at": "2026-12-19T12:13:23.900Z"
+  },
+  "completedAt": "2026-12-19T12:13:24.092Z"
+}

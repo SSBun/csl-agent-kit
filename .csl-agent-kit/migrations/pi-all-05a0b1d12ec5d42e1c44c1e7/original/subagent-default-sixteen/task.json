@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-default-sixteen",
+  "title": "更新子代理默认并发与范围",
+  "version": 11,
+  "updatedAt": "2026-12-19T06:09:50.175Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T06:08:25.649Z",
+  "scope": "默认 16，并发 1–64，兼容记录容量与文档",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "limit",
+      "description": "默认并发 16，支持 1–64 并拒绝越界值"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "调整配置、文档及回归用例"
+    },
+    {
+      "id": "verify",
+      "description": "核验边界及调度"
+    }
+  ],
+  "startedAt": "2026-12-19T06:08:32.584Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:08:54.214Z",
+      "result": "已更新默认、边界和队列用例。",
+      "finishedAt": "2026-12-19T06:09:34.439Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:09:34.721Z",
+      "result": "新运行时指标 16/32，配置 1–64 全部接受，6 个非法输入拒绝。",
+      "finishedAt": "2026-12-19T06:09:49.289Z"
+    }
+  },
+  "results": {
+    "limit": "新 SessionRuns 报告 concurrency 16，maxRecords 32。逐值核验 1–64 和 6 个非法输入，Node 类型检查与 diff --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "默认 16，并发范围 1–64。默认记录容量随高并发增加，保留已有显式配置。未运行单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅调整明确的两个配置常量及其默认记录容量，现有调度和存储边界不变，可通过显式设置恢复。全范围配置、运行时默认指标和类型已核验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "5651b0dcdad37cd12fbb36babdd948244cd70e1477d180a7c0e908a282c8f6ce",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "b3c5d68434fcc00c37324c7a7a4214b7e207993a1d6719fd2cf289c944559266",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "d698f54767c496eb14fd6a6d5e5557a5806789aff420197517ab1a76893e5cf1",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b28b56b400c11333b96e9c3a4f670f5e424783d09c5f57a1859ed41df32d3c49",
+    "snapshot": "snapshot:subagent-default-sixteen:b28b56b400c11333b96e9c3a4f670f5e424783d09c5f57a1859ed41df32d3c49"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "确认新运行时报告 16/32，64 可单独配置，文档和压力用例同步更新。",
+    "at": "2026-12-19T06:09:49.888Z"
+  },
+  "completedAt": "2026-12-19T06:09:50.175Z"
+}

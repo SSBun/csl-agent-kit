@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "settings-memory-tab",
   "title": "为 csl-settings 增加 Memory 标签页",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入面板与现有状态及控制接口"
+      "description": "接入面板与现有状态及控制接口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "隔离验证导航和设置行为"
+      "description": "隔离验证导航和设置行为",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T09:17:36.479Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "新增 Memory 设置页，管理项目自动学习与用户模型，异步显示服务状态。仅临时项目验证，未启用真实项目。",
   "review": {
-    "grade": "R2",
     "reason": "开关影响后续对话处理，模型设置跨项目。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/settings-overlay.ts",
@@ -200,6 +205,12 @@
       "kind": "review",
       "text": "核对开关项目校验、队列 epoch、全局模型与被动探测调用链，独立复核无阻塞。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:25:13.340Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

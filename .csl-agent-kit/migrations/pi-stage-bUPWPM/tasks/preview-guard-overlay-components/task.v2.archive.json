@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "preview-guard-overlay-components",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "用单页 HTML 展示 Guard 聊天浮窗组件与对比设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "单个离线 HTML 覆盖当前 Pi Guard 浮窗的主要组件、消息类型、输入与命令补全，以及可复现的连接与生命周期状态。"
+    },
+    {
+      "id": "t2",
+      "description": "示例对话清楚区分用户消息、Guard 回复、工具事件、系统反馈和警告，辅助区分不依赖颜色。"
+    },
+    {
+      "id": "t3",
+      "description": "浏览器可直接打开完整预览，验证宽窄屏与示例交互。交付限于设计稿。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/preview-guard-overlay-components.md",
+    "sha256": "6257f50f8c6c32d9c690d1b07cb205bf2f6e1172bc8373f5c30d0790a93349d8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 17:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 日常对话、命令补全、初始配置、中断与回执四种场景及十三组状态与权限示例均可在单个离线 HTML 中浏览。\n- T2: 实测用户与 Guard 的对齐、标签、边线和背景不同，工具为可展开细节，系统和警告有独立显示。主要标签的文字和背景对比度均高于 8:1。\n- T3: 本地 Chromium 观察宽屏和 375 像素无横向溢出，核对补全只填草稿、提示不会混入输入、第二次 Enter 显示本地消息、中断保留草稿以及关闭重开。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 工作区 HTML 内容已绑定快照，检查无远程资源、两种宽度布局和主要交互。未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

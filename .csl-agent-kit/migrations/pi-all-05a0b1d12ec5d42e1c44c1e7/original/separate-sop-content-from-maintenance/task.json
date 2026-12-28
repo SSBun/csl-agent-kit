@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "separate-sop-content-from-maintenance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "明确SOP领域正文与维护要求边界",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "agent-sops入口与维护指南明确领域正文和验收不包含通用SOP维护检查，并保留主题相关例外。"
+    }
+  ],
+  "scope": "仅修改 agent-sops 入口与维护指南的正文边界要求，不修改扫描器、其他 SOP 或备份配置。用户已确认上一轮提出的规范修正，本轮明确要求打开并更新技能文件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/separate-sop-content-from-maintenance.md",
+    "sha256": "e82f3cddfffcceb25cb7d3ca4c32e97d8fa527cc0e606a0a34943eda0a6e3a55",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 12:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 已在入口声明领域正文边界及主题相关例外。\n2. 已在维护指南区分领域验收与维护检查，调整创建步骤及维护检查标题。\n3. 已完成技能包质量与差异空白检查。",
+    "result": "- T1: SKILL.md及维护指南已明确领域正文、领域验收、维护检查边界和主题相关例外；skill-quality为1通过0警告0失败，限定差异空白检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 两文件已固定受管快照，质量检查零警告且无已知矛盾；未验证新会话生成行为。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

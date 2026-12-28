@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-visible-local-work",
   "title": "按功能提交仓库全部本地改动",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "inventory",
-      "description": "逐文件检查敏感信息和提交分组"
+      "description": "逐文件检查敏感信息和提交分组",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit",
-      "description": "按组提交和核对 Git 树"
+      "description": "按组提交和核对 Git 树",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T11:03:38.402Z",
@@ -60,5 +66,13 @@
     "evidence": "七组提交树和父提交均核对，原始路径差集为空，git diff 与 git diff --cached 均为空。",
     "at": "2026-12-22T11:07:15.184Z"
   },
-  "completedAt": "2026-12-22T11:07:15.340Z"
+  "completedAt": "2026-12-22T11:07:15.340Z",
+  "notes": [
+    {
+      "at": "2026-12-22T11:07:15.184Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

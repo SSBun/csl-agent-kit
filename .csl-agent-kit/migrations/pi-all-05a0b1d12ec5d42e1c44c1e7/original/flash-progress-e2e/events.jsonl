@@ -1,0 +1,13 @@
+{"id":"flash-progress-e2e","version":1,"type":"task.created","at":"2026-12-27T09:44:29.630Z","change":{"status":"pending","planRevision":1}}
+{"id":"flash-progress-e2e","version":2,"type":"task.start","at":"2026-12-27T09:44:29.708Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-progress-e2e","version":3,"type":"task.node","at":"2026-12-27T09:44:29.840Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"flash-progress-e2e","version":4,"type":"task.checkpoint","at":"2026-12-27T09:46:33.352Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","generation":3,"checkpointId":"both","checkpointHash":"97e33da0f76bf97663a6e8696e8753dfe481511f839c1fb8fce6f21ba93568ad","completed":2,"total":2}}
+{"id":"flash-progress-e2e","version":5,"type":"task.node","at":"2026-12-27T09:46:47.117Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"flash-progress-e2e","version":6,"type":"task.node","at":"2026-12-27T09:46:47.328Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"flash-progress-e2e","version":7,"type":"task.node","at":"2026-12-27T09:46:47.537Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"flash-progress-e2e","version":8,"type":"task.describe","at":"2026-12-27T09:46:47.742Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-progress-e2e","version":9,"type":"task.result","at":"2026-12-27T09:46:47.944Z","change":{"status":"in_progress","planRevision":1,"targetId":"compare"}}
+{"id":"flash-progress-e2e","version":10,"type":"task.note","at":"2026-12-27T09:46:48.162Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-progress-e2e","version":11,"type":"task.assess","at":"2026-12-27T09:46:48.363Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-progress-e2e","version":12,"type":"task.verify","at":"2026-12-27T09:46:48.869Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"flash-progress-e2e","version":13,"type":"task.complete","at":"2026-12-27T09:46:49.355Z","change":{"status":"completed","planRevision":1}}

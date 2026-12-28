@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "delegation-cost-evals",
   "title": "评测资源敏感的子代理委派决策",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "policy",
-      "description": "建立决策样例和计分口径"
+      "description": "建立决策样例和计分口径",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "trace",
-      "description": "对接真实轨迹并修正生命周期判断"
+      "description": "对接真实轨迹并修正生命周期判断",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "运行测试和核查输出"
+      "description": "运行测试和核查输出",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T08:25:21.230Z",
@@ -141,9 +150,8 @@
   ],
   "summary": "默认直接执行并区分工具并行，评测新增委派不足和多余派发指标。首轮并发 Hooks 时间预算耗尽，分组通过；旧路由断言已更新。保留预存预算警告。",
   "review": {
-    "grade": "R2",
     "reason": "核对行为指导、计分和轨迹有效性",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/scripts/evals.js",
@@ -228,6 +236,12 @@
       "kind": "review",
       "text": "复核决策计分、成本配对、取消及重试条件；独立审查无阻塞。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T08:33:11.817Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,0 +1,18 @@
+{
+  "mode": "baseline",
+  "externalModelCalls": false,
+  "detachedGuardProcesses": false,
+  "sdkVersion": "1.8.0",
+  "manualToolAdvertised": false,
+  "responsibilitiesPersisted": false,
+  "pausedStatePreserved": true,
+  "clientAcknowledgedInput": false,
+  "clientDisplayedSavedResponsibilities": false,
+  "providerRequests": 1,
+  "temporaryRoot": "/tmp/gchat-wKQdP5",
+  "limitations": [
+    "本机确定性模型验证协议和状态流，不代表验证任意模型对自然语言的理解",
+    "未运行单元测试或项目测试套件",
+    "未连接真实 Guard 或业务目标"
+  ]
+}

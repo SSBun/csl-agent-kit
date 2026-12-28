@@ -105,13 +105,13 @@ test("legacy autonomous storage resolves to SOLO without modifying user files", 
 
 test("SOLO contracts bypass grading and SOP-only pauses while keeping real boundaries", () => {
   const protocol = fs.readFileSync("skills/meta/task-core-lib/shared/protocols/task-target-alignment.md", "utf8");
-  const entry = fs.readFileSync("skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md", "utf8");
+  const entry = fs.readFileSync("skills/meta/task/references/operations.md", "utf8");
   const sops = fs.readFileSync("skills/meta/agent-sops/SKILL.md", "utf8");
   assert.match(protocol, /Resolve mode before L0-L4/);
   assert.match(protocol, /The current runtime preference is authoritative: session > project > global > default `confirm`/);
   assert.match(protocol, /continue in the same turn with `continue_solo`; no L-level or confirmation footer/);
   assert.match(protocol, /Querying\/changing mode alone never resumes an old batch|mode changes alone neither execute work nor resume a batch/);
-  assert.match(entry, /Querying\/changing mode alone never resumes an old batch/);
+  assert.match(entry, /Do not register a draft or start work while waiting/);
   assert.match(protocol, /duplicate prevention/);
   assert.match(protocol, /Announce action, object, and consequence, then continue within actual authorization/);
   assert.match(protocol, /A generic SOP request to ask is not a user pause/);

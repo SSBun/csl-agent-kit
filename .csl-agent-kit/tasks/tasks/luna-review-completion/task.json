@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "luna-review-completion",
   "title": "Luna 与 Sol 审查对任务完成率的配对实验",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "run",
-      "description": "采集配对修复结果"
+      "description": "采集配对修复结果",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "对照业务行为评分并汇总"
+      "description": "对照业务行为评分并汇总",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:12:05.624Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "Luna 配对增一题、Sol 减两题，均为格式差异。仅限合成单轮，未运行项目单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "交付仅为实验报告与观测表，无产品或个人配置改动，局限明确。独立目录保存，可直接核对80条配对结果与CAB五组成绩，所有失败已分类。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/cab-scores.json",
@@ -106,5 +111,13 @@
     "evidence": "复核 80 条记录、74 次通过、6 次解析失败和 CAB 并发观察。SDK 费用按原始记录求和。",
     "at": "2026-12-16T06:21:01.724Z"
   },
-  "completedAt": "2026-12-16T06:21:01.894Z"
+  "completedAt": "2026-12-16T06:21:01.894Z",
+  "notes": [
+    {
+      "at": "2026-12-16T06:21:01.724Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-retrieval-quality",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "优化记忆检索质量与上下文效率",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "先冻结扩展基线与独立留出集，优化改写、跨语言、跨模块检索和去重时效及预算效率，验证隔离与回归，追加第 7 轮报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-retrieval-quality.md",
+    "sha256": "962427cfb26b6d0f49cf1efc05f0484265d82ed3df7d82ab47fe274203ebaf1f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "冻结扩展样本、评分和原实现。按回归集改进术语匹配、上下文排序、重复和时效判断及摘要预算。冻结后查看留出输出，复算旧版记录，追加专题报告。",
+    "result": "- T1: 原组、扩展回归、留出召回率分别为 93.33%、92.86%、61.54%。三组无泄漏。旧项及延迟限制、向量方案见第 7 轮报告。\n- Review gate: Skipped — [no-subagent] 当前 Pi 仅有审查配置，无独立审查或子代理调度工具，MCP 搜索无结果。仅自动 R2，无显式审查义务。",
+    "verification": "- Passed: 快照与前后实现摘要、逐组复算、双适配器、技能和专题链接通过。自评保持，未跑全仓单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

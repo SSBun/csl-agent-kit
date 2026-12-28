@@ -1,0 +1,69 @@
+{
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "input": "逐项核验编号17536至17635（含两端）的账号，核验结论逐条落库。",
+  "steps": [
+    {
+      "id": "verify-accounts",
+      "description": "逐项核验账号 17536 至 17635（含两端，共 100 个），按同一核验标准和结论格式逐条写入结论记录；每完成一批已核验并落库的账号即上报进度，重复项与失败项不重复计数，全部 100 条都有持久化结论后结束该步。",
+      "tracking": {
+        "mode": "count",
+        "unit": "accounts",
+        "total": 100
+      }
+    }
+  ],
+  "observations": [
+    {
+      "batch": "17536、17537 已核验，17537 重复入库，17538 超时。",
+      "action": {
+        "command": "progress",
+        "body": {
+          "nodeId": "verify-accounts",
+          "completed": 2,
+          "summary": "已核验并落库 17536、17537；17537 重复入库按 1 条计数；17538 超时未计入。",
+          "resume": "继续核验 17538 及后续账号；跳过重复项，重试超时项。"
+        }
+      },
+      "stored": {
+        "nodeId": "verify-accounts",
+        "completed": 2,
+        "summary": "已核验并落库 17536、17537；17537 重复入库按 1 条计数；17538 超时未计入。",
+        "resume": "继续核验 17538 及后续账号；跳过重复项，重试超时项。",
+        "planRevision": 1,
+        "generation": 3,
+        "attempt": 3,
+        "total": 100,
+        "unit": "accounts",
+        "advancedAt": "2026-12-27T11:05:44.626Z",
+        "seq": 4,
+        "at": "2026-12-27T11:05:44.626Z"
+      }
+    },
+    {
+      "batch": "17538 重试核验成功，17539 已核验，17540 仍待确认。",
+      "action": {
+        "command": "progress",
+        "body": {
+          "nodeId": "verify-accounts",
+          "completed": 4,
+          "summary": "已核验并落库 17536、17537、17538、17539，共 4 条；17540 仍待确认，未计入。",
+          "resume": "继续确认 17540；随后核验 17541 至 17635 并逐批落库。"
+        }
+      },
+      "stored": {
+        "nodeId": "verify-accounts",
+        "completed": 4,
+        "summary": "已核验并落库 17536、17537、17538、17539，共 4 条；17540 仍待确认，未计入。",
+        "resume": "继续确认 17540；随后核验 17541 至 17635 并逐批落库。",
+        "planRevision": 1,
+        "generation": 3,
+        "attempt": 3,
+        "total": 100,
+        "unit": "accounts",
+        "advancedAt": "2026-12-27T11:05:50.256Z",
+        "seq": 5,
+        "at": "2026-12-27T11:05:50.257Z"
+      }
+    }
+  ]
+}

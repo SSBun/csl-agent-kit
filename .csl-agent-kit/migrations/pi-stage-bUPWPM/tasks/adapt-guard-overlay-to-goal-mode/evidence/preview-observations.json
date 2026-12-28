@@ -1,0 +1,20 @@
+{
+  "sdk": "1.9.0",
+  "checks": [
+    "Preview opens on the Goal and its current activity",
+    "Preview header prioritizes the Goal",
+    "Preview renders setup accurately",
+    "Preview renders retry accurately",
+    "Preview renders waiting accurately",
+    "Preview renders paused accurately",
+    "Preview renders complete accurately",
+    "Preview renders stopped accurately",
+    "Preview sample states fit narrow and wide viewports",
+    "Activity tab remains available",
+    "Criteria and technical details stay available in Configuration",
+    "Preview actions create no live Guard"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "passed"
+}

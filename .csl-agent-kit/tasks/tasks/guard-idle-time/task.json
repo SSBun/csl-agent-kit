@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-idle-time",
   "title": "Guard 空闲状态与本地化执行时间",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "更新状态行和时间格式"
+      "description": "更新状态行和时间格式",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对语言、日期和空闲状态"
+      "description": "核对语言、日期和空闲状态",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T05:44:44.501Z",
@@ -76,5 +82,13 @@
     "evidence": "宿主 tsc、git diff --check、Pi 1.10 panel 场景和状态行模拟通过。未运行项目测试套件或人工终端检查。",
     "at": "2026-12-25T05:46:38.289Z"
   },
-  "completedAt": "2026-12-25T05:46:38.441Z"
+  "completedAt": "2026-12-25T05:46:38.441Z",
+  "notes": [
+    {
+      "at": "2026-12-25T05:46:38.289Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "tips-agents-metadata-removal",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Tips Agents Metadata Removal",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove optional `skills/tips/agents/` metadata."
+    },
+    {
+      "id": "s2",
+      "description": "Verify the `tips` skill still validates and scripts remain present."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/tips-agents-metadata-removal.md",
+    "sha256": "091d1d231152caf5966778a0862311c0c1704a070118c820d6b273d22fad0ec2",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove optional `skills/tips/agents/` metadata.\n- [x] Verify the `tips` skill still validates and scripts remain present.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

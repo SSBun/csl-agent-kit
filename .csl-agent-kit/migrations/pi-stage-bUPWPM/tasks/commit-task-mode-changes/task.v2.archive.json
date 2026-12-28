@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "commit-task-mode-changes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按功能分组提交全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "检查全部本地改动，按独立功能或关注点分组，每组形成清晰的 conventional-style 本地 Git 提交，不将无关改动混在一次提交中。"
+    },
+    {
+      "id": "t2",
+      "description": "保留所有工作成果，不推送远端；报告各提交标识、实际范围及任何未提交内容的原因。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-task-mode-changes.md",
+    "sha256": "37c2d2fdd7228f56f18ebea0731f057e2ddf1d8b22ff21264e16322f8217ceae",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 16:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 用既有 task-owned patches 拆分审查报告、任务元数据、摘要、Topic 与共享资料，核对暂存内容与最终源码一致。\n2. 分别提交 iTermate Hooks、Pi审查设置、SOLO、重载修复和状态栏。\n3. 分别归档图示更新及任务历史记录，最终核对全部初始工作成果字节未丢失、提交范围清晰且工作区干净。\n4. 记录各提交ID、检查和限制，完成本次提交任务。",
+    "result": "- T1: 初始本地工作已按10个功能/修复、2个图示与1个历史归档关注点形成13个独立Conventional提交；commits.json记录各范围，本任务生命周期另做收尾提交。\n- T2: 144个初始文件在当前工作区与HEAD均匹配原始SHA-256；无产品内容丢失或额外改动，无push。仅本次生命周期记录待最终提交。\n- Review gate: Skipped — R0仅保存现有成果与本任务记录，无显式独立审查要求；不把提交视为对已有功能完整性的重新批准。",
+    "verification": "- Passed: 13个新提交均存在且关注点独立；原始144文件与HEAD及工作区逐字节一致，产品改动全部提交，剩余仅本任务生命周期。未push/未运行测试；下一步仅提交完成记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -7,6 +7,7 @@ import { applyCandidate, type Journal } from "./subagent-apply.ts";
 import { ChangeBook, type Ref, type Candidate } from "./subagent-changes.ts";
 import type { Worker, Changes } from "./subagent-worker.ts";
 import { ParentChannel, type ParentReply } from "./subagent-parent.ts";
+import { ReviewActivity } from "./review-activity.ts";
 import { contextTransform, type Summary } from "./subagent-compaction.ts";
 import type { Usage } from "@earendil-works/pi-ai";
 import type { sessionStore } from "./subagent-store.ts";
@@ -18,7 +19,7 @@ import { createRestrictedSession } from "./subagent-session.ts";
 import { limits, maxSubagentRecords, subagentCapacity } from "./csl-settings.ts";
 import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 
-type Stop = "cancelled" | "timed_out";
+type Stop = "cancelled" | "timed_out" | "interrupted";
 type Status = "interrupted" | "queued" | "preparing" | "running" | "cancelling" | Stop | "completed" | "failed" | "limit_reached";
 type Thinking = ReturnType<ExtensionAPI["getThinkingLevel"]>;
 interface Conversation {
@@ -69,6 +70,7 @@ class Run {
 	startedAt?: number;
 	finishedAt?: number;
 	tool?: string;
+	reviewActivity?: ReviewActivity;
 	toolCalls = 0;
 	truncation?: { reason: string; retained: number; omitted: number | null };
 	start?: () => Promise<void>;
@@ -79,6 +81,8 @@ class Run {
 	output?: string;
 	error?: string;
 	validation?: Validation;
+	// A stopped execution retains results for explicit collection, never for automatic delivery.
+	muted = false;
 	panelTaskId?: string;
 	panelTitle?: string;
 	turnLimit?: number;
@@ -127,7 +131,10 @@ class Run {
 	finish(status: Status, error?: string, output?: string) {
 		if (!this.active) return;
 		if (this.worker) {
-			if (status === "completed" && !this.controller.signal.aborted) this.changes = this.worker.diff();
+			if (this.controller.signal.reason === "interrupted") {
+				try { this.changes = this.worker.diff(); }
+				catch { error = "Interrupted draft unavailable. Inspect the workspace before redispatch."; }
+			} else if (status === "completed" && !this.controller.signal.aborted) this.changes = this.worker.diff();
 			this.worker.discard();
 			this.worker = undefined;
 		}
@@ -174,7 +181,12 @@ class Run {
 		signal.addEventListener("abort", abort, { once: true });
 		const unsubscribe = agent.subscribe(event => {
 			this.lastActivityAt = Date.now();
+			const activity = this.reviewActivity;
+			if (activity && event.type === "message_start" && event.message.role === "assistant") activity.startMessage();
+			if (activity && event.type === "message_update" && event.assistantMessageEvent.type === "text_delta"
+				&& activity.append(event.assistantMessageEvent.delta)) this.changed(this);
 			if (event.type === "tool_execution_start" || event.type === "tool_execution_end") {
+				activity?.tool(event.toolCallId, event.type === "tool_execution_start" ? event.toolName : undefined);
 				if (event.type === "tool_execution_start") this.toolCalls++;
 				this.tool = event.type === "tool_execution_start" ? event.toolName : undefined;
 				this.changed(this);
@@ -478,7 +490,7 @@ export class SessionRuns {
 
 	private deliveryTimer?: ReturnType<typeof setTimeout>;
 	private receipts = new Map<string, ReturnType<typeof setTimeout>>();
-	private host?: { resources?(): import("./subagent-delegation.ts").AgentResources | undefined; settings?(): ReturnType<ExtensionAPI["getSettings"]>["compaction"]; idle(): boolean; send(batch: string, results: unknown[]): void; warn?(): void };
+	private host?: { started?(run: RunSummary): void; resources?(): import("./subagent-delegation.ts").AgentResources | undefined; settings?(): ReturnType<ExtensionAPI["getSettings"]>["compaction"]; idle(): boolean; send(batch: string, results: unknown[]): void; warn?(): void };
 
 	private readonly capacity: ReturnType<typeof subagentCapacity>;
 	private readonly since = Date.now();
@@ -554,7 +566,7 @@ export class SessionRuns {
 	private requestListeners = new Set<() => void>();
 
 	private messages() {
-		return [...this.runs.values()].filter(run => run.active && run.channel?.ready && !run.waiters);
+		return [...this.runs.values()].filter(run => !run.muted && run.active && run.channel?.ready && !run.waiters);
 	}
 
 	private communication(run: Run) {
@@ -634,7 +646,7 @@ export class SessionRuns {
 	}
 
 	private ready() {
-		return [...this.runs.values()].filter(run => !run.active && !run.waiters && run.delivery === "pending");
+		return [...this.runs.values()].filter(run => !run.muted && !run.active && !run.waiters && run.delivery === "pending");
 	}
 
 	receipt(batch: string, accepted = true, uncertain = false) {
@@ -661,7 +673,7 @@ export class SessionRuns {
 		let slots = this.capacity.concurrency - [...this.runs.values()].filter(run => run.active && run.status !== "queued").length;
 		for (const run of this.runs.values()) {
 			if (slots <= 0) break;
-			if (run.status !== "queued" || !run.start) continue;
+			if (run.muted || run.status !== "queued" || !run.start) continue;
 			if (run.agentId && this.pending(run.agentId)[0] !== run) continue;
 			slots--;
 			// begin reserves the slot synchronously, before any asynchronous preparation.
@@ -744,6 +756,7 @@ export class SessionRuns {
 		const target = grants?.edit?.[0] ?? grants?.create?.[0] ?? files[0];
 		run.panelTitle = request.panelTitle?.trim() || plan.title || target?.split(/[\\/]/).pop();
 		this.runs.set(run.runId, run);
+		this.host?.started?.(run.summary());
 		const ownerId = ctx.sessionManager?.getSessionId();
 		if (grants) run.intents = new Set([...(grants.edit ?? []), ...(grants.create ?? [])]);
 		const conversation: Conversation | undefined = !role.resumable ? undefined : previous ?? {
@@ -760,7 +773,7 @@ export class SessionRuns {
 		if (resolved.capability !== "workspace" && resolved.capability !== "candidate")
 			run.requestOwner = { owner: ownerId, cwd: ctx.cwd, reads: conversation?.reads ?? [] };
 		const selected = model;
-		const resources = profile === "agent" ? this.host?.resources?.() : undefined;
+		const resources = profile === "agent" || profile === "reviewer" ? this.host?.resources?.() : undefined;
 		const start = async () => {
 			this.alerts.delete(run.runId);
 			run.begin(timeoutMs);
@@ -821,6 +834,7 @@ export class SessionRuns {
 				session.dispose();
 				throw new Error("Subagent session preparation interrupted");
 			}
+			if (role.profile === "reviewer" && plan.taskId) run.reviewActivity = new ReviewActivity();
 			void run.execute(agent, JSON.stringify({ ...input, ...(run.additional.length ? { additional: run.additional } : {}) }), maxTurns, maxTokens, conversation, session)
 				.catch(() => run.finish("failed", "Subagent execution failed"));
 		};
@@ -925,6 +939,8 @@ export class SessionRuns {
 
 	recovery() { return [...this.archiveLog.values()].filter(item => !this.runs.has(item.runId) && !item.checked); }
 
+	reviewActivity(id: string) { return this.runs.get(id)?.reviewActivity?.view(); }
+
 	list() {
 		let intents: ReturnType<SessionRuns["coordination"]>["intents"] | undefined;
 		return [...this.runs.values()].map(run => {
@@ -1005,6 +1021,19 @@ export class SessionRuns {
 		const item = this.book.list().find(entry => entry.runId === id);
 		if (item) return this.book.get(item);
 		return this.runs.get(id)?.worker?.diff();
+	}
+
+	async interruptRuns(ids: Set<string>) {
+		this.requireWriter();
+		const selected = [...this.runs.values()].filter(run => ids.has(run.runId));
+		// Fence the entire group before finish() can drain the queue or schedule a follow-up.
+		for (const run of selected) run.muted = true;
+		for (const run of selected) if (run.active) run.stop(run.status === "queued" ? "cancelled" : "interrupted");
+		const deadline = Date.now() + 3000;
+		while (selected.some(run => run.active) && Date.now() < deadline)
+			await new Promise(resolve => setTimeout(resolve, 25));
+		this.save();
+		return selected.map(run => run.summary());
 	}
 
 	cancel(id: string) {

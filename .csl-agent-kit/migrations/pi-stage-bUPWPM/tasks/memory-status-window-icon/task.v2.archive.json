@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "memory-status-window-icon",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "记忆状态栏使用新图标并打开独立窗口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "记忆状态栏图标改为🗂️，保留运行中、待处理与失败计数。"
+    },
+    {
+      "id": "t2",
+      "description": "点击记忆图标以独立浏览器窗口打开Memory Dashboard，不要求独立浏览器配置。"
+    }
+  ],
+  "scope": "当前macOS环境，优先使用已安装Chrome，未安装时使用Safari；保持现有浏览器配置、状态计数和服务授权。终端超链接先打开中转页，再经本机授权接口创建窗口；不安装系统URL handler，不保证浏览器自动关闭中转页。其他平台显示明确不支持信息和普通页面入口。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-status-window-icon.md",
+    "sha256": "d64429a7e3a04599f8818f371da39c92a6595eee756efc905d929f7abdf6e6c2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 15:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-status-window-icon/reviews/round-01.md",
+        "hash": "f7285057a347a38981de0a0f4c22efab07b4bd91a6d4fed036730a5aa7d8112b",
+        "snapshot": "artifacts/memory-status-window-icon/evidence/f0da71b68d8ca9eca6980b7398c6642e4c9629f38457ccfbb935cd46ecc7c383.json",
+        "digest": "f0da71b68d8ca9eca6980b7398c6642e4c9629f38457ccfbb935cd46ecc7c383",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 更新图标和本机窗口启动链接，保持计数与无链接退化。\n2. 通过固定本机Dashboard地址启动独立窗口，验证授权、参数和来源边界。\n3. 独立审查并完成最终验证；提示用户重新加载Pi扩展。",
+    "result": "- T1: memory-bridge全部正常/停机/异常状态的图标改为🗂️；原counts聚合、颜色及OSC8能力条件不变；TS语法检查通过。当前前台需/reload。\n- T2: 原生macOS自动化实际新增独立Chrome窗口；最终授权POST端到端新增1窗口，拒绝无授权401、外部URL400、外部Origin403。证据见endpoint-observation.json；未创建profile，Safari未实测，中转页手动关闭。\n- Review gate: Passed — fresh只读Reviewer 6df2ce16-677c-401f-a3d0-84506ba03c9b检查9文件快照，round-01无确认缺陷或Target阻断风险；退出及报告登记后快照verified。Safari与权限拒绝仅静态检查，Pi前台需reload。",
+    "verification": "- Passed: 最终9文件快照与托管审查报告verified；后台running/protocol4，中转页及脚本现场GET均200。既有真实窗口新增1及401/400/403检查仍适用于未变内容，不重复打开窗口。Self Assessment保持适用。未运行测试套件，Safari与权限拒绝未实测，当前Pi前台仍需reload。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

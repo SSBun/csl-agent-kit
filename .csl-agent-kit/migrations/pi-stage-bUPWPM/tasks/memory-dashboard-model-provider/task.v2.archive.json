@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "memory-dashboard-model-provider",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Memory Dashboard 显示当前模型与提供商",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory Dashboard 显示 Memory 系统当前选用的模型和提供商，与后台解析的有效配置一致。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-dashboard-model-provider.md",
+    "sha256": "28f2f956e87f0e5d523e7037a395b6b1a165fcdf22a8b2a7079e848afc42e514",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 14:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 将概览中合并显示的模型信息拆为提供商与当前模型，复用现有状态接口。\n2. 核对正常、配置错误与断连状态的显示，执行语法和差异检查。",
+    "result": "- T1: ego-browser 实际页面显示提供商 magpie、当前模型 codex/gpt-6.1-sol，与 /api/status 共用模型解析器一致；配置错误、未配置、断连分支显示正确，恢复真实状态成功。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前两个页面文件已绑定快照；实际服务显示正确，无须重启；验证空间已关闭。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

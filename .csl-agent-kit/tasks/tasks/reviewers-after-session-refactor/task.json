@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewers-after-session-refactor",
   "title": "复核子代理重构后的两种 Reviewer",
   "version": 11,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "追踪重构后的角色、引擎及权限路径"
+      "description": "追踪重构后的角色、引擎及权限路径",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "离线核对两种模式的行为与兼容性"
+      "description": "离线核对两种模式的行为与兼容性",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T12:19:31.844Z",
@@ -49,9 +55,8 @@
   "childVersions": {},
   "summary": "重构后两种 Reviewer 通过离线回归，Full Agent 的 Skills、MCP 与 Memory 仍独立。两处旧文档与同轮补读的现行行为不符。",
   "review": {
-    "grade": "R0",
     "reason": "仅复核当前实现并回报结果，未修改交付文件。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "67d0d1b42900e5d250d03947d753a832c69b48e812a46a254f4aca4c820883e9",
@@ -62,5 +67,13 @@
     "evidence": "复核两引擎模拟结果、分页、实际白名单及文档行号。无额外实现修改。",
     "at": "2026-12-19T12:22:21.680Z"
   },
-  "completedAt": "2026-12-19T12:22:21.762Z"
+  "completedAt": "2026-12-19T12:22:21.762Z",
+  "notes": [
+    {
+      "at": "2026-12-19T12:22:21.680Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

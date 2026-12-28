@@ -1,0 +1,14 @@
+{"id":"isolated-dispatch-runner","version":1,"type":"task.created","at":"2026-12-20T04:30:03.541Z","change":{"status":"pending","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":2,"type":"task.start","at":"2026-12-20T04:30:12.251Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":3,"type":"task.node","at":"2026-12-20T04:30:38.177Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"in_progress"}}
+{"id":"isolated-dispatch-runner","version":4,"type":"task.node","at":"2026-12-20T04:36:24.579Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"completed"}}
+{"id":"isolated-dispatch-runner","version":5,"type":"task.node","at":"2026-12-20T04:36:24.698Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"isolated-dispatch-runner","version":6,"type":"task.node","at":"2026-12-20T04:36:52.631Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"isolated-dispatch-runner","version":7,"type":"task.describe","at":"2026-12-20T04:36:52.799Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":8,"type":"task.result","at":"2026-12-20T04:36:52.919Z","change":{"status":"in_progress","planRevision":1,"targetId":"runner"}}
+{"id":"isolated-dispatch-runner","version":9,"type":"task.note","at":"2026-12-20T04:36:53.036Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":10,"type":"task.assess","at":"2026-12-20T04:36:53.157Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":11,"type":"task.feedback","at":"2026-12-20T04:45:21.711Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":12,"type":"task.report","at":"2026-12-20T04:45:36.882Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":13,"type":"task.verify","at":"2026-12-20T04:45:40.440Z","change":{"status":"in_review","planRevision":1}}
+{"id":"isolated-dispatch-runner","version":14,"type":"task.complete","at":"2026-12-20T04:45:40.704Z","change":{"status":"completed","planRevision":1}}

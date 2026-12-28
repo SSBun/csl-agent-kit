@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "project-proposal-column",
+  "title": "项目提案显示在会话任务右侧",
+  "version": 11,
+  "updatedAt": "2026-12-16T10:46:41.650Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T10:45:32.924Z",
+  "scope": "Pi TUI 会话栏",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "重载后显示项目提案，宽屏右列，窄屏堆叠，点击可导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "panel",
+      "description": "项目回填和双栏布局"
+    },
+    {
+      "id": "check",
+      "description": "核对截图场景和点击"
+    }
+  ],
+  "startedAt": "2026-12-16T10:45:32.973Z",
+  "states": {
+    "panel": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:45:33.069Z",
+      "result": "项目列表回填，宽屏右侧显示。",
+      "finishedAt": "2026-12-16T10:46:27.763Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T10:46:27.869Z",
+      "result": "截图三任务模拟重载，左右栏和标题跳转通过。",
+      "finishedAt": "2026-12-16T10:46:41.142Z"
+    }
+  },
+  "results": {
+    "t1": "真实项目 6 项，截图三任务无关联；模拟 session_start 后宽屏 4 行显示两栏，32/87 列堆叠，88/120/180 列并排无溢出。点击任务、提案标题、条目分别打开对应页面，空分支仍显示总数。"
+  },
+  "childVersions": {},
+  "summary": "项目提案右栏，默认 3 条，标题打开全部。模拟 Pi 与 tsc 通过，未跑单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "改动明确且局限于两处只读 UI。复用现有项目列表和详情入口，无持久化副作用，易回退。截图任务与真实记录的模拟渲染覆盖了布局临界值及点击路径，tsc 通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "c175dc37a004506538a69138df1d71f59bd4de55428b31fa9fb5ee8b3467a160",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "9ada488ee04ef470fcc10036f6d63d6a73a1293b82026ceff5f3b43f812631af",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4c244361cf59891797b70e3e74f720405918d2de31120b941080b70f832030ff",
+    "snapshot": "snapshot:project-proposal-column:4c244361cf59891797b70e3e74f720405918d2de31120b941080b70f832030ff"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对正式扩展入口、模拟 5 档宽度和三种点击，类型通过。",
+    "at": "2026-12-16T10:46:41.525Z"
+  },
+  "completedAt": "2026-12-16T10:46:41.650Z"
+}

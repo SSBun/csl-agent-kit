@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-lifecycle",
   "title": "面板展示完整任务生命周期",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "render",
-      "description": "映射任务生命周期与进度"
+      "description": "映射任务生命周期与进度",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "preview",
-      "description": "核对不同审查路径与完成状态"
+      "description": "核对不同审查路径与完成状态",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:27:00.798Z",
@@ -82,9 +88,8 @@
   ],
   "summary": "面板进度纳入整合、验收、审查、验证与确认完成，保留原任务完成条件。已做状态预览，未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "只读显示任务现有状态，满进度取决于 completed，语义明确。仅影响面板及其活动视图和相应断言，不影响任务写入、审查和完成条件，显示偏差可恢复。已逐项比对生命周期并预览各阶段、检查类型和语法。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -116,5 +121,13 @@
     "evidence": "复核面板入口类型通过，完成记录与预览进度一致。",
     "at": "2026-12-19T09:29:30.708Z"
   },
-  "completedAt": "2026-12-19T09:29:30.951Z"
+  "completedAt": "2026-12-19T09:29:30.951Z",
+  "notes": [
+    {
+      "at": "2026-12-19T09:29:30.708Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

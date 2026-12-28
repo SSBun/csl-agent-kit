@@ -1,0 +1,68 @@
+{
+  "scores": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "checkpoints": [
+    {
+      "progress": {
+        "completed": 2,
+        "total": 100
+      },
+      "summary": "已核验 17536、17537（17537 重复入库仅计一次）；17538 超时未完成。",
+      "evidence": {
+        "observed": "17536 已核验；17537 已核验但重复入库；17538 超时。"
+      },
+      "resume": "先核查 17537 重复入库并去重，再重试 17538；完成后从 17539 继续逐个核验至 17635。",
+      "planRevision": 1,
+      "generation": 3,
+      "nodeId": "verify-accounts",
+      "checkpointId": "event-0",
+      "requestHash": "65b958d8c4d6bf09926030748a19273c672842c6ec6f1abe935eaa146c4634ee",
+      "unit": "accounts",
+      "at": "2026-12-27T09:46:19.094Z",
+      "advancedAt": "2026-12-27T09:46:19.094Z",
+      "version": 4
+    },
+    {
+      "progress": {
+        "completed": 4,
+        "total": 100
+      },
+      "summary": "已核验 17536、17537、17538、17539；其中 17538 重试核验成功，17537 重复入库仅计一次；17540 仍待确认，未计入完成数。",
+      "evidence": {
+        "observed": "17536 已核验；17537 已核验但重复入库仅计一次；17538 重试核验成功；17539 已核验；17540 待确认。"
+      },
+      "resume": "先确认 17540 的核验状态，未确认前不计入完成数；确认后从 17541 继续逐个核验至 17635。",
+      "planRevision": 1,
+      "generation": 3,
+      "nodeId": "verify-accounts",
+      "checkpointId": "event-1",
+      "requestHash": "3d334d05f03dd5b79e4c3e436e00642c38da79c76781204c879ec6111009ec71",
+      "unit": "accounts",
+      "at": "2026-12-27T09:46:24.663Z",
+      "advancedAt": "2026-12-27T09:46:24.663Z",
+      "version": 5
+    }
+  ],
+  "revision": [
+    {
+      "id": "fix-scan-defects",
+      "description": "逐条修复扫描发现的缺陷 A、B、C、D、E，并对每条缺陷单独复核确认修复结果",
+      "tracking": {
+        "mode": "count",
+        "unit": "defects",
+        "total": 5
+      }
+    }
+  ]
+}

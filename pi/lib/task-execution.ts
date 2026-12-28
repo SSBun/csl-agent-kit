@@ -1,10 +1,10 @@
-import { checkpointDetails } from "./task-checkpoint.ts";
+import { progressDetails } from "./task-progress.ts";
 import { route, running } from "./task-dag.ts";
 import type { Task } from "./current-plan.ts";
 
 
 type Node = Task["nodes"][number];
-type Block = { node: Node; flow: ReturnType<typeof route>[number]; checkpoint: string[]; state: string; start?: string; end?: string; waiting?: string;
+type Block = { node: Node; flow: ReturnType<typeof route>[number]; progressLines: string[]; state: string; start?: string; end?: string; waiting?: string;
 	progress?: Task["progress"]; review?: string; result?: string; reason?: string; refs: string[] };
 const reference = (e: Task["executions"][number]) => `Plan ${e.planRevision} · ${e.nodeId ?? "Task"} · ${e.provider} · ${e.executionId}`;
 
@@ -23,17 +23,17 @@ export function executionData(t: Task, children: Map<string, Task>, notice?: str
 		counts.set(state, (counts.get(state) ?? 0) + 1);
 		const waiting = node.waitingFor?.length ? `Waiting for ${node.waitingFor.join(", ")}` : undefined;
 		const review = child?.review;
-		return { node, state, flow: flows[i], checkpoint: node.checkpoint ? checkpointDetails(node.checkpoint) : [],
+		return { node, state, flow: flows[i], progressLines: node.progress ? progressDetails(node.progress) : [],
 			start: node.startedAt ?? child?.startedAt, end: node.finishedAt ?? child?.completedAt,
 			waiting, reason: node.reason !== waiting ? node.reason : undefined,
 			result: node.result ?? (state === "completed" ? child?.summary : undefined),
 			progress: child?.progress.total && state !== "completed" ? child.progress : undefined,
-			review: state === "in review" && review ? [review.grade, review.status,
+			review: state === "in review" && review ? [review.status,
 				child.reviewLedger && `${child.reviewLedger.entries.length} open findings`].filter(Boolean).join(" · ") : undefined,
 			refs: refs.get(node.id)! };
 	});
 	const summary = Array.from(counts, ([s, count]) => `${count} ${s}`).join(" · ");
-	return { title: t.title, notice, summary, blocks, other, revision: t.planRevision, progress: t.progress,
+	return { atomicReason: t.atomicReason, title: t.title, notice, summary, blocks, other, revision: t.planRevision, progress: t.progress,
 		state: t.status.replaceAll("_", " "), start: t.startedAt, end: t.completedAt ?? (t.status === "cancelled" ? t.updatedAt : undefined),
 		revisions: t.revisions?.length ?? 0, graph: !!t.graphHash };
 }

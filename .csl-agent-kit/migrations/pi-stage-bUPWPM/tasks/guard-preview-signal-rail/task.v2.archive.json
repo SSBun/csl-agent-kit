@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-preview-signal-rail",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 预览采用状态色边栏设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 /guard-preview 改为已选方案02 Signal rail，以中性顶部、随状态变色的左边栏和轻量状态条替代整块紫色背景，保留固定配置、23条模拟消息、滚动输入和原有预览操作。"
+    }
+  ],
+  "scope": "仅调整 `/guard-preview` 顶部为用户选定的 Signal rail；不修改真实 Guard、消息数据或业务连接。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-preview-signal-rail.md",
+    "sha256": "4a895d086325c6aef98f9a39250d62f9850b24a5b7c6045672e10eeeb7ab878e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 14:12)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 将顶部呈现改为状态色边栏及单行浅色状态条。\n2. 核对状态颜色、背景范围和原有消息与交互。\n3. 保存观察证据并交付。",
+    "result": "- T1: /guard-preview 已采用方案02；顶部全行状态色边栏且仅状态行有浅色背景；颜色随运行状态变化，23条模拟消息及既有滚动输入和预览操作通过宿主观察。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前源文件哈希与观察版本一致，已查看桌面ANSI呈现；未运行单元或项目测试，浅色主题及用户可见终端尚未运行观察。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

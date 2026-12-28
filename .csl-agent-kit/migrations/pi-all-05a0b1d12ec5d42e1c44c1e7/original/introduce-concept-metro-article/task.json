@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "introduce-concept-metro-article",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "撰写 Concept Metro 方法介绍文章",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付一篇介绍 Concept Metro 的中文文章，说明它是什么、核心思想、收益、采用理由和使用方法。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/introduce-concept-metro-article.md",
+    "sha256": "bc50ea94dfc0e000960c1805840c59963388ac3bf5dc493ac9ed7c7c3d283ac7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 12:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 对照当前 Concept Metro SOP 核对对话文章，覆盖定义、整体—部分—整体思想、四种关系、收益、采用理由和使用方法；包含 cron 示例及可复制提示词，并说明适用边界与效果未经测量。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 交付正文完成内容复核，包含五项要求、实际场景和使用模板；未修改产品或规范，未发布外部平台；未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

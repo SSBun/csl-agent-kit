@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-compact",
   "title": "精简 Memory 底栏并自动隐藏顶部临时进度",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "调整上下栏"
+      "description": "调整上下栏",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证显示状态和收起"
+      "description": "验证显示状态和收起",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T02:29:10.546Z",
@@ -90,9 +96,8 @@
   ],
   "summary": "仅下载校验显示顶栏，底栏省略零计数。未跑单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "显示目标明确，只改变面板行与既有计数的文案，静态只读标记不触发下载或数据库写入，失败仅隐藏行。隔离组件验证行数变化和计数，类型与历史复算通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "bin/memory/formation/bridge.js",
@@ -129,5 +134,13 @@
     "evidence": "JS 和 TS 检查、隔离组件状态变化和六组历史归档分数复算通过，未执行单元测试和实际终端交互。",
     "at": "2026-12-17T02:31:17.182Z"
   },
-  "completedAt": "2026-12-17T02:31:17.727Z"
+  "completedAt": "2026-12-17T02:31:17.727Z",
+  "notes": [
+    {
+      "at": "2026-12-17T02:31:17.182Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

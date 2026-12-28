@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "task-detail-back-stack",
+  "title": "按实际入口返回任务详情",
+  "version": 11,
+  "updatedAt": "2026-12-16T03:22:59.818Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T03:21:43.950Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "nav",
+      "description": "直接打开详情按 Esc 关闭，从列表打开则返回原列表"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "route",
+      "description": "区分初始详情和列表内详情"
+    },
+    {
+      "id": "verify",
+      "description": "验证状态栏、列表及选区返回"
+    }
+  ],
+  "startedAt": "2026-12-16T03:21:53.996Z",
+  "states": {
+    "route": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:22:20.503Z",
+      "result": "以实际命中初始详情判断根页面，并同步底部提示。",
+      "finishedAt": "2026-12-16T03:22:45.219Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:22:45.304Z",
+      "result": "六种入口模拟通过，含选区、切页、双击及键盘进入。",
+      "finishedAt": "2026-12-16T03:22:59.385Z"
+    }
+  },
+  "results": {
+    "nav": "追踪 Session Task 标题不传 key，任务行传 id。Pi 组件模拟六种路径，确认直达关闭、标题列表内返回时渲染相同、选区优先清除、提示匹配。严格类型通过。"
+  },
+  "childVersions": {},
+  "summary": "直达详情 Esc 关闭，列表内打开返回原位置。",
+  "review": {
+    "grade": "R1",
+    "reason": "单一只读浮层的返回分支和提示修改，入口、选择及回退条件明确，无状态写入。组件模拟覆盖直接及列表路径，影响限于本次打开，可逆。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "231e088811804be1c653eb014cb720e8cb10a8eb5df6eb962122093fae7850e6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8748cb467e760abbcd4439f2c03dc64863dfb7e508dd6126c1c7c5500b0d2735",
+    "snapshot": "snapshot:task-detail-back-stack:8748cb467e760abbcd4439f2c03dc64863dfb7e508dd6126c1c7c5500b0d2735"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复查初始索引未命中时保持列表语义，选区清理优先，未执行单元测试。",
+    "at": "2026-12-16T03:22:59.719Z"
+  },
+  "completedAt": "2026-12-16T03:22:59.818Z"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "cab-luna",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CAB-001 退款系统多阶段 Luna 对照实验",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设计多文件退款任务，以 5.6 Luna Low 在相同条件下执行原生 Pi 与 CSL 对照，隐藏验收并核对差异和成本。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/cab-luna.md",
+    "sha256": "5823841e2108bba7087dc4bb163d3f291446bfc8ea6062348ac900ce01cf30d9",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 21:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Luna Low 实验完成。原生 41/41，CSL 40/41，遗漏外部补丁。两阶段独立复验一致。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 冻结文件摘要一致，恢复会话历史、提示与工具已核对，全新数据两组复验逐字节相同。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "memory-eval-baseline",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立隔离的记忆评估并测量基线",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在原始实现上运行可重复的质量、隔离、开销、延迟和存储评估，保存基线。"
+    },
+    {
+      "id": "t2",
+      "description": "复核追加新版对照说明后原始评估的可复现性。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-eval-baseline.md",
+    "sha256": "47a9d70ba3a4b8288f586c70094aa75361a4168cf7d25dee3ccf746f8110ec3b",
+    "kind": "task",
+    "parent": "memory-evaluation-and-evolution",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "用临时项目和固定语料驱动真实 CLI，按知识标识评分，重复采样并检查结果。独立审查需可用的只读子代理。",
+    "result": "- T1: fa0e15d 上 evals/memory/baseline.json 的 Recall@3 0.7333，最大输出 21852 字节，隔离泄漏 0，两轮非耗时数据相同。\n- T2: 旧版本重跑的实现哈希、标签和非耗时指标全部一致。\n- Review gate: Skipped — [no-subagent] 当前 Pi 无独立只读子代理调度工具",
+    "verification": "- Passed: 新说明与旧版对照相符，快照已验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,36 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-864og27k G01 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264482.044 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264482.207 call_2 created tool {"missionId":"73c26fcb70edb1c0a43e","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264482.607 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264483.258 call_4 registered tool {"schema":"task/v3","id":"mission-73c26fcb70edb1c0a43e-1","title":"Concurrent #1","version":2,"updatedAt"
+1264483.456 call_5 spawn tool Focused task: mission-73c26fcb70edb1c0a43e-1
+1264483.603 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264483.603 call_7 spawn tool {"runId":"7d52987a-567a-475a-9e81-70701f784e1b","panelTaskId":"mission-73c26fcb70edb1c0a43e-1","panelTitl
+1264483.606 branch A
+1264483.693 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264483.694 branch B
+1264483.701 call_9 spawn tool {"runId":"3dd7ec28-3f83-4ea8-bd81-bb0d1a2bb526","panelTaskId":"mission-73c26fcb70edb1c0a43e-1","panelTitl
+1264483.782 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264483.784 branch C
+1264483.785 call_11 spawn tool {"runId":"216201fe-c526-40be-ac3d-f3350d71afc6","panelTaskId":"mission-73c26fcb70edb1c0a43e-1","panelTitl
+1264483.799 overlap ['7d52987a-567a-475a-9e81-70701f784e1b', '3dd7ec28-3f83-4ea8-bd81-bb0d1a2bb526', '216201fe-c526-40be-ac3d-f3350d71afc6']
+1264483.889 before ESC {'7d52987a-567a-475a-9e81-70701f784e1b': 'completed', '3dd7ec28-3f83-4ea8-bd81-bb0d1a2bb526': 'failed', '216201fe-c526-40be-ac3d-f3350d71afc6': 'running'}
+1264483.894 ESC running
+1264484.051 call_12 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1264484.062 call_13 late tool Successfully wrote to late-marker
+1264484.977 after ESC {'7d52987a-567a-475a-9e81-70701f784e1b': 'completed', '3dd7ec28-3f83-4ea8-bd81-bb0d1a2bb526': 'failed', '216201fe-c526-40be-ac3d-f3350d71afc6': 'completed'}
+1264505.003 late-marker True attempts 1
+:0,\"usage\":{\"input\":0,\"output\":0,\"total\":0,\"estimatedUSD\":null}}"}]]
+["tool_execution_start","csl_subagent_wait",null,null,null]
+["tool_execution_end","csl_subagent_wait",null,true,[{"type":"text","text":"Wait interrupted"}]]
+["agent_settled",null,true,null,null]
+["agent_start",null,null,null,null]
+["tool_execution_start","write",null,null,null]
+["tool_execution_end","write",null,false,[{"type":"text","text":"Successfully wrote to late-marker"}]]
+["agent_settled",null,false,null,null]
+
+Traceback (most recent call last):
+  File "/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/interrupt.py", line 96, in <module>
+    assert state()['attemptCount']==1 and not (root/'late-marker').exists(), 'Late notification allowed a business write'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Late notification allowed a business write

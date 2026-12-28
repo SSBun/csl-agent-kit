@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "implement-candidate-overlay",
   "title": "接入候选工作区并重跑四组基准",
   "version": 17,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "implement",
-      "description": "接入覆盖视图和授权"
+      "description": "接入覆盖视图和授权",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "collect",
-      "description": "验证工具并采集 Luna 实测"
+      "description": "验证工具并采集 Luna 实测",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "核对结果与文档"
+      "description": "核对结果与文档",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:43:32.555Z",
@@ -137,9 +146,8 @@
   ],
   "summary": "支持显式文件和目录授权，未授权不扩权。复测仅覆盖单模型八对合成项目。",
   "review": {
-    "grade": "R2",
     "reason": "审查工具授权、工作区读取和证据变更。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/report.md",
@@ -231,6 +239,12 @@
       "kind": "review",
       "text": "复核授权、覆盖读取、候选必读与漂移验证路径和96条评分。无阻塞项。首轮源码不可仅凭复测脚本还原，已披露。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T06:56:46.016Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

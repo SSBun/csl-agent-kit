@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "preview-guard-status-icons-and-colors",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "预览 Guard 会话状态的颜色与图标",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用单个离线 HTML 展示全部十二个 Guard 会话状态，各有独立图标、配色和英文标签。"
+    },
+    {
+      "id": "t2",
+      "description": "在终端风格的深浅底色中呈现效果，保留 A 方案的主要状态配色。当前交付为预览。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/preview-guard-status-icons-and-colors.md",
+    "sha256": "3ef4af2adaf551bb9389f4f3b10a740f52650a905e5c1ef58d3965be63c8b3be",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 10:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 十二个状态及英文标签与当前 Pi 定义一致，十二种单列图标和每个主题的十二种颜色均成功渲染。\n- T2: 面板行与浮窗标题同步切换状态，深浅背景可切换。三个主要状态色保留 A 方案配色。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 绑定 HTML 快照，深浅两主题渲染与窄屏可用。未修改运行时和项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

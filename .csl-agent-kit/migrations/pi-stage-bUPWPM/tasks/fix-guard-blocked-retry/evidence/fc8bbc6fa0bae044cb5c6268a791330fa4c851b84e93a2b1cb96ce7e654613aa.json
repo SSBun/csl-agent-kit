@@ -1,0 +1,99 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-guard-blocked-retry",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/fix-guard-blocked-retry/evidence/retry-smoke.json",
+      "sha256": "97670d936a353ab36ab8a1cd84b31f8d7226b15c2477e4675197a00d221c94e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/guards/bridge.js",
+      "sha256": "7e4759da31a08ca8de1ce338e1598800008a06d91457a76eda547a3611858952",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2cd83cab933d4cccf8df5b9867db22d7aebc624d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/guards/daemon.js",
+      "sha256": "6da25501009eca3bce6aa3801a1ddfbbc2a7ad9d5dc08a16ea6aefeb98416b54",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d1a346c8b70372d0078665223e424e1932acbff0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d1a346c8b70372d0078665223e424e1932acbff0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "4c7dd96e471a091422f54ede1707c8a1fbbe71215e516ac837db747387c8b7b9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a53c39133dd60510f462349a06b1e16f6ad5825"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a53c39133dd60510f462349a06b1e16f6ad5825",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "70782f08eb36628c21b11d47cb903124b60c7d1ffd8beccce6e986873eb1c841",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "22a9b13228cb995d247e9f184149c7871ef17053"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "22a9b13228cb995d247e9f184149c7871ef17053",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "904b70df7b12734ff8eb044fe16289f04468e2b04bf6613cf205af6577de000c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b7276c6e1086c13889e5578047fd278047039f96"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b7276c6e1086c13889e5578047fd278047039f96",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

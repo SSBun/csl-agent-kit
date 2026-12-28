@@ -1,0 +1,78 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "evals-verdict",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/evals-verdict/evidence/observations.log",
+      "sha256": "af6be2d4f4cac23e5af50ae7c194c1bfd3b2a7c4af9f9c3ee141d5729e6b2efa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/baseline.json",
+      "sha256": "91e19b805940bff2fd8c681ff125d249bb5c54068395f49fe20746e7b1020c97",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/candidate.json",
+      "sha256": "7e7cfa9858ac3219d71b63506f8fe59f027282143f4a82ad3e4db83cf79cbaef",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/experiments/authorization/safe.json",
+      "sha256": "693d2195cb0345079403a58134d24d68c4cebc8cb4f603ea3906b405a4e91114",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/experiment.js",
+      "sha256": "42ac3952adc51029cbbf4bbebbcfffc51cd2e653079785bd84f2aae87833728f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/paired.js",
+      "sha256": "203e516c02510ccbc022f0d13f60cb5a607df366c35261e796cf37d52da58d84",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/pipeline.js",
+      "sha256": "91e5a05521b32b36c78d676423883806262a19af324ca21bfdda9c27e5d530d9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/scripts/report.js",
+      "sha256": "0e8f5d6e40f06416776f09039e22669c076a6c498d9ac8677c5c73102b897ab0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/evals.test.mjs",
+      "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

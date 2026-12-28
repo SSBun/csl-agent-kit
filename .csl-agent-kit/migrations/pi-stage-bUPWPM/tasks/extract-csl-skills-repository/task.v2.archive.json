@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "extract-csl-skills-repository",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "拆分 CSL Agent Kit 内置技能到 csl-skills",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 personal 目录下建立 csl-skills Git 仓库，迁入 CSL Agent Kit 当前全部 30 个内置 Skill（包括 Task、Hooks、Guard 等核心 Skill）及其所需资源。"
+    },
+    {
+      "id": "t2",
+      "description": "新仓库提供 TypeScript 安装入口和使用说明，用户可为支持的宿主一次安装整套 Skill。"
+    },
+    {
+      "id": "t3",
+      "description": "CSL Agent Kit 改为从新仓库获取技能，现有安装入口及核心工作流仍能找到所需资源。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/extract-csl-skills-repository.md",
+    "sha256": "0a7a44d0b5ba21f8abecca3a6d0f41d4cfa4fdc04a1f73f2312190b088a99082",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 23:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "保留完整 Skill 目录结构，在 `csl-skills` 创建初始提交。将 Agent Kit 的原目录改为固定提交的 Git 子模块，保留安装和运行路径。验证独立安装器、npm 打包、核心资源路径和本机子模块来源。",
+    "result": "- T1: 本机 csl-skills Git 仓库已创建，6099c46489c1ad9008b197271e244a1982624139 收纳全部 30 个 Skill；159 个源文件、执行权限及共享资源已核对。\n- T2: 从干净副本离线 npm ci 与 tsc 检查通过，预览无写入，同名冲突不覆盖文件，Pi 原生加载器发现 30 项，两个用户目录安装目标各得到 30 条有效链接。\n- T3: 本机可从子模块重新初始化固定提交，安装预览、Task CLI、内置 Hook、SOP 发现均成功，实际 npm 包包含全部 30 项和共享资源。远端与其他宿主真实运行未验证。\n- Review gate: Required — 双仓库版本绑定及跨宿主迁移需独立审查。",
+    "verification": "",
+    "block": "- Reason: 分发与多宿主改动需要独立只读审查，当前会话无可调用、可限制为只读的新鲜子 Agent。未发起审查。\n- Unblock when: 当前结果可交给一个工具权限实际为只读的独立审查 Agent，并按当前提交及验证证据完成审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

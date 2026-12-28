@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "guard-runtime-preview",
+  "title": "复用 Guard Preview 预览新运行时",
+  "version": 12,
+  "updatedAt": "2026-12-23T13:22:29.452Z",
+  "status": "completed",
+  "proposalId": "guard-runtime-continuity",
+  "createdAt": "2026-12-23T13:18:37.191Z",
+  "scope": "隔离预览，保留原 Guard",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "从现有预览入口查看实验运行状态、活动、计划和证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "接入预览面板"
+    },
+    {
+      "id": "check",
+      "description": "核对渲染与隔离"
+    }
+  ],
+  "startedAt": "2026-12-23T13:18:49.057Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-23T13:19:15.811Z",
+      "result": "复用现有命令及浮窗，加入示例与只读实验数据库分支",
+      "finishedAt": "2026-12-23T13:21:28.120Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-23T13:21:28.352Z",
+      "result": "宿主类型与命令入口、真实 2/2 数据、键盘和 24–120 列渲染核对通过",
+      "finishedAt": "2026-12-23T13:22:28.042Z"
+    }
+  },
+  "results": {
+    "t1": "通过宿主 jiti 调用命令分支及真实实验数据库，显示 2/2、报告和计划。示例暂停与停止不影响真实数据。五组宽度无溢出。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "experiments/guard-runtime/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "新增 runtime 预览参数，保留原默认入口。以宿主依赖验证，未运行项目测试或交互会话。",
+  "required": false,
+  "review": {
+    "reason": "只新增显式预览分支，真实数据库只读，边界限于预览窗口，未改正式入口和调度。渲染异常可关闭恢复，已直接核对输出，无其他审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "experiments/guard-runtime/README.md",
+        "sha256": "d66eac4fe0e17a83c5ea81b13ede34c767cee297a0fd8b8df38f9226d4c143a0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-guard-preview.ts",
+        "sha256": "3e390a203cbb7c521f530ced2032e184203bce38f2577e375c0737345de0fdaa",
+        "git": "48bc202a7df3d7150880231028d8dd9eeebd6896906313c9a8f8613f295d3e37"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "33529b76f0045e1cc760c415c565005c1ccf661baf1f336806d7fd1ddfc3ff0e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7813f5ee0a9b5fac7474c3608c4ae4cc794e5b8732c3ab6084b04feaf671500f",
+    "snapshot": "snapshot:guard-runtime-preview:7813f5ee0a9b5fac7474c3608c4ae4cc794e5b8732c3ab6084b04feaf671500f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "宿主 1.10 类型检查通过，git diff --check 通过，组件渲染与按键验证通过。仓库本地旧版 TUI 不匹配。",
+    "at": "2026-12-23T13:22:29.187Z"
+  },
+  "completedAt": "2026-12-23T13:22:29.452Z"
+}

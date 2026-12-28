@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-suite",
   "title": "统一审查入口与复杂审查评测",
   "version": 24,
@@ -24,11 +24,17 @@
   "steps": [
     {
       "id": "dispatch",
-      "description": "迁移角色入口与调用方"
+      "description": "迁移角色入口与调用方",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "benchmark",
-      "description": "建立复杂案例并离线验证"
+      "description": "建立复杂案例并离线验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-15T16:35:41.804Z",
@@ -214,12 +220,17 @@
       "kind": "review",
       "text": "核对已存原始反馈及 17 项交付。三项证据缺口已由带版本日志、迁移清单、锁及任务写回依赖消除，末轮无发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T16:56:50.808Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "已补充子代理锁和任务文件实现及其依赖的只读授权。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

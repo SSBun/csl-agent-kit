@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-047",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "复审全部本地更改",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "重新梳理全部 tracked 与 untracked 改动及其业务目标。"
+    },
+    {
+      "id": "s2",
+      "description": "复查跨客户端 hook、tips/SOP 数据边界、Pi 生命周期、打包表面和规则变更。"
+    },
+    {
+      "id": "s3",
+      "description": "运行聚焦与全量验证，按严重级别记录仍可复现的问题。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-047.md",
+    "sha256": "664b3ba06ade82219b2d1070f435b7cfc05758935ca45b59e4a7db11a53bd5ad",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 重新梳理全部 tracked 与 untracked 改动及其业务目标。\n- [x] 复查跨客户端 hook、tips/SOP 数据边界、Pi 生命周期、打包表面和规则变更。\n- [x] 运行聚焦与全量验证，按严重级别记录仍可复现的问题。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

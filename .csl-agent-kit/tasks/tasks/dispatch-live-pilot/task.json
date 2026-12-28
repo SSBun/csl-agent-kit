@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "dispatch-live-pilot",
   "title": "真实模型中型案例五模式试跑",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "sample",
-      "description": "依次运行五种模式"
+      "description": "依次运行五种模式",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "review",
-      "description": "核查证据与对照报告"
+      "description": "核查证据与对照报告",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T08:04:12.677Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "已按授权完成五组试跑，正式轨迹均未通过。仅保存脱敏结果及核查说明，未重试。",
   "review": {
-    "grade": "R1",
     "reason": "交付仅为试跑观测表和脱敏数据，范围为固定五项，不改评分器、运行时或授权；仅汇报已发生的观测，不触发后续执行，影响局限于本地记录；原始行、摘要、配对分母和合计已逐项直接比对，未确认的失败原因单列。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/dispatch-live-pilot/artifacts/pilot.md",
@@ -92,5 +97,13 @@
     "evidence": "交付数据五行均 incomplete，五种模式有效配对均零。未运行项目测试，不保留原始事件。",
     "at": "2026-12-20T08:11:11.277Z"
   },
-  "completedAt": "2026-12-20T08:11:11.481Z"
+  "completedAt": "2026-12-20T08:11:11.481Z",
+  "notes": [
+    {
+      "at": "2026-12-20T08:11:11.277Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "generic-user-memory-topics",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "用户记忆通用主题归并与持续约束",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前用户级记忆归并为记忆管理偏好、Agent 环境与模型配置、工具使用与交互三个通用主题，保留有效知识、原有日期与必要适用条件。"
+    },
+    {
+      "id": "t2",
+      "description": "Memory Agent 持续加载的规范明确要求用户级主题通用、跨项目组织，优先复用宽主题，项目专属知识归属项目级，并核实规范加载路径。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/generic-user-memory-topics.md",
+    "sha256": "b3118adeebcb1dad8d9f83d28d8e9d362085e9cf6f6395b7674767b46de38c41",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 14:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/generic-user-memory-topics/reviews/round-01.md",
+        "hash": "6d7583d8d06695e8ae531a333567a13f927d21d28df35755c39f35bde89cfb49",
+        "snapshot": "artifacts/generic-user-memory-topics/evidence/ef7d000a482c0b0cb86bd6dc1c08f0c6fc8afffc2771191d0d7a14edbc42337a.json",
+        "digest": "ef7d000a482c0b0cb86bd6dc1c08f0c6fc8afffc2771191d0d7a14edbc42337a",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 更新后台实际加载的 agent-memory 规范，区分宽主题与案例适用条件。\n2. 通过当前 writer 将六份用户记忆归并为三个通用主题，逐条保留原文日期和条件，回读后才删除替代源。\n3. 核对索引与正文、规范加载和后台新会话，运行技能质量检查及独立只读复核。",
+    "result": "- T1: 当前用户索引published且仅三主题，11条case包含10条原知识及日期和1条新主题偏好；依据此前CLI完整读取作语义对照。采用后台等价归并，前台执行器因源已替代在写入前退出。完整性为作者对照证据，原文件已不存在。current-verification.json记录当前hash及范围。\n- T2: agent-memory/SKILL.md新增用户级主题组织章节；实际创建SDK会话检查systemPrompt包含完整当前Skill及该节，未调用模型生成；服务已恢复新PID13937，旧进程会话退出。Skill质量0错误、1项1699-token长度警告，限定diff检查通过。语义约束非schema硬编码，未运行测试或模型遵循回放。\n- Review gate: Passed — fresh只读Reviewer 72501e68-8842-418c-9b87-b8a5b5be7eac无finding或阻断风险，round-01已保存并索引；主Agent check-evidence通过，外部三份正文hash及索引generation与送审一致。原文语义对照为作者证据、未运行未来遵循回放等限制保留。",
+    "verification": "- Passed: 终态复查：托管快照与审查报告check-evidence通过；三份用户正文hash、文件数3及index generation与送审一致，published；Skill hash与实际SDK加载证据一致；后台PID13937在线。Self Assessment的依据与限制仍适用。未运行测试或模型遵循回放。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

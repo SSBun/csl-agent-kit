@@ -1,0 +1,21 @@
+SDK 1.10.0
+pi/extensions/csl-file-protection.ts 4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb
+tests/pi-file-protection.test.mjs b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d
+session 01a27a15-5d6e-751b-a97e-d7ab6c325f19 2
+main write error Write blocked. Read the current file again, preserve external changes,
+main read ok before
+disk before old
+main read ok before
+main write ok Successfully wrote to api
+disk next-turn old
+nested read ok old
+nested write ok Successfully wrote to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m
+main apply_demo ok applied
+main write error Write blocked. Read the current file again, preserve external changes,
+disk next-turn approved
+session 01a27a15-5d6e-751b-a97e-d7ab6c325f19 20
+main write error Write blocked. Read the current file again, preserve external changes,
+disk next-turn+external approved
+main read ok next-turn+external
+main edit ok Successfully replaced 1 block(s) in api.
+disk integrated+external approved

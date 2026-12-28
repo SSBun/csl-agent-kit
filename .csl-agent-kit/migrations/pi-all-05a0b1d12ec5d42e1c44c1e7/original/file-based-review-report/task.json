@@ -1,0 +1,75 @@
+{
+  "schema": "task/v2",
+  "id": "file-based-review-report",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 adversarial review 报告改为文件化记录",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "收紧报告生命周期、内容、路径、身份显示和批准边界契约。"
+    },
+    {
+      "id": "s2",
+      "description": "更新任务摘要契约及覆盖文件化输出行为的验证。"
+    },
+    {
+      "id": "s3",
+      "description": "运行 Skill Creator、local quality gate、仓库检查与独立 adversarial review。"
+    },
+    {
+      "id": "s4",
+      "description": "收紧批准后的用户对话交接契约并增加报告式摘要回归场景。"
+    },
+    {
+      "id": "s5",
+      "description": "运行 Skill Creator、local quality gate、仓库检查与独立 adversarial re-review。"
+    },
+    {
+      "id": "s6",
+      "description": "新增问题—回答—结论摘要契约并更新现有报告。"
+    },
+    {
+      "id": "s7",
+      "description": "补充评测，运行 Skill Creator、local quality gate、仓库检查和独立 adversarial re-review。"
+    },
+    {
+      "id": "s8",
+      "description": "将报告契约重构为用户优先正文和技术附录。"
+    },
+    {
+      "id": "s9",
+      "description": "把当前任务报告迁移为样例，补充评测、验证和独立复审。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/file-based-review-report.md",
+    "sha256": "06572a8aebadc3d204497deb89a3e5ed195e7e092c56c715d03261b1e5194a32",
+    "status": "completed",
+    "original": "已完成（2026-07-20）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed",
+      "s8": "completed",
+      "s9": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 收紧报告生命周期、内容、路径、身份显示和批准边界契约。\n- [x] 更新任务摘要契约及覆盖文件化输出行为的验证。\n- [x] 运行 Skill Creator、local quality gate、仓库检查与独立 adversarial review。\n- [x] 收紧批准后的用户对话交接契约并增加报告式摘要回归场景。\n- [x] 运行 Skill Creator、local quality gate、仓库检查与独立 adversarial re-review。\n- [x] 新增问题—回答—结论摘要契约并更新现有报告。\n- [x] 补充评测，运行 Skill Creator、local quality gate、仓库检查和独立 adversarial re-review。\n- [x] 将报告契约重构为用户优先正文和技术附录。\n- [x] 把当前任务报告迁移为样例，补充评测、验证和独立复审。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

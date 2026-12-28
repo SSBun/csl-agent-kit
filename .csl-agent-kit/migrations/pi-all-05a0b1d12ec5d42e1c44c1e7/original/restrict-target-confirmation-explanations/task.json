@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "restrict-target-confirmation-explanations",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一目标确认原因说明边界",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "删除工作流合约中允许解释暂停价值的句子，目标确认原因仅在用户明确询问时回答。"
+    },
+    {
+      "id": "t2",
+      "description": "共享协议与合约保持一致，不改确认门禁及 commit-guard、task-mode 的专属说明。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/restrict-target-confirmation-explanations.md",
+    "sha256": "6432517f2aef17cf49858399bd5c9f512673a9736f62578eae550a7913bb5aab",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-11 17:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 合约第10行旧句已替换为不解释目标确认原因，只有用户明确询问时回答。\n- T2: 共享协议第258行同步用户明确询问例外；本次未改确认门禁、commit-guard或task-mode。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终差异格式检查通过，快照绑定两个当前文件；不声称宿主加载已验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

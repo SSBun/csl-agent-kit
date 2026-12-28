@@ -1,0 +1,217 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "slim-session-workflow-contract",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/slim-session-workflow-contract/specs/contract-optimization.html",
+      "sha256": "c97399338e399657b4cab15633b874791b3c222e5ac481cb67a03c51969a8c39",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4eab560067c7eaa27631002efa989e3bcfaa209e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4eab560067c7eaa27631002efa989e3bcfaa209e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "f7583f9852bcff820aca5f817d1111a507bd7479f631541c0d517476205305f0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e3a332988a71082d4b2ffa1a37bdb264a624766d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e3a332988a71082d4b2ffa1a37bdb264a624766d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "8c64a8e90584947c766260e070933530d35b27aa51fc12ef76309e42c8c3458f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de486886d73e9ac13eaca271d9711e58d336c22f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de486886d73e9ac13eaca271d9711e58d336c22f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/csl-agent-kit-contract.md",
+      "sha256": "4ba027e94f882807447bc5fff1579486a5a19eab0afac2546452ec653962eb4f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e6cd3edbacf70f8962911fc165685b444c4f7ed1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e6cd3edbacf70f8962911fc165685b444c4f7ed1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "f6dab9c4c539928898007457fe9e3068803ec6c7e16154df121e05fb7bafbbdc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e38c90a2277c13b5e44598717796b29f95beb52"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9e38c90a2277c13b5e44598717796b29f95beb52",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "sha256": "ee93c0faf3b5004d89f5c334abf7013cf0e82f270d27f72a178fe6a5a9d35c56",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "6286402eca334afafde301a5e7d012fd7ad14178"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "6286402eca334afafde301a5e7d012fd7ad14178",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "sha256": "bd896d94c39aec016a812da4e2f77b80a00b4d78825e33e1043c21e9a16c3c51",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9cb71d65ecd17bdfe11e5c7f9cb78b07a2ba4007"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9cb71d65ecd17bdfe11e5c7f9cb78b07a2ba4007",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-completion-guidance.md",
+      "sha256": "6fd96dff506ff5495563d7600806e5d861c7f2033ea1846faa56ea4bb9fad698",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-engineering-guidance.md",
+      "sha256": "b490616bee3018c880a40f9ad6fef9109146f90d472a9397deb53fd716ae299f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-entry-guidance.md",
+      "sha256": "7eebf19442e95d6a22e51e191787e2c93cacf6926c7e76c745d1278d3cd2f867",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-execute/SKILL.md",
+      "sha256": "6d143ba962d893757d1c33c651af00a37868d87eb2a1f59ce2dcadfd111fed09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "60673c0195318d4eabd6d42859fcff7e50b3059e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "60673c0195318d4eabd6d42859fcff7e50b3059e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-plan/SKILL.md",
+      "sha256": "dea99834b33f717280863021993b5327715b757e528a84381c3e7fdf1af85ab7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "55df749a287c29960741a80129cc54dad14cbef8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "55df749a287c29960741a80129cc54dad14cbef8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-queue/SKILL.md",
+      "sha256": "39d8ed3db997c5e61fb545ef8bc938f902f5dc1b562ff564a0ecf3d11a729baa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "02bb773f50c66e3139aa2c2ae60549b2dd814cb7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "02bb773f50c66e3139aa2c2ae60549b2dd814cb7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/task-files.test.mjs",
+      "sha256": "e5c86209282c65fb3ec932ee706f40ff6308c71b71311c755a8c93d9d12522da",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "349ba6b7f4357ece920ed4835514ef3b6251cbf6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "349ba6b7f4357ece920ed4835514ef3b6251cbf6",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

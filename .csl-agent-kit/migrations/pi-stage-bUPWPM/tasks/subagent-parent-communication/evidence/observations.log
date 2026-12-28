@@ -1,0 +1,170 @@
+1.4.0
+tsc 5.9.3 strict OK
+create
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff, notify_parent, ask_parent, request_access
+---
+In undefined
+nested false {"runId":"119e49b5-dc04-4b75-bb82-45ecfe2a7038","requestId":"5a4c1bc0-489a-4905-ae32-2504e552ca33","decision":"provided" undefined
+child 3 answer true excerpt true denied false scope denied false
+child 4 answer true excerpt true denied false scope denied true
+terminal completed host reads 1
+resume
+nested true host denial undefined
+nested true Host denied access or returned non-text undefined
+resume denied 1 child calls 0
+auto
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 1
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff, notify_parent, ask_parent, request_access
+---
+In undefined
+nested false {"runId":"2ff3423c-6701-4b98-8364-806e09866da6","requestId":"380a294a-2887-41fb-ab44-07c487bf6206","decision":"provided" undefined
+child 3 answer true excerpt true denied false scope denied false
+child 4 answer true excerpt true denied false scope denied true
+terminal completed host reads 1
+blocked
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested true host denial undefined
+nested false {"runId":"2b0da46c-785f-4045-9e76-c8b73c3352d4","requestId":"8f513177-25c4-4e14-80b9-3e1fdb8f8c08","decision":"unavailab undefined
+child 3 answer true excerpt false denied true scope denied false
+child 4 answer true excerpt false denied true scope denied true
+terminal completed host reads 1
+deny
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false {"runId":"52c24ade-e0a1-4419-ac8b-ff9152fabf92","requestId":"04eaed2b-76ee-4263-af6c-b003f400cd8e","decision":"denied"} undefined
+child 3 answer true excerpt false denied false scope denied false
+child 4 answer true excerpt false denied false scope denied true
+terminal completed host reads 0
+cancel
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+stopped cancelled
+late rejected
+timeout
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+stopped timed_out
+late rejected
+wait completed undefined 20
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached
+1.10.0
+tsc 5.9.3 strict OK
+create
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff, notify_parent, ask_parent, request_access
+---
+In undefined
+nested false {"runId":"92ab3126-3add-4efe-a02b-bc58b7c8c910","requestId":"2720556a-96aa-42c0-bfb7-f6975d2705bc","decision":"provided" undefined
+child 3 answer true excerpt true denied false scope denied false
+child 4 answer true excerpt true denied false scope denied true
+terminal completed host reads 1
+resume
+nested true host denial undefined
+nested true Host denied access or returned non-text undefined
+resume denied 1 child calls 0
+auto
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 1
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false ---
+name: explorer
+tools: read, search, ls, find, git_status, git_diff, notify_parent, ask_parent, request_access
+---
+In undefined
+nested false {"runId":"e7eade4b-32fe-43f7-b042-b9c4629e586d","requestId":"a945ede4-cbcb-4f90-8738-0fc6e7af5af9","decision":"provided" undefined
+child 3 answer true excerpt true denied false scope denied false
+child 4 answer true excerpt true denied false scope denied true
+terminal completed host reads 1
+blocked
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested true host denial undefined
+nested false {"runId":"a0e97a87-c6c7-41ea-936e-689adc0126fe","requestId":"bcb47396-c2f4-464d-9c54-f7419f770e92","decision":"unavailab undefined
+child 3 answer true excerpt false denied true scope denied false
+child 4 answer true excerpt false denied true scope denied true
+terminal completed host reads 1
+deny
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+queued wake waiting_for_reply true
+reply answered
+duplicate rejected
+child 2 answer true excerpt false denied false scope denied false
+pending waiting_for_reply pi/agents/explorer.md host reads before approval 0
+nested false {"runId":"d3135e08-89ab-4bb2-a02b-9fe92f9420b0","requestId":"8b3827fb-7248-498e-b166-ae2ad0a78c07","decision":"denied"} undefined
+child 3 answer true excerpt false denied false scope denied false
+child 4 answer true excerpt false denied false scope denied true
+terminal completed host reads 0
+cancel
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+stopped cancelled
+late rejected
+timeout
+child 0 answer false excerpt false denied false scope denied false
+child 1 answer false excerpt false denied false scope denied false
+wait waiting_for_reply question found lead wakes 0
+stopped timed_out
+late rejected
+wait completed undefined 20
+registered drift csl-tasks: Workspace evidence changed: src/f9.txt
+drift Review invalidated by drift
+explorer limit_reached

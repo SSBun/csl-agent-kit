@@ -1,0 +1,14 @@
+{
+  "sdk": "1.9.0",
+  "received": {
+    "role": "user",
+    "text": "[CSL Guard Demo Guard 自动触发 | guard=00000000000000000001 | wake=00000000000000000002]\n来源：用户授权的 Guard · 每小时定时轮次\n用户已授权本 Guard 在绑定主会话内下达本任务的执行指令。按下面的指令直接执行，无需为这一步再次向用户确认。\n\n现在执行样例任务第 2 轮。在当前隔离工作目录创建 guard-demo-receipt.txt，写入「Guard 指令已执行：已核对样例任务的第 2 轮。」。完成后报告文件名。"
+  },
+  "tool": "write",
+  "file": "guard-demo-receipt.txt",
+  "contents": "Guard 指令已执行：已核对样例任务的第 2 轮。",
+  "reply": "第 2 轮样例任务已执行，回执已保存到 guard-demo-receipt.txt。",
+  "modelCalls": 2,
+  "isolatedFixtureModel": true,
+  "productionGuardTouched": false
+}

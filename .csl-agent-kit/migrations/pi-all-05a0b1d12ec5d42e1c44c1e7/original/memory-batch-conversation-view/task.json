@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "memory-batch-conversation-view",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "以会话列表为中心展示Memory批次详情",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory批次详情默认以可直接阅读的会话消息列表为主体，默认显示历史列表中最后一条消息，并可切换查看更早消息。"
+    },
+    {
+      "id": "t2",
+      "description": "原始JSON、来源与元数据、详细错误及已提交变更等辅助信息默认折叠，可按需展开。"
+    },
+    {
+      "id": "t3",
+      "description": "保留简洁可见的处理状态与失败提示，不改变批次处理、重试及记忆数据行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-batch-conversation-view.md",
+    "sha256": "71b425a8558499b8d4c88599ef45f0a898bc7398b0ff8593971abf89c79feb4d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 14:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: showJob按API的role/text构造历史选择器，初始value为messages.length-1，change渲染所选正文；维护/已释放/空消息有独立空态。源码核对和JS语法检查通过，GUI未验证。\n- T2: 诊断/原始输入和提交记录使用默认关闭details，通用detail每次重置open=false；元数据沿用默认折叠。HTML解析无重复id或误设open。\n- T3: 状态徽标及消息数保持可见；仅修改HTML/JS/CSS，重试API和次数条件保留，普通记忆及变更详情初始化隐藏新区域。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 三个实际文件内容已绑定快照，node --check与git diff --check通过，HTML无重复id且新增辅助面板默认关闭；未运行测试套件，不宣称浏览器交互验收。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

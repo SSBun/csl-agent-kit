@@ -1,0 +1,247 @@
+{
+  "schema": "task/v2",
+  "id": "delegation-cost-evals",
+  "title": "评测资源敏感的子代理委派决策",
+  "version": 16,
+  "updatedAt": "2026-12-20T08:33:12.233Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T08:25:13.395Z",
+  "scope": "专项离线评测、采集诊断和授权测试",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "eval",
+      "description": "区分直接工具和委派，覆盖简单与复杂任务、必要审查和采集异常"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "policy",
+      "description": "建立决策样例和计分口径"
+    },
+    {
+      "id": "trace",
+      "description": "对接真实轨迹并修正生命周期判断"
+    },
+    {
+      "id": "verify",
+      "description": "运行测试和核查输出"
+    }
+  ],
+  "startedAt": "2026-12-20T08:25:21.230Z",
+  "states": {
+    "policy": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:25:47.244Z",
+      "result": "默认直接执行写入契约、任务操作和 spawn 描述。新增 13 题独立决策集，区分直接工具和实际代理。",
+      "finishedAt": "2026-12-20T08:26:50.728Z"
+    },
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:26:50.893Z",
+      "result": "采集器新增脱敏失败标记、正常 settled 收尾和自主模式同轮耗时及用量信号。",
+      "finishedAt": "2026-12-20T08:28:09.289Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-20T08:28:09.427Z",
+      "result": "复跑评测 18、Hooks 30、Pi 53 项全通过。Task 质量通过，agent-hooks 与 HEAD 同为 1486 估计 Token 警告。",
+      "finishedAt": "2026-12-20T08:30:50.210Z"
+    }
+  },
+  "results": {
+    "eval": "13 个首轮调度决策样例覆盖简单直接执行、并行机会、明确委派与审查。七项新增测试已接入 test:evals，合成轨迹核对正常及失败、配对与成本。分组复跑共 101 通过。类型及探针通过，无新线上采样。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "skills/meta/task/references/operations.md",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "pi/extensions/csl-subagent.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "evals/subagent/delegation.mjs",
+      "change": "created"
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "evals/subagent/README.md",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "evals/subagent/observe.mjs",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "tests/subagent-delegation.test.mjs",
+      "change": "created"
+    },
+    {
+      "id": "file7",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "tests/agent-hooks.test.js",
+      "change": "modified"
+    },
+    {
+      "id": "file8",
+      "kind": "file",
+      "targetIds": [
+        "eval"
+      ],
+      "path": "evals/scripts/evals.js",
+      "change": "modified"
+    }
+  ],
+  "summary": "默认直接执行并区分工具并行，评测新增委派不足和多余派发指标。首轮并发 Hooks 时间预算耗尽，分组通过；旧路由断言已更新。保留预存预算警告。",
+  "review": {
+    "grade": "R2",
+    "reason": "核对行为指导、计分和轨迹有效性",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/scripts/evals.js",
+        "sha256": "9974eddc63e3b5c0ddc28e667041d1cb52a51ecccd6a31ff9a801dc791269ef6",
+        "git": "f7539f1d00004f6971465735e9d25983deea8d34ab194fd128533da829b9fd54"
+      },
+      {
+        "file": "evals/subagent/README.md",
+        "sha256": "4d29edbda0b080fda78ecd61cf1ad08c1a30a9b88015a2bdf65f970debd15811",
+        "git": "ecfe9a60133b352f547c1197d356385c79900ef64b0b695cd328392db5a1ea15"
+      },
+      {
+        "file": "evals/subagent/delegation.mjs",
+        "sha256": "09d63d5c278c0fd1caf245f24d6f675b10e80f9e9eb6bce7b55f50db528601b5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/observe.mjs",
+        "sha256": "3fc6453938d060f3b28e47d2fa733265f2c028eb1e07dfbc2f94fe8046379393",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "699cabaa42951d23e45087e0ebd18f49f15567295e49d9aa7be38327f9ad39d8",
+        "git": "a272495c1e6ac4e734a64a21d05d166aa1e70dd1feb4eba1055b081a17806947"
+      },
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+        "sha256": "b912d96d6ae1c5a1578a6d2fc6b47799c10c68f6d12cb8b52d953beceb9d753f",
+        "git": "68e840c73d4786dde33d8b91c306160e9490df61c55079fd78249bb754ac4c6d"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "d5cb8fc86c53f8b05136a969c87257b95822eb857adf1e027a125fca756fe23c",
+        "git": "525083b1901c224cffe0ddc03e33c5aa8646e4f545d2a811af072ede87c68a63"
+      },
+      {
+        "file": "tests/agent-hooks.test.js",
+        "sha256": "ea05d74ffc5a2ed282ef5c9f300a27836a6342e3b80008bd1c9d9b0616d31df7",
+        "git": "72988e21165ea04a58e6d2ac5477ee1c8b1da9234dc7bf19aba0376a1cc599df"
+      },
+      {
+        "file": "tests/subagent-delegation.test.mjs",
+        "sha256": "1e76b8da7985fa04e3a31440ade7b242f9a6b7ae3b81dfd9df5140f268cd9f7f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6659705b71c94e8fe6b973a24d884ca0901d9dbe3d3eef6e9cd7fa1570b04261",
+    "snapshot": "snapshot:delegation-cost-evals:6659705b71c94e8fe6b973a24d884ca0901d9dbe3d3eef6e9cd7fa1570b04261",
+    "extra": [
+      {
+        "file": "evals/subagent/runner.mjs",
+        "sha256": "5f45d301cbd5de4e272fe7a0e16d960df264a9f94396b7008312286e11377cb6"
+      },
+      {
+        "file": "evals/subagent/dispatch.mjs",
+        "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+      },
+      {
+        "file": "evals/subagent/observe.md",
+        "sha256": "d35d3859c6925f42e3db85c584091669fc8bdf8e335e22a10b89c84200c2e78a"
+      },
+      {
+        "file": "evals/reviewer/cases.mjs",
+        "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+      },
+      {
+        "file": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+        "sha256": "d88de9e39fc745ea0c9a686a2d68b7ff3e4098835d7a93474addd7d23b65a721"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T08:32:59.809Z",
+      "kind": "review",
+      "text": "复核决策计分、成本配对、取消及重试条件；独立审查无阻塞。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "4d66ed6d-f829-4d3a-a891-657fd18cd509",
+      "snapshot": "snapshot:delegation-cost-evals:6659705b71c94e8fe6b973a24d884ca0901d9dbe3d3eef6e9cd7fa1570b04261",
+      "outcome": "no blocking findings",
+      "archiveHash": "79d3a90ccea54973d4213ff28bda1bd3c0cbb19f2b4059086fe094f44b1afe86"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复审后再次分组运行 18+30+53=101 项全通过，无跳过。入口 TypeScript、Pi RPC probe、差异检查通过。agent-hooks 1486 Token 警告已在 Git HEAD 复核一致。无真实模型行为结论。",
+    "at": "2026-12-20T08:33:11.817Z"
+  },
+  "completedAt": "2026-12-20T08:33:12.233Z"
+}

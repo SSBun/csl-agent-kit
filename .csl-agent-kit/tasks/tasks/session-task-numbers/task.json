@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "session-task-numbers",
   "title": "会话任务短编号与自然语言引用",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "显示编号并向 Agent 提供映射"
+      "description": "显示编号并向 Agent 提供映射",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对重排、重载及引用"
+      "description": "核对重排、重载及引用",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T02:55:02.037Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "编号仅在同一分支有效，按首次聚焦分配；未运行单元测试或真实 Pi。",
   "review": {
-    "grade": "R1",
     "reason": "局限于单一扩展的显示和只读 ID 解析。沿用已有分支记录，无持久化迁移，查询不改变焦点或执行状态，变更可逆。模拟检查重排、恢复、无效编号和双语引用，静态类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-task-overlay.ts",
@@ -67,5 +72,13 @@
     "evidence": "核对正式扩展类型、同一分支恢复和编号只读查询结果。",
     "at": "2026-12-17T02:56:41.503Z"
   },
-  "completedAt": "2026-12-17T02:56:41.604Z"
+  "completedAt": "2026-12-17T02:56:41.604Z",
+  "notes": [
+    {
+      "at": "2026-12-17T02:56:41.503Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

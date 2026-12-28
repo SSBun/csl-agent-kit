@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-036",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "发布 CSL Agent Kit 新版本",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "审查全部本地改动、版本来源、git 远端与 npm 已发布版本，建议最小合适的目标版本。"
+    },
+    {
+      "id": "s2",
+      "description": "获得用户对目标版本、远端发布动作和 npm 登录后的明确确认。"
+    },
+    {
+      "id": "s3",
+      "description": "更新版本号、CHANGELOG 与必要发布元数据，并运行规则审计。"
+    },
+    {
+      "id": "s4",
+      "description": "运行完整测试、打包与 npm 发布演练，复核发布内容。"
+    },
+    {
+      "id": "s5",
+      "description": "提交全部本地改动并创建本地版本标签。"
+    },
+    {
+      "id": "s6",
+      "description": "推送 `main` 与 `v3.0.0`。"
+    },
+    {
+      "id": "s7",
+      "description": "使用 npm 一次性验证码发布公开包。"
+    },
+    {
+      "id": "s8",
+      "description": "验证远端提交、标签与 npm dist-tag，记录发布结果和剩余风险。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-036.md",
+    "sha256": "e68364e4847462dae1780796edb6f1f7f56154282268269324bf89fdaa5d877a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "pending",
+      "s8": "pending"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 审查全部本地改动、版本来源、git 远端与 npm 已发布版本，建议最小合适的目标版本。\n- [x] 获得用户对目标版本、远端发布动作和 npm 登录后的明确确认。\n- [x] 更新版本号、CHANGELOG 与必要发布元数据，并运行规则审计。\n- [x] 运行完整测试、打包与 npm 发布演练，复核发布内容。\n- [x] 提交全部本地改动并创建本地版本标签。\n- [x] 推送 `main` 与 `v3.0.0`。\n- [ ] 使用 npm 一次性验证码发布公开包。\n- [ ] 验证远端提交、标签与 npm dist-tag，记录发布结果和剩余风险。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

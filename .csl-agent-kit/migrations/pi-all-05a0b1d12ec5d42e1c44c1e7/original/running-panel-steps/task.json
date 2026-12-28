@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "running-panel-steps",
+  "title": "会话面板显示运行中任务全部步骤",
+  "version": 8,
+  "updatedAt": "2026-12-17T12:45:36.960Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T12:44:16.734Z",
+  "scope": "Pi 会话面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "运行中任务按计划顺序展示全部步骤和状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T12:44:16.831Z",
+  "results": {
+    "t1": "工作区 summary → taskStatus 渲染 1/3 显示 ✓ ▶ ○ 三行，1/7 显示全部七行含阻塞与四个待办，子任务行 ID 正确。未在实时终端验证。"
+  },
+  "deliverables": [
+    {
+      "id": "panel",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "运行中任务按计划顺序显示全部步骤。已验证渲染输出，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "展示全部步骤的要求明确，仅影响面板和预览的行生成，易回退且不写任务数据。三步和七步渲染核对了顺序、计数和点击映射。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "4dc51acc08e273ecbd2f3f8d98de18716d747e3f1924fb0ddb182207d23dab98",
+        "git": "ec664d4007ca01389950779e7eb75a88189435956fc25db4249c8f48a35a3fed"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a0a5ba570a661f1c82e22f132cc018cc804b016bca9b8a77ed308b7c7581ac53",
+    "snapshot": "snapshot:running-panel-steps:a0a5ba570a661f1c82e22f132cc018cc804b016bca9b8a77ed308b7c7581ac53"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核渲染直接遍历完整计划，三步及七步输出均匹配进度，git diff --check 通过。",
+    "at": "2026-12-17T12:45:36.807Z"
+  },
+  "completedAt": "2026-12-17T12:45:36.960Z"
+}

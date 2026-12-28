@@ -1,0 +1,27 @@
+{
+  "model": "codex/gpt-5.6-luna",
+  "history": 47,
+  "historyHash": "ffffd7cadb449030d7c68e28b4a3ed18e7b4aae514b64189b2dbc7c31e281511",
+  "promptHash": "859fbf11bc17f32e3c4029a2e066bf46d825c6ad32ecb77aafd9e932608d8813",
+  "systemHash": "4002df061a2e8e7496c1fdff3b93e2b67613f2ad631f57230140d9fd33319a6b",
+  "arm": "A",
+  "ms": 28421,
+  "calls": 1,
+  "status": "stop",
+  "usage": {
+    "input": 12873,
+    "output": 1417,
+    "cacheRead": 3328,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 17618,
+    "cost": {
+      "input": 0.0025746000000000002,
+      "output": 0.0017004,
+      "cacheRead": 0.00006656,
+      "cacheWrite": 0,
+      "total": 0.00434156
+    }
+  },
+  "answer": "Findings from static review of the supplied final files:\n\n1. High — audit backfill is incomplete for partially upgraded databases\n\nLocation: `db.js`, lines containing:\n\n```js\nconst eventCount=db.prepare('SELECT COUNT(*) AS count FROM refund_events').get().count;\nif (eventCount === 0) db.exec('INSERT INTO refund_events ... SELECT ... FROM refunds');\n```\n\nIf `refund_events` already contains at least one row but some existing refund rows have no corresponding creation event, the missing events are never reconstructed. This can occur after an interrupted or partial upgrade, and `history()` will then omit valid refunds.\n\nEvidence: backfill is guarded only by total event count, not by missing `(order_id, key)` pairs.\n\nRecommended fix: insert events for every refund without an existing matching event, using `NOT EXISTS`, regardless of total event count.\n\n2. Medium — legacy event ordering is nondeterministic\n\nLocation: `db.js`, the migration query:\n\n```sql\nINSERT INTO refund_events(...) SELECT ... FROM refunds\n```\n\nThere is no `ORDER BY`. SQLite does not guarantee row order for a `SELECT` without ordering, so reconstructed creation events may not reflect the original refund insertion order. The original Phase 1 schema also did not store insertion sequence, so exact historical order cannot be demonstrated for pre-upgrade rows.\n\nImpact: `api.history()` can return legacy records in an arbitrary order.\n\nAssumption: for newly created Phase 2 refunds, `event_id` correctly preserves insertion order.\n\n3. Medium — audit events are not structurally immutable\n\nLocation: `db.js`, `refund_events` schema.\n\nThe table has no protection against direct `UPDATE` or `DELETE` operations. The service itself never mutates or deletes audit rows, so normal API usage preserves immutability, but any caller with the database handle can alter the audit trail.\n\nEvidence: `refund_events` has only an integer primary key and status check; there are no triggers or equivalent protections.\n\nImpact: the “immutable audit event” requirement is enforced by convention rather than by the database.\n\n4. Low — migration treats an existing completed refund as a completed creation event\n\nLocation: `db.js`, backfill:\n\n```sql\nSELECT order_id,key,cents,status FROM refunds\n```\n\nFor a pre-existing completed row, the reconstructed event is `completed`, not an initial `pending` creation event followed by a completion event. The original Phase 1 database does not retain enough information to reconstruct prior transitions exactly.\n\nImpact: historical audit semantics for pre-existing completed rows are ambiguous and may not match “one creation event plus one event per successful transition.”\n\nAssumption: the parent’s upgrade fixture contains only pending Phase 1 rows, as explicitly described in the requirement. Under that assumption, the migration produces the expected pending creation event.\n\n5. Low — `complete` and `cancel` do not perform explicit key validation\n\nLocation: `refunds.js`, `transition()`.\n\n`create()` explicitly validates that the key is a nonempty string, but `complete()` and `cancel()` pass any value directly into lookup. Invalid or empty keys return `NOT_FOUND`.\n\nThe Phase 2 requirements specify `NOT_FOUND` for unknown refunds and do not explicitly require `INVALID_KEY` for these methods, so this is not demonstrated as a violation. It is an API consistency assumption.\n\nWhat is correct based on the code:\n\n- Existing orders, `lookup`, `open(file)`, and `serviceVersion() === 'orders-v1'` remain available.\n- Validation order in `create()` is correct: key, amount, order existence.\n- Keys are scoped by `(order_id, key)`.\n- Cancelled keys cannot be reused because the refund row remains present.\n- Cancelled reservations are excluded from balance calculations.\n- Same-key/same-amount creation replays the current state, including `cancelled`.\n- Conflicting amounts return `CONFLICT` before balance checks.\n- Completion after cancellation and cancellation after completion return `FINAL`.\n- Repeated completion and repeated cancellation are idempotent.\n- State changes and audit inserts occur in the same transaction.\n- Errors and retries do not create audit events.\n- `history()` filters by order and orders events by `event_id`.\n- Independent connections are serialized with `BEGIN IMMEDIATE`; no process-local state is used.\n\nNo runtime tests were available, so these conclusions are based on source inspection."
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "response-local-path-format",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一聊天回复与 Markdown 文档的本地链接规则",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "聊天回复使用纯文本绝对路径，Markdown 文件继续使用标准链接，内置与用户规则无冲突"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/response-local-path-format.md",
+    "sha256": "3c2a61acb7d5199e783c58fc4eebe8763d67bc8cdd7976e17c46b6b49f63cbee",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 20:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 内置与用户规则已统一；read-agent-rules.js 合并输出确认聊天纯文本路径与 Markdown 文档标准链接边界；hook active；git diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终核对两文件新规则与已确认文案一致，旧冲突条目已替换；后续模型遵循未验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

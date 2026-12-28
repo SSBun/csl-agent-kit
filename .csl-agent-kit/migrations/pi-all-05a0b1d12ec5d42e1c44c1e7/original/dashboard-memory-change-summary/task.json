@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-memory-change-summary",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "记忆变更浮窗增加快速摘要",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在记忆文件变更浮窗标题下、前后对比上方展示简明变更摘要，便于快速了解本次改了什么。"
+    },
+    {
+      "id": "t2",
+      "description": "摘要依据实际变更记录，保留原始文件前后对比及现有操作。"
+    }
+  ],
+  "scope": "仅在记忆文件变更浮窗增加摘要，沿用现有终端风格。不增加模型请求、不修改记忆文件或后台逻辑，不重启服务。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-memory-change-summary.md",
+    "sha256": "6158658f0c2215c561cdbb9cb66769eb130707d12c9d10d3e8c2799f84600044",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 14:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在标题下、前后对比前增加按文件展示的摘要区域。\n2. 复用实际change.reason作为提交说明，同时显示scope和文件名；缺失说明时明确提示，不臆测内容。\n3. 核验多文件/单项变更、详情切换清理、窄屏与纯文本安全展示。",
+    "result": "- T1: 真实Chrome观察浮窗标题下、comparison上方显示变更摘要；2文件记录显示2项，单项显示1项，桌面和390px窄屏无溢出。\n- T2: 摘要逐项与真实change.reason一致，显示scope及文件名；原前后对比及actions保留，核对视图清空摘要，纯文本与缺说明回退检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终JS语法及git diff检查通过，截图与源码绑定当前快照；两轮真实Chrome检查符合Target。无需服务重启，task_focus绑定失败已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "clickable-memory-dashboard-label",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "点击 Pi Memory 状态标签打开 Dashboard",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 状态栏的 Memory 标签可点击，并打开现有 Memory Dashboard 页面。"
+    },
+    {
+      "id": "t2",
+      "description": "保留现有 Memory 状态文字、颜色和队列统计。"
+    }
+  ],
+  "scope": "只修改 Memory 状态栏入口，不修改自动恢复、队列调度、权限或 Dashboard 服务实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/clickable-memory-dashboard-label.md",
+    "sha256": "bf3a3f5709248970eaa73e80387d8b824a7ead03824adee19b04ca37eb39415c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 14:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对 Pi 底栏超链接与现有 Dashboard 地址接口。\n2. 为各状态的 Memory 标签添加链接，保留终端能力回退。\n3. 验证语法、真实页面可达性、链接格式和底栏宽度处理。",
+    "result": "- T1: Memory标签使用现有pi-tui hyperlink链接到service.dashboard返回的地址；实际Dashboard HTTP200，当前终端hyperlinks=true，底栏truncateToWidth保留OSC8。需/reload加载，未实测鼠标点击。\n- T2: 与修改前副本比较，formatMemoryStatus和计数保持不变；所有状态仅包装Memory一词，宽度不变且链接在后续文字前关闭；不支持链接和非TUI保留纯文字。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 再次语法与git diff --no-index --check通过，最终源码快照已固定，前后对比仅目标范围。当前会话须/reload；真实页面可达，终端点击手势未实测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

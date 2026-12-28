@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-pi-sop-candidates-to-agent-hooks",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Pi 的 SOP 候选检索迁入内置 Agent Hooks",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Pi 的候选 SOP 检索以默认启用的内置 prompt-submit 规则运行，可独立查看、启用和停用。"
+    },
+    {
+      "id": "t2",
+      "description": "普通消息和排队消息沿用现有候选匹配与展示，既有工具前提醒随候选状态工作。"
+    },
+    {
+      "id": "t3",
+      "description": "迁移范围为 Pi 的候选检索，保留 SOP 摘要和其他宿主的现有行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/migrate-pi-sop-candidates-to-agent-hooks.md",
+    "sha256": "b965a2b0dc5c1526c3f2092f5e8ec80535fe6aa9dcc3e4a0f3f321906c021074",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 13:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 为 Pi 的 `prompt-submit` 增加内置规则，复用现有 SOP 匹配器。\n2. 让 Pi 从规则返回的候选生成现有摘要和提醒，验证普通消息、排队消息与独立启停。",
+    "result": "- T1: 内置规则默认启用。隔离环境通过实际 CLI 停用与恢复，并由当前 Pi 分发器消费。\n- T2: 普通和排队消息生成相同的项目 SOP 候选格式，工具前只提醒一次，停用后无候选和提醒。\n- T3: SOP 摘要停用前后逐字一致。Codex 和 Claude Code 分发不匹配新规则，现有宿主注册文件保持原样。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对五份改动内容快照和两仓差异格式，发行清单包含可执行入口。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

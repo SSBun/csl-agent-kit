@@ -1,0 +1,27 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-e9fcfyqj C02 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264755.249 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264755.362 call_2 created tool {"missionId":"b5b9a5bacc66f843774c","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264756.336 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264757.28 call_4 registered tool {"schema":"task/v3","id":"mission-b5b9a5bacc66f843774c-1","title":"Concurrent #1","version":2,"updatedAt"
+1264757.511 call_5 spawn tool Focused task: mission-b5b9a5bacc66f843774c-1
+1264757.807 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264757.808 call_7 spawn tool {"runId":"96b85b86-1d81-49a3-94e7-ed55a4b12b5e","panelTaskId":"mission-b5b9a5bacc66f843774c-1","panelTitl
+1264757.811 branch A
+1264758.046 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264758.047 call_9 spawn tool {"runId":"1409266a-021f-458b-8047-6ef957c6e2aa","panelTaskId":"mission-b5b9a5bacc66f843774c-1","panelTitl
+1264758.056 branch B
+1264758.294 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264758.295 call_11 spawn tool {"runId":"dee75a1a-873b-496f-af15-c3508b2a5730","panelTaskId":"mission-b5b9a5bacc66f843774c-1","panelTitl
+1264758.298 branch C
+1264758.321 overlap ['96b85b86-1d81-49a3-94e7-ed55a4b12b5e', '1409266a-021f-458b-8047-6ef957c6e2aa', 'dee75a1a-873b-496f-af15-c3508b2a5730']
+1264758.801 call_12 waiting tool {"status":"results","results":[{"runId":"96b85b86-1d81-49a3-94e7-ed55a4b12b5e","panelTaskId":"mission-b5b
+1264758.808 wait results {'status': 'results', 'results': [{'runId': '96b85b86-1d81-49a3-94e7-ed55a4b12b5e', 'panelTaskId': 'mission-b5b9a5bacc66f843774c-1', 'panelTitle': 'Check A', 'turnLimit': 10, 'compactionFailed': False, 'compactionTokens': 0, 'agentId': '8d8a54da-51c1-442c-add9-5a9b35b999a3', 'delivery': 'collected',
+1264761.286 call_13 settling tool RESULT in_progress
+
+1264761.382 settled blocked {'code': 'node_blocked', 'message': 'b: Branch failure', 'recovery': 'Resolve the held step or child Task before resuming this mission.', 'at': 1798444509105, 'taskId': 'mission-b5b9a5bacc66f843774c-1', 'runId': 1} 0 0
+1264761.382 PASS C02
+t\":1798444506299,\"toolCalls\":0,\"usage\":{\"input\":0,\"output\":0,\"total\":0,\"estimatedUSD\":null},\"updates\":[],\"output\":\"{\\\"branch\\\": \\\"C\\\", \\\"items\\\": [71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]}\"}],\"remaining\":[]}"}]]
+["tool_execution_start","bash",null,null,null]
+["tool_execution_end","bash",null,false,[{"type":"text","text":"RESULT in_progress\n"}]]
+["agent_settled",null,false,null,null]
+

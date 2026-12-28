@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "guard-281560f75948d286771f-2",
+  "title": "Local Clock #2",
+  "version": 7,
+  "updatedAt": "2026-12-27T08:37:07.857Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T08:36:46.916Z",
+  "scope": "仅执行本轮。使用 bash 运行 date '+%Y-%m-%d %H:%M:%S %Z' 获取电脑本地时间。将原始输出作为本轮 Task 的验收证据，完成该 Task 后在聊天中只输出本轮时间。",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "delivery",
+      "description": "仅执行本轮。使用 bash 运行 date '+%Y-%m-%d %H:%M:%S %Z' 获取电脑本地时间。将原始输出作为本轮 Task 的验收证据，完成该 Task 后在聊天中只输出本轮时间。",
+      "acceptanceCriteria": [
+        "本轮已通过 date 读取并记录电脑本地时间，包含秒和时区"
+      ]
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-27T08:36:46.959Z",
+  "results": {
+    "delivery": {
+      "summary": "2026-12-27 16:37:07 CST",
+      "evidence": [
+        {
+          "kind": "command",
+          "command": "date '+%Y-%m-%d %H:%M:%S %Z'",
+          "exitCode": 0,
+          "observed": "2026-12-27 16:37:07 CST",
+          "criteria": [
+            "本轮已通过 date 读取并记录电脑本地时间，包含秒和时区"
+          ]
+        }
+      ]
+    }
+  },
+  "childVersions": {},
+  "summary": "2026-12-27 16:37:07 CST",
+  "required": false,
+  "review": {
+    "reason": "本机时间只读查询，直接核对原始输出，无行为变更或外部影响，低风险且无审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "27980af2937d6b91a81426959b692cb4ec0ac8e9bad49051459bb8d5f3517a33",
+    "snapshot": "snapshot:guard-281560f75948d286771f-2:27980af2937d6b91a81426959b692cb4ec0ac8e9bad49051459bb8d5f3517a33"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "2026-12-27 16:37:07 CST",
+    "at": "2026-12-27T08:37:07.747Z"
+  },
+  "completedAt": "2026-12-27T08:37:07.857Z"
+}

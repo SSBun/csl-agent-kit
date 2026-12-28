@@ -1,0 +1,83 @@
+{
+  "taskId": "guard-loop-close",
+  "snapshot": "snapshot:guard-loop-close:41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f",
+  "files": [
+    "README.md",
+    "pi/GUARDS.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-controller.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：普通 loop 已在途的轮次跨过截止时间后仍可关闭；截止时间阻止新投递。",
+        "location": "pi/lib/embedded-guard.ts:379–443；pi/extensions/csl-guard.ts:212–233",
+        "observed": "tool_call 经 eligible 检查；eligible 对 taskOnly 且 pending.seen 的轮次豁免截止时间，因此关闭 Task 的工具调用仍可执行。tick 在存在 pending 时先处理在途状态，不进入新投递的到期分支。agent_settled 随后结算，下一次 tick 才将未完成计划置为 limit_reached。反向检查：尚未接收的 wake 不享受豁免，截止后不能启动。"
+      },
+      {
+        "requirement": "普通 loop 按主 Agent 完成或出错取消关闭计轮，无专用工具、回执或结果校验要求。",
+        "location": "pi/lib/guard-loop.ts:7–40、100–128；pi/lib/embedded-guard.ts:54–75、454–467、517–531；bin/tasks/lifecycle.js:123–131",
+        "observed": "新 loop 拒绝工具绑定配置；普通 loop 不收集工具回执。completed 和 cancelled 均进入结算并增加 finished，cancelled 另增加 failed，verified 不增加；结算删除当前 round，重复 settled 无 pending 可再次计数。开放任务仅更新进展和重试预算，不计轮。cancel 要求有效状态和非空原因。"
+      },
+      {
+        "requirement": "暂停、停止、中断及恢复保留断点，避免重复投递已关闭轮次。",
+        "location": "pi/lib/embedded-guard.ts:121–136、277–287、347–363、439–444；pi/extensions/csl-guard.ts:60–64",
+        "observed": "暂停或停止在途轮次会记录历史并清除 pending，界面入口同时请求中止；中断的开放任务保留 unknown，不能直接 resume。重启遇到普通 loop 已关闭的 Task 会直接结算，开放 Task 则保留 unknown。receive 校验当前 attempt、内容及 seen，旧 wake 或重复 wake 不能再次接收。"
+      },
+      {
+        "requirement": "单一 goal 保留独立校验；旧工具绑定 loop 保留原约束。",
+        "location": "pi/lib/embedded-guard.ts:174–258；pi/lib/guard-controller.ts:65–107；pi/lib/guard-loop.ts:16–39、105–118；pi/lib/guard-evaluator.ts:7–35",
+        "observed": "goal 仍要求独立审查锁、验证与审查通过，并通过独立 evaluator；接受前核对任务版本、评估身份、评估记录摘要和文件观察证据。异常阻塞接受，过期评估不能关闭新版本任务。恢复旧工具绑定 loop 时 taskOnly 为 false，仍检查原合同、验证及投递回执，没有套用普通 loop 的豁免。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决（按用户指定问题复核）。当前 eligible 已允许已接收的普通 loop 在截止后继续关闭 Task，结算路径不再以截止时间拒绝计轮。所供 ledger.entries 为空，没有其他历史条目可分类。"
+    ],
+    "authorEvidence": "已阅读 tests/guard-controller.test.mjs 全文。60–76 行新增 completed/cancelled 两种跨截止关闭用例，77–98 行覆盖无回执出错取消计轮；这些是作者提供的测试源码，本次未运行，未视为已通过的运行证据。未提供其他作者执行记录。",
+    "limits": "本次为只读静态审查，已从头完整读取 review.files 所列十个文件，并检查相关差异、Task 存储与生命周期、evaluator 入口。未执行测试或修改文件；未完整审计通用 subagent 运行时。审查对象为宿主指定 snapshot:guard-loop-close:41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f，摘要一致性按用户要求由宿主核对。未发现有证据支持的阻塞缺陷。"
+  },
+  "runId": "82b7aeed-d83c-4c86-8b3e-ac8c47fdf9dd",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/guard-goal.ts",
+      "sha256": "70f923a425d96b60d1f16835c9d6315ccf396e29e23d9a39e6eb25ea00a2c814"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "efa2f0b0076d68f7f8986ecf6fe8c81c3fcd7921b184dd8e82f4c9a0d320feb9"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5392c4e3d7cfc688002b7205de6b49610314f659505c07d804cf8c2fda24a612"
+    },
+    {
+      "file": "pi/lib/guard-evaluator.ts",
+      "sha256": "7b1640a31a61f1769b3819e84aeed637d82ddabd477fefa56cf3d9591d06499f"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决（按用户指定问题复核）。当前 eligible 已允许已接收的普通 loop 在截止后继续关闭 Task，结算路径不再以截止时间拒绝计轮。所供 ledger.entries 为空，没有其他历史条目可分类。"
+  ],
+  "checks": "TR-1：普通 loop 已在途的轮次跨过截止时间后仍可关闭；截止时间阻止新投递。 (pi/lib/embedded-guard.ts:379–443；pi/extensions/csl-guard.ts:212–233): tool_call 经 eligible 检查；eligible 对 taskOnly 且 pending.seen 的轮次豁免截止时间，因此关闭 Task 的工具调用仍可执行。tick 在存在 pending 时先处理在途状态，不进入新投递的到期分支。agent_settled 随后结算，下一次 tick 才将未完成计划置为 limit_reached。反向检查：尚未接收的 wake 不享受豁免，截止后不能启动。\n普通 loop 按主 Agent 完成或出错取消关闭计轮，无专用工具、回执或结果校验要求。 (pi/lib/guard-loop.ts:7–40、100–128；pi/lib/embedded-guard.ts:54–75、454–467、517–531；bin/tasks/lifecycle.js:123–131): 新 loop 拒绝工具绑定配置；普通 loop 不收集工具回执。completed 和 cancelled 均进入结算并增加 finished，cancelled 另增加 failed，verified 不增加；结算删除当前 round，重复 settled 无 pending 可再次计数。开放任务仅更新进展和重试预算，不计轮。cancel 要求有效状态和非空原因。\n暂停、停止、中断及恢复保留断点，避免重复投递已关闭轮次。 (pi/lib/embedded-guard.ts:121–136、277–287、347–363、439–444；pi/extensions/csl-guard.ts:60–64): 暂停或停止在途轮次会记录历史并清除 pending，界面入口同时请求中止；中断的开放任务保留 unknown，不能直接 resume。重启遇到普通 loop 已关闭的 Task 会直接结算，开放 Task 则保留 unknown。receive 校验当前 attempt、内容及 seen，旧 wake 或重复 wake 不能再次接收。\n单一 goal 保留独立校验；旧工具绑定 loop 保留原约束。 (pi/lib/embedded-guard.ts:174–258；pi/lib/guard-controller.ts:65–107；pi/lib/guard-loop.ts:16–39、105–118；pi/lib/guard-evaluator.ts:7–35): goal 仍要求独立审查锁、验证与审查通过，并通过独立 evaluator；接受前核对任务版本、评估身份、评估记录摘要和文件观察证据。异常阻塞接受，过期评估不能关闭新版本任务。恢复旧工具绑定 loop 时 taskOnly 为 false，仍检查原合同、验证及投递回执，没有套用普通 loop 的豁免。",
+  "authorEvidence": "已阅读 tests/guard-controller.test.mjs 全文。60–76 行新增 completed/cancelled 两种跨截止关闭用例，77–98 行覆盖无回执出错取消计轮；这些是作者提供的测试源码，本次未运行，未视为已通过的运行证据。未提供其他作者执行记录。",
+  "limits": "本次为只读静态审查，已从头完整读取 review.files 所列十个文件，并检查相关差异、Task 存储与生命周期、evaluator 入口。未执行测试或修改文件；未完整审计通用 subagent 运行时。审查对象为宿主指定 snapshot:guard-loop-close:41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f，摘要一致性按用户要求由宿主核对。未发现有证据支持的阻塞缺陷。"
+}

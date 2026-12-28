@@ -1,0 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
+const temp = process.argv[2];
+const kit = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../../../../..");
+const agentDir = path.join(temp, "agent"); fs.mkdirSync(agentDir, { recursive: true });
+process.env.CSL_AGENT_KIT_HOME = temp; process.env.PI_CODING_AGENT_DIR = agentDir; process.env.PI_OFFLINE = "1";
+const sdk = await import("/Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/index.js");
+fs.writeFileSync(path.join(agentDir, "models.json"), JSON.stringify({ providers: { "guard-click": { baseUrl: "http://127.0.0.1:1/v1", api: "openai-completions", apiKey: "unused", models: [{ id: "guard-click", name: "GUI click probe", reasoning: false, input: ["text"], cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 32000, maxTokens: 1000 }] } } }));
+const modelRuntime = await sdk.ModelRuntime.create({ authPath: path.join(agentDir, "auth.json"), modelsPath: path.join(agentDir, "models.json"), allowModelNetwork: false });
+const settingsManager = sdk.SettingsManager.inMemory({ quietStartup: true, compaction: { enabled: false }, retry: { enabled: false }, tuiMode: "fullscreen" });
+const factory = async ({ sessionManager }) => {
+  const services = await sdk.createAgentSessionServices({ cwd: temp, agentDir, modelRuntime, settingsManager, resourceLoaderOptions: { noExtensions: true, noContextFiles: true, noSkills: true, noPromptTemplates: true, noThemes: true, additionalExtensionPaths: [path.join(kit, "pi/extensions/csl-guard.ts")] } });
+  const created = await sdk.createAgentSessionFromServices({ services, sessionManager, model: modelRuntime.getModel("guard-click", "guard-click"), thinkingLevel: "off", tools: ["guard_manage"] });
+  return { ...created, services, diagnostics: services.diagnostics };
+};
+const runtime = await sdk.createAgentSessionRuntime(factory, { cwd: temp, agentDir, sessionManager: sdk.SessionManager.create(temp, path.join(temp, "sessions")) });
+const mode = new sdk.InteractiveMode(runtime, { tuiMode: "fullscreen" });
+await mode.init();
+fs.writeFileSync(path.join(temp, "ready.json"), JSON.stringify({ sdkVersion: sdk.VERSION, sessionId: runtime.session.sessionId, sessionFile: runtime.session.sessionFile, targetBlock: process.env.REX_BLOCK, testsRun: false }));
+setTimeout(async () => { await runtime.dispose(); process.exit(0); }, 600000).unref();

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-knowledge-tab",
   "title": "记忆页浏览知识条目",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入分级列表与切换"
+      "description": "接入分级列表与切换",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对数量、导航和详情"
+      "description": "核对数量、导航和详情",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T12:56:38.242Z",
@@ -86,9 +92,8 @@
   ],
   "summary": "知识子页显示当前项目82条与用户级5条，保留动态默认视图。",
   "review": {
-    "grade": "R1",
     "reason": "只读本地展示，复用已有范围解析和谓词，无授权或存储变更，全部记录可直接对照核验。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "bin/memory/core.js",
@@ -120,5 +125,13 @@
     "evidence": "实际87条与分级查询逐项一致，类型、语法及diff检查通过，模拟导航已验证，未跑项目测试。",
     "at": "2026-12-17T12:59:29.473Z"
   },
-  "completedAt": "2026-12-17T12:59:29.712Z"
+  "completedAt": "2026-12-17T12:59:29.712Z",
+  "notes": [
+    {
+      "at": "2026-12-17T12:59:29.473Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

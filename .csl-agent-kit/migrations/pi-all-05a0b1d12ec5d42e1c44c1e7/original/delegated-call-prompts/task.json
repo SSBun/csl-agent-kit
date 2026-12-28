@@ -1,0 +1,146 @@
+{
+  "schema": "task/v2",
+  "id": "delegated-call-prompts",
+  "title": "取消子代理逐次调用弹窗",
+  "version": 12,
+  "updatedAt": "2026-12-21T07:37:25.570Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T07:29:11.528Z",
+  "scope": "已委派的 host_call，保留宿主策略",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "所有已委派工具不再触发桥接层逐次确认，保留权限检查"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "bridge",
+      "description": "调整调用入口及说明并核验"
+    }
+  ],
+  "startedAt": "2026-12-21T07:29:11.608Z",
+  "states": {
+    "bridge": {
+      "status": "completed",
+      "startedAt": "2026-12-21T07:30:33.967Z",
+      "result": "移除确认分支，调整回归场景，三个文件语法检查通过",
+      "finishedAt": "2026-12-21T07:31:56.674Z"
+    }
+  },
+  "results": {
+    "t1": "静态追踪 registry → delegate → host_call，委派名单、动态策略和会话检查后进入 executeTool，无确认分支。三个文件 node --check 通过，未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "bridge",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-delegation.ts",
+      "change": "modified"
+    },
+    {
+      "id": "fixture",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/fixtures/agent-session.mjs",
+      "change": "modified"
+    },
+    {
+      "id": "case",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs",
+      "change": "modified"
+    }
+  ],
+  "summary": "所有委派调用取消桥接层逐次确认，保留宿主策略。仅静态验证。",
+  "review": {
+    "reason": "涉及工具授权边界",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "a01160f324039f19b69fda5f6e7531c794920dfe3e8e1ce480f941c7c7fbba6f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs",
+        "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "dfb71882a64330965b816349570932e0548740715062d420c539f393217e5ab5",
+        "git": "339af37e449196d621495e080afad6ff98102e36e5a67199b675d29704a4fc68"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1a1f99a9d01e388280246e17f46cb8cf35ce238b6f19685061121f83d7a9f99f",
+    "snapshot": "snapshot:delegated-call-prompts:1a1f99a9d01e388280246e17f46cb8cf35ce238b6f19685061121f83d7a9f99f",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "699cabaa42951d23e45087e0ebd18f49f15567295e49d9aa7be38327f9ad39d8"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "4e0c06a8e7b5011347b00fe018e6fb78787996f29590fd40c022afc103aa5fec"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-21T07:37:25.084Z",
+      "kind": "review",
+      "text": "核对名单、动态授权及宿主拒绝分支，无阻塞问题。未验证 SDK 运行行为。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "8f9e0631-3383-41cd-8149-d2f265d67c31",
+      "snapshot": "snapshot:delegated-call-prompts:1a1f99a9d01e388280246e17f46cb8cf35ce238b6f19685061121f83d7a9f99f",
+      "outcome": "no blocking findings",
+      "archiveHash": "136f9defc16a21b6c7469c8e4b344a742a44d9b02fc1e68912fefe7525d9371b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核三个文件语法通过，委派入口不含 ui.confirm，仍在宿主执行前后检查授权。未运行测试。",
+    "at": "2026-12-21T07:37:25.358Z"
+  },
+  "completedAt": "2026-12-21T07:37:25.570Z"
+}

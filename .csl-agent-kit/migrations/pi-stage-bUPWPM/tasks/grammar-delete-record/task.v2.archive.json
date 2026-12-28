@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "grammar-delete-record",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为语法记录添加删除按钮",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "/grammar 支持删除用户选中的单条语法记录，数据库和界面同步移除，重新打开后不再出现。"
+    },
+    {
+      "id": "t2",
+      "description": "删除不影响其他语法记录或单词闪卡。"
+    }
+  ],
+  "scope": "只为现有 /grammar 添加选中整条解析记录的删除、确认与成功/失败反馈，不执行真实学习数据删除，不改闪卡。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/grammar-delete-record.md",
+    "sha256": "099d6c726f38a6b50d2f0751689b1b1218c0c52429a3b29ad6e21ec6c1d3e765",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 17:17)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/grammar-delete-record/reviews/round-01.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: tsc、oxlint 和 diff check 通过；临时 SQLite+真实隐藏 WebView 冒烟覆盖取消、确认、成功回执后列表更新与重新读取数据库确认删除持久化。未执行测试套件或当前会话 reload。\n- T2: 临时数据库两条记录删除一条后另一条内容仍为 keep；非法负数 ID 被拒绝；未接触真实学习数据库与闪卡代码。\n- Review gate: Passed — 独立 reviewer run 7b52daaa-96de-48e5-b424-11bbbc8bf21d 无发现、无阻塞风险；round-01 报告已保存，两文件 SHA256 与审查快照一致。",
+    "verification": "- Passed: 最终两文件 SHA256 与派发一致，diff check 通过；既有类型/lint和临时DB+真实WebView冒烟证据未失效。未运行测试套件；当前会话需用户 /reload。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

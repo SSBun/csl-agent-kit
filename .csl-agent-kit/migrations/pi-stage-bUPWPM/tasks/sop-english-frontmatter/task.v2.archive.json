@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-english-frontmatter",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP English Frontmatter",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add SOP manager rule that all SOP frontmatter values must be written in English."
+    },
+    {
+      "id": "s2",
+      "description": "Convert built-in SOP frontmatter values to English."
+    },
+    {
+      "id": "s3",
+      "description": "Convert user-scoped SOP frontmatter values to English."
+    },
+    {
+      "id": "s4",
+      "description": "Validate frontmatter language, summary output, hooks, and skill metadata."
+    },
+    {
+      "id": "s5",
+      "description": "Audit changed SOP rules with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-english-frontmatter.md",
+    "sha256": "07da8f0082881ee8f597005cc7410e238d908426d353c9a537dea15f24a20670",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add SOP manager rule that all SOP frontmatter values must be written in English.\n- [x] Convert built-in SOP frontmatter values to English.\n- [x] Convert user-scoped SOP frontmatter values to English.\n- [x] Validate frontmatter language, summary output, hooks, and skill metadata.\n- [x] Audit changed SOP rules with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

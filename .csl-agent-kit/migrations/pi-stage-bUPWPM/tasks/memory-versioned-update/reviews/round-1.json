@@ -1,0 +1,183 @@
+{
+  "taskId": "memory-versioned-update",
+  "snapshot": "snapshot:memory-versioned-update:49e68801974df3ea40aee1ebcbd1054fa1922017021e1200a137cce8f04ec5b2",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "49e68801974df3ea40aee1ebcbd1054fa1922017021e1200a137cce8f04ec5b2",
+  "files": [
+    "bin/memory/cli.js",
+    "bin/memory/core.js",
+    "bin/memory/formation/decisions.js",
+    "bin/memory/graph.js",
+    "bin/memory/index-outbox.sql",
+    "bin/memory/providers/local.js",
+    "bin/memory/store.js",
+    "bin/memory/update-links.js",
+    "docs/memory-update.md",
+    "evals/memory/isolated-agent.js",
+    "tests/memory-update.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "单条 UPDATE 保留知识 ID、历史和反馈，校验范围、期望版本及结构身份",
+        "location": "bin/memory/core.js:214；bin/memory/store.js:116",
+        "observed": "UPDATE 沿 CLI → runMemory → revise(explicit=true) 进入事务；校验 scope、expectedRevision、active 状态及已有 kind/subject/key 后更新原行并追加快照。反例检查：进程 A、B 使用相同期望版本，BEGIN IMMEDIATE 将两者串行化，后提交者读到新版本并返回 REVISION_CONFLICT；不存在检查后被另一写者插入的窗口。历史快照和旧版本反馈未被覆盖。"
+      },
+      {
+        "requirement": "无变化不增加版本，重试返回原结果",
+        "location": "bin/memory/core.js:106；bin/memory/core.js:245",
+        "observed": "比较正文、适用条件、basis、规范化 metadata、排序后的来源及图支持变化；完全一致时直接生成 unchanged，不执行 UPDATE、snapshot 或 outbox 触发器。反例检查：成功后再次修改记录，再重放原幂等请求，优先从 receipt 和历史快照恢复原结果，不重新执行版本检查或写入。"
+      },
+      {
+        "requirement": "事务维护 FTS、证据和图支持，支持新增、保留、移除且不损伤他人支持",
+        "location": "bin/memory/update-links.js:7；bin/memory/graph.sql:43；bin/memory/schema.sql:62",
+        "observed": "关系计划在同一写事务内生成；新关系经正文和摘录绑定校验，edgeId 只能引用当前旧版本支持的本项目关系。应用时仅删除本知识新版本的链接，再建立完整支持集合；旧版本和其他知识的链接保留。反例检查：移除共享边支持不会删除仍有历史或其他知识链接的边；graph.apply 或 beforeCommit 抛错时，ROLLBACK 同时撤销主行、快照、FTS、证据和图支持。"
+      },
+      {
+        "requirement": "向量摘要复用、旧格式兼容及故障后持久化恢复",
+        "location": "bin/memory/providers/local.js:56；bin/memory/core.js:439；bin/memory/index-outbox.sql:1",
+        "observed": "摘要绑定模型和实际文档输入；来源变化且摘要一致时复用 embedding 并更新 revision，正文变化则先退休旧向量。旧索引通过 ADD COLUMN 兼容，缺失摘要的修订走重新计算。反例检查：同步 A 读取事件水位后，另一进程 B 更新同一 ID，触发器删除旧事件并插入更高 sequence；A 的确认条件 sequence<=watermark 不会吞掉 B 的事件。推理或同步失败不会撤销已经提交的主库结果，待同步事件保留。"
+      },
+      {
+        "requirement": "初始化、重复打开与重叠打开不破坏新增持久化结构",
+        "location": "bin/memory/store.js:85；bin/memory/index-outbox.sql:2；bin/memory/schema.sql:2",
+        "observed": "基础迁移和新增 outbox 安装分别使用写事务；新增表和触发器采用 IF NOT EXISTS。反例检查：两个连接都在事务外观察到 outbox 不存在，随后串行安装，第二次安装仍为幂等操作。只读打开不会尝试安装；旧向量格式在范围锁内升级。"
+      },
+      {
+        "requirement": "保留旧 revise 和已暂存审批，新代理纠错继续要求审批",
+        "location": "bin/memory/formation/decisions.js:87；bin/memory/formation/decisions.js:121；bin/memory/knowledge.js:129",
+        "observed": "仅新生成的 revise 提案转换为 update；身份改变或不能保留关系证据时转为 conflict。automatic 只接受 remember 的 create/reinforce，update 无法进入自动应用路径。apply 仍接受旧 revise，并校验提案摘要、审批状态和 scope。反例检查：直接以 ready 状态应用 update 被 APPROVAL_REQUIRED 拦截；旧暂存 revise 不会被重新转换。"
+      },
+      {
+        "requirement": "交付测试覆盖 UPDATE 的关键可观察结果",
+        "location": "tests/memory-update.test.js:28；evals/memory/isolated-agent.js:96",
+        "observed": "逐行静态检查了全部指定快照文件及读取续页。五个测试分别覆盖版本与重放、共享图支持与回滚、支持集替换与跨项目拒绝、CLI 双进程竞争、模拟向量服务下的复用与重启恢复；隔离代理用例检查纠错生成 update、等待审批及批准后版本增加。测试内容支持这些场景，但静态阅读不能独立证明所报告的运行结果。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "作者报告 node --test tests/memory-update.test.js 为 5/5，graph-lifecycle、contract-boundaries、isolated-agent 退出 0，并使用模拟向量服务。本次核对了 UPDATE 测试和 isolated-agent 的实际断言；未获得独立运行日志，未将作者报告视为本次执行结果。",
+    "limits": "本次为只读静态评审，范围为所给 UPDATE 快照及相关事务、schema、scope、图检索和提案调用路径；未运行测试、修改文件或操作任务状态。未验证真实向量服务的模型行为。快照文件身份与漂移由宿主 reviewScope 校验；本次没有独立执行该宿主校验。未发现有可行触发路径及可观察后果的阻断缺陷。"
+  },
+  "runId": "126819fb-b72c-4d5f-95e9-cf833adcec5b",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/recheck.js",
+      "sha256": "682f7aed130b5e9d68b07e5ee5efe4cc0403ce22df9a19adf9dc00e4bb40caab"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "304d4e3ff0dadf22bd8feaadb147b9f2cb8acec3423cbf8d875b128b3e40d40a"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "单条 UPDATE 保留知识 ID、历史和反馈，校验范围、期望版本及结构身份 (bin/memory/core.js:214；bin/memory/store.js:116): UPDATE 沿 CLI → runMemory → revise(explicit=true) 进入事务；校验 scope、expectedRevision、active 状态及已有 kind/subject/key 后更新原行并追加快照。反例检查：进程 A、B 使用相同期望版本，BEGIN IMMEDIATE 将两者串行化，后提交者读到新版本并返回 REVISION_CONFLICT；不存在检查后被另一写者插入的窗口。历史快照和旧版本反馈未被覆盖。\n无变化不增加版本，重试返回原结果 (bin/memory/core.js:106；bin/memory/core.js:245): 比较正文、适用条件、basis、规范化 metadata、排序后的来源及图支持变化；完全一致时直接生成 unchanged，不执行 UPDATE、snapshot 或 outbox 触发器。反例检查：成功后再次修改记录，再重放原幂等请求，优先从 receipt 和历史快照恢复原结果，不重新执行版本检查或写入。\n事务维护 FTS、证据和图支持，支持新增、保留、移除且不损伤他人支持 (bin/memory/update-links.js:7；bin/memory/graph.sql:43；bin/memory/schema.sql:62): 关系计划在同一写事务内生成；新关系经正文和摘录绑定校验，edgeId 只能引用当前旧版本支持的本项目关系。应用时仅删除本知识新版本的链接，再建立完整支持集合；旧版本和其他知识的链接保留。反例检查：移除共享边支持不会删除仍有历史或其他知识链接的边；graph.apply 或 beforeCommit 抛错时，ROLLBACK 同时撤销主行、快照、FTS、证据和图支持。\n向量摘要复用、旧格式兼容及故障后持久化恢复 (bin/memory/providers/local.js:56；bin/memory/core.js:439；bin/memory/index-outbox.sql:1): 摘要绑定模型和实际文档输入；来源变化且摘要一致时复用 embedding 并更新 revision，正文变化则先退休旧向量。旧索引通过 ADD COLUMN 兼容，缺失摘要的修订走重新计算。反例检查：同步 A 读取事件水位后，另一进程 B 更新同一 ID，触发器删除旧事件并插入更高 sequence；A 的确认条件 sequence<=watermark 不会吞掉 B 的事件。推理或同步失败不会撤销已经提交的主库结果，待同步事件保留。\n初始化、重复打开与重叠打开不破坏新增持久化结构 (bin/memory/store.js:85；bin/memory/index-outbox.sql:2；bin/memory/schema.sql:2): 基础迁移和新增 outbox 安装分别使用写事务；新增表和触发器采用 IF NOT EXISTS。反例检查：两个连接都在事务外观察到 outbox 不存在，随后串行安装，第二次安装仍为幂等操作。只读打开不会尝试安装；旧向量格式在范围锁内升级。\n保留旧 revise 和已暂存审批，新代理纠错继续要求审批 (bin/memory/formation/decisions.js:87；bin/memory/formation/decisions.js:121；bin/memory/knowledge.js:129): 仅新生成的 revise 提案转换为 update；身份改变或不能保留关系证据时转为 conflict。automatic 只接受 remember 的 create/reinforce，update 无法进入自动应用路径。apply 仍接受旧 revise，并校验提案摘要、审批状态和 scope。反例检查：直接以 ready 状态应用 update 被 APPROVAL_REQUIRED 拦截；旧暂存 revise 不会被重新转换。\n交付测试覆盖 UPDATE 的关键可观察结果 (tests/memory-update.test.js:28；evals/memory/isolated-agent.js:96): 逐行静态检查了全部指定快照文件及读取续页。五个测试分别覆盖版本与重放、共享图支持与回滚、支持集替换与跨项目拒绝、CLI 双进程竞争、模拟向量服务下的复用与重启恢复；隔离代理用例检查纠错生成 update、等待审批及批准后版本增加。测试内容支持这些场景，但静态阅读不能独立证明所报告的运行结果。",
+  "authorEvidence": "作者报告 node --test tests/memory-update.test.js 为 5/5，graph-lifecycle、contract-boundaries、isolated-agent 退出 0，并使用模拟向量服务。本次核对了 UPDATE 测试和 isolated-agent 的实际断言；未获得独立运行日志，未将作者报告视为本次执行结果。",
+  "limits": "本次为只读静态评审，范围为所给 UPDATE 快照及相关事务、schema、scope、图检索和提案调用路径；未运行测试、修改文件或操作任务状态。未验证真实向量服务的模型行为。快照文件身份与漂移由宿主 reviewScope 校验；本次没有独立执行该宿主校验。未发现有可行触发路径及可观察后果的阻断缺陷。"
+}

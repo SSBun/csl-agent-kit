@@ -9,7 +9,7 @@ Manage unconditional Agent behavior rules loaded at session start.
 
 ## Storage and loading
 
-Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. The injector reads only project `.csl-agent-kit/agent-rules.md`, without fallback to `.agents/agent-rules.md`. Write new or updated rules only to the new path. For old files, verify and explicitly migrate through `agent-migration` first. Never dual-write or describe unmigrated rules as loaded.
+Project rules use only `.csl-agent-kit/agent-rules.md`. Do not copy or load old rule paths.
 
 | Scope | Path | Purpose |
 |---|---|---|
@@ -34,7 +34,7 @@ Every scope uses one `agent-rules.md` Markdown list. Each top-level `-` item is 
 3. Add, edit, remove, or list rules. Merge or skip duplicates and preserve unrelated rules.
 4. Write user and project files atomically. Keep the built-in file version-controlled with the package.
 5. Report the changed scope and path. Changes take effect on the next session start; the current session is not retroactively updated.
-6. Verify `inner:agent-rules` with `node skills/meta/agent-hooks/scripts/agent-hooks.js show inner:agent-rules --host pi`, then verify built-in, user, and project combinations and their merge order.
+6. Verify `inner:agent-rules` with `node skills/meta/agent-hooks/scripts/agent-hooks.js show inner:agent-rules`, then verify built-in, user, and project combinations and their merge order.
 
 ## Boundaries
 

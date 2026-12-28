@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "task-recovery-navigation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "展示 Task 恢复动作与阻塞条件",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "未完成任务可记录并展示当前产物、下一动作与必要输入，复用现有 Plan 和 Block。"
+    },
+    {
+      "id": "t2",
+      "description": "任务导航展示有用恢复提示，兼容历史任务且不自动关闭或迁移它们。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-recovery-navigation.md",
+    "sha256": "73adef99b4a0a867d706f655b89014985a06671564970e878695c26ab8126799",
+    "kind": "task",
+    "parent": "optimize-task-workflow",
+    "status": "completed",
+    "original": "Completed (2026-10-22 20:53)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在既有Plan和Block中约定可选恢复事实，保留旧任务兼容。\n2. CLI JSON与Pi只读导航展示明确记录的事实，保持状态与完成门槛不变。\n3. 检查解析、宽度、输入清理与无写入边界后记录证据。\n- Current artifacts: [恢复投影](../../../skills/meta/csl-tasks/shared/lib/task-core.js)、[Pi导航](../../../pi/extensions/csl-task-overlay.ts)。\n- Next action: 完成恢复导航回归与当前内容核对。\n- Required input: None",
+    "result": "- T1: Plan三项恢复事实与Block两项明确字段已只读投影到core/CLI；示例、重复和缺失字段不被猜测，实际show输出核对通过。core/CLI+Pi回归76/76，见evidence/recovery.log。\n- T2: Pi焦点与/tasks显示详情、普通导航显示下一动作或解除条件；历史、Completed隐藏、Cancelled、窄屏、控制字符、安全读取和无写入回归通过。文档22/22，task质量0失败（9535tokens长度warning），diff与Context结构有效，保留既有Context警告。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 冻结后scope diff check与内容快照核对通过，相关tests通过，T1/T2满足；未启动真实Pi交互会话，使用现有组件渲染测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,237 @@
+{
+  "files": [
+    {
+      "path": "skills/dev/brainstorming/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/dev/brainstorming/SKILL.md",
+      "beforeSha256": "845cb951841bb9c52f37e8ce7dff4f7ae4bef38c46b07a637f4d561b55eec252",
+      "afterSha256": "7ecf42b900d12bc4b9605659dc0d9e26aadd7aac549dea5fdb09089a94672f5a",
+      "ownedProjectionSha256": "7ecf42b900d12bc4b9605659dc0d9e26aadd7aac549dea5fdb09089a94672f5a"
+    },
+    {
+      "path": "skills/dev/code-inline-review/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/dev/code-inline-review/SKILL.md",
+      "beforeSha256": "d6d8b1be44540301c3bf483dd560be85956fa003caf4c4fc54a6412eb3a7f4df",
+      "afterSha256": "c13a026e3d8e2a5598aad5a4f9a3533bf78af217f8df394392c25d1e4e22ce40",
+      "ownedProjectionSha256": "c13a026e3d8e2a5598aad5a4f9a3533bf78af217f8df394392c25d1e4e22ce40"
+    },
+    {
+      "path": "skills/dev/code-inline-review/references/comment-format.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/dev/code-inline-review/references/comment-format.md",
+      "beforeSha256": "788efefe83efa282a8be8feb426ef412a6005e601f14380bc68aa824c13ed206",
+      "afterSha256": "876221250e21f2f3d00f0b8463cbc69021a5847ca612d1eb6a450959a6858100",
+      "ownedProjectionSha256": "876221250e21f2f3d00f0b8463cbc69021a5847ca612d1eb6a450959a6858100"
+    },
+    {
+      "path": "skills/dev/commit-guard/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/dev/commit-guard/SKILL.md",
+      "beforeSha256": "c54f2c98e7d15d3beacc8ec333deefbfe551638ba8d240eec23c599df12402bf",
+      "afterSha256": "318afeb560c9fce5ae71dab028908a849674d12f8776b09926da2c94eb30bd97",
+      "ownedProjectionSha256": "318afeb560c9fce5ae71dab028908a849674d12f8776b09926da2c94eb30bd97"
+    },
+    {
+      "path": "skills/dev/commit-guard/references/commit-guard.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/dev/commit-guard/references/commit-guard.md",
+      "beforeSha256": "3b0e865e1ed300e1c3a3e056d4a90b3cca72c1d694a77921f631b62b60981f69",
+      "afterSha256": "706a7098b1856a88dbc45a4f23a6879cb8a88437029022ceea46c0c6e5b99c79",
+      "ownedProjectionSha256": "706a7098b1856a88dbc45a4f23a6879cb8a88437029022ceea46c0c6e5b99c79"
+    },
+    {
+      "path": "skills/domain/yunxiao/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/domain/yunxiao/SKILL.md",
+      "beforeSha256": "819d4ad0c72cff0fcf681d9f31877097ea5a64d7ee9a38b7633af64a5598c6b0",
+      "afterSha256": "04655d0766b55ef3eefebaa2aacd3599216f375cb49e452580de15887e2e2c4a",
+      "ownedProjectionSha256": "04655d0766b55ef3eefebaa2aacd3599216f375cb49e452580de15887e2e2c4a"
+    },
+    {
+      "path": "skills/domain/yunxiao/references/daemon-workflow.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/domain/yunxiao/references/daemon-workflow.md",
+      "beforeSha256": "15ddf7d4f62572569586625274f54d15ec1e64940795df16b59ffe540f5eb707",
+      "afterSha256": "aacca3df8266f8dcf2a23f2c68479d47b17676634eb64fa5016abe349060cfad",
+      "ownedProjectionSha256": "aacca3df8266f8dcf2a23f2c68479d47b17676634eb64fa5016abe349060cfad"
+    },
+    {
+      "path": "skills/domain/yunxiao/references/manifest-schema.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/domain/yunxiao/references/manifest-schema.md",
+      "beforeSha256": "482224504863a1a855ce5c36f7eab0e39f4d4eb808fdc169b38c1383131468a6",
+      "afterSha256": "79ff7b5fffa120f75a5bc6c4681995b55d7cd2f7a897fd1eaf4217306244d9c6",
+      "ownedProjectionSha256": "79ff7b5fffa120f75a5bc6c4681995b55d7cd2f7a897fd1eaf4217306244d9c6"
+    },
+    {
+      "path": "skills/domain/yunxiao/references/task-creation.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/domain/yunxiao/references/task-creation.md",
+      "beforeSha256": "e95d2cb6a2c178df01e83414c093bd85632e84923b13fe0c529ea8d480ae568b",
+      "afterSha256": "687c2a8654d185af96d1afb32ecc0930297772b9a3931043c9398908b5dbc051",
+      "ownedProjectionSha256": "687c2a8654d185af96d1afb32ecc0930297772b9a3931043c9398908b5dbc051"
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-guard/references/tool-contract.md",
+      "beforeSha256": "474cd17a004129c02f9edea348ec2cc714f74dec3b4d8eb758244c7e1ca38c5e",
+      "afterSha256": "87234a994f130110b5e8f418211596d312967c35449e38aa304da98cc881663a",
+      "ownedProjectionSha256": "b156bc53309f47841b731e1c6c8dd8cfe0c5f53ddca2249eaf0caf6dc069f55a"
+    },
+    {
+      "path": "skills/meta/agent-hooks/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-hooks/SKILL.md",
+      "beforeSha256": "af3f4d60d45fd762ded2ef48773db2d39ea9baba46fd68c2be1437b936234545",
+      "afterSha256": "5b8c208648e23968de5f38056e69a36db20ff4c589bff925daecf6d91d29e8f9",
+      "ownedProjectionSha256": "5b8c208648e23968de5f38056e69a36db20ff4c589bff925daecf6d91d29e8f9"
+    },
+    {
+      "path": "skills/meta/agent-hooks/agents/openai.yaml",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-hooks/agents/openai.yaml",
+      "beforeSha256": "83e89410dbf25c541521cf6d34f5224ddf8fb824c5254dc5e0cb14357a1002e5",
+      "afterSha256": "8a9d68ae5266b67a669aa3980c5185576e71c9bc2c1d6142c5113dfc637c50e4",
+      "ownedProjectionSha256": "8a9d68ae5266b67a669aa3980c5185576e71c9bc2c1d6142c5113dfc637c50e4"
+    },
+    {
+      "path": "skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+      "beforeSha256": "17611a88c06b56aadbb31e9c4f3e64378caf014e600dad07730e65ad4de34e89",
+      "afterSha256": "1a71bc92e799ac6d35726bc9a95e4a3dc01bae0b52bd8c00c83768a06278897c",
+      "ownedProjectionSha256": "1a71bc92e799ac6d35726bc9a95e4a3dc01bae0b52bd8c00c83768a06278897c"
+    },
+    {
+      "path": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-hooks/scripts/read-agent-memory.js",
+      "beforeSha256": "2007d3b748405263e3dc0b131efb24aac645f8c3ce97ddadb1b7f37af2fc6eee",
+      "afterSha256": "1ee25fe2ea654015082c20ae7f1fd546fe5b02b390b5bd6efc8c84f65ea0ee47",
+      "ownedProjectionSha256": "1ee25fe2ea654015082c20ae7f1fd546fe5b02b390b5bd6efc8c84f65ea0ee47"
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-memory/SKILL.md",
+      "beforeSha256": "26f610de82807932b321acfa30e86d7d38c97636ba980af1ceb35ba964f6619f",
+      "afterSha256": "db87059988836434cd1df975a7ae9fba90bc33e8746cbdc6a3c4cbb3b17a9739",
+      "ownedProjectionSha256": "db87059988836434cd1df975a7ae9fba90bc33e8746cbdc6a3c4cbb3b17a9739"
+    },
+    {
+      "path": "skills/meta/agent-memory/references/recording-prompt.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-memory/references/recording-prompt.md",
+      "beforeSha256": "f00e6b4fd83b265cf7edfe39ba6db223b7a67557a2a5b16d58912351c5e5c6ec",
+      "afterSha256": "c3b459bcb8c17c3753051ccf7256ba9ab1b0d864eb0518ea094dd04eca1029c0",
+      "ownedProjectionSha256": "c3b459bcb8c17c3753051ccf7256ba9ab1b0d864eb0518ea094dd04eca1029c0"
+    },
+    {
+      "path": "skills/meta/agent-migration/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-migration/SKILL.md",
+      "beforeSha256": "b7365ca5ae187a243e11cc49e71f92d50e9c8fd1836401e8592ed3e9695d400e",
+      "afterSha256": "39b95fe0c475bf65568f1dc2061a895914da356859279a7f0016ed5fee900a9b",
+      "ownedProjectionSha256": "39b95fe0c475bf65568f1dc2061a895914da356859279a7f0016ed5fee900a9b"
+    },
+    {
+      "path": "skills/meta/agent-migration/references/memory-migration.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-migration/references/memory-migration.md",
+      "beforeSha256": "5c1022f9af12c8b7cde06a9d8ba41fe1b81fbf05a021060de480b0ed4ad48da3",
+      "afterSha256": "3c1e8f2eaa9d33535b55aa55e4a2ca77b62cff06d1357460e20eb3f88df85db7",
+      "ownedProjectionSha256": "3c1e8f2eaa9d33535b55aa55e4a2ca77b62cff06d1357460e20eb3f88df85db7"
+    },
+    {
+      "path": "skills/meta/agent-migration/references/storage.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-migration/references/storage.md",
+      "beforeSha256": "eaf3f9bebbcf83492f347cd4955ad5d49606c4822285a6de03e0dec6a3c861ca",
+      "afterSha256": "f6860f9087b9da669f2a0630cff99bfa05e0d84cd46d175274e3b7bc53c8e79e",
+      "ownedProjectionSha256": "f6860f9087b9da669f2a0630cff99bfa05e0d84cd46d175274e3b7bc53c8e79e"
+    },
+    {
+      "path": "skills/meta/agent-migration/references/task-storage-migration.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-migration/references/task-storage-migration.md",
+      "beforeSha256": "68c670e446d2ed4cbca2f230458bec441a5d04a2a88c0ee83e0478f037d49943",
+      "afterSha256": "041f3daff1a8048002a0e3a37a3f78c00179bd948a3f3d7c7f706d0f6752d855",
+      "ownedProjectionSha256": "041f3daff1a8048002a0e3a37a3f78c00179bd948a3f3d7c7f706d0f6752d855"
+    },
+    {
+      "path": "skills/meta/agent-rules/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-rules/SKILL.md",
+      "beforeSha256": "827cdf6e9ca09d140ca79b91d5ed1f5ddf5d67d87d861ec31571c27fa2070dd0",
+      "afterSha256": "2e67f6f7c270641b987a7a506b7139b43d58f2b5d34d22eff1d11e0d3a9d3350",
+      "ownedProjectionSha256": "2e67f6f7c270641b987a7a506b7139b43d58f2b5d34d22eff1d11e0d3a9d3350"
+    },
+    {
+      "path": "skills/meta/agent-sops/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/SKILL.md",
+      "beforeSha256": "3af4d97f4a09008a988404bd6b4c27caae97ab0ddc446ba6be9da611a039878d",
+      "afterSha256": "e4a06706efb17f9403c2f95f2a48abbd1395449fe8208afe324ffadd38756834",
+      "ownedProjectionSha256": "e4a06706efb17f9403c2f95f2a48abbd1395449fe8208afe324ffadd38756834"
+    },
+    {
+      "path": "skills/meta/agent-sops/references/code-style/swift-style.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/references/code-style/swift-style.md",
+      "beforeSha256": "e17ed9dc7618c4355094625a1cc388de19fe7dded08851cc9a5a2402636130a7",
+      "afterSha256": "91bf3e189c0b7907af1c86aa85e81a68d17a5ffd21d93caf5dfe7c4256ec53d0",
+      "ownedProjectionSha256": "91bf3e189c0b7907af1c86aa85e81a68d17a5ffd21d93caf5dfe7c4256ec53d0"
+    },
+    {
+      "path": "skills/meta/agent-sops/references/process-sop-example.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/references/process-sop-example.md",
+      "beforeSha256": "7e427362156edb1fac69c3c52d9da983ef5d27b85f7f9576401cb6736b1d2db4",
+      "afterSha256": "68e3ff92f1ed88e67c7f9c4ee8159c2c71295705e1159e76a7364989b12fd2d8",
+      "ownedProjectionSha256": "68e3ff92f1ed88e67c7f9c4ee8159c2c71295705e1159e76a7364989b12fd2d8"
+    },
+    {
+      "path": "skills/meta/agent-sops/references/rule-sop-example.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/references/rule-sop-example.md",
+      "beforeSha256": "f48eb93fd63dc9d11d5e44c1b4d91dea9b245631560eb0936eda2cbfa488841c",
+      "afterSha256": "183a6dc117a4bac10ab179fb1eb72e58084e791ef53f8f837854d9f4ba453b7e",
+      "ownedProjectionSha256": "183a6dc117a4bac10ab179fb1eb72e58084e791ef53f8f837854d9f4ba453b7e"
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/sops/asd-ste100-writing.md",
+      "beforeSha256": "bffd2fcb10dd7643170ebfc22103d7164c9654f98b49783156e40d1b6463a126",
+      "afterSha256": "613a6ae5cb4fbeed70435d5b824f2c4d383145bf86310ea7fe5e1d9e02ce0e12",
+      "ownedProjectionSha256": "613a6ae5cb4fbeed70435d5b824f2c4d383145bf86310ea7fe5e1d9e02ce0e12"
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/code-style.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/sops/code-style.md",
+      "beforeSha256": "08f6d868938830148e5c84ebd4f7a4383029e672fa37d43da4c409130ecefb0d",
+      "afterSha256": "8eae45adbc60051e81694aacf4986bc0934dcb56d3427691d2c9fe4e97a1b10e",
+      "ownedProjectionSha256": "8eae45adbc60051e81694aacf4986bc0934dcb56d3427691d2c9fe4e97a1b10e"
+    },
+    {
+      "path": "skills/meta/agent-sops/sops/concept-metro.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/agent-sops/sops/concept-metro.md",
+      "beforeSha256": "d3289801e4019dad3a4307d23e3bf94f7fb46bc81fb8e7620f0e5eb7ce721874",
+      "afterSha256": "6d38b21f0a82e55c477e0a8160c9131bebf50a5a0be448190403cf21665c13a4",
+      "ownedProjectionSha256": "6d38b21f0a82e55c477e0a8160c9131bebf50a5a0be448190403cf21665c13a4"
+    },
+    {
+      "path": "skills/meta/archive/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/archive/SKILL.md",
+      "beforeSha256": "c123f1a7a33a018ef268519f19513b592b4185cfe4fa56fae51ad10244da24aa",
+      "afterSha256": "faf5e4560147e44332a0b28419b9d9d1817f233483fd5c3ab4d46c9057e9f288",
+      "ownedProjectionSha256": "faf5e4560147e44332a0b28419b9d9d1817f233483fd5c3ab4d46c9057e9f288"
+    },
+    {
+      "path": "skills/meta/task-review/SKILL.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/task-review/SKILL.md",
+      "beforeSha256": "79fbcc875fbc8b8f9583203c91612ee0deb4150042e8e3112acf4491f6781b92",
+      "afterSha256": "e4524da332895ad97ac613ed5fc6914275b55d4d71879f05cc43a08b0ae52d7f",
+      "ownedProjectionSha256": "e4524da332895ad97ac613ed5fc6914275b55d4d71879f05cc43a08b0ae52d7f"
+    },
+    {
+      "path": "skills/meta/task-review/references/review_workflow.md",
+      "beforePath": ".csl-agent-kit/tasks/artifacts/standardize-built-in-skill-english/evidence/before/skills/meta/task-review/references/review_workflow.md",
+      "beforeSha256": "c8cae4ae4ad2f6be5d0b77534facc2b45ade987a8ce26faaed2dc9ef8c34dfdc",
+      "afterSha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457",
+      "ownedProjectionSha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+    }
+  ],
+  "unexpectedNonProseChanges": [],
+  "parallelChanges": [
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "scope": "整个文件的新增职责说明，本任务未编辑此文件",
+      "sha256": "1cf07f196aedacf97b62eee6aeceeea167d4a03be63d471481d6e5daa2ec9162"
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "scope": "Direct Responsibility Updates in Guard Chat 节，由并行工作追加并保留",
+      "sha256": "9f277114db6929ce17ad3da660de7c188ec0bc0f8d8835d66f9dbce37a5c3f9c"
+    }
+  ],
+  "allowedPromptOnlyScriptChanges": [
+    "skills/meta/agent-hooks/scripts/read-agent-memory.js"
+  ]
+}

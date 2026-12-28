@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-embedding-lifecycle",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "本地嵌入服务的按需启动、共享、回收与恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本地向量按需启动，跨进程复用单例，空闲释放、异常恢复、状态版本与资源查询，保留外部服务及 FTS5 降级，实测并追加报告。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-embedding-lifecycle.md",
+    "sha256": "fabd8538951ae98a7e99633da4b30f66357a33c8aa380b74ff7ef034137bc7c8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 15:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "用受信本机路径启用托管加载，按配置和数据根共享实例。保留外部套接字优先级。验证生命周期、形成队列与离线回退。",
+    "result": "- T1: 日志 001 与专题第 11 轮实测，并发共享、空闲回收、崩溃恢复、资源状态、队列心跳与故障回退。\n- Review gate: Skipped — [no-subagent] 无独立调度工具，MCP 搜索无匹配，仅自动 R2。",
+    "verification": "- Passed: 快照、真实模型记录与技能检查通过，自评不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

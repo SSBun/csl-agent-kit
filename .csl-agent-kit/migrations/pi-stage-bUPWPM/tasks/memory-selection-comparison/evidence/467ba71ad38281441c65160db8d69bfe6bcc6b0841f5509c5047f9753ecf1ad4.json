@@ -1,0 +1,62 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-selection-comparison",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "2acb8068cc13a8e0693de85ff282c2485ff6e3d36a5850d09d819bb985ed292a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "37a0f0045e4a54f6eb12dc657003e249a0ae948bb9d86cba8a24cff822088d7d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-cases.js",
+      "sha256": "dcc84532ddcb14053c425725ce0b1d9c598c2bc1640c185aafb1010f2e2553bc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-lock.json",
+      "sha256": "7bb35de24f0c18019d2097fccfb3c2611575c6b0df370da8a32fc3f16dd7202a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-pairs.js",
+      "sha256": "bdf2f0a9a8cf6fc9cf8713588dcc31422b8ceef439dc6d92bcef256cc8f5cc72",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-results.json",
+      "sha256": "183c1d7b421acf9135a671699c48dcd7469e69c09f30c681bbdc9aabfedc2174",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection.js",
+      "sha256": "2f60fed58d9662d92b326c4b1f98cf2ec1b883ae0c1e11bfc751b6c49e9b3460",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "task/v2",
+  "id": "orchestration-guidance",
+  "title": "优化主代理分工与动态调度指导并测试",
+  "version": 12,
+  "updatedAt": "2026-12-20T09:28:22.959Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T09:26:53.770Z",
+  "scope": "Task 操作说明、离线测试，不追加在线样本",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "guide",
+      "description": "明确主代理分工、委派说明、干预和收敛，运行回归"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "edit",
+      "description": "更新行为指导和覆盖案例"
+    },
+    {
+      "id": "check",
+      "description": "运行评测与回归检查"
+    }
+  ],
+  "startedAt": "2026-12-20T09:26:53.843Z",
+  "states": {
+    "edit": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:27:19.886Z",
+      "result": "更新 Task 操作说明，增加入口指导和两组 V2 场景回归。",
+      "finishedAt": "2026-12-20T09:27:55.746Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-20T09:27:55.863Z",
+      "result": "评测21、Pi 53、Hooks 30全部通过，无跳过。Task Skill质量检查无警告。",
+      "finishedAt": "2026-12-20T09:28:22.092Z"
+    }
+  },
+  "results": {
+    "guide": "检查 Skill 入口指向操作说明，具体覆盖共享根因、保留主代理工作、授权与停止条件、事件干预及恢复等待。104项通过，历史两组复算各17正确1错误1待定。未做线上行为推断。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "targetIds": [
+        "guide"
+      ],
+      "change": "modified",
+      "path": "skills/meta/task/references/operations.md"
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "targetIds": [
+        "guide"
+      ],
+      "change": "modified",
+      "path": "tests/subagent-delegation.test.mjs"
+    }
+  ],
+  "summary": "仅调度说明和离线测试，未改动运行时或评分。",
+  "review": {
+    "grade": "R1",
+    "reason": "只补充已有调度流程的具体例子和现有工具操作提示，要求明确。仅操作文档和离线断言，无新控制流、权限或外部副作用，文字可局部回退。已核对工具入口、独立审查边界、质量检查、104项回归和旧数据。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "47c8b710dc2f270a0af27a5665013cfcdbf3e1c4cbac51a41f8e93fbf5070792",
+        "git": "525083b1901c224cffe0ddc03e33c5aa8646e4f545d2a811af072ede87c68a63"
+      },
+      {
+        "file": "tests/subagent-delegation.test.mjs",
+        "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c2670ef5c629fad4bac72ccef933f9416dca419139754c25e2290ba937cb546c",
+    "snapshot": "snapshot:orchestration-guidance:c2670ef5c629fad4bac72ccef933f9416dca419139754c25e2290ba937cb546c"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核文档差异与测试语法，原始记录和评分器未变。104项离线通过，未验证真实模型行为。",
+    "at": "2026-12-20T09:28:22.792Z"
+  },
+  "completedAt": "2026-12-20T09:28:22.959Z"
+}

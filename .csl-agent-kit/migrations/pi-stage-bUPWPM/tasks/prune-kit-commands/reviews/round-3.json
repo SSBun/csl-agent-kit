@@ -1,0 +1,737 @@
+{
+  "taskId": "prune-kit-commands",
+  "snapshot": "snapshot:prune-kit-commands:51378dcc2dd99da32b4b83cfe0401f114e35f5f3c11ff10b93bb39291fa11e3e",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "51378dcc2dd99da32b4b83cfe0401f114e35f5f3c11ff10b93bb39291fa11e3e",
+  "files": [
+    "README.md",
+    "bin/csl-agent-kit.js",
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/migrate.js",
+    "bin/tasks/store.js",
+    "docs/guide.md",
+    "docs/i18n/de/README.md",
+    "docs/i18n/es/README.md",
+    "docs/i18n/fr/README.md",
+    "docs/i18n/ja/README.md",
+    "docs/i18n/ko/README.md",
+    "docs/i18n/pt-BR/README.md",
+    "docs/i18n/ru/README.md",
+    "docs/i18n/zh-CN/README.md",
+    "docs/i18n/zh-TW/README.md",
+    "examples/prompts/yx-approve-all.md",
+    "package.json",
+    "pi/GUARDS.md",
+    "pi/dev/csl-guard-preview.ts",
+    "pi/dev/csl-workspace-preview.ts",
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-skill-commands.ts",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/reviewer-prompt.txt",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/subagent-storage-command.ts",
+    "pi/lib/task-interaction.ts",
+    "pi/optional/openai-codex-fast.ts",
+    "skills/meta/agent-hooks/scripts/lib/cli.js",
+    "skills/meta/agent-memory/references/cli.md",
+    "skills/meta/agent-rules/SKILL.md",
+    "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/references/operations.md",
+    "tests/agent-hooks.test.js",
+    "tests/cli-install-output.test.js",
+    "tests/guard-controller.test.mjs",
+    "tests/pi-skill-commands.test.mjs",
+    "tests/pi-task-overlay.test.mjs",
+    "tests/task-files.test.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-4",
+        "requirement": "P2：[Defect] 合法 report、complete 后仍应能重复领取独立审查报告，不能把正常完成误判为漂移。",
+        "location": "pi/lib/subagent-roles.ts:45、49、60；bin/tasks/files.js:384；pi/lib/subagent-runtime.ts:1085",
+        "trigger": "任务已有 ownership 和 progress，反馈注册版本为 v，owner 已 report 至 v+1。进程 A 通过 wait 重领报告，check 的 context 调用读到 v+1 后释放存储锁；另一进程 B 此时合法执行 complete，提交 v+2、task.complete 事件及 passed verification。A 随后的 record 调用读到 v+2。两次 store 调用分别加锁，允许 B 在其间完成；无需假设同一 JS 线程的同步代码交错。尽管报告、文件和计划均未变化，且后续事件恰为允许的 task.report、task.complete，第 60 行仍因 record.version !== task.version 抛错。",
+        "impact": "最终持久任务为 completed、审查和 verification 均为 passed，但 A 的 result 将已完成审查运行永久改为 failed，设置 Review invalidated by drift 并清空 output；再次 wait 也无法恢复报告。顺序执行的序号误判已修复，但合法跨进程完成仍会破坏重复领取。",
+        "fix": "从同一次持锁读取取得状态、上下文和完整时间线，再验证反馈身份、允许的后续事件以及文件身份；避免比较两次独立读取的版本来判定永久失效。保留对 reset、计划变化及文件变化的拒绝。覆盖 A 读取 context 后、读取 record 前由 B 完成任务的交错场景。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "清理冗余入口，Pi 默认保留 18 个快捷命令。",
+        "location": "package.json:82；pi/extensions/csl-skill-commands.ts:21；pi/lib/task-interaction.ts:51；pi/extensions/",
+        "observed": "已从首行按续页读完全部 43 个快照文件，并查看相关 Git 差异。默认清单为 9 个 Skill，别名跳过 task-mode，产生 8 个命令；扩展和 taskInteraction 另外注册 10 个，合计 18 个。预览位于 pi/dev，fast 位于 pi/optional；默认扩展目录没有这些入口。旧任务子命令和独立 proposals、memory-review、sops 快捷入口已从当前注册路径移除。"
+      },
+      {
+        "requirement": "保留任务、提案和独立审查能力。",
+        "location": "bin/csl-agent-kit.js:70；bin/tasks/cli.js:26；bin/tasks/store.js:321；pi/lib/subagent-registry.ts:405；pi/lib/reviewer-prompt.txt:1",
+        "observed": "tasks 与 proposals 分别进入现有存储接口；提案创建、修订、查询、历史及任务归属操作仍有入口。Reviewer 从独立提示文件加载方法，注册表创建受限读取工具，并通过 reviewReport 检查必读覆盖及登记反馈。完成操作仍检查节点、目标证据、审查和未解决问题。反例检查发现的报告重复领取问题列为 TR-4。"
+      },
+      {
+        "requirement": "TR-3：旧版未完事务安全拒绝、保留日志，并说明用原版本恢复。",
+        "location": "bin/tasks/files.js:373；bin/tasks/cli.js:33；bin/csl-agent-kit.js:107",
+        "observed": "recover 在持锁状态下验证日志摘要和事件对象，发现缺少 seq 时，在调用 apply 前抛出明确错误，要求保留 .pending.json 并用写入该日志的版本执行 recover。该分支不改事务日志、记录或事件文件，finally 只释放本次存储锁，CLI 返回非零结果。正常命令仍被 pending 保护阻止。按本轮明确不要求新版兼容旧格式的约束，此行为满足修订要求。"
+      },
+      {
+        "requirement": "TR-4：ownership 和 progress 存在时，顺序重复领取应成功，并继续阻止实际漂移。",
+        "location": "pi/lib/subagent-roles.ts:40；bin/tasks/files.js:308；bin/tasks/store.js:10；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56",
+        "observed": "修复改为定位实际 task.feedback 事件后截取时间线，不再用 task.version 与累计日志序号比较，因而此前 ownership、progress 不再排除合法 report。readRound 展开归档报告后比较完整反馈；reset 不能冒充 report，计划变化、非允许后续事件及文件身份变化仍被拒绝。反证是 context 与 record 属于两个独立锁区间，合法 complete 可在其间提交，触发 TR-4 所述永久误判。"
+      }
+    ],
+    "risks": [
+      "清理入口目标未验证真实 Pi UI 的加载、补全和交互；当前命令数量及路由结论来自清单与注册代码，不等同于真实 UI 实测。该限制不影响已确认的 TR-4。"
+    ],
+    "previous": [
+      "TR-3：resolved。按本轮修订要求，缺序号旧事务在 apply 前安全拒绝，保留日志并给出原版本恢复指引；不再要求新版恢复旧格式。",
+      "TR-4：substantive progress。原有顺序执行的序号误判已修复；两次独立读取之间合法 complete 仍会导致同一重复领取保证失败，保留原 ID。"
+    ],
+    "authorEvidence": "仅收到任务包中的作者证据摘要：隔离目录缺序号日志恢复被拒绝且内容未改、实际 record 反馈与报告顺序核查，以及 TS、JS 语法和 diff 检查。未读取其原始执行日志，也未将这些声明当成本轮执行结果。静态代码支持旧事务拒绝和顺序领取修复，但不能证明跨进程交错安全。",
+    "limits": "本轮为独立只读复审，范围为提供的 43 文件快照及必要调用方；快照标识为 snapshot:prune-kit-commands:51378dcc2dd99da32b4b83cfe0401f114e35f5f3c11ff10b93bb39291fa11e3e。身份与交付时漂移校验按委派由宿主执行；本轮已核对 reviewScope.check、verifyReview 和读取覆盖机制。未运行测试、find、Shell 或嵌套宿主 CLI，未读取本任务动态 task.json 与事件，未修改任何文件或任务状态。TR-4 基于实际入口、独立锁边界和确定的状态转换静态确认，未执行并发复现。"
+  },
+  "runId": "33106884-862f-4369-9ef4-b2cdc7812f16",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "20fe1afeabffca173d61774ce55dab6a3167ed417b0aa1c8fe13fb9c8d642af8"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/check-skill-tree.js",
+      "sha256": "cef4caa6d4a4aa9c1616cfee6ed8fbae8fd7362bca65c46279f122f39de5c3ab"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "pi/extensions/csl-model-presets.ts",
+      "sha256": "4e18d1ab1a66eefbaa3b58e3e1bce3a78f8b4d75d25d39ecc9162a1d1d23c034"
+    },
+    {
+      "file": "pi/extensions/csl-settings.ts",
+      "sha256": "0046c56b3b3b9592be3755fafe8191dafba3970d7999e53eaef8ded1d23140ca"
+    },
+    {
+      "file": "pi/extensions/csl-ansi.ts",
+      "sha256": "9ac6d02170eb569d2fd1ba71d179e1f8a6f809612753a8feebc6126b06f3c02d"
+    },
+    {
+      "file": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "7a085cc7753c0d3c196970ac0748e2900b0ada63c86030a5693d98d05ccd5c22"
+    },
+    {
+      "file": "pi/extensions/csl-file-protection.ts",
+      "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+    },
+    {
+      "file": "pi/extensions/csl-memory.ts",
+      "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c"
+    },
+    {
+      "file": "pi/extensions/csl-panel.ts",
+      "sha256": "a147c7f532b420e065a0e14f220be5c0ee10fba6ef68d192da17d05ae9dce8e7"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "a3e2d5baa0e7261a4c6a4a34f09430c0bd7944e339713d182d1c8f47a7e75bf3"
+    },
+    {
+      "file": "pi/extensions/csl-task-session.ts",
+      "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+    },
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "e078d813a6f090a6ff87f25adff9ea94b2aa9a4bd98ef8cc71809fa4b51f9114"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "e2c140c0f3d147e649c9df1d668b8b248e739ba631a74e822be7ea6f9c5e623c"
+    },
+    {
+      "file": "pi/lib/embedded-guard.ts",
+      "sha256": "57e16532ebe61d79a57f27e48d20c7b6e37503f5c53772be1c7f601277da4dbb"
+    },
+    {
+      "file": "pi/lib/guard-controller.ts",
+      "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "pi/lib/guard-evaluator.ts",
+      "sha256": "7b1640a31a61f1769b3819e84aeed637d82ddabd477fefa56cf3d9591d06499f"
+    },
+    {
+      "file": "pi/lib/guard-goal.ts",
+      "sha256": "d5bf43600d82bc6cfafc4d552b2d70f23a95c09e3637cd2b39b4b688aca65ae2"
+    },
+    {
+      "file": "pi/lib/guard-label.ts",
+      "sha256": "d9a756a7e4a3ae000ab8768b06ae84196be63699d8c0b09b435b50377d1b033b"
+    },
+    {
+      "file": "pi/lib/guard-loop.ts",
+      "sha256": "1593fd31da77f7c6d8a10d917fb2c6c743726498a0e65a4bb5d108f790f53076"
+    },
+    {
+      "file": "pi/lib/guard-runtime-preview.ts",
+      "sha256": "8f932e9e0dc0e593a04a4fdf0e1706afe725defe431c87c77045049bafac459a"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "210e9826e1ce1929436892606f501577368f228c9a9e33f75c0bb8f553e33a51"
+    },
+    {
+      "file": "pi/lib/memory-permission.ts",
+      "sha256": "623e3eb4dd5d09681d32655bc6b15f1f123f5354cc41e9eb9542f6cb99111ac9"
+    },
+    {
+      "file": "pi/lib/panel-text.ts",
+      "sha256": "8b21730c0c3fb15585729084746834990e8ecc1f3558f4df8b24f1d0dbb0c7cc"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/review-activity.ts",
+      "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153"
+    },
+    {
+      "file": "pi/lib/run-detail.ts",
+      "sha256": "ffc5670147a808d9b8afd3ca76a9e5261a112e9848950904173130e492d3581e"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "3328d1d0e084c0f9ca6e805e236289792b8c2b975d9c07fae2dab289c9142650"
+    },
+    {
+      "file": "pi/lib/sop-browser.ts",
+      "sha256": "4edba739c3db680aa78972ffcf273cca84437c0cbf1b8d16803d118244ff7acd"
+    },
+    {
+      "file": "pi/lib/sop-discovery.ts",
+      "sha256": "59d8898394a8273dd0f60a21712e361e5c93403009c55aa261bec06fa6ecea57"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "2bad07075ca1feb0e94bf88f5c2a70ddc4be3565e22969c120b206d553a0b80c"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "6dd104844da9e50b3fee12130f123fea473ee49855e2cb28a5013268ca432448"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "e384f09d252b3bb8fd1d2e41f92468600dbcefdf16b86b849309c817f01830ee"
+    },
+    {
+      "file": "pi/lib/subagent-delegation.ts",
+      "sha256": "a01160f324039f19b69fda5f6e7531c794920dfe3e8e1ce480f941c7c7fbba6f"
+    },
+    {
+      "file": "pi/lib/subagent-evaluator.ts",
+      "sha256": "e8228581c3397ab09e987c31ee8bf420fa8cca2a734cfa61834eee54180e6ec0"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "48efc03fd2f44038ba77197968688c90c47a0a7ab311d404f31753cc98af7e07"
+    },
+    {
+      "file": "pi/lib/subagent-health.ts",
+      "sha256": "5f22aaf07587270bb9d61933c27b38e95530694e94b6bb532dae2a0870284c08"
+    },
+    {
+      "file": "pi/lib/subagent-inventory.ts",
+      "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4"
+    },
+    {
+      "file": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "dfdc794686e3bac7e197aa202de76d93b93b0bc8248684ead93b3189e540c3bf"
+    },
+    {
+      "file": "pi/lib/subagent-memory.ts",
+      "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "70197f0a352e6b1762a96406fcc1ea13a90aafcef062ed1b9354cc6fc259399a"
+    },
+    {
+      "file": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "8d864d58b411e2b0a6974982c6e8de6cf871facd3443b1ea3cdb50c93ab2fba8"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+    },
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "7831341e72f83b5e195129ce1540f88604f1f6c71bff32f8a16f4da63c75b480"
+    },
+    {
+      "file": "pi/lib/system-toolbar.ts",
+      "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e"
+    },
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "78342028e7989c49047344bc74e4cb1f42c9712e4eb6f370d3ef4e10e415085d"
+    },
+    {
+      "file": "pi/lib/task-copy.ts",
+      "sha256": "93d04ff18ba89a12f54bea7f75dc5a4e5923cd98d6281f6df9538a3d2d1a6442"
+    },
+    {
+      "file": "pi/lib/task-dag.ts",
+      "sha256": "aec036c9b90dbbf83db9aa46d8a28d5397b2c89a4d754450ba520d221e1fcc2c"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "71deb05238ab5feaaac47593396bcbf6c977b92c40d4003335aca713fa578b8b"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "4e76ead5852cf9736e74168e1514ca3e7817918ee40210e98199ec7d896d299d"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "pi/lib/task-outcomes.ts",
+      "sha256": "9fafa24babe1c88a8cc6b3f2f7dc023b9537b95bceacf38d2d049111ace72ce8"
+    },
+    {
+      "file": "pi/lib/task-plan-view.ts",
+      "sha256": "f17cc742e9a9d8beb2afd1441c905f3b3768dea8a4873345925c623b84de0ac4"
+    },
+    {
+      "file": "pi/lib/task-progress.ts",
+      "sha256": "870c1dd19bb1c920cc21d368be204b240865dbaff4c2896b88f7604d8c912959"
+    },
+    {
+      "file": "pi/lib/task-projection.ts",
+      "sha256": "32d14b25712aa96eb504ad254da78a22367ef8e0c91eb14b63fb1b826c1dbcf2"
+    },
+    {
+      "file": "pi/lib/task-references.ts",
+      "sha256": "5501a87c00031f7259e75f86ae4f3a48185327fff1d66caa277cafd754483607"
+    },
+    {
+      "file": "pi/lib/task-renderer.ts",
+      "sha256": "d68d7c1f136b0b06f788492bdf765c1ab63247f462de4e5088d4c59617c2599b"
+    },
+    {
+      "file": "pi/lib/task-status.ts",
+      "sha256": "b80a85afaca2b931447e599adeeb64ce22cbbc0ff44e67acb9ee58dd0256766d"
+    },
+    {
+      "file": "pi/lib/task-steps.ts",
+      "sha256": "d186ddeb7d263ac945c3e38d128f8fa1a08e9f866d8a036803b6ffd2a93a6792"
+    },
+    {
+      "file": "pi/lib/task-workflow.ts",
+      "sha256": "45ca181f40d7d0993fbab48901fca257c89777af9a4e3a6cfde928976b4ec3e4"
+    },
+    {
+      "file": "pi/lib/workflow-preview.ts",
+      "sha256": "4be3356e8f705dabe582755820373f6509c2961dd32fa20acbec81f0a835b63e"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "dbed5a717490d72c43b2c0c7403ef6367861d240cbe9d119ec26175358499fe2"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "sha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603"
+    },
+    {
+      "file": "bin/commands/csl-agent-kit",
+      "sha256": "7396e8daba27ed39838736e9d8d8f5e94a388529f14631cb3e816255df4a8152"
+    },
+    {
+      "file": "bin/experimental/auto-facts.js",
+      "sha256": "43c71c6cc243310907b81977fc800254368e504265e8072781babfe4c74d2257"
+    },
+    {
+      "file": "bin/experimental/bitemporal.js",
+      "sha256": "51533e9994ec881f0fd58230bd73b6a79ee2e177f6168fd2896bb1f6befec7a8"
+    },
+    {
+      "file": "bin/experimental/bitemporal.sql",
+      "sha256": "597bafd8e1e68d01eb421925006b6a02bbc175d17e5981753703f12acac4b1e4"
+    },
+    {
+      "file": "bin/experimental/formation-contract.js",
+      "sha256": "089c81145d0e7f4bdc5dfd7a5342ed872755522ff6f4b79def4edae1956e4183"
+    },
+    {
+      "file": "bin/experimental/memory-graph.js",
+      "sha256": "68ab2f7748f6aa412e3605680566b38cd1e4abd7dd9113f55128f5541cae3492"
+    },
+    {
+      "file": "bin/experimental/sqlite-lpg.js",
+      "sha256": "888e942e0092e347417a37227536477e3270e23119c351e5c9949c9a1dd2b4f9"
+    },
+    {
+      "file": "bin/experimental/sqlite-lpg.sql",
+      "sha256": "100dfd7de768eb434ab90ff7d39af0cdb914fc2e6816dcc3ade9221f69da2922"
+    },
+    {
+      "file": "bin/experimental/temporal-cli.js",
+      "sha256": "d7b7300caf30509d7ca559a634a8db74b041e81fd70026d6babd219b37121e60"
+    },
+    {
+      "file": "bin/experimental/temporal-form.js",
+      "sha256": "564a3ce701ac2ff37848b179b1312d3ddd6995bf2ecb82f2511d5b0ad4d04cd2"
+    },
+    {
+      "file": "bin/experimental/unified-cli.js",
+      "sha256": "902fc9dec35c74d9bbf9461319f4d18b86e7706d4b2d1252f49279d585d49ad0"
+    },
+    {
+      "file": "bin/experimental/unified.js",
+      "sha256": "2d609730631bc999aea8ca76eae8df61a7381b9706f2c4c900c87299cc9ffd43"
+    },
+    {
+      "file": "bin/experimental/unified.sql",
+      "sha256": "9d1fd9288fed5fbf4cc5a610310fde00797e03599b4737eedf2842fa2f0870fc"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "bin/launcher.js",
+      "sha256": "52d6aa249704e46d4337e56070c1bfee323b4fdbf8a39825cce05eccfe09a2a6"
+    },
+    {
+      "file": "bin/memory/cli.js",
+      "sha256": "a544921851ac6c85637eac510c10d700732e58bd2c2c7554a4e330d68a2b8f73"
+    },
+    {
+      "file": "bin/memory/core.js",
+      "sha256": "7a5ef274735357e3bca5aad3a7e0d0f0845155a8093a1361dd35a6e50fdfd7c4"
+    },
+    {
+      "file": "bin/memory/formation/agent.js",
+      "sha256": "526c659e2e1da71a3fb86ea6eac35c5f8bfc39984a6548e0348b431ad87c098b"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6"
+    },
+    {
+      "file": "bin/memory/formation/context.js",
+      "sha256": "55c68c15e5b4a9249cfd4626a6b48de8bb724f0ac33056bee7241ed4983150c5"
+    },
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "ddb7808f3afc8bb8abf261d57b90e073ff9d306eb0633fc6e7063f013af76d52"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+    },
+    {
+      "file": "bin/memory/formation/diagnostics.js",
+      "sha256": "84959372e9811aea93b19afd150b2d38d29cfa5dd3801989106c30ee28162cc7"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "7e68b5bca7aa0977eb1e674b5eb5547ff069c4e19ed876ce46d229886627ea28"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "6c0efb806ce2212e2dfc3d95bff81f319cc27a507b53e10a3182d3b67ac047ac"
+    },
+    {
+      "file": "bin/memory/formation/recheck.js",
+      "sha256": "d763f6ab643db0292305cc2d8e7e2f6f984e0719644aad0f68c855203ac11edb"
+    },
+    {
+      "file": "bin/memory/formation/sync-index.js",
+      "sha256": "5793d7ed06b80f4aedf815af7ac532f02a9dccbddd9e4cdd79044f7c6d667acc"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "053837c712ef55cf889ab5fc33498ea27e7568efa5b11d9c1434079a2a324c39"
+    },
+    {
+      "file": "bin/memory/graph-search.js",
+      "sha256": "9e642d84528f75fe6cd79d51dfeaf0d60653de04f43c1cd42c435d92c3904cee"
+    },
+    {
+      "file": "bin/memory/graph.js",
+      "sha256": "44c839e88c67c5d7294d8ae0a3f733efb374cacf5e60031b3fc60cd0b3385111"
+    },
+    {
+      "file": "bin/memory/graph.sql",
+      "sha256": "cf5fe8a2cbfcdcb7cb291350fedcd6911cf981b3a7d6f36d92655b2499c7f3b2"
+    },
+    {
+      "file": "bin/memory/index-outbox.sql",
+      "sha256": "cbef97a441b8020beb98cc0368a0b54c75a8386e6ee7d5814b5b478caaea7aae"
+    },
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/panel-status.js",
+      "sha256": "53b452021f5e8bb374a9609d0f87900320e76f01a542ac3d5f803c269b952b2f"
+    },
+    {
+      "file": "bin/memory/projects.js",
+      "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+    },
+    {
+      "file": "bin/memory/providers/README.md",
+      "sha256": "5a6fb345f2300ce62fb9ba770845e3e35b52dd085e2941690beea1feba65b05a"
+    },
+    {
+      "file": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2"
+    },
+    {
+      "file": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c"
+    },
+    {
+      "file": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939"
+    },
+    {
+      "file": "bin/memory/providers/launch.py",
+      "sha256": "50ab672c4ac2657e8f1f65d119c8bebe00ac06100a2fb4f0fa1785fac00769fe"
+    },
+    {
+      "file": "bin/memory/providers/lifecycle.js",
+      "sha256": "a8a46306ca4c25832e6a2f4c76ec45be7b228be9ed5e239d2fa3c5766d1bb162"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "bin/memory/providers/llama-service.js",
+      "sha256": "818078adaeef6791d3dec370809319e47350100036d32a253231266537ff107e"
+    },
+    {
+      "file": "bin/memory/providers/local.js",
+      "sha256": "a704cebe81e8c142ad65ed1a34083e64322d78a5aac2f0a0c39793e5d0f4a0ab"
+    },
+    {
+      "file": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779"
+    },
+    {
+      "file": "bin/memory/retrieval.js",
+      "sha256": "8bc976c68d1f6901b57316f7f0cf1c6cca18b6a944427d4b2d315365d72bdaea"
+    },
+    {
+      "file": "bin/memory/schema.sql",
+      "sha256": "ceb76e070fd63973aab20b2a6c23d226d9170db7015d5ba57f8280672717c613"
+    },
+    {
+      "file": "bin/memory/store.js",
+      "sha256": "d3d22ed2b8241448504a1044b1ce2d8656a911cc8314f7801a3a024ac4ffa00c"
+    },
+    {
+      "file": "bin/memory/update-links.js",
+      "sha256": "c0d174308c732562b9714ca4bddd8b8f78c4796c180f3dd9a12b7124bacb86c7"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "skills/meta/agent-hooks/SKILL.md",
+      "sha256": "f1590c23e566d42e64c9cf161162c3f0acffebe46b1092f89d5dc4dd640478ef"
+    },
+    {
+      "file": "skills/meta/agent-hooks/evals/semantic_config.json",
+      "sha256": "9ff2a1bbd7beeca1eb69774658d91721c886c22797de3182a8e6fd7225b8768a"
+    },
+    {
+      "file": "skills/meta/agent-hooks/evals/trigger_cases.json",
+      "sha256": "8c7de3650ae18e76a73dccf86650475132d0f0eacfcbb6d9c2af0645960b4c2e"
+    },
+    {
+      "file": "skills/meta/agent-hooks/hooks/agent-rules.md",
+      "sha256": "c410df61b6c0a02c10e6bc5d35a1c1214de2cc02549f04bfb2289eecdd644251"
+    },
+    {
+      "file": "skills/meta/agent-hooks/hooks/csl-agent-kit-contract.md",
+      "sha256": "4ba027e94f882807447bc5fff1579486a5a19eab0afac2546452ec653962eb4f"
+    },
+    {
+      "file": "skills/meta/agent-hooks/hooks/refresh-tab-title.md",
+      "sha256": "2555f11bd2c99add968a6e94786424fc776544d33a89a5889a3ea7bfd2b783d2"
+    },
+    {
+      "file": "skills/meta/agent-hooks/hooks/sop-candidates.md",
+      "sha256": "7bd134a59c43d2eef619b25d84a8ad2e01422e1208afecae99357ac3c7419f1c"
+    },
+    {
+      "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "f7fdb543f966418cd554375e336064222630ffa36555b526e45e9497e0b0c0d2"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/agent-hooks.js",
+      "sha256": "bf81a494a5869e920e955af18be34d6cbd64de086dfbe783ddac4166eedfd7c0"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/rule.js",
+      "sha256": "f52edb95cbec38ea2893e1d9020e9af032373b922dd9e2f677c366f342435a2e"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+      "sha256": "d88de9e39fc745ea0c9a686a2d68b7ff3e4098835d7a93474addd7d23b65a721"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/lib/store.js",
+      "sha256": "d29cecb6ab2896eca40c02d42a24866a1233e251c00891ce9b29e8aaa03b2f63"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/match-sop-candidates.js",
+      "sha256": "aaf71a9d00d4f144b4b1e4cf4a585c8187290c6acbb91ff463591f4f146c3be4"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-agent-rules.js",
+      "sha256": "f515a6d396dc8992d31334eee516d82f699fc0304a5149b4436ad4ab3885f086"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "sha256": "701c780b27b2bcd8cb4fb44129c625ca85114d7db7b5c408f4502836e7ca38b3"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/refresh-tab-title.js",
+      "sha256": "33034a2c6bd865303dabe23d643bdf89586a5fd9ce82ed73f5d069717ca44701"
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/validate-rules.js",
+      "sha256": "0728d8177b9fdff17125dc7450e4765878b31c505d1e5db44e412739ec4dd289"
+    },
+    {
+      "file": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "a52ecc24cdd99fce1e483b168d56880ebeb7a741ed93ff6c01f9fbba418209b5"
+    },
+    {
+      "file": "skills/meta/task-grill/SKILL.md",
+      "sha256": "47fdc38beacb580de912eaf6a81857ae9d657368767e5f179af5614e09a223dc"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-4: P2：[Defect] 合法 report、complete 后仍应能重复领取独立审查报告，不能把正常完成误判为漂移。 at pi/lib/subagent-roles.ts:45、49、60；bin/tasks/files.js:384；pi/lib/subagent-runtime.ts:1085. 任务已有 ownership 和 progress，反馈注册版本为 v，owner 已 report 至 v+1。进程 A 通过 wait 重领报告，check 的 context 调用读到 v+1 后释放存储锁；另一进程 B 此时合法执行 complete，提交 v+2、task.complete 事件及 passed verification。A 随后的 record 调用读到 v+2。两次 store 调用分别加锁，允许 B 在其间完成；无需假设同一 JS 线程的同步代码交错。尽管报告、文件和计划均未变化，且后续事件恰为允许的 task.report、task.complete，第 60 行仍因 record.version !== task.version 抛错。 → 最终持久任务为 completed、审查和 verification 均为 passed，但 A 的 result 将已完成审查运行永久改为 failed，设置 Review invalidated by drift 并清空 output；再次 wait 也无法恢复报告。顺序执行的序号误判已修复，但合法跨进程完成仍会破坏重复领取。. 从同一次持锁读取取得状态、上下文和完整时间线，再验证反馈身份、允许的后续事件以及文件身份；避免比较两次独立读取的版本来判定永久失效。保留对 reset、计划变化及文件变化的拒绝。覆盖 A 读取 context 后、读取 record 前由 B 完成任务的交错场景。"
+  ],
+  "risks": [
+    "清理入口目标未验证真实 Pi UI 的加载、补全和交互；当前命令数量及路由结论来自清单与注册代码，不等同于真实 UI 实测。该限制不影响已确认的 TR-4。"
+  ],
+  "previous": [
+    "TR-3：resolved。按本轮修订要求，缺序号旧事务在 apply 前安全拒绝，保留日志并给出原版本恢复指引；不再要求新版恢复旧格式。",
+    "TR-4：substantive progress。原有顺序执行的序号误判已修复；两次独立读取之间合法 complete 仍会导致同一重复领取保证失败，保留原 ID。"
+  ],
+  "checks": "清理冗余入口，Pi 默认保留 18 个快捷命令。 (package.json:82；pi/extensions/csl-skill-commands.ts:21；pi/lib/task-interaction.ts:51；pi/extensions/): 已从首行按续页读完全部 43 个快照文件，并查看相关 Git 差异。默认清单为 9 个 Skill，别名跳过 task-mode，产生 8 个命令；扩展和 taskInteraction 另外注册 10 个，合计 18 个。预览位于 pi/dev，fast 位于 pi/optional；默认扩展目录没有这些入口。旧任务子命令和独立 proposals、memory-review、sops 快捷入口已从当前注册路径移除。\n保留任务、提案和独立审查能力。 (bin/csl-agent-kit.js:70；bin/tasks/cli.js:26；bin/tasks/store.js:321；pi/lib/subagent-registry.ts:405；pi/lib/reviewer-prompt.txt:1): tasks 与 proposals 分别进入现有存储接口；提案创建、修订、查询、历史及任务归属操作仍有入口。Reviewer 从独立提示文件加载方法，注册表创建受限读取工具，并通过 reviewReport 检查必读覆盖及登记反馈。完成操作仍检查节点、目标证据、审查和未解决问题。反例检查发现的报告重复领取问题列为 TR-4。\nTR-3：旧版未完事务安全拒绝、保留日志，并说明用原版本恢复。 (bin/tasks/files.js:373；bin/tasks/cli.js:33；bin/csl-agent-kit.js:107): recover 在持锁状态下验证日志摘要和事件对象，发现缺少 seq 时，在调用 apply 前抛出明确错误，要求保留 .pending.json 并用写入该日志的版本执行 recover。该分支不改事务日志、记录或事件文件，finally 只释放本次存储锁，CLI 返回非零结果。正常命令仍被 pending 保护阻止。按本轮明确不要求新版兼容旧格式的约束，此行为满足修订要求。\nTR-4：ownership 和 progress 存在时，顺序重复领取应成功，并继续阻止实际漂移。 (pi/lib/subagent-roles.ts:40；bin/tasks/files.js:308；bin/tasks/store.js:10；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56): 修复改为定位实际 task.feedback 事件后截取时间线，不再用 task.version 与累计日志序号比较，因而此前 ownership、progress 不再排除合法 report。readRound 展开归档报告后比较完整反馈；reset 不能冒充 report，计划变化、非允许后续事件及文件身份变化仍被拒绝。反证是 context 与 record 属于两个独立锁区间，合法 complete 可在其间提交，触发 TR-4 所述永久误判。",
+  "authorEvidence": "仅收到任务包中的作者证据摘要：隔离目录缺序号日志恢复被拒绝且内容未改、实际 record 反馈与报告顺序核查，以及 TS、JS 语法和 diff 检查。未读取其原始执行日志，也未将这些声明当成本轮执行结果。静态代码支持旧事务拒绝和顺序领取修复，但不能证明跨进程交错安全。",
+  "limits": "本轮为独立只读复审，范围为提供的 43 文件快照及必要调用方；快照标识为 snapshot:prune-kit-commands:51378dcc2dd99da32b4b83cfe0401f114e35f5f3c11ff10b93bb39291fa11e3e。身份与交付时漂移校验按委派由宿主执行；本轮已核对 reviewScope.check、verifyReview 和读取覆盖机制。未运行测试、find、Shell 或嵌套宿主 CLI，未读取本任务动态 task.json 与事件，未修改任何文件或任务状态。TR-4 基于实际入口、独立锁边界和确定的状态转换静态确认，未执行并发复现。"
+}

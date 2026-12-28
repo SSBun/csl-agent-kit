@@ -1,0 +1,66 @@
+{
+  "schema": "task/v2",
+  "id": "review-path-only",
+  "title": "移除旧 Pi 审查摘要兼容开销",
+  "version": 7,
+  "updatedAt": "2026-12-27T16:01:36.522Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T16:00:32.388Z",
+  "scope": "新评估仅登记路径，不考虑旧宿主",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "评估不读取文件内容或保存摘要，路径权限及当前轮次有效"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-27T16:00:32.466Z",
+  "results": {
+    "t1": "reviewFiles 调用 resolveEntry 后只生成 file 路径，当前 Pi 按 file 读取，轮次独立生成。语法及差异检查通过。未运行单元测试。"
+  },
+  "deliverables": [
+    {
+      "id": "cli",
+      "kind": "file",
+      "path": "bin/tasks/lifecycle.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "coverage",
+      "kind": "file",
+      "path": "tests/task-storage-v2.test.js",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "删除旧宿主需要的初始摘要和旧辅助证据清理，更新路径清单断言。不支持旧宿主。",
+  "required": false,
+  "review": {
+    "reason": "只移除上轮已审查流程中当前宿主不消费的冗余摘要字段，用户明确排除旧宿主。已直接核实路径检查和轮次约束不变，影响限于新清单，恢复简单，无额外复审义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "bin/tasks/lifecycle.js"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "989223511d0753b1c4c6ee46e2a7ed5ff2591826baa39754adc4b9985ddc7de9",
+    "snapshot": "snapshot:review-path-only:989223511d0753b1c4c6ee46e2a7ed5ff2591826baa39754adc4b9985ddc7de9"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T16:01:36.522Z",
+    "evidence": "Completion checks passed for snapshot:review-path-only:989223511d0753b1c4c6ee46e2a7ed5ff2591826baa39754adc4b9985ddc7de9 (not_required)."
+  },
+  "completedAt": "2026-12-27T16:01:36.522Z"
+}

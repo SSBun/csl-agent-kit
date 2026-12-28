@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-023",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立第三方技能集成流程",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认第三方技能以每个叶子技能目录为来源元数据边界，并定义最小 `.repository.json` 结构。"
+    },
+    {
+      "id": "s2",
+      "description": "为现有 `skills/mattpocock/*/` 技能补充来源元数据。"
+    },
+    {
+      "id": "s3",
+      "description": "创建 `integrate-third-skills` 技能，固化选择、导入、许可证、冲突、测试与审计流程。"
+    },
+    {
+      "id": "s4",
+      "description": "添加回归覆盖、更新技能目录文档与数量，并完成验证和规则审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-023.md",
+    "sha256": "71ea8292a511ad3875f419c1099896a183dcff1f5ee528ea50ddacd3c1056ae5",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认第三方技能以每个叶子技能目录为来源元数据边界，并定义最小 `.repository.json` 结构。\n- [x] 为现有 `skills/mattpocock/*/` 技能补充来源元数据。\n- [x] 创建 `integrate-third-skills` 技能，固化选择、导入、许可证、冲突、测试与审计流程。\n- [x] 添加回归覆盖、更新技能目录文档与数量，并完成验证和规则审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

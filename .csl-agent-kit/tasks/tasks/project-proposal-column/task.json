@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "project-proposal-column",
   "title": "项目提案显示在会话任务右侧",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "panel",
-      "description": "项目回填和双栏布局"
+      "description": "项目回填和双栏布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对截图场景和点击"
+      "description": "核对截图场景和点击",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:45:32.973Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "项目提案右栏，默认 3 条，标题打开全部。模拟 Pi 与 tsc 通过，未跑单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "改动明确且局限于两处只读 UI。复用现有项目列表和详情入口，无持久化副作用，易回退。截图任务与真实记录的模拟渲染覆盖了布局临界值及点击路径，tsc 通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -72,5 +77,13 @@
     "evidence": "核对正式扩展入口、模拟 5 档宽度和三种点击，类型通过。",
     "at": "2026-12-16T10:46:41.525Z"
   },
-  "completedAt": "2026-12-16T10:46:41.650Z"
+  "completedAt": "2026-12-16T10:46:41.650Z",
+  "notes": [
+    {
+      "at": "2026-12-16T10:46:41.525Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

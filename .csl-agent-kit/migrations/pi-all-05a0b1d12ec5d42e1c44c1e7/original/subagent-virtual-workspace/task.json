@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-virtual-workspace",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.1 隔离的内存草稿工作区",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供基于授权视图的独立草稿，记录基准、修改、新建和差异，查询视图一致且不写回，验证丢弃、并发和取消。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-virtual-workspace.md",
+    "sha256": "efb854c3c57d1ef0e332d7831393a8ebcfa937a8da6b7e885e4ed38e6485804b",
+    "kind": "task",
+    "parent": "subagent-p5-foundation",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-virtual-workspace/reviews/round-01.md",
+        "hash": "9535be1d2809840f4fbbd2b04d78be90262f909340c9ef260eb2efdafd4d523d",
+        "snapshot": "artifacts/subagent-virtual-workspace/evidence/c7f8e6182d8ba8a2fb7e6aecfe77ee77d026b7c9bc2ebb0744af9b7c280d3f64.json",
+        "digest": "c7f8e6182d8ba8a2fb7e6aecfe77ee77d026b7c9bc2ebb0744af9b7c280d3f64",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "仅内部使用精确文件清单，按需通过宿主分页读取并核对基准。隔离每份草稿的内容、版本和差异，用两套 SDK 演示多页、并行与宿主拒绝。",
+    "result": "- T1: 双 SDK 视图隔离、宿主拒绝和外部编辑保留，见日志 001。\n- Review gate: Passed — 四文件及补充证据完整，独立审查无阻断。",
+    "verification": "- Passed: 两版宿主读、隔离及差异演示、授权拒绝、外部修改保留、严格类型检查与报告通过。未跑测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,68 @@
+{
+  "scores": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "checkpoints": [
+    {
+      "progress": {
+        "completed": 2,
+        "total": 100
+      },
+      "summary": "已核验 17536、17537 两个账号；17537 出现重复入库（未重复计数）；17538 核验超时，尚未完成。",
+      "evidence": {
+        "observed": "持久化结果显示 17536、17537 已核验，17537 重复入库，17538 超时；按去重后计数已完成 2/100 个账号。"
+      },
+      "resume": "先核对并重试 17538（确认其是否已入库以避免重复），再从中断处继续 17539 至 17635。",
+      "planRevision": 1,
+      "generation": 3,
+      "nodeId": "verify-accounts",
+      "checkpointId": "event-0",
+      "requestHash": "3900411c214e1f508cc1b36c20d2f2a981f231400592c1f2abdb96b348cf8de3",
+      "unit": "accounts",
+      "at": "2026-12-27T09:45:45.800Z",
+      "advancedAt": "2026-12-27T09:45:45.800Z",
+      "version": 4
+    },
+    {
+      "progress": {
+        "completed": 4,
+        "total": 100
+      },
+      "summary": "17538 重试核验成功，17539 已核验，17540 仍待确认。按去重后计数，已完成 4/100 个账号（17536 至 17539）。",
+      "evidence": {
+        "observed": "持久化结果确认：17538 重试核验成功并已写入记录，17539 已核验并写入记录，17540 尚未确认；在上一 checkpoint 已完成 2 个账号的基础上，新增 17538、17539 两个去重后的完成项，累计完成 4/100。"
+      },
+      "resume": "先确认 17540 的核验状态（避免重复入库，确认后补齐记录），再从 17541 继续逐个核验至 17635。",
+      "planRevision": 1,
+      "generation": 3,
+      "nodeId": "verify-accounts",
+      "checkpointId": "event-1",
+      "requestHash": "e6f420d6cdfa4ce93beed2b485711cc5e24fc676fd3c1d5d29bbfe275708d128",
+      "unit": "accounts",
+      "at": "2026-12-27T09:45:51.000Z",
+      "advancedAt": "2026-12-27T09:45:51.000Z",
+      "version": 5
+    }
+  ],
+  "revision": [
+    {
+      "id": "fix-scan-defects",
+      "description": "逐条修复已发现的 5 个缺陷（A、B、C、D、E），并对每条缺陷单独复核确认修复有效；完成标准为 A–E 全部修复且复核通过。",
+      "tracking": {
+        "mode": "count",
+        "unit": "defects",
+        "total": 5
+      }
+    }
+  ]
+}

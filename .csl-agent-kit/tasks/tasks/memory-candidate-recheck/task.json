@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-candidate-recheck",
   "title": "记忆候选自动检索与二次判断",
   "version": 19,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "review-stage",
-      "description": "接入候选检索和复核"
+      "description": "接入候选检索和复核",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify-stage",
-      "description": "验证范围、决策和失败路径"
+      "description": "验证范围、决策和失败路径",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T03:09:16.903Z",
@@ -155,6 +161,12 @@
       "kind": "review",
       "text": "独立复核无阻断项，核对 TR-1 单查显式目标和版本、TR-2 新批次暂存守卫和旧审批兼容。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-21T03:19:04.376Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -174,7 +186,7 @@
   "summary": "新生成的可写候选必须先检索和复核。显式修正能读取被标记的目标。保留升级前已暂存的提案和幂等回执，不重新生成旧候选。",
   "review": {
     "reason": "复核新候选及纠错处理，兼容原暂存提案",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/core.js",

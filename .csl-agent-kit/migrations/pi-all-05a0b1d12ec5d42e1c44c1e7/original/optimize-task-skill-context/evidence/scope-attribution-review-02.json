@@ -1,0 +1,45 @@
+{
+  "path": "README.md",
+  "initialSha256": "9010d8a38919d53b5994ade5b0ff67cca0e71ca35cc6ede623d14909a89fa2da",
+  "taskEditsOnlySha256": "994b894e7bab8ae7067b6002af389300e0f352e6e4243970eb4cc9de0d7e89d9",
+  "currentSha256": "d8004840c4f0cfe97becd84ec3fb7d701935b9ffbee25ce88fdee374b9d3caad",
+  "taskOwnedRows": [
+    {
+      "prefix": "| 让工作可以中断与接续 |",
+      "before": "| 让工作可以中断与接续 | `task`、`task-plan`、`task-queue` | 将目标、当前进展、验证证据和恢复信息保存在任务记录中。 |",
+      "after": "| 让工作可以中断与接续 | `task`、`task-execute`、`task-plan`、`task-queue` | 从核心概念入口选择操作技能，将目标、进展、证据和恢复信息保存在任务记录中。 |"
+    },
+    {
+      "prefix": "| 让多个任务遵循同一约定 |",
+      "before": "| 让多个任务遵循同一约定 | `topic`、`agent-rules`、`agent-sops` | 维护长期规格、持久规则和按场景加载的流程规范。 |",
+      "after": "| 让多个任务遵循同一约定 | `task-topic`、`agent-rules`、`agent-sops` | 维护长期规格、持久规则和按场景加载的流程规范。 |"
+    },
+    {
+      "prefix": "| 任务与主题 |",
+      "before": "| 任务与主题 | [task](skills/meta/task/SKILL.md)、[task-plan](skills/meta/task-plan/SKILL.md)、[task-queue](skills/meta/task-queue/SKILL.md)、[task-review](skills/meta/task-review/SKILL.md)、[task-grill](skills/meta/task-grill/SKILL.md)、[task-mode](skills/meta/task-mode/SKILL.md)、[topic](skills/meta/topic/SKILL.md) |",
+      "after": "| 任务与主题 | [task](skills/meta/task/SKILL.md)、[task-execute](skills/meta/task-execute/SKILL.md)、[task-plan](skills/meta/task-plan/SKILL.md)、[task-queue](skills/meta/task-queue/SKILL.md)、[task-review](skills/meta/task-review/SKILL.md)、[task-grill](skills/meta/task-grill/SKILL.md)、[task-mode](skills/meta/task-mode/SKILL.md)、[task-topic](skills/meta/task-topic/SKILL.md) |"
+    },
+    {
+      "prefix": "| 规范与数据 |",
+      "before": "| 规范与数据 | [agent-rules](skills/meta/agent-rules/SKILL.md)、[agent-hooks](skills/meta/agent-hooks/SKILL.md)、[agent-sops](skills/meta/agent-sops/SKILL.md)、[agent-memory](skills/meta/agent-memory/SKILL.md)、[agent-migration](skills/meta/agent-migration/SKILL.md)、[task-maintenance](skills/meta/task-maintenance/SKILL.md)、[archive](skills/meta/archive/SKILL.md)、[skill-quality](skills/meta/skill-quality/SKILL.md) |",
+      "after": "| 规范与数据 | [agent-rules](skills/meta/agent-rules/SKILL.md)、[agent-hooks](skills/meta/agent-hooks/SKILL.md)、[agent-sops](skills/meta/agent-sops/SKILL.md)、[agent-memory](skills/meta/agent-memory/SKILL.md)、[agent-migration](skills/meta/agent-migration/SKILL.md)、[archive](skills/meta/archive/SKILL.md)、[skill-quality](skills/meta/skill-quality/SKILL.md) |"
+    },
+    {
+      "prefix": "| 管理长期主题及共享规格 |",
+      "before": "| 管理长期主题及共享规格 | [Topic 契约](skills/meta/topic/references/topic-contract.md) |",
+      "after": "| 管理长期主题及共享规格 | [Topic 契约](skills/meta/task-topic/references/topic-contract.md) |"
+    }
+  ],
+  "externalRemovedBadgeLines": [
+    "[![npm 月下载量](https://img.shields.io/npm/dm/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm&label=月下载量)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)",
+    "[![npm 累计下载量](https://img.shields.io/npm/dt/%40ssbun%2Fcsl-agent-kit?style=flat-square&logo=npm&label=累计下载量)](https://www.npmjs.com/package/@ssbun/csl-agent-kit)",
+    "[![GitHub Stars](https://img.shields.io/github/stars/SSBun/csl-agent-kit?style=flat-square&logo=github)](https://github.com/SSBun/csl-agent-kit/stargazers)",
+    "[![GitHub Forks](https://img.shields.io/github/forks/SSBun/csl-agent-kit?style=flat-square&logo=github)](https://github.com/SSBun/csl-agent-kit/forks)",
+    "[![最近提交](https://img.shields.io/github/last-commit/SSBun/csl-agent-kit?style=flat-square&label=最近提交)](https://github.com/SSBun/csl-agent-kit/commits/main/)",
+    "[![开放 Issues](https://img.shields.io/github/issues/SSBun/csl-agent-kit?style=flat-square&label=开放%20Issues)](https://github.com/SSBun/csl-agent-kit/issues)",
+    "[![开放 PR](https://img.shields.io/github/issues-pr/SSBun/csl-agent-kit?style=flat-square&label=开放%20PR)](https://github.com/SSBun/csl-agent-kit/pulls)",
+    "[![贡献者](https://img.shields.io/github/contributors/SSBun/csl-agent-kit?style=flat-square&label=贡献者)](https://github.com/SSBun/csl-agent-kit/graphs/contributors)"
+  ],
+  "externalScope": "Eight badge deletions are outside recorded task edits; actor is not independently established. Current README is preserved, not restored.",
+  "supersedes": "Initial task-owned.patch included this external hunk; review-02 splits ownership from complete current file identity."
+}

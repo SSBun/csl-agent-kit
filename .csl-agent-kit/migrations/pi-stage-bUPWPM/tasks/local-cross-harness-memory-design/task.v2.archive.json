@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "local-cross-harness-memory-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "本地跨 Harness 共享记忆架构设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实现统一 CLI 与共享记忆核心，支持 remember、retrieve、get、revise、forget、feedback，提供稳定 JSON 和错误语义。"
+    },
+    {
+      "id": "t2",
+      "description": "SQLite 持久化记忆正文、来源、范围、状态与版本；FTS5 external-content 索引只检索适用范围内的有效记忆，并支持幂等写入及版本冲突检查。"
+    },
+    {
+      "id": "t3",
+      "description": "使用 .csl-agent-kit/memory.json 保存稳定项目身份，支持项目目录映射与用户级、项目级隔离。"
+    },
+    {
+      "id": "t4",
+      "description": "提供通过 CLI 使用记忆的 agent-memory Skill，并完成允许的功能检查、Skill 质量检查与适用审查。"
+    }
+  ],
+  "scope": "实现同一台电脑上的共享记忆 CLI、核心与 Skill。第一版只使用 FTS5，不实现向量、图谱、Dreaming、MCP、跨设备同步、导入导出或宿主启动 Hook。不替换 Rules、SOP、Task、Topic，不迁移旧数据。不运行单元测试或项目测试套件。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/local-cross-harness-memory-design.md",
+    "sha256": "c72b9fe4dc7956fc097ecb52816ed2d0594f3803b1d898fd70c1dc9986c3d9e1",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-12-09 17:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "pending"
+    },
+    "reports": [],
+    "plan": "1. 已交付核心、CLI、项目身份解析、Skill 及 Claude 显式发现清单。\n2. 已记录 43 项临时环境 CLI 功能观察、语法检查、Skill 质量检查和 npm 打包预览；详见证据目录。\n3. 下一步需要可用的独立只读 Reviewer，对当前内容快照执行 task-review；确认发现由主 Agent 修复并更新证据。\n4. 独立审查通过后，重新核对实际文件与快照，执行最终验证并关闭任务。",
+    "result": "- T1: 当前 CLI 入口经临时数据根的 43 项功能观察验证六个记忆操作与稳定 JSON/错误行为；源文件 SHA256 和复现步骤见 artifacts/local-cross-harness-memory-design/evidence/verification-summary.json、cli-check.cjs。\n- T2: 当前 SQLite 核心经范围隔离、候选排除、幂等重放、并发写入和版本冲突、索引更新、撤回/删除及 FTS integrity-check 观察；全部通过。完整结果见 artifacts/local-cross-harness-memory-design/evidence/cli-observations.json；仅本机 Node22/SQLite3.51 运行，不声称跨平台或独立审查通过。\n- T3: 当前实现通过重复和并发 init、不同项目 ID、目录移动、相同身份目录共享、显式项目 ID、Git 边界及用户级无项目操作观察。未初始化真实工作区或迁移旧数据。\n- Review gate: Required — R2 必须进行全新只读 task-review；当前工具列表没有独立子 Agent 调度能力，未执行审查且不得以自检替代。",
+    "verification": "",
+    "block": "- Reason: 当前会话没有独立子 Agent 调度及只读隔离工具，无法完成 R2 必需的 task-review；实现与自检已保存，未宣称审查通过。\n- Unblock when: 提供可读取当前仓库及证据的全新只读 Reviewer 调度能力，恢复本任务后核对当前内容并执行独立审查；如发现问题先修复，再完成最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

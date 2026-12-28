@@ -1,0 +1,208 @@
+{
+  "schema": "task/v2",
+  "id": "promotion-readme-story",
+  "title": "P8 十语首页三任务展示与安装分流",
+  "version": 12,
+  "updatedAt": "2026-12-27T12:01:25.184Z",
+  "status": "completed",
+  "proposalId": "public-promotion",
+  "createdAt": "2026-12-27T11:58:40.095Z",
+  "scope": "十语 README 首屏和安装路径",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "十语首页保留引言，展示可复现的任务选择，区分源码与发行版"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "edit",
+      "description": "重组十语首屏和安装路径"
+    },
+    {
+      "id": "check",
+      "description": "核验示例、链接和十语一致性"
+    }
+  ],
+  "startedAt": "2026-12-27T11:58:58.461Z",
+  "states": {
+    "edit": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:59:09.152Z",
+      "result": "十语首页加入三任务表、折叠示例和源码与 npm 分流",
+      "finishedAt": "2026-12-27T12:00:59.725Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:00:59.850Z",
+      "result": "十语 marked 渲染确认引言、表格三行和折叠位置，核对本地链接、页内导航和安装披露顺序，git diff --check 通过。重新运行文档示例，两个阻塞一个进行中及 JSON 决策正确。未检查线上渲染。",
+      "finishedAt": "2026-12-27T12:01:22.908Z"
+    }
+  },
+  "results": {
+    "t1": "十语 marked 渲染确认引言、表格三行和折叠位置，核对本地链接、页内导航和安装披露顺序，git diff --check 通过。重新运行文档示例，两个阻塞一个进行中及 JSON 决策正确。未检查线上渲染。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc0",
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc1",
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc2",
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc3",
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc4",
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc5",
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc6",
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc7",
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc8",
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc9",
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "十语首页前置三任务示例，分流源码体验和 npm 安装，未发布。",
+  "required": false,
+  "review": {
+    "reason": "仅重组示例与文档导航，既有安装命令和运行时未变化。可逆的排版和提示通过渲染、链接与演示读回核对，无独立审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "fd35d44c6173ccfafc77931f7bccbc6458b76be0f83089a621e93cfb165de752",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "992a994a7e9dea5e994ffbc4f69c41be390fb4457addd480fa329013c8d827d3",
+        "git": "ed36e2f7f72ce0aab56b3b95113ea3e152bfb6c724cc37d2e47f06f21dfdc1d8"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "bdb08bc04c659f47a810ed1685f86390dee81addb820e248bfef86837f466c83",
+        "git": "c88f0ddbb7a94acfdcc13d449c44b019190d5cb1c5f269bd8d0766f261adfcf5"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "98c8635676c6682f74e463ce5482562204d2e567a9a6578ac43d0e806324ee54",
+        "git": "a4968735def1ca8e5c1135e9488c4852ee907acde2eefa87394970a20d50d08e"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "02c82df0b40c35f9cf3d6442eba15fe870ea41eebeeb50953386547275c096db",
+        "git": "57311ec263b827aeb4c7c122adb1d8f8c9ccf28ebc708730d45fb6334fd608f8"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "3cc8b3c430febaef486c8bf36704955c8490fe42507c68b51131bbe675d81a03",
+        "git": "bc5d423d720a48ef0149997807e34ae773e7ac31a9460ec9d4d2078baf2eeb90"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "02c7eb0dbdfe2464e117debbc2d46f4ec9028404e38ff837e8a9c909abdd4b41",
+        "git": "bc6461a1733760297e525a03c1d9f34ead66dc4711407a56aa9b420f26b1c214"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "a55b020116a5f08d15e6c270590afdadd78d2e021a4b1866adfaf856c7f0c91a",
+        "git": "d840ff361bcea481eb82fbc1964f05da531f1164cd74ffe5fddf923cd46eebf5"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "22fe0372f5a178d50b52ab2f952aedab4f560e260d247e2ca46189a4e5f88b4d",
+        "git": "ce92a32350edfde6f7b280b6966d5c2dfae04c3c5139ec069e9006ad939d5829"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "372ed10b87ae87379f247aa92e7e95821cda678bbbbbb99e092f684f0f8ccbfd",
+        "git": "c371914a6ab1eb92d0399db209f539f97f3f2834346e3fc405daf8dcd0a26de9"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c69266a298f07a2a72c054a3d6debec4a55da963b728743b3d50ad42f3fa850a",
+    "snapshot": "snapshot:promotion-readme-story:c69266a298f07a2a72c054a3d6debec4a55da963b728743b3d50ad42f3fa850a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "十语 marked 渲染确认引言、表格三行和折叠位置，核对本地链接、页内导航和安装披露顺序，git diff --check 通过。重新运行文档示例，两个阻塞一个进行中及 JSON 决策正确。未检查线上渲染。",
+    "at": "2026-12-27T12:01:24.501Z"
+  },
+  "completedAt": "2026-12-27T12:01:25.184Z"
+}

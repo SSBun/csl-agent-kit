@@ -1,0 +1,44 @@
+{
+  "schema": "task/v2",
+  "id": "internal-evals",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将技能质量检查重构为仓库内部 Evals 系统",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "内部统一管理技能检查、评估契约生成、单元测试和效果评估，停止分发内部技能，不新增 skill-creator。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/internal-evals.md",
+    "sha256": "bf66b2630a14bf9f9b81d979fce7c4cc01da0297b8422f6daf977fe1827d5567",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 14:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/internal-evals/reviews/round-01.md",
+        "hash": "c0c9e0b265c9e8c7a28078662ce923175437299fb3da457262f8e5c499448efb",
+        "snapshot": "artifacts/internal-evals/evidence/c5fdf2a5dfb6ac907b203f90905f19d16e659e387cd369821360aae2c66795c8.json",
+        "digest": "c5fdf2a5dfb6ac907b203f90905f19d16e659e387cd369821360aae2c66795c8",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "沿用 evals/skills 和项目相对链接。迁移确定性检查，按技能与既有触发、行为样本生成可复现契约。单独运行获授权单元测试，使用独立观察记录评分。核对包隔离、入口与错误路径。",
+    "result": "- T1: 项目内部 csl-evals 统一检查、契约、单元测试与效果评分。18 个包静态检查无失败，9 项预算警告。合成记录 57 项识别 41 项不匹配，缺失记录拒绝；npm 预览 15 个内置技能。未运行单元测试或效果模型。\n- Review gate: Passed — 独立审查检查 40 个条目与项目链接，无阻断项。已核对评分证据、包边界与检查入口。",
+    "verification": "- Passed: 复跑静态、合成评分和 npm 打包预览结果一致。以模拟 registerCommand 调用真实 Pi 扩展得到 14 个别名，无旧技能与内部技能。未执行单元测试、完整宿主或模型效果测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

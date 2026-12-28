@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "commit-local-feature-groups",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按独立功能分组提交当前全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "检查当前暂存、未暂存及未跟踪改动，按独立功能或关注点划分提交，不混入无关改动。"
+    },
+    {
+      "id": "t2",
+      "description": "为每组创建清晰的 conventional-style Git commit；共享文件按必要的改动块拆分，保持工作内容不丢失。"
+    },
+    {
+      "id": "t3",
+      "description": "核对提交内容与剩余工作区状态；不推送、不重写历史，不将提交等同于原任务完成或验证通过。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-local-feature-groups.md",
+    "sha256": "3701cc644676d9c4a8404ae987c6ad2649d1136480b84a480c02056c51211e12",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-15 15:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查完整差异，并按 Topic 资料机制、Topic 生命周期和 Codex 任务记录拆分。\n2. 按内容快照暂存共享文件的各自变更，逐组提交。\n3. 核对原始文件字节与最终 HEAD、剩余状态，提交本次核对记录。",
+    "result": "- T1: 检查完整 git status/diff 与未跟踪记录，分为 Topic 资料机制、生命周期、Codex 记录三组。\n- T2: 已创建 e8d24ec、f1c0c31、674a1ee 三个独立 conventional commits；共享文件通过基线内容精确拆分，各次 cached diff --check 通过。\n- T3: 14 个原始文件 SHA-256 与最终 HEAD 及工作区一致；仅剩本任务记录和索引待提交，其他任务状态未变；未推送或重写历史。\n- Review gate: Skipped — R0：仅提交组织与内容保全，未声称已有功能通过审查。",
+    "verification": "- Passed: 三组提交内容已核对，14 个文件字节保全，工作区仅剩本任务记录与索引收尾；未运行测试或推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

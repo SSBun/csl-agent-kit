@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "design-recall-first-memory-index",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "探索召回优先的 Memory 索引设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付基于当前Memory系统的召回优先架构文档，明确chip、检索卡片、薄总览、主题索引、全库覆盖及多入口机制。"
+    },
+    {
+      "id": "t2",
+      "description": "文档明确普通工具检索/扩展/停止协议、条件和纠正关系、写入一致性、失效降级、迁移方案及召回优先验收，区分现状、拟议与已验证证据。"
+    },
+    {
+      "id": "t3",
+      "description": "保留Markdown权威、两级作用域、动态主题、自动维护、审计恢复与条件写入，不引入必需数据库或向量服务；仅交付文档，不修改产品或真实数据、不运行新实验。"
+    }
+  ],
+  "scope": "用户明确要求根据已讨论方向交付新版架构设计文档，继续当前设计任务。本轮创建独立设计文档并核对当前代码与试跑证据，不修改运行代码、现有Topic规范或真实记忆，不运行模型实验/项目测试。文档区分已确定原则、拟议实现和待验证假设；后续实施另行对齐。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/design-recall-first-memory-index.md",
+    "sha256": "a2e4f15c93478a2050485cad1377db57a582e13a749f7c0816721cfd4a4119be",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 15:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/design-recall-first-memory-index/reviews/round-01.md",
+        "hash": "c4f4bb4cd2b110abdd564d897a21834a7614813c7f122c781162435279f8d7a3",
+        "snapshot": "artifacts/design-recall-first-memory-index/evidence/ecf059f049e5edfb04e97ffd0f551867bfc6b9c62f8a79883d5b69501b23d7d8.json",
+        "digest": "ecf059f049e5edfb04e97ffd0f551867bfc6b9c62f8a79883d5b69501b23d7d8",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/design-recall-first-memory-index/reviews/round-02.md",
+        "hash": "e5a633fd505b163fe1b1cccd89e0ae8bd479b467ff8dd3b36acd40b806a7f075",
+        "snapshot": "artifacts/design-recall-first-memory-index/evidence/873bae6efa4327ce0a185de26418b27edc1414e93dbcd61347fc8fafb3990d1d.json",
+        "digest": "873bae6efa4327ce0a185de26418b27edc1414e93dbcd61347fc8fafb3990d1d",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对现有store、Memory Agent、Pi bridge、迁移与面板边界，以及先导实验的证据适用范围。\n2. 撰写[新版架构文档](../artifacts/design-recall-first-memory-index/specs/2026-11-03-recall-first-memory-architecture.md)，覆盖chip/card/topic数据契约、普通工具检索、一致性/失败、自动维护、迁移与验证。\n3. 核对用户约束、路径引用、架构内部一致性及与现状的差异；完成R2独立只读文档审查及必要修正。\n4. 交付文档并保留后续实现授权边界，不据设计宣称召回性能已改善。",
+    "result": "- T1: 设计稿第3—5章定义chip沿用entry、卡片完整覆盖、薄总览、动态主题及多入口；第2章对照现状与试跑证据。\n- T3: 文档保留Markdown、两级作用域、动态主题、自动维护及条件写入；本轮只新增设计稿和更新所属任务，未改运行代码、正式Topic或真实记忆，未运行实验/项目测试。\n- T2: 第6—13章覆盖检索/停止/一致性/迁移/验收。TR-1修正扩展所有候选采信前pending/generation核对，区分正文hash和反向关系身份，加入仅新增替代者的时序验收；保留无锁检查后的并发边界。14章及6来源链接检查通过；未运行拟议行为测试。\n- Review gate: Passed — fresh独立Reviewer e68f9d01确认TR-1在设计层面resolved且无新发现；主Agent重核快照verified，正文hash为aa9c2fe3af6060d8a075b006a154c6600e6f0c2137904b97acc9875033cef663。仅文档审查，不宣称运行效果已验证。",
+    "verification": "- Passed: 最终check-evidence确认设计稿快照与两份审查报告verified，git diff --check通过；TR-1经独立复审resolved。T1-T3文档覆盖与Self Assessment仍适用，未修改运行代码/真实记忆或执行测试实验，运行效果仍待后续实施验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

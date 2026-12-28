@@ -1,0 +1,102 @@
+snapshot:guard-five-phases:6a560bd2dbb5f7b0273540c0c34408912591b66e5dcfecd79b56d223ec5044f6
+v22.22.3
+逐阶段顺序复跑。运行前后文件哈希与宿主评审清单一致。模型和外部投递使用模拟。
+9a0724c1b8dc2351fbf25ed6f80cd1d66755213924c1ab1b0b41ab6314ee803b pi/extensions/csl-guard.ts
+6edf503080a0509478eeaadc3a7b59fa19b4337e643abcca34dbe2429540a2c5 pi/extensions/csl-task-session.ts
+3f6ff11f5439991f7dc86117776f6ad979febabe5e742d2828fb8fe0e322bd35 pi/lib/embedded-guard.ts
+77cf9fdc184bed037bc2972246c9890a560361b764c2e0039f4a9b7e992f87a0 pi/lib/guard-controller.ts
+12adf913c9e66bad9fb04207fe0af0c1c1e38e3ff12dcd3a9c758edba5e47c9f pi/lib/guard-loop.ts
+592efdd0c220e2123056e5d23da2a41994b6935414612830471e871f9fe4f949 pi/lib/guard-goal.ts
+54fe8099e762bf3ccc40e701a046f0798569a0a4d35fc46ca682fedfdf13e359 pi/lib/guard-label.ts
+9b447629919772c830cc8bb3a6307975c5c196307afd20ce49ba9fb6487a2565 pi/lib/guard-runtime-preview.ts
+95e2ec09c3bf06aa8ee007c6cd946221ad1191dd194d2ae2ffe3aa0863b427e7 tests/guard-controller.test.mjs
+db6946d94858e7f88123d455c76dad8c89015e88818ec2cc0bbfd79577836fad tests/run-pi-tests.js
+b17d3dd90aa7416ed2509c706809edaecd6f9ca2060e1ae490ae8ca7e689195a skills/meta/agent-guard/SKILL.md
+dcf896c0756ae5d093f89dcf01e8258ccf5c93c626d35bd598b16a2295489192 skills/meta/agent-guard/references/tool-contract.md
+bd54c7c367343056a0f67bd6b00970d9fafb3603bb76c6aca0533cd96fd6268e bin/tasks/lifecycle.js
+a1c8c6a4872eab28b8dcd4ec84b81a77c4306ef9d4f1b1b1ead5e89cf63710cc bin/tasks/store.js
+node --test --test-name-pattern=^P1 tests/guard-controller.test.mjs
+退出码 0
+ok 1 - P1 contracts distinguish goal, infinite and bounded loops
+# tests 1
+# pass 1
+# fail 0
+# skipped 0
+node --test --test-name-pattern=^P2 tests/guard-controller.test.mjs
+退出码 0
+ok 1 - P2 replay and precedence
+# tests 1
+# pass 1
+# fail 0
+# skipped 0
+node --test --test-name-pattern=^P3 tests/guard-controller.test.mjs
+退出码 0
+ok 1 - P3 bounded loop sends ten times, distinct tasks, no eleventh
+ok 2 - P3 weather coalesces missed windows, preserves anchor and resumes same task
+ok 3 - P3 no-progress limit ignores notes and resets only on a new receipt
+# tests 3
+# pass 3
+# fail 0
+# skipped 0
+node --test --test-name-pattern=^P4 tests/guard-controller.test.mjs
+退出码 0
+ok 1 - P4 stage verification, reopen a completed task and finish after reassessment
+ok 2 - P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+ok 3 - P4 stale assessments cannot close a changed task
+# tests 3
+# pass 3
+# fail 0
+# skipped 0
+node --test --test-name-pattern=^P5 tests/guard-controller.test.mjs
+退出码 0
+ok 1 - P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+ok 2 - P5 timed out unreceived wake retries the same Task and rejects the old wake
+ok 3 - P5 confirmed non-delivery after restart, bounded=true
+ok 4 - P5 confirmed non-delivery after restart, bounded=false
+ok 5 - P5 late result after stop and restart only updates the receipt ledger
+ok 6 - P5 loss after goal repair commit recovers the original running task
+ok 7 - P5 persisted last slot cannot replay, verified reconciliation closes once
+ok 8 - P5 restart before wake, stop fence, UI and stale event rejection
+ok 9 - P5 duplicate delivery ID in a later round is held
+ok 10 - P5 evaluator gets a single isolated message with no tools
+ok 11 - P5 Pi extension dispatch, tool admission, external receipt and settlement
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+npm run test:pi
+退出码 0
+ok 1 - P3 bounded loop sends ten times, distinct tasks, no eleventh
+ok 2 - P3 weather coalesces missed windows, preserves anchor and resumes same task
+ok 3 - P3 no-progress limit ignores notes and resets only on a new receipt
+ok 4 - P4 stage verification, reopen a completed task and finish after reassessment
+ok 5 - P4 a second writer completing a replacement Task cannot reuse an old goal assessment
+ok 6 - P4 stale assessments cannot close a changed task
+ok 7 - P5 committed Goal Task before settlement needs explicit reconciliation and fresh assessment
+ok 8 - P5 timed out unreceived wake retries the same Task and rejects the old wake
+ok 9 - P5 confirmed non-delivery after restart, bounded=true
+ok 10 - P5 confirmed non-delivery after restart, bounded=false
+ok 11 - P5 late result after stop and restart only updates the receipt ledger
+ok 12 - P5 loss after goal repair commit recovers the original running task
+ok 13 - P5 persisted last slot cannot replay, verified reconciliation closes once
+ok 14 - P5 restart before wake, stop fence, UI and stale event rejection
+ok 15 - P5 duplicate delivery ID in a later round is held
+ok 16 - P5 evaluator gets a single isolated message with no tools
+ok 17 - P5 Pi extension dispatch, tool admission, external receipt and settlement
+ok 18 - P2 replay and precedence
+ok 19 - P1 contracts distinguish goal, infinite and bounded loops
+# tests 112
+# pass 112
+# fail 0
+# skipped 0
+node --test tests/task-storage-v2.test.js
+退出码 0
+# tests 14
+# pass 14
+# fail 0
+# skipped 0
+tsc --noEmit --skipLibCheck --allowImportingTsExtensions --target es2022 --module esnext --moduleResolution bundler pi/extensions/csl-guard.ts pi/extensions/csl-task-session.ts
+退出码 0
+node evals/scripts/evals.js check skills/meta/agent-guard
+退出码 0
+Summary: 1 passed, 0 warning, 0 failed.

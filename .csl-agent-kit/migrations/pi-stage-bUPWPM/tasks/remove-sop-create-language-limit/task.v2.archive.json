@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "remove-sop-create-language-limit",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Remove SOP Create Language Limit",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "删除 `sop-manager create` 中“整份 SOP 必须使用英文”的限制。"
+    },
+    {
+      "id": "s2",
+      "description": "保留现有模板和用户 SOP 存储路径不变。"
+    },
+    {
+      "id": "s3",
+      "description": "记录这次纠正，避免以后把语言要求扩大到整份 SOP。"
+    },
+    {
+      "id": "s4",
+      "description": "校验 skill 和 diff。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/remove-sop-create-language-limit.md",
+    "sha256": "f2c34426c89fc7bf5b7c2e5f6256b2dfac9ec86829bb1a4dddee4c68bf907ec6",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 删除 `sop-manager create` 中“整份 SOP 必须使用英文”的限制。\n- [x] 保留现有模板和用户 SOP 存储路径不变。\n- [x] 记录这次纠正，避免以后把语言要求扩大到整份 SOP。\n- [x] 校验 skill 和 diff。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

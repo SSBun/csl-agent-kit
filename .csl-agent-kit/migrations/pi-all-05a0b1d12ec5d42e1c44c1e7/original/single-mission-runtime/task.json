@@ -1,0 +1,103 @@
+{
+  "schema": "task/v3",
+  "id": "single-mission-runtime",
+  "title": "实施单 Mission Guard 并执行端到端验证",
+  "version": 13,
+  "updatedAt": "2026-12-28T05:25:59.963Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-28T05:18:13.413Z",
+  "scope": "按已确认审计的六阶段实施，无历史兼容，不触碰生产记录",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "实现单 Mission、Chat 管理与 Goal/Loop，交付只读 UI、文档和隔离 E2E 结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "model",
+      "description": "领域和生命周期"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "storage",
+      "description": "运行时与存储"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "dispatch",
+      "description": "派发与 Chat"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "modes",
+      "description": "Goal 和 Loop"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "ui",
+      "description": "面板与历史"
+    },
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "docs",
+      "description": "更新技能、清理并端到端验证"
+    }
+  ],
+  "startedAt": "2026-12-28T05:18:17.578Z",
+  "states": {
+    "model": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:18:38.940Z",
+      "result": "新建显式配置、身份与六态转换，未知字段拒绝",
+      "finishedAt": "2026-12-28T05:20:08.775Z"
+    },
+    "storage": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:20:08.927Z",
+      "result": "独立 Session 锁、检查点、事件和分页历史，终态归档中断可恢复",
+      "finishedAt": "2026-12-28T05:20:49.894Z"
+    },
+    "dispatch": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:20:50.038Z",
+      "result": "移除命令和工具投递控制，消息解析与运行结算关联 Attempt，扩展语法检查通过",
+      "finishedAt": "2026-12-28T05:23:41.270Z"
+    },
+    "modes": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:23:41.802Z",
+      "result": "Goal 最终校验在 Task 锁内提交；Loop 关闭和取消按独立 Run 结算",
+      "finishedAt": "2026-12-28T05:24:55.515Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-28T05:24:55.715Z",
+      "result": "单 Mission 状态、事件、说明和分页历史只读面板已接入",
+      "finishedAt": "2026-12-28T05:25:59.834Z"
+    },
+    "docs": {
+      "status": "in_progress",
+      "startedAt": "2026-12-28T05:25:59.963Z"
+    }
+  },
+  "results": {},
+  "childVersions": {}
+}

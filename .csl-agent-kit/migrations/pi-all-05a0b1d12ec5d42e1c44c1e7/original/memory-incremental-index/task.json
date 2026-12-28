@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-incremental-index",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按记忆变化增量同步已授权的本地向量索引",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新增、修订、撤销或清除后自动同步已建立的向量索引，保留范围隔离、失败回退和显式全量重建，记录实测与限制。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-incremental-index.md",
+    "sha256": "bfa138b94eeaa79c74372a029cb56fd9e5076b105d14435ed7d1f32f793c9607",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 14:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "仅同步已建范围。主库提交后对比活动版本，撤销旧向量，分批更新变化项。保留只读检索和全量建库，验证补同步。",
+    "result": "- T1: 日志 001 与第 10 轮双主库观测，新增、修订、撤销、清除、补同步和隔离。\n- Review gate: Skipped — [no-subagent] Pi 没有独立调度工具，MCP 搜索无匹配，仅自动 R2。",
+    "verification": "- Passed: 快照、双主库观测和质量门禁通过，自评不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

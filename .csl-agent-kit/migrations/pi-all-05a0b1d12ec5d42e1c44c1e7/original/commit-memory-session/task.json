@@ -1,0 +1,74 @@
+{
+  "schema": "task/v2",
+  "id": "commit-memory-session",
+  "title": "按功能提交本会话记忆改动",
+  "version": 13,
+  "updatedAt": "2026-12-22T08:37:12.113Z",
+  "status": "completed",
+  "createdAt": "2026-12-22T08:31:02.891Z",
+  "scope": "核对六项记忆任务，隔离无关改动，分提交并验证",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "逐项核对任务归属和提交内容，报告可提交项及保留项"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inventory",
+      "description": "复原任务和工作区基线"
+    },
+    {
+      "id": "commits",
+      "description": "隔离并逐个检查提交"
+    },
+    {
+      "id": "verify",
+      "description": "对照原始清单核验"
+    }
+  ],
+  "startedAt": "2026-12-22T08:31:28.072Z",
+  "states": {
+    "inventory": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:31:46.167Z",
+      "result": "核对 T1–T6、73 份已跟踪差异及 3282 个新增文件。T2 与其他面板任务不可独立分离，保留。",
+      "finishedAt": "2026-12-22T08:35:34.682Z"
+    },
+    "commits": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:35:34.869Z",
+      "result": "4bcec8c T1，64bac6e T3/T4，19bdefe T5，942fff3 T6。逐提交核对父节点、树、主题和完整补丁。",
+      "finishedAt": "2026-12-22T08:37:05.352Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-22T08:37:05.960Z",
+      "result": "39 个提交路径，暂存区仍为空。余下 57 个跟踪差异含原面板查询函数和并发新增的委派规则。未触碰无关文件。",
+      "finishedAt": "2026-12-22T08:37:08.570Z"
+    }
+  },
+  "results": {
+    "t1": "T1–T6 无子任务。原 3355 个路径，核对任务快照和 4 个提交补丁，包含对应 5 项任务的 16 份记录。保留 T2、其他会话及并发改动。"
+  },
+  "childVersions": {},
+  "summary": "本地按功能提交 5 个任务。T2 依赖其他会话未提交的面板入口和 UI 变更，连同记录原样保留。未推送。",
+  "required": false,
+  "review": {
+    "reason": "仅整理本地已有工作，目标和保留边界明确。无运行时修改或远端发布，影响限于可追溯的本地提交。独立索引、逐提交树和原始差异比对直接验证结果，无新增审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "b220439aea9fe8abf95c757aae01099e219f83d459e697ef9db93cb6dc7c19a3",
+    "snapshot": "snapshot:commit-memory-session:b220439aea9fe8abf95c757aae01099e219f83d459e697ef9db93cb6dc7c19a3"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复查 git status、git diff --cached、git diff 和四份提交补丁，git diff --check 通过。暂存区为空。无强制添加、改写历史或推送。",
+    "at": "2026-12-22T08:37:10.188Z"
+  },
+  "completedAt": "2026-12-22T08:37:12.113Z"
+}

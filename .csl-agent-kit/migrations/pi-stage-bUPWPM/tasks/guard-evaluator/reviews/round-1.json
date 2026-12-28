@@ -1,0 +1,135 @@
+{
+  "taskId": "guard-evaluator",
+  "snapshot": "snapshot:guard-evaluator:5e9b3890e740da9333740dacc63640d06c8700d29fd43215a222c7dce90e6118",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "5e9b3890e740da9333740dacc63640d06c8700d29fd43215a222c7dce90e6118",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/e2e.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/goal.txt",
+    ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt",
+    "pi/agents/evaluator.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-controller.ts",
+    "pi/lib/guard-evaluator.ts",
+    "pi/lib/guard-goal.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/subagent-definitions.ts",
+    "pi/lib/subagent-evaluator.ts",
+    "pi/lib/subagent-exposure.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-session.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "【高优先级／里程碑与陈旧结果】Goal 应基于当前任务证据逐项重新评估，不能把新的里程碑进展当作没有进展，也不能接纳已被后续进度证据取代的异步判定。",
+        "location": "pi/lib/embedded-guard.ts:179、193、544；pi/lib/subagent-evaluator.ts:16；bin/tasks/store.js:168；bin/tasks/files.js:237、297",
+        "trigger": "绑定含 tracking 的活动任务。A 在 task.version=v 上完成一次里程碑评估后，后续自动轮次仅通过 Task 的 progress 操作记录新的有效进度并结束轮次。saveProgress 将 prior 原样传给 commit；task.progress 只追加带新 seq 的事件，不更新任务记录或 version。因此 c.assessed 仍等于 v，assessmentDue 为 false，settled 反而递增 retries，重复达到 noProgressLimit 后进入 exhausted。另一个可行时序是：A 读取 v 的进度并等待 evaluator；B 在等待期间成功提交新的 progress 事件；A 返回后 current.version 仍为 v，evaluator 和 Guard 的版本检查均允许接纳基于旧进度的报告。",
+        "impact": "有实际进展的长任务可能耗尽重试预算并停止，且不会收到针对最新进度的独立评估。异步评估还可能保存已过时的里程碑判定和缺口；若旧报告为 blocked，会在新的进度证据已经提交后仍将 Guard 阻塞。任务存储锁只能串行化每次读取和提交，不能覆盖 evaluator 等待期间，也不能弥补不变的版本标识。",
+        "fix": "为 Goal 的评估请求、失效检查和已评估基线加入能覆盖相关 progress 事件的证据标识，例如各 tracked node 的 generation、attempt、最新 progress seq，或稳定的评估输入摘要。进度标识变化时重新评估，拒绝旧标识的异步结果；不要仅因 task.version 不变就计为没有进展。增加只调用 progress 更新的连续里程碑用例，以及 evaluator 等待期间另一调用者提交 progress 的用例。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "复用 Subagent，提供独立、只读、不可恢复复用会话的内置 evaluator。",
+        "location": "pi/lib/guard-evaluator.ts:7；pi/lib/subagent-registry.ts:455；pi/agents/evaluator.md:1；pi/lib/subagent-session.ts:32；pi/lib/subagent-exposure.ts:50",
+        "observed": "每次评估创建新的 SessionRuns，以 evaluator 角色 spawn，再 wait 获取结果，finally 执行 shutdown。内置定义 resumable=false，仅允许六种工作区读取工具；注册器和受限会话分别检查工具能力边界，会话使用内存 SessionManager，资源加载器不发现扩展、技能或项目指令。read 不允许被初始化配置排除。未发现这条调用路径获得写入、委派或父会话消息发送工具。"
+      },
+      {
+        "requirement": "逐项结构化判定全部 Goal criteria，报告缺口并保持历史身份。",
+        "location": "pi/lib/guard-goal.ts:16、101；pi/lib/subagent-evaluator.ts:49；pi/agents/evaluator.md:12",
+        "observed": "报告校验要求严格 schema、请求身份一致、完整且按序的 C1…Cn、状态与 gapIds 一致、缺口双向关联及一致的汇总 verdict。旧缺口必须保留或在 resolved 中逐项交代，新缺口必须连续编号；不能通过省略旧缺口提交合法报告。最终阶段禁止 pending。提示要求报告全部已知缺口，但语义上的穷尽性仍依赖 evaluator 的实际判断，schema 本身不证明其已发现所有缺陷。"
+      },
+      {
+        "requirement": "读取证据必须真实、可追溯，最终完成不能使用漂移证据。",
+        "location": "pi/lib/subagent-evaluator.ts:40、55；pi/lib/subagent-workspace.ts:181、222；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56；pi/lib/embedded-guard.ts:219",
+        "observed": "文件证据需要进入 inspected；分页从头连续读取并完成内容哈希匹配后才加入 inspected。读取路径检查授权范围、会话身份和路径类型。evaluator finalize 与 SessionRuns.result 都重新检查观察到的文件；最终完成还核对评估记录摘要、重新校验报告、验证文件 observations。反例中的普通任务版本变化会使结果失效；progress 事件变化未被这些版本检查覆盖，见 TR-1。"
+      },
+      {
+        "requirement": "评估结果应反馈修复，并持久保存判定与历史。",
+        "location": "pi/lib/embedded-guard.ts:183、197、237、412；pi/lib/guard-goal.ts:76；bin/tasks/lifecycle.js:132",
+        "observed": "合法报告按 assessmentCount 写入独立记录，控制状态保存记录摘要，下一轮读取并核验前次记录，再传递 open 和 nextGap。修复提示包含全部保存的缺口。已完成任务使用 expected 版本执行 goalRepair；该转换保留节点工作和 deliverables，清除目标结果及验收状态并原子恢复 in_progress。最终完成需要新评估 achieved。"
+      },
+      {
+        "requirement": "覆盖并发、取消、失败、重启及恢复路径。",
+        "location": "pi/lib/embedded-guard.ts:100、191、206、277、353、571；pi/lib/subagent-runtime.ts:1017、1075、1089；bin/tasks/store.js:335、388；bin/tasks/files.js:341",
+        "observed": "Guard owner.lock 排斥同一目标的其他活跃所有者；Task 存储锁覆盖每次 context、expected 写入和同步 acceptCurrent 回调。A 等待评估时允许 B 提交任务更新，普通版本更新使 A 丢弃旧结果；最终完成在 Task 锁内再次检查版本与证据。pause、stop 和 dispose 会中止评估，并通过状态和 revision 拒绝迟到结果。无效报告或 provider 错误阻塞验收；blocked 后显式 resume 清除 assessed。已收到但未结算的 Goal wake 在重启后保持 unknown，需核对 attempt 并显式 reconciliation，再保持 paused。progress 不递增版本构成已确认例外，见 TR-1。"
+      },
+      {
+        "requirement": "提供离线端到端验证，区分当前证据与旧版日志。",
+        "location": "tests/guard-controller.test.mjs:517；evals/faux-registry.mjs:1；.csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt:1",
+        "observed": "当前 E2E 使用 fauxRegistry 脚本化模型响应，经过 Guard 扩展、真实 evaluator Subagent、受限 read、非法证据拒绝、两轮修复、会话重启和持久历史读取；断言三次判定、独立 evaluationId/runId，以及 G2、G1 的逐次解决。当前 recheck 记录九项通过。反证限制是测试中的任务进展使用 node、describe、note 等会增加 version 的操作，没有覆盖 TR-1 的仅 progress 更新。"
+      },
+      {
+        "requirement": "完整读取指定快照并核对身份边界，排除无关 Loop 修改。",
+        "location": "pi/lib/subagent-roles.ts:22；review.files 中全部 20 个文件",
+        "observed": "已从头按续页完整读取全部指定文件，并直接读取要求的六项依赖；另读取 bin/tasks/store.js、lifecycle.js、files.js 和 evals/faux-registry.mjs 追踪实际行为。已检查 embedded-guard.ts 的工作区 diff，仅将 Goal/evaluator 路径纳入缺陷判定。reviewScope 对所需文件哈希、读取观察和宿主返回时的范围校验进行了实现约束；未另行读取自动变化的任务元数据。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已完整读取三份作者日志。按用户说明，仅将 recheck.txt 作为当前测试记录：9 项通过、0 失败；e2e.txt 的 20 项通过和 goal.txt 的 9 项通过属于先前版本，未作为当前快照通过证明。独立检查为源码、依赖和 diff 的只读追踪；本次未执行测试。当前日志及测试断言未覆盖仅追加 progress 事件时的评估失效与重试行为。",
+    "limits": "本次为单次只读审查，范围为 snapshot:guard-evaluator:5e9b3890e740da9333740dacc63640d06c8700d29fd43215a222c7dce90e6118 的指定文件及必要依赖；最终快照身份由宿主强制验证。本次未运行测试、未修改文件或任务状态，未审查 Loop 行为变更，也未验证真实在线 provider。TR-1 由实际入口、progress 提交实现、异步等待边界和 Goal 消费条件共同支持；不主张它能够绕过最终完成的独立审查和文件证据检查。"
+  },
+  "runId": "3b7af677-e61e-4979-8d44-55751ca44a3c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "74801950c4ee43d4b31838dfc9048a178ac6e5ed207e651b1c1f7786119e07cd"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "7637f20aa4a6fcf70486e56f116fadd7f46038a53dbb165ea58ddb4354e8cf46"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5f64351b39844fb74064633406d0597beb7661370a7e33c2ba2d7f0ccb589c55"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8"
+    },
+    {
+      "file": "evals/faux-registry.mjs",
+      "sha256": "352cf00b985d4c0519a7fdc40e901e6e2463ea079faffcc18da1bddd6b12e330"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 【高优先级／里程碑与陈旧结果】Goal 应基于当前任务证据逐项重新评估，不能把新的里程碑进展当作没有进展，也不能接纳已被后续进度证据取代的异步判定。 at pi/lib/embedded-guard.ts:179、193、544；pi/lib/subagent-evaluator.ts:16；bin/tasks/store.js:168；bin/tasks/files.js:237、297. 绑定含 tracking 的活动任务。A 在 task.version=v 上完成一次里程碑评估后，后续自动轮次仅通过 Task 的 progress 操作记录新的有效进度并结束轮次。saveProgress 将 prior 原样传给 commit；task.progress 只追加带新 seq 的事件，不更新任务记录或 version。因此 c.assessed 仍等于 v，assessmentDue 为 false，settled 反而递增 retries，重复达到 noProgressLimit 后进入 exhausted。另一个可行时序是：A 读取 v 的进度并等待 evaluator；B 在等待期间成功提交新的 progress 事件；A 返回后 current.version 仍为 v，evaluator 和 Guard 的版本检查均允许接纳基于旧进度的报告。 → 有实际进展的长任务可能耗尽重试预算并停止，且不会收到针对最新进度的独立评估。异步评估还可能保存已过时的里程碑判定和缺口；若旧报告为 blocked，会在新的进度证据已经提交后仍将 Guard 阻塞。任务存储锁只能串行化每次读取和提交，不能覆盖 evaluator 等待期间，也不能弥补不变的版本标识。. 为 Goal 的评估请求、失效检查和已评估基线加入能覆盖相关 progress 事件的证据标识，例如各 tracked node 的 generation、attempt、最新 progress seq，或稳定的评估输入摘要。进度标识变化时重新评估，拒绝旧标识的异步结果；不要仅因 task.version 不变就计为没有进展。增加只调用 progress 更新的连续里程碑用例，以及 evaluator 等待期间另一调用者提交 progress 的用例。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "复用 Subagent，提供独立、只读、不可恢复复用会话的内置 evaluator。 (pi/lib/guard-evaluator.ts:7；pi/lib/subagent-registry.ts:455；pi/agents/evaluator.md:1；pi/lib/subagent-session.ts:32；pi/lib/subagent-exposure.ts:50): 每次评估创建新的 SessionRuns，以 evaluator 角色 spawn，再 wait 获取结果，finally 执行 shutdown。内置定义 resumable=false，仅允许六种工作区读取工具；注册器和受限会话分别检查工具能力边界，会话使用内存 SessionManager，资源加载器不发现扩展、技能或项目指令。read 不允许被初始化配置排除。未发现这条调用路径获得写入、委派或父会话消息发送工具。\n逐项结构化判定全部 Goal criteria，报告缺口并保持历史身份。 (pi/lib/guard-goal.ts:16、101；pi/lib/subagent-evaluator.ts:49；pi/agents/evaluator.md:12): 报告校验要求严格 schema、请求身份一致、完整且按序的 C1…Cn、状态与 gapIds 一致、缺口双向关联及一致的汇总 verdict。旧缺口必须保留或在 resolved 中逐项交代，新缺口必须连续编号；不能通过省略旧缺口提交合法报告。最终阶段禁止 pending。提示要求报告全部已知缺口，但语义上的穷尽性仍依赖 evaluator 的实际判断，schema 本身不证明其已发现所有缺陷。\n读取证据必须真实、可追溯，最终完成不能使用漂移证据。 (pi/lib/subagent-evaluator.ts:40、55；pi/lib/subagent-workspace.ts:181、222；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56；pi/lib/embedded-guard.ts:219): 文件证据需要进入 inspected；分页从头连续读取并完成内容哈希匹配后才加入 inspected。读取路径检查授权范围、会话身份和路径类型。evaluator finalize 与 SessionRuns.result 都重新检查观察到的文件；最终完成还核对评估记录摘要、重新校验报告、验证文件 observations。反例中的普通任务版本变化会使结果失效；progress 事件变化未被这些版本检查覆盖，见 TR-1。\n评估结果应反馈修复，并持久保存判定与历史。 (pi/lib/embedded-guard.ts:183、197、237、412；pi/lib/guard-goal.ts:76；bin/tasks/lifecycle.js:132): 合法报告按 assessmentCount 写入独立记录，控制状态保存记录摘要，下一轮读取并核验前次记录，再传递 open 和 nextGap。修复提示包含全部保存的缺口。已完成任务使用 expected 版本执行 goalRepair；该转换保留节点工作和 deliverables，清除目标结果及验收状态并原子恢复 in_progress。最终完成需要新评估 achieved。\n覆盖并发、取消、失败、重启及恢复路径。 (pi/lib/embedded-guard.ts:100、191、206、277、353、571；pi/lib/subagent-runtime.ts:1017、1075、1089；bin/tasks/store.js:335、388；bin/tasks/files.js:341): Guard owner.lock 排斥同一目标的其他活跃所有者；Task 存储锁覆盖每次 context、expected 写入和同步 acceptCurrent 回调。A 等待评估时允许 B 提交任务更新，普通版本更新使 A 丢弃旧结果；最终完成在 Task 锁内再次检查版本与证据。pause、stop 和 dispose 会中止评估，并通过状态和 revision 拒绝迟到结果。无效报告或 provider 错误阻塞验收；blocked 后显式 resume 清除 assessed。已收到但未结算的 Goal wake 在重启后保持 unknown，需核对 attempt 并显式 reconciliation，再保持 paused。progress 不递增版本构成已确认例外，见 TR-1。\n提供离线端到端验证，区分当前证据与旧版日志。 (tests/guard-controller.test.mjs:517；evals/faux-registry.mjs:1；.csl-agent-kit/tasks/tasks/guard-evaluator/evidence/recheck.txt:1): 当前 E2E 使用 fauxRegistry 脚本化模型响应，经过 Guard 扩展、真实 evaluator Subagent、受限 read、非法证据拒绝、两轮修复、会话重启和持久历史读取；断言三次判定、独立 evaluationId/runId，以及 G2、G1 的逐次解决。当前 recheck 记录九项通过。反证限制是测试中的任务进展使用 node、describe、note 等会增加 version 的操作，没有覆盖 TR-1 的仅 progress 更新。\n完整读取指定快照并核对身份边界，排除无关 Loop 修改。 (pi/lib/subagent-roles.ts:22；review.files 中全部 20 个文件): 已从头按续页完整读取全部指定文件，并直接读取要求的六项依赖；另读取 bin/tasks/store.js、lifecycle.js、files.js 和 evals/faux-registry.mjs 追踪实际行为。已检查 embedded-guard.ts 的工作区 diff，仅将 Goal/evaluator 路径纳入缺陷判定。reviewScope 对所需文件哈希、读取观察和宿主返回时的范围校验进行了实现约束；未另行读取自动变化的任务元数据。",
+  "authorEvidence": "已完整读取三份作者日志。按用户说明，仅将 recheck.txt 作为当前测试记录：9 项通过、0 失败；e2e.txt 的 20 项通过和 goal.txt 的 9 项通过属于先前版本，未作为当前快照通过证明。独立检查为源码、依赖和 diff 的只读追踪；本次未执行测试。当前日志及测试断言未覆盖仅追加 progress 事件时的评估失效与重试行为。",
+  "limits": "本次为单次只读审查，范围为 snapshot:guard-evaluator:5e9b3890e740da9333740dacc63640d06c8700d29fd43215a222c7dce90e6118 的指定文件及必要依赖；最终快照身份由宿主强制验证。本次未运行测试、未修改文件或任务状态，未审查 Loop 行为变更，也未验证真实在线 provider。TR-1 由实际入口、progress 提交实现、异步等待边界和 Goal 消费条件共同支持；不主张它能够绕过最终完成的独立审查和文件证据检查。"
+}

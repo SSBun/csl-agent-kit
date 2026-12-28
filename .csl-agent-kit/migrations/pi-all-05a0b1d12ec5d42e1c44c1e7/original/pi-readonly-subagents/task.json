@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "pi-readonly-subagents",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现 Pi 只读子代理执行与控制",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "复用宿主模型、独立只读上下文，支持并发、查询、等待、取消和运行限制。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "1c2d0605bb432115ef84de38de78d28710f1312d50077676059b7359e1b58856"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-readonly-subagents.md",
+    "sha256": "a2c06992b9fffc6decb862b34125b161c261a4f445eba0cad9a1fc2832daa86a",
+    "kind": "task",
+    "parent": "bootstrap-subagent-runtime",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对两个 SDK 版本，使用 Agent Core 和宿主读取接口实现运行控制，再检查边界和集成。",
+    "result": "- T1: Pi 1.4.0/1.10.0 两版严格类型检查和真实 SDK 离线模拟提供方，观察独立输入、零工具、父级读取、并发取消和轮次超时等行为，见执行日志。未验证实际模型认证。\n- Review gate: Skipped — [no-subagent] 当前会话无可启动合格独立审查的子代理工具",
+    "verification": "- Passed: 两版 SDK 离线派发和类型检查通过，包依赖与锁文件一致，快照及主题关联有效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "task/v3",
+  "id": "execution-interrupt-recovery",
+  "title": "统一 Task 中断与恢复并验证最新 Pi",
+  "version": 3,
+  "updatedAt": "2026-12-28T08:30:54.157Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-28T08:30:44.279Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "flow",
+      "description": "主代理中断停止关联执行，安全续跑及验证"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "执行所有权、取消和恢复",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "e2e",
+      "description": "最新 Pi 终端验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T08:30:54.051Z",
+  "states": {
+    "runtime": {
+      "status": "in_progress",
+      "startedAt": "2026-12-28T08:30:54.157Z"
+    }
+  },
+  "results": {},
+  "childVersions": {}
+}

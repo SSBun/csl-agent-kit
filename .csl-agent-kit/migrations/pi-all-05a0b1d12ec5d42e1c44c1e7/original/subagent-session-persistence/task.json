@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-persistence",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.2 子代理本地持久化与重启恢复",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "恢复原 Pi 主会话后可找回普通子代理的上下文、运行结果和用量并继续对话，识别中断且不自动重放，保留权限、会话隔离及审查独立性。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "b192106b3e8ec22059f9e34f9c5497b4faacbba0345a65fa9b0dd89fe129cc33"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-session-persistence.md",
+    "sha256": "985fb22db1ac7601c2dbcd38113eb8d4cbb48ae5b67f5af0d4160d4d1e842339",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 00:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-session-persistence/reviews/round-01.md",
+        "hash": "b1eb018954200345136a136ef2b1540bcf00047bdedcb5162c344ff0648e97c0",
+        "snapshot": "artifacts/subagent-session-persistence/evidence/68678c9365e48e36d5c062d34503fd82d9a544d64f3eefe433850458f4472ec2.json",
+        "digest": "68678c9365e48e36d5c062d34503fd82d9a544d64f3eefe433850458f4472ec2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "按 Pi 父身份、会话路径与工作区隔离本机存档，保存普通对话检查点与结果。恢复时不自动调度，用户追问时再经宿主验证。跨进程核对正常续聊、异常中断、关闭与权限变化。",
+    "result": "- T1: 两版 Pi SDK 跨进程观察见日志 001，旧身份和用量可用，未结束项不自动重放，权限拒绝与损坏存档均停止。\n- Review gate: Passed — 独立审查无阻断。七文件快照及补充证据通过宿主与任务库校验，未验证真实模型重启。",
+    "verification": "- Passed: 双 SDK 跨进程观察与类型检查见日志 001。最终快照、审查报告、Topic 和差异检查通过。未跑项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

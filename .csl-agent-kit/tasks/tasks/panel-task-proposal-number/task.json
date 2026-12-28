@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-task-proposal-number",
   "title": "任务编号后显示所属提案编号",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "format",
-      "description": "统一编号显示"
+      "description": "统一编号显示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "preview",
-      "description": "核对关联与未关联标题"
+      "description": "核对关联与未关联标题",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:57:01.568Z",
@@ -74,9 +80,8 @@
   ],
   "summary": "任务编号后显示所属提案编号，未绑定时保留原样。已做组件预览，未运行单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "明确的标题格式修改，沿用已有会话和提案编号，仅读取归属字段并改变显示，不改变编号分配及点击目标。风险限于可恢复的标题展示，已预览绑定、未绑定、命中和浏览器数据并检查类型。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-task-overlay.ts",
@@ -103,5 +108,13 @@
     "evidence": "三文件差异检查通过，核对前缀取自直接绑定的 proposalId。",
     "at": "2026-12-19T09:58:13.782Z"
   },
-  "completedAt": "2026-12-19T09:58:13.972Z"
+  "completedAt": "2026-12-19T09:58:13.972Z",
+  "notes": [
+    {
+      "at": "2026-12-19T09:58:13.782Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

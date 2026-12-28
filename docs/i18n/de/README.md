@@ -4,7 +4,9 @@
 
 # CSL Agent Kit
 
-**Ein natives Agenten-Framework für Pi.**
+*Auch wenn ich nicht mehr jede Zeile Code selbst schreibe, muss ich weiterhin verstehen, was in meinem Projekt geschieht.*
+
+**Behalte deine Aufgaben über Pi-Sitzungen hinweg im Blick.**
 
 Nur für Pi. Plane Aufgaben, koordiniere Subagenten und verwalte Reviews, Speicher, Regeln und Sitzungen.
 
@@ -22,11 +24,25 @@ Nur für Pi. Plane Aufgaben, koordiniere Subagenten und verwalte Reviews, Speich
 
 </div>
 
-## Anwendungsbeispiele
+## Drei Aufgaben. Welche braucht deine Entscheidung?
+
+Gestern hast du beschlossen, die JSON-Ausgabe beizubehalten. Heute zeigt `/tasks` in einer neuen Pi-Sitzung zwei blockierte Aufgaben. Die Details zeigen, wo du eingreifen kannst.
+
+| Beispiel | Status | Nächster Schritt |
+| --- | --- | --- |
+| `api-fields` | Blockiert | Wähle die CSV-Reihenfolge `id,name` oder `name,id`. |
+| `csv-export` | Blockiert | Warte auf die Reihenfolge und prüfe den JSON-Beschluss. |
+| `fix-label` | In Arbeit | Korrigiere den Tippfehler unabhängig davon. |
+
+[Beispieldaten ohne Modellaufruf anlegen (Chinesisch)](../../three-tasks.md) · [Quellinstallation (Englisch)](../../release-candidate.md)
+
+<details>
+<summary>Beispielanfragen und CLI-Hilfe</summary>
+
 
 ```text
-Erstelle mit task-plan einen Plan für diese Änderung. Lass den Produktcode vorerst unverändert.
-Prüfe mit task-review meine aktuellen Änderungen und melde Probleme, ohne Dateien zu bearbeiten.
+Erstelle mit task einen Plan für diese Änderung. Lass den Produktcode vorerst unverändert.
+Prüfe mit task meine aktuellen Änderungen und melde Probleme, ohne Dateien zu bearbeiten.
 Liste mit agent-rules die Regeln für dieses Projekt auf.
 ```
 
@@ -40,11 +56,25 @@ Usage:
 Run "csl-agent-kit install --help" for details.
 ```
 
+</details>
+
 ## Schnellstart
+
+Diese Anleitung gilt für den Quellstand. Prüfe `npm view @ssbun/csl-agent-kit version`. In npm 5.0.0 fehlen die Erweiterungen Guard, Memory, Settings und Subagent. [Anleitung auf Englisch](../../release-candidate.md)
+
+Memory ist standardmäßig aktiv. Auf unterstützten macOS- und Linux-Systemen kann bei der Installation oder in der ersten Projektsitzung ein Modell mit ca. 639 MB geladen werden. Lokale Einträge liegen im Klartext vor. Sichtbare Dialoge und Projektnachweise können an den konfigurierten Modellanbieter gehen. Setze bei Installation und Pi-Start `CSL_MEMORY_ENABLED=0` für den Verzicht auf Memory oder `CSL_MEMORY_EMBEDDING=0` nur für Embeddings. Zusätzliche Modellaufrufe können Geld kosten.
+
+Lass Pi einen CSV-Export nur planen und die Entscheidung für den Erhalt von JSON festhalten. Öffne `/tasks` in einer neuen Sitzung desselben Projekts, um Fortschritt und Entscheidung zu sehen.
 
 Installiere zuerst Pi. Die CLI benötigt Node.js 18 oder neuer.
 
-Prüfe zunächst die Installationsvorschau.
+### Demo aus dem Quellcode
+
+Die [Anleitung für zwei Sitzungen (Englisch)](../../release-candidate.md) zeigt die lokale Installation mit deaktiviertem Memory.
+
+### Veröffentlichtes npm-Paket
+
+Prüfe die Installationsvorschau. Auch mit `--dry-run` kann `npx` das Paket herunterladen und Installationsskripte ausführen.
 
 ```bash
 npx @ssbun/csl-agent-kit install --dry-run
@@ -73,25 +103,25 @@ Die Kernfunktionen laufen ohne CSL Skills. Zusätzliche Skills für Entwicklung 
 
 | Situation | Funktionen | Ergebnis |
 | --- | --- | --- |
-| Änderung planen | `task-plan`, `task-grill` | Lege das Ziel fest und kläre offene Fragen, bevor du Code änderst. |
-| Aufgaben ausführen | `task-execute`, `task-queue` | Bearbeite eine Aufgabe oder mehrere nacheinander. Speichere den Fortschritt, um später weiterzumachen. |
-| Gemeinsame Anforderungen auf mehrere Aufgaben anwenden | `task-topic`, `agent-rules`, `agent-sops` | Pflege dauerhafte Spezifikationen und Regeln sowie Verfahren für bestimmte Situationen. |
-| Änderungen prüfen | `task-review` | Erhalte Hinweise, ohne Dateien zu ändern. |
+| Änderung planen | `task`, `task-grill` | Lege das Ziel fest und kläre offene Fragen, bevor du Code änderst. |
+| Aufgaben ausführen | `task` | Bearbeite eine Aufgabe oder mehrere nacheinander. Speichere den Fortschritt, um später weiterzumachen. |
+| Gemeinsame Anforderungen auf mehrere Aufgaben anwenden | `task`, `agent-rules`, `agent-sops` | Pflege dauerhafte Spezifikationen und Regeln sowie Verfahren für bestimmte Situationen. |
+| Änderungen prüfen | `task` | Erhalte Hinweise, ohne Dateien zu ändern. |
 
-Der Aufgabenablauf unterstützt die Planung, die Arbeit an einem Ergebnis und die Koordination mehrerer Ergebnisse. Im voreingestellten Bestätigungsmodus wird das Ziel vor aufwendigerer Umsetzung angezeigt. SOLO reduziert wiederholte Rückfragen im Rahmen der Benutzerfreigabe. Die Prüfung richtet sich nach dem Risiko. Bei komplexen oder riskanten Aufgaben erfolgt ein unabhängiges Review, sofern der Host isolierte Subagenten unterstützt. Andernfalls dokumentiert und meldet der Agent das ausgelassene automatische Review. Selbstprüfung, Abschlussprüfung und ausdrücklich angeforderte Reviews bleiben Pflicht.
+Der Aufgabenablauf unterstützt die Planung, die Arbeit an einem Ergebnis und die Koordination mehrerer Ergebnisse. Im voreingestellten Bestätigungsmodus wird das Ziel vor aufwendigerer Umsetzung angezeigt. SOLO reduziert wiederholte Rückfragen im Rahmen der Benutzerfreigabe. Die Prüfung richtet sich nach dem Risiko. Komplexe oder riskante Aufgaben erfordern ein unabhängiges Review. Scheitert es, muss es wiederholt werden oder die Aufgabe bleibt blockiert.
 
 ## Session Guard
 
-`/guard` · Activity · Guard Instructions · [Session Guard-Leitfaden (Chinesisch)](../../../pi/GUARDS.md)
+`/guard` · Mission · Activity · Instructions · History · [Session Guard-Leitfaden (Chinesisch)](../../../pi/GUARDS.md)
 
 ## Skill-Katalog
 
-Der aktuelle Quellcode enthält 15 Skills unter [skills/meta](../../../skills/meta/). Jeder Link öffnet die zugehörige `SKILL.md`.
+[Pi](../../../package.json) · [skills/meta](../../../skills/meta/) · 9 `SKILL.md`
 
 | Kategorie | Skills |
 | --- | --- |
-| Aufgaben und Themen | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
-| Agentenwerkzeuge | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| Aufgaben und Themen | [task](../../../skills/meta/task/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md) |
+| Agentenwerkzeuge | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
 | Hilfsprogramme | [archive](../../../skills/meta/archive/SKILL.md) |
 
 [CSL Skills](https://github.com/SSBun/csl-skills#readme) enthält 14 separat installierbare Skills, darunter `repo-map`, `bug-fix` und `git-conflict`. Der integrierte Commit-Hook wurde entfernt. Du kannst `commit-guard` aus dieser Sammlung weiterhin manuell ausführen. **Privates Repository. Zugriffsberechtigung erforderlich**.
@@ -109,7 +139,7 @@ Verwende die folgenden Befehle in Pi, wenn die Erweiterungen geladen sind.
 
 Mit `/csl-settings` stellst du Review-Modell, Denkniveau und Aufgabenbestätigung ein. Standardmäßig gelten Modell und Denkniveau der übergeordneten Sitzung. `solo` speichert die Einstellung im aktuellen Projekt. `inherit` entfernt die Projekteinstellung. Diese Pi-Befehle benötigen die Erweiterungen.
 
-Das Benutzerdatenverzeichnis ist standardmäßig `~/.csl-agent-kit/`. Es lässt sich über `CSL_AGENT_KIT_HOME` ändern. Projektbezogene Daten sind für `.csl-agent-kit/` vorgesehen. Prüfe vor dem Umzug eines älteren Arbeitsbereichs, welche Pfade die installierten Lese- und Schreibkomponenten unterstützen. Führe die Migration dann ausdrücklich mit `agent-migration` aus.
+Das Benutzerdatenverzeichnis ist standardmäßig `~/.csl-agent-kit/`. Es lässt sich über `CSL_AGENT_KIT_HOME` ändern. Projektbezogene Daten sind für `.csl-agent-kit/` vorgesehen. Prüfe vor dem Umzug eines älteren Arbeitsbereichs, welche Pfade die installierten Lese- und Schreibkomponenten unterstützen. Führe die Migration dann ausdrücklich mit [docs/storage.md](../../../docs/storage.md) aus.
 
 Siehe [Konfigurationsleitfaden](../../../docs/guide.md) und [Speicherspezifikation](../../../docs/storage.md).
 
@@ -119,7 +149,7 @@ Siehe [Konfigurationsleitfaden](../../../docs/guide.md) und [Speicherspezifikati
 - Lade den Host nach einem Update gemäß seiner Anleitung neu. In einer laufenden Sitzung können zwischengespeicherte Skills oder Erweiterungen weiterverwendet werden.
 - Modelle und externe Dienste können eigene Zugangsdaten oder Kontingente erfordern. Die Installation gewährt keinen Zugriff.
 - Die Sprachauswahl gilt für das Projekt-README. Die verfügbaren Sprachen der Oberfläche und der Referenzdokumente können abweichen.
-- Das Repository enthält ein [Vorschaubild zum Teilen](../../../docs/assets/social-preview.png) mit [bearbeitbarer SVG-Datei](../../../docs/assets/social-preview.svg). Auf GitHub wird weiterhin das Standardvorschaubild angezeigt.
+- [GitHub-Vorschaubild](../../assets/github-preview.png) · [Bearbeitbare SVG-Datei](../../assets/github-preview.svg) · [Pressemappe](../../press-kit.md)
 
 ## Dokumentation
 
@@ -127,7 +157,7 @@ Siehe [Konfigurationsleitfaden](../../../docs/guide.md) und [Speicherspezifikati
 | --- | --- |
 | Installationsart wählen, Regeln konfigurieren oder Pi-Erweiterungen verwenden | [Konfigurationsleitfaden](../../../docs/guide.md) |
 | Datenpfade und Migrationsgrenzen verstehen | [Speicherspezifikation](../../../docs/storage.md) |
-| Dauerhafte Themen und gemeinsame Spezifikationen verwalten | [Topic-Spezifikation](../../../skills/meta/task-topic/references/topic-contract.md) |
+| Dauerhafte Themen und gemeinsame Spezifikationen verwalten | [Topic-Spezifikation](../../../skills/meta/task/references/operations.md) |
 | Automatisierungs-Hooks erstellen oder verwalten | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [Entwurfsdokument](../../../docs/rfcs/agent-hooks.md) |
 | Quellen externer Skills und Änderungen in Upstream-Projekten prüfen | [Verfahren zur Integration externer Skills](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | Änderungen nachlesen | [CHANGELOG](../../../CHANGELOG.md) |

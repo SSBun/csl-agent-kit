@@ -1,0 +1,14 @@
+{"id":"memory-review-hybrid","version":1,"type":"task.created","at":"2026-12-21T06:13:55.449Z","change":{"status":"pending","planRevision":1}}
+{"id":"memory-review-hybrid","version":2,"type":"task.start","at":"2026-12-21T06:14:16.769Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-review-hybrid","version":3,"type":"task.node","at":"2026-12-21T06:14:28.981Z","change":{"status":"in_progress","planRevision":1,"nodeId":"wire","nodeStatus":"in_progress"}}
+{"id":"memory-review-hybrid","version":4,"type":"task.node","at":"2026-12-21T06:16:19.732Z","change":{"status":"in_progress","planRevision":1,"nodeId":"wire","nodeStatus":"completed"}}
+{"id":"memory-review-hybrid","version":5,"type":"task.node","at":"2026-12-21T06:16:20.106Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"memory-review-hybrid","version":6,"type":"task.node","at":"2026-12-21T06:16:20.648Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"memory-review-hybrid","version":7,"type":"task.describe","at":"2026-12-21T06:16:20.842Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-review-hybrid","version":8,"type":"task.result","at":"2026-12-21T06:16:21.029Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"memory-review-hybrid","version":9,"type":"task.note","at":"2026-12-21T06:16:21.153Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-review-hybrid","version":10,"type":"task.assess","at":"2026-12-21T06:16:21.287Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-review-hybrid","version":11,"type":"task.feedback","at":"2026-12-21T06:23:35.728Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-review-hybrid","version":12,"type":"task.report","at":"2026-12-21T06:23:50.095Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-review-hybrid","version":13,"type":"task.verify","at":"2026-12-21T06:23:50.434Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-review-hybrid","version":14,"type":"task.complete","at":"2026-12-21T06:23:50.646Z","change":{"status":"completed","planRevision":1}}

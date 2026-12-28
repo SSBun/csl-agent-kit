@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "trim-guard-panel-report",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "移除底部 Guard 行里的长报告",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "底部 Guard 行不显示上一轮报告全文，保留状态、下次检查时间及可用的简短阻塞提示。Guard 聊天仍可查看原报告。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/trim-guard-panel-report.md",
+    "sha256": "ced24d95d0dcd1ef7ad2b6476380642c10e86aeff3159e6405db5b2baa802fd3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 10:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 隔离 Pi 1.9.0 实际面板显示监控状态、计划时间和真实待确认提示，确认解除后提示消失。长报告夹具未显示，guard_manage inspect 返回原报告，聊天路径源码保持原实现。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Pi 1.9.0 隔离交互、严格 TypeScript、差异格式通过。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-detail-back-stack",
   "title": "按实际入口返回任务详情",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "route",
-      "description": "区分初始详情和列表内详情"
+      "description": "区分初始详情和列表内详情",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证状态栏、列表及选区返回"
+      "description": "验证状态栏、列表及选区返回",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T03:21:53.996Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "直达详情 Esc 关闭，列表内打开返回原位置。",
   "review": {
-    "grade": "R1",
     "reason": "单一只读浮层的返回分支和提示修改，入口、选择及回退条件明确，无状态写入。组件模拟覆盖直接及列表路径，影响限于本次打开，可逆。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",
@@ -66,5 +71,13 @@
     "evidence": "复查初始索引未命中时保持列表语义，选区清理优先，未执行单元测试。",
     "at": "2026-12-16T03:22:59.719Z"
   },
-  "completedAt": "2026-12-16T03:22:59.818Z"
+  "completedAt": "2026-12-16T03:22:59.818Z",
+  "notes": [
+    {
+      "at": "2026-12-16T03:22:59.719Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

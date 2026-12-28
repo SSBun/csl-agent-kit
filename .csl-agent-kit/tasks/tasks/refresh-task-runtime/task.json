@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "refresh-task-runtime",
   "title": "修复 Pi 任务模块过期导致的 Reviewer 启动失败",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "refresh",
-      "description": "修复共享模块加载"
+      "description": "修复共享模块加载",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "inspect",
-      "description": "核验同进程更新与真实记录读取"
+      "description": "核验同进程更新与真实记录读取",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T13:44:45.781Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "Pi 共享入口按任务模块变动更新缓存，保留严格校验。已核对 Nacre 只读记录，未运行测试套件。",
   "review": {
-    "grade": "R2",
     "reason": "影响 Reviewer 与任务读取兼容性",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/task-store.ts",
@@ -103,6 +108,12 @@
       "kind": "review",
       "text": "复核共享入口、model 字段校验及 Reviewer 快照检查，保持严格校验且无写重放。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T13:47:36.176Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "proactive-task-progress-updates",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "强化任务执行期间的主动进度记录",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务提示词明确要求在重要进展及阶段切换时及时更新所属任务文件，避免到完成时才补记。"
+    },
+    {
+      "id": "t2",
+      "description": "更新规则保持简洁，不要求逐工具记录，不提前声明完成，并保留审查期间的记录冻结约束。"
+    }
+  ],
+  "scope": "仅调整任务进度记录提示词；不增加运行时自动保存、定时器或新状态，不改变目标确认、验收和审查要求。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/proactive-task-progress-updates.md",
+    "sha256": "1c5ab69855ee71acc38b14bc88155524f81fdd2584feb26e914f07df4d55fc5f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 20:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 将重要事件后的记录要求改成明确的执行检查点，并核对 Plan/Queue 的共享引用。\n2. 检查记录时机、证据边界与审查冻结规则，运行技能质量和差异格式检查。\n3. 记录检查结果与局限，完成任务。",
+    "result": "- T1: 已核对 Task 启动第8步及 Execution Log：重要事件后、依赖动作前必须更新；阶段切换、进展播报、委派交接和主动暂停前检查漏记；Plan/Queue 引用同一章节。\n- T2: 已核对差异：无新事实不写，不逐工具记录，未验证不得提前勾选 Target；审查冻结和证据失效约束保留。skill-quality 无失败，有长度及上下文警告；git diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终复核任务记录、自评及已检查差异，T1/T2均有对应条款；当前文件由快照绑定，接受长度及上下文警告，不宣称实际行为保证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

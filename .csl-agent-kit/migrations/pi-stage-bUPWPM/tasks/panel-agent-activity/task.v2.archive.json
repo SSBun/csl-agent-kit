@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "panel-agent-activity",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "展示任务关联代理的执行状态和详情",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "常驻面板按代理展示分派、状态和用量，保留关联结果，支持响应式布局和鼠标浏览代理及主题详情"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/panel-agent-activity.md",
+    "sha256": "785a5eef0bcb2df0c0659ec50edeb5ba1dd1dec6be18154c2f44b5fa7acc47a9",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 18:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/panel-agent-activity/reviews/round-01.md",
+        "hash": "3f2dfb960f8b91a7c4e75995fb6eeddedd8a72d6b0772400b19a4a5e2166b38e",
+        "snapshot": "artifacts/panel-agent-activity/evidence/c4964f21a9fb5aa9ad497de866b16a24a76f38482b0567538814e074c3f123ab.json",
+        "digest": "c4964f21a9fb5aa9ad497de866b16a24a76f38482b0567538814e074c3f123ab",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/panel-agent-activity/reviews/round-02.md",
+        "hash": "8ed347a93d797325c44123cae2d981f840ca976ae902d600f94849a7868643e5",
+        "snapshot": "artifacts/panel-agent-activity/evidence/d5d975e6d690c592ba15d706520dc3f6d262463d98471fb1ddfd668d6033cf6b.json",
+        "digest": "d5d975e6d690c592ba15d706520dc3f6d262463d98471fb1ddfd668d6033cf6b",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/panel-agent-activity/reviews/round-03.md",
+        "hash": "18ef78ce0a044043ad294906dba196f3322ae129d47ed00fbffc0def663a5e06",
+        "snapshot": "artifacts/panel-agent-activity/evidence/8a958f6de498260f4b6df4a4f4771dfab45af3e8a67a26fe57b212b8f9cb3602.json",
+        "digest": "8a958f6de498260f4b6df4a4f4771dfab45af3e8a67a26fe57b212b8f9cb3602",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "从现有 SessionRuns 读取活动及留存记录，补充分派标题和轮次上限。按显式任务归属展示结果，按宽度排版。复用原有浏览入口，增加只读代理详情。模拟四路并行及交互后独立复核。",
+    "result": "- T1: 日志 002–003：核对四路并行、异常、折叠、滚动、详情、两种启动顺序下只读恢复，严格类型通过。\n- Review gate: Passed — 第三轮无阻断。TR-1 启动只读恢复，TR-2 主题浏览消费者版本及路径均核对。",
+    "verification": "- Passed: 十文件及清单 SHA256 匹配，严格类型与终端模拟复核通过，未运行单测或模型端到端。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,14 @@
+{"id":"reviewer-project-read","version":1,"type":"task.created","at":"2026-12-22T06:08:33.167Z","change":{"status":"pending","planRevision":1}}
+{"id":"reviewer-project-read","version":2,"type":"task.start","at":"2026-12-22T06:08:33.263Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-project-read","version":3,"type":"task.node","at":"2026-12-22T06:08:55.953Z","change":{"status":"in_progress","planRevision":1,"nodeId":"access","nodeStatus":"in_progress"}}
+{"id":"reviewer-project-read","version":4,"type":"task.node","at":"2026-12-22T06:10:52.750Z","change":{"status":"in_progress","planRevision":1,"nodeId":"access","nodeStatus":"completed"}}
+{"id":"reviewer-project-read","version":5,"type":"task.node","at":"2026-12-22T06:10:53.009Z","change":{"status":"in_progress","planRevision":1,"nodeId":"sync","nodeStatus":"in_progress"}}
+{"id":"reviewer-project-read","version":6,"type":"task.node","at":"2026-12-22T06:12:04.047Z","change":{"status":"in_progress","planRevision":1,"nodeId":"sync","nodeStatus":"completed"}}
+{"id":"reviewer-project-read","version":7,"type":"task.describe","at":"2026-12-22T06:12:04.167Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-project-read","version":8,"type":"task.result","at":"2026-12-22T06:12:04.446Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"reviewer-project-read","version":9,"type":"task.note","at":"2026-12-22T06:12:04.604Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-project-read","version":10,"type":"task.assess","at":"2026-12-22T06:12:04.751Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-project-read","version":11,"type":"task.feedback","at":"2026-12-22T06:16:08.607Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-project-read","version":12,"type":"task.report","at":"2026-12-22T06:16:30.110Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-project-read","version":13,"type":"task.verify","at":"2026-12-22T06:16:30.629Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-project-read","version":14,"type":"task.complete","at":"2026-12-22T06:16:30.953Z","change":{"status":"completed","planRevision":1}}

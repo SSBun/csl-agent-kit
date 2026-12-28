@@ -1,0 +1,81 @@
+{
+  "schema": "task/v2",
+  "id": "panel-tp-labels",
+  "title": "任务 T 编号与提案 P 编号纵向排列",
+  "version": 11,
+  "updatedAt": "2026-12-17T03:40:49.405Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T03:38:09.193Z",
+  "scope": "Pi 会话任务和项目提案",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务 T、提案 P 编号能解析，提案紧随任务纵向显示，保留子代理和点击"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "编号及单列布局"
+    },
+    {
+      "id": "check",
+      "description": "核对排序、引用和点击"
+    }
+  ],
+  "startedAt": "2026-12-17T03:38:09.237Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:38:32.777Z",
+      "result": "任务 T、提案 P 标识和上下布局。",
+      "finishedAt": "2026-12-17T03:39:56.535Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:39:56.632Z",
+      "result": "32/180 列单列验证，点击任务、提案和第九个子代理。",
+      "finishedAt": "2026-12-17T03:40:48.836Z"
+    }
+  },
+  "results": {
+    "t1": "模拟真实扩展，T2/P3 同时解析到对应任务和提案，P3 置顶后编号不变，兼容 #2，P999 未解析。6 提案与 9 活跃子代理完整显示。tsc 与 node --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "按分支首次聚焦和项目创建顺序编号。单列任务、提案、子代理。未运行单元测试或真实客户端。",
+  "review": {
+    "grade": "R1",
+    "reason": "限定在面板显示、只读编号和列表已有创建时间的返回，原始标识、存储和执行权限不变，可直接撤回。逐项核对列表顺序、编号多引用、未知编号、重排和点击路径，类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "3b25e2f88717db7425c09f64033da646c954745f32f281f8192e4e9743b6e3ac",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "78a114c45f8617099ad242fcd8805c6f5eb7242f713798df286a6386de7a766b",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "bc8da46d5dc16f07853ff999586927a76b738fa8d0e9d49548bb071671cdc077",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c0248db535bf574a31a2d2f376f126c7bff475661029e4bab25fee7c1fce46b4",
+    "snapshot": "snapshot:panel-tp-labels:c0248db535bf574a31a2d2f376f126c7bff475661029e4bab25fee7c1fce46b4"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "确认三类纵向排列，宽窄屏、跳转和中英文引用模拟通过。",
+    "at": "2026-12-17T03:40:49.221Z"
+  },
+  "completedAt": "2026-12-17T03:40:49.405Z"
+}

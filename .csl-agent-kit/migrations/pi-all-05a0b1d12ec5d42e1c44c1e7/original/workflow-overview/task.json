@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "workflow-overview",
+  "title": "任务概览展示实际执行流程",
+  "version": 12,
+  "updatedAt": "2026-12-16T06:27:39.204Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:24:36.963Z",
+  "scope": "Pi Overview",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "展示计划以外的审查、阻塞和终验状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "view",
+      "description": "按记录渲染执行流程"
+    },
+    {
+      "id": "preview",
+      "description": "核对不同阶段的显示"
+    }
+  ],
+  "startedAt": "2026-12-16T06:24:37.033Z",
+  "states": {
+    "view": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:24:37.132Z",
+      "result": "Overview 根据任务和审查记录生成流程图",
+      "finishedAt": "2026-12-16T06:26:46.646Z"
+    },
+    "preview": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:26:46.746Z",
+      "result": "Pi Markdown 渲染 36 和 70 列模拟记录，区分阻塞、反馈待确认、免审、完成",
+      "finishedAt": "2026-12-16T06:27:37.581Z"
+    }
+  },
+  "results": {
+    "t1": "taskPages → Overview → Markdown 预览显示实施 2/2、独立审查 required、终验未完成。另核对 R1、R2 和待确认反馈。阻塞前状态标签后续润色为 previous status。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "view",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "Overview 增加执行流程，保留 Plan。使用模拟状态预览，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅修改一个只读详情视图，直接映射现有字段，影响局限于 Overview 文案与已有刷新机制，无存储和门禁变更，易回退。已通过四种状态的终端渲染预览和静态类型检查。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "e5d3fcec9417d980dcc35a03bc0a268bc33e2bfe3403de4ff33a7ca993c44c59",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9fa7e2bf5e1926e8174be0038706d0ae2a0b198d7de8855310d7857fa6fe0c99",
+    "snapshot": "snapshot:workflow-overview:9fa7e2bf5e1926e8174be0038706d0ae2a0b198d7de8855310d7857fa6fe0c99"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终文件 tsc --noEmit 通过，核对状态标签、独立审查及终验分别取值，Plan 保持原入口。",
+    "at": "2026-12-16T06:27:39.061Z"
+  },
+  "completedAt": "2026-12-16T06:27:39.204Z"
+}

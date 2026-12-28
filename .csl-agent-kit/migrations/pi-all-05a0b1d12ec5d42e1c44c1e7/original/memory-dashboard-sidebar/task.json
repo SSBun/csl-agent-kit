@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "memory-dashboard-sidebar",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "侧栏导航与三页Memory Dashboard布局",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "添加左侧导航，将全局概览、记忆存储、记忆处理拆分为独立页面"
+    },
+    {
+      "id": "t2",
+      "description": "首页用彩色状态面板呈现Memory Agent系统状态，保留存储与处理页既有功能及数据边界"
+    }
+  ],
+  "scope": "用户要求新增左侧栏，记忆存储与记忆处理各自独立页面，首页用彩色面板展示系统状态。用户对完整三页Target回复yes。保留正文、筛选、提交/恢复与实时查看；不改变数据、两次上限或过程不落盘策略。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-dashboard-sidebar.md",
+    "sha256": "00b7c8210612b667ce25b7bf27ffd181500db2e5b402906d0f7ab1c5521fb32c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 11:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-dashboard-sidebar/reviews/round-01.md",
+        "hash": "6b4f74b5ca70d1825faaad4f0719364cc270048e6cfe4ec7d8d09d80fd4fe886",
+        "snapshot": "artifacts/memory-dashboard-sidebar/evidence/fc1386e96c6eb32bb32baca204a0c3ffdcbeefb4d5cf52c9b84392790945c5d8.json",
+        "digest": "fc1386e96c6eb32bb32baca204a0c3ffdcbeefb4d5cf52c9b84392790945c5d8",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-dashboard-sidebar/reviews/round-02.md",
+        "hash": "482075f1d92451a86d6a820754e449e7e219a91bcf9f065e5667cd4cf2810ef2",
+        "snapshot": "artifacts/memory-dashboard-sidebar/evidence/2b0080dbe11c5275402fb207a9f93345cbaee241da3d3d055f081d919982abc2.json",
+        "digest": "2b0080dbe11c5275402fb207a9f93345cbaee241da3d3d055f081d919982abc2",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-dashboard-sidebar/reviews/round-03.md",
+        "hash": "543177e063fd280e0e5b1ea417bd1270713d1a9a8bcf29714dd5076a0e67b9ef",
+        "snapshot": "artifacts/memory-dashboard-sidebar/evidence/3b4d1064e4267018f419a4541ab8bb556ed7b378fe36373ba33aa960496e6636.json",
+        "digest": "3b4d1064e4267018f419a4541ab8bb556ed7b378fe36373ba33aa960496e6636",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: Chrome三页visible数组分别仅overview/storage/processing；URL、文档标题、前进后退、刷新直达正确；390px无横向溢出。见browser-observation.json及四张截图。\n- T2: 概览彩色状态面板与真实隔离API快照一致，离线计数为—并标危险；存储22条分页/用户筛选/正文/提交恢复入口可用，处理页请求仅status+jobs不带存储筛选，实时输入可见。JS语法/HTML结构检查通过，未跑套件或真实恢复。\n- Review gate: Passed — 第三轮fresh只读复查无新发现，TR-1/TR-2 resolved；审查后14文件快照核验通过",
+    "verification": "- Passed: 审查后14文件快照与三份报告核验通过，TR-1/TR-2 resolved。真实服务PID78730的三个?page入口、dashboard.js/css均HTTP200，响应逐字节匹配当前文件（production.json），已在默认浏览器打开overview；不需重启后台。Chrome隔离观察覆盖三页/历史/刷新/筛选独立/分页/正文/恢复入口/实时详情/390px/断线及延迟分页与失效路径。Self Assessment保持适用；未运行测试套件、模型调用或实际恢复写入。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

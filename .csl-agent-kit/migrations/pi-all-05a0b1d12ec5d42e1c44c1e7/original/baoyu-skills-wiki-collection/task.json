@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "baoyu-skills-wiki-collection",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Baoyu Skills Wiki Collection",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "读取用户 tips，确认 wiki 文档保存到本地 MyWiki 目录。"
+    },
+    {
+      "id": "s2",
+      "description": "只读检查 `JimLiu/baoyu-skills` 仓库权限和当前 commit。"
+    },
+    {
+      "id": "s3",
+      "description": "抽取远端仓库 skill 清单与 frontmatter 描述。"
+    },
+    {
+      "id": "s4",
+      "description": "写入中文收藏文档到 wiki 目录。"
+    },
+    {
+      "id": "s5",
+      "description": "打开生成的 Markdown 文件并校验路径。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/baoyu-skills-wiki-collection.md",
+    "sha256": "f4139a5e4a16efb763ce35a74bda726803e27cfd93954c75f845d953a05a6fdb",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 读取用户 tips，确认 wiki 文档保存到本地 MyWiki 目录。\n- [x] 只读检查 `JimLiu/baoyu-skills` 仓库权限和当前 commit。\n- [x] 抽取远端仓库 skill 清单与 frontmatter 描述。\n- [x] 写入中文收藏文档到 wiki 目录。\n- [x] 打开生成的 Markdown 文件并校验路径。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

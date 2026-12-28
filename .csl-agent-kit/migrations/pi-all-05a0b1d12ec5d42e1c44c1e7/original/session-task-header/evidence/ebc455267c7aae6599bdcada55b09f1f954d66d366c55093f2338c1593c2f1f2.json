@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "session-task-header",
+  "files": [
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "28518563b6afb752f1086c3ad1a8c5e9f8bdddbc07f6699c9b4db7b833ce0094",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

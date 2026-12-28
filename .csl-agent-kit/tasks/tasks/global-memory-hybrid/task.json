@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "global-memory-hybrid",
   "title": "修复全局记忆索引与混合检索",
   "version": 21,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "index",
-      "description": "恢复本机索引并修复初始化及更新"
+      "description": "恢复本机索引并修复初始化及更新",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "graph",
-      "description": "按范围接入全局记忆图关联"
+      "description": "按范围接入全局记忆图关联",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "只读验证实际检索和范围"
+      "description": "只读验证实际检索和范围",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T07:15:23.817Z",
@@ -120,6 +129,12 @@
       "kind": "review",
       "text": "TR-1 经独立复核已解决，实库无元数据记录投影成功，未发现其他阻断项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-21T07:26:48.109Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v20: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -139,7 +154,7 @@
   "summary": "全局索引已修复。托管模型启动和写入可创建索引，检索使用只读全局图关联。实库核对无元数据投影和向量命中。",
   "review": {
     "reason": "复核 TR-1 与全局检索隔离",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/core.js",

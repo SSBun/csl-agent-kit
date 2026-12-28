@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "retire-analyze-and-unify-tldr",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "退役 analyze-project 并统一 tldr 能力",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "analyze-project 不再被发现且源码完整归档，tldr 成为简略与深入理解的唯一入口，旧 explore 模板移除并通过集成验证。"
+    }
+  ],
+  "scope": "- 包含：按顺序退役并归档 `analyze-project`，随后统一 `tldr` 的简略与深入能力并移除全局 `/explore`。\n- 不包含：改写历史任务、PRD、既有分析报告和归档评测产物；除非用户另行明确要求，不运行项目或单元测试套件。",
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/retire-analyze-and-unify-tldr.md",
+    "sha256": "84b87b4d96cf8f2f43db768ccbaf92c422e8219a5a6bcba86542146586ccef9c",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-08-20 17:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 完成 `deprecate-analyze-project-skill`，确认活动发现清理和源码归档后再继续。\n2. 完成 `merge-tldr-explore-skills`，以前序退役结果作为路由边界。\n3. 对组合后的共享发现、Pi 命令、文档、Context 与 skill 审计执行父级集成验证。",
+    "result": "- T1: Both ordered children completed. analyze-project is absent from active paths, manifests, README, Context, Pi aliases, and the npm package while its 6-file package is hash-preserved under deprecated/analyze-project. tldr is the sole brief/detailed chat-understanding entry, and the global explore prompt template is absent.\n- Review gate: Skipped — Independent review was not requested.",
+    "verification": "- Passed: Integrated identity/discovery assertions, Pi alias discovery, semantic routing evaluation (30/30), local quality gate checks, resource boundaries, JSON/YAML parsing, npm pack dry-run, Context validation, archive hashes, child/parent task validation, and git diff --check passed. Project/unit tests were not run because the user did not request them. An unrelated pre-existing Claude manifest parity drift remains: active task-grill is not listed.",
+    "block": ""
+  },
+  "graphHash": "8bac4a1d9967058af097af866ae28e810ae207a6bf143534d4df9118eb20689f",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

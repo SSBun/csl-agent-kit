@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "redesign-plan-tab",
   "title": "计划与执行合并页改版方案",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "layout",
-      "description": "结合现有数据和操作设计布局"
+      "description": "结合现有数据和操作设计布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对交互与边界场景"
+      "description": "核对交互与边界场景",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T07:30:58.826Z",
@@ -52,13 +58,18 @@
       "kind": "plan",
       "text": "保留计划与执行入口。顶部显示完成数、运行与阻塞数。用计划顺序和依赖线组织唯一的步骤列表，每行显示状态、标题、耗时，阻塞原因常显，当前步骤默认展开。Space 展开结果、子任务进度、审查和执行引用，保留 Enter 链接和滚动复制。按节点 ID 保持刷新位置。无归属引用和历史版本单独折叠。分阶段实现统一数据、渲染、交互及窄屏验收。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:31:43.738Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "summary": "以计划步骤为主线，就地查看执行信息。保留现有链接和复制操作。方案未实施。",
   "review": {
-    "grade": "R1",
     "reason": "单页设计建议，范围明确，影响仅为任务计划，无运行时改动，风险低；已对照现有操作和字段核实可行性。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "4e5951d2a067985dc4be38d054d77aefbfc3df74f6c20d1b13625556d10d5785",

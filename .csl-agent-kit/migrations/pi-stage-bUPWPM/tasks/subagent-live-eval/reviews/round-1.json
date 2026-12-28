@@ -1,0 +1,104 @@
+{
+  "taskId": "subagent-live-eval",
+  "snapshot": "snapshot:subagent-live-eval:c6865da936b5a496f7fade8c9e396c55f5e5bd63b37cb94f5344d1b7f02d89af",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c6865da936b5a496f7fade8c9e396c55f5e5bd63b37cb94f5344d1b7f02d89af",
+  "files": [
+    "evals/subagent/README.md",
+    "evals/subagent/evidence/chain.json",
+    "evals/subagent/evidence/communication.json",
+    "evals/subagent/evidence/dispatch.json",
+    "evals/subagent/evidence/fault.json",
+    "evals/subagent/evidence/parallel.json",
+    "evals/subagent/evidence/pilot.json",
+    "evals/subagent/evidence/prelink.json",
+    "evals/subagent/evidence/serial.json",
+    "evals/subagent/evidence/solo.json",
+    "evals/subagent/evidence/tui.jsonl",
+    "evals/subagent/probe.ts",
+    "evals/subagent/report.md",
+    "evals/subagent/run.mjs",
+    "evals/subagent/score.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1: chain and fault must match Worker submission, Reviewer candidate input, inspected draft, and Reviewer output identity.",
+        "location": "evals/subagent/run.mjs:58-65; evals/subagent/score.mjs:21-26; evals/subagent/evidence/chain.json:5; evals/subagent/evidence/fault.json:5",
+        "observed": "The live scorer extracts four independently sourced [id, revision, digest] references and requires candidate mode and exact equality before either scenario succeeds. The offline scorer checks all four references again. Both current rows contain four matching references; chain records threshold 50 and a clean verdict, while fault records threshold 51 and a finding identifying the boundary counterexample. Historical pilot and prelink rows lack this guarantee but are excluded from the seven scored files."
+      },
+      {
+        "requirement": "Reviewer output must identify the candidate actually inspected, including invalidation during asynchronous setup or later collection.",
+        "location": "pi/lib/subagent-registry.ts:375-401; pi/lib/subagent-candidate.ts:65-103; pi/lib/subagent-runtime.ts:1081-1092; pi/lib/subagent-changes.ts:ChangeBook.get",
+        "observed": "Candidate lookup validates revision and digest and returns a clone. Candidate review rechecks submitted status, dependencies and baseline around setup awaits, on reads, and at finalization; complete source and diff coverage is required. Output identity comes from the host's view.input. If caller B rejects, discards or revises the candidate while caller A awaits setup, the subsequent check rejects A's review. Collection revalidates completed reviews and clears output on drift. Candidate report parsing does not allow model-supplied identity fields to overwrite the host identity."
+      },
+      {
+        "requirement": "Provide a repeatable comparison with distinct execution modes, consistent accounting, and bounded conclusions.",
+        "location": "evals/subagent/run.mjs:28-96; evals/subagent/score.mjs:7-54; evals/subagent/report.md:7-25",
+        "observed": "The runner uses identical synthetic fixtures in separate temporary directories, requires explicit --live, refuses existing result filenames, checks unchanged fixture contents and removes temporary directories in finally. Live scoring requires serial completion before the next creation and positive overlap for parallel execution. Offline checks compare model/source/fixture labels and token sums. The supplied comparison rows agree with the report's durations, token totals and 4.458-second overlap. The report explicitly limits conclusions to single observations and discloses retries and superseded evidence."
+      },
+      {
+        "requirement": "Report live communication, persistence and TUI acceptance accurately without hiding unsuccessful observations.",
+        "location": "evals/subagent/probe.ts:19-65; evals/subagent/evidence/communication.json; evals/subagent/evidence/tui.jsonl; evals/subagent/report.md:27-42; pi/extensions/csl-panel.ts:19-20; pi/extensions/csl-subagent.ts:66-74",
+        "observed": "Communication evidence records question, attention, question and completion stages, two replies and steering. TUI observations retain the unsuccessful initial compaction and stall-marker checks alongside successful subsequent observations. The report explicitly marks abnormal-state panel visibility as failed; implementation corroborates the explanation because publication emits slow/stalled/needs reply while the main panel retains only running entries. This is an acknowledged product limitation, not an omitted evaluation result."
+      }
+    ],
+    "risks": [
+      "The supplied snapshot fingerprint and recorded implementation source hashes were not independently recomputed with the available read-only tools. Git inspection confirms untracked evaluation artifacts and modified implementation files, consistent with the report's disclosure of uncommitted changes; exact provenance remains unverified.",
+      "Raw model events and terminal screens are intentionally absent. Current sanitized rows support reference equality and reported metrics, but independent reconstruction of model answers, visual observations and the live extraction history is unavailable. No model reruns were performed."
+    ],
+    "previous": [
+      "TR-1 — resolved in the inspected implementation and current evidence: four-way candidate identity matching gates live success and offline validation for both chain and fault. Superseded records without identity linkage are explicitly excluded."
+    ],
+    "authorEvidence": "Examined all supplied evaluation files in full, including every continuation, current seven scenario rows, pilot/prelink history, TUI observations, README and report. Author-recorded online and terminal observations were kept separate from this pass's static checks. No tests, scorer executions or model calls were run.",
+    "limits": "Read-only review of the supplied evaluation snapshot and relevant implementation paths, with additional granted excerpts for candidate report validation and candidate storage. Findings: none. Coverage establishes the requested evaluation identity checks and consistency of the delivered report; it does not independently reproduce live model behavior, certify the snapshot hash, or audit unrelated product behavior."
+  },
+  "runId": "13943e24-78ba-4fd7-b127-5145f6bd2def",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839",
+      "git": "eb11b3172240f56e8d8f3bf3a52cdbc4f0127c849a9963ce9023fb6bc340012f"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    },
+    {
+      "file": "pi/extensions/csl-panel.ts",
+      "sha256": "b39f7917fee2b6dff277a723db47d8d8a481a3f534d87ed58c3063496250aefa"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306",
+      "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "2bad07075ca1feb0e94bf88f5c2a70ddc4be3565e22969c120b206d553a0b80c"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The supplied snapshot fingerprint and recorded implementation source hashes were not independently recomputed with the available read-only tools. Git inspection confirms untracked evaluation artifacts and modified implementation files, consistent with the report's disclosure of uncommitted changes; exact provenance remains unverified.",
+    "Raw model events and terminal screens are intentionally absent. Current sanitized rows support reference equality and reported metrics, but independent reconstruction of model answers, visual observations and the live extraction history is unavailable. No model reruns were performed."
+  ],
+  "previous": [
+    "TR-1 — resolved in the inspected implementation and current evidence: four-way candidate identity matching gates live success and offline validation for both chain and fault. Superseded records without identity linkage are explicitly excluded."
+  ],
+  "checks": "TR-1: chain and fault must match Worker submission, Reviewer candidate input, inspected draft, and Reviewer output identity. (evals/subagent/run.mjs:58-65; evals/subagent/score.mjs:21-26; evals/subagent/evidence/chain.json:5; evals/subagent/evidence/fault.json:5): The live scorer extracts four independently sourced [id, revision, digest] references and requires candidate mode and exact equality before either scenario succeeds. The offline scorer checks all four references again. Both current rows contain four matching references; chain records threshold 50 and a clean verdict, while fault records threshold 51 and a finding identifying the boundary counterexample. Historical pilot and prelink rows lack this guarantee but are excluded from the seven scored files.\nReviewer output must identify the candidate actually inspected, including invalidation during asynchronous setup or later collection. (pi/lib/subagent-registry.ts:375-401; pi/lib/subagent-candidate.ts:65-103; pi/lib/subagent-runtime.ts:1081-1092; pi/lib/subagent-changes.ts:ChangeBook.get): Candidate lookup validates revision and digest and returns a clone. Candidate review rechecks submitted status, dependencies and baseline around setup awaits, on reads, and at finalization; complete source and diff coverage is required. Output identity comes from the host's view.input. If caller B rejects, discards or revises the candidate while caller A awaits setup, the subsequent check rejects A's review. Collection revalidates completed reviews and clears output on drift. Candidate report parsing does not allow model-supplied identity fields to overwrite the host identity.\nProvide a repeatable comparison with distinct execution modes, consistent accounting, and bounded conclusions. (evals/subagent/run.mjs:28-96; evals/subagent/score.mjs:7-54; evals/subagent/report.md:7-25): The runner uses identical synthetic fixtures in separate temporary directories, requires explicit --live, refuses existing result filenames, checks unchanged fixture contents and removes temporary directories in finally. Live scoring requires serial completion before the next creation and positive overlap for parallel execution. Offline checks compare model/source/fixture labels and token sums. The supplied comparison rows agree with the report's durations, token totals and 4.458-second overlap. The report explicitly limits conclusions to single observations and discloses retries and superseded evidence.\nReport live communication, persistence and TUI acceptance accurately without hiding unsuccessful observations. (evals/subagent/probe.ts:19-65; evals/subagent/evidence/communication.json; evals/subagent/evidence/tui.jsonl; evals/subagent/report.md:27-42; pi/extensions/csl-panel.ts:19-20; pi/extensions/csl-subagent.ts:66-74): Communication evidence records question, attention, question and completion stages, two replies and steering. TUI observations retain the unsuccessful initial compaction and stall-marker checks alongside successful subsequent observations. The report explicitly marks abnormal-state panel visibility as failed; implementation corroborates the explanation because publication emits slow/stalled/needs reply while the main panel retains only running entries. This is an acknowledged product limitation, not an omitted evaluation result.",
+  "authorEvidence": "Examined all supplied evaluation files in full, including every continuation, current seven scenario rows, pilot/prelink history, TUI observations, README and report. Author-recorded online and terminal observations were kept separate from this pass's static checks. No tests, scorer executions or model calls were run.",
+  "limits": "Read-only review of the supplied evaluation snapshot and relevant implementation paths, with additional granted excerpts for candidate report validation and candidate storage. Findings: none. Coverage establishes the requested evaluation identity checks and consistency of the delivered report; it does not independently reproduce live model behavior, certify the snapshot hash, or audit unrelated product behavior."
+}

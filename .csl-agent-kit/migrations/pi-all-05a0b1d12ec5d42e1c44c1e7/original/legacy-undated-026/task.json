@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-026",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简全局 Agent Skills",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "对照 `mattpocock/skills` 当前 README 与本机目录，确定稳定、日常使用的最小技能集合。"
+    },
+    {
+      "id": "s2",
+      "description": "清空 `~/.agents/skills` 及其过期锁记录，再从上游安装选定技能。"
+    },
+    {
+      "id": "s3",
+      "description": "验证仅保留选定目录、每项均含 `SKILL.md`，并复核锁文件。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-026.md",
+    "sha256": "484c0cac64440c6faabd620b426d8989e66e468342b594211d26c08960122923",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 对照 `mattpocock/skills` 当前 README 与本机目录，确定稳定、日常使用的最小技能集合。\n- [x] 清空 `~/.agents/skills` 及其过期锁记录，再从上游安装选定技能。\n- [x] 验证仅保留选定目录、每项均含 `SKILL.md`，并复核锁文件。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

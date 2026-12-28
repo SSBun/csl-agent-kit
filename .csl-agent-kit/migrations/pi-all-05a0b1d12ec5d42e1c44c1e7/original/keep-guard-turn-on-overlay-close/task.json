@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "keep-guard-turn-on-overlay-close",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "关闭 Guard 浮窗后继续处理已提交的聊天回合",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户在 Pi Guard 浮窗提交消息后，即使在 Guard 理解请求或生成回复时关闭浮窗，已提交的聊天回合仍继续处理。"
+    },
+    {
+      "id": "t2",
+      "description": "重新打开同一个 Guard 浮窗，可以看到该回合的状态、回复或错误。需要确认的操作仍须明确确认，并核对原有权限、目标状态和防重复限制。"
+    },
+    {
+      "id": "t3",
+      "description": "关闭浮窗只影响界面。显式停止 Guard 或关闭所属主会话仍按现有规则结束运行。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/keep-guard-turn-on-overlay-close.md",
+    "sha256": "85b1cd17aa481cdc381030f8f5c9bc88f51e0dded12ff74d5ce5a70e9deb63c9",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 17:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 复现浮窗关闭分别发生在意图识别前后时的行为。\n2. 将已提交请求和回执留在主会话持有的 Guard 聊天状态，保持界面与请求生命周期独立。\n3. 在隔离 Pi 核对原始复现、重开、确认、已排队派发和显式停止。",
+    "result": "- T1: Pi 1.9.0 以 Esc 和 /detach 关闭真实浮窗，分别验证意图模型请求保持、后台接管并完成、已认领回合继续生成。见 evidence/verified.json。\n- T2: 重开见等待、正常结果、后台失败和只出现一次的请求正文。关闭期间生成的提案需要明确确认，关闭前已显示提案失效。隔离派发验证在目标真实等待时拦截、已确认排队只交付一次并保留回执。见 evidence/verified.json、dispatch-observations.json 和 ui-observations.json。\n- T3: 主会话 /guard stop 和实际 Pi 会话退出均终止等待中的意图请求并确认后台 Guard 进程退出。见 evidence/verified.json。\n- Review gate: Required — 需要独立只读审查确认跨浮窗边界。",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话没有可调用的独立 Reviewer 调度能力。已核对实现和隔离证据，独立只读审查尚未执行。\n- Unblock when: 可用独立新上下文和只读工具访问已核验快照并完成审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

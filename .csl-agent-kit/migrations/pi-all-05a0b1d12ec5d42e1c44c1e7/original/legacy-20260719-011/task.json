@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-011",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 adversarial review 记录任务审查状态",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "定义任务匹配、新建审查任务和状态字段的最小契约。"
+    },
+    {
+      "id": "s2",
+      "description": "将契约接入 `adversarial-review` 与 super-agent 默认规则。"
+    },
+    {
+      "id": "s3",
+      "description": "运行 skill 校验、行为试用、local quality gate 审计和最终独立审查。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-011.md",
+    "sha256": "3d2e0e40db132835136ff4ca3e89a7fe518c613898c43120afa63c42863b5684",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 定义任务匹配、新建审查任务和状态字段的最小契约。\n- [x] 将契约接入 `adversarial-review` 与 super-agent 默认规则。\n- [x] 运行 skill 校验、行为试用、local quality gate 审计和最终独立审查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

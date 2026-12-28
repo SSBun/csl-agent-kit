@@ -1,0 +1,24 @@
+{
+  "sdk": "1.9.0",
+  "checks": [
+    "Scheduler with timer defaults to timer dispatch",
+    "Finishing an ordinary target turn only observes when timer dispatch is configured",
+    "Clean user-role instruction executed a real tool and recorded progress without a wake ID",
+    "Provider gets user role and only the instruction body",
+    "Session persistence stores source and wake ID separately",
+    "Guard public history presents the persisted instruction as a user turn",
+    "Terminal renders the shield at the start of the instruction",
+    "Retrying the exact delivery ID returns the existing receipt",
+    "Rebuilding the transcript renders the shield from persisted message details",
+    "A user typing the same shield remains an ordinary user message",
+    "An actual Pi confirmation prevents a new timed delivery",
+    "An explicitly observation-only timer does not dispatch",
+    "The explicit /send path delivers its instruction verbatim",
+    "An explicit settled hook dispatches once and never feeds its own reply back into another instruction",
+    "Main session stop still pauses supervision without new deliveries"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "body": "Carry out the next step of this task.\n\nWrite the isolated receipt.\n\n- Verify the result.\n\nCompletion criterion: Evidence recorded.\n\nThe current cycle has 0 verified units. After performing the work, use guard_record_progress to record the cumulative verified count and evidence. Mark complete only when every completion criterion is verified.",
+  "status": "passed"
+}

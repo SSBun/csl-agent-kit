@@ -1,0 +1,169 @@
+{
+  "taskId": "subagent-session-rollout",
+  "snapshot": "snapshot:subagent-session-rollout:1e482b52de0f87b721c749f27e76423bb20e9e0f645aeb09407c4b6b9bd8c7e7",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "1e482b52de0f87b721c749f27e76423bb20e9e0f645aeb09407c4b6b9bd8c7e7",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/settings-overlay.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/subagent-session.ts",
+    "tests/fixtures/agent-session.mjs",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Supported SDKs default to AgentSession while explicit Core and old archives remain compatible.",
+        "location": "pi/lib/subagent-runtime.ts:598; pi/lib/subagent-runtime.ts:272; tests/pi-subagent.test.mjs:428",
+        "observed": "Engine selection preserves an existing identity's engine, interprets a missing archived engine as Core, and defaults supported native registries to Session. Unsupported session configurations fail without engine fallback or automatic replay. The archive probe separately exercises legacy and Session identities across restart and settings changes."
+      },
+      {
+        "requirement": "Fresh sessions expose only role-authorized tools and resources.",
+        "location": "pi/lib/subagent-session.ts:35; pi/lib/subagent-registry.ts:69; pi/lib/subagent-registry.ts:412",
+        "observed": "The factory supplies an empty resource loader, scoped tool implementations, and explicit allowed and active tool names, then checks all three tool inventories. Agent and Reviewer are non-resumable and receive no conversation history. Counterexamples involving unexpected tools or restored Reviewer identities are rejected by capability and archive validation."
+      },
+      {
+        "requirement": "Delegated host operations retain authorization checks, approvals and parent ownership.",
+        "location": "pi/lib/subagent-delegation.ts:24; pi/extensions/csl-subagent.ts:48; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:387",
+        "observed": "Delegation validates named host capabilities, restricts Skills to the parent resource snapshot, and reads Skill content through the host. Calls require explicit delegation and recheck cancellation, parent identity, working directory and tool availability. Coding and direct MCP tools require per-call UI confirmation; headless execution refuses them. Named automatic permissions are reread from settings. ctx.executeTool enters the SDK tool pipeline with host hooks; MCP connections remain parent-owned."
+      },
+      {
+        "requirement": "Reviewer coverage, snapshot drift and registration failures cannot silently produce successful task review.",
+        "location": "pi/lib/subagent-roles.ts:22; pi/lib/subagent-candidate.ts:67; pi/lib/subagent-runtime.ts:895; bin/tasks/lifecycle.js:206; bin/tasks/store.js:272",
+        "observed": "Task review requires the current required assessment, matching observed file hashes and complete sequential reads. Candidate review requires complete source/diff coverage and unchanged candidate dependencies. Finalization catches parsing, drift and registration errors, and retrieval rechecks completed reviews. Registration checks expected task version and identity and records feedback without passing the task; owner report and final verification remain separate operations."
+      },
+      {
+        "requirement": "Cancellation, failure, retry and cleanup preserve bounded execution and recoverable results.",
+        "location": "pi/lib/subagent-runtime.ts:114; pi/lib/subagent-runtime.ts:165; pi/lib/subagent-runtime.ts:570; pi/lib/subagent-runtime.ts:856; pi/lib/subagent-session.ts:72",
+        "observed": "Queued cancellation finishes without preparation; active cancellation aborts execution and suppresses completed output. Execution disposes Session in finally, and interrupted preparation disposes a constructed Session. Native retry and compaction are disabled in favor of CSL ownership. Wait interruption leaves execution active, failed delivery remains retrievable, and restored unfinished runs become interrupted without replay. Capacity reclamation excludes unclaimed results."
+      },
+      {
+        "requirement": "Default rollout has evidence for real-provider behavior, compatibility, concurrency and resource handling.",
+        "location": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/matrix.log:1; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live-low.log:1; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/load.mjs:8",
+        "observed": "Inherited logs report SDK 1.4.0 and 1.10.0 probes, all five roles on the real provider, archive and compaction recovery, and concurrency 1/4/16/32/64. The five-minute endurance log shows heap growth, but the probe explicitly identifies the faux provider's session cache; the corresponding no-cache run maintains approximately 35 MB heap while session disposal counts track starts. These logs support controlled observations, not a general production memory bound."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "Examined matrix.log, live-low.log, endurance.log and no-cache.log through EOF, plus the supplied archive, Reviewer, load, MCP and live probe sources and verification script. These are inherited author observations; no probes or tests were rerun.",
+    "limits": "One read-only pass over the supplied snapshot. Read all ten review.files sequentially through EOF and traced relevant granted dependencies, the runtime diff, SDK tool execution/disposal, and additionally granted report and task-registration boundaries. No edits or tests were performed. Runtime and memory conclusions rely partly on the supplied controlled probes; independent execution and broader SDK/provider coverage were outside this pass."
+  },
+  "runId": "b5508d82-3b0e-41f5-81e4-1f3a8a5f1216",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/proposals/subagent/proposal.md",
+      "sha256": "fc319be8b797959c0991a8f883eadf26f214e778e2679e5808bcb2e50d434fcf"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/matrix.log",
+      "sha256": "4ad68e021d8ffef293f781e364fde71adf6f888893bc26dec16d2d9a84a8d938"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live-low.log",
+      "sha256": "4fccafd03cdb178b6ed4354f0fda5a4def28e3f5011a18de65a514209889721e"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/endurance.log",
+      "sha256": "df11851af6ab31af4205bb2a2f584f80304a9fa2b181f09ae289dde505bacbae"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/no-cache.log",
+      "sha256": "7bf6d249ce327791b5671fd86079064967c63714f7d30b2ada039ca6c8ed2a9b"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/load.mjs",
+      "sha256": "c72af5f245abd514822dab8d913a0c533d4a533ffc28a3a53bf09c7e36590543"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/nested-tool-calls.js",
+      "sha256": "62a69500b63b1967e350305aa5f6762345ceb397fe5c5e7f6e6ca6c8fc16c034"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/mcp.mjs",
+      "sha256": "66d3ac91e981cb369a4540d3966abf41261a6eb69a404e3a511cd382edbb756d"
+    },
+    {
+      "file": "pi/extensions/csl-context-hooks.ts",
+      "sha256": "7ef4e5dda7b14ce1b725e2a92528c3650e8b03c66d59d6d8841789f8d17ce0a8"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/verify.sh",
+      "sha256": "d215d354d06080b009d5e571a8ede1fba51cba5491b402db1f99e9f7edf674d0"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "1476b1639e56a937b17db0f529718359989ed4a629b8ef1039fff0fa7f18622f"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/reviewer.mjs",
+      "sha256": "b0e8ed389632864d8962f8d794f3a96c951abf1a73c54331f7f6121378f9b0dd"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/archive.mjs",
+      "sha256": "c4005ee5c9a7b9b2f9bc75a6c3581dfd617966fb2c01abf6cba252bf58385c2e"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+      "sha256": "d22e8fa2f89ad2ceffad37868379b8cf9cd60e72602c055271409390bba3114a"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live.mjs",
+      "sha256": "62e3bf7b5d5a6cb3857b51199a1e0fe27b5dbaaa1a7926c2d38a34b7605d757e"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "81c4a35ddebdb39d47aef39a75720fcd1266074dedca2e123d8aad581d95864d"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Supported SDKs default to AgentSession while explicit Core and old archives remain compatible. (pi/lib/subagent-runtime.ts:598; pi/lib/subagent-runtime.ts:272; tests/pi-subagent.test.mjs:428): Engine selection preserves an existing identity's engine, interprets a missing archived engine as Core, and defaults supported native registries to Session. Unsupported session configurations fail without engine fallback or automatic replay. The archive probe separately exercises legacy and Session identities across restart and settings changes.\nFresh sessions expose only role-authorized tools and resources. (pi/lib/subagent-session.ts:35; pi/lib/subagent-registry.ts:69; pi/lib/subagent-registry.ts:412): The factory supplies an empty resource loader, scoped tool implementations, and explicit allowed and active tool names, then checks all three tool inventories. Agent and Reviewer are non-resumable and receive no conversation history. Counterexamples involving unexpected tools or restored Reviewer identities are rejected by capability and archive validation.\nDelegated host operations retain authorization checks, approvals and parent ownership. (pi/lib/subagent-delegation.ts:24; pi/extensions/csl-subagent.ts:48; node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js:387): Delegation validates named host capabilities, restricts Skills to the parent resource snapshot, and reads Skill content through the host. Calls require explicit delegation and recheck cancellation, parent identity, working directory and tool availability. Coding and direct MCP tools require per-call UI confirmation; headless execution refuses them. Named automatic permissions are reread from settings. ctx.executeTool enters the SDK tool pipeline with host hooks; MCP connections remain parent-owned.\nReviewer coverage, snapshot drift and registration failures cannot silently produce successful task review. (pi/lib/subagent-roles.ts:22; pi/lib/subagent-candidate.ts:67; pi/lib/subagent-runtime.ts:895; bin/tasks/lifecycle.js:206; bin/tasks/store.js:272): Task review requires the current required assessment, matching observed file hashes and complete sequential reads. Candidate review requires complete source/diff coverage and unchanged candidate dependencies. Finalization catches parsing, drift and registration errors, and retrieval rechecks completed reviews. Registration checks expected task version and identity and records feedback without passing the task; owner report and final verification remain separate operations.\nCancellation, failure, retry and cleanup preserve bounded execution and recoverable results. (pi/lib/subagent-runtime.ts:114; pi/lib/subagent-runtime.ts:165; pi/lib/subagent-runtime.ts:570; pi/lib/subagent-runtime.ts:856; pi/lib/subagent-session.ts:72): Queued cancellation finishes without preparation; active cancellation aborts execution and suppresses completed output. Execution disposes Session in finally, and interrupted preparation disposes a constructed Session. Native retry and compaction are disabled in favor of CSL ownership. Wait interruption leaves execution active, failed delivery remains retrievable, and restored unfinished runs become interrupted without replay. Capacity reclamation excludes unclaimed results.\nDefault rollout has evidence for real-provider behavior, compatibility, concurrency and resource handling. (.csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/matrix.log:1; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/live-low.log:1; .csl-agent-kit/tasks/tasks/subagent-session-rollout/evidence/load.mjs:8): Inherited logs report SDK 1.4.0 and 1.10.0 probes, all five roles on the real provider, archive and compaction recovery, and concurrency 1/4/16/32/64. The five-minute endurance log shows heap growth, but the probe explicitly identifies the faux provider's session cache; the corresponding no-cache run maintains approximately 35 MB heap while session disposal counts track starts. These logs support controlled observations, not a general production memory bound.",
+  "authorEvidence": "Examined matrix.log, live-low.log, endurance.log and no-cache.log through EOF, plus the supplied archive, Reviewer, load, MCP and live probe sources and verification script. These are inherited author observations; no probes or tests were rerun.",
+  "limits": "One read-only pass over the supplied snapshot. Read all ten review.files sequentially through EOF and traced relevant granted dependencies, the runtime diff, SDK tool execution/disposal, and additionally granted report and task-registration boundaries. No edits or tests were performed. Runtime and memory conclusions rely partly on the supplied controlled probes; independent execution and broader SDK/provider coverage were outside this pass."
+}

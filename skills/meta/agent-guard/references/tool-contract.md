@@ -1,46 +1,33 @@
-# Embedded Guard contract
+# Mission management
 
-Use `guard_manage` in the current persistent Pi session. Pass `action`, the full `guardId` when applicable and a JSON string in `config` for creation or changes. No action grants new permissions. Keep the user's task, timing, scope and stop conditions intact.
+Pass `action` and an optional JSON string in `config` to `guard_manage`. The session must remain open to dispatch. Only the same persistent session can resume its checkpoint. No operation grants additional authority.
 
 ## Create
 
-Use `list` first. Supply a clear `goal` and `instruction` for each batch. Preserve a user-specified `name`. Otherwise choose a stable two- or three-word English name when composing the plan, preferably within 24 terminal columns. Identify the main object or activity, e.g. `Issue Audit`. Keep details in the goal and instruction. If no useful short name fits, omit it to use the session task number or `Scheduled Task`. Never request separate inference to name or refresh a plan. The status row shortens names for display and uses a short Guard ID to distinguish collisions. Choose the mode from the user's requested outcome. Keep the original goal and constraints independent of the execution plan.
+Call `current` and require an empty slot. Use `create` with a full configuration. Always supply `mode`, `name` and `instructions`.
 
-- Use `mode: "goal"` to converge on one objective. Provide distinct `criteria` strings and a focused `taskId` with independent review locked. At milestones and final completion a fresh `evaluator` checks each criterion against task evidence and authorized read-only project files. It reports all known gaps together. Missing evidence cannot pass. Record observable results before yielding. Repair all reported gaps within the original scope. A completed task can reopen for repair. A provider failure or invalid report blocks acceptance. After a session restart, use `guard_manage` from chat to restore the tool context and resume a blocked evaluation. Inspect an accepted assessment by passing `action: "inspect"`, the Guard ID and `config` containing `{"evaluation":1}` (one-based).
-- Use `mode: "loop"` for recurring work. Supply `criteria`, an explicit `schedule` and an `instruction` for one standalone task. Include essential business constraints and evidence requirements. Keep timers and future tasks out of the instruction. The controller creates and starts a separate Task per round. Preserve its `delivery` target and exact criteria when planning steps. Only full task acceptance increments `rounds`. Omit `rounds` for an open schedule. Use `cadence: "rate"` (default) for fixed anchors, `"delay"` for intervals after completion. Missed windows use `missed: "coalesce"` or `"skip"`.
-- For external messages or publications, require a dedicated `tool` that delivers once and returns a unique string `details.deliveryId`. Use `match` to restrict the destination and `minimumDeliverySeconds` when needed. Only this tool is metered. Do not substitute a browser, generic shell or another channel. If no such tool exists, explain the limitation. A receipt does not prove downstream acceptance. Preserve the operation and verify it in the Task. For an interrupted `unknown` loop, only after independent reconciliation, original Task completion and a direct user request, use `resolve` with JSON `taskId` and verified `receipt`. This never retries delivery. Unverified results must stay on hold.
+- `goal` requires the focused `taskId`, original `goal` and 1–32 distinct `criteria`. Lock independent Task review with `require-review` if needed. The default check interval is 300 seconds. Disclose defaults. A fresh read-only evaluator checks each criterion at milestones and final completion. Resolve verified gaps in scope. An already completed Task may reopen for repair. A focus change defers dispatch. Inspect in chat after a restart to restore evaluator context. A failed assessment cannot pass.
+- `loop` requires a schedule and standalone instructions for one run. Each run owns a new Task. Retries reuse it. Completion and cancellation each count once toward `runLimit`. Cancellation raises a warning. Later runs remain scheduled. Omit the limit only for open schedules. Closure does not prove an external result. Verify it within the Task.
 
-Existing plans without `mode` retain these legacy verification sources.
-
-- `taskId` binds a canonical task in the current workspace. Keep the task focused. Before binding an active task, check `required`. If it is not true, use the Task workflow's `require-review` operation with the current version to lock independent review. Completion requires verified results, a passed independent review and unchanged evidence. Do not replace business acceptance with a tool count.
-- `tool` counts successful calls to that named tool. Use `match` for exact string input fields and `minimum` for the number of successful calls per batch (1–100). Use this only if successful calls themselves are the agreed result. Distinct calls do not prove distinct external effects. Never use a generic shell, click or send receipt to claim a downstream result.
-
-Legacy example before serialization:
+Example Loop configuration before serialization
 
 ```json
-{
-  "name": "Read project status",
-  "goal": "Read the status file three times",
-  "instruction": "Read status.txt once and report its current contents.",
-  "tool": "read",
-  "match": { "path": "status.txt" },
-  "rounds": 3,
-  "schedule": { "intervalSeconds": 600 }
-}
+{"mode":"loop","name":"Status checks","instructions":"Read status.txt once and report the contents.","schedule":{"intervalSeconds":600},"runLimit":3}
 ```
 
-`rounds` limits settled batches. Omit it only when the user intends an open schedule or a task-bound stopping condition. `durationSeconds` limits the time for new dispatches from creation. A duration limit does not guarantee success. Use `noProgressLimit` from 1 to 10, default 3. The controller counts missing progress separately from completed batches.
+Use `schedule` with `intervalSeconds` (10 to 31536000) or five numeric cron fields and an IANA zone such as `{"cron":"0 9 * * 1-5","timeZone":"Asia/Shanghai"}`. `startNow` defaults to true for intervals and false for cron. Loop `cadence` defaults to `rate` with `missed` set to `coalesce` or `skip`. For intervals after closure use `delay` and omit `missed`. `durationSeconds` limits new dispatches from creation. `noProgressLimit` is 1–10, default 3.
 
-The default interval is 300 seconds. Disclose it when used. Intervals range from 10 seconds to 365 days. Legacy intervals start after settlement. Calendar schedules use five numeric cron fields and an IANA zone, for example `{"cron":"0 9 * * 1-5","timeZone":"Asia/Shanghai"}`. Calendar and interval settings are exclusive. `startNow` defaults to true for intervals and false for calendar schedules. Do not silently replace an unsupported schedule.
+## Manage
 
-## Control
+Read `current` before changes. Copy its `missionId` and `revision` into every mutation except creation. Re-read after conflicts. Never replay uncertain operations.
 
-- `list` returns current plans and legacy IDs. `inspect` shows a saved plan, status, timing and recent attempts. `open` requests the Pi panel. It does not start work.
-- `pause` and `stop` prevent new dispatches. They cannot undo work already in the main session. `resume` needs an explicit request for a paused or blocked plan. `restart` only resets an exhausted retry budget. `delete` archives a terminal plan only on explicit request.
-- `schedule` takes a schedule object directly. It does not resume a paused plan. `configure` accepts a patch only on a paused plan before execution. For later scope changes, stop and reconcile first. Create a new plan only for explicitly authorized remaining work.
-- Do not retry an uncertain mutation. Read the latest state. If any delivery is `unknown`, automatic dispatch is held. Never reissue uncertain writes. Check existing evidence without revisiting or changing the target unless authorized.
-- For an interrupted Goal or an interrupted Loop without a delivery reservation, check the original Task and independently reconcile all possible effects. Only after explicit user direction use `resolve` with `outcome: "reconciled"`, `taskId`, the exact interrupted `attempt` and nonempty `evidence`. The plan stays paused until explicit resume. A completed Goal task receives a fresh assessment before any repair.
-- For a failed delivery, first verify independently that the operation has terminated and the provider confirms no delivery. A timeout or missing receipt is insufficient. Only on a direct request, use `resolve` with `outcome: "not_sent"`, the exact `taskId`, `callId` (the reservation), `attempt` and nonempty query `evidence`. A stopped plan stays stopped. Otherwise resume separately after checking the paused plan. An expired open fixed-rate window is recorded as missed. A bounded plan retains the same task.
-- `guard_record_progress` accepts `evidence` as a short note and optional `blocked` and `wakeId`. Notes and self-reported completion never count as proof. Set `blocked` for authorization holds or unresolved effects.
+- `history` and `inspect` accept `offset` and `limit` for older entries. Inspect an archive by `missionId`, or add `evaluation` (one-based) for a specific assessment.
+- `update` takes `patch` with name, schedule, durationSeconds or noProgressLimit. Loop also accepts runLimit and instructions for future runs. Never silently change mode, bound Task or acceptance criteria. Updates do not resume the mission.
+- `pause` and `stop` prevent dispatch. Stop cannot undo external work. It leaves uncertain attempts held for reconciliation. If the user requests replacement, report any hold or creation failure.
+- `reconcile` only after explicit direction and independent verification of all effects. Include `runId`, `attemptId`, `taskId` from `unresolved`, the current `taskVersion` and nonempty `evidence`. Do not send again. Reconciliation completes a requested stop or leaves the mission paused.
+- `resume` only on user direction after resolving Task holds. Set `resetRetries` true only for explicit retry budget reset. Never lower acceptance requirements.
+- During automatic execution `guard_record_progress` accepts `evidence` and optional `blocked`. Notes cannot prove completion.
 
-The main session must stay open. Waiting schedules can resume when that same session reopens. An interrupted pending delivery remains uncertain. Legacy definitions are retained without automatic conversion. Do not start legacy workers or remove owner locks.
+## Loop registration
+
+A Loop reserves its run ID and Task ID before waking the Main Agent. For an unregistered run, read prerequisites and call `guard_register_task` with a JSON `plan` containing ordered steps or a graph and optional `required`. Use explicit tracking on every local node. Empty steps require `atomicReason`. The host binds the target, registers and starts the Task. Focus the returned ID before work. Resume registered runs without another registration. Goal always binds an existing Task.

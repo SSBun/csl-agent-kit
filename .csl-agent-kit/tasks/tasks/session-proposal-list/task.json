@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "session-proposal-list",
   "title": "Pi 会话面板展示关联 Proposal",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "panel",
-      "description": "接入会话提案行与点击"
+      "description": "接入会话提案行与点击",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证面板布局与跳转"
+      "description": "验证面板布局与跳转",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:34:02.780Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "Session Proposals 最多三条，浏览历史只存内存。未运行单元测试或真实 Pi。",
   "review": {
-    "grade": "R1",
     "reason": "明确的会话面板列表需求。局限于可撤销的只读展示与已有详情跳转，浏览状态只存内存，不改变任务、提案记录或权限。数据来源和点击分支可直接追踪，实际扩展模拟验证空态、去重、宽度和两种跳转，类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -87,5 +92,13 @@
     "evidence": "核对最新文件 tsc 和模拟面板 24/48/100 列、任务与提案入口、会话切换行为。",
     "at": "2026-12-16T10:36:49.206Z"
   },
-  "completedAt": "2026-12-16T10:36:49.413Z"
+  "completedAt": "2026-12-16T10:36:49.413Z",
+  "notes": [
+    {
+      "at": "2026-12-16T10:36:49.206Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

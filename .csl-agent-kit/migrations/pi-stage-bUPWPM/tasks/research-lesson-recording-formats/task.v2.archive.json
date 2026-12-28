@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "research-lesson-recording-formats",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "研究 Lesson 记录的权威格式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "形成一份基于权威来源的 Lesson 记录方法对比，并给出适合本项目的推荐格式与取舍"
+    }
+  ],
+  "scope": "- 包含：澄清 Lesson 的用途，比较权威记录方法，并提出适合当前 workspace workflow 的推荐格式。\n- 排除：未经用户另行批准，修改 `tasks/lessons.md`、`workspace-lessons` skill 或相关实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/research-lesson-recording-formats.md",
+    "sha256": "fb89a4f00e630b56a2551938c06ee9065b77d7c19695aa79650e4c5af8463599",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-20 19:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 确认本次所说 Lesson 的核心用途与成功标准。\n2. 调研 2–3 类权威的一手方法，并提取其最小记录结构。\n3. 对照当前 `Trigger`、`Rule`、`Check` schema 分析适配性与缺口。\n4. 给出推荐格式、采用理由和明确不采用的复杂度。",
+    "result": "- T1: 已比较 NATO ODCR、NASA Lessons Learned Lifecycle、FDA/MDSAP CAPA、Google SRE postmortem、implementation intentions 与 NIOSH 控制层级；用户逐项确认最小 Trigger/Rule/Check 格式、Check 完成门禁和机械控制优先原则。\n- Review gate: Skipped — 用户未要求 adversarial review、双 Agent Reviewer–Editor 循环或独立 Reviewer 批准。",
+    "verification": "- Passed: 已核对权威一手资料与当前 workspace-lessons 契约，推荐格式及关键取舍均经用户分段确认；本任务仅研究设计，未运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

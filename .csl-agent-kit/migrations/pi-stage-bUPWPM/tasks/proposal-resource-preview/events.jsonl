@@ -1,0 +1,13 @@
+{"id":"proposal-resource-preview","version":1,"seq":1,"type":"task.created","at":"2026-12-16T08:07:55.851Z","change":{"status":"pending","planRevision":1}}
+{"id":"proposal-resource-preview","version":2,"seq":2,"type":"task.start","at":"2026-12-16T08:07:55.897Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"proposal-resource-preview","version":3,"seq":3,"type":"task.node","at":"2026-12-16T08:07:55.971Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"in_progress"}}
+{"id":"proposal-resource-preview","version":4,"seq":4,"type":"task.node","at":"2026-12-16T08:10:18.157Z","change":{"status":"in_progress","planRevision":1,"nodeId":"ui","nodeStatus":"completed"}}
+{"id":"proposal-resource-preview","version":5,"seq":5,"type":"task.node","at":"2026-12-16T08:10:18.245Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"proposal-resource-preview","version":6,"seq":6,"type":"task.node","at":"2026-12-16T08:11:01.680Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"proposal-resource-preview","version":7,"seq":7,"type":"task.result","at":"2026-12-16T08:11:01.753Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"proposal-resource-preview","version":8,"seq":8,"type":"task.note","at":"2026-12-16T08:11:01.831Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"proposal-resource-preview","version":9,"seq":9,"type":"task.assess","at":"2026-12-16T08:11:01.900Z","change":{"status":"in_review","planRevision":1}}
+{"id":"proposal-resource-preview","version":10,"seq":10,"type":"task.feedback","at":"2026-12-16T08:13:25.781Z","change":{"status":"in_review","planRevision":1}}
+{"id":"proposal-resource-preview","version":11,"seq":11,"type":"task.report","at":"2026-12-16T08:13:34.768Z","change":{"status":"in_review","planRevision":1}}
+{"id":"proposal-resource-preview","version":12,"seq":12,"type":"task.note","at":"2026-12-16T08:13:34.969Z","change":{"status":"in_review","planRevision":1}}
+{"id":"proposal-resource-preview","version":13,"seq":13,"type":"task.complete","at":"2026-12-16T08:13:35.152Z","change":{"status":"completed","planRevision":1}}

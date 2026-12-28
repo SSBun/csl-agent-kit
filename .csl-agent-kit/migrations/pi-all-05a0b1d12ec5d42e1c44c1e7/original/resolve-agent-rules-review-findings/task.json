@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "resolve-agent-rules-review-findings",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Agent Rules 加载及规则语言与格式问题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仅有旧路径规则的项目能获知需要迁移，新路径继续加载规则；本次审查指出的操作指令统一使用英文并按用户指定的 ISO 标准或模板核验；保存待决问题并对两项修复做集成验证。"
+    }
+  ],
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/resolve-agent-rules-review-findings.md",
+    "sha256": "c5536698a781ac9e95720cce4fbec3b8c6079037a01bc4dd97fb11e15d06228c",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-11-19 14:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. `warn-legacy-agent-rules`\n2. `english-execution-evidence-rules`\n3. 集成验证两项结果。",
+    "result": "- T1: 两项修复已完成；四种路径组合、三个宿主的启动事件、五个技能的英文规则及本地格式约定均已核对。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 启动事件显示旧路径独有时报迁移提示，新路径存在时正常注入；英文规则检查和差异检查通过。",
+    "block": ""
+  },
+  "graphHash": "b1dce6636a708a97f721546bff9fe8920e1c24af796234d4c0e953246c9cce73",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

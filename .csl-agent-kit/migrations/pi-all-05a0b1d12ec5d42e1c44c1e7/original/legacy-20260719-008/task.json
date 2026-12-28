@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-008",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "强制 adversarial review 每轮完整批处理",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "收紧 Reviewer 与 Editor 的 round-completeness 契约。"
+    },
+    {
+      "id": "s2",
+      "description": "验证完整报告、批量响应和合法新 finding 三条行为边界。"
+    },
+    {
+      "id": "s3",
+      "description": "运行 Skill Creator、local quality gate、仓库检查和最终独立审查。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-008.md",
+    "sha256": "897f638c2d2b9954ae06917d5e81ee79f5f4c772ec08647e4bfe41b2a405c736",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 收紧 Reviewer 与 Editor 的 round-completeness 契约。\n- [x] 验证完整报告、批量响应和合法新 finding 三条行为边界。\n- [x] 运行 Skill Creator、local quality gate、仓库检查和最终独立审查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

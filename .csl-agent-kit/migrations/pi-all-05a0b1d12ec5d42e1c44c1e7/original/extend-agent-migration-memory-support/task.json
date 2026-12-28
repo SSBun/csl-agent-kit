@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "extend-agent-migration-memory-support",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "扩展 agent-migration 支持目录迁移与 Memory 升级",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "agent-migration 同时覆盖统一目录路径迁移和新版 Memory 系统迁移，明确识别、分流及组合执行边界。"
+    },
+    {
+      "id": "t2",
+      "description": "Memory 迁移复用现有升级机制并保留知识、审计和恢复能力；目录迁移继续受运行时兼容性与冲突保护约束。"
+    },
+    {
+      "id": "t3",
+      "description": "同步必要引用及触发示例，完成技能质量检查；本次不执行真实数据迁移。"
+    }
+  ],
+  "scope": "用户确认扩展技能同时支持目录路径迁移和Memory系统迁移。本次只修改agent-migration技能规范、必要引用及触发示例；不实现新引擎，不配置启动Hook，不执行真实数据迁移、服务控制、模型调用或测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/extend-agent-migration-memory-support.md",
+    "sha256": "c843722fee517e959b8d1f9360ad114d1c4b79f7df11eb716b0905a4f2e0737e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 18:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/extend-agent-migration-memory-support/reviews/round-01.md",
+        "hash": "59c1ace6e472b4c973c2e273a5efa982b2480aa793d85d08b8b3c2e0a4f6b4aa",
+        "snapshot": "artifacts/extend-agent-migration-memory-support/evidence/93e58bb5a72d21c3dccdf80dfa3207d508dda7f40da00dd3ed21de46bd52ecf4.json",
+        "digest": "93e58bb5a72d21c3dccdf80dfa3207d508dda7f40da00dd3ed21de46bd52ecf4",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对现有Memory升级接口及安全边界。\n2. 增加双分支协调与Memory专属流程，保持目录迁移保护。\n3. 运行技能质量门、自检，并独立复核可能影响数据迁移的指令。",
+    "result": "- T1: 主Skill明确目录、Memory和组合分流；组合先判断导入源和路径绑定依赖，不机械移动旧源或混用完成标记。\n- T2: Memory参考流程对照当前CLI/实现，复用upgrade/recover，区分current与索引健康，保留旧源、审计、备份、scope/服务授权和Pi完整重启要求；原目录安全九步保留。\n- T3: 存储规范与触发示例已同步；技能质量1 passed/0 warning/0 failed、diff检查通过，命令经help和源码核实。本次没有真实迁移、运行测试套件或配置自动检测。\n- Review gate: Passed — fresh只读Reviewer覆盖四个冻结文件，Findings none，无Target阻断风险；owner再次核对快照verified。",
+    "verification": "- Passed: 审查后单包质量门再次1 passed/0 warning/0 failed，git diff --check通过，四文件快照verified无漂移；T1-T3与自评保持成立。未执行真实迁移、测试套件、模型实验或配置自动检测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

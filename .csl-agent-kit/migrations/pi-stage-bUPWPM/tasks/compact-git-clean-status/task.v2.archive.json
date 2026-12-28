@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "compact-git-clean-status",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Git 底栏仅显示工作区是否干净",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Git底栏去掉文件数量，以绿色✓ git表示干净、黄色● git表示有改动，保留已有刷新和不可用时隐藏行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-git-clean-status.md",
+    "sha256": "572932063b15f9cd972430aa486ed4495798c8bf9b7e101daa1048da67468de5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 15:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: formatStatus只输出绿色✓ git或黄色● git，不含数量，三种改动任一非零均标记有改动。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 外部原件与副本hash一致，语法通过，数值文案已移除；未运行测试，需/reload生效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "folder-reorganize-skills",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Reorganize skills into dev/meta/domain subfolders",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "all self-built skills moved into skills/{dev,meta,domain}, standing-orders removed, references intact"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/folder-reorganize-skills.md",
+    "sha256": "6739a139a57ca7e109fdd15cc299015aaf86bdb3e2365835ef2bd5b111746df7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-08-19 17:51)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 144 files git-mv renamed with 0 content deltas; live refs in bin/hooks/commands/tests/AGENTS.md/README.md/plugin.json rewritten to skills/{dev,meta,domain}; standing-orders removed; triggerify/sop-summaries/csl-tasks scripts verified working from new paths\n- Review gate: Skipped — Pure git-mv rename (0 content deltas) plus mechanical path rewrites; verified via grep + script smoke tests",
+    "verification": "- Passed: find: all 33 SKILL.md under skills/{dev,domain,meta,mattpocock}; grep: zero stale old-path refs in live code; triggerify show + sop-summaries + csl-tasks list run from new paths; local quality gate token-budget failure pre-existing (SKILL.md byte-identical to HEAD)",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

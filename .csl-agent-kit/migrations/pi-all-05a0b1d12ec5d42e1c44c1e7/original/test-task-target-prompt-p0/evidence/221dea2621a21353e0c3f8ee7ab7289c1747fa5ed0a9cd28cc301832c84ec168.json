@@ -1,0 +1,45 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "test-task-target-prompt-p0",
+  "files": [
+    {
+      "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+      "sha256": "aad43ce9b5e1dcd156a82a804145458c044cd4ecfc3c81140597f7ca14d937dd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e38c90a2277c13b5e44598717796b29f95beb52"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+      "sha256": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2eb0f5878ebb86273a13ac0bd03c0a9f3eaec832"
+        },
+        "index": []
+      }
+    },
+    {
+      "path": "tests/agent-hooks.test.js",
+      "sha256": "dbad7b47dba267ab25e24866ead71d67535d0da06762ef61908d16959bfe98c5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a0b633cd3f99b17720a68d4500025dc8a64c8ed"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a0b633cd3f99b17720a68d4500025dc8a64c8ed",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

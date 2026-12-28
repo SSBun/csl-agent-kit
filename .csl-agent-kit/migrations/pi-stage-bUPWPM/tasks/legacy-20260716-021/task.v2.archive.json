@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260716-021",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 integrate-third-skills 限定为项目本地技能",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "检查现有 `.agents/skills` 链接、共享发现器和所有公开引用，确定最小迁移边界。"
+    },
+    {
+      "id": "s2",
+      "description": "将技能和附带脚本迁入受版本控制的项目本地目录，并调整 CLI 的 repo-local 安装逻辑以保留该目录。"
+    },
+    {
+      "id": "s3",
+      "description": "更新测试、README、忽略规则与工作区上下文，证明全局发现不再包含该技能而当前项目仍可发现它。"
+    },
+    {
+      "id": "s4",
+      "description": "运行聚焦与全量验证、打包检查、差异检查和 `skill-quality` 审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260716-021.md",
+    "sha256": "0482fd6f035a52d9d7b299665d35a6d33138dc0b5a615902c81df43d5ec60b3a",
+    "status": "completed",
+    "original": "已完成（2026-07-16）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 检查现有 `.agents/skills` 链接、共享发现器和所有公开引用，确定最小迁移边界。\n- [x] 将技能和附带脚本迁入受版本控制的项目本地目录，并调整 CLI 的 repo-local 安装逻辑以保留该目录。\n- [x] 更新测试、README、忽略规则与工作区上下文，证明全局发现不再包含该技能而当前项目仍可发现它。\n- [x] 运行聚焦与全量验证、打包检查、差异检查和 `skill-quality` 审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

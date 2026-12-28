@@ -1,0 +1,82 @@
+{
+  "schema": "task/v2",
+  "id": "implement-pi-session-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "实现 Pi Session Guard 与统一监控面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 CSL Agent Kit 的 Pi 工作会话中创建、配置和管理多个 Guard；每个 Guard 只绑定一个目标会话，拥有独立的持久 Pi Agent 会话、角色、职责、目标、完成条件、模型及 hooks。"
+    },
+    {
+      "id": "t2",
+      "description": "每个 Guard 的隔离 daemon 独占其 Pi 会话、独立 timer 和串行执行队列；timer、目标 settled 或终态错误唤醒后先由该 Guard 判断，事件合并且不并发执行同一 Guard 的思考。"
+    },
+    {
+      "id": "t3",
+      "description": "Guard 能依据可见证据监督未完成目标；目标忙碌或等待用户时不抢占、不代替确认，用户中止后暂停干预，完成后停止监督，连续两次已消费的干预无实质进展后停止自动催促。"
+    },
+    {
+      "id": "t4",
+      "description": "向目标投递的提示可识别 Guard 来源、目标和唤醒原因，沿用既有授权；多 Guard 对同一目标串行去重，陈旧请求不执行，接收结果不明时保留 unknown 且不自动重发。"
+    },
+    {
+      "id": "t5",
+      "description": "统一 CSL Agent Kit 面板固定先显示任务/Topic、再显示 Guard 的状态和下一唤醒；fullscreen 可点击打开 Guard 查看终端，所有模式有命令和键盘入口，可返回目标终端且重复打开不产生第二个会话执行者。"
+    },
+    {
+      "id": "t6",
+      "description": "查看客户端连接、断开或关闭不影响 Guard daemon 和 timer；主会话正常退出或离开原会话时停止所属 Guard，主进程异常退出后有界清理，reload 只重连且不重复创建或投递。"
+    },
+    {
+      "id": "t7",
+      "description": "Guard 的身份、角色、计划、游标和未决干预可持久保存；本地通信受控、资源与监督工具隔离、会话只有一个写入者，重连和恢复不错误绑定目标、不隐式重启旧监督或重放未知动作。"
+    }
+  ],
+  "scope": "在 CSL Agent Kit 中实施 Pi Session Guard 与统一监控面板，首版面向 macOS，使用 Rex 承载查看客户端。用户已明确要求开始实施；沿用本任务目标和首版边界，允许必要的源码、分发资源与使用说明改动，以及隔离的宿主冒烟验证。不发布、不修改原始方案，不运行单元测试或项目测试套件，不用真实目标执行外部动作。\n每个目标可绑定多个 Guard，每个 Guard 只监控一个目标。包括独立 Agent/daemon、timer 与目标事件、受控提示桥、状态持久化、统一面板和查看客户端。排除递归 Guard、RSS/X 等业务、跨机器或多用户访问、操作系统启动项和其他终端宿主的完整适配。daemon 的进程隔离不等于操作系统安全沙箱。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/implement-pi-session-guard.md",
+    "sha256": "09ab1b4a467897d2eac5a8b35d3ba3b472f76e90a5eb030a6c8f2515582d34cc",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-12-07 16:50)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done",
+      "t6": "done",
+      "t7": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/implement-pi-session-guard/reviews/round-01.md",
+        "hash": "1c2d519618ee3902e86e6ddeaf68a8bd11d82468135af7f55de37149c6562bf4",
+        "snapshot": "artifacts/implement-pi-session-guard/evidence/67295ee188253ce0450aa12d617de2ee2c62b6b85d5e35ee8da3ec31158701c5.json",
+        "digest": "67295ee188253ce0450aa12d617de2ee2c62b6b85d5e35ee8da3ec31158701c5",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/implement-pi-session-guard/reviews/round-02.md",
+        "hash": "4d1b3976f7937f9c7d320657e22a11d99413946bc59a534cfd2bb43bd1a89ce4",
+        "snapshot": "artifacts/implement-pi-session-guard/evidence/11e66a111c948bbaefb659127abe4f58081a4a14341bd59faa0bc9a5ba51dcb9.json",
+        "digest": "11e66a111c948bbaefb659127abe4f58081a4a14341bd59faa0bc9a5ba51dcb9",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 已完成 Pi SDK 1.8.0、Rex 1.0.1、扩展发现和统一存储边界核对；实现与运行验证均使用实际宿主 SDK，不依赖来源任务的历史能力声明。\n2. 已交付 daemon、受限持久 AgentSession、认证 IPC、单可写客户端和人工输入回执；运行证据见 Result T1、T7。\n3. 已交付每 Guard timer、cron/时区和事件合并；已观察实际 timer 唤醒及日历边界，见 Result T2。\n4. 已交付目标状态桥、证据报告、串行 inbox、来源提示与 unknown 保护；真实 SDK 目标会话的两轮干预闭环见 Result T3、T4。\n5. 已交付主会话所有权、退出清理、reload 重连、显式崩溃恢复与未知人工输入保留；见 Result T6、T7。\n6. 已交付统一面板、管理命令、Rex 查看/返回和客户端 detach；已通过 SDK 加载、宽度渲染、鼠标分派及实际查看终端验证，见 Result T5。\n7. TR-1、TR-2 的修复与隔离复现已完成。以新快照独立审查完整范围并核验两个 finding，确认无阻断后执行最终一致性核对。使用说明及 npm 分发预览已补齐；单元测试和项目测试套件未获授权，未运行。",
+    "result": "- T3: 隔离运行观察 waiting_user/running 不启动监督模型、abort 暂停所有 Guard；真实目标 SDK 闭环 pi-delivery-smoke-result.json 观察两次已消费无进展干预后 noProgress=2、enabled=false 且 timer 停止。complete/blocked 的证据要求及停止路径静态核对；真实业务语义仍依赖模型与可见证据。\n- T4: pi-delivery-smoke-result.json 的真实目标 AgentSession 收到两条带来源标记的 user-role Guard 消息，并产生两条 settled 账本；guard-smoke-result.json 观察 unknown 阻止恢复且不重放。发送前 revision/身份/idle 复查、目标单一inbox、followUp和模板关闭路径静态核对。\n- T1: 真实 SDK 命令与独立受限会话观察保持通过；review-regression-result.json 另记录真实 IPC 与模型 guard_schedule 均拒绝不存在日期，并保留原计划和deadline。每 Guard 配置入口与五个监督工具已核对；未对全部提供商作兼容保证。\n- T2: guard-smoke-result.json 的独立timer、实际唤醒、暂停隔离仍通过；review-regression-result.json 记录无效计划被拒后原timer继续到期、daemon仍存活。两个修改入口共用setSchedule，先完整校验及持久化候选再替换运行计划；日历边界见schedule-observations.json。\n- T5: SDK统一面板、focus、窄宽度、实际组件鼠标分派与Rex导航观察保持通过；review-regression-result.json 记录恢复相同sessionFile后事件缓存为空仍触发快照补齐，实际client.js显示已有公开历史且不与事件重放重复。未模拟硬件鼠标输入。\n- T6: 修复后guard-smoke-result.json再次观察Rex关闭不停止daemon、reload保留实例/计数、正常退出清理全部Guard和主进程被终止后约1437毫秒退出。SDK除reload外的shutdown reason共用停止分支，tree暂停干预；未关闭或切换用户真实工作会话。\n- T7: 修复后完整隔离检查继续通过认证、单写入者、人工回执、显式原会话恢复及unknown不重放；review-regression-result.json补齐无效配置不污染持久计划、恢复后公开历史可见。静态检查零诊断，原子存储/0700/0600/版本与generation边界已核对；分发预览包含十个必需资源。\n- Review gate: Passed — 新鲜只读 Reviewer 04558a6e 的 round-02 无新增发现，并以当前代码及修复前后观察确认 TR-1/TR-2 resolved；主Agent收到反馈后 check-evidence 再次验证29文件快照与两份托管报告，快照身份缺口已补齐。",
+    "verification": "- Passed: 独立 round-02 无阻断且 TR-1/TR-2 resolved；收到反馈后再次 check-evidence 验证29文件快照和两份报告。最终核对17个任务引用可解析、README/Guard文档可解析、7项目标有证据、原方案SHA未变、diff无空白错误；自评依据与限制仍适用，未运行单元测试/项目套件，未发布或启用真实监督。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

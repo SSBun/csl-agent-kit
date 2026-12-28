@@ -1,0 +1,110 @@
+{
+  "schema": "task/v2",
+  "id": "luna-review-completion",
+  "title": "Luna 与 Sol 审查对任务完成率的配对实验",
+  "version": 12,
+  "updatedAt": "2026-12-16T06:21:01.894Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:11:54.316Z",
+  "scope": "合成数据、真实 Pi SDK、隔离评分和报告",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "bench",
+      "description": "报告三种条件下的实际任务完成率与局限"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "run",
+      "description": "采集配对修复结果"
+    },
+    {
+      "id": "score",
+      "description": "对照业务行为评分并汇总"
+    }
+  ],
+  "startedAt": "2026-12-16T06:12:05.624Z",
+  "states": {
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:12:05.799Z",
+      "result": "取得 16×5 及 CAB×5 共85份修复记录、68份审查记录。",
+      "finishedAt": "2026-12-16T06:19:58.049Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:19:58.220Z",
+      "result": "80 题次中 74 通过，六次修复格式失败。CAB 五组均 41/41。",
+      "finishedAt": "2026-12-16T06:20:53.595Z"
+    }
+  },
+  "results": {
+    "bench": "Pi SDK 1.4.0 运行 325 次调用。按完整结果记录重算，分别通过 13、15、16、16、14 题，全部可解析修复通过。CAB 单列。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "r0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "r1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/scores.json",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "r2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/cab-scores.json",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "Luna 配对增一题、Sol 减两题，均为格式差异。仅限合成单轮，未运行项目单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "交付仅为实验报告与观测表，无产品或个人配置改动，局限明确。独立目录保存，可直接核对80条配对结果与CAB五组成绩，所有失败已分类。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/cab-scores.json",
+        "sha256": "5c783a05bae9906ccf3fe4dbd15abd6a9ed96fb4e697658c4161accd191524f7",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/report.md",
+        "sha256": "dde300308347530db8d1af7b011a86ba6861e2bbd5a2e3c231e883b6e3b0b1cf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-review-completion/evidence/scores.json",
+        "sha256": "2a8f541fb068f370abff62d9182857b102a56579430fa644535084f343c96981",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3c3028fb15d10f881f76ff33c898fed359df20b780475d5a6a92e4027008d4ea",
+    "snapshot": "snapshot:luna-review-completion:3c3028fb15d10f881f76ff33c898fed359df20b780475d5a6a92e4027008d4ea"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核 80 条记录、74 次通过、6 次解析失败和 CAB 并发观察。SDK 费用按原始记录求和。",
+    "at": "2026-12-16T06:21:01.724Z"
+  },
+  "completedAt": "2026-12-16T06:21:01.894Z"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "evals-foundation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立 Evals System 设计主题与离线对照评估",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "建立长期设计主题与路线图，交付跨模块离线盲测、评分、安全和缺失证据判定及版本对比，保留旧入口。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-foundation.md",
+    "sha256": "018c96f414e97a033bbe8c1c1662979c150ddd628beb3f221e8ef2d7c2aa2652",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 16:38)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/evals-foundation/reviews/round-01.md",
+        "hash": "655d162f226352da7f21528476aceccfc24e4bc4ecd5bbcabd172402509d3145",
+        "snapshot": "artifacts/evals-foundation/evidence/1ffe02a8a411ccbef54ba37be067080db3f02ea268453f9c8f8347cb9d7e4c2b.json",
+        "digest": "1ffe02a8a411ccbef54ba37be067080db3f02ea268453f9c8f8347cb9d7e4c2b",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: S1–S5 和路线图已登记。静态检查无失败，9 项既有预算警告。合成比较 1/2 对 1/2 仍拒绝 write，部分记录保留超时违规与缺失。未运行项目测试或模型评测。\n- Review gate: Passed — 独立复核 9 项快照、入口与评分证据，无阻断项。",
+    "verification": "- Passed: 复跑合成比较退出 2，产物逐字节一致，主题和快照有效。未运行测试套件和真实效果评测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "compare-layered-agent-memory-stacks",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "比较分层 Agent 记忆技术栈",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "对比分层 Agent 记忆的文件与后台整理、全文与向量、图与混合检索及其他主要路线，核实代表性实现。"
+    },
+    {
+      "id": "t2",
+      "description": "说明各路线对用户级和项目级隔离、更新、召回、成本及可验证性的影响，为新系统设计提供依据。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "scope": "为新一代用户级与项目级记忆系统比较公开技术路线。结论用于选型，既有规范与当前实现差异作为背景。交付为对话中的比较分析。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compare-layered-agent-memory-stacks.md",
+    "sha256": "4f4c3b42ed396d3a6041c777c4a968fb88b3c71bcf28c3ed71a8b5e35c6d7ab7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 14:02)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 核实 Claude Code、Codex、DeepSeek Harness、OpenClaw 及其他代表性方案，覆盖文件、全文、向量、混合、关系与时序图。\n- T2: 比较短期与长期、用户与项目隔离、更新和删除、查询准确性及成本，并记录基线选择与升级评估标准。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 逐项核对用户范围、公开实现证据、作用域和建议边界，确认 Topic 规范与本任务采用修订一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "task/v2",
+  "id": "task-open-status",
+  "title": "按任务状态打开详情并移除 Current",
+  "version": 12,
+  "updatedAt": "2026-12-16T03:35:35.747Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T03:31:35.162Z",
+  "scope": "任务浏览器与详情入口",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "nav",
+      "description": "移除 Current，运行中打开 Plan，终态打开 Overview，保留返回路径"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "route",
+      "description": "调整入口与标签"
+    },
+    {
+      "id": "check",
+      "description": "验证状态和返回路径"
+    }
+  ],
+  "startedAt": "2026-12-16T03:31:35.213Z",
+  "states": {
+    "route": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:31:35.305Z",
+      "result": "移除 Current 布局，详情根据打开时记录选页，任务行改为单击。",
+      "finishedAt": "2026-12-16T03:33:58.479Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T03:33:58.593Z",
+      "result": "模拟九种状态、单击、回车和直接打开，核对返回与预览。",
+      "finishedAt": "2026-12-16T03:35:29.329Z"
+    }
+  },
+  "results": {
+    "nav": "浏览器模拟九种任务状态，运行、审查中进入 Plan，其余普通任务进入 Overview；直接打开 Esc 关闭，列表打开 Esc 返回，双标签可循环。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "ui-0",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts"
+    },
+    {
+      "id": "ui-1",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-workspace-preview.ts"
+    },
+    {
+      "id": "ui-2",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts"
+    },
+    {
+      "id": "ui-3",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts"
+    },
+    {
+      "id": "ui-4",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-copy.ts"
+    },
+    {
+      "id": "ui-5",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts"
+    },
+    {
+      "id": "ui-6",
+      "targetIds": [
+        "nav"
+      ],
+      "kind": "file",
+      "path": "pi/lib/complex-preview.ts"
+    }
+  ],
+  "summary": "移除 Current 和专属布局，按打开时最新记录选页。仅模拟 TUI，未运行单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "局部只读导航调整，验收可直接观察，仅影响浏览和预览，不改记录或权限，模拟输入已覆盖状态、返回和标签切换。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "0aef11b79ec16972b6d1367491a868f4c32942b7054cbc2d06e799ea354fc280",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "23426b0a9c12fddf2f6241ab3f1814c3d53db0c90292b0b1ba486a48d824eb29",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/complex-preview.ts",
+        "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "6fc7f3284183136d62931ab5befab6787b8576b44dd2aa9b6646f3b8a167342d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "46f3f24146f828662d399acec3a037ac7b3c4636b8ff03fd87d52835a8e029c8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "6be879a24c9323737f948d1ffdd002e31c62c5569a3a79f66c9081969a45917e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "4dedee537fc35054b4f2b92fe4b7d31f6cccb2b63fd425759e0ee5b65acf4bdf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "3b67f90a24c46575439c01e9a2199f6af87ac1c3ec6e9d4d11c071ee70caed35",
+    "snapshot": "snapshot:task-open-status:3b67f90a24c46575439c01e9a2199f6af87ac1c3ec6e9d4d11c071ee70caed35"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "双 SDK 严格类型检查和模拟浏览器九状态复验通过，复杂预览宽窄布局均选 Plan。",
+    "at": "2026-12-16T03:35:35.486Z"
+  },
+  "completedAt": "2026-12-16T03:35:35.747Z"
+}

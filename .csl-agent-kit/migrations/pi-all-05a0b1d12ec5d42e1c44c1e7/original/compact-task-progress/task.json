@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "compact-task-progress",
+  "title": "收紧任务进度列间距",
+  "version": 8,
+  "updatedAt": "2026-12-20T10:28:52.761Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T10:27:33.155Z",
+  "scope": "终端任务列表",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "进度紧跟最长可见行并对齐"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-20T10:27:43.020Z",
+  "results": {
+    "t1": "直接调用 taskStatus 渲染中文示例，76 列下最长标题区 27 格，进度从偏移 29 开始，两项右端同为 38。24 和 12 列均未溢出。"
+  },
+  "deliverables": [
+    {
+      "id": "layout",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "进度按内容宽度右对齐，保留两格间距。仅验证渲染输出，未运行测试或重载会话。",
+  "required": false,
+  "review": {
+    "reason": "截图明确指定进度间距，仅调整单个展示函数，不写业务状态，可局部回退。已检查两处调用和点击边界，实测三种宽度。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "52cee8cbe03bd50874b3e8af2b49277c281ee0f824d5be011f61a71a3c837b7e",
+        "git": "6abb303d81693de8df6fe343114a7e9b3f6c3f116e3ecd793e8ec984d26c8ff7"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "8bd37dfb3ba15ec80e03818c94512419e2d2aa4abebb695524884ec8c3389cb1",
+    "snapshot": "snapshot:compact-task-progress:8bd37dfb3ba15ec80e03818c94512419e2d2aa4abebb695524884ec8c3389cb1"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核内容宽度受左栏限制，进度点击偏移使用同一宽度，提案坐标计算未改，差异格式检查通过。",
+    "at": "2026-12-20T10:28:52.538Z"
+  },
+  "completedAt": "2026-12-20T10:28:52.761Z"
+}

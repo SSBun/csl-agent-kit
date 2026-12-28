@@ -1,0 +1,327 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-strategy-study",
+  "title": "扩展审查集与策略留出验证",
+  "version": 16,
+  "updatedAt": "2026-12-16T09:02:41.556Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:42:50.726Z",
+  "scope": "隔离验证策略，不改产品",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "study",
+      "description": "配对真值、方法筛选、留出比较与局限"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "design",
+      "description": "构建项目与预定规则"
+    },
+    {
+      "id": "screen",
+      "description": "筛选方法"
+    },
+    {
+      "id": "confirm",
+      "description": "验证独立留出和汇总"
+    }
+  ],
+  "startedAt": "2026-12-16T08:42:50.809Z",
+  "states": {
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:42:50.997Z",
+      "result": "八个项目32次行为见证，48份筛选预览，固定方法和选择规则。",
+      "finishedAt": "2026-12-16T08:44:52.640Z"
+    },
+    "screen": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:44:53.092Z",
+      "result": "48份筛选，按预定排序 H、G 入选，与 A、D 一起验证。",
+      "finishedAt": "2026-12-16T08:48:42.575Z"
+    },
+    "confirm": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:48:43.033Z",
+      "result": "64次留出、32次回放及38次复核，已比对报告、原始触发与成本。",
+      "finishedAt": "2026-12-16T09:01:02.289Z"
+    }
+  },
+  "results": {
+    "study": "144份对照，预读组留出Token降低41.2%，H 16/16但回放5/8。简短复核排除5/8误报条目。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/bench.mjs",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f1",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/cases.mjs",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/rubric.md",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f3",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/report.md",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f4",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/score.py",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f5",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/screen.csv",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f6",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/confirm.csv",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f7",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.csv",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f8",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/supplement.md",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f9",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.mjs",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f10",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verify.mjs",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f11",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/compare.mjs",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f12",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.py",
+      "targetIds": [
+        "study"
+      ]
+    },
+    {
+      "id": "f13",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.csv",
+      "targetIds": [
+        "study"
+      ]
+    }
+  ],
+  "summary": "预读降耗跨阶段一致。复核为事后探索，不代表独立泛化。",
+  "review": {
+    "grade": "R2",
+    "reason": "多阶段真实模型实验与人工评分需要独立核对",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/bench.mjs",
+        "sha256": "bc203e6b9e07259c7ff8509a9085d86091c5514316ae5a1971e24ce7b6a40fa1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/cases.mjs",
+        "sha256": "21ead0b835be5e2d268ea40ce90d69a5e96f6ed62985122160d795a76d0cc0d6",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/compare.mjs",
+        "sha256": "16c553e676611c4ea84d5010b60527215f850240c41881d52515590251cb2cfe",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/confirm.csv",
+        "sha256": "c492fbcd577865e938c5aa420c4b60a9d49312d3d0d329efb4071eea07b85563",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.csv",
+        "sha256": "f45839fa0d353e32f39f04993402a235a32f1bf17caa6a5647f11adef5302c1e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/replay.mjs",
+        "sha256": "75ac8730f5536c91a5132788940e11b3ec506288c7512d3e8f412acb3dbbfc9a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/report.md",
+        "sha256": "3c3f580916772d7f4bc5e56d8b94268a47b64b666529244871a6923b7fdb44af",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/rubric.md",
+        "sha256": "e020ee028e45479ef0c53ed1b71a346d793a6040bd4a89fdb6b7679bfc17b2be",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/score.py",
+        "sha256": "61910ac8b39bd7698b3ee70ae19ab69439c65e64aa2a102fda4055ca50b16d98",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/screen.csv",
+        "sha256": "d1d3fb7f71b833462148b504dcf3c388cabb5517bf7426d88b91d2bfa3ff7f7c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/supplement.md",
+        "sha256": "5915d7b4bec4ee1ca84a2708bb0ef716cc4de44f24fa5f43d6982fa5d42e97bc",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.csv",
+        "sha256": "8c0dac0704a369756974125288056460fca3fc9426f0e6dcd53ac2e6e710b9db",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verification.py",
+        "sha256": "5a25fb4fe6d0695604e32459c824bcae758ce950dd492238d21ef303946e0971",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/verify.mjs",
+        "sha256": "df03b281c1476bf318cd14a485a8547ce12a98f0847f37623466dfdf4a4c1b2d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d",
+    "snapshot": "snapshot:reviewer-strategy-study:ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/luna-output-ablation/evidence/cases.mjs",
+        "sha256": "a70989b366da13863ae8c70fa0d3065aea9e2c909cd26cb0390a90a741207dab"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/async-holdout/evidence/fixture.mjs",
+        "sha256": "b72ee9e2dccbb5c24b8f84f25f2f4f5d3635578bd62ca52bcf59b19ef918b6d7"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "45ed702c6b5dcdaa0bdfe64f21d0855cc10eafa05646907cdf38bf4a9abe3b2c"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/71-2D.json",
+        "sha256": "484104b39d20f10b98fe7db23b5744707f80d28eb901ced064842055a63fa04b"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/compare-40-2D.json",
+        "sha256": "ef2dc6d912cef55fa1aa6bc9f1af669a9e2c85703f078a0afe5de2ec12722b14"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/50-1D.json",
+        "sha256": "2d72d27b4a0438628238de5e8d2c076aca508d251fb6c6a08970ecd022b6f2cd"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/61-1G.json",
+        "sha256": "6e8d462513a8ed89bfb4ce746ef2de329ab8fae62248ac9411af60bdc6afe9b7"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T09:02:39.917Z",
+      "kind": "review",
+      "text": "独立复核未发现阻塞项，保留人工标签和小样本局限。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "67dd17e5-ae0d-475c-80fb-3644aeb76483",
+      "snapshot": "snapshot:reviewer-strategy-study:ff5f692eac898b7093ac12f2702eb8456177545e0538c314bcd1758e2d81145d",
+      "outcome": "no blocking findings",
+      "archiveHash": "0437ef8be16836a5c1e04f5a09eb747483e4d25556091c23a5c8b241bd0f7b0a"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "再次执行八个项目32项见证，核对182份原始记录及489次调用和2576726 Token。未跑项目测试套件。",
+    "at": "2026-12-16T09:02:40.749Z"
+  },
+  "completedAt": "2026-12-16T09:02:41.556Z"
+}

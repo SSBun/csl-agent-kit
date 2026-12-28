@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-f7a08a63-rca",
+  "title": "定位 f7a08a63 审查报错",
+  "version": 6,
+  "updatedAt": "2026-12-27T14:17:59.781Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T14:17:31.086Z",
+  "scope": "只读解释该次运行状态",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核对原始事件和状态映射"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-27T14:17:31.167Z",
+  "results": {
+    "t1": "原会话 wait 返回 incomplete、空 findings、failed、collected。9a18a931 的 subagent-roles、registry、runtime 对应校验、错误及投递映射。未复测部署。"
+  },
+  "childVersions": {},
+  "summary": "审查证据不足触发失败，结果已收取。仅解释日志，未改代码或验证服务器。",
+  "required": false,
+  "review": {
+    "reason": "单次状态解释，日志直接证实原因，范围仅为审查结果和投递，无行为变更、部署建议或既有复审义务，影响低且可更正。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "0fd40cfd3c0862b7a11615c1f48026124d360a9a6a554b1dd953b8cbb46c9a31",
+    "snapshot": "snapshot:reviewer-f7a08a63-rca:0fd40cfd3c0862b7a11615c1f48026124d360a9a6a554b1dd953b8cbb46c9a31"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T14:17:59.781Z",
+    "evidence": "Completion checks passed for snapshot:reviewer-f7a08a63-rca:0fd40cfd3c0862b7a11615c1f48026124d360a9a6a554b1dd953b8cbb46c9a31 (not_required)."
+  },
+  "completedAt": "2026-12-27T14:17:59.781Z"
+}

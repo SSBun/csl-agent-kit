@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-inner-progress",
   "title": "会话面板显示步骤内部进度",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "display",
-      "description": "接入步骤进度并显示"
+      "description": "接入步骤进度并显示",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对不同进度类型的渲染"
+      "description": "核对不同进度类型的渲染",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T12:51:58.099Z",
@@ -86,9 +92,8 @@
   ],
   "summary": "步骤进度右对齐，保留摘要。仅有总量时用破折号标记未上报。未运行测试套件或实机验证。",
   "review": {
-    "grade": "R1",
     "reason": "显示位置及缺值处理明确。仅影响面板摘要与渲染，复用只读查询，失败保留原行，可回退。多宽度渲染和 Node 类型检查核对数量、摘要及行映射。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-task-overlay.ts",
@@ -120,5 +125,13 @@
     "evidence": "最终 Node 类型检查与 diff --check 通过，渲染核对覆盖有无进度和异常降级。",
     "at": "2026-12-17T12:55:07.917Z"
   },
-  "completedAt": "2026-12-17T12:55:08.167Z"
+  "completedAt": "2026-12-17T12:55:08.167Z",
+  "notes": [
+    {
+      "at": "2026-12-17T12:55:07.917Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

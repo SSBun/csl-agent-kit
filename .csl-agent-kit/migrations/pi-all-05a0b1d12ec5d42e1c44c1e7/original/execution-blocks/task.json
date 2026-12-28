@@ -1,0 +1,180 @@
+{
+  "schema": "task/v2",
+  "id": "execution-blocks",
+  "title": "按方案 C 重构 Execution 详情",
+  "version": 16,
+  "updatedAt": "2026-12-16T02:48:48.961Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T02:39:21.848Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "blocks",
+      "description": "彩色侧边、紧凑时间和状态信息、结果与引用分组"
+    },
+    {
+      "id": "interaction",
+      "description": "预览、动画、滚动和无装饰复制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "view",
+      "description": "构建执行区块与时间和引用投影"
+    },
+    {
+      "id": "panel",
+      "description": "接入浏览器和复杂预览"
+    },
+    {
+      "id": "verify",
+      "description": "验证真实记录、模拟交互及类型"
+    }
+  ],
+  "startedAt": "2026-12-16T02:39:30.745Z",
+  "states": {
+    "view": {
+      "status": "completed",
+      "startedAt": "2026-12-16T02:40:25.238Z",
+      "result": "按节点分组，保留原始时间，匹配同版执行引用和子任务进度。",
+      "finishedAt": "2026-12-16T02:41:54.952Z"
+    },
+    "panel": {
+      "status": "completed",
+      "startedAt": "2026-12-16T02:41:55.035Z",
+      "result": "浏览器缓存布局、可见动画及选区复制，预览补充分组示例。",
+      "finishedAt": "2026-12-16T02:42:34.767Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-16T02:42:34.845Z",
+      "result": "截图真实记录、模拟数据、时间、动画、滚动和内存复制检查通过。",
+      "finishedAt": "2026-12-16T02:43:51.750Z"
+    }
+  },
+  "results": {
+    "blocks": "graph-status-badges 两步骤分别显示 1m 29s 和 35s。预览显示 6 个节点、进度、原因、等待及引用。",
+    "interaction": "原生组件模拟 32/48/92/170 列滚动、运行帧和 3 秒刷新保持 Execution，内存复制保留 ISO 毫秒且无边框、ANSI。严格类型通过，未跑单测。"
+  },
+  "childVersions": {},
+  "summary": "Execution 采用状态色左边框和紧凑区块，保留完整时间、Markdown 与执行引用。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨详情投影、实时刷新、复制及显示逻辑。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/complex-preview.ts",
+        "sha256": "7eb19e08b3e3c9ad4a63847a089f06b7146f980bd5557ea82a93a0ae7526b0cd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "db9066d1b0e6ad12be764b686b60fffe791014c6836a20901bc3cd05eed19914",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "11a61e18ddfe847cb3b79c4b8f7c6a69e88b87c17c39df282f05b6618ebd2dba",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "9e6288ba75196dda796a49525a191bf951dedb05789e8c25484b40286ac9602f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-execution.ts",
+        "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4af6ce636c2fa32176af44fff7e3b95aff2c1036e0de189e57c1d56dcde96184",
+    "snapshot": "snapshot:execution-blocks:4af6ce636c2fa32176af44fff7e3b95aff2c1036e0de189e57c1d56dcde96184",
+    "extra": [
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "169bb2f484e126f1627327321b42ebfb2c5a0bd9d68374dbdd96a26d59afa958"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "1661e01e9b628a86ee37990f54020e8b0476360230609980b7c1a6367be68229"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "681f7e4622c01a2252b04392a128888af24204ee69b54a992227ef8dacd36b38"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/execution-blocks/artifacts/verification.json",
+        "sha256": "9e9b2737083ece84e6df8a2c4dcad0a4523d8202888dcd48a34cb8e63ccfa79f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/execution-blocks/artifacts/walk.mjs",
+        "sha256": "d18c7ef51691621f16c44cdbfb9a6798cd367d7d8221ab1125d707d304c76e6f"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/execution-blocks/artifacts/colors.txt",
+        "sha256": "dab2ece3ce26121691587473680b846c7d915aed0a58cf4b5ef55535eaef7778"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/execution-blocks/artifacts/output.txt",
+        "sha256": "f0dc116e4565821a81becea1ef689ca70bdfd75396a302d92dde79e3db32198d"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "edd9f84e25cfbc8945dfea7d2b28d2bcc101a84e2e7139ffb99d09307cec3a65"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "2fddfe08058fb18c4f7b4847e71b6671504e0e7abd95979573f92d3dbf0902df"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T02:48:42.160Z",
+      "kind": "review",
+      "text": "已核对五文件及十三项附加证据，独立复核无阻断。实机与系统剪贴板未测。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "591db4ab-61b4-4622-9d7d-21fbe7d429d6",
+      "snapshot": "snapshot:execution-blocks:4af6ce636c2fa32176af44fff7e3b95aff2c1036e0de189e57c1d56dcde96184",
+      "outcome": "no blocking findings",
+      "archiveHash": "9caaed93edc81811ed12ce813830508098c6a7c1160af107a80f03e728e5eaa0"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核后严格类型与真实记录和模拟预览组件复查通过。未执行单元测试、实机及系统剪贴板验证。",
+    "at": "2026-12-16T02:48:48.744Z"
+  },
+  "completedAt": "2026-12-16T02:48:48.961Z"
+}

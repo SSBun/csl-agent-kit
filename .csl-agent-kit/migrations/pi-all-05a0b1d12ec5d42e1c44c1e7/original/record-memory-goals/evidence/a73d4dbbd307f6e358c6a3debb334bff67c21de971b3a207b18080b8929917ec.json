@@ -1,0 +1,31 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "record-memory-goals",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system.md",
+      "sha256": "7093e94fb56f3aef4016cb0f5bdd9dea3752b9f314a1779f6ccda08408cad287",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9dbdd4d0288af048dd1675637148c88382b2962e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9dbdd4d0288af048dd1675637148c88382b2962e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-goals.md",
+      "sha256": "7fa7fc9b8a7ee892e1ada33e3671341fda60faf7860c72574090ebf3ffe091e5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

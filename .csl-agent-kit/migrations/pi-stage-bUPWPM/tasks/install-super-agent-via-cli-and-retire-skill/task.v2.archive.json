@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "install-super-agent-via-cli-and-retire-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Install Super Agent via CLI & Retire Skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add `references/agents.md` (move content from skill)."
+    },
+    {
+      "id": "s2",
+      "description": "Extend CLI: `super-agent` target with non-destructive link logic."
+    },
+    {
+      "id": "s3",
+      "description": "Add `--no-super-agent`, `--force` flags; update help."
+    },
+    {
+      "id": "s4",
+      "description": "Update `package.json` `files` whitelist."
+    },
+    {
+      "id": "s5",
+      "description": "Remove `skills/super-agent/` directory + git-tracked backup file."
+    },
+    {
+      "id": "s6",
+      "description": "Clean references: 6 plugin manifests, README, `tasks/context.md`."
+    },
+    {
+      "id": "s7",
+      "description": "Verify: `node --check`, `npm run test:cli`, `install --dry-run --json`."
+    },
+    {
+      "id": "s8",
+      "description": "local quality gate rule audit (per AGENTS.md)."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/install-super-agent-via-cli-and-retire-skill.md",
+    "sha256": "d7e0727b5291c80892184ea61d6f9d3f83fc9ee695775a0e2dbac083b678bd6b",
+    "status": "completed",
+    "original": "Completed (2026-07-21)",
+    "steps": {
+      "s1": "pending",
+      "s2": "pending",
+      "s3": "pending",
+      "s4": "pending",
+      "s5": "pending",
+      "s6": "pending",
+      "s7": "pending",
+      "s8": "pending"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [ ] Add `references/agents.md` (move content from skill).\n- [ ] Extend CLI: `super-agent` target with non-destructive link logic.\n- [ ] Add `--no-super-agent`, `--force` flags; update help.\n- [ ] Update `package.json` `files` whitelist.\n- [ ] Remove `skills/super-agent/` directory + git-tracked backup file.\n- [ ] Clean references: 6 plugin manifests, README, `tasks/context.md`.\n- [ ] Verify: `node --check`, `npm run test:cli`, `install --dry-run --json`.\n- [ ] local quality gate rule audit (per AGENTS.md).",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,262 @@
+{
+  "schema": "task/v2",
+  "id": "guard-loop-close",
+  "title": "普通定时任务按主 Agent 关闭推进",
+  "version": 34,
+  "updatedAt": "2026-12-27T11:00:50.307Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T10:46:47.851Z",
+  "scope": "Guard loop 调度、提示和技能，保留 goal",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "完成或错误关闭均计轮，不要求交付校验"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "调整调度与契约"
+    },
+    {
+      "id": "verify",
+      "description": "核对关闭路径和技能"
+    }
+  ],
+  "startedAt": "2026-12-27T10:46:53.662Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:58:23.635Z",
+      "result": "确认并行修改保留调度与契约、TR-1 修复",
+      "finishedAt": "2026-12-27T10:58:23.752Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:58:23.865Z",
+      "result": "最新代码类型、语法检查通过，技能零警告",
+      "finishedAt": "2026-12-27T10:58:23.979Z"
+    }
+  },
+  "results": {
+    "t1": "普通 loop 无需 criteria 或 tool，工具错误不打断关闭，settleLoop 按 completed/cancelled 计 finished，goal 仍独立评估。TR-1 已接收轮次可收尾，tick 限制新投递。新版 tsc 和技能门禁通过，未运行测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T10:54:53.584Z",
+      "kind": "reset",
+      "text": "审查未完成，修复 TR-1 并重新核对快照",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T10:58:06.129Z",
+      "kind": "reset",
+      "text": "并行改动更新两个文件，刷新快照",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:00:37.829Z",
+      "kind": "review",
+      "text": "复核 TR-1：eligible 对已接收普通轮次放行，tick 在运行中优先等待，结算后拒绝过期新轮。独立审查无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-loop.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-controller.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-runtime-preview.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "change": "modified"
+    },
+    {
+      "id": "f7",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/guard-controller.test.mjs",
+      "change": "modified"
+    },
+    {
+      "id": "f8",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "change": "modified"
+    },
+    {
+      "id": "f9",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified"
+    }
+  ],
+  "summary": "普通循环按关闭计轮，旧工具计划保留限制。未启动计划或运行单元测试。",
+  "review": {
+    "reason": "调度、工具事件和恢复状态交互",
+    "status": "passed",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "61feffc9a1f27cba0e406e12694e9902b89306aadb03c6e60b362aacd472745e",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "pi/GUARDS.md",
+        "sha256": "b410d2d9b9e220d2ae51b6ce9af6a5b90ac25a1056771202bee6b8f02fee64f7",
+        "git": "64d1e2fe556c586e447a6a54dd730b7617e716f30c109c95c2b5af66c3975f10"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "86d748c8192a1cc5ab8b66f46a2e757fa9d44cf2893d24957f49d5fff21576bc",
+        "git": "570b402b716bed2a4152fa6856864ef66db052c109bb72a0637fed339b2e09f8"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "e470ba92adf0939212d58a2d6133edffb550072b94a825a073aad663e0edec99",
+        "git": "e999b149286a233738cdcb6b268e5a71b93dec44d25ae2eebe8b9971cf5eb927"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "44fcb8d4ec2f29ae8e210619836ea9d63c3a97ad1971c21ce321cc9cac17e674",
+        "git": "5fac48c1b3dcdee977fcf4bb363630258cdfba47c39377da021f7ec5c62fad2a"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "b5a1c54e027f7d7d4388596c1dfd882e8913c82eeeac9fcc7841773dd552dd6b",
+        "git": "927b05279ea433a68d5526c814bd07a213ea227c6e757650bb6b7c3b28124f1e"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "dbda91867af11601c1125a9140c5f5a697adcfb6e75b06b3a53b74f5dc2f7bb1",
+        "git": "f680cb216f18f8ec642526560195a6ed563f6e341c45a6342329783f263c84b1"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "8be9d7d79fcad8dd4b82e059ba632bce6472838bf9c7079120aef91dcf3a2826",
+        "git": "f1569a9ccf466b8b6e29047cdd776f2afcaf816fbaa244dec2cd5981607c1017"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "5ca60b188d9806114d3ed3ceb8897eb8415fb2a3ddccec6bd4ba330cc3338b9a",
+        "git": "f16717e5672b9865721a7791df76be1737ddd71e695d7883aba7f746ed82b2f6"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "afcef31bd2aa3e983fab23337408961d1bd2a742ead9277059603cb2130e312b",
+        "git": "0c019bd5a9502998f350b95cf68bb94cbc55ae16262d1226bd1bf84e6b7ed6ec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f",
+    "snapshot": "snapshot:guard-loop-close:41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "pi/lib/guard-goal.ts",
+        "sha256": "70f923a425d96b60d1f16835c9d6315ccf396e29e23d9a39e6eb25ea00a2c814"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "efa2f0b0076d68f7f8986ecf6fe8c81c3fcd7921b184dd8e82f4c9a0d320feb9"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5392c4e3d7cfc688002b7205de6b49610314f659505c07d804cf8c2fda24a612"
+      },
+      {
+        "file": "pi/lib/guard-evaluator.ts",
+        "sha256": "7b1640a31a61f1769b3819e84aeed637d82ddabd477fefa56cf3d9591d06499f"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "82b7aeed-d83c-4c86-8b3e-ac8c47fdf9dd",
+      "snapshot": "snapshot:guard-loop-close:41339a5bd0a0d4a77f59cf0560c65014672d656c3407f57fd9aa17ee1dd8739f",
+      "outcome": "no blocking findings",
+      "archiveHash": "15f406123e907ef15d2c9df213ffce04a1ab1424c0d6b51ff60793050d3f0b12"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终确认普通 loop 仅按关闭计轮、单一 goal 保持强制评估，TR-1 已解决。tsc、技能门禁、语法、diff 检查通过。未运行单测及实际调度。",
+    "at": "2026-12-27T11:00:49.881Z"
+  },
+  "completedAt": "2026-12-27T11:00:50.307Z"
+}

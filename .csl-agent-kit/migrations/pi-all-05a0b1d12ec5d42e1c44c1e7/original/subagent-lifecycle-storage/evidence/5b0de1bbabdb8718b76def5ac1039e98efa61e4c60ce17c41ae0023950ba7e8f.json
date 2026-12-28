@@ -1,0 +1,38 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-lifecycle-storage",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/tasks/subagent-archive-restore.md",
+      "sha256": "511f5a973df333f3273d5e5f495df0b68d26279685682cc51b344a108e15d4e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/tasks/subagent-storage-cleanup.md",
+      "sha256": "6c859b9031ba39be7582231ee46ce84cf4d34d3bae2ef610edeea777f7b6eb60",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "df523be57ded28da19c612b9c4d4fdd54baee11c91230f25c7bea29a97214ff1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+      "sha256": "4b1e1ccf8b28532f3750373041bbf51a73f1260e8383d6efa1333d99a44b9c5b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

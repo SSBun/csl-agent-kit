@@ -1,0 +1,273 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-multi-query",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "99a3f74a1f82d8d3bf91277edf79a3d8b85255dcc46cedea6beac52516d02ffe",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "4b8cf046ee70f8d8d452031e47e3c0caaa60e7f0717606e4402a59e260ecc4ee",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/README.md",
+      "sha256": "3b06fcce60adb7598df569674bb7b5cca0bb0ba4c977083d7daa503334cea238",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/local.js",
+      "sha256": "a22b9d7ff74764e23936516ae084fa9a2c4c5e7fc19ecde1b601bbee530925ed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/qwen_local.py",
+      "sha256": "c2b7a0f4369550f34b6f55a2bd3db76cd0c98aeca13002a5c145e10da8748779",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/retrieval.js",
+      "sha256": "33f904720b5e383850202cb644cbc3ccc701e9d8a539cc3ff28a952c2f13d406",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "733df26ae87a5a81c7b16880e131b56794ebbb7b6d05b4a250674f41a3e76f30",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-audit-results.json",
+      "sha256": "ebc770439366962f32d28ad7e6f4e3adc678752d95531f51f8d0852927fa3afc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-audit.js",
+      "sha256": "91690d04e8b352d9a82707891a42508553db839c81422f551186c62f45d99238",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-before.json",
+      "sha256": "0348e873ab4d29e453dc54105d908d8677abf839b201e8707046ab1e6a5279f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-boundaries.js",
+      "sha256": "89573ef1cf32b92cb3c8f52e2ddb1214d3374dafd98b670b48f089c1c5c0e210",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-cases.js",
+      "sha256": "d4f54c7058e46a9c2b3863756a1852fd0c894216d1267ef4a4175354eab3b81b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-design.json",
+      "sha256": "0121e803838d8f9b2ef2e2757f6201ec697bf355df2dacf2a19f4e93bd22af77",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-dev.js",
+      "sha256": "24b449a021acc80abd4ea0d4149bd07b9b134af946a403636ef1811d17cdda4c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-development.json",
+      "sha256": "438ff1a5d1305bc04a7894fe1dcbb6b300e0a5984eb31e83d2432d318199273d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-latency-results.json",
+      "sha256": "f6c50138b1349eecf0a8de83bd60cb2bd31ff9fac7e05a053aa700390a51a0a6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-latency.js",
+      "sha256": "4e141c49a4ee4139c53e65a6a2619f35affd609f22c9d144239f877791ced1d1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-pairs.js",
+      "sha256": "1598877608bfa1573ff9a83b20368416ec562f0ae627ac3462ec58e71241f9ff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-regression-results.json",
+      "sha256": "c9805585315d8c3d092d14227f14686dd496ae0dc5818d3249e996e671637c2e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-regression.js",
+      "sha256": "46999c99c4e8144842b7f0a7c094a3ddf6d49666b32303fb8dac448ff59631be",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-release.json",
+      "sha256": "41aabe67913d244209ebf58f29f5520b9f870d9b26d48c66fad562e444a23277",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-results.json",
+      "sha256": "d789a898326970891e4b902db1a8539f856e699f664fc6e151b31c5a13bf502d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi-store.js",
+      "sha256": "bed2c331614082c30ab5687de240856d3c9370f83288151549340d9eb782c2a1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/multi.js",
+      "sha256": "ec819d52979a04e224ffcf3cbdd9d11e29487014a10b2d460e973d87ac9694c2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round11-source.patch",
+      "sha256": "47c8d626d904941136d3020525b760c13c6909b0860f3e03a5df7208b931b9b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/selection-frozen.js",
+      "sha256": "9ce27dca62f7e0312fad1ae134820554ed5277932f114fef4d6a9825066dd449",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "4e830d2d10dd75a53b68c0de2fcc067611ec0f8b328658399b95b0eb0d4ff773",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "7d0e43c8a7d3f31eff8c14166db2dfd313d58834b957cad91005a85412c6b655",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/task-core-lib/shared/protocols/task-memory.md",
+      "sha256": "82ea00355f0cf1337daddc8f3eea5eec25bb4a9192cb0d35072b55aa6ef8cc32",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "improve-parent-channel",
   "title": "完善子代理通信与跨运行观察",
   "version": 21,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "channel",
-      "description": "更新通信工具和角色"
+      "description": "更新通信工具和角色",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "delivery",
-      "description": "接入等待、回执和观察，静态验证"
+      "description": "接入等待、回执和观察，静态验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T14:50:49.879Z",
@@ -69,6 +75,12 @@
       "kind": "review",
       "text": "复核等待取消清理和收据失败通知，状态变更后均会重新检查等待。独立审查无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T15:05:30.048Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v20: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -92,9 +104,8 @@
     }
   ],
   "review": {
-    "grade": "R2",
     "reason": "TR-2 回执变化后重新检查等待",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/agents/analysis.md",

@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "memory-formation-evaluation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "评估并优化真实模型的记忆形成质量",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "使用隔离合成样本建立真实模型形成质量基线，依据失败案例优化并同样本复评，追加第 4 轮专题报告，保留授权和数据隔离边界。"
+    }
+  ],
+  "topic": {
+    "id": "layered-memory-system",
+    "specHash": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-formation-evaluation.md",
+    "sha256": "955b2b3e0872a8848ed43c4360130eb8e42d98bee40d88f4d9ed03509b7d3cd8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 00:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 以十类合成对话、每类十个变体建立基线。只允许临时项目和临时主库，真实 SDK 从宿主加载模型。\n2. 核查失败、证据与副作用。冻结样本和评分口径，按具体原因优化，再复评。\n3. 对照检索、授权与纠正流程，更新专题实施报告，披露局限。",
+    "result": "- T1: 同样本英文真实提案召回 35% 到 100%，中文 60% 到 100%，未观察用户未批写入和敏感写入，检索标签不变。详见第 4 轮报告和日志 002–003。\n- Review gate: Skipped — [no-subagent] 当前 Pi 没有独立子代理或 csl_review_spawn，MCP 搜索也无调度工具。只有自动 R2，没有显式审查或未解决发现。",
+    "verification": "- Passed: 两组离线复算、最终源码摘要、双 SDK 隔离、形成适配器对照、检索回归和 70 个链接通过。自评保持。未做真实项目或全仓测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

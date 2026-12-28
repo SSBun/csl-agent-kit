@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "use-english-guard-prompts",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 Guard 的内置模型提示词改为英文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Guard 在配置、聊天、自动唤醒与新一轮监督时，接收到的内置系统提示、工具指令和回合标记采用英文，用户输入和用户配置保留原文。"
+    },
+    {
+      "id": "t2",
+      "description": "沿用现有中文界面、回复语言和命令兼容性。除无进展上限可配置外，沿用现有监督行为。"
+    },
+    {
+      "id": "t3",
+      "description": "用户可以在 Guard 的可写聊天中用自然语言查询及调整该实例的连续无进展上限，包括设为正整数或取消这一项自动停止阈值。Guard 保存并回报实际生效值，未设置的实例默认保持两次。"
+    },
+    {
+      "id": "t4",
+      "description": "修改上限不会自动启动、恢复监督或派发指令。继续按已结束的干预去重计数。完成、阻塞、目标等待或停止以及未知投递仍按现有规则处理。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/use-english-guard-prompts.md",
+    "sha256": "e3d1a1bf0a67c0c4c0c488a4d04e537594eb4cac89117f09d1219f6db5117ba2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 12:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/use-english-guard-prompts/reviews/round-01.md",
+        "hash": "8531aeed293671d0fd56ee04338f90078799e21e711bde5a8f4de1f09b9c04b0",
+        "snapshot": "artifacts/use-english-guard-prompts/evidence/156e82d74e2786f0ac032246b1485ab0a708a73f65b24be8d2b57d644aedd579.json",
+        "digest": "156e82d74e2786f0ac032246b1485ab0a708a73f65b24be8d2b57d644aedd579",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: 隔离 Pi SDK 实际模型请求中的配置、人工聊天、自动唤醒、完成和新轮次的内置提示及工具说明均为英文。工具负载输出证实用户输入和已保存配置保留中文原文，新旧输入标记均适用于历史。\n- T2: 实际 `/status` 和配置事件仍显示中文，回复语言提示仍为中文，原会话开启新监督和手动派发回归通过。\n- T3: 旧实例缺省为 2。当前用户直接输入将上限设为 3 与 null，配置事件、`/status`、inspect 和磁盘值一致。重启后保留值，非法数值及只读、旧输入和断开的原查看端均拒绝。\n- T4: 旧配置两次停止、指定三次停止、关闭上限后四次仍开，重复及手动投递不计数，有进展归零。变更保留计数与启停。关闭时完成和 blocked 仍停，等待不跑模型，未知投递阻止恢复，目标停止保护经隔离 Pi 回归。\n- Review gate: Passed — 独立第 01 轮无已确认问题。父会话复核实际差异与快照字节。合成运行覆盖工具和状态，未实测生产模型语义。",
+    "verification": "- Passed: Pi SDK 1.8.0 合成模型实际负载和 IPC 验证 T1–T4。新轮次与手动派发回归、严格 TypeScript、Node 语法、skill-quality 及 Git 空白检查通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

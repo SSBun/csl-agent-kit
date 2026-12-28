@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-task-workflow-optimization",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析 Task 工作流的优化空间",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明当前 Task 工作流如何运作，并基于现有规则与实际记录识别值得优化的环节。"
+    },
+    {
+      "id": "t2",
+      "description": "给出有依据的优化建议及优先级，只做分析，不修改工作流实现。"
+    }
+  ],
+  "scope": "分析当前 Task 协议、执行与复核生命周期、宿主集成和实际任务记录；仅更新本次任务记录，不修改工作流实现或其他历史记录。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-task-workflow-optimization.md",
+    "sha256": "2e095b024239c4987d444f3981b16b61322b3f119332fa2fe2360e215db14ff1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-22 19:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 梳理协议、生命周期及各类门槛，识别重复职责和交互成本。\n2. 抽查近期与代表性任务记录，核对状态、证据和实际使用摩擦。\n3. 核对共享 core 与宿主集成的保障边界，综合形成有依据的优化优先级与取舍。",
+    "result": "- T1: 已核对 Task/Plan/Queue 对齐与审查协议、core 和 Pi 导航实现；397 份既有记录与索引一一对应，217 份有 Kind 记录通过现有解析；抽查收尾、阻塞和提交记录，流程与事实见 Decisions。\n- T2: 基于源码与具体任务样本形成分级建议：R0/R1 收尾与证据复用、机械证据校验、恢复线索、验证能力预检、Contract 去重；保留确认与 R2 保障，区分确定观察、设计取舍及未测量收益；无工作流实现变更。\n- Review gate: Skipped — R0 无交付物文件变更，无显式独立审查义务；并行只读分析已由主 Agent 核对，不作为独立验收证明。",
+    "verification": "- Passed: 最终 task check、workspace validate、Context validate 与 git diff --check 通过；Lessons validate 仅历史兼容警告；复核既有397条映射、217份解析统计及引用样本；工作流源码未改。未运行测试、模型回放或宿主交互，节省幅度未测量。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

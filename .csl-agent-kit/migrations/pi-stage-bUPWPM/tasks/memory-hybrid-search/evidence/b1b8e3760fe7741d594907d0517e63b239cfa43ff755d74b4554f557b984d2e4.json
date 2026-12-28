@@ -1,0 +1,220 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-hybrid-search",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "e7ffb1744f8e6639f6feb4eab0a5c5261431dab5aea97a4b524580bdbec47ffe",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/cli.js",
+      "sha256": "5ea7c3daa7fba2172bcc01de51b9e97959543819a65ece0887deb1acd6ac22b0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "40748fec9bf7876dea3a32395e8d210a0ff4ff86",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/core.js",
+      "sha256": "7ce12ca537a9fa47e09ae28f4e6a38595b91efc33a43203f688e71981c6aa821",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6eb7311d24dc0d79a204bcf9554fb28ebaf5dba",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "bin/memory/providers/README.md",
+      "sha256": "f561faca3ff18b7878bbaf48aa53de55fc8e8857ae5f0b1d327fcd44417f601a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/local.js",
+      "sha256": "db3da8034b436f5c1f6d4664c2c264335e17664d9d6cc67756529f8b5e9246e2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/qwen_local.py",
+      "sha256": "18ec322ebdcfadd4fb24d27c188d7b3a75b3e83b6a5bdb596892ea764b2c4c16",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/retrieval.js",
+      "sha256": "0206cbd531d9baad4d8899b6d3ddb9c2d95f0c1a8f009d189f719322ada244fb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "1e5435e276ed7d8749fff25b1e490ca4c0d6f5fbe608643eaf471692dc845fae",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-boundaries.js",
+      "sha256": "b22cb127bb737726f1d8636e5727612570078527cbcd8ded0bd9e6c31ad71e44",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-design.json",
+      "sha256": "97e9b9f4824a0ef99e76bf6f37f5730062ea680a219e7d014ae19fa616f6ffdd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-development.json",
+      "sha256": "af0e88fc3063774157a4d4f9b8dbd18b30a0b48f198dffa60bc3d5fe580d0ea1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-final.json",
+      "sha256": "b209600b08785f18f1bfe420faeb774cb97aff0fcb192000534cd075964084b0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-initial.json",
+      "sha256": "3a647c1741b1f8ab38e66e9719d8f00a8f41d2caf6f64c2a9c5dd6676868fc76",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-scale.js",
+      "sha256": "8b5bd9dcd9a876595e2dc5917cdc5344e38d8660eae1cadac9a343c5f66a0997",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-scale.json",
+      "sha256": "9fe2fbe91847fde395575def58c664c986c927930f8d497341c891bbab7b6dd3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid-unseen.js",
+      "sha256": "95932dd7e660d38252f19a6e10b16894d4538562181feed40bfc58d7cb76805e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/hybrid.js",
+      "sha256": "144b2703692f59c009e530b8206a2bb265d49f014d5f5ed8e9fa2704c92669e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/retrieval-cases.js",
+      "sha256": "30065678204f8b2e121a9839ac35f46f895ecc3af3d589b527c38b847e15f0fb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/round7-source.patch",
+      "sha256": "7a689b7353341544a378e20ae732e625bf7fdcfa595e2007a9dee2367ef79443",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/score-round5.js",
+      "sha256": "675e507a65f25f5d3c302eb09e23f0311a60af0e18f65a8149dae810fe080f3a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/score-round6.js",
+      "sha256": "8957b924beb1277b1593f20787c9f7c297a85cefb5b2126a86f28bfe0701a086",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/SKILL.md",
+      "sha256": "25719ecbcb228f76ca6753b9990c99d1f666bc48e242bc06b6e7500f184b4536",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-memory/references/cli.md",
+      "sha256": "45bc834ff9f6ea2a947ffd24d4f668c8c61d1d0eaccef2c47c49c15dec8e2b56",
+      "git": {
+        "head": null,
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

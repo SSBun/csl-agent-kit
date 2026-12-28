@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "workflow-overview",
   "title": "任务概览展示实际执行流程",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "view",
-      "description": "按记录渲染执行流程"
+      "description": "按记录渲染执行流程",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "preview",
-      "description": "核对不同阶段的显示"
+      "description": "核对不同阶段的显示",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:24:37.033Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "Overview 增加执行流程，保留 Plan。使用模拟状态预览，未运行测试套件。",
   "review": {
-    "grade": "R1",
     "reason": "仅修改一个只读详情视图，直接映射现有字段，影响局限于 Overview 文案与已有刷新机制，无存储和门禁变更，易回退。已通过四种状态的终端渲染预览和静态类型检查。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/task-detail.ts",
@@ -78,5 +83,13 @@
     "evidence": "最终文件 tsc --noEmit 通过，核对状态标签、独立审查及终验分别取值，Plan 保持原入口。",
     "at": "2026-12-16T06:27:39.061Z"
   },
-  "completedAt": "2026-12-16T06:27:39.204Z"
+  "completedAt": "2026-12-16T06:27:39.204Z",
+  "notes": [
+    {
+      "at": "2026-12-16T06:27:39.061Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

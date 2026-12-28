@@ -1,6 +1,6 @@
 ---
 name: agent-memory
-description: Retrieve or maintain local Pi memory with the shared CLI. Use for recall, preferences, verified project facts, reusable lessons, corrections and forgetting. Keep Rules, SOPs, Tasks and Topics authoritative. Never edit the database directly.
+description: Retrieve or maintain local Pi memory with the shared CLI. Use for recall, preferences, verified project facts, reusable lessons, corrections and forgetting. Keep Rules, SOPs, Tasks and Proposals authoritative. Never edit the database directly.
 ---
 
 # Agent Memory

@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "sop-routing-index",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP Routing Index",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Create a lightweight built-in SOP index under `skills/sop-manager/sops/`."
+    },
+    {
+      "id": "s2",
+      "description": "Add a plugin `SessionStart` hook that points procedural work to the index."
+    },
+    {
+      "id": "s3",
+      "description": "Update `sop-manager` lookup guidance to read the built-in index before individual built-in SOPs."
+    },
+    {
+      "id": "s4",
+      "description": "Verify index references and workspace status."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-routing-index.md",
+    "sha256": "49040ecaba04414764fa9590a79b7385e21d60b33d9eb8667b71d0e29adf1266",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Create a lightweight built-in SOP index under `skills/sop-manager/sops/`.\n- [x] Add a plugin `SessionStart` hook that points procedural work to the index.\n- [x] Update `sop-manager` lookup guidance to read the built-in index before individual built-in SOPs.\n- [x] Verify index references and workspace status.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

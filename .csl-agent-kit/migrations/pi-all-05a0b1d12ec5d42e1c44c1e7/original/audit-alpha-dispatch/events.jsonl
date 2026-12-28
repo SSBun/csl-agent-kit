@@ -1,0 +1,11 @@
+{"id":"audit-alpha-dispatch","version":1,"seq":1,"type":"task.created","at":"2026-12-28T05:20:17.300Z","change":{"status":"pending","planRevision":1}}
+{"id":"audit-alpha-dispatch","version":2,"seq":2,"type":"task.start","at":"2026-12-28T05:20:17.380Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-alpha-dispatch","version":3,"seq":3,"type":"task.node","at":"2026-12-28T05:20:26.551Z","change":{"status":"in_progress","planRevision":1,"nodeId":"map","nodeStatus":"in_progress"}}
+{"id":"audit-alpha-dispatch","version":4,"seq":4,"type":"task.node","at":"2026-12-28T05:21:18.428Z","change":{"status":"in_progress","planRevision":1,"nodeId":"map","nodeStatus":"completed"}}
+{"id":"audit-alpha-dispatch","version":5,"seq":5,"type":"task.node","at":"2026-12-28T05:21:18.546Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"in_progress"}}
+{"id":"audit-alpha-dispatch","version":6,"seq":6,"type":"task.node","at":"2026-12-28T05:23:42.089Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"completed"}}
+{"id":"audit-alpha-dispatch","version":7,"seq":7,"type":"task.describe","at":"2026-12-28T05:23:42.294Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-alpha-dispatch","version":8,"seq":8,"type":"task.result","at":"2026-12-28T05:23:42.464Z","change":{"status":"in_progress","planRevision":1,"targetId":"audit"}}
+{"id":"audit-alpha-dispatch","version":9,"seq":9,"type":"task.note","at":"2026-12-28T05:23:42.644Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-alpha-dispatch","version":10,"seq":10,"type":"task.assess","at":"2026-12-28T05:23:42.841Z","change":{"status":"in_review","planRevision":1}}
+{"id":"audit-alpha-dispatch","version":11,"seq":11,"type":"task.complete","at":"2026-12-28T05:24:02.403Z","change":{"status":"completed","planRevision":1}}

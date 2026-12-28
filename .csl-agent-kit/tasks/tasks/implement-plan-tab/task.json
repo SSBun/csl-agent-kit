@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "implement-plan-tab",
   "title": "实施交互式计划页改版",
   "version": 26,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "view",
-      "description": "统一步骤模型、进度和布局"
+      "description": "统一步骤模型、进度和布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "keys",
-      "description": "集成导航、刷新与复制"
+      "description": "集成导航、刷新与复制",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "检查交互、宽度和边界情况"
+      "description": "检查交互、宽度和边界情况",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T09:05:07.304Z",
@@ -144,6 +153,12 @@
       "kind": "review",
       "text": "复核 TR-1 和 TR-2，任务状态进入页头，长提示经正文换行、! 定位，模拟 45 列的 7/10/25 行验证与审查结论一致。无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:20:37.481Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v25: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -168,9 +183,8 @@
   ],
   "summary": "Plan 统一展示任务状态、可滚动阻塞提示、进度与节点执行详情。模拟终端检查通过，未运行测试套件。",
   "review": {
-    "grade": "R2",
     "reason": "复核节点交互、复制及 TR-1、TR-2。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",

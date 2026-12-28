@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "interim-progress",
   "title": "实现长任务阶段性进度与成果",
   "version": 22,
@@ -31,15 +31,24 @@
   "steps": [
     {
       "id": "storage",
-      "description": "实现检查点契约、原子存储、CLI 和恢复"
+      "description": "实现检查点契约、原子存储、CLI 和恢复",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "presentation",
-      "description": "接入 Pi 面板和 Agent 指引"
+      "description": "接入 Pi 面板和 Agent 指引",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "validation",
-      "description": "核对合成工作区端到端流程与回归边界"
+      "description": "核对合成工作区端到端流程与回归边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T04:33:57.785Z",
@@ -85,6 +94,12 @@
       "kind": "review",
       "text": "TR-1 已用正式 Pi 浏览器模拟核对，分页旧检查点全文、恢复与卷动可使用，复审无阻塞发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T04:49:26.123Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v21: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -103,9 +118,8 @@
   ],
   "summary": "P6 已挂设计稿并归属实施任务。基础版包含检查点、恢复、Pi 和 Agent 指引。未运行单元测试和真实客户端。",
   "review": {
-    "grade": "R2",
     "reason": "TR-1 修复后核对新的快照，审查持久化及历史显示。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/checkpoint.js",

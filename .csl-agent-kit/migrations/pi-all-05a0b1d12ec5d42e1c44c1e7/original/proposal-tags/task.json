@@ -1,0 +1,172 @@
+{
+  "schema": "task/v2",
+  "id": "proposal-tags",
+  "title": "用结构化 Proposal 与组合标签替代 Topic",
+  "version": 15,
+  "updatedAt": "2026-12-16T05:48:28.892Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T05:37:53.223Z",
+  "scope": "CLI、Pi、操作协议与历史兼容",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提案可维护、按标签查找、关联任务并保留进度与历史"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "core",
+      "description": "提案持久化与任务关联"
+    },
+    {
+      "id": "ui",
+      "description": "Pi 与操作协议"
+    },
+    {
+      "id": "check",
+      "description": "隔离验证"
+    }
+  ],
+  "startedAt": "2026-12-16T05:37:53.296Z",
+  "states": {
+    "core": {
+      "status": "completed",
+      "startedAt": "2026-12-16T05:37:53.397Z",
+      "result": "提案记录、版本、引用与组合过滤已接入 store，CLI 可列出提案。",
+      "finishedAt": "2026-12-16T05:41:11.406Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T05:41:11.507Z",
+      "result": "Pi 增加提案页及标签过滤，更新操作指引和路由样例。",
+      "finishedAt": "2026-12-16T05:42:54.257Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T05:42:54.359Z",
+      "result": "临时 CLI 与 Pi 数据页验证、语法及技能检查通过。",
+      "finishedAt": "2026-12-16T05:43:20.496Z"
+    }
+  },
+  "results": {
+    "t1": "本地 CLI 创建与修订 demo，ui,memory 命中，ui,other 为空。重复标签与过期写入被拒绝。任务进度 1/1 并成功记录结果，Pi pages 显示更新的计划与任务。技能 check 通过。"
+  },
+  "childVersions": {},
+  "summary": "提案替代新增主题，领域用组合标签，历史只读。未运行测试套件及交互 Pi。",
+  "review": {
+    "grade": "R2",
+    "reason": "持久化格式及 CLI、Pi 跨模块修改",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "62afc4850e1b71defee0c7f7081176eca53d744646cd5243a3266e8a01a48791",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "bec9c32347ec5d327d4f894a776dc2fa29fa26bd85580300111bba8cb17ee3bb",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "d965d217d8bf2b6a659bb874c3702466884dda349486c0065ccc2602a0384659",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "e4c5fdd61b6762f22de38820a68b2eb52ff17938e6fde4b0bd011f400699efc2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "7a57184288fca380934b0d143dcb58bddf3659f56d9bd315e62534b9b86ae95d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "df10cc049e5d5b7a226f902b8f140bebfeb16f46c907f100b39c971c2a38cf02",
+        "git": "9098ebe4ffdd1a4b26a5d69ded846486dcd8bfe58b0cec45de572262cfd748bc"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "714916d4bcf5a6993d96336214d6f5c28d45158f7d05cfa95552eabe27bf64d5",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "ab3927ef46a580d4cf77b4b54199cf74b0db9fe5dc2ee960c42d5a7ab47036c8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2",
+        "git": "92e6989bef5ea851a2766007bc1f1ca26645103a21413a36536a3e7ebd577bbc"
+      },
+      {
+        "file": "skills/meta/task/evals/semantic_config.json",
+        "sha256": "bf61a2d9c4081dc93f68828c1945e50bf10a8e75cdd4ad3c515747dd9d9e8457",
+        "git": "f49d3f69e23cb3243454097529ea8625bcc98824cf4c7e8bac8aa30ad2d938e5"
+      },
+      {
+        "file": "skills/meta/task/evals/trigger_cases.json",
+        "sha256": "d4b4c2a0f9bfe4922943d1292c8f9956c1bc538bd6a9d7d5928760dc5389c955",
+        "git": "194955f80297c22aae923c310722217f70ab5aca2170f9f8588bf0ce20662d8c"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "a35f904e507bf0d1658659d061816dc48b1d474f5a03be7ffddbf773ac6d1715",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "66c3440c546af73602ca2f806ed0364a3881a11454a67ddf550b7d32df27dac3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "cae6e1ffbc02af0686346ce56d4f42eb60e4bac0fdae5f7e0bdcad949093af70",
+    "snapshot": "snapshot:proposal-tags:cae6e1ffbc02af0686346ce56d4f42eb60e4bac0fdae5f7e0bdcad949093af70",
+    "extra": [
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T05:48:28.129Z",
+      "kind": "review",
+      "text": "核实 13 个快照哈希，CLI 和 Pi 页面数据已独立验证，未发现阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "5de2575f-77f8-4756-b588-e5b03a2a9d96",
+      "snapshot": "snapshot:proposal-tags:cae6e1ffbc02af0686346ce56d4f42eb60e4bac0fdae5f7e0bdcad949093af70",
+      "outcome": "no blocking findings",
+      "archiveHash": "632710c28642397ea75116f77a098b2a45cacb2313133945ab6e82c3efaacc56"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "核实原始目标。提案结构及标签交集、跨会话计划恢复、任务反查与修订保留进度均经隔离 CLI 和 Pi pages 检查，历史页可读，技能检查通过。未运行测试套件及交互 TUI。",
+    "at": "2026-12-16T05:48:28.515Z"
+  },
+  "completedAt": "2026-12-16T05:48:28.892Z"
+}

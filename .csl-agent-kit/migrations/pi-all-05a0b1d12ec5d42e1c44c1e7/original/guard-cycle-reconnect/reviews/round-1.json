@@ -1,0 +1,340 @@
+{
+  "taskId": "guard-cycle-reconnect",
+  "snapshot": "snapshot:guard-cycle-reconnect:eced917be4c9130f826ff349033720225565aa0167ce59d60e29680779cda9dd",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "eced917be4c9130f826ff349033720225565aa0167ce59d60e29680779cda9dd",
+  "files": [
+    "bin/guards/client.js",
+    "bin/guards/daemon.js",
+    "pi/lib/guard-chat.ts",
+    "pi/lib/guard-cycles.ts",
+    "pi/lib/guard-overlay.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Prevent the measured oversized attach response from causing endless reconnect.",
+        "location": "bin/guards/client.js:312-387; bin/guards/daemon.js:81-90,522-536; bin/guards/runtime.js:129-169",
+        "observed": "History viewers request an out-of-range cursor, so the daemon returns the snapshot without duplicate replay. The daemon also checks the combined response size and replaces oversized replay with gap=true and no events. Snapshot construction removes optional events and then history until it fits below MAX_FRAME with 1024 bytes reserved for envelopes. The supplied incident measurement has a 71675-byte snapshot but a 136504-byte response with replay, exceeding the 131072-byte limit; these guards address that concrete counterexample. Authoritative state that alone exceeds the budget produces TOO_LARGE rather than silently dropping state."
+      },
+      {
+        "requirement": "Recover presentation after reconnect without restarting supervision or replaying user input.",
+        "location": "bin/guards/client.js:194-224,312-387; pi/lib/guard-chat.ts:173-246,482-497",
+        "observed": "Disconnect disables writing and schedules attach to the existing instance. Attach validates generation, requests state, and does not submit chat. Successful snapshot handling clears the connection notice, allowing need_attention and its blocker detail to appear. Generation changes outside confirmed lifecycle control stop automatic reconnection. Process-death recovery loads the saved snapshot and attempts to retain lifecycle controls. Failed attach requests retry without resubmitting input."
+      },
+      {
+        "requirement": "Render per-delivery task-style blocks for retained automatic deliveries.",
+        "location": "pi/lib/guard-cycles.ts:14-52; pi/lib/guard-chat.ts:250-256,584-587; pi/lib/guard-overlay.ts:222-258; bin/guards/bridge.js:283-329,364-367,538-547",
+        "observed": "Metadata updates read the local inbox ledger for the bound Guard and current supervision start time. Automatic deliveries are identified by their supervision metadata; manual entries are excluded. The Execution view renders newest-first bordered blocks with state, reason, start time, available settlement time and duration, reported units, and result evidence. Detail expansion exposes instructions and report evidence. Bridge creation, receipt, progress, and settlement paths supply the consumed fields. Read errors become a visible warning. Counterevidence: this is current-round coverage; retained entries older than execution.startedAt are intentionally filtered by the implementation."
+      },
+      {
+        "requirement": "Keep delivery history out of IPC snapshots and preserve viewer permissions across reconnect.",
+        "location": "pi/lib/guard-cycles.ts:14-22; bin/guards/daemon.js:522-540; bin/guards/client.js:290-310,389-398; bin/guards/bridge.js:563-588,607-621",
+        "observed": "Cycle history is read locally for presentation and is not appended to daemon snapshots. Writable attach issues a writer token; lifecycle attachment verifies that token against the daemon. Closing the writer clears its token, and control consumption rechecks current viewer ownership, generation, and authorization. Viewer replacement cancels pending combined dispatches. The changed presentation paths introduce no dispatch or configuration operation."
+      }
+    ],
+    "risks": [
+      "Execution history is filtered to the current supervision start time. The supplied request does not specify whether earlier rounds must remain visible; coverage of an all-rounds history requirement is therefore unverified.",
+      "The external ScrollView implementation is outside the supplied directory grants. Source inspection confirms that cycle lines enter the rendered and sliced content, but interactive scrolling behavior was not independently exercised."
+    ],
+    "previous": [],
+    "authorEvidence": "Read .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json in full after tracing the decisive code paths. It records sanitized incident byte measurements, need_attention state, repeated evaluation events, four settled deliveries, and a claimed offline post-change response size of 71820 bytes. These are inherited observations; the underlying incident payload and offline invocation were not supplied or independently reproduced. The supplied ledger has no prior TR-IDs and nextFinding is 1.",
+    "limits": "Read-only source review of all five review.files from their beginnings through every continuation, plus the supplied incident evidence, scoped Git diffs, and relevant direct paths in runtime.js, bridge.js, and core.js. No tests or live actions were run, as requested. Snapshot identity is delegated to the host for snapshot:guard-cycle-reconnect:eced917be4c9130f826ff349033720225565aa0167ce59d60e29680779cda9dd; no independent fingerprint computation was performed. Findings: none demonstrated within the supplied scope."
+  },
+  "runId": "b082809e-4284-4d4c-a1ca-2e521af63bbf",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json",
+      "sha256": "01a88cca2cafce29aa3fa3129fe555c099bce2827608274315ef5a40cff4f196"
+    },
+    {
+      "file": "pi/lib/agent-activity.ts",
+      "sha256": "eda5a1a8329937e93a1e1e88da902863691bd205fa2426b92eef1342e80595dd"
+    },
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+    },
+    {
+      "file": "pi/lib/csl-settings.ts",
+      "sha256": "62b5ff9ebbcdf9ad2c8a09936978ca19525cfba185128c16a7b988810c697bee"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "13f3e7f9f2f49fed44e9fd45f42265063f88369885528cd1fed673c081d6b017"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "pi/lib/guard-messages.ts",
+      "sha256": "0c9f8d568d810af89d433353e4617acb03dd57b3f8a6bfed8e16652f1fad6735"
+    },
+    {
+      "file": "pi/lib/guard-model.ts",
+      "sha256": "474fd65dc15e5ee20685572eca3301e6882d60a1896f55af4cf58e4147a4df98"
+    },
+    {
+      "file": "pi/lib/guard-presentation.ts",
+      "sha256": "388fa3e051f1e8e3278e8fde1a7dd55c37218d39e4a41f59123f9b06e2959724"
+    },
+    {
+      "file": "pi/lib/guard-preview-messages.ts",
+      "sha256": "0675e089c4a3440f76b59f08adc4c4c444967abf0194dde30f8f482337ecf20b"
+    },
+    {
+      "file": "pi/lib/guard-state.ts",
+      "sha256": "5e784ae98f999f013c5c0665c4a2330bbe71bf4481f90b5a10f4b73af77849b0"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+    },
+    {
+      "file": "pi/lib/memory-permission.ts",
+      "sha256": "742cee2ea51a0f5160f296eb4a4f6161d074906cc7fe958fed6e79cfd43784c6"
+    },
+    {
+      "file": "pi/lib/panel-text.ts",
+      "sha256": "373fb5568a2f558642ac94794029ad2bc30a74e97ad86065ad8dc577b58acda9"
+    },
+    {
+      "file": "pi/lib/panel.ts",
+      "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/run-detail.ts",
+      "sha256": "06b1aab1300e36e2e46ba7edf1cc2e8e13f819cca6084ca6435952eece9b0ebc"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "7f5d1e0fb85c90d4fefa2636f9f1674c4c69d934488cbf3b0b6dbd7430298b7b"
+    },
+    {
+      "file": "pi/lib/sop-discovery.ts",
+      "sha256": "25b5ff49342f993cc52ee6582a6d8e8574e43421bb77b5ba30bc43a728246de9"
+    },
+    {
+      "file": "pi/lib/subagent-apply.ts",
+      "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+    },
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "1476b1639e56a937b17db0f529718359989ed4a629b8ef1039fff0fa7f18622f"
+    },
+    {
+      "file": "pi/lib/subagent-changes.ts",
+      "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+    },
+    {
+      "file": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b"
+    },
+    {
+      "file": "pi/lib/subagent-inventory.ts",
+      "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4"
+    },
+    {
+      "file": "pi/lib/subagent-lock.ts",
+      "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+    },
+    {
+      "file": "pi/lib/subagent-materials.ts",
+      "sha256": "b1c28525fc3d72aba67a8a5b53def02e90c10e832c7e2b74429f64b5e56ad9b9"
+    },
+    {
+      "file": "pi/lib/subagent-merge.ts",
+      "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+    },
+    {
+      "file": "pi/lib/subagent-overlay.ts",
+      "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+    },
+    {
+      "file": "pi/lib/subagent-parent.ts",
+      "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+    },
+    {
+      "file": "pi/lib/subagent-physical.ts",
+      "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c0f79200dc4893b53f27d25fc55955aaf2b2573cc6560c2ff07f5135dade4cca"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "91b23fa764d37d7e02a56707cec7039fd5bd9745379fc7b1a483c2300f4ceebb"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "467b8d7bc715fbceeb4ad968979eebaf3de437364b96593f1de19b5595fc4c0e"
+    },
+    {
+      "file": "pi/lib/subagent-store.ts",
+      "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+    },
+    {
+      "file": "pi/lib/subagent-worker.ts",
+      "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "8191ada6c74f473d453bb21e80ed36a1728a7edadf80a4661be3aa55b0574df4"
+    },
+    {
+      "file": "pi/lib/system-toolbar.ts",
+      "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e"
+    },
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "acd9ac132636a4b84bc195fee480d87827e0266db22ec7f22c132b31ba2c8045"
+    },
+    {
+      "file": "pi/lib/task-checkpoint.ts",
+      "sha256": "bbb2f37d3a7010ec929ecf2f1895a1951b48821e53f7bb0707ea6df9ffeb946f"
+    },
+    {
+      "file": "pi/lib/task-copy.ts",
+      "sha256": "81d35e1f9334112ade5ec7b4e926984a004ac04984e1e0145f1c9bc5025fb25e"
+    },
+    {
+      "file": "pi/lib/task-dag.ts",
+      "sha256": "aec036c9b90dbbf83db9aa46d8a28d5397b2c89a4d754450ba520d221e1fcc2c"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "46dc3a236e415d13e7e8760c32c8a94dea5bd73ad2eb560ff8f1501db0006649"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "e9b7894d17eaf8ffa1850467fe503ecfab877599ef230c7998fd50278b2c8c2c"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": "pi/lib/task-outcomes.ts",
+      "sha256": "d2e64efce6ab7939febd439a021ae05ca92bc56d6d4129b3e441b66084932df6"
+    },
+    {
+      "file": "pi/lib/task-plan-view.ts",
+      "sha256": "24af6e0737bc649fa7496ef8c25b10d9b1c8df4a0d6f27fd86ad7a5ded80119e"
+    },
+    {
+      "file": "pi/lib/task-status.ts",
+      "sha256": "15651397838486bb705d418df306dbccd55862c9c4c15e621892852f47084a22"
+    },
+    {
+      "file": "pi/lib/task-steps.ts",
+      "sha256": "cd6e205d86984845808814f1903441159039ebe8c802c1101895ddf4aa52560d"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/task-workflow.ts",
+      "sha256": "2cc9bc7a15ba200ca9c0b04d85753eb318a12c6e5265692f650dbbbd8e6ac80a"
+    },
+    {
+      "file": "pi/lib/workflow-preview.ts",
+      "sha256": "49689351bb517d12b1d01bf4133a05ae411a7161bfaeca401201258e84f6e5fa"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "84c6766305b6a6b65ad1cdeb906184e529785fa891de1b3abfce974bbd4b1c38"
+    },
+    {
+      "file": "bin/guards/bridge.js",
+      "sha256": "cb87fefefdf205ec9756a927fece5bc4b71dc6037b76dd7bbfa6136d40544f1f"
+    },
+    {
+      "file": "bin/guards/combined-dispatches.js",
+      "sha256": "ac37778b742d1b8648eecf609bd9a8fefddc953617b733c2b0901f8043b944b3"
+    },
+    {
+      "file": "bin/guards/combined-request.js",
+      "sha256": "62c1c29e16c7ca47da2f6fced870b1a21242f1f95014dd1d5e8e7dfec3e0f11a"
+    },
+    {
+      "file": "bin/guards/core.js",
+      "sha256": "b26cba727f2906944865d3996dd89570e3c6cdc7728db3de9e871853d5a31d5a"
+    },
+    {
+      "file": "bin/guards/deployment-client.js",
+      "sha256": "22e846a3d2a5e097f0dc93f1369fe998763eeed926b73a199923869a817e971d"
+    },
+    {
+      "file": "bin/guards/deployment.js",
+      "sha256": "1bbb23e4c0862cbf511aabdce5f2f7c05494b69fb24fa83dc09471a6447f128a"
+    },
+    {
+      "file": "bin/guards/goal.js",
+      "sha256": "6152ddf7b25cceea5005d1101debb42bdf6a55836ae18f007121c1df392c13e7"
+    },
+    {
+      "file": "bin/guards/intent.js",
+      "sha256": "7c8b1c9863600d3dec1b3f248154ffff9aa1120cf6c1663ecd0a4a9c4ba45e59"
+    },
+    {
+      "file": "bin/guards/lifecycle.js",
+      "sha256": "ec99150fe0e76d671c74f88ea354d50eabfb52301ac0263c1e91dd7ecc99e5df"
+    },
+    {
+      "file": "bin/guards/messages.js",
+      "sha256": "0865ae581e57633a05c11553678ad91c98897922be80ec3a746ced288da5f8f0"
+    },
+    {
+      "file": "bin/guards/model-settings.js",
+      "sha256": "cc839dacb4828e6efff7ba8cb6304dab6871b200b3274a602c41449dc896cd5a"
+    },
+    {
+      "file": "bin/guards/navigation.js",
+      "sha256": "e52a35170d6cf9025829d19129cb93e6571e787723732483e12bc847273486ac"
+    },
+    {
+      "file": "bin/guards/runtime.js",
+      "sha256": "4eeaa33db90178af40f9b33cdc8aaa6477651a0f2c92e29c7a71b10d96a64860"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Execution history is filtered to the current supervision start time. The supplied request does not specify whether earlier rounds must remain visible; coverage of an all-rounds history requirement is therefore unverified.",
+    "The external ScrollView implementation is outside the supplied directory grants. Source inspection confirms that cycle lines enter the rendered and sliced content, but interactive scrolling behavior was not independently exercised."
+  ],
+  "previous": [],
+  "checks": "Prevent the measured oversized attach response from causing endless reconnect. (bin/guards/client.js:312-387; bin/guards/daemon.js:81-90,522-536; bin/guards/runtime.js:129-169): History viewers request an out-of-range cursor, so the daemon returns the snapshot without duplicate replay. The daemon also checks the combined response size and replaces oversized replay with gap=true and no events. Snapshot construction removes optional events and then history until it fits below MAX_FRAME with 1024 bytes reserved for envelopes. The supplied incident measurement has a 71675-byte snapshot but a 136504-byte response with replay, exceeding the 131072-byte limit; these guards address that concrete counterexample. Authoritative state that alone exceeds the budget produces TOO_LARGE rather than silently dropping state.\nRecover presentation after reconnect without restarting supervision or replaying user input. (bin/guards/client.js:194-224,312-387; pi/lib/guard-chat.ts:173-246,482-497): Disconnect disables writing and schedules attach to the existing instance. Attach validates generation, requests state, and does not submit chat. Successful snapshot handling clears the connection notice, allowing need_attention and its blocker detail to appear. Generation changes outside confirmed lifecycle control stop automatic reconnection. Process-death recovery loads the saved snapshot and attempts to retain lifecycle controls. Failed attach requests retry without resubmitting input.\nRender per-delivery task-style blocks for retained automatic deliveries. (pi/lib/guard-cycles.ts:14-52; pi/lib/guard-chat.ts:250-256,584-587; pi/lib/guard-overlay.ts:222-258; bin/guards/bridge.js:283-329,364-367,538-547): Metadata updates read the local inbox ledger for the bound Guard and current supervision start time. Automatic deliveries are identified by their supervision metadata; manual entries are excluded. The Execution view renders newest-first bordered blocks with state, reason, start time, available settlement time and duration, reported units, and result evidence. Detail expansion exposes instructions and report evidence. Bridge creation, receipt, progress, and settlement paths supply the consumed fields. Read errors become a visible warning. Counterevidence: this is current-round coverage; retained entries older than execution.startedAt are intentionally filtered by the implementation.\nKeep delivery history out of IPC snapshots and preserve viewer permissions across reconnect. (pi/lib/guard-cycles.ts:14-22; bin/guards/daemon.js:522-540; bin/guards/client.js:290-310,389-398; bin/guards/bridge.js:563-588,607-621): Cycle history is read locally for presentation and is not appended to daemon snapshots. Writable attach issues a writer token; lifecycle attachment verifies that token against the daemon. Closing the writer clears its token, and control consumption rechecks current viewer ownership, generation, and authorization. Viewer replacement cancels pending combined dispatches. The changed presentation paths introduce no dispatch or configuration operation.",
+  "authorEvidence": "Read .csl-agent-kit/tasks/tasks/guard-cycle-reconnect/evidence/inspect.json in full after tracing the decisive code paths. It records sanitized incident byte measurements, need_attention state, repeated evaluation events, four settled deliveries, and a claimed offline post-change response size of 71820 bytes. These are inherited observations; the underlying incident payload and offline invocation were not supplied or independently reproduced. The supplied ledger has no prior TR-IDs and nextFinding is 1.",
+  "limits": "Read-only source review of all five review.files from their beginnings through every continuation, plus the supplied incident evidence, scoped Git diffs, and relevant direct paths in runtime.js, bridge.js, and core.js. No tests or live actions were run, as requested. Snapshot identity is delegated to the host for snapshot:guard-cycle-reconnect:eced917be4c9130f826ff349033720225565aa0167ce59d60e29680779cda9dd; no independent fingerprint computation was performed. Findings: none demonstrated within the supplied scope."
+}

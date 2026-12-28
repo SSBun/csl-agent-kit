@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { Type, type Static, type TLiteral } from "typebox";
 import { Value } from "typebox/value";
-import type { Guard } from "./embedded-guard.ts";
+import type { Mission } from "./guard-controller.ts";
 
 const strict = { additionalProperties: false };
 const text = Type.String({ minLength: 1, maxLength: 800, pattern: "\\S" });
 const identity = {
 	schemaVersion: Type.Literal(1),
 	progressSeq: Type.Integer({ minimum: 0 }),
-	guardId: text,
+	missionId: text,
 	taskId: text,
 	taskVersion: Type.Integer({ minimum: 1 }),
 	evaluationId: text,
@@ -19,8 +19,8 @@ export const evaluationRequest = Type.Object(
 		...identity,
 		goal: Type.String({ minLength: 1, maxLength: 4000 }),
 		criteria: Type.Array(text, { minItems: 1, maxItems: 32, uniqueItems: true }),
-		nextGap: Type.Integer({minimum:1}),
-		open: Type.Array(Type.Object({id:text, criterionIds:Type.Array(text), expected:text, reason:text},strict)),
+		nextGap: Type.Integer({ minimum: 1 }),
+		open: Type.Array(Type.Object({ id: text, criterionIds: Type.Array(text), expected: text, reason: text }, strict)),
 	},
 	strict,
 );
@@ -45,7 +45,7 @@ export const reportSchema = Type.Object(
 			),
 			{ maxItems: 32 },
 		),
-		resolved: Type.Array(Type.Object({id:text,evidence:references},strict)),
+		resolved: Type.Array(Type.Object({ id: text, evidence: references }, strict)),
 		gaps: Type.Array(
 			Type.Object(
 				{
@@ -74,28 +74,43 @@ export const reportSchema = Type.Object(
 	strict,
 );
 export type Report = Static<typeof reportSchema>;
-type ProgressTask = { version:number; status:string; nodes?: {progress?:{seq:number;advancedAt?:string;completed?:number}}[] };
+type ProgressTask = {
+	version: number;
+	status: string;
+	nodes?: { progress?: { seq: number; advancedAt?: string; completed?: number } }[];
+};
 // Task progress events share the task version, but have monotonically increasing log sequences.
-export function progressSeq(task:ProgressTask) {
-	return task.nodes?.reduce((max,node)=>Math.max(max,node.progress?.seq??0),0)??0;
+export function progressSeq(task: ProgressTask) {
+	return task.nodes?.reduce((max, node) => Math.max(max, node.progress?.seq ?? 0), 0) ?? 0;
 }
-export function progressAdvanced(task:ProgressTask) {
-	return JSON.stringify(task.nodes?.filter(n=>n.progress?.advancedAt).map(n=>[n.progress?.advancedAt,n.progress?.completed])??[]);
+export function progressAdvanced(task: ProgressTask) {
+	return JSON.stringify(
+		task.nodes?.filter((n) => n.progress?.advancedAt).map((n) => [n.progress?.advancedAt, n.progress?.completed]) ?? [],
+	);
 }
-export function assessmentInput(g: Guard, t: ProgressTask, previous?: {request:AssessmentInput; report:Report}): AssessmentInput {
-	const prior = new Set(previous?.request.open.map(item=>item.id));
+export function assessmentInput(
+	g: Mission,
+	t: ProgressTask,
+	previous?: { request: AssessmentInput; report: Report },
+): AssessmentInput {
+	if (g.config.mode !== "goal") throw Error("Goal required");
+	const prior = new Set(previous?.request.open.map((item) => item.id));
 	return {
-		open: previous?.report.gaps.map(({id,criterionIds,expected,reason})=>({id,criterionIds,expected,reason})) ?? [],
-		nextGap: previous ? previous.request.nextGap + previous.report.gaps.filter(item=>!prior.has(item.id)).length : 1,
+		open:
+			previous?.report.gaps.map(({ id, criterionIds, expected, reason }) => ({ id, criterionIds, expected, reason })) ??
+			[],
+		nextGap: previous
+			? previous.request.nextGap + previous.report.gaps.filter((item) => !prior.has(item.id)).length
+			: 1,
 		schemaVersion: 1,
-		guardId: g.guardId,
-		taskId: g.plan.taskId!,
+		missionId: g.missionId,
+		taskId: g.config.taskId,
 		progressSeq: progressSeq(t),
 		taskVersion: t.version,
 		evaluationId: randomUUID(),
 		phase: t.status === "completed" ? "final" : "milestone",
-		goal: g.plan.goal,
-		criteria: g.plan.criteria!,
+		goal: g.config.goal,
+		criteria: g.config.criteria,
 	};
 }
 export type Assessor = (
@@ -118,15 +133,23 @@ export function evaluate(input: AssessmentInput, output: unknown) {
 	if (criteria.length !== input.criteria.length) throw Error("Missing goal decisions");
 	const ids = new Set(gaps.map((g) => g.id));
 	if (ids.size !== gaps.length) throw Error("Duplicate gap");
-	const prior = new Map(input.open.map(g=>[g.id,g]));
-	const closed = new Set(output.resolved.map(g=>g.id));
-	if (closed.size!==output.resolved.length || output.resolved.some(g=>!prior.has(g.id) || ids.has(g.id)) ||
-		input.open.some(g=>!ids.has(g.id) && !closed.has(g.id))) throw Error('Unaccounted prior gap');
-	let next=input.nextGap;
+	const prior = new Map(input.open.map((g) => [g.id, g]));
+	const closed = new Set(output.resolved.map((g) => g.id));
+	if (
+		closed.size !== output.resolved.length ||
+		output.resolved.some((g) => !prior.has(g.id) || ids.has(g.id)) ||
+		input.open.some((g) => !ids.has(g.id) && !closed.has(g.id))
+	)
+		throw Error("Unaccounted prior gap");
+	let next = input.nextGap;
 	for (const gap of gaps) {
-		const old=prior.get(gap.id);
-		if (old ? old.expected!==gap.expected || JSON.stringify(old.criterionIds)!==JSON.stringify(gap.criterionIds) : gap.id!==`G${next++}`)
-			throw Error('Invalid gap identity');
+		const old = prior.get(gap.id);
+		if (
+			old
+				? old.expected !== gap.expected || JSON.stringify(old.criterionIds) !== JSON.stringify(gap.criterionIds)
+				: gap.id !== `G${next++}`
+		)
+			throw Error("Invalid gap identity");
 	}
 	criteria.forEach(({ criterionId, status, gapIds }, i) => {
 		if (criterionId !== `C${i + 1}` || (input.phase === "final" && status === "pending"))

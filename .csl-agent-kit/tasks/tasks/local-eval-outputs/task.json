@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "local-eval-outputs",
   "title": "区分本地评测输出和正式证据并更新忽略规则",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "inventory",
-      "description": "核对生成来源和证据引用"
+      "description": "核对生成来源和证据引用",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "ignore",
-      "description": "更新忽略规则并比对文件内容和可见性"
+      "description": "更新忽略规则并比对文件内容和可见性",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T10:53:51.794Z",
@@ -77,5 +83,13 @@
     "evidence": "git diff --check 通过。两种大小写配置均只忽略预期的 1144 个原文件，已核对原工作区摘要。未运行测试。",
     "at": "2026-12-22T10:58:01.351Z"
   },
-  "completedAt": "2026-12-22T10:58:01.603Z"
+  "completedAt": "2026-12-22T10:58:01.603Z",
+  "notes": [
+    {
+      "at": "2026-12-22T10:58:01.351Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,57 @@
+{
+  "taskId": "promotion-public-inventory",
+  "snapshot": "snapshot:promotion-public-inventory:be417db060b93510f618f7b1704b7d0cae6b2966783c6de2a02759e9f0175483",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "be417db060b93510f618f7b1704b7d0cae6b2966783c6de2a02759e9f0175483",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md",
+    ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/counts.json",
+    ".csl-agent-kit/tasks/tasks/promotion-public-inventory/evidence/triage.json"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "报告与汇总数据内部一致，分类计数不混淆文件数和去重对象数。",
+        "location": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:9；evidence/counts.json:10；evidence/triage.json:7",
+        "observed": "已从头读完三份文件及全部续页。报告七行范围的总数、用户目录格式、邮箱格式和二进制计数均与 counts.json 对应。公开树五个分类的文件数合计 25326、目录格式命中合计 1595；本地提交对应合计 25434 和 1603。增量分类分别合计 179 和 97。报告明确类别可重叠、各行不能相加，并区分 1575 个路径命中文件与 481 个不同 blob；这两项与 triage.json 一致。未发现内部矛盾。"
+      },
+      {
+        "requirement": "通用目录格式、当前用户目录精确匹配及历史数字采用明确口径。",
+        "location": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:19；artifacts/public-inventory.md:24；evidence/counts.json:2；evidence/triage.json:9",
+        "observed": "counts.json 明列通用目录格式与 macOS 前缀规则；报告另列固定字符串匹配当前用户目录的口径。1575 与通用格式的 1595 并不构成冲突。作者提供的独立计数 1575、1546、713、1583 均与报告一致，1546 加其余 29 等于 1575，其余目录分项 23、3、2、1 合计 29。报告将之前的 1558 明确限定为项目数据内通用 macOS 前缀计数，没有把它作为当前精确匹配结果。"
+      },
+      {
+        "requirement": "公开当前树、历史独有对象、本地状态和发行包的范围及限制明确。",
+        "location": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:7；artifacts/public-inventory.md:15；artifacts/public-inventory.md:19；artifacts/public-inventory.md:25；evidence/counts.json:122",
+        "observed": "报告分别标注公开提交、本地提交、工作区采样、历史独有 blob 和两个包。历史行的 2953、174、11、3 与 counts.json 一致，并说明按可达 blob 去重且排除当前树仍引用的对象；没有把历史对象数当作历史路径数。报告明确其他分支、仅标签可达历史、提交消息及外部缓存不在覆盖范围，并说明新版包不会移除旧版资料。"
+      },
+      {
+        "requirement": "结论与实际证据强度匹配，且三份交付物不包含敏感原文。",
+        "location": ".csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:3；artifacts/public-inventory.md:23；artifacts/public-inventory.md:27；artifacts/public-inventory.md:31；evidence/counts.json；evidence/triage.json",
+        "observed": "三份文件仅包含汇总、通用匹配规则、提交标识和包完整性摘要，未见私人对话原文、具体个人邮箱、真实凭据或带本地账户名的绝对路径。报告明确路径命中不等于凭据泄露，对话授权、邮箱归属、图片小字与元数据、转载权限尚未认定，也没有把有限令牌规则无命中表述为完整秘密审计。URL 占位例子的判断在本次只能视为作者观察，不能由 triage.json 中未命名的数组独立还原验证。"
+      }
+    ],
+    "risks": [
+      "受影响 Target：报告中底层扫描、历史枚举、图片检查及 URL 占位例子判定。本次按要求仅核对三份快照，未访问私人原文，也未重新扫描仓库或包；这些事实的独立验证不在本次覆盖内，不能由汇总数据单独证明。",
+      "受影响 Target：指定 snapshot 的内容身份。三份文件当前均为 Git 未跟踪文件；本次已完整读取，但可用检查未独立重算所提供的快照指纹。因此可以确认所读内容的内部一致性，无法独立证明其与指定指纹逐字节一致。"
+    ],
+    "previous": [],
+    "authorEvidence": "作者提供了当前用户目录固定字符串匹配的独立计数：公开树 1575、项目数据 1546、迁移 713、本地提交 1583，并声明旧包完整性与注册表一致。前四项与报告一致；counts.json 记录了两包 SHA-512，但三份文件没有提供注册表响应供本次独立复核。triage.json 的文件与 blob 去重计数、图片计数和 ZIP 计数与报告一致。这些均与本次直接阅读和算术核对分开处理。",
+    "limits": "实际模式为只读单轮审查；范围限于用户指定的三份快照。已读完全部内容并检查三份文件的 Git 状态，未运行测试、修改文件、查找或复述私人原文。未发现可支持的阻断缺陷，故无新增 TR-ID；原 ledger 为空。结论仅覆盖交付物内部一致性、口径说明、限制披露及交付物自身的敏感原文检查，不构成底层公开资料安全性、发布授权或任务完成批准。"
+  },
+  "runId": "564411b7-c459-45e9-9a5f-8d20be07a127",
+  "mode": "independent subagent",
+  "workspaceEvidence": [],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "受影响 Target：报告中底层扫描、历史枚举、图片检查及 URL 占位例子判定。本次按要求仅核对三份快照，未访问私人原文，也未重新扫描仓库或包；这些事实的独立验证不在本次覆盖内，不能由汇总数据单独证明。",
+    "受影响 Target：指定 snapshot 的内容身份。三份文件当前均为 Git 未跟踪文件；本次已完整读取，但可用检查未独立重算所提供的快照指纹。因此可以确认所读内容的内部一致性，无法独立证明其与指定指纹逐字节一致。"
+  ],
+  "previous": [],
+  "checks": "报告与汇总数据内部一致，分类计数不混淆文件数和去重对象数。 (.csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:9；evidence/counts.json:10；evidence/triage.json:7): 已从头读完三份文件及全部续页。报告七行范围的总数、用户目录格式、邮箱格式和二进制计数均与 counts.json 对应。公开树五个分类的文件数合计 25326、目录格式命中合计 1595；本地提交对应合计 25434 和 1603。增量分类分别合计 179 和 97。报告明确类别可重叠、各行不能相加，并区分 1575 个路径命中文件与 481 个不同 blob；这两项与 triage.json 一致。未发现内部矛盾。\n通用目录格式、当前用户目录精确匹配及历史数字采用明确口径。 (.csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:19；artifacts/public-inventory.md:24；evidence/counts.json:2；evidence/triage.json:9): counts.json 明列通用目录格式与 macOS 前缀规则；报告另列固定字符串匹配当前用户目录的口径。1575 与通用格式的 1595 并不构成冲突。作者提供的独立计数 1575、1546、713、1583 均与报告一致，1546 加其余 29 等于 1575，其余目录分项 23、3、2、1 合计 29。报告将之前的 1558 明确限定为项目数据内通用 macOS 前缀计数，没有把它作为当前精确匹配结果。\n公开当前树、历史独有对象、本地状态和发行包的范围及限制明确。 (.csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:7；artifacts/public-inventory.md:15；artifacts/public-inventory.md:19；artifacts/public-inventory.md:25；evidence/counts.json:122): 报告分别标注公开提交、本地提交、工作区采样、历史独有 blob 和两个包。历史行的 2953、174、11、3 与 counts.json 一致，并说明按可达 blob 去重且排除当前树仍引用的对象；没有把历史对象数当作历史路径数。报告明确其他分支、仅标签可达历史、提交消息及外部缓存不在覆盖范围，并说明新版包不会移除旧版资料。\n结论与实际证据强度匹配，且三份交付物不包含敏感原文。 (.csl-agent-kit/tasks/tasks/promotion-public-inventory/artifacts/public-inventory.md:3；artifacts/public-inventory.md:23；artifacts/public-inventory.md:27；artifacts/public-inventory.md:31；evidence/counts.json；evidence/triage.json): 三份文件仅包含汇总、通用匹配规则、提交标识和包完整性摘要，未见私人对话原文、具体个人邮箱、真实凭据或带本地账户名的绝对路径。报告明确路径命中不等于凭据泄露，对话授权、邮箱归属、图片小字与元数据、转载权限尚未认定，也没有把有限令牌规则无命中表述为完整秘密审计。URL 占位例子的判断在本次只能视为作者观察，不能由 triage.json 中未命名的数组独立还原验证。",
+  "authorEvidence": "作者提供了当前用户目录固定字符串匹配的独立计数：公开树 1575、项目数据 1546、迁移 713、本地提交 1583，并声明旧包完整性与注册表一致。前四项与报告一致；counts.json 记录了两包 SHA-512，但三份文件没有提供注册表响应供本次独立复核。triage.json 的文件与 blob 去重计数、图片计数和 ZIP 计数与报告一致。这些均与本次直接阅读和算术核对分开处理。",
+  "limits": "实际模式为只读单轮审查；范围限于用户指定的三份快照。已读完全部内容并检查三份文件的 Git 状态，未运行测试、修改文件、查找或复述私人原文。未发现可支持的阻断缺陷，故无新增 TR-ID；原 ledger 为空。结论仅覆盖交付物内部一致性、口径说明、限制披露及交付物自身的敏感原文检查，不构成底层公开资料安全性、发布授权或任务完成批准。"
+}

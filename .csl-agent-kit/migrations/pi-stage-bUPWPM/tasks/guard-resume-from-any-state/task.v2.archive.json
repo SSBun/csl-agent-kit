@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-resume-from-any-state",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持从任意 Guard 状态恢复监督",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在任意已有 Guard 会话状态下执行 /resume，重新激活该会话的监督；已在监督时重复执行保持正常监督。"
+    }
+  ],
+  "scope": "修改 Guard 查看端、浮窗命令提示和监督恢复入口，并列出全部会话内命令。沿用既有配置和身份校验，保留配置完整性、未决及未知投递保护；目标等待用户时启用监督但不代替确认。当前工作区已有其他 Guard 修改，本任务仅拥有本次增量。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-resume-from-any-state.md",
+    "sha256": "f099246bc72b72a20c9051ccf07e587ba2f657538381374545ee1681506dd797",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-09 17:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 贯通浮窗、查看客户端、主会话控制器和 daemon 的恢复行为。\n2. 更新命令表，检查实际分支、语法及允许的验证。\n3. 保存自检与内容快照，执行独立只读审查；能力缺失时保存具体阻塞。",
+    "result": "- Review gate: Required — 跨组件恢复逻辑需要 fresh/read-only Reviewer；宿主当前不提供调度工具。",
+    "verification": "",
+    "block": "- Reason: 恢复逻辑已修改，但真实 Pi/Guard 跨进程与并发行为尚未验证；本宿主没有实际 fresh/read-only 子 Agent 调度工具，无法完成 R2 必需独立审查。\n- Unblock when: 提供可用的独立只读 Reviewer 调度能力，并取得当前修改在真实 Guard 会话中的恢复、重复恢复与关键保护验证证据；复核当前五个交付文件的内容后继续审查与最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

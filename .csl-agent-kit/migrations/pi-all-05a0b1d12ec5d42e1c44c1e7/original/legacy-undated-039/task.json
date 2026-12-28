@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-039",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "清理废弃 Agent Skills",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "删除 4 个上游明确 deprecated 的技能目录。"
+    },
+    {
+      "id": "s2",
+      "description": "删除 4 个已重命名或移除的旧技能目录。"
+    },
+    {
+      "id": "s3",
+      "description": "从 `~/.agents/.skill-lock.json` 删除对应安装记录。"
+    },
+    {
+      "id": "s4",
+      "description": "验证目录、锁文件和当前有效替代技能，记录复核结果。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-039.md",
+    "sha256": "aa52cb73a428cf2e14f9e5f67e6fee80401e690699b72d6a7432290e8603e864",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 删除 4 个上游明确 deprecated 的技能目录。\n- [x] 删除 4 个已重命名或移除的旧技能目录。\n- [x] 从 `~/.agents/.skill-lock.json` 删除对应安装记录。\n- [x] 验证目录、锁文件和当前有效替代技能，记录复核结果。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

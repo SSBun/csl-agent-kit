@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "decide-review-explanation-comments",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "讨论临时代码审查说明与提交隔离机制",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "通过逐轮讨论明确临时改动说明的使用场景、覆盖粒度和提交隔离边界，并由用户确认结论"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/decide-review-explanation-comments.md",
+    "sha256": "98c76f7f930c4a611afaf8293bf2598d716121eec979cbc7dbe541d885f32f27",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-11-05 15:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

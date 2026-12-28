@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "current-section-spacing",
+  "title": "分隔 Current 任务目标与执行步骤",
+  "version": 11,
+  "updatedAt": "2026-12-15T16:28:06.255Z",
+  "status": "completed",
+  "createdAt": "2026-12-15T16:27:05.525Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "layout",
+      "description": "任务名和目标在顶部，留白后显示执行计划"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "spacing",
+      "description": "增加不可选的分区留白"
+    },
+    {
+      "id": "verify",
+      "description": "核对截图任务的布局与导航"
+    }
+  ],
+  "startedAt": "2026-12-15T16:27:14.165Z",
+  "states": {
+    "spacing": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:27:33.031Z",
+      "result": "执行计划标题前插入不可选显示行。",
+      "finishedAt": "2026-12-15T16:27:54.139Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-15T16:27:54.224Z",
+      "result": "截图任务目标下有一空行，上下及点击正确，无步骤任务无计划标题。",
+      "finishedAt": "2026-12-15T16:28:05.809Z"
+    }
+  },
+  "results": {
+    "layout": "165 列 Pi 组件模拟截图原任务，两目标后空一行，下方显示 4/4。键盘跳过留白、点击不改选择。严格类型检查通过。"
+  },
+  "childVersions": {},
+  "summary": "Current 中标题和目标下留一行，再展示执行计划。",
+  "review": {
+    "grade": "R1",
+    "reason": "单文件只读布局，复用连接线跳过逻辑，影响限于 Current，原记录和空计划模拟验证，低风险可逆。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "5d990f109ffe222019c79991acdfa3cf1c6d19a1072491aa9e5a0a3dc43fb1de",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0c1b9146b51769be392c181a9f4ce2be226d0165107e4d445b29ff53fab072ae",
+    "snapshot": "snapshot:current-section-spacing:0c1b9146b51769be392c181a9f4ce2be226d0165107e4d445b29ff53fab072ae"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对显示留白仅在 graph: 标题前生成，逻辑计数保持原值。未运行单测。",
+    "at": "2026-12-15T16:28:06.159Z"
+  },
+  "completedAt": "2026-12-15T16:28:06.255Z"
+}

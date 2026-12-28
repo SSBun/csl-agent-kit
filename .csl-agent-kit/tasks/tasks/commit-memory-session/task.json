@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-memory-session",
   "title": "按功能提交本会话记忆改动",
   "version": 13,
@@ -19,15 +19,24 @@
   "steps": [
     {
       "id": "inventory",
-      "description": "复原任务和工作区基线"
+      "description": "复原任务和工作区基线",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commits",
-      "description": "隔离并逐个检查提交"
+      "description": "隔离并逐个检查提交",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "对照原始清单核验"
+      "description": "对照原始清单核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T08:31:28.072Z",
@@ -70,5 +79,13 @@
     "evidence": "复查 git status、git diff --cached、git diff 和四份提交补丁，git diff --check 通过。暂存区为空。无强制添加、改写历史或推送。",
     "at": "2026-12-22T08:37:10.188Z"
   },
-  "completedAt": "2026-12-22T08:37:12.113Z"
+  "completedAt": "2026-12-22T08:37:12.113Z",
+  "notes": [
+    {
+      "at": "2026-12-22T08:37:10.188Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -5,7 +5,7 @@ description: Archives an exact user-selected range of visible User and Agent mes
 
 # Archive Conversation
 
-Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. Archives and the owning Task use the same actual data root. Do not create a second root before an old project completes cutover. Do not migrate or rewrite existing verbatim archives.
+Archive only under `.csl-agent-kit/tasks/conversations/`. Preserve existing transcripts.
 
 Save a verbatim historical transcript from the current Pi session. The command argument is a selection instruction, never transcript content.
 

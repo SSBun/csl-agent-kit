@@ -26,7 +26,7 @@ Store SOP files flat in each scope directory. Discovery scans `.md` files in the
 | User | `$CSL_AGENT_KIT_HOME/sops/`, default `~/.csl-agent-kit/sops/` |
 | Built-in | This Skill's `sops/` |
 
-Follow the [storage contract](../agent-migration/references/storage.md). Project summaries and candidates read only the project directory above. They do not read `.agents/sops/`. Existing projects require migration after the store changes. Do not create duplicate old and new stores. Do not bypass runtime transition gates.
+Use the project directory above only. Do not read or duplicate `.agents/sops/`.
 
 ## Category governance
 

@@ -1,0 +1,80 @@
+{
+  "schema": "task/v2",
+  "id": "guard-idle-time",
+  "title": "Guard 空闲状态与本地化执行时间",
+  "version": 12,
+  "updatedAt": "2026-12-25T05:46:38.441Z",
+  "status": "completed",
+  "createdAt": "2026-12-25T05:44:44.421Z",
+  "scope": "Pi 底栏和任务列表下方的 Guard 状态",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "空闲可见，定时计划按语言显示下次执行时间到秒"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "更新状态行和时间格式"
+    },
+    {
+      "id": "check",
+      "description": "核对语言、日期和空闲状态"
+    }
+  ],
+  "startedAt": "2026-12-25T05:44:44.501Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-25T05:45:04.574Z",
+      "result": "底栏空闲与任务行日期、语言刷新",
+      "finishedAt": "2026-12-25T05:46:01.132Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-25T05:46:01.399Z",
+      "result": "宿主类型、面板操作、模拟状态事件下中英文日期和空闲状态通过",
+      "finishedAt": "2026-12-25T05:46:37.555Z"
+    }
+  },
+  "results": {
+    "t1": "在隔离事件模拟中验证中文空闲、下午16时23分35秒执行、明天上午5时30分02秒执行、英文切换和远期日期。暂停、执行、完成和停止不显示下次时间。Pi 1.10 panel 场景通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "extension",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts"
+    }
+  ],
+  "summary": "底栏空闲常显，任务行按设备时区和面板语言显示下次执行时间。未重载用户会话。",
+  "required": false,
+  "review": {
+    "reason": "仅单文件状态文案和刷新显示，未改变调度或控制逻辑。隔离事件模拟及宿主检查覆盖。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "0db181b1311353928eed4400bc32cb1a668ac6fe63d2dcfd5938954654605471",
+        "git": "5dbc3a75e2849cfddaf64a5ac0a3ebeabe826784e2cf9a0834c32bb63c483f34"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a16b6593f6b32455ebc6627c8d43fa4155b04ad4a630a723a73fec1bcf6bfd06",
+    "snapshot": "snapshot:guard-idle-time:a16b6593f6b32455ebc6627c8d43fa4155b04ad4a630a723a73fec1bcf6bfd06"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "宿主 tsc、git diff --check、Pi 1.10 panel 场景和状态行模拟通过。未运行项目测试套件或人工终端检查。",
+    "at": "2026-12-25T05:46:38.289Z"
+  },
+  "completedAt": "2026-12-25T05:46:38.441Z"
+}

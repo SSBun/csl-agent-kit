@@ -1,0 +1,115 @@
+{
+  "taskId": "improve-parent-channel",
+  "snapshot": "snapshot:improve-parent-channel:c853f6c84ecceba5d2d77a62fd7e98a537fa7addbc29aae1f6dddd1109caccf6",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c853f6c84ecceba5d2d77a62fd7e98a537fa7addbc29aae1f6dddd1109caccf6",
+  "files": [
+    "pi/agents/analysis.md",
+    "pi/agents/explorer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-parent.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-2",
+        "requirement": "Cross-run urgent attention must wake an outstanding wait when an unconfirmed notification becomes eligible for attention. Category: concurrency/liveness. Severity: medium.",
+        "location": "pi/lib/subagent-runtime.ts:553,581-590,900-920; pi/lib/subagent-parent.ts:35,40-48",
+        "trigger": "Run Y emits a warning or blocked notice. Automatic delivery stages it as sending, but message_start does not confirm receipt. Caller A then waits on active run X; Y has no dedicated waiter. A excludes Y because sending notices are not urgent and suspends at line 912. After 30 seconds, the receipt timer changes Y's notice from sending to unknown. receipt() saves state but never wakes requestListeners. Both runs can remain active without producing another event.",
+        "impact": "Y now has an urgent unknown-delivery notice eligible for cross-run attention, but A remains asleep until another qualifying event, X's completion, cancellation or a deadline. Inspection would expose the notice, and a newly started wait would return attention, but the existing wait misses the recovery transition.",
+        "fix": "After receipt processing changes a notice into an eligible urgent state, wake requestListeners so existing waits reevaluate blocked(). Preserve batch isolation and avoid treating sending notices as confirmed delivery."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "TR-1: releasing an aborted dedicated wait must make its outstanding request visible to other waits.",
+        "location": "pi/lib/subagent-runtime.ts:893-935",
+        "observed": "Resolved by static trace. A waits on X. B waits on Y and is aborted; Y issues a request before B's asynchronous cleanup finishes, so A initially skips Y while Y.waiters is nonzero. B's outer finally now decrements waiters and synchronously wakes requestListeners when the last waiter releases an active run with a request or urgent notice. A then sees Y with zero waiters and resumes. If the request arrives after cleanup, the channel change callback at lines 711-714 supplies the wake instead."
+      },
+      {
+        "requirement": "Questions have no communication count cap, and get_context is not exposed.",
+        "location": "pi/lib/subagent-parent.ts:61-78,112-141; pi/lib/subagent-registry.ts:60-70,265-295; pi/agents/analysis.md:7",
+        "observed": "ask() checks nonempty content, one outstanding request and cancellation; it maintains no historical count or duplicate-question set. Resolving a request clears pending state, allowing the same question again. Channel tools are notify_parent, ask_parent and request_access, filtered by role capability; get_context is absent from these tool sets. Existing turn and execution deadlines still apply."
+      },
+      {
+        "requirement": "Notifications are typed, findings are retained and progress is replaced.",
+        "location": "pi/lib/subagent-parent.ts:19-50,113-139; pi/lib/subagent-runtime.ts:502-505,949",
+        "observed": "The schema permits progress, finding, warning and blocked. Progress replaces its prior value and delivery identity; repeated identical progress is a no-op. Other types append independent notices with UUIDs and delivery states. Communication inspection and terminal results expose retained notices."
+      },
+      {
+        "requirement": "Receipts isolate batches and support rejection, ambiguous delivery and recovery.",
+        "location": "pi/lib/subagent-parent.ts:37-50; pi/lib/subagent-runtime.ts:535-590; pi/extensions/csl-subagent.ts:138-142",
+        "observed": "stage() marks only pending items, and receipt() changes only entries matching its batch. A rejected send retries each item once; a missing receipt becomes unknown and retains the batch for a late acknowledgment. claim() removes batch ownership, preventing a late receipt from overwriting a claimed item. Counterexample: the sending-to-unknown recovery transition does not wake existing waits, as reported in TR-2."
+      },
+      {
+        "requirement": "Observation must expose communication state without claiming delivery.",
+        "location": "pi/lib/subagent-runtime.ts:788-815; pi/extensions/csl-subagent.ts:248-258",
+        "observed": "The list tool routes to inspect() or list(). These return summaries, communication state and activity timestamps without calling claim(), changing run.delivery or waiting for completion. Delivery is claimed by wait(), separately from observation."
+      },
+      {
+        "requirement": "Cross-run waits must surface pending requests and urgent notices without stealing from a dedicated waiter.",
+        "location": "pi/lib/subagent-runtime.ts:711-714,893-935",
+        "observed": "blocked() prioritizes the target run's request, then other active runs' requests with zero waiters, then eligible urgent notices. It returns the source runId and original waitingOn handle. Channel creation of a request or urgent notice wakes listeners, and the TR-1 cleanup now handles aborted ownership release. Receipt-driven urgency remains an uncovered transition with an observable liveness defect."
+      },
+      {
+        "requirement": "Active non-review runs accept scoped steering while reviewers remain isolated.",
+        "location": "pi/extensions/csl-subagent.ts:260-269; pi/lib/subagent-runtime.ts:425-455,683-719,756-762; pi/lib/subagent-registry.ts:355-437; pi/lib/subagent-session.ts:28-78; pi/agents/reviewer.md:5-7",
+        "observed": "Run-ID steering checks writer ownership, session and cwd, active state and accepting state. Before an Agent exists, steering accumulates in additional and enters the initial input; afterward it uses Agent.steer(). Reviewer capabilities never receive requestOwner, so steering is rejected even before reviewAccess is installed. Reviewers are non-resumable, start with fresh history, receive only scoped workspace tools plus request_access, and use a restricted resource loader with no discovered extensions, skills or agent files."
+      },
+      {
+        "requirement": "File requests and cancellation preserve exact run-local permission boundaries.",
+        "location": "pi/lib/subagent-parent.ts:61-109; pi/lib/subagent-runtime.ts:508-532; pi/lib/subagent-workspace.ts:83-88,305-323",
+        "observed": "Replies must match the pending request ID, and busy access requests reject duplicate replies across the read await. Run cancellation clears pending requests and rejects their promises. Ordinary access requests use a temporary exact-file scope and return an excerpt. Reviewer approval adds only the requested file to approvedReads for that workspace instance; failures roll back newly added access, and read operations still check run cancellation and current host read availability."
+      }
+    ],
+    "risks": [
+      "The supplied snapshot fingerprint could not be independently recomputed with the available read-only tools. The review covers the file contents returned during this pass; no drift was observed in the inspected Git diff and subsequent runtime reads."
+    ],
+    "previous": [
+      "TR-1 resolved: pi/lib/subagent-runtime.ts:930-934 now wakes other waits after the last aborted dedicated waiter releases an active run containing an outstanding request or urgent notice. The reported promise-continuation ordering no longer strands the other wait."
+    ],
+    "authorEvidence": "No separate author self-check report or execution results were supplied. The complete tests/pi-subagent.test.mjs source was examined after tracing implementation paths; its assertions cover repeated questions, channel receipts, scoped replies and session isolation. Those assertions are inherited test intent, not observed execution results. No tests were run.",
+    "limits": "Read-only re-review of all 12 supplied files, read from their beginnings through every continuation, plus relevant Git diffs and literal searches. No files or task state were changed, and no tests or host CLIs were run. The communication entry points, waiter ownership, receipt transitions, observation, steering and reviewer tool boundaries were traced statically. External Pi package behavior and unrelated worker, delegation, candidate and persistence internals were not independently audited."
+  },
+  "runId": "56a01b7f-cf60-4d7b-b160-33494a36abf7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+    },
+    {
+      "file": "pi/agents/reviewer.md",
+      "sha256": "0c4bcb5644b0e147d8ff79970e46b51e783dc357a8b516b1475d4f1e2dce1cfc"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-2: Cross-run urgent attention must wake an outstanding wait when an unconfirmed notification becomes eligible for attention. Category: concurrency/liveness. Severity: medium. at pi/lib/subagent-runtime.ts:553,581-590,900-920; pi/lib/subagent-parent.ts:35,40-48. Run Y emits a warning or blocked notice. Automatic delivery stages it as sending, but message_start does not confirm receipt. Caller A then waits on active run X; Y has no dedicated waiter. A excludes Y because sending notices are not urgent and suspends at line 912. After 30 seconds, the receipt timer changes Y's notice from sending to unknown. receipt() saves state but never wakes requestListeners. Both runs can remain active without producing another event. → Y now has an urgent unknown-delivery notice eligible for cross-run attention, but A remains asleep until another qualifying event, X's completion, cancellation or a deadline. Inspection would expose the notice, and a newly started wait would return attention, but the existing wait misses the recovery transition.. After receipt processing changes a notice into an eligible urgent state, wake requestListeners so existing waits reevaluate blocked(). Preserve batch isolation and avoid treating sending notices as confirmed delivery."
+  ],
+  "risks": [
+    "The supplied snapshot fingerprint could not be independently recomputed with the available read-only tools. The review covers the file contents returned during this pass; no drift was observed in the inspected Git diff and subsequent runtime reads."
+  ],
+  "previous": [
+    "TR-1 resolved: pi/lib/subagent-runtime.ts:930-934 now wakes other waits after the last aborted dedicated waiter releases an active run containing an outstanding request or urgent notice. The reported promise-continuation ordering no longer strands the other wait."
+  ],
+  "checks": "TR-1: releasing an aborted dedicated wait must make its outstanding request visible to other waits. (pi/lib/subagent-runtime.ts:893-935): Resolved by static trace. A waits on X. B waits on Y and is aborted; Y issues a request before B's asynchronous cleanup finishes, so A initially skips Y while Y.waiters is nonzero. B's outer finally now decrements waiters and synchronously wakes requestListeners when the last waiter releases an active run with a request or urgent notice. A then sees Y with zero waiters and resumes. If the request arrives after cleanup, the channel change callback at lines 711-714 supplies the wake instead.\nQuestions have no communication count cap, and get_context is not exposed. (pi/lib/subagent-parent.ts:61-78,112-141; pi/lib/subagent-registry.ts:60-70,265-295; pi/agents/analysis.md:7): ask() checks nonempty content, one outstanding request and cancellation; it maintains no historical count or duplicate-question set. Resolving a request clears pending state, allowing the same question again. Channel tools are notify_parent, ask_parent and request_access, filtered by role capability; get_context is absent from these tool sets. Existing turn and execution deadlines still apply.\nNotifications are typed, findings are retained and progress is replaced. (pi/lib/subagent-parent.ts:19-50,113-139; pi/lib/subagent-runtime.ts:502-505,949): The schema permits progress, finding, warning and blocked. Progress replaces its prior value and delivery identity; repeated identical progress is a no-op. Other types append independent notices with UUIDs and delivery states. Communication inspection and terminal results expose retained notices.\nReceipts isolate batches and support rejection, ambiguous delivery and recovery. (pi/lib/subagent-parent.ts:37-50; pi/lib/subagent-runtime.ts:535-590; pi/extensions/csl-subagent.ts:138-142): stage() marks only pending items, and receipt() changes only entries matching its batch. A rejected send retries each item once; a missing receipt becomes unknown and retains the batch for a late acknowledgment. claim() removes batch ownership, preventing a late receipt from overwriting a claimed item. Counterexample: the sending-to-unknown recovery transition does not wake existing waits, as reported in TR-2.\nObservation must expose communication state without claiming delivery. (pi/lib/subagent-runtime.ts:788-815; pi/extensions/csl-subagent.ts:248-258): The list tool routes to inspect() or list(). These return summaries, communication state and activity timestamps without calling claim(), changing run.delivery or waiting for completion. Delivery is claimed by wait(), separately from observation.\nCross-run waits must surface pending requests and urgent notices without stealing from a dedicated waiter. (pi/lib/subagent-runtime.ts:711-714,893-935): blocked() prioritizes the target run's request, then other active runs' requests with zero waiters, then eligible urgent notices. It returns the source runId and original waitingOn handle. Channel creation of a request or urgent notice wakes listeners, and the TR-1 cleanup now handles aborted ownership release. Receipt-driven urgency remains an uncovered transition with an observable liveness defect.\nActive non-review runs accept scoped steering while reviewers remain isolated. (pi/extensions/csl-subagent.ts:260-269; pi/lib/subagent-runtime.ts:425-455,683-719,756-762; pi/lib/subagent-registry.ts:355-437; pi/lib/subagent-session.ts:28-78; pi/agents/reviewer.md:5-7): Run-ID steering checks writer ownership, session and cwd, active state and accepting state. Before an Agent exists, steering accumulates in additional and enters the initial input; afterward it uses Agent.steer(). Reviewer capabilities never receive requestOwner, so steering is rejected even before reviewAccess is installed. Reviewers are non-resumable, start with fresh history, receive only scoped workspace tools plus request_access, and use a restricted resource loader with no discovered extensions, skills or agent files.\nFile requests and cancellation preserve exact run-local permission boundaries. (pi/lib/subagent-parent.ts:61-109; pi/lib/subagent-runtime.ts:508-532; pi/lib/subagent-workspace.ts:83-88,305-323): Replies must match the pending request ID, and busy access requests reject duplicate replies across the read await. Run cancellation clears pending requests and rejects their promises. Ordinary access requests use a temporary exact-file scope and return an excerpt. Reviewer approval adds only the requested file to approvedReads for that workspace instance; failures roll back newly added access, and read operations still check run cancellation and current host read availability.",
+  "authorEvidence": "No separate author self-check report or execution results were supplied. The complete tests/pi-subagent.test.mjs source was examined after tracing implementation paths; its assertions cover repeated questions, channel receipts, scoped replies and session isolation. Those assertions are inherited test intent, not observed execution results. No tests were run.",
+  "limits": "Read-only re-review of all 12 supplied files, read from their beginnings through every continuation, plus relevant Git diffs and literal searches. No files or task state were changed, and no tests or host CLIs were run. The communication entry points, waiter ownership, receipt transitions, observation, steering and reviewer tool boundaries were traced statically. External Pi package behavior and unrelated worker, delegation, candidate and persistence internals were not independently audited."
+}

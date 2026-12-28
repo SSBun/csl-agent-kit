@@ -1,0 +1,14 @@
+{"id":"finish-artifact-migration","version":1,"type":"task.created","at":"2026-12-17T08:26:39.518Z","change":{"status":"pending","planRevision":1}}
+{"id":"finish-artifact-migration","version":2,"type":"task.start","at":"2026-12-17T08:26:39.589Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"finish-artifact-migration","version":3,"type":"task.node","at":"2026-12-17T08:26:39.695Z","change":{"status":"in_progress","planRevision":1,"nodeId":"copy","nodeStatus":"in_progress"}}
+{"id":"finish-artifact-migration","version":4,"type":"task.node","at":"2026-12-17T08:28:27.539Z","change":{"status":"in_progress","planRevision":1,"nodeId":"copy","nodeStatus":"completed"}}
+{"id":"finish-artifact-migration","version":5,"type":"task.node","at":"2026-12-17T08:28:28.063Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"finish-artifact-migration","version":6,"type":"task.node","at":"2026-12-17T08:28:28.606Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"finish-artifact-migration","version":7,"type":"task.describe","at":"2026-12-17T08:28:29.103Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"finish-artifact-migration","version":8,"type":"task.result","at":"2026-12-17T08:28:29.619Z","change":{"status":"in_progress","planRevision":1,"targetId":"all"}}
+{"id":"finish-artifact-migration","version":9,"type":"task.note","at":"2026-12-17T08:28:30.106Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"finish-artifact-migration","version":10,"type":"task.assess","at":"2026-12-17T08:28:30.593Z","change":{"status":"in_review","planRevision":1}}
+{"id":"finish-artifact-migration","version":11,"type":"task.feedback","at":"2026-12-17T08:33:59.808Z","change":{"status":"in_review","planRevision":1}}
+{"id":"finish-artifact-migration","version":12,"type":"task.report","at":"2026-12-17T08:34:14.763Z","change":{"status":"in_review","planRevision":1}}
+{"id":"finish-artifact-migration","version":13,"type":"task.verify","at":"2026-12-17T08:34:15.353Z","change":{"status":"in_review","planRevision":1}}
+{"id":"finish-artifact-migration","version":14,"type":"task.complete","at":"2026-12-17T08:34:15.936Z","change":{"status":"completed","planRevision":1}}

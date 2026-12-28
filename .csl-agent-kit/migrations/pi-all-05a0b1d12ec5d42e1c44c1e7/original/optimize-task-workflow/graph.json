@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "task-evidence-tools"
+    },
+    {
+      "id": "n2",
+      "taskId": "task-finalize-low-risk"
+    },
+    {
+      "id": "n3",
+      "taskId": "task-recovery-navigation"
+    },
+    {
+      "id": "n4",
+      "taskId": "task-capability-preflight"
+    },
+    {
+      "id": "n5",
+      "taskId": "task-contract-dedup"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "kind": "after"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "kind": "after"
+    }
+  ]
+}

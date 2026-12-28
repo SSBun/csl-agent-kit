@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "make-guard-drive-goal-to-completion",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Guard 像目标监督者一样判断进展并继续派发",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "变更 Guard 配置才要求再次确认。普通问答和读取主会话直接回复，在已授予的任务范围内明确要求派发或控制时直接处理并回报结果。"
+    },
+    {
+      "id": "t2",
+      "description": "主 Agent 正常结束且目标尚未达成时，Guard 用公开结果核对完成条件，按已获授权和设定的时机给出具体下一条指令。Guard 持续检查，直到能用证据确认完成或确有需要用户处理的阻碍。"
+    },
+    {
+      "id": "t3",
+      "description": "继续循环保留真实用户确认、显式中止或暂停、纯定时派发设置和投递去重。没有进展时避免反复发送同一句催促。"
+    },
+    {
+      "id": "t4",
+      "description": "用户只需在 Guard 聊天中说明 Goal。Guard 从明确的目标提取可核验的完成判据并复述确认，目标不足以判断完成时只问缺失点。已有明确的完成条件和用户限制仍适用。"
+    }
+  ],
+  "scope": "修复 Pi Guard 自然语言确认及主动监督，在隔离的本地任务验证。截图中的业务 Guard 与主会话未修改、重启或恢复。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/make-guard-drive-goal-to-completion.md",
+    "sha256": "4aad9c148d60fe2411dde078256800c90dc07565881276760427fa2f5097830e",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 23:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 隔离 Pi 1.9.0 查询主 Agent 最新回复直接返回，明确派发只提交一次，配置提案在确认前未写入。见 observations.json。\n- T2: 真实 Guard 在目标只问是否继续后判定未完成并下达具体指令，主 Agent 写入和读回文件，Guard 引用公开证据后完成。另验证有证据的阻碍触发暂停。见 observations.json。\n- T3: 隔离实际确认框及目标中止保持派发约束，纯定时模式观察结束事件但不派发。重复指令只送达一次，无效证据不完成。见 observations.json。\n- T4: 单条 Goal 产生可核验判据并随 Goal 确认，未要求额外填职责；含糊目标只回一条必要问题。见 observations.json。\n- Review gate: Required — 审查目标评估、自动操作和用户持有边界。",
+    "verification": "",
+    "block": "- Reason: 当前会话缺少可调度独立新上下文并限定只读的 Reviewer。实现、隔离运行和固定快照已核对。\n- Unblock when: 独立只读 Reviewer 可核对当前快照和证据，并根据审查结果完成最终核验。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

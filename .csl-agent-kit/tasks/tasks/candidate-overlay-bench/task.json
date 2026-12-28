@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "candidate-overlay-bench",
   "title": "Candidate 跨文件审查四组配对实验",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "collect",
-      "description": "冻结样本，采集四组模型反馈"
+      "description": "冻结样本，采集四组模型反馈",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "核对证据与误报，完成配对统计"
+      "description": "核对证据与误报，完成配对统计",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T06:32:02.033Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "实验性可探索视图提高配对辨别，普通8/8、CSL6/8。单模型单轮，未改产品。",
   "review": {
-    "grade": "R1",
     "reason": "交付为单次实验报告与观察记录，范围限定合成项目，无产品消费者或配置变更，可直接撤回。逐条核对并重算配对统计。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/report.md",
@@ -106,5 +111,13 @@
     "evidence": "再次读取64条评分和对应记录，核对各组告警、命中和探索次数。",
     "at": "2026-12-16T06:38:23.765Z"
   },
-  "completedAt": "2026-12-16T06:38:24.023Z"
+  "completedAt": "2026-12-16T06:38:24.023Z",
+  "notes": [
+    {
+      "at": "2026-12-16T06:38:23.765Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

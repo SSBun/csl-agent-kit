@@ -1,0 +1,60 @@
+{
+  "schema": "task/v2",
+  "id": "npm-cli-interactive-installer-with-prompts",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "NPM CLI Interactive Installer With Prompts",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Inspect current package shape and TypeScript CLI SOP constraints."
+    },
+    {
+      "id": "s2",
+      "description": "Add an npm `bin` CLI entry for `csl-agent-kit`."
+    },
+    {
+      "id": "s3",
+      "description": "Implement `csl-agent-kit install` with a `prompts` multiselect panel and non-interactive flags for tests/automation."
+    },
+    {
+      "id": "s4",
+      "description": "Reimplement install operations in Node instead of wrapping `scripts/install.sh`."
+    },
+    {
+      "id": "s5",
+      "description": "Update package metadata and README install docs."
+    },
+    {
+      "id": "s6",
+      "description": "Run syntax, JSON, dry-run, package, and diff verification; record review evidence."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/npm-cli-interactive-installer-with-prompts.md",
+    "sha256": "eb242daa3600169dd5bac41be7030dbf37dba6e089cfe47f45fc1631a25de18e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Inspect current package shape and TypeScript CLI SOP constraints.\n- [x] Add an npm `bin` CLI entry for `csl-agent-kit`.\n- [x] Implement `csl-agent-kit install` with a `prompts` multiselect panel and non-interactive flags for tests/automation.\n- [x] Reimplement install operations in Node instead of wrapping `scripts/install.sh`.\n- [x] Update package metadata and README install docs.\n- [x] Run syntax, JSON, dry-run, package, and diff verification; record review evidence.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

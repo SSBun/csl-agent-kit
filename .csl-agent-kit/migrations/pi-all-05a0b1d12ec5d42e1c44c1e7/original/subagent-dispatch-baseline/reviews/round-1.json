@@ -1,0 +1,82 @@
+{
+  "taskId": "subagent-dispatch-baseline",
+  "snapshot": "snapshot:subagent-dispatch-baseline:2607a1a58716247cb78775c8d823bb17fe052f72ff52b4e68122ea534e1df2b9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2607a1a58716247cb78775c8d823bb17fe052f72ff52b4e68122ea534e1df2b9",
+  "files": [
+    "evals/subagent/dispatch.md",
+    "evals/subagent/dispatch.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Provide 12 synthetic bundles spanning three investigation sizes.",
+        "location": "evals/subagent/dispatch.mjs:12-44; evals/reviewer/cases.mjs:121-139",
+        "observed": "Static inspection establishes four project pools with four variants each, four bundles for each width of 1, 2 and 4 modules, and 60 matrix rows. Assertions reject unexpected pool sizes and duplicate bundle IDs. The four-module selection rotates through all four variants of each project. Source templates yield the documented 3–14 files per bundle."
+      },
+      {
+        "requirement": "Provide five modes with appropriate dispatch guidance.",
+        "location": "evals/subagent/dispatch.mjs:5-11,45-56; evals/subagent/dispatch.md:33-47",
+        "observed": "Requests support solo, serial, parallel, autonomous and reviewed. Only serial and parallel receive prescribed investigation splits; autonomous receives no recommended decomposition. Unknown IDs, modes and extra arguments fail before output. Documentation requires actual trajectory checks, fresh same-snapshot review, and blocked status when legitimate review setup is unavailable."
+      },
+      {
+        "requirement": "Separate blind model inputs from human adjudication keys.",
+        "location": "evals/subagent/dispatch.mjs:27-38,43-56; evals/subagent/dispatch.md:19-29,45",
+        "observed": "Request output contains only task and files; oracle output contains module identities and expected issues. Matrix rows contain IDs, modes and counts without expected issues. The generator itself contains keys, so separation depends on the documented isolated collection environment that denies access to the generator, matrix, keys and other responses. The documentation explicitly states that the generator does not enforce a sandbox."
+      },
+      {
+        "requirement": "Remain offline and preserve the existing live collector and scorer.",
+        "location": "evals/subagent/dispatch.mjs:1-58; evals/subagent/run.mjs:68-97; evals/subagent/dispatch.md:3,29",
+        "observed": "The new generator constructs JSON and reads its own source for a digest; it neither imports nor invokes the live collector. The existing collector independently requires --live. No collector, model execution, fixture execution or automatic scoring was performed during this review."
+      },
+      {
+        "requirement": "Explain version limitations and the limits of the evaluation.",
+        "location": "evals/subagent/dispatch.md:5-15,31,35-47; pi/lib/subagent-registry.ts:64,265-276; pi/extensions/csl-subagent.ts:253-274; pi/lib/subagent-runtime.ts:453-462,523-542",
+        "observed": "Local code supports the documented Analysis question/notification tools, runId steering and capacity metrics. Guidance distinguishes compilation from runtime equivalence, warns against substituting workspace results for committed-version results, and requires capability checks before communication runs. It also identifies correlated variants, limited synthetic scale, missing usage, unsuccessful samples and paired-comparison denominators."
+      }
+    ],
+    "risks": [
+      "The historical 8313cc9 source and TypeScript-check records were not supplied. Their claimed results remain unverified author evidence; this does not block the offline generator guarantees.",
+      "The supplied snapshot fingerprint could not be independently recomputed with the available tools. Both target files were reported as untracked, with no Git diff; reads establish reviewed content but not cryptographic snapshot identity."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined the claims in dispatch.md separately from source inspection. Local capability claims match the inspected code. Historical compilation claims were not independently verified. No separate author test logs were supplied.",
+    "limits": "Read-only offline Sprint 1 review. Both review.files were read completely, followed by relevant fixture producers and granted runtime excerpts. Checks were static only; no tests or commands were executed. Findings: none. Live collection, runtime correctness and automatic scoring were outside scope."
+  },
+  "runId": "940cff96-088a-4eae-aed3-589254b7f157",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "evals/reviewer/cases.mjs",
+      "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+    },
+    {
+      "file": "evals/subagent/run.mjs",
+      "sha256": "0158a810f23918d2f64fcfa415a52606588493dd9e69fbe763a2852213f92753"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "The historical 8313cc9 source and TypeScript-check records were not supplied. Their claimed results remain unverified author evidence; this does not block the offline generator guarantees.",
+    "The supplied snapshot fingerprint could not be independently recomputed with the available tools. Both target files were reported as untracked, with no Git diff; reads establish reviewed content but not cryptographic snapshot identity."
+  ],
+  "previous": [],
+  "checks": "Provide 12 synthetic bundles spanning three investigation sizes. (evals/subagent/dispatch.mjs:12-44; evals/reviewer/cases.mjs:121-139): Static inspection establishes four project pools with four variants each, four bundles for each width of 1, 2 and 4 modules, and 60 matrix rows. Assertions reject unexpected pool sizes and duplicate bundle IDs. The four-module selection rotates through all four variants of each project. Source templates yield the documented 3–14 files per bundle.\nProvide five modes with appropriate dispatch guidance. (evals/subagent/dispatch.mjs:5-11,45-56; evals/subagent/dispatch.md:33-47): Requests support solo, serial, parallel, autonomous and reviewed. Only serial and parallel receive prescribed investigation splits; autonomous receives no recommended decomposition. Unknown IDs, modes and extra arguments fail before output. Documentation requires actual trajectory checks, fresh same-snapshot review, and blocked status when legitimate review setup is unavailable.\nSeparate blind model inputs from human adjudication keys. (evals/subagent/dispatch.mjs:27-38,43-56; evals/subagent/dispatch.md:19-29,45): Request output contains only task and files; oracle output contains module identities and expected issues. Matrix rows contain IDs, modes and counts without expected issues. The generator itself contains keys, so separation depends on the documented isolated collection environment that denies access to the generator, matrix, keys and other responses. The documentation explicitly states that the generator does not enforce a sandbox.\nRemain offline and preserve the existing live collector and scorer. (evals/subagent/dispatch.mjs:1-58; evals/subagent/run.mjs:68-97; evals/subagent/dispatch.md:3,29): The new generator constructs JSON and reads its own source for a digest; it neither imports nor invokes the live collector. The existing collector independently requires --live. No collector, model execution, fixture execution or automatic scoring was performed during this review.\nExplain version limitations and the limits of the evaluation. (evals/subagent/dispatch.md:5-15,31,35-47; pi/lib/subagent-registry.ts:64,265-276; pi/extensions/csl-subagent.ts:253-274; pi/lib/subagent-runtime.ts:453-462,523-542): Local code supports the documented Analysis question/notification tools, runId steering and capacity metrics. Guidance distinguishes compilation from runtime equivalence, warns against substituting workspace results for committed-version results, and requires capability checks before communication runs. It also identifies correlated variants, limited synthetic scale, missing usage, unsuccessful samples and paired-comparison denominators.",
+  "authorEvidence": "Examined the claims in dispatch.md separately from source inspection. Local capability claims match the inspected code. Historical compilation claims were not independently verified. No separate author test logs were supplied.",
+  "limits": "Read-only offline Sprint 1 review. Both review.files were read completely, followed by relevant fixture producers and granted runtime excerpts. Checks were static only; no tests or commands were executed. Findings: none. Live collection, runtime correctness and automatic scoring were outside scope."
+}

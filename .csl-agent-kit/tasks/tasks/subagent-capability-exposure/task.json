@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-capability-exposure",
   "title": "统一子代理能力和宿主工具暴露控制",
   "version": 13,
@@ -21,11 +21,17 @@
   "steps": [
     {
       "id": "policy",
-      "description": "统一能力配置与运行时工具过滤"
+      "description": "统一能力配置与运行时工具过滤",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核验按角色和单次控制、动态撤权及兼容性"
+      "description": "核验按角色和单次控制、动态撤权及兼容性",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T10:13:34.798Z",
@@ -49,9 +55,8 @@
   "childVersions": {},
   "summary": "用户通过 Subagent 设置管理 Full Agent 可委派的宿主工具、记忆、Skills、规则和专业角色原生工具。保留 Pi 禁委派工具、角色内建上限与审批。未改用户设置，未运行单元套件。",
   "review": {
-    "grade": "R2",
     "reason": "用户权限配置与执行入口",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -172,6 +177,12 @@
       "kind": "review",
       "text": "独立审查无阻塞项，复核了目录、设置、授权交集及确认中的撤销。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T10:23:40.276Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

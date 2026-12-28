@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "task-solo-mode",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将自主模式命名为 SOLO 并统一框架免确认边界",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自主执行模式统一使用 SOLO 名称，配置、Skill、设置入口和运行时说明保持一致。"
+    },
+    {
+      "id": "t2",
+      "description": "SOLO 完全跳过原 Task 二次确认分级，Agent 自行处理目标范围内的操作决策并尽量完成最终结果；对已授权范围内的外部发布及 X SOP 自行要求的框架级二次确认，仅说明动作后继续执行。"
+    },
+    {
+      "id": "t3",
+      "description": "不绕过宿主或工具强制审批、更高优先级安全限制及用户明确暂停，不把模式查询或切换视为恢复旧批次的命令。"
+    },
+    {
+      "id": "t4",
+      "description": "Pi 配置入口加载当前 SOLO 实现，重载后不再因旧模块枚举拒绝 solo；明确区分代码缓存与旧安装副本。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/task-solo-mode.md",
+    "sha256": "a713d90142bc0916e82bf9905c4e37abe3426c5951f598f6114cae73f77dba54",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-14 15:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/task-solo-mode/reviews/round-01.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/task-solo-mode/reviews/round-02.md",
+        "integrity": "unverified"
+      },
+      {
+        "report": "artifacts/task-solo-mode/reviews/round-03.md",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. 统一模式名称、持久化读取兼容与配置入口。\n2. 将 SOLO 分支放在确认分级之前，统一发布与 SOP 的框架免确认规则。\n3. 更新文档、Context 和针对性回归／场景用例，验证允许的检查。\n4. 完成逐目标自检、独立审查与最终验证。",
+    "result": "- T1: solo／SOLO 名称贯穿解析器、CLI、Pi与Skill；隔离CLI观察旧autonomous只读归一且哈希未变，新写入solo保留其他设置。见 self-check.md。\n- T2: 协议在L0–L4前分支continue_solo，runtime注入实际包含整个分级跳过和X／发布／SOP确认转通知规则；10场景静态核对，未做模型回放或真实发布。\n- T3: 协议、Skill、稳定Contract和SOP应用边界一致保留真实暂停／宿主审批／实质防护；mode查询不恢复旧批次。非法配置隔离Hook观察confirm降级，用户配置及X批次未改。\n- T4: 实际已安装jiti、同进程临时副本复现旧缓存错误；helper定向驱逐直接依赖缓存后同一路径接受solo并解析solo。详见reload-self-check.md；未操作用户当前TUI或真实设置。\n- Review gate: Passed — 用户授权重试后fresh只读Reviewer 5b2df2c9-23dc-439f-9e6d-962bdfea95bf 无发现，round-03已保存；主会话复核17文件与聚合身份无漂移，补齐内容绑定。",
+    "verification": "- Passed: 最终语法、Context及diff检查通过，17/17文件与当前复审快照一致且报告匹配。同进程jiti回归修复观察见reload-self-check.md；未运行测试套件、实际TUI或修改用户设置。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

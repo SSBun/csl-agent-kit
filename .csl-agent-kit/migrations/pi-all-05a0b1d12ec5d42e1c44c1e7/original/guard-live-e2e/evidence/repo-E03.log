@@ -1,0 +1,29 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-onr9ezdc E03 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264482.027 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264482.175 call_2 created tool {"missionId":"d24d27906293bd55f46a","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264482.503 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264483.103 call_4 registered tool {"schema":"task/v3","id":"mission-d24d27906293bd55f46a-1","title":"Concurrent #1","version":2,"updatedAt"
+1264483.32 call_5 spawn tool Focused task: mission-d24d27906293bd55f46a-1
+1264483.529 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264483.53 call_7 spawn tool {"runId":"f0bdbb17-3e28-4bdb-9289-680ad122c3b9","panelTaskId":"mission-d24d27906293bd55f46a-1","panelTitl
+1264483.53 branch A
+1264483.662 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264483.663 branch B
+1264483.665 call_9 spawn tool {"runId":"355629d8-c599-4190-a0aa-d7fcc84c5ca4","panelTaskId":"mission-d24d27906293bd55f46a-1","panelTitl
+1264483.762 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264483.765 branch C
+1264483.77 call_11 spawn tool {"runId":"d92fb9b1-0d37-4f5e-a6d4-d06f794b9a15","panelTaskId":"mission-d24d27906293bd55f46a-1","panelTitl
+1264483.813 overlap ['f0bdbb17-3e28-4bdb-9289-680ad122c3b9', '355629d8-c599-4190-a0aa-d7fcc84c5ca4', 'd92fb9b1-0d37-4f5e-a6d4-d06f794b9a15']
+1264483.894 before ESC {'f0bdbb17-3e28-4bdb-9289-680ad122c3b9': 'completed', '355629d8-c599-4190-a0aa-d7fcc84c5ca4': 'completed', 'd92fb9b1-0d37-4f5e-a6d4-d06f794b9a15': 'running'}
+1264483.894 ESC running
+1264484.052 call_12 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1264484.985 after ESC {'f0bdbb17-3e28-4bdb-9289-680ad122c3b9': 'completed', '355629d8-c599-4190-a0aa-d7fcc84c5ca4': 'completed', 'd92fb9b1-0d37-4f5e-a6d4-d06f794b9a15': 'completed'}
+1264484.985 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798444231681, 'taskId': 'mission-d24d27906293bd55f46a-1', 'runId': 1, 'attemptId': '74f7183c9f72f2a56407'}
+1264484.985 PASS interrupt E03
+e\":\"analysis\",\"model\":\"fixture/fixture\",\"status\":\"running\",\"turns\":0,\"createdAt\":1798444231465,\"startedAt\":1798444231465,\"toolCalls\":0,\"usage\":{\"input\":0,\"output\":0,\"total\":0,\"estimatedUSD\":null}}"}]]
+["tool_execution_start","csl_subagent_wait",null,null,null]
+["tool_execution_end","csl_subagent_wait",null,true,[{"type":"text","text":"Wait interrupted"}]]
+["agent_settled",null,true,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,false,null,null]
+

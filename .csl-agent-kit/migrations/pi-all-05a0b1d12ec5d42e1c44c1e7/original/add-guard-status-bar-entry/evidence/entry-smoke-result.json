@@ -1,0 +1,23 @@
+{
+  "testsRun": false,
+  "realBusinessOperations": false,
+  "sdkVersion": "1.8.0",
+  "idleWithoutGuardOrModel": true,
+  "configureWithoutExecution": true,
+  "invalidConfigurationPreservesDraft": true,
+  "readOnlyAndInvalidCredentialsDenied": true,
+  "oldOwnerDenied": true,
+  "targetAndUnknownHoldsPreserved": true,
+  "cancelPreservesDraft": true,
+  "setupWizardSavesWithoutStarting": true,
+  "idleReloadReconnectsWithoutStarting": true,
+  "explicitStartAndSameWindowHandoff": true,
+  "duplicateStartCreatesOneGuard": true,
+  "manualChatAfterDeployment": true,
+  "existingLifecycleAfterHandoff": true,
+  "repeatedRequestReusesStoppedGuard": true,
+  "closedOwnerCannotReopenOrFinishStartup": true,
+  "modelCalls": 2,
+  "businessPrompts": 0,
+  "status": "passed"
+}

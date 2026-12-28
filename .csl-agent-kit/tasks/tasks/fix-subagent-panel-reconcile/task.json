@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "fix-subagent-panel-reconcile",
   "title": "修复子代理主面板状态与审查核销",
   "version": 20,
@@ -24,11 +24,17 @@
   "steps": [
     {
       "id": "fix",
-      "description": "修复面板与审查状态判断"
+      "description": "修复面板与审查状态判断",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核查显示和生命周期边界"
+      "description": "核查显示和生命周期边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T03:15:07.123Z",
@@ -68,6 +74,12 @@
       "kind": "review",
       "text": "已复核 TR-1、状态发布、报告归档与文件证据校验。独立审查无阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T03:23:02.836Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v19: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -86,9 +98,8 @@
   ],
   "summary": "两处修复和反馈事件序号修正完成，TypeScript、脚本语法与差异检查通过，未运行测试。",
   "review": {
-    "grade": "R2",
     "reason": "复核 TR-1 及原始两项要求",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/role-e2e.mjs",

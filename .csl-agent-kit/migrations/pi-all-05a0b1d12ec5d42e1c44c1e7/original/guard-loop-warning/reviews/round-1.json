@@ -1,0 +1,118 @@
+{
+  "taskId": "guard-loop-warning",
+  "snapshot": "snapshot:guard-loop-warning:7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "tests/guard-controller.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "普通 Loop 已确认取消仅产生独立 warning，后续仍按原调度派发，末轮结束，成功后清除提醒。",
+        "location": "pi/lib/guard-loop.ts:100；pi/lib/embedded-guard.ts:547",
+        "observed": "cancelled 与 completed 均结算 finished；取消增加 failed 并设置 warning，成功删除 warning。结算按原 cadence、schedule 和 round.due 计算 nextAt，达到 rounds 后置 completed 并删除当前 round。failed 回复不会推翻已持久化的普通 Loop 闭合；显式 blocked 仍优先保持。未发现阻断缺陷。"
+      },
+      {
+        "requirement": "提醒与调度状态分离，并可查看末轮失败。",
+        "location": "pi/lib/guard-label.ts:28；pi/lib/guard-runtime-preview.ts:128；pi/lib/embedded-guard.ts:272",
+        "observed": "warning 独立于 status，列表和详情保留提醒，面板通过 attentionTip 展示。反向检查：completed 不进入常驻 activeGuards，但仍能通过 open/inspect 查看末轮 warning，符合合同所述完成计划详情保留提醒。"
+      },
+      {
+        "requirement": "保留未确认交付、显式暂停与恢复边界。",
+        "location": "pi/lib/embedded-guard.ts:287；pi/lib/embedded-guard.ts:363；pi/lib/embedded-guard.ts:454；pi/lib/guard-loop.ts:105",
+        "observed": "未确认 reservation 阻止结算；blocked note 保留最终回复后转 unknown，unknown 阻止自动派发且不能直接 resume。pause/stop 移除 pending，迟到的 settled 不会重新推进计划。resolve reconciled 保持 paused，需显式 resume；旧工具绑定 Loop 仍要求原交付凭据。"
+      },
+      {
+        "requirement": "Goal 不改变调度，旧暂停或不确定计划不自动恢复。",
+        "location": "pi/lib/embedded-guard.ts:118；pi/lib/embedded-guard.ts:582；pi/lib/guard-controller.ts:44",
+        "observed": "Goal 保留阶段评估、进展与原 nextAt 决策路径；普通工具失败不再直接作为交付失败，但任务阻塞和不确定效果仍进入保持状态。恢复时无 pending 的 paused/unknown 记录不会转 waiting；新增自动闭合恢复仅适用于有 pending、未声明 blocked、Task 已闭合的普通 Loop。"
+      },
+      {
+        "requirement": "静态核对实际入口、状态消费者与交付材料。",
+        "location": "pi/extensions/csl-guard.ts:170；bin/tasks/lifecycle.js:141；tests/guard-controller.test.mjs:59",
+        "observed": "已从扩展事件入口追踪 receive、toolGate、settled、计时派发和持久化恢复，并直接检查 Task 取消状态生产者与日历计算依赖。八个指定文件均从头读完并跟随全部续读；已检查相关 Git diff。测试代码覆盖取消、成功清除、截止时间、旧交付恢复和过期 wake，但未执行测试。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "未提供独立作者自检结果或运行记录；仓库测试仅作为静态材料检查，不视为通过证据。",
+    "limits": "本次为单轮只读静态审查，未运行测试、未修改文件。审查当前工作区指定文件及相关依赖；所给快照指纹与审查期间漂移由宿主校验，本次未独立计算。"
+  },
+  "runId": "f482b123-614b-468f-92fe-3860f7648cb8",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/guard-controller.ts",
+      "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "1cea399e635426876ec0ef7b88b577f0df8b8e80a950b4de4d9fcc6bb6f37781"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "ddd89cf5e7ee55bf4bafda4b93fc5d1630dd8d94dd46ca62f5abb35163d044c2"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "13cdf0d5f733ff4e88e344e1448688dd25064d302a22094dc6c60409cbabe8ee"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "普通 Loop 已确认取消仅产生独立 warning，后续仍按原调度派发，末轮结束，成功后清除提醒。 (pi/lib/guard-loop.ts:100；pi/lib/embedded-guard.ts:547): cancelled 与 completed 均结算 finished；取消增加 failed 并设置 warning，成功删除 warning。结算按原 cadence、schedule 和 round.due 计算 nextAt，达到 rounds 后置 completed 并删除当前 round。failed 回复不会推翻已持久化的普通 Loop 闭合；显式 blocked 仍优先保持。未发现阻断缺陷。\n提醒与调度状态分离，并可查看末轮失败。 (pi/lib/guard-label.ts:28；pi/lib/guard-runtime-preview.ts:128；pi/lib/embedded-guard.ts:272): warning 独立于 status，列表和详情保留提醒，面板通过 attentionTip 展示。反向检查：completed 不进入常驻 activeGuards，但仍能通过 open/inspect 查看末轮 warning，符合合同所述完成计划详情保留提醒。\n保留未确认交付、显式暂停与恢复边界。 (pi/lib/embedded-guard.ts:287；pi/lib/embedded-guard.ts:363；pi/lib/embedded-guard.ts:454；pi/lib/guard-loop.ts:105): 未确认 reservation 阻止结算；blocked note 保留最终回复后转 unknown，unknown 阻止自动派发且不能直接 resume。pause/stop 移除 pending，迟到的 settled 不会重新推进计划。resolve reconciled 保持 paused，需显式 resume；旧工具绑定 Loop 仍要求原交付凭据。\nGoal 不改变调度，旧暂停或不确定计划不自动恢复。 (pi/lib/embedded-guard.ts:118；pi/lib/embedded-guard.ts:582；pi/lib/guard-controller.ts:44): Goal 保留阶段评估、进展与原 nextAt 决策路径；普通工具失败不再直接作为交付失败，但任务阻塞和不确定效果仍进入保持状态。恢复时无 pending 的 paused/unknown 记录不会转 waiting；新增自动闭合恢复仅适用于有 pending、未声明 blocked、Task 已闭合的普通 Loop。\n静态核对实际入口、状态消费者与交付材料。 (pi/extensions/csl-guard.ts:170；bin/tasks/lifecycle.js:141；tests/guard-controller.test.mjs:59): 已从扩展事件入口追踪 receive、toolGate、settled、计时派发和持久化恢复，并直接检查 Task 取消状态生产者与日历计算依赖。八个指定文件均从头读完并跟随全部续读；已检查相关 Git diff。测试代码覆盖取消、成功清除、截止时间、旧交付恢复和过期 wake，但未执行测试。",
+  "authorEvidence": "未提供独立作者自检结果或运行记录；仓库测试仅作为静态材料检查，不视为通过证据。",
+  "limits": "本次为单轮只读静态审查，未运行测试、未修改文件。审查当前工作区指定文件及相关依赖；所给快照指纹与审查期间漂移由宿主校验，本次未独立计算。"
+}

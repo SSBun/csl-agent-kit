@@ -1,0 +1,215 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-live-eval",
+  "title": "真实 Pi 子代理验收与专项评测",
+  "version": 28,
+  "updatedAt": "2026-12-20T03:07:29.449Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T02:48:17.884Z",
+  "scope": "真实运行验收、隔离对照实验及可复用评测",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "live",
+      "description": "核查真实 Pi 协作、通信、恢复和面板"
+    },
+    {
+      "id": "eval",
+      "description": "可重复的同题三模式对照及指标"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "prepare",
+      "description": "核实运行环境并构建隔离样例和评测"
+    },
+    {
+      "id": "run",
+      "description": "实测三模式和验收场景"
+    },
+    {
+      "id": "verify",
+      "description": "核对指标与验收记录"
+    }
+  ],
+  "startedAt": "2026-12-20T02:48:28.656Z",
+  "states": {
+    "prepare": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:02:22.705Z",
+      "result": "核对候选输出和 changes 嵌套字段。新增四方 ref 记录及比较。",
+      "finishedAt": "2026-12-20T03:02:46.319Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:02:46.474Z",
+      "result": "重新真实运行 chain/fault，四方 id、revision、digest 一致。三模式、通信和 TUI 记录与源码摘要复核。",
+      "finishedAt": "2026-12-20T03:04:44.486Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-20T03:04:44.634Z",
+      "result": "七项复算通过，负例篡改 Reviewer revision 后评分失败。TUI 缺陷单列。",
+      "finishedAt": "2026-12-20T03:04:44.778Z"
+    }
+  },
+  "results": {
+    "live": "Pi 1.10.0 与真实模型在 tmux 执行，tui.jsonl 记录停滞、压缩 7070 Token、重启与 130104ms 长等待。主面板 slow 和待答时隐藏，已核实筛选代码并记录。",
+    "eval": "evals/subagent 真实模型七项最终样本通过，同题耗时 11499/27087/22875ms。重新运行对照候选链并比对四方引用，离线负控拒绝版本变化。源码摘要相符。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-20T03:02:18.309Z",
+      "kind": "reset",
+      "text": "独立审查输出格式无效。加强精确候选身份核验，重新采集和评估。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T03:06:50.016Z",
+      "kind": "review",
+      "text": "复审已确认 TR-1 四方引用一致，独立核对最终两项记录并通过版本错配负控。面板缺陷与样本限制已明确。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "summary": "真实验收与可复跑评测完成，预跑和限制已单列。主面板异常可见性未通过，仅记录问题。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核候选引用与评分",
+    "status": "passed",
+    "files": [
+      {
+        "file": "evals/subagent/README.md",
+        "sha256": "3b9ee1189a08092029c3ded60001deb4668c288da0b779fed5e357599e2d9252",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/chain.json",
+        "sha256": "1322babc668b8f151c0dbb7d010be2a8dd0d0278feb94180a9bf218a96935074",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/communication.json",
+        "sha256": "3d23461edc85da90d5f2e2a1eb6f9bb5515d7676f856f956df3bedb0af35a033",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/dispatch.json",
+        "sha256": "479454e8a7979269d887af6592e7ff13d0bde43cc16fd08cd67b7c57ea3a865f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/fault.json",
+        "sha256": "517f4aed83ed1f04af7e8c23f6deab6825f4c6d9f53a480222a3227a1f8885f4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/parallel.json",
+        "sha256": "fee0f8c9d02bcfcb112fe739d40ecd70f17f667dc9474b6a12ec157994a4bf19",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/pilot.json",
+        "sha256": "17a5d23b90c052a589ac89257ddf19740924539690063ead2860042e225ce579",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/prelink.json",
+        "sha256": "9de042dea79ba50ddb5ba6db225da519c6cd77e46cac672e0c9d407fc1ee38c4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/serial.json",
+        "sha256": "8b74525f82d873a030ac3b7cf7cd5e7b437210b470d7892eb7df3ce44a798a4a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/solo.json",
+        "sha256": "b25da94d04d662f7326cd4a3dfeeab8438a969cd74319d69b4b16fe82df480ce",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/evidence/tui.jsonl",
+        "sha256": "237de5acf8f584bdfb4b4ffbcd3c80d1a5b3c382d1eba6b2e4a6020371969ae8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/probe.ts",
+        "sha256": "24070fa16750e0ecba98554bed91d730b2d531568e452489d27b2aff5b46fb97",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/report.md",
+        "sha256": "1a554eeeb0fc06a20af6f0e0aa85dcf8a4577f80bdf3e367645646decfe217d2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/run.mjs",
+        "sha256": "0158a810f23918d2f64fcfa415a52606588493dd9e69fbe763a2852213f92753",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/subagent/score.mjs",
+        "sha256": "121f6828be31b3493cee185d77ba3ed19f98c1025386e195c592fe1bfa382b6c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c6865da936b5a496f7fade8c9e396c55f5e5bd63b37cb94f5344d1b7f02d89af",
+    "snapshot": "snapshot:subagent-live-eval:c6865da936b5a496f7fade8c9e396c55f5e5bd63b37cb94f5344d1b7f02d89af",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839",
+        "git": "eb11b3172240f56e8d8f3bf3a52cdbc4f0127c849a9963ce9023fb6bc340012f"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "b39f7917fee2b6dff277a723db47d8d8a481a3f534d87ed58c3063496250aefa"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "2bad07075ca1feb0e94bf88f5c2a70ddc4be3565e22969c120b206d553a0b80c"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "13943e24-78ba-4fd7-b127-5145f6bd2def",
+      "snapshot": "snapshot:subagent-live-eval:c6865da936b5a496f7fade8c9e396c55f5e5bd63b37cb94f5344d1b7f02d89af",
+      "outcome": "no blocking findings",
+      "archiveHash": "926a22a9c3ad3e8fa8446a7de059d02e97af2edcb23d7bba04f23fc142dbb5d1"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终离线 7/7、语法及探针类型检查通过。任务审查 passed。事后确认提醒首次出现 drift，核查 reviewScope 要求 required，与已报告 passed 冲突，重查待办已清空。TUI 主面板筛选异常保留。",
+    "at": "2026-12-20T03:07:28.719Z"
+  },
+  "completedAt": "2026-12-20T03:07:29.449Z"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "initial-repo-map-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Initial Repo Map Skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Define `repo-map` as a lightweight pre-exploration skill for unknown repositories or unfamiliar modules."
+    },
+    {
+      "id": "s2",
+      "description": "Include optional CodeGraph indexing/query workflow with `rg`/manifest fallback."
+    },
+    {
+      "id": "s3",
+      "description": "Emphasize key types/classes, responsibilities, entry points, and call/impact relationships."
+    },
+    {
+      "id": "s4",
+      "description": "Add `repo-map` to the README skill table and install count."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the new skill and record verification."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/initial-repo-map-skill.md",
+    "sha256": "dc160b4180585a47ac46619063f4971f92e42cabf91666b94af5118f1fae8257",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Define `repo-map` as a lightweight pre-exploration skill for unknown repositories or unfamiliar modules.\n- [x] Include optional CodeGraph indexing/query workflow with `rg`/manifest fallback.\n- [x] Emphasize key types/classes, responsibilities, entry points, and call/impact relationships.\n- [x] Add `repo-map` to the README skill table and install count.\n- [x] Validate the new skill and record verification.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

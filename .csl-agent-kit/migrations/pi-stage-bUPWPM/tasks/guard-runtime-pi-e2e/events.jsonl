@@ -1,0 +1,14 @@
+{"id":"guard-runtime-pi-e2e","version":1,"seq":1,"type":"task.created","at":"2026-12-23T09:15:06.339Z","change":{"status":"pending","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":2,"seq":2,"type":"task.start","at":"2026-12-23T09:15:13.887Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":3,"seq":3,"type":"task.node","at":"2026-12-23T09:15:44.708Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"in_progress"}}
+{"id":"guard-runtime-pi-e2e","version":4,"seq":4,"type":"task.node","at":"2026-12-23T09:22:46.341Z","change":{"status":"in_progress","planRevision":1,"nodeId":"build","nodeStatus":"completed"}}
+{"id":"guard-runtime-pi-e2e","version":5,"seq":5,"type":"task.node","at":"2026-12-23T09:22:46.593Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"guard-runtime-pi-e2e","version":6,"seq":6,"type":"task.node","at":"2026-12-23T09:24:11.877Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"guard-runtime-pi-e2e","version":7,"seq":7,"type":"task.describe","at":"2026-12-23T09:24:12.006Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":8,"seq":8,"type":"task.result","at":"2026-12-23T09:24:12.127Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"guard-runtime-pi-e2e","version":9,"seq":9,"type":"task.note","at":"2026-12-23T09:24:12.250Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":10,"seq":10,"type":"task.assess","at":"2026-12-23T09:24:12.388Z","change":{"status":"in_review","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":11,"seq":11,"type":"task.feedback","at":"2026-12-23T09:26:00.031Z","change":{"status":"in_review","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":12,"seq":12,"type":"task.report","at":"2026-12-23T09:26:07.128Z","change":{"status":"in_review","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":13,"seq":13,"type":"task.note","at":"2026-12-23T09:26:21.268Z","change":{"status":"in_review","planRevision":1}}
+{"id":"guard-runtime-pi-e2e","version":14,"seq":14,"type":"task.complete","at":"2026-12-23T09:26:21.596Z","change":{"status":"completed","planRevision":1}}

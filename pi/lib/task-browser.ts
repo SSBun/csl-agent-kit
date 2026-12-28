@@ -4,7 +4,7 @@ import { PanelSelection, copyRecord, copyRow, copySection } from "./task-copy.ts
 import { Markdown, matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { PlanView } from "./task-plan-view.ts";
 import { running, statusBadge } from "./task-dag.ts";
-import type { CheckpointPage, Section } from "./task-detail.ts";
+import type { ProgressPage, Section } from "./task-detail.ts";
 import { WorkflowView } from "./task-workflow.ts";
 import { columns } from "./workspace-preview.ts";
 
@@ -60,7 +60,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		let frame = 0, notice = "", visible: string[] = [], lineIndex = 0;
 		let unavailable = false, copying = false;
 		function animate(active: boolean) {
-			const live = detail && !checkpointArchive && sections[section]?.live;
+			const live = detail && !progressArchive && sections[section]?.live;
 			if (!live) { clearInterval(poll); poll = undefined; }
 			else if (!poll) {
 				poll = setInterval(refresh, 3000);
@@ -109,31 +109,31 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		let preview: { sections: Section[]; section: number; offset: number; index: number; item: ResourceAction } | undefined;
 		let resourceFooter = "";
 		let expanded = false, summaryOffset = 0;
-		let checkpointArchive: { pages: (CheckpointPage & { offset: number })[]; index: number; returnOffset: number } | undefined;
-		function openCheckpoints(read: NonNullable<Section["checkpointPage"]>) {
+		let progressArchive: { pages: (ProgressPage & { offset: number })[]; index: number; returnOffset: number } | undefined;
+		function openProgress(read: NonNullable<Section["progressPage"]>) {
 			try {
-				checkpointArchive = { pages: [{ ...read(), offset: 0 }], index: 0, returnOffset: offset };
+				progressArchive = { pages: [{ ...read(), offset: 0 }], index: 0, returnOffset: offset };
 				selectSection(section);
-			} catch { notice = "Checkpoint history unavailable · Press C to retry"; }
+			} catch { notice = "Progress history unavailable · Press C to retry"; }
 		}
-		function pageCheckpoints(delta: number) {
-			const archive = checkpointArchive!;
+		function pageProgress(delta: number) {
+			const archive = progressArchive!;
 			const next = archive.index + delta;
 			if (next < 0) return;
 			const current = archive.pages[archive.index];
 			if (next === archive.pages.length) {
 				if (current.nextBefore === null) return;
-				try { archive.pages.push({ ...sections[section].checkpointPage!(current.nextBefore), offset: 0 }); }
-				catch { notice = "Checkpoint page unavailable · Try again"; return; }
+				try { archive.pages.push({ ...sections[section].progressPage!(current.nextBefore), offset: 0 }); }
+				catch { notice = "Progress page unavailable · Try again"; return; }
 			}
 			current.offset = offset;
 			archive.index = next;
 			selectSection(section);
 			offset = archive.pages[next].offset;
 		}
-		function closeCheckpoints() {
-			const back = checkpointArchive!.returnOffset;
-			checkpointArchive = undefined;
+		function closeProgress() {
+			const back = progressArchive!.returnOffset;
+			progressArchive = undefined;
 			selectSection(section);
 			offset = back;
 		}
@@ -208,7 +208,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			if (target.section === "Results" && target.verification) verificationJump = true;
 		}
 		function changeSection(index: number) {
-			checkpointArchive = undefined;
+			progressArchive = undefined;
 			expanded = false;
 			verificationJump = false;
 			selectSection(index);
@@ -221,7 +221,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			section = (index + sections.length) % sections.length;
 			const current = sections[section];
 			taskHits = [];
-			const body = checkpointArchive?.pages[checkpointArchive.index].body ?? ((expanded && current.expanded) || current.body);
+			const body = progressArchive?.pages[progressArchive.index].body ?? ((expanded && current.expanded) || current.body);
 			const source = clean(body.replace(/\r\n?/g, "\n").replaceAll("\t", "    "));
 			detail = new Markdown(source, 0, 0, getMarkdownTheme());
 			offset = 0;
@@ -229,7 +229,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		}
 		let opened: BrowseRow | undefined;
 		function refresh() {
-			if (selection.held || checkpointArchive) return;
+			if (selection.held || progressArchive) return;
 			if (detail && sections[section]?.live && opened) {
 				const scroll = offset;
 				const linkKey = links()[linkIndex]?.key;
@@ -248,7 +248,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			tui.requestRender();
 		}
 		function openRow(row: BrowseRow) {
-			checkpointArchive = undefined;
+			progressArchive = undefined;
 			expanded = false;
 			workflow = new WorkflowView();
 			plan = new PlanView();
@@ -274,7 +274,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					if (detail) value = copyRecord(files?.sections ?? preview?.sections ?? sections);
 					else if (row) value = row.sections ? copyRecord(row.sections()) : row.detail();
 				} else if (mode === "tab") {
-					value = detail ? checkpointArchive?.pages[checkpointArchive.index].body ?? copySection(sections[section]) : rows.map(copyRow).join("\n");
+					value = detail ? progressArchive?.pages[progressArchive.index].body ?? copySection(sections[section]) : rows.map(copyRow).join("\n");
 				} else if (detail) value = visible.slice(lineIndex).find(s => stripVTControlCharacters(s).trim()) ?? "";
 				else if (row) value = copyRow(row);
 				value = stripVTControlCharacters(value);
@@ -439,22 +439,22 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					return;
 				}
 				const artifacts = detail && sections[section].artifacts;
-				const readCheckpoints = detail && sections[section].checkpointPage;
+				const readProgress = detail && sections[section].progressPage;
 				if (detail && sections[section].execution && plan.key(data)) return tui.requestRender();
 				if (detail && sections[section].execution && plan.child && data === "o") {
 					follow({ tab: 0, key: plan.child });
 					tui.requestRender();
 					return;
 				}
-				if (readCheckpoints && (data === "c" || data === "C")) {
-					if (checkpointArchive) closeCheckpoints();
-					else openCheckpoints(readCheckpoints);
-				} else if (checkpointArchive && (data === "[" || data === "]")) pageCheckpoints(data === "[" ? -1 : 1);
+				if (readProgress && (data === "c" || data === "C")) {
+					if (progressArchive) closeProgress();
+					else openProgress(readProgress);
+				} else if (progressArchive && (data === "[" || data === "]")) pageProgress(data === "[" ? -1 : 1);
 				else if (artifacts?.length && (data === 'f' || data === 'F')) {
 					files = { sections, section, offset, linkIndex };
 					sections = [{ name: 'Deliverables', resources: artifacts, body: artifacts.map(r => r.label).join('\n') }];
 					selectSection(0);
-				} else if (detail && !checkpointArchive && sections[section].expanded && (data === 'd' || data === 'D')) {
+				} else if (detail && !progressArchive && sections[section].expanded && (data === 'd' || data === 'D')) {
 					const link = linkIndex;
 					if (!expanded) summaryOffset = offset;
 					const start = detail.render(Math.max(2, box.width - 2 * box.inset)).length;
@@ -480,7 +480,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					if (hadSelection) { tui.requestRender(); return; }
 					if (preview) { closePreview(); tui.requestRender(); return; }
 					if (files) { closeFiles(); tui.requestRender(); return; }
-					if (checkpointArchive) { closeCheckpoints(); tui.requestRender(); return; }
+					if (progressArchive) { closeProgress(); tui.requestRender(); return; }
 					const back = trail.pop();
 					if (back) {
 						tab = back.tab;
@@ -496,7 +496,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				} else if (detail && links().length && (data === "[" || data === "]")) {
 					revealTask = !!sections[section].taskGroups;
 					linkIndex = (linkIndex + (data === "[" ? -1 : 1) + links().length) % links().length;
-				} else if (detail && !checkpointArchive && matchesKey(data, "enter") && links().length) follow();
+				} else if (detail && !progressArchive && matchesKey(data, "enter") && links().length) follow();
 				else if (matchesKey(data, "enter") && !detail) {
 					const row = pages[tab][positions[tab]];
 					if (!row) return;
@@ -773,8 +773,8 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				else if (resources?.length) resourceHint = `[Enter] Preview · [O] Open · Up/Down ${linkIndex + 1}/${resources.length} · ${files ? 'p Copy ref · Esc Results' : 'Tab Sections'}`;
 				resourceFooter = notice || selection.active ? "" : keysText(resourceHint);
 				const monitorHint = monitor ? keysText(`${staleView ? "Refresh failed · Retrying · " : ""}↑↓ Move  Space Toggle  Enter ${workflow.action ? "Open" : "Details"}  f Focus  e/c All  Y Copy  `) + (link ? `${links().length > 1 ? "[] " : ""}O ${link.key}  ` : "") + keysText("Tab Views  Esc Back") : "";
-				const shortcuts = detail ? (sections[section].checkpointPage ? 'C Checkpoints · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
-				const archiveHint = checkpointArchive ? `Page ${checkpointArchive.index + 1} · [ Newer  ] Older · Esc History · ↑↓ Scroll` : "";
+				const shortcuts = detail ? (sections[section].progressPage ? 'C Progress · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
+				const archiveHint = progressArchive ? `Page ${progressArchive.index + 1} · [ Newer  ] Older · Esc History · ↑↓ Scroll` : "";
 				const planHint = execution ? keysText(`${execution.notice ? "! Notice  " : ""}${staleView ? "Refresh failed · " : ""}↑↓ Move  Space Toggle  ${plan.child ? "o Child  " : ""}f Focus  e/c All  Y Copy  Tab Views  Esc Back`) + jump : "";
 				const defaultControls = selection.active ? keysText("Ctrl+C Copy · Esc Clear") : archiveHint ? keysText(archiveHint) : planHint || monitorHint || keysText(shortcuts) + (sections[section]?.taskGroups ? keysText(jump) : jump) + keysText(detail && sections[section].taskGroups && link ? copyHelp : hints + " · " + copyHelp);
 				const controls = !detail && tab === SOP_TAB && !selection.active

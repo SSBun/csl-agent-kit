@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "@ssbun/csl-agent-kit@5.2.0",
+    "name": "@ssbun/csl-agent-kit",
+    "version": "5.2.0",
+    "size": 1722380,
+    "unpackedSize": 3356798,
+    "shasum": "eb3c6fa4c8eff83f172d462324e92873aefd17f2",
+    "integrity": "sha512-qoblO8Q/mBqFh0jZEKqnPnvVjMpmJo9ShGo5tHURh6wcblJ4O68kbsEaPkRMRafRr79U0MfmlaXVAa8+W9Q67g==",
+    "filename": "ssbun-csl-agent-kit-5.2.0.tgz",
+    "files": [
+      {
+        "path": ".agents/plugins/marketplace.json",
+        "size": 1124,
+        "mode": 420
+      },
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "size": 884,
+        "mode": 420
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "size": 1780,
+        "mode": 420
+      },
+      {
+        "path": ".codex-plugin/plugin.json",
+        "size": 1259,
+        "mode": 420
+      },
+      {
+        "path": ".cursor-plugin/marketplace.json",
+        "size": 884,
+        "mode": 420
+      },
+      {
+        "path": ".cursor-plugin/plugin.json",
+        "size": 700,
+        "mode": 420
+      },
+      {
+        "path": "CHANGELOG.md",
+        "size": 12483,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1060,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 13376,
+        "mode": 420
+      },
+      {
+        "path": "bin/csl-agent-kit.js",
+        "size": 22056,
+        "mode": 493
+      },
+      {
+        "path": "bin/guards/bridge.js",
+        "size": 19243,
+        "mode": 420
+      },
+      {
+        "path": "bin/guards/client.js",
+        "size": 5408,
+        "mode": 420
+      },
+      {
+        "path": "bin/guards/daemon.js",
+        "size": 26981,
+        "mode": 420
+      },
+      {
+        "path": "bin/guards/navigation.js",
+        "size": 2499,
+        "mode": 420
+      },
+      {
+        "path": "bin/guards/runtime.js",
+        "size": 10842,
+        "mode": 420
+      },
+      {
+        "path": "bin/guards/schedule.js",
+        "size": 4787,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/agent.js",
+        "size": 15925,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/cli.js",
+        "size": 8102,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/daemon.js",
+        "size": 12469,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/endpoint.js",
+        "size": 1834,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/library.js",
+        "size": 2598,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/live.js",
+        "size": 3373,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/maintenance.js",
+        "size": 3134,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/migration.js",
+        "size": 6687,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/model-config.js",
+        "size": 3655,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/queue.js",
+        "size": 12142,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/recall-index.js",
+        "size": 1412,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/recent.js",
+        "size": 1439,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/runtime-files.js",
+        "size": 2807,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/service.js",
+        "size": 4668,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/store.js",
+        "size": 15755,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/web-assets.js",
+        "size": 1047,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/web/dashboard.css",
+        "size": 18421,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/web/dashboard.html",
+        "size": 7842,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/web/dashboard.js",
+        "size": 17231,
+        "mode": 420
+      },
+      {
+        "path": "bin/memory/web/detail-renderer.js",
+        "size": 4858,
+        "mode": 420
+      },
+      {
+        "path": "commands/doc-sync.md",
+        "size": 2712,
+        "mode": 420
+      },
+      {
+        "path": "commands/sop-activate.md",
+        "size": 3557,
+        "mode": 420
+      },
+      {
+        "path": "hooks/codex-lifecycle.json",
+        "size": 453,
+        "mode": 420
+      },
+      {
+        "path": "hooks/hooks.json",
+        "size": 6950,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 3136,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-ansi.ts",
+        "size": 5116,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-context-hooks.ts",
+        "size": 16426,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-guard.ts",
+        "size": 12236,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-model-presets.ts",
+        "size": 5954,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-panel.ts",
+        "size": 2941,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-settings.ts",
+        "size": 8469,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-skill-commands.ts",
+        "size": 4882,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/csl-task-overlay.ts",
+        "size": 26783,
+        "mode": 420
+      },
+      {
+        "path": "pi/extensions/openai-codex-fast.ts",
+        "size": 10096,
+        "mode": 420
+      },
+      {
+        "path": "pi/GUARDS.md",
+        "size": 8667,
+        "mode": 420
+      },
+      {
+        "path": "pi/lib/csl-settings.ts",
+        "size": 4781,
+        "mode": 420
+      },
+      {
+        "path": "pi/lib/memory-bridge.ts",
+        "size": 10419,
+        "mode": 420
+      },
+      {
+        "path": "pi/lib/panel.ts",
+        "size": 407,
+        "mode": 420
+      },
+      {
+        "path": "prompts/yx-approve-all.md",
+        "size": 1021,
+        "mode": 420
+      },
+      {
+        "path": "scripts/install.sh",
+        "size": 221,
+        "mode": 493
+      },
+      {
+        "path": "skills/dev/align/references/align-method.md",
+        "size": 2096,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/align/SKILL.md",
+        "size": 1798,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/beautiful-mermaid/SKILL.md",
+        "size": 2251,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/brainstorming/SKILL.md",
+        "size": 2878,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/bug-fix/SKILL.md",
+        "size": 4419,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/code-inline-review/evals/trigger_cases.json",
+        "size": 691,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/code-inline-review/references/comment-format.md",
+        "size": 2426,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/code-inline-review/scripts/preview-clean.js",
+        "size": 3148,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/code-inline-review/SKILL.md",
+        "size": 3403,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/commit-guard/evals/trigger_cases.json",
+        "size": 644,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/commit-guard/references/commit-guard.md",
+        "size": 4618,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/commit-guard/scripts/check-commit.js",
+        "size": 14291,
+        "mode": 493
+      },
+      {
+        "path": "skills/dev/commit-guard/SKILL.md",
+        "size": 3092,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/eli5/SKILL.md",
+        "size": 346,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/git-conflict/SKILL.md",
+        "size": 1788,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/project-index/scripts/project-index.js",
+        "size": 20956,
+        "mode": 493
+      },
+      {
+        "path": "skills/dev/project-index/SKILL.md",
+        "size": 3199,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/references/repo-map-android-example.md",
+        "size": 2884,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/references/repo-map-apple-example.md",
+        "size": 3158,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/references/repo-map-backend-example.md",
+        "size": 2967,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/references/repo-map-web-example.md",
+        "size": 3237,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/references/repo-map-workflow.md",
+        "size": 3555,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/repo-map/SKILL.md",
+        "size": 3580,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/tldr/evals/semantic_config.json",
+        "size": 3124,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/tldr/evals/trigger_cases.json",
+        "size": 2045,
+        "mode": 420
+      },
+      {
+        "path": "skills/dev/tldr/SKILL.md",
+        "size": 3881,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/create-app-icon/assets/icon-style-catalog.png",
+        "size": 1071072,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/create-app-icon/references/chrome-extension-icons.md",
+        "size": 3916,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/create-app-icon/references/icon-styles.md",
+        "size": 3347,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/create-app-icon/scripts/remove-green-background.mjs",
+        "size": 7722,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/create-app-icon/SKILL.md",
+        "size": 4204,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/figma-describe/references/tree-output-format.md",
+        "size": 1468,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/figma-describe/SKILL.md",
+        "size": 1944,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/venom-cli/SKILL.md",
+        "size": 3821,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/evals/semantic_config.json",
+        "size": 2905,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/evals/trigger_cases.json",
+        "size": 2093,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/references/approval-workflow.md",
+        "size": 1924,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/references/daemon-workflow.md",
+        "size": 2997,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/references/manifest-schema.md",
+        "size": 5879,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/references/task-creation.md",
+        "size": 6949,
+        "mode": 420
+      },
+      {
+        "path": "skills/domain/yunxiao/scripts/yunxiao.mjs",
+        "size": 88658,
+        "mode": 493
+      },
+      {
+        "path": "skills/domain/yunxiao/SKILL.md",
+        "size": 4377,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-guard/evals/trigger_cases.json",
+        "size": 1454,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-guard/references/tool-contract.md",
+        "size": 8152,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-guard/SKILL.md",
+        "size": 3401,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/agents/openai.yaml",
+        "size": 251,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/evals/semantic_config.json",
+        "size": 1096,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/evals/trigger_cases.json",
+        "size": 663,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/agent-memory.md",
+        "size": 257,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/agent-rules.md",
+        "size": 225,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/code-inline-review-commit.md",
+        "size": 277,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/csl-agent-kit-contract.md",
+        "size": 245,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-after-tool.md",
+        "size": 262,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-before-tool.md",
+        "size": 263,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-interrupt.md",
+        "size": 261,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-prompt-submit.md",
+        "size": 265,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-end.md",
+        "size": 263,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-session-start.md",
+        "size": 265,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/itermate-codex-stop.md",
+        "size": 256,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/memory-maintenance.md",
+        "size": 346,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/hooks/refresh-tab-title.md",
+        "size": 226,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/references/codex-protocol.json",
+        "size": 4309,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+        "size": 19358,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/references/session-start-protocols.json",
+        "size": 1032,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/agent-hooks.js",
+        "size": 791,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/check-code-review-commit.js",
+        "size": 269,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/itermate-codex-status.js",
+        "size": 2210,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/lib/cli.js",
+        "size": 10611,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/lib/native-hook.js",
+        "size": 5179,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/lib/rule.js",
+        "size": 15134,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/lib/runtime.js",
+        "size": 12175,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/lib/store.js",
+        "size": 14317,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/memory-enqueue.js",
+        "size": 1007,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/read-agent-memory.js",
+        "size": 2549,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/read-agent-rules.js",
+        "size": 1301,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+        "size": 972,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/refresh-tab-title.js",
+        "size": 27151,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-hooks/scripts/validate-rules.js",
+        "size": 2011,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-hooks/SKILL.md",
+        "size": 8444,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-memory/references/recording-prompt.md",
+        "size": 9665,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-memory/SKILL.md",
+        "size": 16158,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/evals/migration_cases.json",
+        "size": 3899,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/evals/trigger_cases.json",
+        "size": 1754,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/references/memory-migration.md",
+        "size": 4736,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/references/storage.md",
+        "size": 5234,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/references/task-storage-migration.md",
+        "size": 4247,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-migration/SKILL.md",
+        "size": 8719,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-rules/agent-rules.md",
+        "size": 942,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-rules/SKILL.md",
+        "size": 2866,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/asd-ste100/assets/page-73-image-170.jpeg",
+        "size": 36040,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/asd-ste100/dictionary.json",
+        "size": 787532,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/asd-ste100/NOTICE.md",
+        "size": 2637,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/asd-ste100/writing-rules.md",
+        "size": 153361,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/code-style/swift-style.md",
+        "size": 4219,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/process-sop-example.md",
+        "size": 2652,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/references/rule-sop-example.md",
+        "size": 3025,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/scripts/sop-candidates.js",
+        "size": 5427,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-sops/scripts/sop-summaries.sh",
+        "size": 2641,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/agent-sops/SKILL.md",
+        "size": 9095,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/sops/asd-ste100-writing.md",
+        "size": 11845,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/sops/code-style.md",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/agent-sops/sops/concept-metro.md",
+        "size": 5440,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/archive/evals/semantic_config.json",
+        "size": 1571,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/archive/evals/trigger_cases.json",
+        "size": 1199,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/archive/scripts/archive-session.mjs",
+        "size": 6091,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/archive/SKILL.md",
+        "size": 3337,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/skill-quality/evals/semantic_config.json",
+        "size": 804,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/skill-quality/evals/trigger_cases.json",
+        "size": 753,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/skill-quality/scripts/check.js",
+        "size": 18056,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/skill-quality/SKILL.md",
+        "size": 2801,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/task-core.js",
+        "size": 60211,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/task-evidence.js",
+        "size": 9337,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+        "size": 5173,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/task-reports.js",
+        "size": 8721,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+        "size": 4071,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/topic-cli.js",
+        "size": 7991,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+        "size": 44393,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/protocols/task-alignment-evaluation.md",
+        "size": 3542,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/protocols/task-review-grading.md",
+        "size": 6781,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/protocols/task-state-transitions.md",
+        "size": 4793,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+        "size": 13840,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+        "size": 3763,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+        "size": 13334,
+        "mode": 493
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js",
+        "size": 15557,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-core-lib/shared/scripts/task-mode.js",
+        "size": 2210,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/agents/openai.yaml",
+        "size": 240,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/review_gate_cases.json",
+        "size": 6045,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/review_stall_cases.json",
+        "size": 4110,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/self_assessment_cases.json",
+        "size": 6590,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/semantic_config.json",
+        "size": 906,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/task_ownership_cases.json",
+        "size": 2650,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/evals/trigger_cases.json",
+        "size": 1437,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/artifacts.md",
+        "size": 2211,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/finalize.md",
+        "size": 1798,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/pause-resume.md",
+        "size": 6941,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/record-contract.md",
+        "size": 6075,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/review-loop.md",
+        "size": 9454,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/references/self-assessment.md",
+        "size": 4235,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-execute/SKILL.md",
+        "size": 6992,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-grill/SKILL.md",
+        "size": 1504,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-mode/evals/confirmation_cases.json",
+        "size": 3306,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-mode/evals/trigger_cases.json",
+        "size": 727,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-mode/references/configuration.md",
+        "size": 1880,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-mode/SKILL.md",
+        "size": 5417,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-plan/agents/openai.yaml",
+        "size": 203,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-plan/evals/semantic_config.json",
+        "size": 584,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-plan/evals/trigger_cases.json",
+        "size": 977,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-plan/SKILL.md",
+        "size": 5527,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-queue/agents/openai.yaml",
+        "size": 231,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-queue/evals/semantic_config.json",
+        "size": 598,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-queue/evals/trigger_cases.json",
+        "size": 836,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-queue/SKILL.md",
+        "size": 7546,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/evals/contract_cases.json",
+        "size": 11429,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/evals/semantic_config.json",
+        "size": 2415,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/evals/trigger_cases.json",
+        "size": 1957,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/references/code_review_checklist.md",
+        "size": 2269,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/references/coding_standards.md",
+        "size": 2339,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/references/common_antipatterns.md",
+        "size": 2491,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/references/review_workflow.md",
+        "size": 12442,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-review/SKILL.md",
+        "size": 9497,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-topic/evals/trigger_cases.json",
+        "size": 1005,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-topic/references/topic-contract.md",
+        "size": 17183,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task-topic/SKILL.md",
+        "size": 9091,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task/agents/openai.yaml",
+        "size": 209,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task/evals/semantic_config.json",
+        "size": 432,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task/evals/trigger_cases.json",
+        "size": 697,
+        "mode": 420
+      },
+      {
+        "path": "skills/meta/task/SKILL.md",
+        "size": 2947,
+        "mode": 420
+      }
+    ],
+    "entryCount": 223,
+    "bundled": []
+  }
+]

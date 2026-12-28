@@ -1,0 +1,90 @@
+{
+  "taskId": "compact-memory-ui",
+  "snapshot": "snapshot:compact-memory-ui:2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363",
+  "files": [
+    "bin/memory/formation/bridge.js",
+    "bin/memory/panel-status.js",
+    "pi/extensions/csl-memory.ts",
+    "pi/extensions/csl-panel.ts",
+    "pi/lib/agent-activity.ts",
+    "pi/lib/guard-status.ts",
+    "pi/lib/memory-permission.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Compact Memory status without automatic review",
+        "location": "bin/memory/panel-status.js:11; bin/memory/formation/bridge.js:46; pi/extensions/csl-memory.ts:17",
+        "observed": "Status renders Mem with pending and failed counts, or a warning on queue errors. Polling and settled-turn capture update status without opening review. Review opens only through the registered command or footer action."
+      },
+      {
+        "requirement": "Map rendered Memory footer cells to the overlay",
+        "location": "pi/lib/guard-status.ts:16; pi/lib/guard-status.ts:64; pi/extensions/csl-memory.ts:29",
+        "observed": "The binding wraps the last TUI child, derives hit regions from rendered text using terminal cell widths, and rechecks the live label before opening. Modified and non-left clicks are excluded. Release and drag are consumed after a handled press; click generation and drag suppression rely on the supplied host contract. Shared bindings preserve Guard actions and restore original methods when the last action is removed."
+      },
+      {
+        "requirement": "Explicit command entry and settings-style review UI",
+        "location": "pi/extensions/csl-memory.ts:14; pi/lib/memory-permission.ts:35; pi/lib/settings-overlay.ts:299",
+        "observed": "/memory-review opens the same overlay as the footer action, with a concurrent-opening guard. The overlay uses the settings UI's centered bordered layout, tabs, scrolling, keyboard hints and sizing conventions. Overview and proposal views handle empty or concurrently invalidated selections."
+      },
+      {
+        "requirement": "Approval, revocation, error and retry paths preserve proposal identity",
+        "location": "pi/lib/memory-permission.ts:129; bin/memory/formation/control.js:30; bin/memory/formation/decisions.js:108; bin/memory/formation/queue.js:55",
+        "observed": "Decisions require confirmation, an active context, a fresh pending-state check and proposal hash validation. Writes validate scope and enabled epoch. Disabling changes the epoch and pauses queued work. Failed approved writes retain approved state and an error for explicit retry using the same idempotency key; the UI exposes retry and prevents rejection of already approved writes."
+      },
+      {
+        "requirement": "Compact panel status and activity entry remain connected",
+        "location": "pi/extensions/csl-panel.ts:89; pi/extensions/csl-panel.ts:127; pi/lib/agent-activity.ts:43",
+        "observed": "The panel bounds click targets to rendered rows and widths, pairs presses with target keys, and opens activity from the progress region or /workspace-activity. Status text defaults to false on load failure; proposal and subagent labels are conditional while icons remain. Activity provides scrolling and task/subagent navigation."
+      },
+      {
+        "requirement": "Read the complete seven-file review snapshot without tests",
+        "location": "bin/memory/formation/bridge.js; bin/memory/panel-status.js; pi/extensions/csl-memory.ts; pi/extensions/csl-panel.ts; pi/lib/agent-activity.ts; pi/lib/guard-status.ts; pi/lib/memory-permission.ts",
+        "observed": "Read all seven review.files from their beginnings through every continuation. Also traced relevant settings, Guard binding, control, decision, queue and worker source. No tests or mutations were performed. Findings: none."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied. The host API contract and owner responsibility for host integration were treated as task constraints, not independently verified observations.",
+    "limits": "Read-only current-source review for supplied snapshot snapshot:compact-memory-ui:2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363. Host verifies snapshot identity and integration separately. No runtime, terminal-rendering, or test verification was performed. Imported implementations outside the supplied file grants were not inspected."
+  },
+  "runId": "b34cb741-8244-4227-abc2-757549e697df",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+    },
+    {
+      "file": "pi/lib/settings-overlay.ts",
+      "sha256": "8fc9be8fcd893ccaf9bc738b30e7884ebec3aad3fb51983718f9e7f1a81ca89a"
+    },
+    {
+      "file": "pi/extensions/csl-guard.ts",
+      "sha256": "b7ae604b7f1a50fe6244dd7c01a3ad9921f5bce772f1dcec79cadb5e0aac4902"
+    },
+    {
+      "file": "bin/memory/formation/worker.js",
+      "sha256": "44e772e354ae10b80cf7a098f006e8254d9ed02ccea7b894fd00ad5db9c8970b"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Compact Memory status without automatic review (bin/memory/panel-status.js:11; bin/memory/formation/bridge.js:46; pi/extensions/csl-memory.ts:17): Status renders Mem with pending and failed counts, or a warning on queue errors. Polling and settled-turn capture update status without opening review. Review opens only through the registered command or footer action.\nMap rendered Memory footer cells to the overlay (pi/lib/guard-status.ts:16; pi/lib/guard-status.ts:64; pi/extensions/csl-memory.ts:29): The binding wraps the last TUI child, derives hit regions from rendered text using terminal cell widths, and rechecks the live label before opening. Modified and non-left clicks are excluded. Release and drag are consumed after a handled press; click generation and drag suppression rely on the supplied host contract. Shared bindings preserve Guard actions and restore original methods when the last action is removed.\nExplicit command entry and settings-style review UI (pi/extensions/csl-memory.ts:14; pi/lib/memory-permission.ts:35; pi/lib/settings-overlay.ts:299): /memory-review opens the same overlay as the footer action, with a concurrent-opening guard. The overlay uses the settings UI's centered bordered layout, tabs, scrolling, keyboard hints and sizing conventions. Overview and proposal views handle empty or concurrently invalidated selections.\nApproval, revocation, error and retry paths preserve proposal identity (pi/lib/memory-permission.ts:129; bin/memory/formation/control.js:30; bin/memory/formation/decisions.js:108; bin/memory/formation/queue.js:55): Decisions require confirmation, an active context, a fresh pending-state check and proposal hash validation. Writes validate scope and enabled epoch. Disabling changes the epoch and pauses queued work. Failed approved writes retain approved state and an error for explicit retry using the same idempotency key; the UI exposes retry and prevents rejection of already approved writes.\nCompact panel status and activity entry remain connected (pi/extensions/csl-panel.ts:89; pi/extensions/csl-panel.ts:127; pi/lib/agent-activity.ts:43): The panel bounds click targets to rendered rows and widths, pairs presses with target keys, and opens activity from the progress region or /workspace-activity. Status text defaults to false on load failure; proposal and subagent labels are conditional while icons remain. Activity provides scrolling and task/subagent navigation.\nRead the complete seven-file review snapshot without tests (bin/memory/formation/bridge.js; bin/memory/panel-status.js; pi/extensions/csl-memory.ts; pi/extensions/csl-panel.ts; pi/lib/agent-activity.ts; pi/lib/guard-status.ts; pi/lib/memory-permission.ts): Read all seven review.files from their beginnings through every continuation. Also traced relevant settings, Guard binding, control, decision, queue and worker source. No tests or mutations were performed. Findings: none.",
+  "authorEvidence": "None supplied. The host API contract and owner responsibility for host integration were treated as task constraints, not independently verified observations.",
+  "limits": "Read-only current-source review for supplied snapshot snapshot:compact-memory-ui:2ac65bccf16223a507f56c93ff61370e49c7312c16c8c8db351e6ed65f271363. Host verifies snapshot identity and integration separately. No runtime, terminal-rendering, or test verification was performed. Imported implementations outside the supplied file grants were not inspected."
+}

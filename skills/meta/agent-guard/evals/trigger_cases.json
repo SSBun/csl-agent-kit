@@ -13,7 +13,9 @@
     "重启这个 Guard，保留原职责和历史会话。",
     "Restart the current Guard session.",
     "看看交付监督现在什么状态，下次什么时候检查。",
-    "打开交付监督 Guard 的查看窗口。",
+    "查看当前 Mission 的执行历史。",
+    "设置 Loop Mission，每天检查一次状态。",
+    "上一次结果已核对，请恢复这个 Mission。",
     "修改这个 Guard 的职责，只检查约定的交付证据。"
   ],
   "should_not_trigger": [

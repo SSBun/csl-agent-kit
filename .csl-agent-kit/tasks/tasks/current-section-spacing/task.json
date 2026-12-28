@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "current-section-spacing",
   "title": "分隔 Current 任务目标与执行步骤",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "spacing",
-      "description": "增加不可选的分区留白"
+      "description": "增加不可选的分区留白",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对截图任务的布局与导航"
+      "description": "核对截图任务的布局与导航",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-15T16:27:14.165Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "Current 中标题和目标下留一行，再展示执行计划。",
   "review": {
-    "grade": "R1",
     "reason": "单文件只读布局，复用连接线跳过逻辑，影响限于 Current，原记录和空计划模拟验证，低风险可逆。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",
@@ -66,5 +71,13 @@
     "evidence": "核对显示留白仅在 graph: 标题前生成，逻辑计数保持原值。未运行单测。",
     "at": "2026-12-15T16:28:06.159Z"
   },
-  "completedAt": "2026-12-15T16:28:06.255Z"
+  "completedAt": "2026-12-15T16:28:06.255Z",
+  "notes": [
+    {
+      "at": "2026-12-15T16:28:06.159Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

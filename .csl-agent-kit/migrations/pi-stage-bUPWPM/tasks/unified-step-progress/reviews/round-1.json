@@ -1,0 +1,145 @@
+{
+  "taskId": "unified-step-progress",
+  "snapshot": "snapshot:unified-step-progress:94ed1437fa5b7868e929c2fbae49bd5e7e3601651b31b9f7ef23734ebccacbe2",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "94ed1437fa5b7868e929c2fbae49bd5e7e3601651b31b9f7ef23734ebccacbe2",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json",
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs",
+    ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md",
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/progress.js",
+    "bin/tasks/store.js",
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-copy.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-execution.ts",
+    "pi/lib/task-outcomes.ts",
+    "pi/lib/task-plan-view.ts",
+    "pi/lib/task-progress.ts",
+    "pi/lib/task-steps.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/references/operations.md",
+    "skills/meta/task/references/progress.md",
+    "tests/task-progress-e2e.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] Medium severity: Pi must select the most recent persisted step result when displaying “Latest progress.”",
+        "location": "pi/lib/task-workflow.ts:86",
+        "trigger": "Create a graph with two independent tracked nodes ordered [a, b], start both, report a summary for b, then report a newer summary for a. Pause the task without setting a task-level summary and open its Pi Overview. Both nodes have progress.at and neither has finishedAt.",
+        "impact": "The comparator reads b.progressLines?.at, but nodes expose progress, not progressLines. For this two-node case, sorting compares an empty timestamp against the other node’s actual timestamp and selects the older node b. Overview consequently labels b’s older summary as “Latest progress” and links to b, despite a having the newer persisted report. The same incorrect summary reaches overviewText and copied records.",
+        "fix": "Use b.progress?.at on the comparator’s left side, matching a.progress?.at on the right. Verify selection with independent nodes whose report order differs from plan order, including the paused-task Overview and its text output."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Use a single events.jsonl stream while keeping task version independent from event sequence.",
+        "location": "bin/tasks/files.js:283; bin/tasks/files.js:76; bin/tasks/store.js:168",
+        "observed": "Progress commits allocate seq from the event tail, retain current.version, and append their complete payload as task.progress. apply skips replacement of task.json for progress. History increments sequence for every event but increments record revision only for non-progress events, accounting separately for ownership changes. The supplied E2E asserts unchanged task.json bytes and contiguous event sequences; these assertions were inspected, not executed."
+      },
+      {
+        "requirement": "Serialize competing callers and validate decisions against current state.",
+        "location": "bin/tasks/store.js:330; bin/tasks/files.js:341; bin/tasks/store.js:198",
+        "observed": "Normal reads and mutations execute inside the same filesystem lock. If process A holds it, process B cannot finish a progress commit between A’s latest-progress read and correction check or append. After A releases it, B reloads state and sequence. A stale correction references the wrong latest seq and is rejected. Lock retries cover acquisition only, so an action that throws is not replayed. Initialization is outside this lock; overlapping initialization was not exercised."
+      },
+      {
+        "requirement": "Recover interrupted progress commits without duplicating events.",
+        "location": "bin/tasks/files.js:210; bin/tasks/files.js:363; tests/task-storage-v2.test.js:196",
+        "observed": "A journal is persisted before application. Ordinary commands reject a pending transaction. Recovery checks the snapshot hash, committed history, next sequence and exact existing event-prefix bytes before appending only the missing suffix. The supplied test interrupts a progress append after 20 bytes, recovers, retries the report and asserts one progress event. This provides targeted test coverage in source; its reported execution was not independently rerun."
+      },
+      {
+        "requirement": "Fence script writers across reset and plan revision.",
+        "location": "bin/tasks/progress.js:74; bin/tasks/lifecycle.js:44; bin/tasks/lifecycle.js:166; bin/tasks/store.js:174",
+        "observed": "createProgressWriter captures planRevision and progressGeneration before returning its callback. Reset clears states and progressGeneration; starting a tracked node later assigns a generation from the increased lifecycle version. An old writer arriving after that restart fails the generation check. If its write acquires the lock before reset, its event remains historical, while latestProgress filters it out after the new generation begins. The supplied E2E covers revision-based fencing; it does not directly execute the reset/restart variant."
+      },
+      {
+        "requirement": "Expose validated CLI and script reporting for count, milestone and open tracking.",
+        "location": "bin/tasks/cli.js:39; bin/tasks/progress.js:3; bin/tasks/store.js:168; skills/meta/task/references/progress.md:13",
+        "observed": "CLI dispatch accepts progress and progress-history with JSON-file or stdin input. Validation bounds payloads, rejects unknown fields, and checks quantities and milestone IDs. Store guards require an active tracked local node, current inputs and an eligible parent. Reductions and changes to a known total require evidence and a correction targeting the latest seq. The script writer supplies its pinned node and run identifiers after spreading caller input, preventing those identifiers from being overridden."
+      },
+      {
+        "requirement": "Display current progress and expose paginated history in Pi.",
+        "location": "pi/lib/current-plan.ts:52; pi/lib/current-plan.ts:123; pi/lib/task-browser.ts:113; pi/lib/task-workflow.ts:86",
+        "observed": "Current context attaches progress from the event stream. Plan quantities, step details and history pages consume that field. History navigation retains page offsets, supports newer/older pages, suspends live polling while archived pages are open and restores the prior offset on exit. progressHistory uses exclusive sequence cursors and retains one extra matching event to determine nextBefore. Counterevidence to complete display correctness is TR-1: the Overview’s latest-result comparator consumes a nonexistent field."
+      },
+      {
+        "requirement": "Provide E2E evidence with accurately bounded claims.",
+        "location": "tests/task-progress-e2e.mjs:18; tests/task-storage-v2.test.js:196; .csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md:3",
+        "observed": "The supplied E2E connects real CLI calls, createProgressWriter and Pi plan/history readers, and checks all three tracking modes, corrections, lifecycle separation and revision fencing. Storage tests include partial-append recovery. Author evidence explicitly excludes autonomous reporting cadence, a full interactive terminal and long-running load. The inspected tests do not cover the two-node latest-summary scenario in TR-1."
+      },
+      {
+        "requirement": "Review the complete supplied snapshot and distinguish author evidence from reviewer checks.",
+        "location": ".csl-agent-kit/tasks/tasks/unified-step-progress/task.json:262; review.files",
+        "observed": "Read all 25 supplied files from their beginnings through every continuation, plus relevant CLI, store adapter, proposal, projection, validation and workspace-evidence dependencies. The task record identifies the supplied snapshot fingerprint. Inspected per-file Git status and relevant diffs; a repeated workflow diff retained the same defective comparator. No files, task state or external services were modified, and no tests were executed."
+      }
+    ],
+    "risks": [
+      "[Verification Gap] For Target unify, direct reset/restart E2E execution and the complete interactive history keyboard flow remain unverified in this pass. Their source paths were traced, but execution verification is blocked by the read-only tool boundary.",
+      "[Evidence Gap] Snapshot identity matches the task record, but the available tools did not independently recompute all assessed file hashes. No drift was demonstrated; exact byte-for-byte snapshot verification remains unavailable.",
+      "[Evidence Gap] A scoped search under pi and a direct package.json read were rejected by the tool. Named relevant dependencies were read directly, but package-level test wiring was not verified."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined evidence/results.md, evidence/flash.mjs and evidence/flash.json separately from code observations. results.md reports successful E2E, storage, overlay and skill checks. flash.json records synthetic model-generated progress of 2/100 and 4/100 with task version 3; flash.mjs shows that the host executes generated JSON through the CLI. These artifacts support a bounded synthetic scenario, not autonomous execution or a success-rate estimate. Reported test executions were inherited author evidence and were not independently reproduced.",
+    "limits": "One read-only review pass of snapshot:unified-step-progress:94ed1437fa5b7868e929c2fbae49bd5e7e3601651b31b9f7ef23734ebccacbe2. All supplied files were fully read. Findings derive from traced source behavior, not executed reproduction. Shell execution and test execution were unavailable. Old data and compatibility were excluded as requested. No previous TR-IDs existed; new numbering starts at TR-1."
+  },
+  "runId": "bef5eecc-e70e-41a8-aa8d-017b8ba3dd53",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/csl-agent-kit.js",
+      "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/task.json",
+      "sha256": "9aee1c30e1eae03c5beaff1658047263699312569b3630b1059e51dd960a6064"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "sha256": "2e970e4df76351af4029a7595f25d01c72275ee0daec0d0e59da594ccaa30f50"
+    },
+    {
+      "file": "pi/lib/task-projection.ts",
+      "sha256": "43ad40112aa4451078b17416433350190f6f86e36be0ba95abfe2180d5109376"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] Medium severity: Pi must select the most recent persisted step result when displaying “Latest progress.” at pi/lib/task-workflow.ts:86. Create a graph with two independent tracked nodes ordered [a, b], start both, report a summary for b, then report a newer summary for a. Pause the task without setting a task-level summary and open its Pi Overview. Both nodes have progress.at and neither has finishedAt. → The comparator reads b.progressLines?.at, but nodes expose progress, not progressLines. For this two-node case, sorting compares an empty timestamp against the other node’s actual timestamp and selects the older node b. Overview consequently labels b’s older summary as “Latest progress” and links to b, despite a having the newer persisted report. The same incorrect summary reaches overviewText and copied records.. Use b.progress?.at on the comparator’s left side, matching a.progress?.at on the right. Verify selection with independent nodes whose report order differs from plan order, including the paused-task Overview and its text output."
+  ],
+  "risks": [
+    "[Verification Gap] For Target unify, direct reset/restart E2E execution and the complete interactive history keyboard flow remain unverified in this pass. Their source paths were traced, but execution verification is blocked by the read-only tool boundary.",
+    "[Evidence Gap] Snapshot identity matches the task record, but the available tools did not independently recompute all assessed file hashes. No drift was demonstrated; exact byte-for-byte snapshot verification remains unavailable.",
+    "[Evidence Gap] A scoped search under pi and a direct package.json read were rejected by the tool. Named relevant dependencies were read directly, but package-level test wiring was not verified."
+  ],
+  "previous": [],
+  "checks": "Use a single events.jsonl stream while keeping task version independent from event sequence. (bin/tasks/files.js:283; bin/tasks/files.js:76; bin/tasks/store.js:168): Progress commits allocate seq from the event tail, retain current.version, and append their complete payload as task.progress. apply skips replacement of task.json for progress. History increments sequence for every event but increments record revision only for non-progress events, accounting separately for ownership changes. The supplied E2E asserts unchanged task.json bytes and contiguous event sequences; these assertions were inspected, not executed.\nSerialize competing callers and validate decisions against current state. (bin/tasks/store.js:330; bin/tasks/files.js:341; bin/tasks/store.js:198): Normal reads and mutations execute inside the same filesystem lock. If process A holds it, process B cannot finish a progress commit between A’s latest-progress read and correction check or append. After A releases it, B reloads state and sequence. A stale correction references the wrong latest seq and is rejected. Lock retries cover acquisition only, so an action that throws is not replayed. Initialization is outside this lock; overlapping initialization was not exercised.\nRecover interrupted progress commits without duplicating events. (bin/tasks/files.js:210; bin/tasks/files.js:363; tests/task-storage-v2.test.js:196): A journal is persisted before application. Ordinary commands reject a pending transaction. Recovery checks the snapshot hash, committed history, next sequence and exact existing event-prefix bytes before appending only the missing suffix. The supplied test interrupts a progress append after 20 bytes, recovers, retries the report and asserts one progress event. This provides targeted test coverage in source; its reported execution was not independently rerun.\nFence script writers across reset and plan revision. (bin/tasks/progress.js:74; bin/tasks/lifecycle.js:44; bin/tasks/lifecycle.js:166; bin/tasks/store.js:174): createProgressWriter captures planRevision and progressGeneration before returning its callback. Reset clears states and progressGeneration; starting a tracked node later assigns a generation from the increased lifecycle version. An old writer arriving after that restart fails the generation check. If its write acquires the lock before reset, its event remains historical, while latestProgress filters it out after the new generation begins. The supplied E2E covers revision-based fencing; it does not directly execute the reset/restart variant.\nExpose validated CLI and script reporting for count, milestone and open tracking. (bin/tasks/cli.js:39; bin/tasks/progress.js:3; bin/tasks/store.js:168; skills/meta/task/references/progress.md:13): CLI dispatch accepts progress and progress-history with JSON-file or stdin input. Validation bounds payloads, rejects unknown fields, and checks quantities and milestone IDs. Store guards require an active tracked local node, current inputs and an eligible parent. Reductions and changes to a known total require evidence and a correction targeting the latest seq. The script writer supplies its pinned node and run identifiers after spreading caller input, preventing those identifiers from being overridden.\nDisplay current progress and expose paginated history in Pi. (pi/lib/current-plan.ts:52; pi/lib/current-plan.ts:123; pi/lib/task-browser.ts:113; pi/lib/task-workflow.ts:86): Current context attaches progress from the event stream. Plan quantities, step details and history pages consume that field. History navigation retains page offsets, supports newer/older pages, suspends live polling while archived pages are open and restores the prior offset on exit. progressHistory uses exclusive sequence cursors and retains one extra matching event to determine nextBefore. Counterevidence to complete display correctness is TR-1: the Overview’s latest-result comparator consumes a nonexistent field.\nProvide E2E evidence with accurately bounded claims. (tests/task-progress-e2e.mjs:18; tests/task-storage-v2.test.js:196; .csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md:3): The supplied E2E connects real CLI calls, createProgressWriter and Pi plan/history readers, and checks all three tracking modes, corrections, lifecycle separation and revision fencing. Storage tests include partial-append recovery. Author evidence explicitly excludes autonomous reporting cadence, a full interactive terminal and long-running load. The inspected tests do not cover the two-node latest-summary scenario in TR-1.\nReview the complete supplied snapshot and distinguish author evidence from reviewer checks. (.csl-agent-kit/tasks/tasks/unified-step-progress/task.json:262; review.files): Read all 25 supplied files from their beginnings through every continuation, plus relevant CLI, store adapter, proposal, projection, validation and workspace-evidence dependencies. The task record identifies the supplied snapshot fingerprint. Inspected per-file Git status and relevant diffs; a repeated workflow diff retained the same defective comparator. No files, task state or external services were modified, and no tests were executed.",
+  "authorEvidence": "Examined evidence/results.md, evidence/flash.mjs and evidence/flash.json separately from code observations. results.md reports successful E2E, storage, overlay and skill checks. flash.json records synthetic model-generated progress of 2/100 and 4/100 with task version 3; flash.mjs shows that the host executes generated JSON through the CLI. These artifacts support a bounded synthetic scenario, not autonomous execution or a success-rate estimate. Reported test executions were inherited author evidence and were not independently reproduced.",
+  "limits": "One read-only review pass of snapshot:unified-step-progress:94ed1437fa5b7868e929c2fbae49bd5e7e3601651b31b9f7ef23734ebccacbe2. All supplied files were fully read. Findings derive from traced source behavior, not executed reproduction. Shell execution and test execution were unavailable. Old data and compatibility were excluded as requested. No previous TR-IDs existed; new numbering starts at TR-1."
+}

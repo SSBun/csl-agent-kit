@@ -1,0 +1,152 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-worker",
+  "title": "P5 第三阶段 Worker 受限会话与草稿隔离",
+  "version": 13,
+  "updatedAt": "2026-12-19T09:20:10.096Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T09:15:51.261Z",
+  "scope": "内置 Worker 可选 Pi Session，保留授权、草稿、候选与撤销",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "pilot",
+      "description": "验证受限读写、授权与撤销、候选冻结且不写工作区"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "engine",
+      "description": "接入 Worker 工具"
+    },
+    {
+      "id": "verify",
+      "description": "双版本验证草稿和候选边界"
+    }
+  ],
+  "startedAt": "2026-12-19T09:15:58.505Z",
+  "states": {
+    "engine": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:15:58.641Z",
+      "result": "独立 Worker 引擎设置，复用受限工厂和草稿工具。",
+      "finishedAt": "2026-12-19T09:17:47.854Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:17:47.936Z",
+      "result": "双版本模拟验证了授权前拒绝、批准、创建、diff、候选恢复、拒绝和撤销。",
+      "finishedAt": "2026-12-19T09:17:48.012Z"
+    }
+  },
+  "results": {
+    "pilot": "tests/fixtures/worker-session.mjs 独立探针和 evidence/sdk.log，两个 SDK 各释放 3 个会话，工作区仅原文件，内容未改。"
+  },
+  "childVersions": {},
+  "summary": "内置 Worker 可选 session，默认 Core，仍使用 Explorer 预算。未运行单元套件和真实模型。",
+  "review": {
+    "grade": "R2",
+    "reason": "Worker 写授权与草稿隔离",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "7047b1136564e7f6e48558901ad2af1a7c81fd9720221ac04a99b94904e23880",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "a72fba9c0b534bd81228b5679025a7650358022efe3da81af0899d9c14e05f1e",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "d5557ae4bf5f149928011f0eab1e24b77c9b75ca36d74ebba388ac6c97255bf0",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "e61833f3b9a03f4614b858cdbd5cde0c24af79f86711d76879ad8af37d34964f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/fixtures/worker-session.mjs",
+        "sha256": "1873e739a8a8cb38b5a54e5a2ddb5bd728c2b8059c51cabdeb33dd5e3a4a1627",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs",
+        "sha256": "ac9f7910ab227bb880804ef876bc3d08f703fc424e5f3e766c51a73dc0c78440",
+        "git": "fb4d71e3fec7b98fe38ec0b9a47e32270420b7f70685cbf0b9d877afdda84972"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2",
+    "snapshot": "snapshot:subagent-session-worker:e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "9cfe2fdcdf70db94903723df0886ed3ed75940ecddaf845c8db8c4ac32ed4490"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "d4d2c30229a593bca03f8010812ac54c6ef3974077eeaf26251d11022c35974d"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "37cadd81bc5eaac183b7b25fe385ae9256df3e901df0a687221b46a9a3715c42"
+      },
+      {
+        "file": "pi/lib/subagent-overlay.ts",
+        "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+        "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-session-worker/evidence/sdk.log",
+        "sha256": "65d500b8deadb23ce651ecce1967d47ad920814486538f06e931194e985e0acc"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T09:20:09.611Z",
+      "kind": "review",
+      "text": "复核权限与候选冻结路径，独立审查无阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "e094fd56-e2e0-4c77-bb12-fec68b3df2e3",
+      "snapshot": "snapshot:subagent-session-worker:e553a36affeb7c1ad6b0db133c32b0b56c9bcd87fea9c80757e56be42d4907d2",
+      "outcome": "no blocking findings",
+      "archiveHash": "4faa5d7ed72ac2d1477dd92b8cf8e1c1a25d7f747b8ecbc021a2fb6e4c644907"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "双版本执行日志、类型检查、语法与 diff 复核通过。",
+    "at": "2026-12-19T09:20:09.855Z"
+  },
+  "completedAt": "2026-12-19T09:20:10.096Z"
+}

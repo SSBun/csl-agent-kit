@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-live-eval",
   "title": "真实 Pi 子代理验收与专项评测",
   "version": 28,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "核实运行环境并构建隔离样例和评测"
+      "description": "核实运行环境并构建隔离样例和评测",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "run",
-      "description": "实测三模式和验收场景"
+      "description": "实测三模式和验收场景",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对指标与验收记录"
+      "description": "核对指标与验收记录",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T02:48:28.656Z",
@@ -72,14 +81,19 @@
       "kind": "review",
       "text": "复审已确认 TR-1 四方引用一致，独立核对最终两项记录并通过版本错配负控。面板缺陷与样本限制已明确。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T03:07:28.719Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v27: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
   "summary": "真实验收与可复跑评测完成，预跑和限制已单列。主面板异常可见性未通过，仅记录问题。",
   "review": {
-    "grade": "R2",
     "reason": "复核候选引用与评分",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/subagent/README.md",

@@ -1,0 +1,27 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-8vblmp5r G01 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264433.161 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264433.22 call_2 created tool {"missionId":"72bfc4786710246e394a","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264433.51 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264433.902 call_4 registered tool {"schema":"task/v3","id":"mission-72bfc4786710246e394a-1","title":"Concurrent #1","version":2,"updatedAt"
+1264433.968 call_5 spawn tool Focused task: mission-72bfc4786710246e394a-1
+1264434.026 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264434.027 call_7 spawn tool {"runId":"e453122e-68d5-4dc5-94e9-c3e1ffe4502f","panelTaskId":"mission-72bfc4786710246e394a-1","panelTitl
+1264434.028 branch A
+1264434.074 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264434.076 branch B
+1264434.077 call_9 spawn tool {"runId":"c25187a0-c466-4f25-b758-f4033cb6f3ac","panelTaskId":"mission-72bfc4786710246e394a-1","panelTitl
+1264434.126 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264434.127 branch C
+1264434.128 call_11 spawn tool {"runId":"8422a767-dfcd-423b-b88d-dce4e70a7864","panelTaskId":"mission-72bfc4786710246e394a-1","panelTitl
+1264434.149 overlap ['e453122e-68d5-4dc5-94e9-c3e1ffe4502f', 'c25187a0-c466-4f25-b758-f4033cb6f3ac', '8422a767-dfcd-423b-b88d-dce4e70a7864']
+1264434.677 ESC running
+1264434.754 call_12 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1264435.72 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798444182466, 'taskId': 'mission-72bfc4786710246e394a-1', 'runId': 1, 'attemptId': 'e04acd11be7a0f1d7082'}
+1264435.72 PASS interrupt G01
+e\":\"analysis\",\"model\":\"fixture/fixture\",\"status\":\"running\",\"turns\":0,\"createdAt\":1798444181858,\"startedAt\":1798444181858,\"toolCalls\":0,\"usage\":{\"input\":0,\"output\":0,\"total\":0,\"estimatedUSD\":null}}"}]]
+["tool_execution_start","csl_subagent_wait",null,null,null]
+["tool_execution_end","csl_subagent_wait",null,true,[{"type":"text","text":"Wait interrupted"}]]
+["agent_settled",null,true,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,false,null,null]
+

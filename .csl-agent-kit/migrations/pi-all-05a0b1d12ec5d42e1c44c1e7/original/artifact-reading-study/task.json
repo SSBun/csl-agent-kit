@@ -1,0 +1,66 @@
+{
+  "schema": "task/v2",
+  "id": "artifact-reading-study",
+  "title": "任务产物阅读检索与长期管理现状",
+  "version": 12,
+  "updatedAt": "2026-12-17T06:18:17.798Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:17:33.945Z",
+  "scope": "只读分析和建议，不实现或迁移",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "a",
+      "description": "说明当前入口、发现缺口和可行管理建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核实入口及样本"
+    },
+    {
+      "id": "advise",
+      "description": "按阅读和检索场景提出建议"
+    }
+  ],
+  "startedAt": "2026-12-17T06:17:34.021Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:17:34.168Z",
+      "result": "核实 /tasks、Results、F、record、proposal search，234文件中10个交付引用。",
+      "finishedAt": "2026-12-17T06:18:14.536Z"
+    },
+    "advise": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:18:14.943Z",
+      "result": "建议复用任务记录，按主题聚合、搜索、阅读和显式保留。",
+      "finishedAt": "2026-12-17T06:18:15.346Z"
+    }
+  },
+  "results": {
+    "a": "核对当前入口、CLI记录与未纳管文件，建议为讨论稿。"
+  },
+  "childVersions": {},
+  "deliverables": [],
+  "summary": "只读分析现有产物，建议按任务和主题提供索引。",
+  "review": {
+    "grade": "R0",
+    "reason": "仅聊天答复，无交付文件改动",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "d3d41086b42c09b110d338020782c212845103d3e9cd291e6a7539d127d7917a",
+    "snapshot": "snapshot:artifact-reading-study:d3d41086b42c09b110d338020782c212845103d3e9cd291e6a7539d127d7917a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对入口代码、hard-review 实际记录和Git跟踪状态。未操作TUI。",
+    "at": "2026-12-17T06:18:17.388Z"
+  },
+  "completedAt": "2026-12-17T06:18:17.798Z"
+}

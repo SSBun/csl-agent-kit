@@ -1,0 +1,14 @@
+{"id":"subagent-dispatch-baseline","version":1,"type":"task.created","at":"2026-12-20T03:57:59.473Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":2,"type":"task.start","at":"2026-12-20T03:58:07.074Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":3,"type":"task.node","at":"2026-12-20T03:58:29.270Z","change":{"status":"in_progress","planRevision":1,"nodeId":"snapshot","nodeStatus":"in_progress"}}
+{"id":"subagent-dispatch-baseline","version":4,"type":"task.node","at":"2026-12-20T03:58:44.293Z","change":{"status":"in_progress","planRevision":1,"nodeId":"snapshot","nodeStatus":"completed"}}
+{"id":"subagent-dispatch-baseline","version":5,"type":"task.node","at":"2026-12-20T03:58:44.414Z","change":{"status":"in_progress","planRevision":1,"nodeId":"cases","nodeStatus":"in_progress"}}
+{"id":"subagent-dispatch-baseline","version":6,"type":"task.node","at":"2026-12-20T04:00:40.126Z","change":{"status":"in_progress","planRevision":1,"nodeId":"cases","nodeStatus":"completed"}}
+{"id":"subagent-dispatch-baseline","version":7,"type":"task.describe","at":"2026-12-20T04:00:40.258Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":8,"type":"task.result","at":"2026-12-20T04:00:40.490Z","change":{"status":"in_progress","planRevision":1,"targetId":"base"}}
+{"id":"subagent-dispatch-baseline","version":9,"type":"task.note","at":"2026-12-20T04:00:40.604Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":10,"type":"task.assess","at":"2026-12-20T04:00:40.727Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":11,"type":"task.feedback","at":"2026-12-20T04:01:51.142Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":12,"type":"task.report","at":"2026-12-20T04:02:09.867Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":13,"type":"task.verify","at":"2026-12-20T04:02:10.344Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-dispatch-baseline","version":14,"type":"task.complete","at":"2026-12-20T04:02:10.916Z","change":{"status":"completed","planRevision":1}}

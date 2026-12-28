@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "proactive-memory-maintenance",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "增加记忆主动纠错淘汰合并与提炼流程",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Memory Agent处理新信息时主动复查相关旧记忆，并依据证据更新、合并、提炼或逻辑删除，而非只新增。"
+    },
+    {
+      "id": "t2",
+      "description": "支持定期复查跨批次的重复和失效记忆，无需用户逐条指示。"
+    },
+    {
+      "id": "t3",
+      "description": "整理保留有效条件、例外、来源、可恢复历史与关联完整性，不因长期未使用或仅语义相似就删除或合并。"
+    }
+  ],
+  "scope": "落实到现有Memory daemon与Memory Agent，不新增独立服务或预设知识分类。默认每scope距上次成功至少24小时，最多8个种子ID，后台每分钟检查；user scope全局共享，project scope按已注册工作区。停机不运行，模型费用沿用现有配置。未知外部引用不做全局完整性承诺。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/proactive-memory-maintenance.md",
+    "sha256": "ffbb5fa4c94655a22dcf4f88825a11f957167b0aaea87567b1bc6b023424c94e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 20:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/proactive-memory-maintenance/reviews/round-01.md",
+        "hash": "2eac918805351a470e65bcd5d3e6ed06517106e4b94957957fd22760209082ae",
+        "snapshot": "artifacts/proactive-memory-maintenance/evidence/15bf9fe38db4e805c44b5a5a297e395b98d9e052a0be90283adbfa572cc98fb5.json",
+        "digest": "15bf9fe38db4e805c44b5a5a297e395b98d9e052a0be90283adbfa572cc98fb5",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 将相关旧知识复查纳入每次会话维护，明确保留、纠错、合并、提炼和淘汰条件。\n2. 增加显式周期事件、持久游标和空闲调度，隔离会话失败与周期失败的阻塞策略。\n3. 对Memory Agent删除添加入链与pending保护；同步规范与文档。\n4. 完成隔离流程检查、真实模型样例、独立只读审查，审查通过后在空闲窗口加载服务并核对状态。",
+    "result": "- T1: 增量系统提示和每批指令明确相关旧知识复查；真实周期模型样例完成存活chip更新和重复chip逻辑删除，回读保留来源与适用条件。\n- T2: 隔离环境实际scheduler/queue演示首批8个、下一批3个，重复检查不重发，失败不自动重试，成功后冷却24小时；新daemon tick已接入每分钟调度，部署待审查后。\n- T3: 实际入链保护返回MEMORY_REFERENCED；真实模型样例两次审计、保留source和项目范围，索引published/pending=false/missingReferences=0；未知外部引用和语义泛化准确率无全局保证。\n- Review gate: Passed — 独立只读Reviewer d2e92b5e-c8ed-4e19-9afa-8aa3684fba36无确认问题或Target阻塞风险；报告round-01已保存，快照复核verified。真实daemon部署仍待最终核验。",
+    "verification": "- Passed: 独立审查后确认旧服务active=0，经restart/ifIdle保护启动pid11888。真实/api/status返回running=true、maintenanceErrors=[]、schedulerError=null，并具有新maintenanceErrors字段；队列已自动生成1条user及4条project周期事件，候选数1/4/1/8/8且messages均为空，2条running、3条queued，证明新daemon实际投递并执行；不宣称这些真实批次已完成。四份JS语法和git diff检查通过，六文件及round-01报告check-evidence均verified。Self Assessment仍适用：真实模型语义证据为隔离样例，不保证所有复杂语义；未运行测试套件，Skill上下文预算warning保留。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

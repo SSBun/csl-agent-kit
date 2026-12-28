@@ -1,0 +1,102 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-bitemporal",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+      "sha256": "18a1d307340da5f634a474f3aa7d170cae1152bca9f775a61dabe396d97cbc8b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/bitemporal.js",
+      "sha256": "469d5dad5fdb97c5a1f6e20211169d8f6a407c9266c4590ddca0fdf9e16700f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/bitemporal.sql",
+      "sha256": "597bafd8e1e68d01eb421925006b6a02bbc175d17e5981753703f12acac4b1e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/experimental/temporal-cli.js",
+      "sha256": "d7b7300caf30509d7ca559a634a8db74b041e81fd70026d6babd219b37121e60",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/README.md",
+      "sha256": "9ba1fae24032c7abe04a7a5697fe001715073e0cc84cf1ff45d741bc4c912273",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-design.json",
+      "sha256": "3a4aad235cae9c538444118184ebe253cc235e867ade4a1158d60cde9578c832",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-dev.jsonl",
+      "sha256": "8fa38ed5add82056ea758e5251f842fca600e1d4d1604758e8ba847aafeccdce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-index.js",
+      "sha256": "d686e40360a7cab968198f12cd4617d1e055ffcef9288512d14b0d95c5ccffe5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-index.json",
+      "sha256": "b5b6415a54030b2c968f2986f5ed0701b19f7fc62ed4b231c1d95bcea1304869",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-release.json",
+      "sha256": "3fc7ad5e7ce1e6cfafbc576e78968ba1d608ab7a5d90bfc6ede60c05ed7b483a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph-results.jsonl",
+      "sha256": "c4d255468ab293efc05ec83bc52230381c616500bd803701570be2b10e582131",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/temporal-graph.js",
+      "sha256": "2d9af6d92f73f1ab0ea4f0cfa9856ff667f3f67132129c58510654ef1683a955",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

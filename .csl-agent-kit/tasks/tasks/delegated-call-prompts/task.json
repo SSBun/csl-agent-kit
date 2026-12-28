@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "delegated-call-prompts",
   "title": "取消子代理逐次调用弹窗",
   "version": 12,
@@ -20,7 +20,10 @@
   "steps": [
     {
       "id": "bridge",
-      "description": "调整调用入口及说明并核验"
+      "description": "调整调用入口及说明并核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T07:29:11.608Z",
@@ -68,7 +71,7 @@
   "summary": "所有委派调用取消桥接层逐次确认，保留宿主策略。仅静态验证。",
   "review": {
     "reason": "涉及工具授权边界",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/subagent-delegation.ts",
@@ -127,6 +130,12 @@
       "kind": "review",
       "text": "核对名单、动态授权及宿主拒绝分支，无阻塞问题。未验证 SDK 运行行为。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-21T07:37:25.358Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

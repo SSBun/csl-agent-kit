@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "fix-ci-skill-manifest",
   "title": "修复并推送 CI 失败的技能清单与 task-review 测试",
   "version": 36,
@@ -164,36 +164,63 @@
       "kind": "pause",
       "text": "第二次 CI 暴露 6 个此前被前置失败掩盖的过期测试断言，需要更新测试以匹配重构后的文档与存储路径后再推送。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-23T04:38:57.019Z",
+      "kind": "progress",
+      "planRevision": 2,
+      "text": "[v2 import] task.verify v35: {\"status\":\"in_progress\",\"planRevision\":2}"
     }
   ],
   "steps": [
     {
       "id": "fix-manifest",
-      "description": "补全 package.json pi.skills 缺失的 6 个 task-* skill"
+      "description": "补全 package.json pi.skills 缺失的 6 个 task-* skill",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "fix-test",
-      "description": "更新 tests/cli-install-output.test.js 的 task-review 正则"
+      "description": "更新 tests/cli-install-output.test.js 的 task-review 正则",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "运行本地 evals validate 检查 manifest 与技能校验"
+      "description": "运行本地 evals validate 检查 manifest 与技能校验",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit-push",
-      "description": "提交修复并推送 main 触发 CI"
+      "description": "提交修复并推送 main 触发 CI",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "fix-stale-tests",
-      "description": "更新 6 个过期测试断言以匹配当前文档与存储路径"
+      "description": "更新 6 个过期测试断言以匹配当前文档与存储路径",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify-stale-tests",
-      "description": "静态检查更新后的断言与文件语法"
+      "description": "静态检查更新后的断言与文件语法",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit-push-followup",
-      "description": "提交并推送后续修复，确认 CI 通过"
+      "description": "提交并推送后续修复，确认 CI 通过",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "childVersions": {},

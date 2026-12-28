@@ -1,0 +1,749 @@
+{
+  "schema": "task/v3",
+  "id": "prune-kit-commands",
+  "title": "清理 CSL Agent Kit 冗余命令",
+  "version": 40,
+  "updatedAt": "2026-12-27T14:50:18.419Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T13:16:15.949Z",
+  "scope": "按命令清单移除重复和兼容入口，保留用户数据与核心能力",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "CLI 不接受废弃命令，保留正式任务、提案和审查能力"
+    },
+    {
+      "id": "t2",
+      "description": "Pi 默认注册和发行范围精简，文档与调用方同步"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "cli",
+      "description": "清理 CLI 路由与调用方",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "pi",
+      "description": "精简 Pi 与发行入口并验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T13:16:16.022Z",
+  "states": {
+    "cli": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:16:16.158Z",
+      "result": "任务与提案路由分离，移除旧命令和安装参数并调整调用",
+      "finishedAt": "2026-12-27T13:20:40.929Z"
+    },
+    "pi": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:20:41.067Z",
+      "result": "清单、Pi 注册器、发行包依赖与说明已核对",
+      "finishedAt": "2026-12-27T13:26:24.369Z"
+    }
+  },
+  "results": {
+    "t2": "TR-1 核对已调整的清单、帮助断言与真实输出。TR-2 已实际运行无 host 的规则查询。发行清单 216 文件，静态相对导入完整，隔离目录验证了提案版本、关联任务原子完成、8 个动态快捷入口和提示词。固定入口 10。未运行测试或 Pi UI。",
+    "t1": "TR-4 单次持锁 record 加载上下文和反馈后事件，只剔除含 ownershipRevision 的归属操作，核对存储校验和写入逻辑。原报告、计划、文件以及 reset 等变化的拒绝逻辑保留。TR-3 旧日志隔离验证拒绝且内容未变。类型检查及 diff 通过。未跑单测及并发实测。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-27T13:37:01.108Z",
+      "kind": "block",
+      "text": "审查超时，Guard 用例同期变化，重新核对快照",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T13:43:16.500Z",
+      "kind": "block",
+      "text": "反馈写入改变审查器读取的 task.json，报告无法登记。已核实 TR-1、TR-2，修复后重新审查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T13:46:17.315Z",
+      "kind": "block",
+      "text": "并行 Guard 修改使快照过期。已核对命令注册分支及类型。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:03:51.577Z",
+      "kind": "block",
+      "text": "TR-1 和 TR-2 已修复并由复审核实。完整审查多次超时、快照漂移或覆盖不完整，禁用 find 后最新运行 8f5b5a8d-c8fb-4cec-b0f0-a0fa148bb336 仍因 Model request failed 中断。待重新评估同一范围并取得完整独立审查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:25:12.220Z",
+      "kind": "review",
+      "text": "TR-1、TR-2 已解决。核对 files.js 的 seq 校验和写入、subagent-roles.ts 的 version 过滤。TR-3 仅为旧事务跨版本恢复风险，用户不要求后向兼容。TR-4 影响现行审查报告重复领取。仅复审，未修改实现。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:28:20.834Z",
+      "kind": "progress",
+      "text": "处理 TR-3、TR-4。先在恢复前识别旧日志并指明原版本恢复步骤，再按实际反馈事件定位后续报告，核对内容变化门禁和复审。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:39:58.299Z",
+      "kind": "review",
+      "text": "确认 TR-3 解决。TR-4 两次独立加锁间确实可能完成，改为一次读取。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:44:48.450Z",
+      "kind": "review",
+      "text": "确认完成后仍可变更归属且不会改变审核内容，应从生命周期事件中排除。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T14:50:16.926Z",
+      "kind": "review",
+      "text": "最终 43 文件快照无阻塞发现。核对缺序号日志拒绝且保留，单锁 record 定位反馈并过滤合法归属事件，内容变化检查仍生效。未做 UI 和并发实测。",
+      "planRevision": 1
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 5,
+    "nextFinding": 5
+  },
+  "reports": [
+    {
+      "runId": "aef507fe-b10d-4308-878d-023870a56ec0",
+      "snapshot": "snapshot:prune-kit-commands:3ebedf83edb672d81596e835f6e074d9e054aea8d10816e3fb4f148de4860796",
+      "outcome": "findings",
+      "archiveHash": "b839d6db42aeea24945ea506a599ea912e064a3cfd032d655b2124f1d1efbced"
+    },
+    {
+      "runId": "4eefeca1-8842-4961-a9fb-fc9693dcf14b",
+      "snapshot": "snapshot:prune-kit-commands:b7b228b592789de29f7c9d1ef237335eee88b0c975a2c578523dd64aec49af76",
+      "outcome": "findings",
+      "archiveHash": "725cc95e4b575277a568a27cce2c17e62bedbcfcc111a8e04664ec1d81f534c8"
+    },
+    {
+      "runId": "33106884-862f-4369-9ef4-b2cdc7812f16",
+      "snapshot": "snapshot:prune-kit-commands:51378dcc2dd99da32b4b83cfe0401f114e35f5f3c11ff10b93bb39291fa11e3e",
+      "outcome": "findings",
+      "archiveHash": "8fc34d78072fe93bc8928b28bc6cb49af17555ba4a74e2eea70848fefa8d4d68"
+    },
+    {
+      "runId": "95a02a70-c456-4281-9d8f-f7b42e37df8f",
+      "snapshot": "snapshot:prune-kit-commands:7acb3c4afcb10a809ec082ac6eeec8525acda969d980d23f7840fa15eceddfab",
+      "outcome": "findings",
+      "archiveHash": "85ce3e1c884a0ba65ed5870594f686402f689ae18d50be6c70fd464c73ea89f8"
+    },
+    {
+      "runId": "4ba0decb-596c-4ae3-999b-50403f04ce67",
+      "snapshot": "snapshot:prune-kit-commands:2e604605bad0f4698ec017e9d6a563cb7643782f85603fbc66c80d1dd45caeb0",
+      "outcome": "no blocking findings",
+      "archiveHash": "6f89a2411d5c3397d8062daa3bfcd0f44aadc406b6e08a45cd60e63ad37c861e"
+    }
+  ],
+  "review": {
+    "reason": "复核归属变更与报告领取",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "c0620e879df560f2b2d71c7476e206e4b33eb3dc08d6f9ccef3d1d2b120fd3b6",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "4b240b544f6eeda792cfd74dd06f45854a689e26cffe7337913cf4f170af5eb2",
+        "git": "3f217888377f3128f9c5918d817e1f1e2e1f1837774440d834ae7a56e7ce1eba"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "1cea399e635426876ec0ef7b88b577f0df8b8e80a950b4de4d9fcc6bb6f37781",
+        "git": "3d15831fdb4ac4666b481f579dfc7aee7ee72742fe6e25e7325a4cdba0e01808"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "bf4591c1b29c111bd46f72b4582121a32f57e05483f2d7b07bb76e400bf20033",
+        "git": "fcba51da93d798aeb6055ab654b7668ca059881cc0db3010d3bcf0324f82f0b1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0",
+        "git": "34acd21d8338d3c2d8febb4eb12456a85f825fc5e2cee7b9696ab53ced27fe70"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "13cdf0d5f733ff4e88e344e1448688dd25064d302a22094dc6c60409cbabe8ee",
+        "git": "14edfc4cfe1502275c264160926adfd4465c43b11181e4314021cee3816e55d3"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a",
+        "git": "5d9a73434567c1cd71537d294703d3d5d15421c2afa4482c319a61c4310ef040"
+      },
+      {
+        "file": "docs/guide.md",
+        "sha256": "25e245edfbb12515017d955af1c2f3e1c8c3c9237eb9d8404ff4244cb17a391d",
+        "git": "24647afb4e8dd7a2aa05badd6f54c5aa68ca7c783db3697f5cd494c33d195363"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "1a6435f497484a58240ef961effd43bd8bac8f5bb2353c6fa2eba412b1ac7eae",
+        "git": "ed36e2f7f72ce0aab56b3b95113ea3e152bfb6c724cc37d2e47f06f21dfdc1d8"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "0d72bf241c46602b6b15311660d89c089bd9922b9c787591cb7b615d5f5a3f47",
+        "git": "c88f0ddbb7a94acfdcc13d449c44b019190d5cb1c5f269bd8d0766f261adfcf5"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "82586f51d33cc471da92dd21fad06aa005b1e4bffd56aba2d9043a79c8116427",
+        "git": "a4968735def1ca8e5c1135e9488c4852ee907acde2eefa87394970a20d50d08e"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "0dc559e36ef4b422c69c7e7332314e6015aebf6ca2421dc831b19417e86780f9",
+        "git": "57311ec263b827aeb4c7c122adb1d8f8c9ccf28ebc708730d45fb6334fd608f8"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "93eb1e24e615e85b588d156e0f832405f8b0deab9b4d07d8a456e7b8261dd1ff",
+        "git": "bc5d423d720a48ef0149997807e34ae773e7ac31a9460ec9d4d2078baf2eeb90"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "774c503b031de733d5d7add9b638bb5fea095c7ca9c2020f72435c7b32295ee0",
+        "git": "bc6461a1733760297e525a03c1d9f34ead66dc4711407a56aa9b420f26b1c214"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "8fe373c66690cd7203c58700a742372603318fbf27e20c7a45de786a01296a3a",
+        "git": "d840ff361bcea481eb82fbc1964f05da531f1164cd74ffe5fddf923cd46eebf5"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "98973fc266775c881cf6bf52a74b71f74f3c3d5ef75e037afca5b8c97bebff9b",
+        "git": "ce92a32350edfde6f7b280b6966d5c2dfae04c3c5139ec069e9006ad939d5829"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "64163a7d235a4053f6ebeef5e36b9b21c6633335ff0bc7d64d69f49aa3defe64",
+        "git": "c371914a6ab1eb92d0399db209f539f97f3f2834346e3fc405daf8dcd0a26de9"
+      },
+      {
+        "file": "examples/prompts/yx-approve-all.md",
+        "sha256": "aada05bd9b6e02b23da8949decb4acb8124ab3c6373e1811daa3d8dbe3acc08d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "package.json",
+        "sha256": "3c205c6afa009418a011a10dca6c89a1ede5671fe1b009d3dcb6827a1417a2d9",
+        "git": "bab406f7f6433ab0ea0efc5e11332e8c2e527384dab3ee7caf41538576e18597"
+      },
+      {
+        "file": "pi/GUARDS.md",
+        "sha256": "e80a517e15bd7b4387467fa357abe8812f29a978ae84d23359c0837ca9958f90",
+        "git": "64d1e2fe556c586e447a6a54dd730b7617e716f30c109c95c2b5af66c3975f10"
+      },
+      {
+        "file": "pi/dev/csl-guard-preview.ts",
+        "sha256": "bbc31f5652b5f4a98fabc9b4970101a9c1d176f0687c4d81374cf40fb476bcf2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/dev/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "98a5426c169e9b22b16da9808e29d1dfe3029b882e0494a9fb21cbb1fc6a46c6",
+        "git": "3f0f5f3728d996b81abeedd9e2c59a1d8c2288838f9ac9828ab5c573a537f53a"
+      },
+      {
+        "file": "pi/extensions/csl-skill-commands.ts",
+        "sha256": "03ddecbd9c0b1be8c58b8d28c62af9fa72c30d60b7af57016625cab89c415feb",
+        "git": "a162dce87fa2b21a1c4554fdd330aecdff88eaf46b84853d003209ea5fdb1653"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "45f71fec74c8f1ea4daa465d3a87a86ab8cc29725d02d567aaf95fe0d8e990f0",
+        "git": "8204a769f1ca9b1e4a91e7a10d26c5c12b007fb0313bfefe3aab8ad954c3c2db"
+      },
+      {
+        "file": "pi/lib/reviewer-prompt.txt",
+        "sha256": "e88befbb7d50c26a81a42741e7604145d84f29ac922e8f0f387ff0f83398f478",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "3663ad8c8bf720ce9c6193f1c924a764a78fe1b43fa4191168622f110e1852f5",
+        "git": "494b6a385230f8dfd8e737d31f4fdd73a5b8012554d785f13e1de2b39cd1c89e"
+      },
+      {
+        "file": "pi/lib/subagent-storage-command.ts",
+        "sha256": "9db053cf80839361256ce7636badf492af0231eea890ab4226e50f1c55977790",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-interaction.ts",
+        "sha256": "b81545b19fb93c83941254fc59bb361f61fca14523e7ee427997354ea3581ba7",
+        "git": "d0624f671a43bd0260eb699d8a74de5878082d16432c27fa25854964fa568c45"
+      },
+      {
+        "file": "pi/optional/openai-codex-fast.ts",
+        "sha256": "647d6600d4999107c35c47f53cd29834aa5e1ce715de35d3b686d3031411a4c9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-hooks/scripts/lib/cli.js",
+        "sha256": "f07098a11736db1f92b6a4523ab64c69731f2751942d1c2cd9f103268d3cb862",
+        "git": "5cc766fffc845228b45c5a32a216686fcd9add7fd1031d3b88f2e185511d69db"
+      },
+      {
+        "file": "skills/meta/agent-memory/references/cli.md",
+        "sha256": "4ef38c8e313931e1dce8f9cdff024b46b1cf0cd30ba99342da3c6fcc6f0dce53",
+        "git": "c29ec32dec21085f17893fa58c74de2dca7e6c7b73f1e33f88383d24bb0ab52f"
+      },
+      {
+        "file": "skills/meta/agent-rules/SKILL.md",
+        "sha256": "1f84fd6b551b936752485f9cc58b4f44e64a11f0a9da07edbd5ccf7dbb436970",
+        "git": "d4cb2e72c4ab6be44d41d8f6a2ded5dff1f8b3eceb5a1c70855f3ac47ad1da3c"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+        "sha256": "cbfb91009cad1a4dee00b668d8c29cb84b2204260d6aaad60b38de70a9d73407",
+        "git": "4d1a5222ff8799b047462ba22880885028360cef817edc69cc7492cf216a2ee5"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "f6e41a1fd17ca5e06fcf7e130fd743363f5929993100af596bfd4dc579d37ede",
+        "git": "06fd36f9ac83aef9816a5df31ecee9bd64b1a122b26120d5377c262db1895c5c"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "de4797b792b3964582b08ff080327ac319e737fb52e415e2bd4367ee19805626",
+        "git": "d98d1ff5b5230fc49665736753bd551717919fad9e19cc8d1d3b9e9285953f21"
+      },
+      {
+        "file": "tests/agent-hooks.test.js",
+        "sha256": "9efd125a1d942de3a0622217ae5de3caf83583eec9acaaa3b04633311d2eaf91",
+        "git": "5d5ab34d644fbd1943920eb9319ff7fa94f391397c2a40276c26e0d917709667"
+      },
+      {
+        "file": "tests/cli-install-output.test.js",
+        "sha256": "8b9124f999b31997ca11d1e193ae388d613e6b442370a8e9b519812939444ecd",
+        "git": "ad5addb0be13fa4fc1e516f4e5bade7b15554c19069aef003a001f3a355b844b"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "a1bb3b1131470e2b55a2e82939403d3319c9e385eef005990a4a173619e06567",
+        "git": "4c07e35f6ab380386cefffff3b0ff0406fe6879778b4705d34ca6c15d45749c1"
+      },
+      {
+        "file": "tests/pi-skill-commands.test.mjs",
+        "sha256": "cbdcd50b6dcd4595becadd0c980e950ad9066c72c530cd00b3d4cd1aa7316659",
+        "git": "1a73cb26aa9bcfd6c24fed9a1b3b114863cf7a1a14ba9e2f26e8ba7b5e1abf95"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "0272ee552e284738b6a54b9ac566526b19f290c37401caec5db8ffe93e7c01d1",
+        "git": "26988b6b408cc6ed4909c551b0ee6639f2538cdb13adb5ecdd6b22418b15b264"
+      },
+      {
+        "file": "tests/task-files.test.mjs",
+        "sha256": "241324cef86c708234c153e6d978661269eb838750912fea95078a72bf0db8ad",
+        "git": "c40b86e4fa5ec6d4d8caa946d54e3ce3abc614ae60a15d56ca9f7e299f51fcad"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "a75453e777729d14d05cb0c2b6ff5ad70a19c29909bfb89e5fcb390d96d6418e",
+        "git": "a8e0109948a8d265983cffe06a8961946be3eba7fa10382e1d3883ef82b12eec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2e604605bad0f4698ec017e9d6a563cb7643782f85603fbc66c80d1dd45caeb0",
+    "snapshot": "snapshot:prune-kit-commands:2e604605bad0f4698ec017e9d6a563cb7643782f85603fbc66c80d1dd45caeb0",
+    "extra": [
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "20fe1afeabffca173d61774ce55dab6a3167ed417b0aa1c8fe13fb9c8d642af8"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "e2c140c0f3d147e649c9df1d668b8b248e739ba631a74e822be7ea6f9c5e623c"
+      },
+      {
+        "file": "pi/extensions/csl-settings.ts",
+        "sha256": "0046c56b3b3b9592be3755fafe8191dafba3970d7999e53eaef8ded1d23140ca"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "8d864d58b411e2b0a6974982c6e8de6cf871facd3443b1ea3cdb50c93ab2fba8"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts",
+        "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+      },
+      {
+        "file": "bin/check-skill-tree.js",
+        "sha256": "cef4caa6d4a4aa9c1616cfee6ed8fbae8fd7362bca65c46279f122f39de5c3ab"
+      },
+      {
+        "file": "pi/extensions/csl-model-presets.ts",
+        "sha256": "4e18d1ab1a66eefbaa3b58e3e1bce3a78f8b4d75d25d39ecc9162a1d1d23c034"
+      },
+      {
+        "file": "pi/extensions/csl-ansi.ts",
+        "sha256": "9ac6d02170eb569d2fd1ba71d179e1f8a6f809612753a8feebc6126b06f3c02d"
+      },
+      {
+        "file": "pi/extensions/csl-context-hooks.ts",
+        "sha256": "7a085cc7753c0d3c196970ac0748e2900b0ada63c86030a5693d98d05ccd5c22"
+      },
+      {
+        "file": "pi/extensions/csl-file-protection.ts",
+        "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "a147c7f532b420e065a0e14f220be5c0ee10fba6ef68d192da17d05ae9dce8e7"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "a3e2d5baa0e7261a4c6a4a34f09430c0bd7944e339713d182d1c8f47a7e75bf3"
+      },
+      {
+        "file": "pi/lib/subagent-inventory.ts",
+        "sha256": "46c807dc23b78bd22d223715b4cd0e7627d5ce7255e9675968f9bd6ebaa971f4"
+      },
+      {
+        "file": "bin/launcher.js",
+        "sha256": "52d6aa249704e46d4337e56070c1bfee323b4fdbf8a39825cce05eccfe09a2a6"
+      },
+      {
+        "file": "bin/tasks/progress.js",
+        "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "8534c493d3ca0136fda6742f307c69d2721300fb2a96268b1a7b6057b70d10b9"
+      },
+      {
+        "file": "skills/meta/agent-hooks/SKILL.md",
+        "sha256": "f1590c23e566d42e64c9cf161162c3f0acffebe46b1092f89d5dc4dd640478ef"
+      },
+      {
+        "file": "skills/meta/agent-memory/SKILL.md",
+        "sha256": "a52ecc24cdd99fce1e483b168d56880ebeb7a741ed93ff6c01f9fbba418209b5"
+      },
+      {
+        "file": "skills/meta/agent-sops/SKILL.md",
+        "sha256": "da970712e90db67a6492126e0b97dce6b988211f9ee57222415fcd0c3fe27570"
+      },
+      {
+        "file": "skills/meta/archive/SKILL.md",
+        "sha256": "faf5e4560147e44332a0b28419b9d9d1817f233483fd5c3ab4d46c9057e9f288"
+      },
+      {
+        "file": "skills/meta/task-grill/SKILL.md",
+        "sha256": "47fdc38beacb580de912eaf6a81857ae9d657368767e5f179af5614e09a223dc"
+      },
+      {
+        "file": "skills/meta/task-mode/SKILL.md",
+        "sha256": "a3d57ed696dc96fbdf488ff65b9bad3e397d56ad9366462efc78cba23e8b8761"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "bin/commands/csl-agent-kit",
+        "sha256": "7396e8daba27ed39838736e9d8d8f5e94a388529f14631cb3e816255df4a8152"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+      },
+      {
+        "file": "pi/lib/complex-preview.ts",
+        "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "e078d813a6f090a6ff87f25adff9ea94b2aa9a4bd98ef8cc71809fa4b51f9114"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "57e16532ebe61d79a57f27e48d20c7b6e37503f5c53772be1c7f601277da4dbb"
+      },
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+      },
+      {
+        "file": "pi/lib/guard-delivery.ts",
+        "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+      },
+      {
+        "file": "pi/lib/guard-evaluator.ts",
+        "sha256": "7b1640a31a61f1769b3819e84aeed637d82ddabd477fefa56cf3d9591d06499f"
+      },
+      {
+        "file": "pi/lib/guard-goal.ts",
+        "sha256": "d5bf43600d82bc6cfafc4d552b2d70f23a95c09e3637cd2b39b4b688aca65ae2"
+      },
+      {
+        "file": "pi/lib/guard-label.ts",
+        "sha256": "d9a756a7e4a3ae000ab8768b06ae84196be63699d8c0b09b435b50377d1b033b"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "1593fd31da77f7c6d8a10d917fb2c6c743726498a0e65a4bb5d108f790f53076"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "8f932e9e0dc0e593a04a4fdf0e1706afe725defe431c87c77045049bafac459a"
+      },
+      {
+        "file": "pi/lib/guard-status.ts",
+        "sha256": "210e9826e1ce1929436892606f501577368f228c9a9e33f75c0bb8f553e33a51"
+      },
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "623e3eb4dd5d09681d32655bc6b15f1f123f5354cc41e9eb9542f6cb99111ac9"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "8b21730c0c3fb15585729084746834990e8ecc1f3558f4df8b24f1d0dbb0c7cc"
+      },
+      {
+        "file": "pi/lib/panel.ts",
+        "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+      },
+      {
+        "file": "pi/lib/review-activity.ts",
+        "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153"
+      },
+      {
+        "file": "pi/lib/run-detail.ts",
+        "sha256": "ffc5670147a808d9b8afd3ca76a9e5261a112e9848950904173130e492d3581e"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "3328d1d0e084c0f9ca6e805e236289792b8c2b975d9c07fae2dab289c9142650"
+      },
+      {
+        "file": "pi/lib/sop-browser.ts",
+        "sha256": "4edba739c3db680aa78972ffcf273cca84437c0cbf1b8d16803d118244ff7acd"
+      },
+      {
+        "file": "pi/lib/sop-discovery.ts",
+        "sha256": "59d8898394a8273dd0f60a21712e361e5c93403009c55aa261bec06fa6ecea57"
+      },
+      {
+        "file": "pi/lib/subagent-apply.ts",
+        "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "2bad07075ca1feb0e94bf88f5c2a70ddc4be3565e22969c120b206d553a0b80c"
+      },
+      {
+        "file": "pi/lib/subagent-compaction.ts",
+        "sha256": "6dd104844da9e50b3fee12130f123fea473ee49855e2cb28a5013268ca432448"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts",
+        "sha256": "e384f09d252b3bb8fd1d2e41f92468600dbcefdf16b86b849309c817f01830ee"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "a01160f324039f19b69fda5f6e7531c794920dfe3e8e1ce480f941c7c7fbba6f"
+      },
+      {
+        "file": "pi/lib/subagent-evaluator.ts",
+        "sha256": "e8228581c3397ab09e987c31ee8bf420fa8cca2a734cfa61834eee54180e6ec0"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "48efc03fd2f44038ba77197968688c90c47a0a7ab311d404f31753cc98af7e07"
+      },
+      {
+        "file": "pi/lib/subagent-health.ts",
+        "sha256": "5f22aaf07587270bb9d61933c27b38e95530694e94b6bb532dae2a0870284c08"
+      },
+      {
+        "file": "pi/lib/subagent-lock.ts",
+        "sha256": "c35a756c17615f56bd60a2c0d2ff8f648a6e780dd43cd8653cb922cc918c7f78"
+      },
+      {
+        "file": "pi/lib/subagent-materials.ts",
+        "sha256": "dfdc794686e3bac7e197aa202de76d93b93b0bc8248684ead93b3189e540c3bf"
+      },
+      {
+        "file": "pi/lib/subagent-memory.ts",
+        "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+      },
+      {
+        "file": "pi/lib/subagent-merge.ts",
+        "sha256": "c57a83d2f4792556afe00714bdbbe44a2ca04ee6c5952e276ad440855c73d229"
+      },
+      {
+        "file": "pi/lib/subagent-overlay.ts",
+        "sha256": "e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "70197f0a352e6b1762a96406fcc1ea13a90aafcef062ed1b9354cc6fc259399a"
+      },
+      {
+        "file": "pi/lib/subagent-physical.ts",
+        "sha256": "58b354de9eeca4bcdd634670218c80c798e7ce280d7df8fe6f0326b59d8f37f5"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+      },
+      {
+        "file": "pi/lib/subagent-review-method.ts",
+        "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+      },
+      {
+        "file": "pi/lib/subagent-store.ts",
+        "sha256": "5bb99439bee98e0176953662a232a77ff29ea8863543d580a1448db7e035798f"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "7831341e72f83b5e195129ce1540f88604f1f6c71bff32f8a16f4da63c75b480"
+      },
+      {
+        "file": "pi/lib/system-toolbar.ts",
+        "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e"
+      },
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "78342028e7989c49047344bc74e4cb1f42c9712e4eb6f370d3ef4e10e415085d"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "93d04ff18ba89a12f54bea7f75dc5a4e5923cd98d6281f6df9538a3d2d1a6442"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "aec036c9b90dbbf83db9aa46d8a28d5397b2c89a4d754450ba520d221e1fcc2c"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "71deb05238ab5feaaac47593396bcbf6c977b92c40d4003335aca713fa578b8b"
+      },
+      {
+        "file": "pi/lib/task-execution.ts",
+        "sha256": "4e76ead5852cf9736e74168e1514ca3e7817918ee40210e98199ec7d896d299d"
+      },
+      {
+        "file": "pi/lib/task-focus.ts",
+        "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts",
+        "sha256": "9fafa24babe1c88a8cc6b3f2f7dc023b9537b95bceacf38d2d049111ace72ce8"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts",
+        "sha256": "f17cc742e9a9d8beb2afd1441c905f3b3768dea8a4873345925c623b84de0ac4"
+      },
+      {
+        "file": "pi/lib/task-progress.ts",
+        "sha256": "870c1dd19bb1c920cc21d368be204b240865dbaff4c2896b88f7604d8c912959"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "32d14b25712aa96eb504ad254da78a22367ef8e0c91eb14b63fb1b826c1dbcf2"
+      },
+      {
+        "file": "pi/lib/task-references.ts",
+        "sha256": "5501a87c00031f7259e75f86ae4f3a48185327fff1d66caa277cafd754483607"
+      },
+      {
+        "file": "pi/lib/task-renderer.ts",
+        "sha256": "d68d7c1f136b0b06f788492bdf765c1ab63247f462de4e5088d4c59617c2599b"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "b80a85afaca2b931447e599adeeb64ce22cbbc0ff44e67acb9ee58dd0256766d"
+      },
+      {
+        "file": "pi/lib/task-steps.ts",
+        "sha256": "d186ddeb7d263ac945c3e38d128f8fa1a08e9f866d8a036803b6ffd2a93a6792"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "45ca181f40d7d0993fbab48901fca257c89777af9a4e3a6cfde928976b4ec3e4"
+      },
+      {
+        "file": "pi/lib/workflow-preview.ts",
+        "sha256": "4be3356e8f705dabe582755820373f6509c2961dd32fa20acbec81f0a835b63e"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "dbed5a717490d72c43b2c0c7403ef6367861d240cbe9d119ec26175358499fe2"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T14:50:18.419Z",
+    "evidence": "Completion checks passed for snapshot:prune-kit-commands:2e604605bad0f4698ec017e9d6a563cb7643782f85603fbc66c80d1dd45caeb0 (passed)."
+  },
+  "completedAt": "2026-12-27T14:50:18.419Z"
+}

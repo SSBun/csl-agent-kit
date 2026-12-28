@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-strategy-study",
   "title": "扩展审查集与策略留出验证",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "design",
-      "description": "构建项目与预定规则"
+      "description": "构建项目与预定规则",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "screen",
-      "description": "筛选方法"
+      "description": "筛选方法",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "confirm",
-      "description": "验证独立留出和汇总"
+      "description": "验证独立留出和汇总",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:42:50.809Z",
@@ -172,9 +181,8 @@
   ],
   "summary": "预读降耗跨阶段一致。复核为事后探索，不代表独立泛化。",
   "review": {
-    "grade": "R2",
     "reason": "多阶段真实模型实验与人工评分需要独立核对",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/reviewer-strategy-study/evidence/bench.mjs",
@@ -308,6 +316,12 @@
       "kind": "review",
       "text": "独立复核未发现阻塞项，保留人工标签和小样本局限。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:02:40.749Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

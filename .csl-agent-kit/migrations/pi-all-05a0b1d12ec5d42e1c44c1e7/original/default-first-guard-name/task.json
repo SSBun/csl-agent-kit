@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "default-first-guard-name",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "首个 Guard 支持回车使用默认名称 supervisor",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "创建首个 Guard 时空白名称显示 supervisor 占位提示，直接回车以 supervisor 创建，输入名称则使用用户指定值。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/default-first-guard-name.md",
+    "sha256": "23589be567b4808dfbcef6da5b6a8345a93be732017a9770c9556e44fe01f95f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 17:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "核对首个 Guard 的创建入口、占位显示、确认及取消路径。",
+    "result": "- T1: 已核对首个 Guard 原生占位、空提交回退 supervisor、自定义名称、取消和后续标准输入路径。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 快照一致，未运行测试或实际创建 Guard。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,363 @@
+{
+  "schema": "task/v2",
+  "id": "advisory-review-outcomes",
+  "title": "简化审查反馈与工具状态",
+  "version": 13,
+  "updatedAt": "2026-12-27T16:26:04.871Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T16:15:19.834Z",
+  "scope": "审查结论、任务验收、工具与展示适配",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "仅两类有效结论，局限和无报告分别记录，未处理问题保留，消费者一致"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "contract",
+      "description": "更新报告与任务生命周期"
+    },
+    {
+      "id": "tools",
+      "description": "适配展示、工具和使用说明"
+    },
+    {
+      "id": "verify",
+      "description": "核验跨模块契约及回归覆盖"
+    }
+  ],
+  "startedAt": "2026-12-27T16:15:19.906Z",
+  "states": {
+    "contract": {
+      "status": "completed",
+      "startedAt": "2026-12-27T16:15:43.374Z",
+      "result": "报告仅接受两种 outcome；有限覆盖写入 limits，缺失反馈与登记结果分开；账本按主 Agent 处置保留。",
+      "finishedAt": "2026-12-27T16:19:19.891Z"
+    },
+    "tools": {
+      "status": "completed",
+      "startedAt": "2026-12-27T16:19:20.149Z",
+      "result": "更新 CLI、审查工具、界面、两种 Guard、操作手册与回归断言。",
+      "finishedAt": "2026-12-27T16:22:20.366Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T16:22:20.640Z",
+      "result": "核验入口和消费者，TypeScript 5.9.3、语法、差异、CLI 帮助、技能单包、安装预演通过。全仓校验报清单差异。",
+      "finishedAt": "2026-12-27T16:24:41.869Z"
+    }
+  },
+  "results": {
+    "t1": "当前工作区检查了报告解析、读取与登记，主代理处置、面板与 Guard。有效结论两种，空报告无结论，未处置问题保留。TypeScript、语法、差异、单包检查通过；全仓 validate 有独立清单差异。未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "bin/tasks/lifecycle.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "bin/tasks/model.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "bin/tasks/store.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "bin/tasks/cli.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/lib/subagent-roles.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-5",
+      "kind": "file",
+      "path": "pi/lib/subagent-review-report.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-6",
+      "kind": "file",
+      "path": "pi/lib/subagent-workspace.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-7",
+      "kind": "file",
+      "path": "pi/lib/subagent-candidate.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-8",
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-9",
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-10",
+      "kind": "file",
+      "path": "pi/agents/reviewer.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-11",
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-12",
+      "kind": "file",
+      "path": "pi/lib/guard-loop.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-13",
+      "kind": "file",
+      "path": "pi/lib/embedded-guard.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-14",
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-15",
+      "kind": "file",
+      "path": "pi/lib/task-outcomes.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-16",
+      "kind": "file",
+      "path": "pi/lib/task-workflow.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-17",
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-18",
+      "kind": "file",
+      "path": "pi/lib/workflow-preview.ts",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-19",
+      "kind": "file",
+      "path": "docs/guide.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-20",
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-21",
+      "kind": "file",
+      "path": "tests/task-storage-v2.test.js",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-22",
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-23",
+      "kind": "file",
+      "path": "evals/role-e2e.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "file-24",
+      "kind": "file",
+      "path": "evals/reviewer/access.mjs",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "局限归入报告，无报告单独记录。主 Agent 处置反馈与问题。更新工具、面板及回归用例。",
+  "review": {
+    "reason": "任务审查、问题处置与 Guard 的跨模块约束",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js"
+      },
+      {
+        "file": "bin/tasks/model.js"
+      },
+      {
+        "file": "bin/tasks/store.js"
+      },
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "evals/reviewer/access.mjs"
+      },
+      {
+        "file": "evals/role-e2e.mjs"
+      },
+      {
+        "file": "pi/agents/reviewer.md"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts"
+      },
+      {
+        "file": "pi/lib/panel-text.ts"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts"
+      },
+      {
+        "file": "pi/lib/task-detail.ts"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts"
+      },
+      {
+        "file": "pi/lib/workflow-preview.ts"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "301369a7f75a29cbd8c53aa901179ed3270488d2217e8fed57828cc9f86cefab",
+    "snapshot": "snapshot:advisory-review-outcomes:301369a7f75a29cbd8c53aa901179ed3270488d2217e8fed57828cc9f86cefab",
+    "unavailable": "当前已加载的 Pi 工具两次拒绝 pending 轮次（95bd0186、4f6f5c54），未生成独立报告。新模块只读核对当前轮次、25 个必读路径和空账本成功。TypeScript 5.9.3、语法、单技能质量和差异检查通过，未运行测试。全仓技能清单存在差异。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T16:26:04.871Z",
+      "kind": "review",
+      "text": "当前已加载的 Pi 工具两次拒绝 pending 轮次（95bd0186、4f6f5c54），未生成独立报告。新模块只读核对当前轮次、25 个必读路径和空账本成功。TypeScript 5.9.3、语法、单技能质量和差异检查通过，未运行测试。全仓技能清单存在差异。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T16:26:04.871Z",
+    "evidence": "Completion checks passed for snapshot:advisory-review-outcomes:301369a7f75a29cbd8c53aa901179ed3270488d2217e8fed57828cc9f86cefab (no report).",
+    "limitations": [
+      "当前已加载的 Pi 工具两次拒绝 pending 轮次（95bd0186、4f6f5c54），未生成独立报告。新模块只读核对当前轮次、25 个必读路径和空账本成功。TypeScript 5.9.3、语法、单技能质量和差异检查通过，未运行测试。全仓技能清单存在差异。"
+    ]
+  },
+  "completedAt": "2026-12-27T16:26:04.871Z"
+}

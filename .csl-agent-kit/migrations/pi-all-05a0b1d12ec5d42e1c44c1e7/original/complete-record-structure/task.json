@@ -1,0 +1,207 @@
+{
+  "schema": "task/v2",
+  "id": "complete-record-structure",
+  "title": "完善结构化任务记录与 Pi 详情导航",
+  "version": 16,
+  "updatedAt": "2026-12-15T15:29:41.217Z",
+  "status": "completed",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "落地完整任务结构、CLI 与统一 Skill，保留旧记录读取、验收与复核"
+    },
+    {
+      "id": "t2",
+      "description": "Pi 按实际内容提供概览、计划、执行、结果、复核、历史、文件导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "core",
+      "description": "任务记录、交付物、证据及历史"
+    },
+    {
+      "id": "ui",
+      "description": "接入 Pi 与操作协议"
+    },
+    {
+      "id": "check",
+      "description": "隔离验证和复核"
+    }
+  ],
+  "states": {
+    "core": {
+      "status": "completed",
+      "startedAt": "2026-12-15T15:15:13.175Z",
+      "result": "存储、CLI、报告归档与旧记录读取已接通，完成门禁待隔离验证。",
+      "finishedAt": "2026-12-15T15:23:49.054Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-15T15:23:49.151Z",
+      "result": "Pi 按内容分组，Task Skill 记录输入约定，严格类型检查通过",
+      "finishedAt": "2026-12-15T15:26:33.432Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-15T15:26:33.497Z",
+      "result": "隔离 CLI 及 Pi 原生组件模拟通过，已核对历史与既有原生记录。",
+      "finishedAt": "2026-12-15T15:28:01.130Z"
+    }
+  },
+  "results": {
+    "t1": "隔离 CLI 完成 12 事件流程。拒绝缺少条件、漏报文件、失败检查及内容漂移，恢复原输出后完成。历史和旧原生记录可读取。Task Skill 检查通过。",
+    "t2": "严格类型检查通过。Pi 原生组件模拟在 120 列轮换七页签，鼠标切至 Results，38 列重排后 Esc 回 Workspace，历史记录可见 Original。未运行单元测试或物理终端输入。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-15T15:28:01.205Z",
+      "kind": "summary",
+      "text": "实现结构化任务记录、可按需展开的计划与复核历史、七个 Pi 详情页签及 Skill 契约。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T15:29:27.992Z",
+      "kind": "review",
+      "text": "已核对 13 文件快照与 4 个额外消费者，独立复核无阻断；运行演练由主会话执行。",
+      "planRevision": 1
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "涉及记录校验、复核报告归档、事务、完成门禁与 Pi 展示。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "13ccbd80a49b196f36bee38cb94a3ad10be7f306a1aa8fc30c71a3ce74f4ce69",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "62b83a1a290530d13021ed3359344bdaa87f83c200b831546ef5423dd7a7dc87",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "9a90c0caed44b466a2372ddb376bdfe5043f6c405af28ae9afef152f63e318a3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "3c5056015d689a9608439fd794f54e9140eff3c731696d3a9f277ef3ff3c8974",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "5df64dc29af1c4614a5aa0702c493f8767401781f02b0473e34383784951e483",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "edd9f84e25cfbc8945dfea7d2b28d2bcc101a84e2e7139ffb99d09307cec3a65",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "1fe5a463c4d20b888c2e443fead325fbda36ba7e96070135cc439a4c14a7508c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/sop-discovery.ts",
+        "sha256": "25b5ff49342f993cc52ee6582a6d8e8574e43421bb77b5ba30bc43a728246de9",
+        "git": "721d706ac816c2b5e86e881104695efbc44f1d71988533bdf1df27481e61c393"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "39d259eda544d4a173c419ba335f5c2ce071a71c800e4e77fc07b5021cd76fcf",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "669f2cfed8eec3390bcdd1447c506f650d85e2379929b33f66f5bd757aefc545",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "fd3c2e0f96c3c4684bb851f9e5461ba5ba1929734db668542150aafc28895687",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "453fe368ffa8bc73409b23df767a5c9c88f8b6dee3b7fa09c25a105ac64e17a2",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "db32677d265050dfc7a09fca00fe244f149aea30c1a3c2baea918be1db7ca8a8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c5e1a9ce80b5d5749ad49fa3eb4ef1b1787286531c5cd3d30d9c27d47e57606f",
+    "snapshot": "snapshot:complete-record-structure:c5e1a9ce80b5d5749ad49fa3eb4ef1b1787286531c5cd3d30d9c27d47e57606f",
+    "extra": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "1661e01e9b628a86ee37990f54020e8b0476360230609980b7c1a6367be68229"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "f82e643016a48357b1702db16ed5162e7e51aedd226483ea16c4e0a8c0c98823"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "47cf84a2-554d-4965-a538-e0c1824769a9",
+      "snapshot": "snapshot:complete-record-structure:c5e1a9ce80b5d5749ad49fa3eb4ef1b1787286531c5cd3d30d9c27d47e57606f",
+      "outcome": "no blocking findings",
+      "archiveHash": "23a3f0bf75a64e68f121472ddf4e37a5cdb5fda7b2ccbee8512d353f9280e109"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复核后重跑隔离 CLI、原生 Pi 模拟、严格类型检查及技能检查，均通过。实际首轮独立报告展开后与宿主反馈完全一致。",
+    "at": "2026-12-15T15:29:40.817Z",
+    "checks": [
+      {
+        "name": "CLI",
+        "status": "passed",
+        "observed": "12 事件完成，5 个负向场景拦截"
+      },
+      {
+        "name": "Pi",
+        "status": "passed",
+        "observed": "七页签与键盘鼠标模拟，38 列重排及退出，旧数据可读"
+      },
+      {
+        "name": "Review",
+        "status": "passed",
+        "observed": "归档 SHA-256 和反馈内容核对通过"
+      }
+    ],
+    "limitations": [
+      "未运行单元测试或物理终端操作。"
+    ]
+  },
+  "completedAt": "2026-12-15T15:29:41.217Z"
+}

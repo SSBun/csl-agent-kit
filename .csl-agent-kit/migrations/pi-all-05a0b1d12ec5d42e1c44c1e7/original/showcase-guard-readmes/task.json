@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "showcase-guard-readmes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在十种语言 README 中展示 Guard 使用场景与设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "以 Guard 为首个功能展示样板，十种语言 README 同步使用示例、截图、设计说明、限制和专题文档入口，区分正式体验与预览。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/showcase-guard-readmes.md",
+    "sha256": "4bb70b9deb535fcd4be5418ecf057c376d618cd45cd05e0ee5d4b2e285709caa",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "裁切预览图，按本地化章节插入 Guard 示例及折叠设计说明，校验翻译、链接、渲染和变更范围。",
+    "result": "- T1: 十份 README 同步 CSV 操作和设计说明、两张截图、模拟图注及中文指南，GFM 本地解析和 30 个链接检查通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 13 个文件摘要一致，git diff --check 通过，未进行 GitHub 线上验证或运行测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

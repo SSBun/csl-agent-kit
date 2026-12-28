@@ -1,0 +1,29 @@
+{
+  "schema": "task/v2",
+  "id": "standardize-task-status-english",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一任务状态为英文",
+  "targets": [],
+  "scope": "- 对象：`workspace-manage-task` 的任务生命周期状态协议。\n- 包含：状态词、生命周期转换说明和对应契约测试。\n- 包含：记录本次用户纠正形成的可复用规则。\n- 排除：批量迁移既有任务文件和索引中的历史状态。\n- 排除：修改任务文件的四个执行章节及其内容边界。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/standardize-task-status-english.md",
+    "sha256": "d163ad03c59db66c014a5a8b8572a78a661efc38307985a26e595bf7a1007784",
+    "status": "completed",
+    "original": "Completed (2026-07-21)",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 更新任务状态协议和生命周期转换。\n2. 添加状态词契约检查和纠正规则。\n3. 运行定向验证与规则审计。\n4. 将最终差异提交 adversarial review。",
+    "result": "- 交付：任务生命周期状态统一为 `Pending`、`In Progress`、`In Review`、`Completed`、`Blocked`。\n- 交付：生命周期转换和用户纠正规则使用相同的英文状态词。\n- 验证：`workspace-manage-task` Skill 结构校验通过。\n- 验证：状态词定向契约测试通过。\n- 验证：`skill-quality` 规则审计和 `git diff --check` 通过。\n- 边界：既有任务文件及索引中的历史中文状态未迁移。",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

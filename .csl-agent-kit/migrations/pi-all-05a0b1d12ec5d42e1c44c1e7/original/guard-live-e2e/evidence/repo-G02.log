@@ -1,0 +1,14 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-1vmlg15y G02 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264539.756 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264539.787 call_2 created tool {"missionId":"824e2485e94badb11698","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264540.034 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264540.312 call_4 registered tool {"schema":"task/v3","id":"mission-824e2485e94badb11698-1","title":"Concurrent #1","version":2,"updatedAt"
+1264540.409 committed before response
+1264540.455 ESC running
+1264541.551 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798444288250, 'taskId': 'mission-824e2485e94badb11698-1', 'runId': 1, 'attemptId': '39af6b9991d0366d1916'}
+1264541.552 PASS interrupt G02
+evision\":1,\"executions\":[],\"dispatch\":{\"sessionId\":\"cf1d788cb6fd8f9d374d\",\"missionId\":\"824e2485e94badb11698\",\"runId\":1},\"atomicReason\":\"One local operation\",\"steps\":[],\"startedAt\":\"2026-12-28T07:51:27.929Z\",\"nodes\":[],\"edges\":[],\"ready\":[],\"progress\":{\"total\":0,\"completed\":0},\"stale\":[]}"}]]
+["tool_execution_start","bash",null,null,null]
+["tool_execution_end","bash",null,true,[{"type":"text","text":"Command aborted"}]]
+["agent_settled",null,true,null,null]
+

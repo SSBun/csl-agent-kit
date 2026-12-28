@@ -1,0 +1,66 @@
+{
+  "schema": "task/v2",
+  "id": "compact-task-status",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "精简常驻任务状态与下一步展示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "常驻与预览仅显示当前运行任务、进度、全部运行中步骤和子任务及接下来最多两项，完整信息可在浮层查看"
+    }
+  ],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对任务计划与子任务来源"
+    },
+    {
+      "id": "s2",
+      "description": "实现精简常驻视图和详情入口"
+    },
+    {
+      "id": "s3",
+      "description": "核对多项并行、待办上限与点击"
+    },
+    {
+      "id": "s4",
+      "description": "完成复核"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/compact-task-status.md",
+    "sha256": "b9d99b37e46294d2676a167f8d4d4f2c781026fcad4b835219bf9e6aa2a39ca2",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 19:39)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "pending"
+    },
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/compact-task-status/reviews/round-01.md",
+        "hash": "d257b9597653b74e70f548f871d37eae56450fabbc081bda1f65b34ce7603bb3",
+        "snapshot": "artifacts/compact-task-status/evidence/b391328f6b1ee0303898ccbf12adf98dc512bbeda948cb19a7f61ceaf29ba1d2.json",
+        "digest": "b391328f6b1ee0303898ccbf12adf98dc512bbeda948cb19a7f61ceaf29ba1d2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "- [x] 核对任务计划与子任务来源\n- [x] 实现精简常驻视图和详情入口\n- [x] 核对多项并行、待办上限与点击\n- [ ] 完成复核",
+    "result": "- T1: 日志 002：多运行项、待办限制、详情、三预览及严格类型检查通过。\n- Review gate: Passed — 独立复核无阻断，核对计划筛选、子任务状态及详情入口。",
+    "verification": "- Passed: 七文件快照匹配，严格类型及隔离索引模拟再次通过。未运行单测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

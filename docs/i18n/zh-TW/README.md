@@ -4,7 +4,9 @@
 
 # CSL Agent Kit
 
-**以 Pi 為基礎的原生 Agent 框架。**
+*即使我不再親手寫每一行程式碼，我依然需要了解自己的專案裡正在發生什麼。*
+
+**跨工作階段掌握每項工作的進度。**
 
 僅支援 Pi，提供任務管理、子代理協作、審查、記憶、規則與工作階段監督。
 
@@ -22,11 +24,25 @@
 
 </div>
 
-## 先看使用方式
+## 三個任務，哪一個在等你？
+
+昨天你決定保留原有的 JSON 輸出。今天在同一專案的新工作階段開啟 `/tasks`，兩個任務都受阻。查看詳情後，你只需要做一個決定。
+
+| 範例任務 | 狀態 | 下一步 |
+| --- | --- | --- |
+| `api-fields` | 受阻 | 決定 CSV 欄位順序要用 `id,name` 還是 `name,id`。 |
+| `csv-export` | 受阻 | 等欄位順序確定。動手前回顧保留 JSON 的決定。 |
+| `fix-label` | 進行中 | 可獨立繼續修正文案。 |
+
+[建立三筆範例紀錄，無需呼叫模型（簡中）](../../three-tasks.md) · [從原始碼安裝（英文）](../../release-candidate.md)
+
+<details>
+<summary>提示詞範例與 CLI 說明</summary>
+
 
 ```text
-請使用 task-plan，為這項需求擬定實作計畫，先別修改產品程式碼。
-請用 task-review 審查目前的變更，只回報問題，不修改檔案。
+請使用 task，為這項需求擬定實作計畫，先別修改產品程式碼。
+請用 task 審查目前的變更，只回報問題，不修改檔案。
 請用 agent-rules 列出適用於這個專案的規則。
 ```
 
@@ -40,11 +56,25 @@ Usage:
 Run "csl-agent-kit install --help" for details.
 ```
 
+</details>
+
 ## 快速開始
+
+本文介紹原始碼版。請先用 `npm view @ssbun/csl-agent-kit version` 確認版本。npm 5.0.0 缺少 Guard、Memory、Settings 和 Subagent 擴充功能。[安裝與體驗（英文）](../../release-candidate.md)
+
+原始碼版預設啟用記憶。在支援的 macOS 和 Linux 上，安裝或首次專案工作階段可能下載約 639 MB 的模型。紀錄以明文儲存在本機，可見對話和專案證據可能傳給設定的模型供應商。安裝及執行 Pi 時均設定 `CSL_MEMORY_ENABLED=0` 可停用記憶，僅停用向量嵌入用 `CSL_MEMORY_EMBEDDING=0`。額外模型呼叫可能收費。
+
+請 Pi 只規劃 CSV 匯出並記錄保留 JSON 的決定。在同一專案的新工作階段開啟 `/tasks`，查看進度與決定。
 
 請先安裝 Pi。CLI 需要 Node.js 18+。
 
-先預覽安裝動作。
+### 原始碼版 · 體驗範例
+
+依照[跨工作階段指南（英文）](../../release-candidate.md)安裝本機原始碼，體驗期間關閉記憶。
+
+### npm 發行版
+
+先預覽安裝動作。即使指定 `--dry-run`，`npx` 仍可能下載套件並執行安裝指令碼。
 
 ```bash
 npx @ssbun/csl-agent-kit install --dry-run
@@ -73,25 +103,25 @@ npm 套件與目前的原始碼版本可能不同。徽章顯示 npm 發布版�
 
 | 場景 | 能力 | 使用結果 |
 | --- | --- | --- |
-| 規劃變更 | `task-plan`, `task-grill` | 修改程式碼前先確認預期成果，釐清待決事項。 |
-| 執行任務 | `task-execute`, `task-queue` | 執行單一任務或依序協調多項任務，儲存進度以便日後繼續。 |
-| 讓多個任務遵循同一約定 | `task-topic`, `agent-rules`, `agent-sops` | 維護長期規格、持久規則和依情境載入的流程規範。 |
-| 審查變更 | `task-review` | 只回報問題，不修改檔案。 |
+| 規劃變更 | `task`, `task-grill` | 修改程式碼前先確認預期成果，釐清待決事項。 |
+| 執行任務 | `task` | 執行單一任務或依序協調多項任務，儲存進度以便日後繼續。 |
+| 讓多個任務遵循同一約定 | `task`, `agent-rules`, `agent-sops` | 維護長期規格、持久規則和依情境載入的流程規範。 |
+| 審查變更 | `task` | 只回報問題，不修改檔案。 |
 
-任務流程區分先規劃、執行一個結果和管理多個結果。預設確認模式會在開始實質變更前顯示目標。SOLO 在使用者授權範圍內減少框架內的重複確認。審查按實際風險分級。複雜或高風險任務在宿主支援隔離子代理時執行獨立審查。缺少這項能力時，主代理記錄並說明略過自動審查的原因，仍須自我檢查、最終驗證並遵守明確的審查要求。
+任務流程區分先規劃、執行一個結果和管理多個結果。預設確認模式會在開始實質變更前顯示目標。SOLO 在使用者授權範圍內減少框架內的重複確認。審查按實際風險分級。複雜或高風險任務必須獨立審查。審查無法完成時，應重試或讓任務維持阻塞狀態。
 
 ## Session Guard
 
-`/guard` · Activity · Guard Instructions · [Session Guard 指南（簡體中文）](../../../pi/GUARDS.md)
+`/guard` · Mission · Activity · Instructions · History · [Session Guard 指南（簡體中文）](../../../pi/GUARDS.md)
 
 ## 技能目錄
 
-目前原始碼的 [skills/meta](../../../skills/meta/) 目錄包含 15 個內建技能。按一下名稱即可查看對應的 `SKILL.md`。
+[Pi](../../../package.json) · [skills/meta](../../../skills/meta/) · 9 `SKILL.md`
 
 | 分類 | 技能 |
 | --- | --- |
-| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
-| Agent 工具 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| 任務與主題 | [task](../../../skills/meta/task/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md) |
+| Agent 工具 | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
 | 輔助工具 | [archive](../../../skills/meta/archive/SKILL.md) |
 
 [CSL Skills](https://github.com/SSBun/csl-skills#readme) 另提供 14 個技能，包括 `repo-map`、`bug-fix` 和 `git-conflict`，需另行安裝。內建的提交攔截 Hook 已移除，仍可手動執行該集合中的 `commit-guard`。 **私人儲存庫，需存取權限**。
@@ -109,7 +139,7 @@ npm 套件與目前的原始碼版本可能不同。徽章顯示 npm 發布版�
 
 `/csl-settings` 管理審查模型、思考強度和任務確認偏好。預設審查模型與思考強度繼承上層工作階段。`solo` 儲存目前專案的偏好設定，`inherit` 移除專案覆寫。這些 Pi 命令依賴對應擴充功能。
 
-使用者資料目錄預設為 `~/.csl-agent-kit/`，可透過 `CSL_AGENT_KIT_HOME` 指定。專案資料的目標目錄為 `.csl-agent-kit/`。遷移舊工作區前，先確認已安裝的讀寫元件支援哪些目錄，再透過 `agent-migration` 明確遷移。
+使用者資料目錄預設為 `~/.csl-agent-kit/`，可透過 `CSL_AGENT_KIT_HOME` 指定。專案資料的目標目錄為 `.csl-agent-kit/`。遷移舊工作區前，先確認已安裝的讀寫元件支援哪些目錄，再透過 [docs/storage.md](../../../docs/storage.md) 明確遷移。
 
 詳見[設定指南](../../../docs/guide.md)與[統一儲存規範](../../../docs/storage.md)。
 
@@ -119,7 +149,7 @@ npm 套件與目前的原始碼版本可能不同。徽章顯示 npm 發布版�
 - 更新後按宿主的指示重新載入。已開啟的工作階段可能仍使用快取的技能或擴充功能。
 - 模型和外部服務可能需要額外憑證或配額。安裝本套件不會授予存取權限。
 - 語言切換適用於專案 README。軟體介面和專題文件的可用語言各有不同。
-- 儲存庫包含[分享封面](../../../docs/assets/social-preview.png)和[可編輯 SVG](../../../docs/assets/social-preview.svg)。GitHub 儲存庫目前仍使用預設的分享預覽。
+- [GitHub 分享圖](../../assets/github-preview.png) · [可編輯 SVG](../../assets/github-preview.svg) · [中英文推廣資料](../../press-kit.md)
 
 ## 文件索引
 
@@ -127,7 +157,7 @@ npm 套件與目前的原始碼版本可能不同。徽章顯示 npm 發布版�
 | --- | --- |
 | 選擇安裝方式、設定規則或使用 Pi 擴充功能 | [設定指南](../../../docs/guide.md) |
 | 理解資料位置與遷移邊界 | [統一儲存規範](../../../docs/storage.md) |
-| 管理長期主題及共用規格 | [Topic 契約](../../../skills/meta/task-topic/references/topic-contract.md) |
+| 管理長期主題及共用規格 | [Topic 契約](../../../skills/meta/task/references/operations.md) |
 | 建立或管理自動化 Hook | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [設計說明](../../../docs/rfcs/agent-hooks.md) |
 | 檢查第三方技能來源與上游專案的更新 | [本儲存庫的第三方技能整合流程](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | 了解版本變化 | [CHANGELOG](../../../CHANGELOG.md) |

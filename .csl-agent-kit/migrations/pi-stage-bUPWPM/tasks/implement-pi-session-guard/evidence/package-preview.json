@@ -1,0 +1,17 @@
+{
+  "command": "npm pack --dry-run --ignore-scripts --json",
+  "includedGuardFiles": [
+    "pi/extensions/csl-panel.ts",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/panel.ts",
+    "pi/GUARDS.md",
+    "bin/guards/runtime.js",
+    "bin/guards/schedule.js",
+    "bin/guards/bridge.js",
+    "bin/guards/daemon.js",
+    "bin/guards/navigation.js",
+    "bin/guards/client.js"
+  ],
+  "missing": [],
+  "totalFiles": 213
+}

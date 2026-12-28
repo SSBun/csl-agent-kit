@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-capability-benchmark",
   "title": "Reviewer 授权材料与能力对照评测",
   "version": 30,
@@ -25,15 +25,24 @@
   "steps": [
     {
       "id": "benchmark",
-      "description": "运行合成本机模型对照与回看历史评测"
+      "description": "运行合成本机模型对照与回看历史评测",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "access",
-      "description": "接入受限授权材料与同轮请求"
+      "description": "接入受限授权材料与同轮请求",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对真实调用路径与审查边界，完成独立审查"
+      "description": "核对真实调用路径与审查边界，完成独立审查",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T05:46:56.270Z",
@@ -73,6 +82,12 @@
       "kind": "review",
       "text": "独立复审无阻塞发现。模拟已核对两种角色、未授权启动拒绝、同轮补读、拒绝及相关证据发生变化后失效。逐条复算评测两个批次。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:06:42.619Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v29: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -98,9 +113,8 @@
   ],
   "summary": "为 Reviewer 提供按授权注入短材料和同轮追加单文件读取。保留既有工具范围，真实 MCP/Memory 委派未开放。本机合成对照与现有评测支持按需扩展。",
   "review": {
-    "grade": "R2",
     "reason": "压缩评测材料后复审权限、内容归属及证据完整性。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/reviewer-capability-benchmark/observations.json",

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "unified-candidate-read",
   "title": "统一候选读取及 Luna 复测",
   "version": 17,
@@ -24,15 +24,24 @@
   "steps": [
     {
       "id": "code",
-      "description": "实现统一工具"
+      "description": "实现统一工具",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "run",
-      "description": "验证和采集"
+      "description": "验证和采集",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "score",
-      "description": "核对评分与文档"
+      "description": "核对评分与文档",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T07:13:47.885Z",
@@ -153,9 +162,8 @@
   ],
   "summary": "统一候选 read，保留普通授权读取与证据检查。工作区两组均为8/8，单轮非留出集。",
   "review": {
-    "grade": "R2",
     "reason": "改变审查工具边界、覆盖证据与旧预设兼容",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/unified-candidate-read/evidence/bench.mjs",
@@ -274,6 +282,12 @@
       "kind": "review",
       "text": "独立审查未发现阻塞项。已复核源码与差异覆盖、权限和依赖漂移，核对全部输入摘要及调用用量，单轮限制已记录。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T07:24:16.257Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

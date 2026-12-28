@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "memory-workspace-concurrency",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "工作区独立并行与最多两次处理",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "不限制跨工作区并行，同工作区串行"
+    },
+    {
+      "id": "t2",
+      "description": "每批最多两次尝试，耗尽标记并继续后续记录，界面及文档同步"
+    }
+  ],
+  "scope": "用户要求：\"remove this limitation, and every records should be processed twice at most then mark it and process other records\"。取消跨workspace最多2个并行的限制；同workspace维持串行。两次指首次加一次重试，包含中断及历史attempts，成功不重复处理。耗尽记录保留标记、错误和已有effects，不能手动重置上限。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-workspace-concurrency.md",
+    "sha256": "fed9c4596870bb8f3a3395d391684dd7d9878bd672086389a77fbe15ffaa0602",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-05 17:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/memory-workspace-concurrency/reviews/round-01.md",
+        "hash": "f7f981bca53abb871e560d23795a3d45a1b61c77403985dfb20490f169416306",
+        "snapshot": "artifacts/memory-workspace-concurrency/evidence/2f248512ce3a25d597c05bf74a8b881bf9079a4e31fd0386f00e033a51bf1425.json",
+        "digest": "2f248512ce3a25d597c05bf74a8b881bf9079a4e31fd0386f00e033a51bf1425",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/memory-workspace-concurrency/reviews/round-02.md",
+        "hash": "9b9995778cc37892c017b49af099123f481aef8dfb554dc51dd5abfe63d154b9",
+        "snapshot": "artifacts/memory-workspace-concurrency/evidence/8b3ec968ee96a2b678a43a7126496814778b3dd7b276a29eeaa6cf0db12fd94a.json",
+        "digest": "8b3ec968ee96a2b678a43a7126496814778b3dd7b276a29eeaa6cf0db12fd94a",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: 隔离实际daemon观察maxActive=6，同workspace重叠0；模型执行器替身，不调用模型。\n- T2: 永久失败仅2次后exhausted且following执行；瞬时失败第二次成功；旧已2次记录无新调用；中断累计2；effects及真实部分提交保留；周期24h后推进下一候选，不冒充成功。见artifacts/observe.cjs与observation.json；生产激活尚待审查后执行。\n- Review gate: Passed — fresh复查TR-1/TR-2均resolved，无新发现；审查后check-evidence通过",
+    "verification": "- Passed: 13文件快照与两份独立报告核验通过，TR-1/TR-2已解决；实际后台通过ifIdle重启为PID11109，启动后原失败的两个workspace并行处理，running2/queued25、无schedulerError及maintenanceErrors、运行中attempts>2为0，生产记录见artifacts/memory-workspace-concurrency/production.json。隔离实际daemon已验证6并行/同workspace重叠0、累计两次、耗尽后续推进和部分提交保留；Self Assessment仍适用。Pi需重启加载计数更新；未跑套件/全量TS检查，skill-quality无failure但3361tokenwarning。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

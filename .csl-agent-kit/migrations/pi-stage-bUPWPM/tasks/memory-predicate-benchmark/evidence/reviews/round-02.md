@@ -1,0 +1,14 @@
+# Review round 02
+
+- Schema: task-review-report/v1
+- Task: memory-predicate-benchmark
+- Round: 02
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/memory-predicate-benchmark/evidence/f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662.json#f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662
+- Task fingerprint: 64f08178b2f98fe145407403b18c5c481ff866e3e1fa845f1d5dc10a39ac4978
+- Outcome: no blocking findings
+- Mode: independent subagent
+- Run: 8917089f-99de-4d62-b110-45e63c04e963
+
+## Reviewer feedback
+
+{"taskId":"memory-predicate-benchmark","snapshot":"snapshot:.csl-agent-kit/tasks/artifacts/memory-predicate-benchmark/evidence/f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662.json#f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"64f08178b2f98fe145407403b18c5c481ff866e3e1fa845f1d5dc10a39ac4978","files":[".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md","evals/memory/README.md","evals/memory/predicates-audit.js","evals/memory/predicates-audit.json","evals/memory/predicates-design.json","evals/memory/predicates-dev.jsonl","evals/memory/predicates-final.jsonl","evals/memory/predicates-lock.json","evals/memory/predicates-regression.jsonl","evals/memory/predicates-role.js","evals/memory/predicates-role.json","evals/memory/predicates-score.json","evals/memory/predicates.js"],"runId":"8917089f-99de-4d62-b110-45e63c04e963","mode":"independent subagent","workspaceEvidence":[{"file":"bin/memory/formation/agent.js","sha256":"4333b03d3e24acdb601f8abcef9f66df80d66d429736868f32b962a49b3b10a4"},{"file":".csl-agent-kit/tasks/artifacts/memory-predicate-benchmark/evidence/f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662.json","sha256":"f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662"}],"outcome":"no blocking findings","findings":[],"risks":[],"previous":[],"checks":"本次为独立只读静态检查。已从首行开始并按全部续读提示读完 review.files 的13个文件，另读取快照清单及 bin/memory/formation/agent.js，检查指定文件的 Git 状态与差异。沿 predicates.js 的真实入口核对了四组提示、共享样本、格式校验、配置键、显式替代关闭、双向两跳召回、答题输入、引用集合计分、用量及最近秩时间统计。逐项对照正式32条分组记录、冻结分数、补充审计、role诊断和第20轮报告：A/B/C/D 的边数12/27/27/27、冻结完整结构命中0/27/19/26、限定概念6/27/27/27、配置碰撞4/0/0/0、正确替代均2、两跳召回1/8/8/8、答题8/16/16/16与报告一致。报告中的词表、候选总位置、Token合计和P50/P95与归档一致。报告明确说明原句辅助答题、谓词词干评分偏向、role事后诊断、角色绑定歧义、同批替代及小样本限制，没有将实验结果写成产品准确率或合并授权。未发现有证据支持的阻断性遗漏。","authorEvidence":"主会话提供的证据为：分数及审计复算逐字节一致，crypto逐文件核对13文件及快照清单SHA256，check-evidence verified。本次阅读了对应冻结分数、审计、role诊断及快照清单，静态核对其内容与实现和报告的对应关系；没有将主会话的运行观察表述为本评审亲自执行的复算。所审快照标识为 f9159e50a14bb411c18dc72b70d91951f35e29c42691f5fbde752e531ff2b662，清单所列正式记录摘要与报告一致。","limits":"本次未执行shell、测试、模型调用或运行时复算，未修改文件、任务状态或执行合并。读取内容的最终哈希一致性由宿主返回时的独立检查确认，本次不声称已观察到该返回后检查的结果。评审范围为所供第20轮实验快照及相关会话配置，不包含生产Worker全链路、供应商内部行为、真实长期词表增长或大规模检索性能；这些限制已在交付报告中披露。无既有TR条目，本结果不授予完成或合并许可。"}

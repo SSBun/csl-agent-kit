@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "sop-when-to-use-strict-routing",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP When-To-Use Strict Routing",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Remove legacy `description` fallback from the SOP summary formatter."
+    },
+    {
+      "id": "s2",
+      "description": "Update SOP manager docs so `when_to_use` is the only routing field."
+    },
+    {
+      "id": "s3",
+      "description": "Validate summary output and skill metadata."
+    },
+    {
+      "id": "s4",
+      "description": "Audit the SOP manager change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-when-to-use-strict-routing.md",
+    "sha256": "03e6737df30dce27e52b27a805b1d21cee7b567c838ccf816007a812f00088c4",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Remove legacy `description` fallback from the SOP summary formatter.\n- [x] Update SOP manager docs so `when_to_use` is the only routing field.\n- [x] Validate summary output and skill metadata.\n- [x] Audit the SOP manager change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-049",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "审计本地更改",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "梳理本地 diff 的业务目标、改动边界与相关运行时契约。"
+    },
+    {
+      "id": "s2",
+      "description": "检查正确性、安全性、兼容性、边界条件和测试覆盖。"
+    },
+    {
+      "id": "s3",
+      "description": "运行聚焦验证，并按严重级别记录可复现的问题与剩余风险。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-049.md",
+    "sha256": "54514384be02b6ec498a97507744c2dcf430796f1946bf5222eef2bbf995441a",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 梳理本地 diff 的业务目标、改动边界与相关运行时契约。\n- [x] 检查正确性、安全性、兼容性、边界条件和测试覆盖。\n- [x] 运行聚焦验证，并按严重级别记录可复现的问题与剩余风险。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

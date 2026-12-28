@@ -1,0 +1,204 @@
+{
+  "taskId": "guard-cutover",
+  "snapshot": "snapshot:guard-cutover:b3ad80b697875b62268eaf980aec094b630fbc9d324df2f52c89f91bfb1122d9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "b3ad80b697875b62268eaf980aec094b630fbc9d324df2f52c89f91bfb1122d9",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/checksums.txt",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/final-sha256.txt",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/final.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/host.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/install.json",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/iterations.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/legacy.txt",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/locks.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/package.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/removed.txt",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/reverified.log",
+    ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/rollback.log",
+    "bin/guards/runtime.js",
+    "docs/i18n/de/README.md",
+    "docs/i18n/es/README.md",
+    "docs/i18n/fr/README.md",
+    "docs/i18n/ja/README.md",
+    "docs/i18n/ko/README.md",
+    "docs/i18n/pt-BR/README.md",
+    "docs/i18n/ru/README.md",
+    "docs/i18n/zh-CN/README.md",
+    "docs/i18n/zh-TW/README.md",
+    "experiments/archive/guard-runtime-p1-p5.patch",
+    "experiments/guard-runtime/README.md",
+    "experiments/guard-runtime/cutover.mjs",
+    "experiments/guard-runtime/embedded-smoke.mjs",
+    "experiments/guard-runtime/rollback.mjs",
+    "pi/GUARDS.md",
+    "pi/extensions/csl-guard-preview.ts",
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/csl-settings.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-runtime-preview.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/settings-overlay.ts",
+    "tests/pi-guard.test.mjs",
+    "tests/pi-settings.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "高严重性：未知写入不得自动重放，包括同一自动批次内的工具重试。",
+        "location": "pi/lib/embedded-guard.ts:276–285、294–306；pi/extensions/csl-guard.ts:174–188",
+        "trigger": "自动批次执行可能产生副作用的工具，操作已生效但工具返回错误，例如 bash 追加一条记录后以非零状态退出，或提交工具写入后抛出连接错误。toolResult/toolEnd 仅将回执标为 ok=false，仍保留 running 和 pending。模型收到错误后，在同一批次再次请求相同操作；tool_call 只检查当前投递、任务资格、管理工具禁令和成功调用数量，没有检查已有的不确定副作用，因此第二次调用仍获准执行。",
+        "impact": "操作可能执行两次，随后 agent_settled 才根据失败的非只读回执转为 unknown。最终未知状态无法阻止已经发生的重复写入。该路径无需并发交错：第一次工具结束、下一次模型响应、第二次工具执行依次发生即可。现有提示词禁止重放，但代码没有在错误回执出现后实施这一保证。",
+        "fix": "在收到已启动的非只读工具失败回执时立即持久化未知状态，并中止自动批次；后续工具调用须拒绝继续执行。至少应在 tool_call 放行前检查此前的不确定副作用回执，而不是等到整批结算。补充真实宿主场景：工具产生一次可观察副作用后返回错误，模型再次请求相同写入，验证副作用仍只有一次且计划保持 unknown。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "正式 Guard 在主会话内确定性调度，不启动旧监督模型或后台服务。",
+        "location": "pi/extensions/csl-guard.ts:107–118；pi/lib/embedded-guard.ts:70–114、209–244；bin/guards/",
+        "observed": "静态追踪显示扩展创建 EmbeddedGuard，使用一个会话所有权锁和调度定时器，通过 pi.sendMessage 向当前会话投递。当前 bin/guards 目录仅包含 runtime.js 和 schedule.js。新入口没有旧监督模型、守护进程或 IPC 启动调用；归档补丁仅作为文本读取。"
+      },
+      {
+        "requirement": "自动轮次不得降低验收标准，完成声明不能代替现场证据。",
+        "location": "pi/extensions/csl-guard.ts:85–104、153–184；pi/lib/embedded-guard.ts:136–152、180–189、276–325；bin/tasks/lifecycle.js:200–251",
+        "observed": "自动轮次既从请求中隐藏 guard_manage，也在工具调用处阻止它；管理工具另检查 direct、automatic 和当前在途投递。已执行计划不能通过 configure 修改验收。工具验收绑定成功回执及输入精确匹配；进度说明只作记录。任务验收要求独立审查锁、完成状态、验证和审查通过，并复核审查文件。反例检查：仅回复完成、输入不匹配、达到任务轮数上限均没有直接通过分支。"
+      },
+      {
+        "requirement": "未知写入不得重放，失败后须保留可核对的断点。",
+        "location": "pi/lib/embedded-guard.ts:108–110、198–219、269–325；pi/extensions/csl-guard.ts:174–195",
+        "observed": "重开会话时 pending 转为 unknown；存在 unknown 时调度定时器不再安排自动投递，resume 也不接受 unknown。反证是批次尚未结算时，失败的非只读回执只更新 ok=false，下一次工具调用仍可通过门禁，形成 TR-1。现有崩溃恢复保护覆盖跨批次恢复，不能覆盖该批次内重试。"
+      },
+      {
+        "requirement": "回收所有权锁的进程再次崩溃后仍可恢复，并保持双进程互斥。",
+        "location": "bin/guards/runtime.js:55–89；experiments/guard-runtime/rollback.mjs:21–60",
+        "observed": "静态追踪 A、B 两个恢复者：完整身份通过硬链接发布；A 持有恢复栅栏且存活时，B 被拒绝。A 在发布栅栏后死亡时，B 保留旧栅栏并认领下一代栅栏，复核原锁及恢复链身份后原子替换所有权锁，再清理栅栏。未发现原先空恢复锁导致永久无法辨认所有者的同一路径。作者脚本确实在首次 reaper 链接后注入 SIGKILL；本次未执行该脚本。"
+      },
+      {
+        "requirement": "模型等待期间，外部进程暂停、取消或修订任务后，旧批次不得继续调用工具。",
+        "location": "pi/extensions/csl-guard.ts:132–145、174–180；pi/lib/embedded-guard.ts:136–152、252–267；bin/tasks/store.js:352–411；bin/tasks/files.js:311–341；experiments/guard-runtime/cutover.mjs:53–59、121–125",
+        "observed": "A 等待模型响应期间，B 可通过独立 CLI 完成任务变更。A 收到工具调用后再次执行 eligible，重新在任务库锁内读取当前状态；暂停和取消被状态白名单拒绝，修订后重新启动被 planRevision 比较拒绝，随后当前投递转为 unknown 并阻止工具调用。作者场景在返回模型工具响应前完成 B 的操作，并断言 advances=0。该检查不等于对已启动工具实施事务性撤销。"
+      },
+      {
+        "requirement": "提供活动与监督说明两页面板，并可控制当前计划。",
+        "location": "pi/extensions/csl-guard.ts:42–79；pi/lib/guard-runtime-preview.ts:102–218",
+        "observed": "正式 /guard 入口传入实际 Guard 引用。Tab 和 I 切换 Activity 与 Guard Instructions，监督说明显示目标、批次、时间和验收；P、S 调用正式运行时控制。刷新读取同一 Guard 对象，关闭时释放刷新与闪烁定时器。预览入口使用示例或只读 SQLite 快照。作者 panel 场景验证了渲染和控制，但属于模拟终端观察。"
+      },
+      {
+        "requirement": "保留旧配置、账本和模型设置，并提供保守升级与回退路径。",
+        "location": "pi/lib/embedded-guard.ts:82–114；pi/lib/csl-settings.ts:84–94、142–167；pi/GUARDS.md:30–38；.csl-agent-kit/tasks/tasks/guard-cutover/evidence/legacy.txt:2–25；experiments/guard-runtime/rollback.mjs:32–60",
+        "observed": "新运行时单独写 embedded-v2.json，旧 config 仅枚举读取；旧 inbox 中 claimed、observed、unknown 或未知状态阻止连接，proposed、discarded、settled、acknowledged 被作为已无需继续投递的状态接受。旧源码摘录支持这些状态的区别。设置保存保留无关字段，没有删除旧 guard 设置的分支。回退文档要求退出新版后恢复旧代码，作者脚本检查旧配置摘要和共享锁互斥；本次未运行旧版或应用归档补丁。"
+      }
+    ],
+    "risks": [
+      "Target t1：作者 final.log 记录 Pi 1.10 的最终16个场景及回滚观察，但未覆盖“副作用生效后返回错误，模型在同一批次重试”的路径；TR-1 的动态复现尚未执行。",
+      "Target t1：工作区可直接读取的 Pi SDK package.json 标明版本为1.4.0，作者最终运行使用1.10.0。宿主循环的独立静态检查基于本地1.4.0依赖，不能冒充对1.10实现的逐行验证。",
+      "Target t1、t2：任务记录中的 snapshot/fingerprint 与委派一致，关键文件 Git 状态复查未显示状态变化；但本次工具未独立重算全部文件摘要，无法据此证明整个工作区与声明快照逐字节一致。"
+    ],
+    "previous": [],
+    "authorEvidence": "已阅读全部列出的作者证据。final.log 和 final-sha256.txt 按用户说明作为当前证据；checksums.txt、host.log、iterations.log、locks.log、reverified.log、rollback.log 作为历史记录，未将其中旧失败当作当前缺陷。final.log 记录最终16个 Pi 1.10 场景及回滚观察；对应脚本的触发和断言已静态核对。install.json 仅证明安装预演，package.log 是文件清单，legacy.txt 是旧源码摘录。以上均为作者运行或作者提供材料；本次没有执行测试、安装、故障注入或回滚。",
+    "limits": "本次为单次只读静态审查，范围为 guard-cutover 委派快照。review.files 中每个文件均从头读取并依序读取全部续页，包括归档补丁和历史日志；另直接读取必要任务库、工具契约及本地宿主依赖，并检查相关 Git 差异与状态。未修改文件或任务状态，未使用 find、递归搜索或执行归档内容。两个用户指定旧问题已分别复核，未发现其原有触发路径仍然成立；提供的 review.ledger.entries 为空，因此没有待沿用的旧 TR-ID，新发现按 nextFinding=1 编号。静态证据支持 TR-1，不构成运行验证或完成授权。"
+  },
+  "runId": "f322b25a-3e11-4af5-95e9-4eb616b7deb6",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "bin/guards/schedule.js",
+      "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+    },
+    {
+      "file": "package.json",
+      "sha256": "112d651ee2335bb29096184478cbe5d8edec5038a01ee6cbe4bd2a3a8483ca1f"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "a8f8a2c6a6e4a4d65e5c9082820fd0e954e9d600179712455693dace108c4932"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "e70a61613af3e020bf1590db13901216f5792d2918313863ba17777ac322eb81"
+    },
+    {
+      "file": "pi/lib/guard-delivery.ts",
+      "sha256": "c1dc85a8eb6cf1b7d30c70bff563d46bb3243e5ebadd96116bc6a73bed321099"
+    },
+    {
+      "file": "pi/lib/task-focus.ts",
+      "sha256": "8fce6cb6b67c80aed0e57ad9e51d565f8072791739266ec30c91d5f9fea678c4"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-cutover/task.json",
+      "sha256": "8fa92670a383b8cd86cf47c24007f0b5a99d9c04fa6e7dcfee0b67e9a548a6e4"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/package.json",
+      "sha256": "df6883685382d6a914e5797232744c26579fe7db5576ea0e9c859d018ca2d54e"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/wrapper.js",
+      "sha256": "ea82999a05ca0af25ed31e76aaaba6e5ce6b99b5fcde3681f0d74766e4935247"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/types.d.ts",
+      "sha256": "c5038d9410cfb13f5be391f46f13de338bc46ab4c9a7d064f7b962c0dc4a807c"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js",
+      "sha256": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/agent-session.js",
+      "sha256": "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.js",
+      "sha256": "0e659fb4338069d91c4d0a3b032b51bf8d179a99e6417bc3e39e59b672aaec76"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+    },
+    {
+      "file": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "43b1e88c6b883c1fde14639ad94214cf05da17329ded46ade9860c49bb2b2291"
+    },
+    {
+      "file": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "1e549ad96a0c40d4d9dc5a4d13cf853d785b61d8fcbc9d398bb588060750ef82"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md",
+      "sha256": "c3ed41ba2854adb500dc263d899522e6c3cf3274a5543107c1b0f52276e708a8"
+    },
+    {
+      "file": "pi/extensions/csl-file-protection.ts",
+      "sha256": "4aec2c791be71df512015eb8554253eeab7d86b5e99d6e280b80b437e8f944bb"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/tools/bash.js",
+      "sha256": "f32e87a42f66276b2eafaaf0848babf52523d37ab0fd448439586376747f03c4"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 高严重性：未知写入不得自动重放，包括同一自动批次内的工具重试。 at pi/lib/embedded-guard.ts:276–285、294–306；pi/extensions/csl-guard.ts:174–188. 自动批次执行可能产生副作用的工具，操作已生效但工具返回错误，例如 bash 追加一条记录后以非零状态退出，或提交工具写入后抛出连接错误。toolResult/toolEnd 仅将回执标为 ok=false，仍保留 running 和 pending。模型收到错误后，在同一批次再次请求相同操作；tool_call 只检查当前投递、任务资格、管理工具禁令和成功调用数量，没有检查已有的不确定副作用，因此第二次调用仍获准执行。 → 操作可能执行两次，随后 agent_settled 才根据失败的非只读回执转为 unknown。最终未知状态无法阻止已经发生的重复写入。该路径无需并发交错：第一次工具结束、下一次模型响应、第二次工具执行依次发生即可。现有提示词禁止重放，但代码没有在错误回执出现后实施这一保证。. 在收到已启动的非只读工具失败回执时立即持久化未知状态，并中止自动批次；后续工具调用须拒绝继续执行。至少应在 tool_call 放行前检查此前的不确定副作用回执，而不是等到整批结算。补充真实宿主场景：工具产生一次可观察副作用后返回错误，模型再次请求相同写入，验证副作用仍只有一次且计划保持 unknown。"
+  ],
+  "risks": [
+    "Target t1：作者 final.log 记录 Pi 1.10 的最终16个场景及回滚观察，但未覆盖“副作用生效后返回错误，模型在同一批次重试”的路径；TR-1 的动态复现尚未执行。",
+    "Target t1：工作区可直接读取的 Pi SDK package.json 标明版本为1.4.0，作者最终运行使用1.10.0。宿主循环的独立静态检查基于本地1.4.0依赖，不能冒充对1.10实现的逐行验证。",
+    "Target t1、t2：任务记录中的 snapshot/fingerprint 与委派一致，关键文件 Git 状态复查未显示状态变化；但本次工具未独立重算全部文件摘要，无法据此证明整个工作区与声明快照逐字节一致。"
+  ],
+  "previous": [],
+  "checks": "正式 Guard 在主会话内确定性调度，不启动旧监督模型或后台服务。 (pi/extensions/csl-guard.ts:107–118；pi/lib/embedded-guard.ts:70–114、209–244；bin/guards/): 静态追踪显示扩展创建 EmbeddedGuard，使用一个会话所有权锁和调度定时器，通过 pi.sendMessage 向当前会话投递。当前 bin/guards 目录仅包含 runtime.js 和 schedule.js。新入口没有旧监督模型、守护进程或 IPC 启动调用；归档补丁仅作为文本读取。\n自动轮次不得降低验收标准，完成声明不能代替现场证据。 (pi/extensions/csl-guard.ts:85–104、153–184；pi/lib/embedded-guard.ts:136–152、180–189、276–325；bin/tasks/lifecycle.js:200–251): 自动轮次既从请求中隐藏 guard_manage，也在工具调用处阻止它；管理工具另检查 direct、automatic 和当前在途投递。已执行计划不能通过 configure 修改验收。工具验收绑定成功回执及输入精确匹配；进度说明只作记录。任务验收要求独立审查锁、完成状态、验证和审查通过，并复核审查文件。反例检查：仅回复完成、输入不匹配、达到任务轮数上限均没有直接通过分支。\n未知写入不得重放，失败后须保留可核对的断点。 (pi/lib/embedded-guard.ts:108–110、198–219、269–325；pi/extensions/csl-guard.ts:174–195): 重开会话时 pending 转为 unknown；存在 unknown 时调度定时器不再安排自动投递，resume 也不接受 unknown。反证是批次尚未结算时，失败的非只读回执只更新 ok=false，下一次工具调用仍可通过门禁，形成 TR-1。现有崩溃恢复保护覆盖跨批次恢复，不能覆盖该批次内重试。\n回收所有权锁的进程再次崩溃后仍可恢复，并保持双进程互斥。 (bin/guards/runtime.js:55–89；experiments/guard-runtime/rollback.mjs:21–60): 静态追踪 A、B 两个恢复者：完整身份通过硬链接发布；A 持有恢复栅栏且存活时，B 被拒绝。A 在发布栅栏后死亡时，B 保留旧栅栏并认领下一代栅栏，复核原锁及恢复链身份后原子替换所有权锁，再清理栅栏。未发现原先空恢复锁导致永久无法辨认所有者的同一路径。作者脚本确实在首次 reaper 链接后注入 SIGKILL；本次未执行该脚本。\n模型等待期间，外部进程暂停、取消或修订任务后，旧批次不得继续调用工具。 (pi/extensions/csl-guard.ts:132–145、174–180；pi/lib/embedded-guard.ts:136–152、252–267；bin/tasks/store.js:352–411；bin/tasks/files.js:311–341；experiments/guard-runtime/cutover.mjs:53–59、121–125): A 等待模型响应期间，B 可通过独立 CLI 完成任务变更。A 收到工具调用后再次执行 eligible，重新在任务库锁内读取当前状态；暂停和取消被状态白名单拒绝，修订后重新启动被 planRevision 比较拒绝，随后当前投递转为 unknown 并阻止工具调用。作者场景在返回模型工具响应前完成 B 的操作，并断言 advances=0。该检查不等于对已启动工具实施事务性撤销。\n提供活动与监督说明两页面板，并可控制当前计划。 (pi/extensions/csl-guard.ts:42–79；pi/lib/guard-runtime-preview.ts:102–218): 正式 /guard 入口传入实际 Guard 引用。Tab 和 I 切换 Activity 与 Guard Instructions，监督说明显示目标、批次、时间和验收；P、S 调用正式运行时控制。刷新读取同一 Guard 对象，关闭时释放刷新与闪烁定时器。预览入口使用示例或只读 SQLite 快照。作者 panel 场景验证了渲染和控制，但属于模拟终端观察。\n保留旧配置、账本和模型设置，并提供保守升级与回退路径。 (pi/lib/embedded-guard.ts:82–114；pi/lib/csl-settings.ts:84–94、142–167；pi/GUARDS.md:30–38；.csl-agent-kit/tasks/tasks/guard-cutover/evidence/legacy.txt:2–25；experiments/guard-runtime/rollback.mjs:32–60): 新运行时单独写 embedded-v2.json，旧 config 仅枚举读取；旧 inbox 中 claimed、observed、unknown 或未知状态阻止连接，proposed、discarded、settled、acknowledged 被作为已无需继续投递的状态接受。旧源码摘录支持这些状态的区别。设置保存保留无关字段，没有删除旧 guard 设置的分支。回退文档要求退出新版后恢复旧代码，作者脚本检查旧配置摘要和共享锁互斥；本次未运行旧版或应用归档补丁。",
+  "authorEvidence": "已阅读全部列出的作者证据。final.log 和 final-sha256.txt 按用户说明作为当前证据；checksums.txt、host.log、iterations.log、locks.log、reverified.log、rollback.log 作为历史记录，未将其中旧失败当作当前缺陷。final.log 记录最终16个 Pi 1.10 场景及回滚观察；对应脚本的触发和断言已静态核对。install.json 仅证明安装预演，package.log 是文件清单，legacy.txt 是旧源码摘录。以上均为作者运行或作者提供材料；本次没有执行测试、安装、故障注入或回滚。",
+  "limits": "本次为单次只读静态审查，范围为 guard-cutover 委派快照。review.files 中每个文件均从头读取并依序读取全部续页，包括归档补丁和历史日志；另直接读取必要任务库、工具契约及本地宿主依赖，并检查相关 Git 差异与状态。未修改文件或任务状态，未使用 find、递归搜索或执行归档内容。两个用户指定旧问题已分别复核，未发现其原有触发路径仍然成立；提供的 review.ledger.entries 为空，因此没有待沿用的旧 TR-ID，新发现按 nextFinding=1 编号。静态证据支持 TR-1，不构成运行验证或完成授权。"
+}

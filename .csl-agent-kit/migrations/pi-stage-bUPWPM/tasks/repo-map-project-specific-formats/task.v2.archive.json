@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-project-specific-formats",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Project-Specific Formats",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update `repo-map` so it chooses report format by project kind."
+    },
+    {
+      "id": "s2",
+      "description": "Add an iOS/native repo-map example."
+    },
+    {
+      "id": "s3",
+      "description": "Keep the generic example for non-native or unclear project types."
+    },
+    {
+      "id": "s4",
+      "description": "Record the project-specific format lesson."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the updated skill and examples."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-project-specific-formats.md",
+    "sha256": "5c3c2a7c1283d0a5c96230a0a601705f556be761d67101f8bb8dca5dfffa3eb2",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update `repo-map` so it chooses report format by project kind.\n- [x] Add an iOS/native repo-map example.\n- [x] Keep the generic example for non-native or unclear project types.\n- [x] Record the project-specific format lesson.\n- [x] Validate the updated skill and examples.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,387 @@
+{
+  "schema": "task/v3",
+  "id": "atomic-task-completion",
+  "title": "合并任务完成校验并精简面板",
+  "version": 21,
+  "updatedAt": "2026-12-27T12:54:40.553Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T12:40:59.591Z",
+  "scope": "统一 tasks CLI、Pi 展示和执行协议",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "原子完成及有效证据复用，保留审查与变更阻断"
+    },
+    {
+      "id": "t2",
+      "description": "精简面板、显示阻塞并同步操作说明"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "core",
+      "description": "合并完成校验和证据复用",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "ui",
+      "description": "同步面板和协议并验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T12:40:59.671Z",
+  "states": {
+    "core": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:40:59.817Z",
+      "result": "complete 同一事务写入验证和完成，新增按目标的文件身份和复验范围",
+      "finishedAt": "2026-12-27T12:43:32.940Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:43:33.062Z",
+      "result": "面板与执行协议同步，类型检查、技能检查和临时工作区预览通过",
+      "finishedAt": "2026-12-27T12:46:23.909Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 已修复。以 HEAD 旧版 store 生成 task.checkpoint，新版成功 block、start、执行、评估和直接完成。临时工作区验收及评估后漂移均阻断，恢复后直接完成。语法检查通过，未运行单测。",
+    "t2": "直接渲染免审仅显示验收依据，漂移显示文件名。TypeScript、git diff --check、task 技能质量检查通过。未在重载 Pi 中实测。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "f0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/cli.js",
+      "change": "modified"
+    },
+    {
+      "id": "f1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/lifecycle.js",
+      "change": "modified"
+    },
+    {
+      "id": "f2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/store.js",
+      "change": "modified"
+    },
+    {
+      "id": "f3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/model.js",
+      "change": "modified"
+    },
+    {
+      "id": "f4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "tests/task-storage-v2.test.js",
+      "change": "modified"
+    },
+    {
+      "id": "f5",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f6",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-workflow.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f7",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-projection.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f8",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    },
+    {
+      "id": "f9",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/SKILL.md",
+      "change": "modified"
+    },
+    {
+      "id": "f10",
+      "targetIds": [
+        "t2"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "change": "modified"
+    },
+    {
+      "id": "history",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/files.js",
+      "change": "modified"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T12:48:35.970Z",
+      "kind": "review",
+      "text": "确认 TR-1，旧 task.checkpoint 事件被当前事件读取器拒绝。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T12:54:31.426Z",
+      "kind": "review",
+      "text": "TR-1 经真实旧记录恢复关闭验证，复审无阻塞，核对自动完成与证据检查。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "54aad6f0-c156-4f35-ba81-a89bc91d8efc",
+      "snapshot": "snapshot:atomic-task-completion:9ae055913ee228dc5b32a5c40c85cd6cf0ce872a72fb5cec1f09e113b93bc236",
+      "outcome": "findings",
+      "archiveHash": "3c6d9c014fd17b6293c9cb8833fd7ba4ab839015cbae9ab781b80bd2bfc23ceb"
+    },
+    {
+      "runId": "ff406d6b-7902-4fee-aab3-c9113a0a867f",
+      "snapshot": "snapshot:atomic-task-completion:266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c",
+      "outcome": "no blocking findings",
+      "archiveHash": "a3477630b04a2929dcda58c5639ea85f76c0391f1530e9823b34cef8c4780b7b"
+    }
+  ],
+  "resultFiles": {
+    "t1": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "b514d1d4eb028028f0a5e4e8753597cbf26e12b9e012c1ef9bf70ca37708264f",
+        "git": "3d15831fdb4ac4666b481f579dfc7aee7ee72742fe6e25e7325a4cdba0e01808"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "65ad7886006ec2c0b442088d79d4f3bc97bceccf28c99e64ca749d4bcc73bde8",
+        "git": "fcba51da93d798aeb6055ab654b7668ca059881cc0db3010d3bcf0324f82f0b1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "ce37f0d5005284aae8fce4d8b2abe7e0412a363fe690f438832ca3b6f301c99a",
+        "git": "34acd21d8338d3c2d8febb4eb12456a85f825fc5e2cee7b9696ab53ced27fe70"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b",
+        "git": "3bf2daf671b973b78942f86a656a913fbcab6f9789575650e9ac66d02d3d0e2f"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "3cac759a4d9e68ae34bc698c07cad8bbaa6c7f1339b734df680e6091adf63822",
+        "git": "5d9a73434567c1cd71537d294703d3d5d15421c2afa4482c319a61c4310ef040"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "e87f92fdb8ad32ea5680b013fc19b202d7abf027dc8453a1f72ab43012be77c5",
+        "git": "a8e0109948a8d265983cffe06a8961946be3eba7fa10382e1d3883ef82b12eec"
+      }
+    ],
+    "t2": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "e2c140c0f3d147e649c9df1d668b8b248e739ba631a74e822be7ea6f9c5e623c",
+        "git": "86ef1144230c7feb0f329b5b05379ef377bc978e1a54bb4623330160f354c4e7"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "32d14b25712aa96eb504ad254da78a22367ef8e0c91eb14b63fb1b826c1dbcf2",
+        "git": "25a564610e23a57d49f3174f9bc494ddd9f7c1a1e030f2f2d2a38c3b12b2a789"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "b80a85afaca2b931447e599adeeb64ce22cbbc0ff44e67acb9ee58dd0256766d",
+        "git": "c2243fc1dc377128e31941e8bb160c6128a00484e13a3d60a51ca7235c57e768"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "45ca181f40d7d0993fbab48901fca257c89777af9a4e3a6cfde928976b4ec3e4",
+        "git": "8ed791a30c3e9cfe5e5a06a776381fb28e40b185f3326b5c72798d516cf40e67"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "7806d5f8d6e92c19361a04c5e6eee56e9ba9cbb4c09cc63acdcb3bf2cb57f8c3",
+        "git": "06fd36f9ac83aef9816a5df31ecee9bd64b1a122b26120d5377c262db1895c5c"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "f0d8fbe1aef5c1bf9e3d27e3e7ba501f1c606a6cebf9f18b5391ac8a42806e2d",
+        "git": "d98d1ff5b5230fc49665736753bd551717919fad9e19cc8d1d3b9e9285953f21"
+      }
+    ]
+  },
+  "summary": "原子完成校验，旧事件与 verify 兼容，隐藏固定收尾，按目标复验。",
+  "review": {
+    "reason": "任务核心完成规则修改，复查 TR-1",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "b514d1d4eb028028f0a5e4e8753597cbf26e12b9e012c1ef9bf70ca37708264f",
+        "git": "3d15831fdb4ac4666b481f579dfc7aee7ee72742fe6e25e7325a4cdba0e01808"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "65ad7886006ec2c0b442088d79d4f3bc97bceccf28c99e64ca749d4bcc73bde8",
+        "git": "fcba51da93d798aeb6055ab654b7668ca059881cc0db3010d3bcf0324f82f0b1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "ce37f0d5005284aae8fce4d8b2abe7e0412a363fe690f438832ca3b6f301c99a",
+        "git": "34acd21d8338d3c2d8febb4eb12456a85f825fc5e2cee7b9696ab53ced27fe70"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b",
+        "git": "3bf2daf671b973b78942f86a656a913fbcab6f9789575650e9ac66d02d3d0e2f"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "3cac759a4d9e68ae34bc698c07cad8bbaa6c7f1339b734df680e6091adf63822",
+        "git": "5d9a73434567c1cd71537d294703d3d5d15421c2afa4482c319a61c4310ef040"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "e2c140c0f3d147e649c9df1d668b8b248e739ba631a74e822be7ea6f9c5e623c",
+        "git": "86ef1144230c7feb0f329b5b05379ef377bc978e1a54bb4623330160f354c4e7"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "32d14b25712aa96eb504ad254da78a22367ef8e0c91eb14b63fb1b826c1dbcf2",
+        "git": "25a564610e23a57d49f3174f9bc494ddd9f7c1a1e030f2f2d2a38c3b12b2a789"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "b80a85afaca2b931447e599adeeb64ce22cbbc0ff44e67acb9ee58dd0256766d",
+        "git": "c2243fc1dc377128e31941e8bb160c6128a00484e13a3d60a51ca7235c57e768"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "45ca181f40d7d0993fbab48901fca257c89777af9a4e3a6cfde928976b4ec3e4",
+        "git": "8ed791a30c3e9cfe5e5a06a776381fb28e40b185f3326b5c72798d516cf40e67"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "7806d5f8d6e92c19361a04c5e6eee56e9ba9cbb4c09cc63acdcb3bf2cb57f8c3",
+        "git": "06fd36f9ac83aef9816a5df31ecee9bd64b1a122b26120d5377c262db1895c5c"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "f0d8fbe1aef5c1bf9e3d27e3e7ba501f1c606a6cebf9f18b5391ac8a42806e2d",
+        "git": "d98d1ff5b5230fc49665736753bd551717919fad9e19cc8d1d3b9e9285953f21"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "e87f92fdb8ad32ea5680b013fc19b202d7abf027dc8453a1f72ab43012be77c5",
+        "git": "a8e0109948a8d265983cffe06a8961946be3eba7fa10382e1d3883ef82b12eec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c",
+    "snapshot": "snapshot:atomic-task-completion:266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "8d864d58b411e2b0a6974982c6e8de6cf871facd3443b1ea3cdb50c93ab2fba8"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+      },
+      {
+        "file": "bin/tasks/progress.js",
+        "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T12:54:40.553Z",
+    "evidence": "Completion checks passed for snapshot:atomic-task-completion:266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c (passed)."
+  },
+  "completedAt": "2026-12-27T12:54:40.553Z"
+}

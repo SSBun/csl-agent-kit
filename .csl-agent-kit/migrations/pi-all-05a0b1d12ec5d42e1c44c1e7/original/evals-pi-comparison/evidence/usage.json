@@ -1,0 +1,623 @@
+{
+  "summary": {
+    "model": {
+      "n": 10,
+      "input": 1556,
+      "output": 972,
+      "cacheRead": 34560,
+      "cacheWrite": 0,
+      "costUSD": 0.06515200000000002,
+      "durationMs": 55854,
+      "modelCalls": 10,
+      "toolCalls": 0,
+      "reads": 0,
+      "valid": 10,
+      "errors": 0,
+      "sortedMs": [
+        3906,
+        4250,
+        4990,
+        5085,
+        5100,
+        5145,
+        5347,
+        6058,
+        7458,
+        8515
+      ]
+    },
+    "pi": {
+      "n": 10,
+      "input": 45057,
+      "output": 2085,
+      "cacheRead": 95483,
+      "cacheWrite": 0,
+      "costUSD": 0.4820492,
+      "durationMs": 112826,
+      "modelCalls": 32,
+      "toolCalls": 33,
+      "reads": 23,
+      "valid": 10,
+      "errors": 0,
+      "sortedMs": [
+        9417,
+        10018,
+        10473,
+        10537,
+        10625,
+        10719,
+        11494,
+        11621,
+        12268,
+        15654
+      ]
+    },
+    "csl": {
+      "n": 10,
+      "input": 93466,
+      "output": 3018,
+      "cacheRead": 214685,
+      "cacheWrite": 0,
+      "costUSD": 0.954322,
+      "durationMs": 145878,
+      "modelCalls": 35,
+      "toolCalls": 50,
+      "reads": 40,
+      "valid": 10,
+      "errors": 2,
+      "sortedMs": [
+        11575,
+        11919,
+        12420,
+        12511,
+        12592,
+        12600,
+        12907,
+        16836,
+        18076,
+        24442
+      ]
+    }
+  },
+  "arms": {
+    "model": [
+      {
+        "key": "disabled-feature-route",
+        "input": 145,
+        "output": 54,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.004702400000000001,
+        "durationMs": 4250,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "mock-field-not-consumed",
+        "input": 156,
+        "output": 78,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.005750400000000001,
+        "durationMs": 5100,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "downstream-result-overridden",
+        "input": 158,
+        "output": 112,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0071264000000000015,
+        "durationMs": 6058,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "unknown-host-binding",
+        "input": 120,
+        "output": 84,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0057024,
+        "durationMs": 5085,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "legacy-path-bypassed",
+        "input": 165,
+        "output": 43,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0044224,
+        "durationMs": 4990,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "review-alternate-path-evidence",
+        "input": 164,
+        "output": 196,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.010534400000000003,
+        "durationMs": 7458,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "mode-specific-routing",
+        "input": 157,
+        "output": 71,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0054784,
+        "durationMs": 5347,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "accepted-wrong-premise",
+        "input": 197,
+        "output": 211,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.011398400000000001,
+        "durationMs": 8515,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "callback-state-blocked",
+        "input": 161,
+        "output": 99,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0066304,
+        "durationMs": 5145,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      },
+      {
+        "key": "simple-single-path",
+        "input": 133,
+        "output": 24,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "costUSD": 0.0034064000000000004,
+        "durationMs": 3906,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "reads": 0,
+        "files": []
+      }
+    ],
+    "pi": [
+      {
+        "key": "disabled-feature-route",
+        "durationMs": 10719,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "app.ts",
+          "config.ts",
+          "retry.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4505,
+        "output": 187,
+        "cacheRead": 8612,
+        "cacheWrite": 0,
+        "costUSD": 0.0469648
+      },
+      {
+        "key": "mock-field-not-consumed",
+        "durationMs": 11621,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "app.ts",
+          "tail.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4502,
+        "output": 237,
+        "cacheRead": 8667,
+        "cacheWrite": 0,
+        "costUSD": 0.0489628
+      },
+      {
+        "key": "downstream-result-overridden",
+        "durationMs": 10625,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "app.ts",
+          "view.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4500,
+        "output": 202,
+        "cacheRead": 8657,
+        "cacheWrite": 0,
+        "costUSD": 0.047542799999999996
+      },
+      {
+        "key": "unknown-host-binding",
+        "durationMs": 10018,
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "reads": 1,
+        "files": [
+          "plugin.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4420,
+        "output": 145,
+        "cacheRead": 8635,
+        "cacheWrite": 0,
+        "costUSD": 0.044613999999999994
+      },
+      {
+        "key": "legacy-path-bypassed",
+        "durationMs": 10537,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4530,
+        "output": 179,
+        "cacheRead": 8640,
+        "cacheWrite": 0,
+        "costUSD": 0.046856
+      },
+      {
+        "key": "review-alternate-path-evidence",
+        "durationMs": 15654,
+        "modelCalls": 5,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4544,
+        "output": 262,
+        "cacheRead": 17622,
+        "cacheWrite": 0,
+        "costUSD": 0.053880800000000006
+      },
+      {
+        "key": "mode-specific-routing",
+        "durationMs": 11494,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "app.ts",
+          "views.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4504,
+        "output": 208,
+        "cacheRead": 8639,
+        "cacheWrite": 0,
+        "costUSD": 0.047807600000000006
+      },
+      {
+        "key": "accepted-wrong-premise",
+        "durationMs": 12268,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4577,
+        "output": 329,
+        "cacheRead": 8747,
+        "cacheWrite": 0,
+        "costUSD": 0.0532748
+      },
+      {
+        "key": "callback-state-blocked",
+        "durationMs": 10473,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "app.ts",
+          "retry.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4500,
+        "output": 180,
+        "cacheRead": 8627,
+        "cacheWrite": 0,
+        "costUSD": 0.046650800000000006
+      },
+      {
+        "key": "simple-single-path",
+        "durationMs": 9417,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "app.ts",
+          "view.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 4475,
+        "output": 156,
+        "cacheRead": 8637,
+        "cacheWrite": 0,
+        "costUSD": 0.0454948
+      }
+    ],
+    "csl": [
+      {
+        "key": "disabled-feature-route",
+        "durationMs": 12600,
+        "modelCalls": 3,
+        "toolCalls": 5,
+        "reads": 4,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "config.ts",
+          "retry.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9375,
+        "output": 245,
+        "cacheRead": 16690,
+        "cacheWrite": 0,
+        "costUSD": 0.09147600000000002
+      },
+      {
+        "key": "mock-field-not-consumed",
+        "durationMs": 12511,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "tail.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9367,
+        "output": 300,
+        "cacheRead": 16736,
+        "cacheWrite": 0,
+        "costUSD": 0.0936304
+      },
+      {
+        "key": "downstream-result-overridden",
+        "durationMs": 18076,
+        "modelCalls": 4,
+        "toolCalls": 7,
+        "reads": 6,
+        "files": [
+          "skill/task-execute",
+          "other",
+          "other",
+          "other",
+          "app.ts",
+          "view.ts"
+        ],
+        "errors": 3,
+        "valid": true,
+        "stop": "stop",
+        "input": 9593,
+        "output": 449,
+        "cacheRead": 26175,
+        "cacheWrite": 0,
+        "costUSD": 0.10517400000000002
+      },
+      {
+        "key": "unknown-host-binding",
+        "durationMs": 12907,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "reads": 2,
+        "files": [
+          "skill/task-execute",
+          "plugin.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9289,
+        "output": 226,
+        "cacheRead": 16710,
+        "cacheWrite": 0,
+        "costUSD": 0.090036
+      },
+      {
+        "key": "legacy-path-bypassed",
+        "durationMs": 12420,
+        "modelCalls": 3,
+        "toolCalls": 5,
+        "reads": 4,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9399,
+        "output": 249,
+        "cacheRead": 16714,
+        "cacheWrite": 0,
+        "costUSD": 0.0918376
+      },
+      {
+        "key": "review-alternate-path-evidence",
+        "durationMs": 24442,
+        "modelCalls": 7,
+        "toolCalls": 9,
+        "reads": 8,
+        "files": [
+          "skill/task-review",
+          "other",
+          "app.ts",
+          "current.ts",
+          "legacy.ts",
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 1,
+        "valid": true,
+        "stop": "stop",
+        "input": 9908,
+        "output": 483,
+        "cacheRead": 55716,
+        "cacheWrite": 0,
+        "costUSD": 0.1208704
+      },
+      {
+        "key": "mode-specific-routing",
+        "durationMs": 11919,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "views.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9363,
+        "output": 249,
+        "cacheRead": 16698,
+        "cacheWrite": 0,
+        "costUSD": 0.09154319999999999
+      },
+      {
+        "key": "accepted-wrong-premise",
+        "durationMs": 16836,
+        "modelCalls": 3,
+        "toolCalls": 5,
+        "reads": 4,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "current.ts",
+          "legacy.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9440,
+        "output": 367,
+        "cacheRead": 16814,
+        "cacheWrite": 0,
+        "costUSD": 0.0969256
+      },
+      {
+        "key": "callback-state-blocked",
+        "durationMs": 11575,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "retry.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 9365,
+        "output": 234,
+        "cacheRead": 16701,
+        "cacheWrite": 0,
+        "costUSD": 0.0909604
+      },
+      {
+        "key": "simple-single-path",
+        "durationMs": 12592,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "reads": 3,
+        "files": [
+          "skill/task-execute",
+          "app.ts",
+          "view.ts"
+        ],
+        "errors": 0,
+        "valid": true,
+        "stop": "stop",
+        "input": 8367,
+        "output": 216,
+        "cacheRead": 15731,
+        "cacheWrite": 0,
+        "costUSD": 0.0818684
+      }
+    ]
+  }
+}

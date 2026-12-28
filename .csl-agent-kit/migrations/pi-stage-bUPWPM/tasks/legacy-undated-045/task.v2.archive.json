@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-045",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "审计并构思跨会话 Handoff 机制",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "读取 handoff-save、handoff-restore、格式模板、实际 handoff 样本和相关历史审计。"
+    },
+    {
+      "id": "s2",
+      "description": "验证两个 skill 的结构、资源边界、存储与恢复流程。"
+    },
+    {
+      "id": "s3",
+      "description": "说明当前用法，识别“继续执行”与“继续思考”的差距，并提出最小设计方向。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-045.md",
+    "sha256": "902d3f8a50b58fa17cdf25ff908e38ebdf19eef71f78ab46ee06b33836ee0c17",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 读取 handoff-save、handoff-restore、格式模板、实际 handoff 样本和相关历史审计。\n- [x] 验证两个 skill 的结构、资源边界、存储与恢复流程。\n- [x] 说明当前用法，识别“继续执行”与“继续思考”的差距，并提出最小设计方向。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

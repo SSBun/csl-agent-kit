@@ -1,0 +1,23 @@
+{
+  "externalRepository": "/Users/caishilin/Desktop/personal/csl-skills",
+  "externalHead": "6099c46489c1ad9008b197271e244a1982624139",
+  "externalFiles": {
+    "meta/agent-hooks/SKILL.md": "1a89270bf84936e2984c4c0928e89b13d74f60cb9f1a5734d0d27bd25bd07dfd",
+    "meta/agent-hooks/references/csl-agent-kit-contract.md": "aad43ce9b5e1dcd156a82a804145458c044cd4ecfc3c81140597f7ca14d937dd",
+    "meta/agent-hooks/references/session-start-protocols.json": "333ea43917fadd88da128efdc16578f841d4f3a666435b641a63e9c6b02e12b2",
+    "meta/agent-hooks/hooks/sop-candidates.md": "7bd134a59c43d2eef619b25d84a8ad2e01422e1208afecae99357ac3c7419f1c",
+    "meta/agent-hooks/scripts/read-csl-agent-kit-contract.js": "c2dcb4bf314777ac9ba0ee8e3b0020acabe91d6f3af1b0b247182536f520ecae",
+    "meta/agent-hooks/scripts/match-sop-candidates.js": "aaf71a9d00d4f144b4b1e4cf4a585c8187290c6acbb91ff463591f4f146c3be4",
+    "meta/agent-sops/SKILL.md": "2dffb87bc6e5c382098cf612ad6468f3bb85809045f6d74b7f5452f9cb11327a",
+    "meta/agent-sops/scripts/sop-candidates.js": "7096b7b2814ce1bbfafd056de586a306a9f01e80e9bd8fbac64397e8f11bfa50"
+  },
+  "removedGitlink": {
+    "path": "skills",
+    "commit": "6af47b7722299bef7ec27806e39c701c28ae7ceb",
+    "absentFromIndex": true
+  },
+  "packFileCount": 61,
+  "bundledSkillFiles": 0,
+  "testsRun": false,
+  "independentReviewRun": false
+}

@@ -82,24 +82,31 @@ export async function candidateReview(ctx: ExtensionToolContext, get: () => Cand
 	const context = await workspaceTools(ctx, grants?.files ?? [], grants?.directories ?? [], signal, true, undefined,
 		new Map(item.files.map(f => [f.file, f.proposed.content])));
 	current();
+	let readCandidate = false;
 	const workspaceRead = context.tools.find(t => t.name === "read")!;
 	const tool: AgentTool<typeof parameters> = { name: "read", label: "Read file", parameters,
 		description: "Read numbered lines with file, optional start and column. Changes include automatic diffs. Follow next in the first JSON line for changed files, or continuation instructions for ordinary files.", executionMode: "sequential",
 		async execute(id, args, abort, update) {
 			current();
 			const page = pages.get(args.file);
-			if (page) return { content: [{ type: "text", text: page.read(args.start, args.column, args.diffOffset) }], details: {} };
+			if (page) {
+				const text = page.read(args.start, args.column, args.diffOffset);
+				readCandidate = true;
+				return { content: [{ type: "text", text }], details: {} };
+			}
 			if (args.diffOffset !== undefined) throw new Error("Invalid workspace diff offset");
 			return workspaceRead.execute(id, args, abort, update);
 		} };
 	const contextTools = grants && (grants.files.length || grants.directories.length) ? context.tools.filter(t => t.name !== "read") : [];
 	return { tool, contextTools, context, input: { id: item.id, revision: item.revision, digest: item.digest, files: [...pages.keys()] },
-		check() {
+		readCandidate: () => readCandidate,
+		covered: () => [...pages.values()].every(page => page.complete()),
+		check(requireCoverage = true) {
 			current();
 			context.checkDirectories();
 			const observed = [...context.observed.values()];
 			evidence.verifyAccess(root, observed);
-			for (const page of pages.values()) if (!page.complete()) throw new Error("Incomplete candidate coverage");
+			if (requireCoverage) for (const page of pages.values()) if (!page.complete()) throw new Error("Incomplete candidate coverage");
 			return observed.length ? observed : undefined;
 		} };
 }

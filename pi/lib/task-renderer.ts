@@ -29,11 +29,11 @@ export function renderTasks(view: NonNullable<ReturnType<typeof projectTasks>>, 
 			const lines = [truncateToWidth(theme.bold(theme.fg("accent", `${t(title)} (${count})`)), width)];
 			rows.forEach((row, i) => {
 				const state = active(row) ? runtime(row.id) : undefined;
-				const marker = state === "idle" ? "◌" : state === "needs reply" ? "?" : row.status === "in_progress" ? runningIcon : glyph[row.status] ?? "○";
+				const marker = state === "idle" ? "○" : state === "needs reply" ? "?" : row.status === "in_progress" ? runningIcon : glyph[row.status] ?? "○";
 				const tail = showStatusText ? theme.fg("muted", `  ${t(state && state !== "running" ? state : status(row))}`) : "";
-				const prefix = taskPrefix(numbers, row.id, row.proposalId ? records.get(row.proposalId) : undefined, theme);
+				const prefix = taskPrefix(numbers, row.id, row.proposalId ? records.get(row.proposalId) : undefined, state === "idle" ? undefined : theme);
 				const label = truncateToWidth(`${marker} ${prefix}${clean(row.title)}`, Math.max(1, width - visibleWidth(tail)));
-				lines.push(truncateToWidth((i ? label : theme.bold(label)) + tail, width));
+				lines.push(truncateToWidth((i || state !== "running" ? label : theme.bold(label)) + tail, width));
 			});
 			widths = lines.map(line => visibleWidth(line));
 			return lines;

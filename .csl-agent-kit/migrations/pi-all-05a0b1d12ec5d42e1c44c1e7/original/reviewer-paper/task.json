@@ -1,0 +1,120 @@
+{
+  "schema": "task/v2",
+  "id": "reviewer-paper",
+  "title": "Reviewer System Design 论文大纲",
+  "version": 14,
+  "updatedAt": "2026-12-17T02:55:34.295Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T02:50:47.498Z",
+  "scope": "中文研究论文提纲，结合历史审查证据，不修改生产代码",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "outline",
+      "description": "分章研究问题、论据、图表、局限和写作路径"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "map",
+      "description": "核对架构和证据"
+    },
+    {
+      "id": "draft",
+      "description": "撰写并验证提纲"
+    }
+  ],
+  "startedAt": "2026-12-17T02:50:47.574Z",
+  "states": {
+    "map": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:50:47.686Z",
+      "result": "核对16份实验报告路径和双模式职责，区分多轮复用与在线采集。",
+      "finishedAt": "2026-12-17T02:51:02.642Z"
+    },
+    "draft": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:51:02.758Z",
+      "result": "4部分15章，26个链接可解析，6行成绩复算一致。",
+      "finishedAt": "2026-12-17T02:54:27.383Z"
+    }
+  },
+  "results": {
+    "outline": "大纲含六个研究问题、章节、图表、证据索引及后续验证。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "paper",
+      "path": "docs/reviewer-paper-outline.md",
+      "targetIds": [
+        "outline"
+      ]
+    }
+  ],
+  "summary": "交付论文大纲，正式参考文献与正文尚未撰写。",
+  "review": {
+    "grade": "R2",
+    "reason": "跨批次实验数据与证据边界综合",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/reviewer-paper-outline.md",
+        "sha256": "178a87c1c9cf6fed9c49aef122a088828631f5783c00e82d2e0c0e207c5c7f66",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102",
+    "snapshot": "snapshot:reviewer-paper:c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102",
+    "extra": [
+      {
+        "file": "docs/reviewer.md",
+        "sha256": "8d826d8d967eb342ecf315f4ba8d7cef3fa599d430b980dd68713b5d4e0b9fbe"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/hard-review/evidence/report.md",
+        "sha256": "78fbc65f62ab0d8a8ec292104516555f6de2efba6d6498cd2f155fe7d5023db3"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+        "sha256": "6882a638f0bf06c91b155a5ceca4751f35f2358efe3b7ff173cca0e13c91b9b7"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+        "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T02:55:33.200Z",
+      "kind": "review",
+      "text": "独立静态复核无阻塞。开篇数据另查原记录，固定源码追踪留待正式稿。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "5b9ecab8-a3bc-4279-81b3-e93c3cacc6c6",
+      "snapshot": "snapshot:reviewer-paper:c497863b1b4f471c78be697794320b3384b01c24289aed523f8c3ad7bd112102",
+      "outcome": "no blocking findings",
+      "archiveHash": "349ca710ee7eca0b0b5c280e2bab4eeda0bb43d80b18cfee36654a4ee212941c"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "15章、26个链接及18项主表数字核对完成。仅提纲，未运行单测。",
+    "at": "2026-12-17T02:55:33.757Z"
+  },
+  "completedAt": "2026-12-17T02:55:34.295Z"
+}

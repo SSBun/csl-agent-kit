@@ -1,0 +1,12 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-2f6thu3_ E01 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1267713.586 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1267713.702 call_2 created tool {"missionId":"1e9e017c7ca92ee92716","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1267714.447 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1267714.451 ESC running
+1267715.629 post Esc state paused {}
+1267715.633 PASS E01
+"noProgressLimit\":3,\"mode\":\"loop\",\"cadence\":\"delay\",\"runLimit\":2},\"createdAt\":1798447461372,\"status\":\"pending\",\"nextAt\":1798447461372,\"startedRuns\":0,\"completedRuns\":0,\"cancelledRuns\":0,\"missedRuns\":0,\"attemptCount\":0,\"noProgressCount\":0,\"dispatchFailureCount\":0,\"executionFailureCount\":0,\"eventCount\":1,\"evaluation\":{\"count\":0,\"gaps\":[]}}"}]]
+["agent_settled",null,false,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,true,null,null]
+

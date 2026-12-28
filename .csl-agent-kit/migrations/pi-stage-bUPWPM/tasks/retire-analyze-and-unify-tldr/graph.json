@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "deprecate-analyze-project-skill"
+    },
+    {
+      "id": "n2",
+      "taskId": "merge-tldr-explore-skills"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

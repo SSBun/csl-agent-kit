@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "compact-memory-ui",
   "title": "紧凑可点击的记忆底栏和统一面板",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入点击与面板样式"
+      "description": "接入点击与面板样式",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证显示与交互"
+      "description": "验证显示与交互",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T05:57:50.585Z",
@@ -113,9 +119,8 @@
   ],
   "summary": "紧凑 Mem 底栏支持全屏点击，/memory-review 共用概览和提案页，保留静默流程。",
   "review": {
-    "grade": "R2",
     "reason": "跨扩展共享底栏事件及手动授权界面",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/memory/formation/bridge.js",
@@ -194,6 +199,12 @@
       "kind": "review",
       "text": "复核底栏点击路径和授权，独立审查无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:11:46.251Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

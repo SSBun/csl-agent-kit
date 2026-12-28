@@ -1,0 +1,48 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-session-continuation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.1 子代理在当前 Pi 会话内持续对话",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "普通子代理完成或取消后保留空闲会话，支持按身份继续对话、运行中追加消息和显式关闭，隔离 Reviewer 及父会话。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "7902a242d56a8232c28366c322496f2edc581d54d437cd317d737ced5819c605"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-session-continuation.md",
+    "sha256": "c6e775396c830064b2c9948469da945c77f5feed4bf444eeaaf2783df488ddbc",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 23:14)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-session-continuation/reviews/round-01.md",
+        "hash": "ffd9e54fe0f4d2edbfdf4091fe1fa20deb37cb76a72bc4775e83327a12527e2f",
+        "snapshot": "artifacts/subagent-session-continuation/evidence/39c6316f64ba57098e5081bf73e67581dcc35ec26d0eefe7721b348208bdd156.json",
+        "digest": "39c6316f64ba57098e5081bf73e67581dcc35ec26d0eefe7721b348208bdd156",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "分开保存普通身份与运行。后续运行复用已送达的消息和完整交互，重新创建工具和信号。观察两版 Pi SDK 的调度、隔离、续聊及关闭。",
+    "result": "- T1: 两版 Pi SDK 严格检查和模拟续聊、取消、关闭、隔离及 P2/P3 回归观察见日志 001。\n- Review gate: Passed — 独立审查无阻断项，六文件快照、补充文件身份与报告复核通过。真实模型续聊未验证。",
+    "verification": "- Passed: 快照和一份受管报告复核通过，Topic 7902a242 有效。两版严格类型和离线演示见日志 001，未运行项目测试或真实模型续聊。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

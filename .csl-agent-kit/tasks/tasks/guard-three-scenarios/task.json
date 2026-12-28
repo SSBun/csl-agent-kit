@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-three-scenarios",
   "title": "设计统一 Guard 的目标与循环验收机制",
   "version": 23,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "model",
-      "description": "比较模型并推演故障边界"
+      "description": "比较模型并推演故障边界",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "report",
-      "description": "形成可评审设计"
+      "description": "形成可评审设计",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-26T09:09:47.557Z",

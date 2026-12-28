@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "create-csl-skills-github-remote",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "创建 csl-skills 的 GitHub 远端仓库",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "SSBun/csl-skills 在 GitHub 上存在，当前本机 csl-skills 仓库通过 origin 跟踪其 main 分支，两端提交一致。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/create-csl-skills-github-remote.md",
+    "sha256": "b431fb667500c08c4a1dcaf3275c9bb4a7eb0641f884e65994215321e51e68f0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 00:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: GitHub 私有仓库 SSBun/csl-skills 存在，默认分支为 main。本地 main 跟踪 origin/main，本地与实际远端分支均为 6099c46489c1ad9008b197271e244a1982624139。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 重新读回私有可见性、默认分支 main、本地跟踪分支 origin/main 和远端提交。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

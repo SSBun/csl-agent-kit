@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-022",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "为第三方技能增加上游检查子命令",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认子命令作为 `integrate-third-skills` 的附带脚本实现，不扩展主安装 CLI。"
+    },
+    {
+      "id": "s2",
+      "description": "设计 `status` 与 `diff <技能名>` 的只读 Git 契约、错误输出和临时目录边界。"
+    },
+    {
+      "id": "s3",
+      "description": "实现脚本并更新技能说明、README 与最小回归测试。"
+    },
+    {
+      "id": "s4",
+      "description": "运行聚焦与全量验证、打包检查和技能审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-022.md",
+    "sha256": "b78ffdc5effbf74949d530d6e95911b3066c1414a78d9bb85efff6554ee602db",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认子命令作为 `integrate-third-skills` 的附带脚本实现，不扩展主安装 CLI。\n- [x] 设计 `status` 与 `diff <技能名>` 的只读 Git 契约、错误输出和临时目录边界。\n- [x] 实现脚本并更新技能说明、README 与最小回归测试。\n- [x] 运行聚焦与全量验证、打包检查和技能审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

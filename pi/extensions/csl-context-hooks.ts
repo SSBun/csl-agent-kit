@@ -257,6 +257,7 @@ function watchTitleResult(requestId: string, ctx: { ui: { notify(message: string
 }
 
 export default function cslContextHooks(pi: ExtensionAPI) {
+	const cliHint: string = require(join(packageRoot, "bin", "launcher.js")).loadCli();
 	const sopDiscovery = registerSopDiscovery(pi);
 	let sessionPrompts: TriggerPrompt[] = [];
 	let initialSubmissionDispatched = false;
@@ -358,7 +359,7 @@ export default function cslContextHooks(pi: ExtensionAPI) {
 		queuedBatchApplied = false;
 		initialSubmissionDispatched = prompt !== undefined;
 		const promptContext = prompt === undefined ? "" : submittedPromptContext(prompt, ctx, "before_agent_start");
-		const sessionContext = formatTriggerContext(sessionPrompts, []);
+		const sessionContext = [formatTriggerContext(sessionPrompts, []), cliHint].filter(Boolean).join("\n\n");
 		const mode = sessionPrompts.some(({ id }) => id === CONTRACT_HOOK_ID)
 			? taskModePrompt({ workspace: ctx.cwd, host: "pi", sessionId: ctx.sessionManager.getSessionId() })
 			: "";

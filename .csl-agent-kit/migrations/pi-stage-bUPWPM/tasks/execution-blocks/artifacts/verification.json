@@ -1,0 +1,30 @@
+{
+  "snapshot": "snapshot:execution-blocks:4af6ce636c2fa32176af44fff7e3b95aff2c1036e0de189e57c1d56dcde96184",
+  "files": [
+    {
+      "file": "pi/lib/complex-preview.ts",
+      "sha256": "7eb19e08b3e3c9ad4a63847a089f06b7146f980bd5557ea82a93a0ae7526b0cd"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "db9066d1b0e6ad12be764b686b60fffe791014c6836a20901bc3cd05eed19914"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "11a61e18ddfe847cb3b79c4b8f7c6a69e88b87c17c39df282f05b6618ebd2dba"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "9e6288ba75196dda796a49525a191bf951dedb05789e8c25484b40286ac9602f"
+    },
+    {
+      "file": "pi/lib/task-execution.ts",
+      "sha256": "0b6f7329fb7f73442dd2f88ef3094ac42dd03d6e15382b9ee172a4fd6722f39d"
+    }
+  ],
+  "version": "Version 5.3.2",
+  "command": "tsc --lib esnext --types node --noEmit --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions --skipLibCheck --strict pi/extensions/csl-task-overlay.ts pi/extensions/csl-workspace-preview.ts",
+  "status": 0,
+  "stdout": "",
+  "stderr": ""
+}

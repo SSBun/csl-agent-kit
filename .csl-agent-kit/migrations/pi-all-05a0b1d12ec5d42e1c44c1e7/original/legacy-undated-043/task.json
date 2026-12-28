@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-043",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "复查 Hooks 并提交 Handoff 删除",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "枚举 JSON hooks、Pi lifecycle hooks 及其 matcher、脚本和触发时机。"
+    },
+    {
+      "id": "s2",
+      "description": "验证 hook manifest parity、JSON、脚本可执行性、匹配行为和全量测试。"
+    },
+    {
+      "id": "s3",
+      "description": "更新任务复核，提交全部当前更改，并确认工作区状态。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-043.md",
+    "sha256": "00ae29a4e7001fed11dd2b2eef3714dcbcceb659e80eefd94f97f241eaa5bcdf",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 枚举 JSON hooks、Pi lifecycle hooks 及其 matcher、脚本和触发时机。\n- [x] 验证 hook manifest parity、JSON、脚本可执行性、匹配行为和全量测试。\n- [x] 更新任务复核，提交全部当前更改，并确认工作区状态。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

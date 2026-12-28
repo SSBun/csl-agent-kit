@@ -1,0 +1,192 @@
+{
+  "syntax": [
+    {
+      "file": "evals/scripts/evaluate-task-target-alignment.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/archive/scripts/archive-session.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-core.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-evidence.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-reports.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/topic-cli.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/csl-tasks.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/migrate-task-storage.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/scripts/task-mode.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/csl-tasks-core.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/pi-settings.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/task-evidence.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/task-files.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/task-mode.test.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/task-storage-migration.test.mjs",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "tests/topics.test.mjs",
+      "exit": 0,
+      "error": ""
+    }
+  ],
+  "loaded": [
+    {
+      "file": "task-core.js",
+      "exportCount": 37
+    },
+    {
+      "file": "task-evidence.js",
+      "exportCount": 3
+    },
+    {
+      "file": "task-mode.js",
+      "exportCount": 6
+    },
+    {
+      "file": "task-reports.js",
+      "exportCount": 3
+    },
+    {
+      "file": "task-storage.js",
+      "exportCount": 10
+    },
+    {
+      "file": "topic-cli.js",
+      "exportCount": 2
+    },
+    {
+      "file": "topic-core.js",
+      "exportCount": 23
+    }
+  ],
+  "resolutions": [
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/topic-core.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-core.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-core.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-evidence.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-evidence.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-reports.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-reports.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-storage.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/topic-core.js"
+    },
+    {
+      "from": "pi/extensions/csl-task-overlay.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-storage.js"
+    },
+    {
+      "from": "pi/lib/csl-settings.ts",
+      "spec": "../../skills/meta/task-core-lib/shared/lib/task-mode.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-mode.js"
+    },
+    {
+      "from": "skills/meta/agent-hooks/scripts/read-csl-agent-kit-contract.js",
+      "spec": "../../task-core-lib/shared/lib/task-mode.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-mode.js"
+    },
+    {
+      "from": "skills/meta/archive/scripts/archive-session.mjs",
+      "spec": "../../task-core-lib/shared/lib/task-storage.js",
+      "resolved": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/lib/task-storage.js"
+    }
+  ],
+  "testsRun": false
+}

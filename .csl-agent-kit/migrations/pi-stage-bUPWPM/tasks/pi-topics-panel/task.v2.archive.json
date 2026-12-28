@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "pi-topics-panel",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在 Pi 任务区域增加 Topics 导航面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "现有 Tasks 区域始终左右并排显示 Tasks 与当前项目不超过 5 个 Topics（优先当前绑定项，其余为活跃项），保留原任务列表行为，不因窄屏切换为上下排列。"
+    },
+    {
+      "id": "t2",
+      "description": "当前任务绑定的 Topic 必须显示并高亮，计入最多 5 个条目的上限；独立任务不自动关联；Topic 标题提供可打开文档的链接。"
+    },
+    {
+      "id": "t3",
+      "description": "窄屏仍保持左右两列，标题按可用列宽截断或换行，中文显示不越界覆盖。"
+    },
+    {
+      "id": "t4",
+      "description": "面板只负责展示与导航，不自动执行任务或修改绑定，不增加覆盖聊天内容的全高侧栏。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/pi-topics-panel.md",
+    "sha256": "408c98e42bfa252f450ad52f8c88af7299583d6e9938dfbff6b164fb13aecffe",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-10-15 11:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending",
+      "t4": "pending"
+    },
+    "reports": [],
+    "plan": "1. 复用现有会话焦点与 Topic 读取边界，建立只读导航数据。\n2. 添加固定横向双列布局、最多五项选择及当前绑定高亮。\n3. 已补充双列宽度、五项上限、当前绑定高亮、只读性及无任务/无超链接环境用例；按用户截图反馈统一树形列表样式、移除列间竖线，刷新验证后完成审查。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

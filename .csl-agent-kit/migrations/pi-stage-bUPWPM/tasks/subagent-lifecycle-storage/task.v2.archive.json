@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-lifecycle-storage",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P4.3.1–P4.3.2 子代理生命周期与存储管理",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "普通子代理可归档、恢复及按确认删除，支持跨主会话存储统计、孤立存档识别、保留策略、清理预览与确认，保持父会话隔离。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "d079145f5ef322236d2749f0a8f2f28c30b4cb9299b603aaaef104f63973ff09"
+  },
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-lifecycle-storage.md",
+    "sha256": "7954e63f4a29acaad669426d310fcaa798f1b98b2a587f196b1dda5166479c80",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-15 00:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. subagent-archive-restore 管理空闲身份归档恢复、统计和单项删除。\n2. subagent-storage-cleanup 管理本地存储汇总、归属、保留策略与确认清理。",
+    "result": "- T1: 两项已完成，原始归档双版盘点及恢复观察见日志 002，S9 及包入口已复核。\n- Review gate: Skipped — 父项仅规格及记录，S9 和实现已受子项独立审查。",
+    "verification": "- Passed: 最终核对三个快照、三个审查报告和 S9 版本，next 为空，差异检查通过。未运行项目测试，未处理真实用户数据。",
+    "block": ""
+  },
+  "graphHash": "0981f0b2f56d99d1e88f30200e71c3241ea29a044d5f61c8967d10ff785ab327",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

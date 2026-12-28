@@ -1,0 +1,11 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-8adqe5qx E02 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264872.45 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264872.641 call_2 created tool {"missionId":"bad5c6b0e969e714c7af","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264873.233 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264873.912 call_4 registered tool {"schema":"task/v3","id":"mission-bad5c6b0e969e714c7af-1","title":"Concurrent #1","version":2,"updatedAt"
+1264873.932 ESC running
+1264875.053 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798444621735, 'taskId': 'mission-bad5c6b0e969e714c7af-1', 'runId': 1, 'attemptId': '285554d16ee160b7fbb2'}
+1264875.053 PASS interrupt E02
+y\"},{\"id\":\"d\",\"description\":\"Check d\",\"tracking\":{\"mode\":\"none\"},\"title\":\"Check d\",\"status\":\"pending\",\"waitingFor\":[\"a\",\"b\",\"c\"],\"reason\":\"Waiting for a, b, c\"}],\"edges\":[{\"from\":\"a\",\"to\":\"d\",\"kind\":\"depends_on\"},{\"from\":\"b\",\"to\":\"d\",\"kind\":\"depends_on\"},{\"from\":\"c\",\"to\":\"d\",\"kind\":\"depends_on\"}],\"ready\":[\"a\",\"b\",\"c\"],\"progress\":{\"total\":4,\"completed\":0},\"stale\":[]}"}]]
+["agent_settled",null,true,null,null]
+

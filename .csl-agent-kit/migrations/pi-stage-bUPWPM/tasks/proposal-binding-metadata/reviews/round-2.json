@@ -1,0 +1,101 @@
+{
+  "taskId": "proposal-binding-metadata",
+  "snapshot": "snapshot:proposal-binding-metadata:518840ecae0c6e1fd4c12828ac1a39b1b28c713b81fbaabf10864bbf87466806",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "518840ecae0c6e1fd4c12828ac1a39b1b28c713b81fbaabf10864bbf87466806",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/model.js",
+    "bin/tasks/proposals.js",
+    "bin/tasks/store.js",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-outcomes.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Completed tasks support Proposal grouping without invalidating accepted results.",
+        "location": "bin/tasks/store.js:274-293; bin/tasks/model.js:137-144; bin/tasks/files.js:66-71",
+        "observed": "Assign and unassign explicitly permit completed tasks. They clone the prior record and change only proposalId and ownership metadata, preserving the task version, Topic/specHash, plan, timestamps, results, review, verification and completion data. Parent child-version pins therefore remain valid. Historical, cancelled and in-review tasks remain excluded by explicit state guards."
+      },
+      {
+        "requirement": "Ownership changes use independent compare-and-swap protection.",
+        "location": "bin/tasks/store.js:272-293,351-410; bin/tasks/files.js:310-325",
+        "observed": "Both expected task version and expectedOwnershipRevision are checked inside the store lock. For callers A and B reading ownership revision r, A can commit revision r+1; B then either fails exclusive lock acquisition or subsequently loads r+1 and fails its stale ownership guard. The synchronous locked callback contains no await point permitting another caller on the same JS thread to interleave between the checks and commit. Separate processes are excluded by exclusive hard-link creation."
+      },
+      {
+        "requirement": "Grouping may occur while stale, preserves legacy Topic bindings, and must not enable stale execution.",
+        "location": "bin/tasks/store.js:100-148,274-309,400-407; bin/tasks/lifecycle.js:12-36; skills/meta/task/references/operations.md:48",
+        "observed": "The grouping branch intentionally precedes execution-context checks and preserves the existing Topic and input fields. Subsequent execution mutations still compute Topic currency and stale inputs, reject stale context, and authorize execution through retained parents. Topic-stale local plans do not expose ready nodes. Grouping therefore does not reconcile or bypass execution inputs, although grouping itself succeeds while stale, as expressly required."
+      },
+      {
+        "requirement": "Every ownership commit participates in a recoverable audit sequence without changing task content versions.",
+        "location": "bin/tasks/files.js:66-138,178-252,254-286,310-334",
+        "observed": "Event sequence numbers combine task version and ownership revision. History validates the committed sequence and ownership increments separately. Commit publishes a hashed journal before applying record and event writes. Recovery validates the prior record or already-applied record, the committed history prefix, and any exact partial event suffix before finishing the append. A completed event is not appended again. Pending transactions block ordinary operations until recovery."
+      },
+      {
+        "requirement": "Legacy history remains readable alongside the independent ownership sequence.",
+        "location": "bin/tasks/files.js:99-136; bin/tasks/proposals.js:57-62; bin/tasks/store.js:257-258,376-398",
+        "observed": "Only assign/unassign events containing ownershipRevision increment the independent ownership counter, allowing older ownership events to remain ordinary content-version events. Records without ownership metadata use zero ownership revision. Explicit ownership metadata suppresses legacy Topic-derived ownership fallback after unassignment. Historical records remain immutable and use their preserved original-document path."
+      },
+      {
+        "requirement": "Checkpoint retries and pagination remain correct after ownership events introduce event/task version differences.",
+        "location": "bin/tasks/store.js:150-182,259-270; bin/tasks/files.js:72,117-123,168-175,233-244,268-272",
+        "observed": "New checkpoint events store taskVersion when the event sequence differs from the task content version. Retry lookup validates the archived checkpoint against its matching event and request hash before returning the existing result, avoiding another commit. Pagination compares and returns checkpoint task versions consistently, retains one extra matching event to detect another page, and verifies each archive. Legacy checkpoints fall back to their event version."
+      },
+      {
+        "requirement": "Pi History displays ownership changes in the existing timeline.",
+        "location": "pi/extensions/csl-task-overlay.ts:53-75; pi/lib/current-plan.ts:71-97,123-126,148-154; pi/lib/task-outcomes.ts:246-298; pi/lib/task-browser.ts:176-187,450-470",
+        "observed": "The overlay opens task pages whose full-detail loader calls record, including the validated timeline. History formats ownership events as Proposal assigned or Proposal unassigned with the current or previous owner ID. These events survive the key-event filter and appear in the ordinary Timeline body rendered by the existing section browser. This path requires no new keyboard controls."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 — Resolved against the explicit effective requirement: grouping may commit while a Topic is stale. The earlier finding required rejection of that operation and therefore conflicts with the supplied behavior. The current branch preserves Topic/specHash, while subsequent execution remains subject to Topic, upstream-input and parent authorization checks."
+    ],
+    "authorEvidence": "No separate author execution report or check results were supplied. After tracing implementation paths, I read tests/task-storage-v2.test.js as authored coverage, including completed-child ownership preservation, interrupted grouping recovery, ownership conflicts and checkpoint recovery after grouping. Those assertions were inspected but not executed and are not treated as observed test results.",
+    "limits": "Read-only static independent review of the complete supplied file set for the host-identified snapshot. Every listed file was read from its beginning through all continuations. No tests were run. Available Git diff queries returned no changes for the inspected implementation files, so change attribution relies on the supplied scope rather than a baseline diff. Exact snapshot identity is delegated to the host as stated. Runtime fault injection, live process contention and interactive Pi rendering were not performed. Unrelated Archive UI behavior was outside scope."
+  },
+  "runId": "cbfc173f-48b8-48eb-a109-16aaff453b60",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/checkpoint.js",
+      "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "a027eaae48029b0745090c982dc9e7b357935d11537337a7e3f12622bc3d1315"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    },
+    {
+      "file": "pi/lib/task-browser.ts",
+      "sha256": "c354ed27acfb3b1a4967f92f8fd0c1f1141e8835cd7922eed6629f2aec58f17f"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "5c62aea0cce3a91ebbd4e127f333fc4220c16eaebf04ba64c3d4e8284da854c1"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 — Resolved against the explicit effective requirement: grouping may commit while a Topic is stale. The earlier finding required rejection of that operation and therefore conflicts with the supplied behavior. The current branch preserves Topic/specHash, while subsequent execution remains subject to Topic, upstream-input and parent authorization checks."
+  ],
+  "checks": "Completed tasks support Proposal grouping without invalidating accepted results. (bin/tasks/store.js:274-293; bin/tasks/model.js:137-144; bin/tasks/files.js:66-71): Assign and unassign explicitly permit completed tasks. They clone the prior record and change only proposalId and ownership metadata, preserving the task version, Topic/specHash, plan, timestamps, results, review, verification and completion data. Parent child-version pins therefore remain valid. Historical, cancelled and in-review tasks remain excluded by explicit state guards.\nOwnership changes use independent compare-and-swap protection. (bin/tasks/store.js:272-293,351-410; bin/tasks/files.js:310-325): Both expected task version and expectedOwnershipRevision are checked inside the store lock. For callers A and B reading ownership revision r, A can commit revision r+1; B then either fails exclusive lock acquisition or subsequently loads r+1 and fails its stale ownership guard. The synchronous locked callback contains no await point permitting another caller on the same JS thread to interleave between the checks and commit. Separate processes are excluded by exclusive hard-link creation.\nGrouping may occur while stale, preserves legacy Topic bindings, and must not enable stale execution. (bin/tasks/store.js:100-148,274-309,400-407; bin/tasks/lifecycle.js:12-36; skills/meta/task/references/operations.md:48): The grouping branch intentionally precedes execution-context checks and preserves the existing Topic and input fields. Subsequent execution mutations still compute Topic currency and stale inputs, reject stale context, and authorize execution through retained parents. Topic-stale local plans do not expose ready nodes. Grouping therefore does not reconcile or bypass execution inputs, although grouping itself succeeds while stale, as expressly required.\nEvery ownership commit participates in a recoverable audit sequence without changing task content versions. (bin/tasks/files.js:66-138,178-252,254-286,310-334): Event sequence numbers combine task version and ownership revision. History validates the committed sequence and ownership increments separately. Commit publishes a hashed journal before applying record and event writes. Recovery validates the prior record or already-applied record, the committed history prefix, and any exact partial event suffix before finishing the append. A completed event is not appended again. Pending transactions block ordinary operations until recovery.\nLegacy history remains readable alongside the independent ownership sequence. (bin/tasks/files.js:99-136; bin/tasks/proposals.js:57-62; bin/tasks/store.js:257-258,376-398): Only assign/unassign events containing ownershipRevision increment the independent ownership counter, allowing older ownership events to remain ordinary content-version events. Records without ownership metadata use zero ownership revision. Explicit ownership metadata suppresses legacy Topic-derived ownership fallback after unassignment. Historical records remain immutable and use their preserved original-document path.\nCheckpoint retries and pagination remain correct after ownership events introduce event/task version differences. (bin/tasks/store.js:150-182,259-270; bin/tasks/files.js:72,117-123,168-175,233-244,268-272): New checkpoint events store taskVersion when the event sequence differs from the task content version. Retry lookup validates the archived checkpoint against its matching event and request hash before returning the existing result, avoiding another commit. Pagination compares and returns checkpoint task versions consistently, retains one extra matching event to detect another page, and verifies each archive. Legacy checkpoints fall back to their event version.\nPi History displays ownership changes in the existing timeline. (pi/extensions/csl-task-overlay.ts:53-75; pi/lib/current-plan.ts:71-97,123-126,148-154; pi/lib/task-outcomes.ts:246-298; pi/lib/task-browser.ts:176-187,450-470): The overlay opens task pages whose full-detail loader calls record, including the validated timeline. History formats ownership events as Proposal assigned or Proposal unassigned with the current or previous owner ID. These events survive the key-event filter and appear in the ordinary Timeline body rendered by the existing section browser. This path requires no new keyboard controls.",
+  "authorEvidence": "No separate author execution report or check results were supplied. After tracing implementation paths, I read tests/task-storage-v2.test.js as authored coverage, including completed-child ownership preservation, interrupted grouping recovery, ownership conflicts and checkpoint recovery after grouping. Those assertions were inspected but not executed and are not treated as observed test results.",
+  "limits": "Read-only static independent review of the complete supplied file set for the host-identified snapshot. Every listed file was read from its beginning through all continuations. No tests were run. Available Git diff queries returned no changes for the inspected implementation files, so change attribution relies on the supplied scope rather than a baseline diff. Exact snapshot identity is delegated to the host as stated. Runtime fault injection, live process contention and interactive Pi rendering were not performed. Unrelated Archive UI behavior was outside scope."
+}

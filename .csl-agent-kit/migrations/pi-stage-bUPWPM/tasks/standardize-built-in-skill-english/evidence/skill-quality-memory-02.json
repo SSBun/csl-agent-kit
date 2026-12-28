@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "status": "warning",
+  "summary": {
+    "pass": 0,
+    "warning": 1,
+    "failure": 0
+  },
+  "packages": [
+    {
+      "path": "/Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-memory",
+      "name": "agent-memory",
+      "status": "warning",
+      "failures": [],
+      "warnings": [
+        {
+          "code": "context-budget",
+          "message": "Estimated initial-load tokens exceed the 1000-token budget: 4462."
+        }
+      ],
+      "stats": {
+        "context": {
+          "estimatedInitialLoadTokens": 4462,
+          "initialTokenLimit": 1000,
+          "skillLines": 166
+        },
+        "routing": {
+          "configured": false,
+          "cases": 0,
+          "misfires": 0
+        }
+      }
+    }
+  ]
+}

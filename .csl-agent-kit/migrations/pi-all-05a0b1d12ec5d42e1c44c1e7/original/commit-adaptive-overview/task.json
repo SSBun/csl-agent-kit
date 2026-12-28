@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "commit-adaptive-overview",
+  "title": "提交动态 Overview 优化",
+  "version": 11,
+  "updatedAt": "2026-12-19T06:43:27.638Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T06:40:50.630Z",
+  "scope": "仅提交概览优化及所需依赖",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "commit",
+      "description": "Git 提交包含本次优化，无关修改保留"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "stage",
+      "description": "核对并分离相关改动"
+    },
+    {
+      "id": "commit",
+      "description": "提交并核实范围"
+    }
+  ],
+  "startedAt": "2026-12-19T06:40:55.274Z",
+  "states": {
+    "stage": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:41:12.495Z",
+      "result": "暂存 14 个相关源文件，分离无关改动；导出暂存树后类型检查及概览进入计划并返回的模拟渲染通过。",
+      "finishedAt": "2026-12-19T06:43:08.775Z"
+    },
+    "commit": {
+      "status": "completed",
+      "startedAt": "2026-12-19T06:43:09.022Z",
+      "result": "09af316 提交14个源文件，1ab8c1f 提交4个已完成任务的记录。暂存区为空。",
+      "finishedAt": "2026-12-19T06:43:26.964Z"
+    }
+  },
+  "results": {
+    "commit": "main 本地提交 09af316 的树与类型检查和模拟渲染快照 22a54ec8 一致。1ab8c1f 仅包含对应记录。git diff --check HEAD~2 HEAD 通过，暂存区为空，其他修改保留。"
+  },
+  "childVersions": {},
+  "summary": "代码和记录已分两次提交，未推送，未运行测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "仅本地提交已审查的改动，目标明确，影响限于 Git 历史，无新增功能或外部发布，易回退。已验证提交树、隔离类型检查及导航渲染。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "dd4680afbf8252119dcd9fadedc33645cdb969a834b85bffde3ca54ba4816501",
+    "snapshot": "snapshot:commit-adaptive-overview:dd4680afbf8252119dcd9fadedc33645cdb969a834b85bffde3ca54ba4816501"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 git log 核对两个提交，git diff --cached --quiet 退出码 0。",
+    "at": "2026-12-19T06:43:27.514Z"
+  },
+  "completedAt": "2026-12-19T06:43:27.638Z"
+}

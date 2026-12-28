@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "guard-status-lines",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Guard 聊天状态行与连接提示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "状态变化以图标、语义颜色和弱化时间显示，与徽标统一。区分首次启动、重连、恢复与错误，保留普通消息和请求结果未知警告。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-status-lines.md",
+    "sha256": "7864240dc6c71de7c45d6294d5d941edadb98bafbb26d7a84b77779ddc075d5e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 21:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 将查看端连接事件与普通系统输出分开，保留未确认回执和投递逻辑。\n2. 共用状态徽标与聊天行，核对预览、正式浮窗和隔离连接场景。",
+    "result": "- T1: 隔离查看端与会话显示启动、断线、恢复、持续失败和终止状态行，未确认回执仍显示。正式和预览共用颜色与时间样式。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 严格类型检查、客户端语法与差异检查通过。隔离连接与深浅主题离屏验证通过。未运行项目测试或真实多进程监督。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

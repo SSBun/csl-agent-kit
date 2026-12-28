@@ -1,0 +1,222 @@
+{
+  "schema": "task/v2",
+  "id": "implement-plan-tab",
+  "title": "实施交互式计划页改版",
+  "version": 26,
+  "updatedAt": "2026-12-17T09:20:37.755Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T09:04:59.041Z",
+  "scope": "Pi 任务详情 Plan 渲染、交互和复制",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "plan",
+      "description": "统一进度、依赖图和执行详情，支持折叠、定位、刷新及完整复制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "view",
+      "description": "统一步骤模型、进度和布局"
+    },
+    {
+      "id": "keys",
+      "description": "集成导航、刷新与复制"
+    },
+    {
+      "id": "check",
+      "description": "检查交互、宽度和边界情况"
+    }
+  ],
+  "startedAt": "2026-12-17T09:05:07.304Z",
+  "states": {
+    "view": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:05:31.398Z",
+      "result": "拓扑顺序统一节点，新增进度与节点内详情布局",
+      "finishedAt": "2026-12-17T09:08:48.263Z"
+    },
+    "keys": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:08:48.481Z",
+      "result": "Plan 页已接入键盘鼠标、按节点定位、全量复制和子任务跳转",
+      "finishedAt": "2026-12-17T09:10:02.656Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T09:10:02.867Z",
+      "result": "TS 5.9 与 diff 检查通过。模拟终端宽度、并行定位、阻塞摘要、全量复制、刷新和子任务往返均已观察。",
+      "finishedAt": "2026-12-17T09:12:07.282Z"
+    }
+  },
+  "results": {
+    "plan": "TR-1/2 修复后，45 列、7/10/25 行均可滚动读到长 hold 结尾，f 后仍有 ! Notice，按 ! 返回提示。整体状态和提示进入复制。此前 45/80/120 列 DAG、定位、折叠、刷新、子任务往返及历史复制检查通过。TS 5.9 通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "pi/lib/task-copy.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "pi/lib/task-dag.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": "pi/lib/task-execution.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "path": "pi/lib/task-plan-view.ts",
+      "targetIds": [
+        "plan"
+      ],
+      "change": "created"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T09:14:10.561Z",
+      "kind": "review",
+      "text": "TR-1 已核实。warning 传至 recordSections 但未进入 executionData 和 Plan 页头，补充任务整体状态与提示并复查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:16:35.382Z",
+      "kind": "review",
+      "text": "TR-1 常规页头已修复。TR-2 已核实，原 header 高度限制与 truncateToWidth 使长提示不完整。改为可滚动的提示和直接跳转。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T09:20:35.922Z",
+      "kind": "review",
+      "text": "复核 TR-1 和 TR-2，任务状态进入页头，长提示经正文换行、! 定位，模拟 45 列的 7/10/25 行验证与审查结论一致。无阻塞问题。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "a538d52d-6e0b-4589-a2f8-71a7c9731dc7",
+      "snapshot": "snapshot:implement-plan-tab:98099e93c38496f67f3faa0fd3ae8c693f8b944aba8374cd657a3ee27d6dc233",
+      "outcome": "findings",
+      "archiveHash": "322172273fa281f84804dfaf6c55995bed585aa39e30cda40529486f37b3630e"
+    },
+    {
+      "runId": "01fd8d86-09db-4c9d-850e-f61f9f49d678",
+      "snapshot": "snapshot:implement-plan-tab:20b2fab67e335896c8eeb08e784e7edb85892d4752795a420ae63dbeaa70eacf",
+      "outcome": "findings",
+      "archiveHash": "8c17668493b2778fc6a0ca732cfe818bae5f713ebef8c03a3348556564a9c71a"
+    },
+    {
+      "runId": "395f351c-ee74-4492-8ca7-3abe1cc32c23",
+      "snapshot": "snapshot:implement-plan-tab:36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d",
+      "outcome": "no blocking findings",
+      "archiveHash": "e5977ffb56f0b7f50c67a2366e9c94582789096edd9d25a8fc8fef7741d241a2"
+    }
+  ],
+  "summary": "Plan 统一展示任务状态、可滚动阻塞提示、进度与节点执行详情。模拟终端检查通过，未运行测试套件。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核节点交互、复制及 TR-1、TR-2。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "c412e2439cf92c80a346e4db43dfeb71ca9ff7e685c8cfee432b74fa2a48311f",
+        "git": "3bddd6e2ff1b9ad37ad3961be51fe7b68f55261b97bf2a92574157d7730ccfac"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "bfd0d687e380f46f91ba7f865eafe0ef5a24ec24f5042fc0ac79ec95bfb4366b",
+        "git": "fff690869c79fc6203032412554a64f6ae907e5f79538672b9eb2532a588e58d"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "81d35e1f9334112ade5ec7b4e926984a004ac04984e1e0145f1c9bc5025fb25e",
+        "git": "708a5ddcc78218a6c9784fcad6ec802077e104b90e61200914864931fb9dc30f"
+      },
+      {
+        "file": "pi/lib/task-dag.ts",
+        "sha256": "aec036c9b90dbbf83db9aa46d8a28d5397b2c89a4d754450ba520d221e1fcc2c",
+        "git": "76ce497d397cca27f878919c4ccac9895eb1e0e4c71a9bcbf0787c5e69e1c29e"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "46dc3a236e415d13e7e8760c32c8a94dea5bd73ad2eb560ff8f1501db0006649",
+        "git": "84ecb69df355608054af1c77e76bd1e91cc12d7213968d3e89ff4cfd24df0600"
+      },
+      {
+        "file": "pi/lib/task-execution.ts",
+        "sha256": "e9b7894d17eaf8ffa1850467fe503ecfab877599ef230c7998fd50278b2c8c2c",
+        "git": "5724c64d021f46571f6f371bbe70724528ab09f245ffd8aa5ef7e43cac2057c8"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts",
+        "sha256": "24af6e0737bc649fa7496ef8c25b10d9b1c8df4a0d6f27fd86ad7a5ded80119e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d",
+    "snapshot": "snapshot:implement-plan-tab:36cc410cb0e1e56c2383b058d36314d8c59c54ce389919c486285e09401ad71d",
+    "extra": []
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终类型检查与 diff --check 通过，复核 7 文件合并页，模拟终端验证交互、复制、宽度与长提示。未运行项目测试。",
+    "at": "2026-12-17T09:20:37.481Z"
+  },
+  "completedAt": "2026-12-17T09:20:37.755Z"
+}

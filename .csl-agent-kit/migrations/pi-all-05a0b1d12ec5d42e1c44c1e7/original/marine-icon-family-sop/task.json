@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "marine-icon-family-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "建立海洋应用图标家族全局 SOP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "创建可跨项目复用的用户级海洋应用图标 SOP，保留用户提供的家族设计规范、物种形态约束、生成与修改流程及验收要求，并关联持久参考素材。"
+    }
+  ],
+  "scope": "创建用户级 SOP 与持久参考资料，不生成图片、不覆盖下载原图、不改应用资源。保留既有平台 SOP，明确两者分工。用户已确认完整 Task Target。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/marine-icon-family-sop.md",
+    "sha256": "9c2d647b3ad7518387ff17bddd72f8cfbbf64ba27242f8384df4c61e1d6de342",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-08 14:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 核对现有 SOP、输入图片及适用边界。\n2. 保存原字节参考图、清单与全局 SOP。\n3. 检查结构、链接、来源一致性及同步结果，记录完成证据。",
+    "result": "",
+    "verification": "",
+    "block": "Reason: 既有 restore-cli dry-run 拒绝 csl-agent-kit:configuration，无法完成必需的用户级 SOP 存储同步。未同步文件为 ~/.csl-agent-kit/sops/marine-app-icon-family.md 和 references/marine-app-icon-family/ 下全部文件。\nUnblock when: 现有备份工具能够接受 csl-agent-kit:configuration；重新 dry-run 核对目标后执行 backup 和 status，并确认本次 SOP 与参考文件已包括且无残余差异。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

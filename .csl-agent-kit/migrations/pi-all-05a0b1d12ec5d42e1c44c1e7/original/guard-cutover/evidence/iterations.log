@@ -1,0 +1,333 @@
+
+--- after-compact.log ---
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 compact OK [ 'completed' ] 8 model calls
+
+--- after-crash.log ---
+guard_manage ok
+Pi 1.10.0 crash OK [ 'unknown' ] 0 model calls
+
+--- after-live.log ---
+guard_manage ok
+read ok
+Pi 1.10.0 live OK [ 'completed' ] 4 model calls
+
+--- after-multi.log ---
+guard_manage ok
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 multi OK [ 'completed', 'completed' ] 7 model calls
+
+--- after-panel.log ---
+guard_manage ok
+Pi 1.10.0 panel OK [ 'stopped' ] 2 model calls
+
+--- after-stop.log ---
+guard_manage ok
+Pi 1.10.0 stop OK [ 'stopped' ] 3 model calls
+
+--- after-tamper.log ---
+guard_manage ok
+guard_manage rejected
+Pi 1.10.0 tamper OK [ 'unknown' ] 4 model calls
+
+--- after-tree.log ---
+guard_manage ok
+Pi 1.10.0 tree OK [ 'paused' ] 2 model calls
+
+--- compact.log ---
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 compact OK [ 'completed' ] 8 model calls
+
+--- crash.log ---
+guard_manage ok
+Pi 1.10.0 crash OK [ 'unknown' ] 0 model calls
+
+--- final-compact.log ---
+(node:95654) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 compact OK [ 'completed' ] 8 model calls
+
+--- final-crash.log ---
+(node:95960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+(node:95650) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Pi 1.10.0 crash OK [ 'unknown' ] 0 model calls
+
+--- final-multi.log ---
+(node:95660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 multi OK [ 'completed', 'completed' ] 7 model calls
+
+--- final-panel.log ---
+(node:95648) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 panel OK [ 'stopped' ] 2 model calls
+
+--- final-repeat.log ---
+guard_manage ok
+read ok
+read ok
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'exhausted'
+- 'completed'
+
+    at file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:88:39 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'exhausted',
+  expected: 'completed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+
+--- final-stop.log ---
+(node:95652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 stop OK [ 'stopped' ] 3 model calls
+
+--- final-tamper.log ---
+(node:95656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage rejected
+Pi 1.10.0 tamper OK [ 'unknown' ] 4 model calls
+
+--- final-task.log ---
+(node:95646) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance ok
+advance ok
+advance ok
+Pi 1.10.0 task OK [ 'limit_reached' ] 8 model calls
+
+--- final-ten.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard 66504eed167dedc54486 · paused info
+Guard 66504eed167dedc54486 · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+read call_7 ok
+read call_9 ok
+read call_11 ok
+read call_13 ok
+read call_15 ok
+read call_17 ok
+read call_19 ok
+read call_21 ok
+completed  [
+  [ '66504eed167dedc54486:10', 'verified', 1 ],
+  [ '66504eed167dedc54486:9', 'verified', 1 ],
+  [ '66504eed167dedc54486:8', 'verified', 1 ],
+  [ '66504eed167dedc54486:7', 'verified', 1 ],
+  [ '66504eed167dedc54486:6', 'verified', 1 ],
+  [ '66504eed167dedc54486:5', 'verified', 1 ],
+  [ '66504eed167dedc54486:4', 'verified', 1 ],
+  [ '66504eed167dedc54486:3', 'verified', 1 ],
+  [ '66504eed167dedc54486:2', 'verified', 1 ],
+  [ '66504eed167dedc54486:1', 'verified', 1 ]
+]
+One main session, verified rounds: 10 inference calls including setup: 22
+
+--- final-tree.log ---
+(node:95658) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 tree OK [ 'paused' ] 2 model calls
+
+--- full.log ---
+guard_manage ok
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+guard_manage rejected
+file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20
+  throw new Error('Timeout: ' + JSON.stringify(rows()));
+        ^
+
+Error: Timeout: [{"guardId":"07fd023c61e69cdc2250","status":"running","reason":"","plan":{"name":"file 0","goal":"Read sample0.txt","instruction":"Use the read tool exactly once with path sample0.txt. Then answer Done.","schedule":{"intervalSeconds":10},"startNow":true,"tool":"read","match":{"path":"sample0.txt"},"minimum":1,"noProgressLimit":3,"rounds":1},"finished":0,"verified":0,"failed":0,"retries":0,"nextAt":1798103694917,"history":[],"progress":0,"revision":1,"pending":{"operation":"07fd023c61e69cdc2250:1","attempt":"f8952b347535d3a6a3f0","startedAt":1798103694978,"observedAt":0,"outcome":"running","seen":true,"receipts":[{"id":"call_5z58csiw","tool":"guard_manage","matched":false,"ok":false},{"id":"call_alw0s0vc","tool":"guard_manage","matched":false,"ok":false},{"id":"call_xvw7cve7","tool":"guard_manage","matched":false,"ok":false},{"id":"call_du736ff4","tool":"guard_manage","matched":false,"ok":false},{"id":"call_njqc79h6","tool":"guard_manage","matched":false,"ok":false},{"id":"call_s21izhhl","tool":"guard_manage","matched":false,"ok":false},{"id":"call_r8j18aaa","tool":"guard_manage","matched":false,"ok":false},{"id":"call_ifyv8qeh","tool":"guard_manage","matched":false,"ok":false},{"id":"call_3iw7qeba","tool":"guard_manage","matched":false,"ok":false},{"id":"call_5m64zwa8","tool":"guard_manage","matched":false,"ok":false},{"id":"call_jxgd2wso","tool":"guard_manage","matched":false,"ok":false},{"id":"call_qwg8xr5c","tool":"guard_manage","matched":false,"ok":false},{"id":"call_hjg5rrl4","tool":"guard_manage","matched":false,"ok":false},{"id":"call_bu3fiwnz","tool":"guard_manage","matched":false,"ok":false},{"id":"call_3ab80lat","tool":"guard_manage","matched":false,"ok":false},{"id":"call_khlcqsg0","tool":"guard_manage","matched":false,"ok":false},{"id":"call_cba0b0h2","tool":"guard_manage","matched":false,"ok":false},{"id":"call_r3dcunxp","tool":"guard_manage","matched":false,"ok":false},{"id":"call_mpj08bdw","tool":"guard_manage","matched":false,"ok":false},{"id":"call_c67xp7bs","tool":"guard_manage","matched":false,"ok":false},{"id":"call_ncnoanlc","tool":"guard_manage","matched":false,"ok":false},{"id":"call_07yhay84","tool":"guard_manage","matched":false,"ok":false},{"id":"call_cnyicbg4","tool":"guard_manage","matched":false,"ok":false},{"id":"call_anp7piuz","tool":"guard_manage","matched":false,"ok":false},{"id":"call_gi7pdwbk","tool":"guard_manage","matched":false,"ok":false},{"id":"call_m8pzo977","tool":"guard_manage","matched":false,"ok":false}]}}]
+    at wait (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20:9)
+    at async file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:84:7
+
+Node.js v22.22.3
+
+--- live.log ---
+guard_manage ok
+read ok
+guard_record_progress rejected
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+guard_manage ok
+file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20
+  throw new Error('Timeout: ' + JSON.stringify(rows()));
+        ^
+
+Error: Timeout: [{"guardId":"6eacac54a118b8481984","status":"running","reason":"","plan":{"name":"file 0","goal":"Read sample0.txt","instruction":"Use the read tool exactly once with path sample0.txt. Then answer Done.","schedule":{"intervalSeconds":10},"startNow":true,"tool":"read","match":{"path":"sample0.txt"},"minimum":1,"noProgressLimit":3,"rounds":1},"finished":0,"verified":0,"failed":1,"retries":1,"nextAt":1798103559013,"history":[{"operation":"6eacac54a118b8481984:1","attempt":"35a1ab9b76af9f525aef","startedAt":1798103542898,"observedAt":1798103549013,"outcome":"retry","seen":true,"receipts":[{"id":"call_5g8mfv7k","tool":"read","matched":false,"ok":true}],"summary":"No verified progress"}],"progress":0,"revision":1,"pending":{"operation":"6eacac54a118b8481984:1","attempt":"7d88d4e47a37222e4f10","startedAt":1798103559015,"observedAt":0,"outcome":"running","seen":true,"receipts":[{"id":"call_s47ou8g0","tool":"guard_manage","matched":false,"ok":true},{"id":"call_aiw0npv4","tool":"guard_manage","matched":false,"ok":true},{"id":"call_ljjn3l60","tool":"guard_manage","matched":false,"ok":true},{"id":"call_ey5rq4kl","tool":"guard_manage","matched":false,"ok":true},{"id":"call_nu95lhhb","tool":"guard_manage","matched":false,"ok":true},{"id":"call_8zt4y8gu","tool":"guard_manage","matched":false,"ok":true},{"id":"call_gviy9cg1","tool":"guard_manage","matched":false,"ok":true},{"id":"call_2kt97irv","tool":"guard_manage","matched":false,"ok":true},{"id":"call_lkh4dsi3","tool":"guard_manage","matched":false,"ok":true},{"id":"call_enaiiyzd","tool":"guard_manage","matched":false,"ok":true},{"id":"call_g4w3etpi","tool":"guard_manage","matched":false,"ok":true},{"id":"call_dlly4k5w","tool":"guard_manage","matched":false,"ok":true},{"id":"call_tp5t5zi3","tool":"guard_manage","matched":false,"ok":true}]}}]
+    at wait (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20:9)
+    at async file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:83:7
+
+Node.js v22.22.3
+
+--- local.log ---
+guard_manage ok
+read ok
+Pi 1.10.0 live OK [ 'completed' ] 4 model calls
+
+--- multi.log ---
+guard_manage ok
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 multi OK [ 'completed', 'completed' ] 7 model calls
+
+--- panel.log ---
+guard_manage ok
+Pi 1.10.0 panel OK [ 'stopped' ] 2 model calls
+
+--- recheck.log ---
+guard_manage ok
+read ok
+Pi 1.10.0 live OK [ 'completed' ] 4 model calls
+
+--- repeat.log ---
+guard_manage ok
+read ok
+guard_record_progress rejected
+read ok
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+guard_record_progress rejected
+file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20
+  throw new Error('Timeout: ' + JSON.stringify(rows()));
+        ^
+
+Error: Timeout: [{"guardId":"03e12713f202eacf0d1f","status":"running","reason":"","plan":{"name":"file 0","goal":"Read sample0.txt","instruction":"Use the read tool exactly once with path sample0.txt. Then answer Done.","schedule":{"intervalSeconds":10},"startNow":true,"tool":"read","match":{"path":"sample0.txt"},"minimum":1,"noProgressLimit":3,"rounds":3},"finished":1,"verified":1,"failed":1,"retries":1,"nextAt":1798104046869,"history":[{"operation":"03e12713f202eacf0d1f:2","attempt":"df1ca8760a80e054e949","startedAt":1798104012555,"observedAt":1798104036869,"outcome":"retry","seen":true,"receipts":[],"summary":"No verified progress"},{"operation":"03e12713f202eacf0d1f:1","attempt":"39e1de1345b9ca3f5ee3","startedAt":1798103997911,"observedAt":1798104002554,"outcome":"verified","seen":true,"receipts":[{"id":"call_w31oxmmz","tool":"read","matched":true,"ok":true}],"summary":"1 successful read call(s)"}],"progress":0,"revision":1,"pending":{"operation":"03e12713f202eacf0d1f:2","attempt":"061220412a3eb7f174b8","startedAt":1798104046870,"observedAt":0,"outcome":"running","seen":true,"receipts":[{"id":"call_ve8rmy0s","tool":"read","matched":true,"ok":true}]}}]
+    at wait (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:20:9)
+    at async file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-runtime/cutover.mjs:87:7
+
+Node.js v22.22.3
+
+--- stop.log ---
+guard_manage ok
+Pi 1.10.0 stop OK [ 'stopped' ] 3 model calls
+
+--- tamper.log ---
+guard_manage ok
+guard_manage rejected
+Pi 1.10.0 tamper OK [ 'unknown' ] 4 model calls
+
+--- ten.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard 3e425e4fa1e89768594b · paused info
+Guard 3e425e4fa1e89768594b · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+read call_7 ok
+read call_9 ok
+read call_11 ok
+read call_13 ok
+read call_15 ok
+read call_17 ok
+read call_19 ok
+read call_21 ok
+completed  [
+  [ '3e425e4fa1e89768594b:10', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:9', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:8', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:7', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:6', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:5', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:4', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:3', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:2', 'verified', 1 ],
+  [ '3e425e4fa1e89768594b:1', 'verified', 1 ]
+]
+One main session, verified rounds: 10 inference calls including setup: 22
+
+--- tree.log ---
+guard_manage ok
+Pi 1.10.0 tree OK [ 'paused' ] 2 model calls

@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "guard-overlay-signal-rail",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "真实 Guard 浮层采用 Signal rail 设计",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "真实 Guard 浮层采用已确认的 Signal rail 设计，固定显示真实状态与模型、thinking、计划、角色及完成条件，使用英文界面并保留现有聊天、补全、模型选择、控制、滚动和关闭行为。"
+    }
+  ],
+  "scope": "将已确认的 Signal rail 视觉应用到真实 `/guard` 浮层。数据使用当前客户端与快照；保留原有权限、代次、投递处置、模型选择和重启回执逻辑。用户内容及上游业务错误保持原文，不生成模拟配置。工作区已有 Guard 恢复相关改动及 Required 审查义务，本任务不替代或清除该义务。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/guard-overlay-signal-rail.md",
+    "sha256": "41b5d58f83d1a14baacbb325aea8d8ea8b018d5ff4544f6544369711bd81190c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 14:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 复用查看客户端的实际快照和事件更新固定顶部配置。\n2. 应用中性背景、状态色边栏、单行状态底色及原有命令路径的操作栏。\n3. 在隔离 SDK、Guard 进程和本机模拟模型中核对数据、输入、布局和控制。\n4. 固定当前源码与证据，等待具备 fresh/read-only 能力的独立审查；有发现则修复和复查，再执行最终验证。",
+    "result": "- T1: Pi 1.9.0实际InteractiveMode、隔离Guard进程和Unix IPC验证真实模型/thinking/计划/角色/完成条件；配置事件及计划响应刷新顶部，聊天与停止、补全、草稿和上下文保护通过。见evidence/observations.json。模型弹窗保留原调用并通过类型检查，尚未实际打开；真实MCP和浅色主题未运行核对。\n- Review gate: Required — 真实UI与客户端变更需要独立审查；当前会话缺少fresh/read-only调度能力，保留Required。",
+    "verification": "",
+    "block": "- Reason: 当前会话无fresh/read-only独立Reviewer调度能力；跨真实客户端及控制入口的R2审查尚未执行，不能记录Passed或最终完成。\n- Unblock when: 可在新上下文中调度具备实际只读权限、当前源码和证据访问的独立Reviewer；对固定快照完成task-review，有发现则修复并复查，通过后执行最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "session-subagent-rows",
   "title": "会话任务下方显示全部活跃子代理",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "接入实时事件与不限行数布局"
+      "description": "接入实时事件与不限行数布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对状态切换、导航和高度"
+      "description": "核对状态切换、导航和高度",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T14:07:19.617Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "任务下方显示全部未结束子代理，按事件刷新，支持点击详情。未运行单元测试及真实终端。",
   "review": {
-    "grade": "R1",
     "reason": "明确的单面板展示改动，限于既有会话事件和详情入口，不写数据、不改调度，易回退。直接追踪事件发布、会话筛选与布局，模拟验证状态、无上限、点击及清空。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",
@@ -67,5 +72,13 @@
     "evidence": "复核所有未结束记录逐行输出，无行数限制，窄屏和两栏模拟与类型检查通过。",
     "at": "2026-12-16T14:08:33.522Z"
   },
-  "completedAt": "2026-12-16T14:08:33.620Z"
+  "completedAt": "2026-12-16T14:08:33.620Z",
+  "notes": [
+    {
+      "at": "2026-12-16T14:08:33.522Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

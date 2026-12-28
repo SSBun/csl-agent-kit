@@ -1,0 +1,82 @@
+{
+  "taskId": "flash-multipass",
+  "snapshot": "snapshot:flash-multipass:6e473b724d144a6e9171a3ffc8362edb5a7255fcf74d43f0d1c835aee6bf9f4a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6e473b724d144a6e9171a3ffc8362edb5a7255fcf74d43f0d1c835aee6bf9f4a",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-labels.txt",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/claims.csv",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels.txt",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/reconcile.mjs",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/rubric.md",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/score.py",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/scores.csv",
+    ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/verify.mjs"
+  ],
+  "runId": "47f1419b-4633-4fdd-b280-b6e1bcaf36e4",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/report.md",
+      "sha256": "e4cccb7a444f73f70c163632be66dfd6890cffa96afef68db8813f9848658d70"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/bench.mjs",
+      "sha256": "aa7eba28acbec1ba65b3c72fe40b3f3fcc2e5076c73087cfee62fba24e2b1e99"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "fed440a1b0ba49e5d13d23076ed628e109c19633a2f89a87abc73c6903a3eb5f"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/discovery.log",
+      "sha256": "fc7e8ef9711e58fac5694d6e0eedf693dfa6e78e89e2d7a57577eb38fdcc4470"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels00-1H.json",
+      "sha256": "ec6d11f78bfd011dcb22b27bb8809efb0d7d6dc2250e6972f5abfbd4c624be4e"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/messages01-1G.json",
+      "sha256": "39f99fe8cfd6a5011cfc06a6c3daa6f53d63801252019fe1dd38add7d0c5388c"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/preview.log",
+      "sha256": "94049e64755548ebe3bb6ccc2b04d3c622dbffc903a7d82c7ed85e58b2804de5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/reviewer-multipass/evidence/preview.log",
+      "sha256": "73e5001a7e6dd8c9d8ad1fc5d954ccd022db000592d137637557b5226ddfea63"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/labels10-2G.json",
+      "sha256": "9b89c668bb5217e0cd823f5eeb285136adcec05f90175d9e085c3048724bdfa8"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/publish11-1H.json",
+      "sha256": "f2f8f2294489ef69068722577022954325aa2f005c42331696fdb086205a4b59"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-publish11-1H.json",
+      "sha256": "6ece4b75b73821ecf7b01f97b5e8bde59e2c19c05d5882c5940d83328e3a533c"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/verify-labels10-2G.json",
+      "sha256": "b99f5dcd8be75d3317363a6ac2ac005462fb507a099790e7ecc5525268dfb398"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Performed one independent, read-only static review of the supplied flash-multipass snapshot; snapshot identity verification remains with the host. Read every review.files artifact from the beginning through all continuations, including all 305 score rows. Traced fixture generation, public entry points, active configurations, discovery validation, failure recording, V/R eligibility, union pairing, root-cause deduplication and exact-score calculation. The code preserves discovery failures through subsequent strategies, retains valid union hits while disqualifying incomplete unions, and pairs GH by configuration and repetition and GG across G repetitions. Compared both benchmark collectors and both complete preview logs by run ID; inspected input, prompt and tool-list pairing. Checked the discovery log against the reported failure categories and sampled raw timeout, schema-rejection, duplicate-root-cause, bundled-claim, V and R records. No consequential defect was demonstrated. No scripts, tests or model calls were executed.",
+  "authorEvidence": "Examined the Flash report, rubric, annotations, claims and scores; the Luna report and collector; both preview logs; and the Flash discovery log. Sampled messages01-1G.json, labels00-1H.json, labels10-2G.json, verify-labels10-2G.json, publish11-1H.json and audit-publish11-1H.json. These samples support the reported timeout accounting, strict rejection of extra evidence fields, deduplication of two numeric-key claims into one root cause, and preservation of both independently observable publication failures. The reported behavior-witness executions, aggregate token/cost totals and in-memory diagnosis of all three rejected reports remain author observations rather than independently executed checks.",
+  "limits": "Coverage was limited to the supplied requirements, listed snapshot files, authorized supporting files and selected raw records. Raw reports were sampled rather than exhaustively regraded. I did not independently recompute cryptographic hashes, execute behavior witnesses, rerun scoring, validate provider behavior or reproduce billing totals. Snapshot integrity and drift checks are assigned to the host. The report appropriately limits its conclusions to four synthetic projects, distinguishes valid-report correctness from delivery failure, and does not claim that complementary G/H failures establish a validated retry strategy. No prior findings were supplied."
+}

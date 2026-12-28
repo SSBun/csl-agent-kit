@@ -1,0 +1,3 @@
+{"id":"execution-interrupt-recovery","version":1,"seq":1,"type":"task.created","at":"2026-12-28T08:30:44.279Z","change":{"status":"pending","planRevision":1}}
+{"id":"execution-interrupt-recovery","version":2,"seq":2,"type":"task.start","at":"2026-12-28T08:30:54.051Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"execution-interrupt-recovery","version":3,"seq":3,"type":"task.node","at":"2026-12-28T08:30:54.157Z","change":{"status":"in_progress","planRevision":1,"nodeId":"runtime","nodeStatus":"in_progress"}}

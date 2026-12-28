@@ -1,0 +1,78 @@
+{
+  "taskId": "compact-guard-status",
+  "snapshot": "snapshot:compact-guard-status:6c316a43f2e633a38cb9bc8241112fb00476de22232e823f73b18262caeadafc",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6c316a43f2e633a38cb9bc8241112fb00476de22232e823f73b18262caeadafc",
+  "files": [
+    "pi/extensions/csl-guard.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-label.ts",
+    "pi/lib/guard-status.ts",
+    "skills/meta/agent-guard/references/tool-contract.md"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "活动行名称最多占24列，空间允许时追加短 ID。",
+        "location": "pi/lib/guard-label.ts:42-51",
+        "trigger": "显示单个活动 Guard，或显示名称及截断名称均不重复的多个 Guard，且终端宽度足够容纳状态、进度、时间、名称和短 ID。",
+        "impact": "中等严重度：即使行末有充足空间，活动行也不会显示短 ID。guardLines 仅在当前最多三行之间检测到名称冲突时构造 ID 后缀，未实现用户要求的宽屏身份标识。",
+        "fix": "在优先预留状态、进度和时间后，根据剩余列数决定是否追加短 ID；名称继续遵守24列上限。将碰撞消歧作为额外约束，而不是显示短 ID 的唯一条件。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "提供紧凑英文盾牌状态，并覆盖运行、等待、重试和不可用状态。",
+        "location": "pi/lib/guard-label.ts:5-24; pi/extensions/csl-guard.ts:33-55",
+        "observed": "静态检查：footerLabel 输出盾牌与英文状态；waiting 且 retries 非零显示 Retrying；无运行时显示 Unavailable。运行状态每500毫秒更新颜色，paint 先清理旧计时器。未执行运行测试。"
+      },
+      {
+        "requirement": "活动行按宽度优先保留状态、进度、时间，名称最多24列，极窄屏可省略名称。",
+        "location": "pi/lib/guard-label.ts:25-52",
+        "observed": "静态检查：先生成进度、状态和下次时间，再切换紧凑时间格式并计算名称预算；预算限制为0至24列，因此名称会先缩短或省略。最终整行仍按终端宽度截断，物理宽度不足时不能保证完整时间。短 ID 仅在名称碰撞时出现，构成 TR-1 的反证。"
+      },
+      {
+        "requirement": "短名保留用户标题，创建时允许默认名称，已有计划重新加载时保持兼容。",
+        "location": "pi/extensions/csl-guard.ts:105-118; pi/lib/embedded-guard.ts:49-67,105-110; skills/meta/agent-guard/references/tool-contract.md:7",
+        "observed": "静态检查：工具说明与契约要求保留用户标题，否则选择两三个英文词；create 对缺失或空白名称补任务编号或 Scheduled Task，显示层再截断。加载已有计划会重新调用 plan，仍要求非空且不超过80字符的名称；本次未提供旧版本数据样本，不能证明缺少 name 的历史记录属于受支持格式。"
+      },
+      {
+        "requirement": "点击区域对应实际可见标签，并防止过期标签、修饰键及非左键触发。",
+        "location": "pi/lib/guard-status.ts:46-103; pi/extensions/csl-guard.ts:64-86,149-152; .csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:41-148",
+        "observed": "静态检查：render 从最终渲染行定位完整标签，以可见列宽计算命中区域；事件处理再次核对当前标签及动作是否仍注册。仅 fullscreen、无修饰键的左键 click 调用 open，press 和 release 用于处理手势。附件中的 Pi 1.10.0 摘录显示宿主会向组件分派局部坐标并合成 click，与此入口一致。作者报告模拟 Guard 和 Mem 点击成功，本次未独立执行。"
+      },
+      {
+        "requirement": "紧凑页脚保留宿主兼容边界，并在解绑、重复绑定及关闭时清理。",
+        "location": "pi/lib/guard-status.ts:18-44,87-103; pi/extensions/csl-guard.ts:225-232; .csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:1-38",
+        "observed": "静态检查：替换前要求单个页脚子组件、三行输出、包含 Guard 状态且来源文本与已渲染行一致；不满足时直接返回。共享 Symbol 和动作集合支持多次绑定，最后一个动作解绑才恢复原处理器，恢复前检查处理器身份。关闭路径移除 widget 和状态并清理计时器。作者报告110、48、36列下五段可见及解绑恢复，本次仅检查源码与附件摘录。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已完整读取 version.log 与 host.log。version.log 声明 Pi 1.10.0 宿主绝对路径、版本、摘要，并提供页脚组装和鼠标分派源码摘录；host.log 声明原生 FooterComponent 与 Container 在110、48、36列的观察结果、解绑恢复及模拟点击成功，同时明确未人工点击实际终端。这些属于作者提供的证据，不计为本次独立运行结果。",
+    "limits": "本次为只读静态审查，已从头完整读取指定五个快照文件及两份附件，未递归搜索、未读取动态任务存储、未运行测试或修改状态。范围为用户提供的 snapshot:compact-guard-status:6c316a43f2e633a38cb9bc8241112fb00476de22232e823f73b18262caeadafc；快照身份及文件摘要由宿主校验，本次未独立计算。宿主实现仅依据附件摘录核对，未直接读取安装目录源码；未检查指定范围之外的 Mem 调用方、面板实现或旧版持久化样本，因此不对这些边界作完整验证结论。"
+  },
+  "runId": "281c94b7-d2b6-48e0-85a5-d49fd2a411c7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log",
+      "sha256": "d2a3e8ec491023b70bea563154d4194bd9e802ec585a089f4570b5ff20390446"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/compact-guard-status/evidence/host.log",
+      "sha256": "9532a99658d1a1e98795f978b51e58805040afc9f7ba51c1f25ac8d3092d8892"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 活动行名称最多占24列，空间允许时追加短 ID。 at pi/lib/guard-label.ts:42-51. 显示单个活动 Guard，或显示名称及截断名称均不重复的多个 Guard，且终端宽度足够容纳状态、进度、时间、名称和短 ID。 → 中等严重度：即使行末有充足空间，活动行也不会显示短 ID。guardLines 仅在当前最多三行之间检测到名称冲突时构造 ID 后缀，未实现用户要求的宽屏身份标识。. 在优先预留状态、进度和时间后，根据剩余列数决定是否追加短 ID；名称继续遵守24列上限。将碰撞消歧作为额外约束，而不是显示短 ID 的唯一条件。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "提供紧凑英文盾牌状态，并覆盖运行、等待、重试和不可用状态。 (pi/lib/guard-label.ts:5-24; pi/extensions/csl-guard.ts:33-55): 静态检查：footerLabel 输出盾牌与英文状态；waiting 且 retries 非零显示 Retrying；无运行时显示 Unavailable。运行状态每500毫秒更新颜色，paint 先清理旧计时器。未执行运行测试。\n活动行按宽度优先保留状态、进度、时间，名称最多24列，极窄屏可省略名称。 (pi/lib/guard-label.ts:25-52): 静态检查：先生成进度、状态和下次时间，再切换紧凑时间格式并计算名称预算；预算限制为0至24列，因此名称会先缩短或省略。最终整行仍按终端宽度截断，物理宽度不足时不能保证完整时间。短 ID 仅在名称碰撞时出现，构成 TR-1 的反证。\n短名保留用户标题，创建时允许默认名称，已有计划重新加载时保持兼容。 (pi/extensions/csl-guard.ts:105-118; pi/lib/embedded-guard.ts:49-67,105-110; skills/meta/agent-guard/references/tool-contract.md:7): 静态检查：工具说明与契约要求保留用户标题，否则选择两三个英文词；create 对缺失或空白名称补任务编号或 Scheduled Task，显示层再截断。加载已有计划会重新调用 plan，仍要求非空且不超过80字符的名称；本次未提供旧版本数据样本，不能证明缺少 name 的历史记录属于受支持格式。\n点击区域对应实际可见标签，并防止过期标签、修饰键及非左键触发。 (pi/lib/guard-status.ts:46-103; pi/extensions/csl-guard.ts:64-86,149-152; .csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:41-148): 静态检查：render 从最终渲染行定位完整标签，以可见列宽计算命中区域；事件处理再次核对当前标签及动作是否仍注册。仅 fullscreen、无修饰键的左键 click 调用 open，press 和 release 用于处理手势。附件中的 Pi 1.10.0 摘录显示宿主会向组件分派局部坐标并合成 click，与此入口一致。作者报告模拟 Guard 和 Mem 点击成功，本次未独立执行。\n紧凑页脚保留宿主兼容边界，并在解绑、重复绑定及关闭时清理。 (pi/lib/guard-status.ts:18-44,87-103; pi/extensions/csl-guard.ts:225-232; .csl-agent-kit/tasks/tasks/compact-guard-status/evidence/version.log:1-38): 静态检查：替换前要求单个页脚子组件、三行输出、包含 Guard 状态且来源文本与已渲染行一致；不满足时直接返回。共享 Symbol 和动作集合支持多次绑定，最后一个动作解绑才恢复原处理器，恢复前检查处理器身份。关闭路径移除 widget 和状态并清理计时器。作者报告110、48、36列下五段可见及解绑恢复，本次仅检查源码与附件摘录。",
+  "authorEvidence": "已完整读取 version.log 与 host.log。version.log 声明 Pi 1.10.0 宿主绝对路径、版本、摘要，并提供页脚组装和鼠标分派源码摘录；host.log 声明原生 FooterComponent 与 Container 在110、48、36列的观察结果、解绑恢复及模拟点击成功，同时明确未人工点击实际终端。这些属于作者提供的证据，不计为本次独立运行结果。",
+  "limits": "本次为只读静态审查，已从头完整读取指定五个快照文件及两份附件，未递归搜索、未读取动态任务存储、未运行测试或修改状态。范围为用户提供的 snapshot:compact-guard-status:6c316a43f2e633a38cb9bc8241112fb00476de22232e823f73b18262caeadafc；快照身份及文件摘要由宿主校验，本次未独立计算。宿主实现仅依据附件摘录核对，未直接读取安装目录源码；未检查指定范围之外的 Mem 调用方、面板实现或旧版持久化样本，因此不对这些边界作完整验证结论。"
+}

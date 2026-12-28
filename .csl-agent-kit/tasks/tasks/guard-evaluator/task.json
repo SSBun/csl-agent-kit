@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-evaluator",
   "title": "内置 Evaluator 独立评估 Goal 并执行端到端测试",
   "version": 52,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "role",
-      "description": "接入只读角色和结构化协议"
+      "description": "接入只读角色和结构化协议",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "guard",
-      "description": "接入评估、历史与修复"
+      "description": "接入评估、历史与修复",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "e2e",
-      "description": "端到端和失败路径验证"
+      "description": "端到端和失败路径验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-27T09:58:55.816Z",
@@ -85,6 +94,12 @@
       "kind": "review",
       "text": "核对 TR-1 已解决，受锁保护的检查、落盘与独立写入者验证一致。无阻断发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:18:19.889Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v51: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -316,7 +331,7 @@
   "summary": "内置 evaluator，TR-1 接纳与持久化在同一 Task 锁内，锁外通知。重启后需聊天重新绑定工具。",
   "review": {
     "reason": "进度并发与评估接纳复验。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/guard-evaluator/evidence/e2e.txt",

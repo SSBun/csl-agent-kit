@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "proposal-overview-label",
+  "title": "Proposal 首个标签改为 Overview",
+  "version": 8,
+  "updatedAt": "2026-12-17T04:17:36.296Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T04:17:13.935Z",
+  "scope": "只改合并页名称",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Design 改名 Overview"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T04:17:14.009Z",
+  "results": {
+    "t1": "pages() 输出 Overview Tasks Resources History，正文表达式未变。"
+  },
+  "deliverables": [
+    {
+      "id": "tabs",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": "pi/lib/current-plan.ts"
+    }
+  ],
+  "childVersions": {},
+  "summary": "Proposal 合并页改名 Overview。",
+  "review": {
+    "grade": "R1",
+    "reason": "明确单标签改名，修改限定一个字符串，无数据或权限影响，实际页面列表已核对。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "7ffcebf3891991d40f611344bacb65ca94c2aa68f64c96cd2bfbae72fab57718",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "43599ab1e18df132f501b4e421a70fb66884f1047bab4fde66d07a5983233445",
+    "snapshot": "snapshot:proposal-overview-label:43599ab1e18df132f501b4e421a70fb66884f1047bab4fde66d07a5983233445"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "页面输出核对首项 Overview，其他三项不变。",
+    "at": "2026-12-17T04:17:36.167Z"
+  },
+  "completedAt": "2026-12-17T04:17:36.296Z"
+}

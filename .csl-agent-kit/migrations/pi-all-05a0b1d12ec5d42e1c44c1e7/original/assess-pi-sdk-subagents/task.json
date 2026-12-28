@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "assess-pi-sdk-subagents",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核对 Pi SDK 自研子代理可行性",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "依据本机 SDK 与 CSL 入口确认进程内子代理设计可行性、限制和验证建议。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/assess-pi-sdk-subagents.md",
+    "sha256": "04c1248c17ee0a0e21e4b4c72eb650156979f04a6886a2c43aad6d0a83c9e35a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 19:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "追踪 Pi 扩展、模型、工具和执行生命周期，核对 CSL 模型设置与类型兼容性。",
+    "result": "- T1: Pi 1.10.0 Agent、agent-loop、ModelRegistry、SDK 和 CSL settings 源码；TS 5.9.3 内存 strict/noEmit/skipLibCheck 片段零诊断，仅接口验证。\n- Review gate: Skipped — 无交付文件或明确审查请求",
+    "verification": "- Passed: 核对完整会话和低层模型入口、事件、取消与权限边界，结论限定静态能力。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

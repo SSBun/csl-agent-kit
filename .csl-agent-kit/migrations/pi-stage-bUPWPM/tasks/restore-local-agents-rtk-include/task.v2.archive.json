@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "restore-local-agents-rtk-include",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Restore Local AGENTS RTK Include",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Restore `@/Users/caishilin/.codex/RTK.md` only in `/Users/caishilin/.codex/AGENTS.md`."
+    },
+    {
+      "id": "s2",
+      "description": "Keep `/Users/caishilin/Desktop/personal/skills/skills/inject-may-agents/references/AGENTS.template.md` without the local include."
+    },
+    {
+      "id": "s3",
+      "description": "Correct the lesson so it applies to portable templates, not the local AGENTS file."
+    },
+    {
+      "id": "s4",
+      "description": "Re-run AGENTS/template checks and local quality gate audit."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/restore-local-agents-rtk-include.md",
+    "sha256": "5729df07c3cd80c22e102ae63fb330120b96e31ddf274a441089871f32dada56",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Restore `@/Users/caishilin/.codex/RTK.md` only in `/Users/caishilin/.codex/AGENTS.md`.\n- [x] Keep `/Users/caishilin/Desktop/personal/skills/skills/inject-may-agents/references/AGENTS.template.md` without the local include.\n- [x] Correct the lesson so it applies to portable templates, not the local AGENTS file.\n- [x] Re-run AGENTS/template checks and local quality gate audit.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

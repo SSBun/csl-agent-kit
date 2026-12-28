@@ -1,0 +1,65 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "promote-guard-overlay-design",
+  "files": [
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "af8a78e73d35615d8163051a66646cd816e055440a6a80a9c77a69fb630280dc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6a53c39133dd60510f462349a06b1e16f6ad5825"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6a53c39133dd60510f462349a06b1e16f6ad5825",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard-preview.ts",
+      "sha256": "927ae3b757d586638247193b6e518b7939601c65677c2d9872ac294d6b42c188",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7571404062cd659b95499fd6f476ecd4f5a9e23",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "bff16e0733248d71ec2e60e4ee64b35b681c978a52170d1e418bff4bc01c5357",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01cbf1e3cfb5bc98abc17ef8111b25d4ad730a60",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/lib/guard-overlay.ts",
+      "sha256": "1296f1598628ef2abb0c7a2ed414a4f7f1255291f6c97ee82a65de739805bea7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

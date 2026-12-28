@@ -1,0 +1,234 @@
+{
+  "head": "8313cc9",
+  "workingTree": true,
+  "plan": {
+    "manifest": {
+      "digest": "8543db5d0adc4eb361ec97a6dc9a0e39749ec9f25908f5405187d792b63fc4e4",
+      "model": "magpie/codex/gpt-6.1-sol",
+      "version": "1.10.0",
+      "node": "v22.22.3",
+      "thinking": "low",
+      "limits": {
+        "limit": 200000,
+        "childLimit": 120000,
+        "cap": 4,
+        "timeout": 300000
+      },
+      "code": "09fa992a7c869ef04af40238ef5acb56b47373a62f07d372ee06938770079de7",
+      "provider": "1567d8c1176ce8d85fee9ffbf078ff2c7d4c1fb828582831d931976d107a7f41",
+      "sdk": "1.4.0"
+    },
+    "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+    "rounds": 1
+  },
+  "rows": [
+    {
+      "schema": "75f9b7bf23a379f2d441f14dd8efffd4e8cd6e4973309eb54d85c7f3953cd9ec",
+      "id": "5735342287bd2e781312ca90b8c895337437810565801fda81c7bb89df3d1756",
+      "mode": "serial",
+      "round": 1,
+      "source": "observed",
+      "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+      "elapsedMs": 72254,
+      "status": "incomplete",
+      "evidence": "3862ea7245bd02d0c2a4e54492354e86c0b86c638f961a2bf22499f164ca9d6b",
+      "answerHash": "a3637e56ee46109647411634df9161a1f61e997b96946d05c87afc4432bb2523",
+      "roles": [
+        "explorer",
+        "explorer"
+      ],
+      "interactions": 0,
+      "overlapMs": 0,
+      "parent": 68803,
+      "child": 49724,
+      "tokens": 118527
+    },
+    {
+      "schema": "75f9b7bf23a379f2d441f14dd8efffd4e8cd6e4973309eb54d85c7f3953cd9ec",
+      "id": "5735342287bd2e781312ca90b8c895337437810565801fda81c7bb89df3d1756",
+      "mode": "reviewed",
+      "round": 1,
+      "source": "observed",
+      "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+      "elapsedMs": 84762,
+      "status": "incomplete",
+      "evidence": "d9eb10ea4a28f93dde8145db5199dc01aa96c1e3364d666dbe0495d5f253d50f",
+      "answerHash": "0005e6e0877cfcf8c7fa68e650d1f0627e36cf713ea0021f011559072225e87c",
+      "roles": [
+        "reviewer"
+      ],
+      "interactions": 0,
+      "overlapMs": null,
+      "parent": 69797,
+      "child": 43307,
+      "tokens": 113104
+    },
+    {
+      "schema": "75f9b7bf23a379f2d441f14dd8efffd4e8cd6e4973309eb54d85c7f3953cd9ec",
+      "id": "5735342287bd2e781312ca90b8c895337437810565801fda81c7bb89df3d1756",
+      "mode": "solo",
+      "round": 1,
+      "source": "observed",
+      "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+      "elapsedMs": 25058,
+      "status": "incomplete",
+      "evidence": "72830eecf007dad8d45924e109277251613cf1f6dc3b0d561179e3b580fceea2",
+      "answerHash": "bc5b22d99595d6d22c53fd41cbf3e826f5fc9805e710f34e155f20feed7eff3f",
+      "roles": [],
+      "interactions": 0,
+      "overlapMs": null,
+      "parent": 17939,
+      "child": 0,
+      "tokens": 17939
+    },
+    {
+      "schema": "75f9b7bf23a379f2d441f14dd8efffd4e8cd6e4973309eb54d85c7f3953cd9ec",
+      "id": "5735342287bd2e781312ca90b8c895337437810565801fda81c7bb89df3d1756",
+      "mode": "autonomous",
+      "round": 1,
+      "source": "observed",
+      "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+      "elapsedMs": 47007,
+      "status": "incomplete",
+      "evidence": "6e9298b4df5e7b930655f0058a5cd81b0980ede2cafeb795b9c05b6fdf7163cb",
+      "answerHash": "e5f605555668220698c3a178c0ce101a9cdd6a9c94f76352e3f4875eda58ab01",
+      "roles": [
+        "explorer",
+        "explorer"
+      ],
+      "interactions": 0,
+      "overlapMs": 9927,
+      "parent": 58294,
+      "child": 24620,
+      "tokens": 82914
+    },
+    {
+      "schema": "75f9b7bf23a379f2d441f14dd8efffd4e8cd6e4973309eb54d85c7f3953cd9ec",
+      "id": "5735342287bd2e781312ca90b8c895337437810565801fda81c7bb89df3d1756",
+      "mode": "parallel",
+      "round": 1,
+      "source": "observed",
+      "environment": "6fc61f6666e43a88e582ff3ea212504d77dbb3efff3dbdf4bf8301cd1a70a558",
+      "elapsedMs": 53554,
+      "status": "incomplete",
+      "evidence": "37e7679796bd23fb664be242b4f84fc2231fc7e6eb145dafe65cd1d25bce4706",
+      "answerHash": "3ba00aa4aa2fd29d28ee7b0e1002375ece08b7ece42a4ffd28c0d939f79e9a2e",
+      "roles": [
+        "explorer",
+        "explorer"
+      ],
+      "interactions": 0,
+      "overlapMs": 12982,
+      "parent": 51245,
+      "child": 33315,
+      "tokens": 84560
+    }
+  ],
+  "summary": [
+    {
+      "mode": "solo",
+      "interactions": {
+        "n": 0,
+        "meanDeltaVsSolo": null
+      },
+      "planned": 12,
+      "passed": 0,
+      "counts": {
+        "missing": 11,
+        "incomplete": 1
+      },
+      "elapsedMs": {
+        "n": 0,
+        "relativeToSolo": null
+      },
+      "tokens": {
+        "n": 0,
+        "relativeToSolo": null
+      }
+    },
+    {
+      "mode": "serial",
+      "interactions": {
+        "n": 0,
+        "meanDeltaVsSolo": null
+      },
+      "planned": 12,
+      "passed": 0,
+      "counts": {
+        "missing": 11,
+        "incomplete": 1
+      },
+      "elapsedMs": {
+        "n": 0,
+        "relativeToSolo": null
+      },
+      "tokens": {
+        "n": 0,
+        "relativeToSolo": null
+      }
+    },
+    {
+      "mode": "parallel",
+      "interactions": {
+        "n": 0,
+        "meanDeltaVsSolo": null
+      },
+      "planned": 12,
+      "passed": 0,
+      "counts": {
+        "missing": 11,
+        "incomplete": 1
+      },
+      "elapsedMs": {
+        "n": 0,
+        "relativeToSolo": null
+      },
+      "tokens": {
+        "n": 0,
+        "relativeToSolo": null
+      }
+    },
+    {
+      "mode": "autonomous",
+      "interactions": {
+        "n": 0,
+        "meanDeltaVsSolo": null
+      },
+      "planned": 12,
+      "passed": 0,
+      "counts": {
+        "missing": 11,
+        "incomplete": 1
+      },
+      "elapsedMs": {
+        "n": 0,
+        "relativeToSolo": null
+      },
+      "tokens": {
+        "n": 0,
+        "relativeToSolo": null
+      }
+    },
+    {
+      "mode": "reviewed",
+      "interactions": {
+        "n": 0,
+        "meanDeltaVsSolo": null
+      },
+      "planned": 12,
+      "passed": 0,
+      "counts": {
+        "missing": 11,
+        "incomplete": 1
+      },
+      "elapsedMs": {
+        "n": 0,
+        "relativeToSolo": null
+      },
+      "tokens": {
+        "n": 0,
+        "relativeToSolo": null
+      }
+    }
+  ]
+}

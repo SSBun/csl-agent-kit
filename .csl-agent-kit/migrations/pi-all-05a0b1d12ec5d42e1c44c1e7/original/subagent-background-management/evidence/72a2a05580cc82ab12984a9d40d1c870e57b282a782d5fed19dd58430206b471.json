@@ -1,0 +1,30 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-background-management",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/tasks/implement-p3-subagents.md",
+      "sha256": "41303800194fe2ac6d6ad7f52d31cb4d44fff61b2e530a9af24fc6495e017d46",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/tasks/verify-p2-live.md",
+      "sha256": "c033b765de4ea46793b929be599e69b5eab41d69c6c4c664ab647b3e3ad7d81f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "89bf3c4619dd928d800f4fee9ba36226d47b03e953fe4f44b40502e0cb9e237e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

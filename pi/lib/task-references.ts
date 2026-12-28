@@ -19,7 +19,9 @@ export function branchIndex(entries: readonly unknown[]) {
 }
 
 export function projectProposals(cwd: string) {
-	const rows: Reference[] = store(cwd, "list", "proposal");
+	let rows: Reference[];
+	try { rows = store(cwd, "list", "proposal"); }
+	catch { return []; } // Labels are optional. The Proposals tab reports storage errors.
 	// Number by creation, independently of activity, filtering and recent views.
 	const ordered = [...rows].sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? "") || a.id.localeCompare(b.id));
 	const labels = new Map(ordered.map((row, i) => [row.id, `P${i + 1}`]));

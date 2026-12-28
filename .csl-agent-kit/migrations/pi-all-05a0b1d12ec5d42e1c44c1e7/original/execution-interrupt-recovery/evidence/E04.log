@@ -1,0 +1,16 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-linigjg4 E04 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1267713.598 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1267713.821 call_2 created tool {"missionId":"f3fced631e5e6c0cbfe3","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1267714.574 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1267715.236 call_4 registered tool {"schema":"task/v3","id":"mission-f3fced631e5e6c0cbfe3-1","title":"Concurrent #1","version":2,"updatedAt"
+1267716.359 call_5 closed tool CLOSED completed
+
+1267716.36 ESC running
+1267717.426 post Esc state blocked {}
+1267717.428 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798447464134, 'taskId': 'mission-f3fced631e5e6c0cbfe3-1', 'runId': 1, 'attemptId': '759e34aa0f2694384edb'}
+1267717.429 PASS interrupt E04
+ion\":1,\"executions\":[],\"dispatch\":{\"sessionId\":\"663fc921fadd042efc12\",\"missionId\":\"f3fced631e5e6c0cbfe3\",\"runId\":1},\"atomicReason\":\"One local operation\",\"steps\":[],\"startedAt\":\"2026-12-28T08:44:22.786Z\",\"nodes\":[],\"edges\":[],\"ready\":[],\"progress\":{\"total\":0,\"completed\":0},\"stale\":[]}"}]]
+["tool_execution_start","bash",null,null,null]
+["tool_execution_end","bash",null,false,[{"type":"text","text":"CLOSED completed\n"}]]
+["agent_settled",null,true,null,null]
+

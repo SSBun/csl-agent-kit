@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "rewrite-swift-api-design-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Rewrite Swift API Design SOP",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Rewrite `skills/sop-manager/sops/swift-api-design.md` against the official Swift API Design Guidelines."
+    },
+    {
+      "id": "s2",
+      "description": "Remove rules not present in that official guideline from this SOP."
+    },
+    {
+      "id": "s3",
+      "description": "Remove the built-in Google Swift style SOP so only the Swift API design SOP remains."
+    },
+    {
+      "id": "s4",
+      "description": "Add `PostCompact` SOP summary reload and `PreToolUse` SOP reminder hooks."
+    },
+    {
+      "id": "s5",
+      "description": "Verify frontmatter, hook summary output, and diff."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rewrite-swift-api-design-sop.md",
+    "sha256": "9197c4b538727e5cff0b56e8abc80b81da77762d14527c163503b3979256c38e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Rewrite `skills/sop-manager/sops/swift-api-design.md` against the official Swift API Design Guidelines.\n- [x] Remove rules not present in that official guideline from this SOP.\n- [x] Remove the built-in Google Swift style SOP so only the Swift API design SOP remains.\n- [x] Add `PostCompact` SOP summary reload and `PreToolUse` SOP reminder hooks.\n- [x] Verify frontmatter, hook summary output, and diff.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

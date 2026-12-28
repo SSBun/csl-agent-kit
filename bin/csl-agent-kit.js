@@ -11,21 +11,16 @@ function install(args) {
     const arg = args[index];
     if (["--help", "-h"].includes(arg)) {
       console.log(`Usage: csl-agent-kit install [--dry-run] [--json] [--color|--no-color]
-Register this package with Pi. Memory defaults on for project sessions.
+Register this package with Pi and link the CLI in ~/.local/bin on persistent POSIX installs. Existing commands are preserved. Memory defaults on for project sessions.
 The local embedding download (~639 MB) starts in the background. Set CSL_MEMORY_ENABLED=0 to opt out.
 --dry-run previews the command without changing Pi settings.`);
       return 0;
     }
-    if (["--all", "all", "--yes", "-y", "--verbose", "-v"].includes(arg)) continue;
     if (["--dry-run", "--json", "--color", "--no-color"].includes(arg)) {
       flags.add(arg);
       continue;
     }
-    let target = arg;
-    if (arg === "--target" || arg === "--targets") target = args[++index];
-    else if (arg.startsWith("--target=")) target = arg.slice(9);
-    else if (arg.startsWith("-")) return usageError(`Unknown install option: ${arg}`);
-    if (target !== "pi") return usageError(`Unknown target: ${target || "(empty)"}. Use pi.`);
+    return usageError(`Unknown install option: ${arg}`);
   }
 
   const dryRun = flags.has("--dry-run");
@@ -46,6 +41,11 @@ The local embedding download (~639 MB) starts in the background. Set CSL_MEMORY_
         const weights = require('./memory/providers/llama-install');
         if (!weights.installed()) weights.start();
       } catch { /* Pi retries model preparation at session start. */ }
+    }
+    result.launcher = require('./launcher').installLauncher(dryRun);
+    if (!json) {
+      console.log(`  CLI ${result.launcher.status} · ${result.launcher.destination}`);
+      if (result.launcher.warning) console.error(result.launcher.warning);
     }
     result.ok = true;
   } catch (error) {
@@ -76,6 +76,9 @@ function main([command, ...args]) {
     return require("../skills/meta/agent-hooks/scripts/agent-hooks.js").runCli(args);
   }
   if (command === "install") return install(args);
+  if (command === "--version" && !args.length) { console.log(manifest.version); return 0; }
+  const unknown = [command, ...args].find(arg => arg !== undefined && !["--help", "-h", "--color", "--no-color"].includes(arg));
+  if (unknown !== undefined) return usageError(`Unknown command or option: ${unknown}`);
   const paint = colors(new Set([command, ...args]));
   const latest = spawnSync("npm", ["view", `${manifest.name}@latest`, "version", "--json"], { encoding: "utf8", timeout: 3000 });
   let update = "check unavailable";
@@ -94,12 +97,16 @@ Usage:
   csl-agent-kit proposals [--workspace <directory>] <command>
   csl-agent-kit tasks --workspace <directory> <command>
   csl-agent-kit memory <command> [options]
+  csl-agent-kit agent-hooks <command> [options]
+  csl-agent-kit --version
 
 Run "csl-agent-kit install --help" or "csl-agent-kit memory --help" for details.`);
   return 0;
 }
 
-if (require.main === module) {
+function run() {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
+module.exports = { run };
+if (require.main === module) run();

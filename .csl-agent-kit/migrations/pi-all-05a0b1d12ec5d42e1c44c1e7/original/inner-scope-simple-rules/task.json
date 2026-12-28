@@ -1,0 +1,29 @@
+{
+  "schema": "task/v2",
+  "id": "inner-scope-simple-rules",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "triggerify inner scope + simple-rules 内置 hook",
+  "targets": [],
+  "scope": "- triggerify: 新增 `inner` scope（hooks 位于 `skills/triggerify/hooks/`，只读）。\n- triggerify: run-script 新增 `inject-output` 字段；为 true 且脚本成功且 stdout 非空时把 stdout 作为 prompt 返回。\n- triggerify: `runEvent` 在 session-start（及所有 inject-capable event）同时 discover global + inner。\n- inner hook: `skills/triggerify/hooks/simple-rules.md` + `scripts/read-simple-rules.js`。\n- 新 skill: `skills/simple-rules/`（SKILL.md 教 agent 维护 simple-rules.md）。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inner-scope-simple-rules.md",
+    "sha256": "e424d8af1ec35cb408c85df26e837624276923210348d69896e3ba770de33347",
+    "status": "completed",
+    "original": "Completed",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "",
+    "result": "- T1–T5：triggerify 核心改动落地。`inject-output: true` 让 run-script stdout 作为 prompt 返回（仅 inject-capable event）；`inner` scope 从 triggerify 包内 `hooks/` discover，只读，`runEvent` 合并 global + inner。\n- T6：`skills/simple-rules/` 含 SKILL.md + agents/interface.yaml；skill-quality validate + context-budget check 通过。\n- T7：triggerify 测试 25/25 通过（新增 5 个测试覆盖 inject-output 注入/不注入、校验、inner scope 非空注入、CLI 只读保护）。\n- T8：端到端验证——CSL_AGENT_KIT_HOME 指向含 simple-rules.md 的目录，runEvent 返回 inner:simple-rules prompt，内容为 `## Simple Rules` + 文件正文；空文件返回 0 prompts 无诊断。",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

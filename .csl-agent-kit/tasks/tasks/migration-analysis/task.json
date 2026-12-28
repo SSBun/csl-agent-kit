@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "migration-analysis",
   "title": "任务与主题迁移预检",
   "version": 19,
@@ -18,11 +18,17 @@
   "steps": [
     {
       "id": "scan",
-      "description": "核对格式与历史关系"
+      "description": "核对格式与历史关系",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "report",
-      "description": "生成并复查预检报告"
+      "description": "生成并复查预检报告",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "states": {
@@ -54,13 +60,18 @@
       "kind": "reset",
       "text": "源任务 protect-pi-writes 和索引发生并发变化，重新生成快照",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-15T14:21:03.963Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
   "review": {
-    "grade": "R1",
     "reason": "只读盘点，范围限于本任务报告，分类不授予执行资格，无产品或源数据变更。清单摘要、合计与原始异常抽查可重复核对。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/migration-analysis/artifacts/evidence.json",

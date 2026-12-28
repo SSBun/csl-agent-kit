@@ -1,0 +1,345 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-markdown-roles",
+  "title": "统一内置、用户和项目子代理 Markdown 定义",
+  "version": 19,
+  "updatedAt": "2026-12-19T11:58:31.437Z",
+  "status": "completed",
+  "proposalId": "subagent",
+  "createdAt": "2026-12-19T11:22:07.583Z",
+  "scope": "共享角色配置、能力和提示词加载，兼容旧预设及用户策略",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "roles",
+      "description": "五个内置角色使用一致的 Markdown 格式，用户和项目可基于同一格式派生角色，权限不可越界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "schema",
+      "description": "统一定义和解析"
+    },
+    {
+      "id": "runtime",
+      "description": "连接运行时、发现和文档"
+    },
+    {
+      "id": "verify",
+      "description": "核对旧格式、授权、安装和双版本"
+    }
+  ],
+  "startedAt": "2026-12-19T11:22:17.104Z",
+  "states": {
+    "schema": {
+      "status": "completed",
+      "startedAt": "2026-12-19T11:22:17.308Z",
+      "result": "五份定义均通过共享 YAML 解析器，读取预算、工具与可续聊配置。",
+      "finishedAt": "2026-12-19T11:25:39.412Z"
+    },
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-19T11:25:39.514Z",
+      "result": "注册表加载五份定义，接入预设派生、预算、能力过滤和使用指南。",
+      "finishedAt": "2026-12-19T11:31:22.490Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-19T11:31:22.610Z",
+      "result": "两个 SDK 的 inspect.mjs 均列出五角色与四份旧预设，受限 Agent 返回空工具并拒绝 Shell 与 Skill，内容变化后要求重新审批。安装预览、tsc 与 diff 检查通过。",
+      "finishedAt": "2026-12-19T11:31:57.832Z"
+    }
+  },
+  "results": {
+    "roles": "SDK 1.4.0 和 1.10.0 角色加载及准备输出见 evidence/sdk.log，核对两种审查提示、项目变更和权限限制。未执行单测或实际安装。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "docs/guide.md"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/agents/agent.md"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/agents/analysis.md"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/agents/explorer.md"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/agents/reviewer.md"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/agents/worker.md"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/csl-settings.ts"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/settings-overlay.ts"
+    },
+    {
+      "id": "file-8",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-candidate.ts"
+    },
+    {
+      "id": "file-9",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-definitions.ts"
+    },
+    {
+      "id": "file-10",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-delegation.ts"
+    },
+    {
+      "id": "file-11",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-materials.ts"
+    },
+    {
+      "id": "file-12",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-presets.ts"
+    },
+    {
+      "id": "file-13",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts"
+    },
+    {
+      "id": "file-14",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-roles.ts"
+    },
+    {
+      "id": "file-15",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts"
+    },
+    {
+      "id": "file-16",
+      "targetIds": [
+        "roles"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-worker.ts"
+    }
+  ],
+  "summary": "五个内置角色共用 Markdown 解析器，支持派生 Agent 并保留项目审批。",
+  "notes": [
+    {
+      "at": "2026-12-19T11:32:31.024Z",
+      "kind": "block",
+      "text": "当前 Pi 宿主仍用旧版固定文件头，Reviewer 派发返回 Invalid or unauthorized agent profile。需在当前 Pi 执行 /reload，恢复任务并重新派发独立审查。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T11:58:30.311Z",
+      "kind": "review",
+      "text": "核对 17 个文件的审查范围及审批和能力过滤路径，与双 SDK 加载记录一致，无阻塞发现。",
+      "planRevision": 1
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "涉及角色权限和审查协议，用户已重新加载扩展。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "1bca9c5a68b1ab8d92bf63fca39fc14ebc1b43f52f085d0cbd4822368af24b9b",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/agents/agent.md",
+        "sha256": "77df94b1b0bc45882b82bcf1adefdb653722b0dee599082a59b619b70555646f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/agents/analysis.md",
+        "sha256": "ba753175ac73458a3007b2e21fc084048a62c556b44b12bb23b988b436860f82",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/agents/explorer.md",
+        "sha256": "cfd8bb7a1b1c34b0b59a072018a08853ec7722371ec19bf440903be257fa74d8",
+        "git": "737fb41f616f548271458b698a2c7d9aea9a98e73fb45666e011392b7adf6f82"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "48bdc0c0a93307ccfdf08c6584c6af749397cbc8aecf2a4e19cc1e8864ed249b",
+        "git": "c04660fb6959577dc2983f34b4d07c6b93ae3068a87b47fbbb1b6a94bd20f5ee"
+      },
+      {
+        "file": "pi/agents/worker.md",
+        "sha256": "40da7d73f265f886f173de8ef06a069614b8e24ba0fd735de0b1573bae72fbe4",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts",
+        "sha256": "4e0c06a8e7b5011347b00fe018e6fb78787996f29590fd40c022afc103aa5fec",
+        "git": "291d3406f6d162ca67c3e07dfd43222376c50c3323265e55b24faab5e1aa125b"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts",
+        "sha256": "86f80cbd64088f3fd8db2cb9e4d055c936509cf7117a7d045e6706a1642efc4d",
+        "git": "8cc85eb9882b4dae7f8d555cb629b04804f2b62f4eef5ad5e26fd1f634afc0e4"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839",
+        "git": "eb11b3172240f56e8d8f3bf3a52cdbc4f0127c849a9963ce9023fb6bc340012f"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts",
+        "sha256": "52c10613b228269435ff6811a8a3d6a3e497709ff6392c786eec88a35ef16456",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts",
+        "sha256": "ef3c1cd83b33d6c87df03ee15aaedadbb9207c317d61faf99a29bb4bb9fb63c8",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-materials.ts",
+        "sha256": "dfdc794686e3bac7e197aa202de76d93b93b0bc8248684ead93b3189e540c3bf",
+        "git": "04d6157604c2d92c70572a7b468335cb4da580d11059acc69804484c159d71bd"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437",
+        "git": "71bbab74cefea7c57afa7c8a01620f16ccbeb2e65a95471ca12c9ee9d0e0b700"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "af84c77ec8bcc3df14c94d9134d56048f5a574ef8169d3e532e0c7e82bbb344c",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "430e9ce9dc82f25805c8171da9cf33bbdf5911ce5913507939546aca44ca9a24",
+        "git": "630f321a63abba46b8be231e5d18a8d60415369d002789f0d4018157f3f9f9df"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "084e5bd3334388cb31d7ac0784c774284853b2f3b08e1468de9c385d914df1b4",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "pi/lib/subagent-worker.ts",
+        "sha256": "7831341e72f83b5e195129ce1540f88604f1f6c71bff32f8a16f4da63c75b480",
+        "git": "0c0680a7c23e33662f77f5f4e194ef298433f2d5b2b6f23ae7dd56fa02d9f965"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f",
+    "snapshot": "snapshot:subagent-markdown-roles:d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "73d9131defe284ede250d2a2304e2b13719148de3e8234b51b754f6650c157c5"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "284fce6ba95431441f26824835b9ffdf117db33420dc1d665f417808527a28d6"
+      },
+      {
+        "file": "pi/lib/subagent-memory.ts",
+        "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "cbb65f04-5499-40d1-be2b-bee8b93ece6d",
+      "snapshot": "snapshot:subagent-markdown-roles:d4cc8f1a27252eb8646611bda8421b699858df565885249a0f3073d82176144f",
+      "outcome": "no blocking findings",
+      "archiveHash": "a4f712415202b1752b83656556ede319375f009de2a688f1ec735b5425317eec"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "重载后真实 Reviewer 完成审查，类型检查和差异检查通过。复查隔离角色准备，拒绝越权工具和 Skill，变更后审批失效。未运行单元测试。",
+    "at": "2026-12-19T11:58:30.888Z"
+  },
+  "completedAt": "2026-12-19T11:58:31.437Z"
+}

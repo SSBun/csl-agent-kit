@@ -1,0 +1,230 @@
+{
+  "taskId": "reviewer-project-read",
+  "snapshot": "snapshot:reviewer-project-read:6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4",
+  "files": [
+    "docs/guide.md",
+    "pi/agents/reviewer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "任务和候选模式的 Reviewer 默认可只读整个项目，顶层文件列表不缩小范围",
+        "location": "pi/lib/subagent-registry.ts:176",
+        "observed": "resolve 在 reviewer 基础角色的目录授权中自动加入 '.'；任务模式将该授权交给 workspaceTools，候选模式将其交给 candidateReview 的上下文工具。尝试通过仅指定 files 缩小范围不会移除 '.'。仅 candidate_read 的旧预设另有例外分支。"
+      },
+      {
+        "requirement": "Reviewer 不获得权限申请、Shell、修改或递归委派工具",
+        "location": "pi/agents/reviewer.md:7; pi/lib/subagent-registry.ts:59; pi/lib/subagent-session.ts:32",
+        "observed": "角色声明和 workspace/candidate 能力均只允许 read、search、ls、find、git_status、git_diff。准备结果经过能力校验及角色工具过滤，受限会话再次校验并固定工具集合，资源发现返回空列表。反例中的 request_access、host_call、bash、write 均不能进入此工具集合。Git 实现使用固定只读参数，未向 Reviewer 暴露任意命令参数。"
+      },
+      {
+        "requirement": "旧 candidate_read 限定预设保持候选稿读取边界",
+        "location": "pi/lib/subagent-registry.ts:177; pi/lib/subagent-registry.ts:202; pi/lib/subagent-candidate.ts:82",
+        "observed": "候选模式下，包含 candidate_read 且不包含 read 的预设会清空传入计划的 files 和 directories，并最终仅保留合并 read 工具。该工具优先读取候选页；非候选文件转入无项目授权的 workspaceRead，受到 scope 检查阻止。此类预设用于任务模式时因缺少 read 被拒绝，不能借模式切换获得项目读取能力。"
+      },
+      {
+        "requirement": "候选稿与项目依赖使用正确的数据来源，并拒绝不完整或过期结果",
+        "location": "pi/lib/subagent-candidate.ts:65; pi/lib/subagent-runtime.ts:1075",
+        "observed": "候选 read 对变更文件返回提议内容及差异，其他文件通过受限项目工具读取；候选分页要求连续覆盖源文件并读完差异。current 检查候选提交状态、依赖和磁盘基线，check 验证补充文件证据。结果再次领取时重新执行 validation.check，漂移会将状态改为 failed 并清除输出。"
+      },
+      {
+        "requirement": "任务快照必读要求、失败及取消不会被误认为审查完成",
+        "location": "pi/lib/subagent-roles.ts:22; pi/lib/subagent-runtime.ts:119; pi/lib/subagent-runtime.ts:194",
+        "observed": "任务入口要求当前 in_review/required assessment 与快照匹配；报告校验逐项要求快照文件进入 inspected。工具按连续分页和内容摘要确认完整读取。取消使运行信号中止并抑制输出；初始化错误停止运行，finally 释放会话；不完整报告返回失败且不登记为有效反馈。Reviewer 不创建可续聊身份，运行也不接收直接 steering。"
+      },
+      {
+        "requirement": "说明与回归用例体现本次默认权限及边界",
+        "location": "docs/guide.md:173; skills/meta/task/references/operations.md:73; tests/pi-subagent.test.mjs:541",
+        "observed": "指南和任务操作说明均明确全项目默认读取、文件列表不缩小范围及无权限申请工具；指南还明确旧 candidate_read 例外。候选模式回归用例检查无显式目录时读取项目文件、精确六工具集合、全新上下文及候选失效后的 failed 结果。已完整静态读取所列七个文件；测试源码仅说明已有断言，未将其视为测试执行成功。"
+      }
+    ],
+    "risks": [
+      "本轮未运行测试，符合只读静态审查约束。所列回归文件未直接覆盖任务模式默认全项目读取和旧 candidate_read 预设隔离；这两条结论来自实现路径检查，动态验证仍未执行。",
+      "快照标识 snapshot:reviewer-project-read:6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4 由宿主提供。本轮未独立重算该聚合指纹，结论限定于工具实际返回的文件内容；未观察到明确漂移。",
+      "项目级宽范围文本搜索两次返回 Scoped operation failed；随后使用精确文件读取及文件内搜索完成关键路径追踪。未据此推断产品缺陷，也未将失败搜索视为完整仓库搜索覆盖。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立的作者自检报告或测试执行记录。审查中检查了测试源码及相关差异，未继承任何测试通过结论。",
+    "limits": "本轮为独立只读静态审查，聚焦 Reviewer 默认项目读取、任务及候选模式、工具边界、旧预设兼容和相关说明。已按分页顺序完整读取 review.files 中全部七个文件，并追踪候选读取、工作区访问、角色解析、受限会话及报告校验模块。未使用 Shell、权限申请、修改或测试执行工具。未发现具有可行触发路径和可观察后果的阻断缺陷；本报告不构成完成授权。"
+  },
+  "runId": "1a4f625b-1016-411c-85bd-1a32e283d441",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-candidate.ts",
+      "sha256": "8bf719da51fe2698c472755838457581f672f283f2e5aa32aee33715750fe839"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+    },
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+    },
+    {
+      "file": "skills/meta/task-review/references/review_workflow.md",
+      "sha256": "da9524290a010690a5781282fc0e134e8563160435f53c49b38837008e7df457"
+    },
+    {
+      "file": "tests/agent-hooks.test.js",
+      "sha256": "ea05d74ffc5a2ed282ef5c9f300a27836a6342e3b80008bd1c9d9b0616d31df7"
+    },
+    {
+      "file": "tests/archive-session.test.mjs",
+      "sha256": "54c81b99814cc1b186b92830484f3b1a86f2e8b55c778f81eaef05373a99b285"
+    },
+    {
+      "file": "tests/cli-install-output.test.js",
+      "sha256": "28668f06d7e3d5a67ab0f99ed53f8ee1921630d8c50c8a9af04ab70be767d99c"
+    },
+    {
+      "file": "tests/csl-tasks-core.test.mjs",
+      "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec"
+    },
+    {
+      "file": "tests/evals.test.mjs",
+      "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e"
+    },
+    {
+      "file": "tests/fixtures/agent-memory-session.mjs",
+      "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c"
+    },
+    {
+      "file": "tests/fixtures/agent-session.mjs",
+      "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f"
+    },
+    {
+      "file": "tests/fixtures/worker-session.mjs",
+      "sha256": "a74c781ef23b15e29b6aecda8277fd54cc1e8fb77a4a95970bd62d5dfd0bbe21"
+    },
+    {
+      "file": "tests/pi-context-hooks.test.mjs",
+      "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3"
+    },
+    {
+      "file": "tests/pi-file-protection.test.mjs",
+      "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d"
+    },
+    {
+      "file": "tests/pi-guard.test.mjs",
+      "sha256": "8173c5e7c4a48d9969d454b77dec9158e072556f10a1da78f9edbf42c848d69d"
+    },
+    {
+      "file": "tests/pi-model-presets.test.mjs",
+      "sha256": "5cd65bbaf128f22a83c9f4e6c53368879e26b907446811f22e71b8071e6159f1"
+    },
+    {
+      "file": "tests/pi-settings.test.mjs",
+      "sha256": "5e9a9ee34808b8d8a1e37367c9aed66b9bafcc1591bd9c311ac78d5b1ce61db7"
+    },
+    {
+      "file": "tests/pi-skill-commands.test.mjs",
+      "sha256": "11241e9657f7f566c2bfd6b27cabd7ce96f5d85e5c3381cfa47f844489ee7838"
+    },
+    {
+      "file": "tests/pi-subagent-apply.test.mjs",
+      "sha256": "970441d5745cf336159b7607fd8acb3803ff421c446042313b0584b8e20144c8"
+    },
+    {
+      "file": "tests/pi-subagent-overlay.test.mjs",
+      "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8"
+    },
+    {
+      "file": "tests/pi-subagent-storage.test.mjs",
+      "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0"
+    },
+    {
+      "file": "tests/pi-subagent-worker.test.mjs",
+      "sha256": "0d50ae3a919dc78c8430b9f1b5e74064a1f79e7ddaa534621c1b29a75099017e"
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "sha256": "2e970e4df76351af4029a7595f25d01c72275ee0daec0d0e59da594ccaa30f50"
+    },
+    {
+      "file": "tests/run-pi-tests.js",
+      "sha256": "57262afc144e0beebd7b8a489a8a0a4d70f0687ad106edb47b3106427addf091"
+    },
+    {
+      "file": "tests/skill-quality.test.mjs",
+      "sha256": "d9f5f174634fa98c360b6f0a24acf648eb98951f70171e5330512aa591108a23"
+    },
+    {
+      "file": "tests/subagent-delegation.test.mjs",
+      "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91"
+    },
+    {
+      "file": "tests/task-evidence.test.mjs",
+      "sha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7"
+    },
+    {
+      "file": "tests/task-files.test.mjs",
+      "sha256": "11ad38389985273c3911e6880dcb384828eeac21115560882b70ad6c7f79f730"
+    },
+    {
+      "file": "tests/task-mode.test.js",
+      "sha256": "5e61d80165cb479c2f47b70978c23e4037cab1c6dd114e790c9203d39ab58132"
+    },
+    {
+      "file": "tests/task-storage-migration.test.mjs",
+      "sha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69"
+    },
+    {
+      "file": "tests/task-storage-v2.test.js",
+      "sha256": "7ca1ce04596e8bddf293d16a6b60f46246e5b82277f95f1f386cedadbf89f2dc"
+    },
+    {
+      "file": "tests/third-party-skills.test.js",
+      "sha256": "eab661ae795810dc79e3be1be31eeedb2f542b65d5c2b0288010ea45e85f51cc"
+    },
+    {
+      "file": "tests/topics.test.mjs",
+      "sha256": "7897ffbace541712d5ee56286b3dd551bda8e6796f7b0bdb4cca868204057d7d"
+    },
+    {
+      "file": "pi/lib/subagent-presets.ts",
+      "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+    },
+    {
+      "file": "pi/lib/subagent-definitions.ts",
+      "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "pi/lib/subagent-review-method.ts",
+      "sha256": "a75c9ee1b35b3a8b45ba92f48932725459fe764ccfaae4d6d4a15c2bdc871710"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "本轮未运行测试，符合只读静态审查约束。所列回归文件未直接覆盖任务模式默认全项目读取和旧 candidate_read 预设隔离；这两条结论来自实现路径检查，动态验证仍未执行。",
+    "快照标识 snapshot:reviewer-project-read:6a23460e8b244e10a37fc61f3953d8d48298b780fc29566e6d2875bf59d8dce4 由宿主提供。本轮未独立重算该聚合指纹，结论限定于工具实际返回的文件内容；未观察到明确漂移。",
+    "项目级宽范围文本搜索两次返回 Scoped operation failed；随后使用精确文件读取及文件内搜索完成关键路径追踪。未据此推断产品缺陷，也未将失败搜索视为完整仓库搜索覆盖。"
+  ],
+  "previous": [],
+  "checks": "任务和候选模式的 Reviewer 默认可只读整个项目，顶层文件列表不缩小范围 (pi/lib/subagent-registry.ts:176): resolve 在 reviewer 基础角色的目录授权中自动加入 '.'；任务模式将该授权交给 workspaceTools，候选模式将其交给 candidateReview 的上下文工具。尝试通过仅指定 files 缩小范围不会移除 '.'。仅 candidate_read 的旧预设另有例外分支。\nReviewer 不获得权限申请、Shell、修改或递归委派工具 (pi/agents/reviewer.md:7; pi/lib/subagent-registry.ts:59; pi/lib/subagent-session.ts:32): 角色声明和 workspace/candidate 能力均只允许 read、search、ls、find、git_status、git_diff。准备结果经过能力校验及角色工具过滤，受限会话再次校验并固定工具集合，资源发现返回空列表。反例中的 request_access、host_call、bash、write 均不能进入此工具集合。Git 实现使用固定只读参数，未向 Reviewer 暴露任意命令参数。\n旧 candidate_read 限定预设保持候选稿读取边界 (pi/lib/subagent-registry.ts:177; pi/lib/subagent-registry.ts:202; pi/lib/subagent-candidate.ts:82): 候选模式下，包含 candidate_read 且不包含 read 的预设会清空传入计划的 files 和 directories，并最终仅保留合并 read 工具。该工具优先读取候选页；非候选文件转入无项目授权的 workspaceRead，受到 scope 检查阻止。此类预设用于任务模式时因缺少 read 被拒绝，不能借模式切换获得项目读取能力。\n候选稿与项目依赖使用正确的数据来源，并拒绝不完整或过期结果 (pi/lib/subagent-candidate.ts:65; pi/lib/subagent-runtime.ts:1075): 候选 read 对变更文件返回提议内容及差异，其他文件通过受限项目工具读取；候选分页要求连续覆盖源文件并读完差异。current 检查候选提交状态、依赖和磁盘基线，check 验证补充文件证据。结果再次领取时重新执行 validation.check，漂移会将状态改为 failed 并清除输出。\n任务快照必读要求、失败及取消不会被误认为审查完成 (pi/lib/subagent-roles.ts:22; pi/lib/subagent-runtime.ts:119; pi/lib/subagent-runtime.ts:194): 任务入口要求当前 in_review/required assessment 与快照匹配；报告校验逐项要求快照文件进入 inspected。工具按连续分页和内容摘要确认完整读取。取消使运行信号中止并抑制输出；初始化错误停止运行，finally 释放会话；不完整报告返回失败且不登记为有效反馈。Reviewer 不创建可续聊身份，运行也不接收直接 steering。\n说明与回归用例体现本次默认权限及边界 (docs/guide.md:173; skills/meta/task/references/operations.md:73; tests/pi-subagent.test.mjs:541): 指南和任务操作说明均明确全项目默认读取、文件列表不缩小范围及无权限申请工具；指南还明确旧 candidate_read 例外。候选模式回归用例检查无显式目录时读取项目文件、精确六工具集合、全新上下文及候选失效后的 failed 结果。已完整静态读取所列七个文件；测试源码仅说明已有断言，未将其视为测试执行成功。",
+  "authorEvidence": "未提供独立的作者自检报告或测试执行记录。审查中检查了测试源码及相关差异，未继承任何测试通过结论。",
+  "limits": "本轮为独立只读静态审查，聚焦 Reviewer 默认项目读取、任务及候选模式、工具边界、旧预设兼容和相关说明。已按分页顺序完整读取 review.files 中全部七个文件，并追踪候选读取、工作区访问、角色解析、受限会话及报告校验模块。未使用 Shell、权限申请、修改或测试执行工具。未发现具有可行触发路径和可观察后果的阻断缺陷；本报告不构成完成授权。"
+}

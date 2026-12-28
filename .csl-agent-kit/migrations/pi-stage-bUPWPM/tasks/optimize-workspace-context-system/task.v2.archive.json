@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "optimize-workspace-context-system",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "优化 Workspace Context 检索与记录系统",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "新 Agent 在 session start/resume/compaction 加载 Project Core，并在接收任务后通过 `core/index/show` 获得通常 1–3 个完整 Context Packs，无需重新进行宽泛 repo exploration 或项目分析。"
+    },
+    {
+      "id": "t2",
+      "description": "单一 `tasks/context.md` 包含可校验的 Project Core 与稳定 `CTX-*` Packs；Pack metadata、允许的正文 sections、Authority、Recheck 和分级写入权限符合已批准契约。"
+    },
+    {
+      "id": "t3",
+      "description": "当前已确认内容生成最小 Project Core，现有 Components/Relationships/Decisions 保持 legacy 并可由临时 hash IDs 查询；只有实际触及的内容才渐进迁移为正式 Pack。"
+    },
+    {
+      "id": "t4",
+      "description": "默认 Agent rules、workflow gates 与 `csl-task` 不再要求无差别读取完整 Context；CLI self-test、focused tests、query/admission eval、routing、OpenAI validation、local quality gate、resource-boundary 和 `git diff --check` 满足最终门禁。"
+    }
+  ],
+  "scope": "- 包含：重写 `workspace-maintain-context` 的 dispatch/query 与维护契约，新增只读 Context CLI，bootstrap `tasks/context.md` 的最小 Project Core，并同步 interface metadata、query/admission eval、focused tests、默认 Agent rules、workflow gates 与 `csl-task` 的 Context consumer wording。\n- 排除：批量迁移现有 legacy Context、改变 CSL Tasks 状态核心、修改 Workspace Lessons、生成持久 index/cache，或让 Context 取代任务直接相关源码验证。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/optimize-workspace-context-system.md",
+    "sha256": "a1a30d22bbcc4b397d9b3d9167a347c3091e4779c535dc5cb25ca7121e93c322",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-08-09 19:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 将 Project Core、Context Packs、session/task lifecycle、Authority verification、分级写入与降级策略写入 `workspace-maintain-context`，并同步 interface metadata。\n2. 用 Node 标准库实现只读 `core/index/show/validate/--self-test` CLI，覆盖 v1 Packs、legacy bullets、缺失/无效 Core、duplicate IDs 与 deterministic diagnostics。\n3. 从当前已确认内容 bootstrap 最小 Project Core，保留 legacy sections；同步默认 Agent rules、workflow gates 与 `csl-task` 的 Context consumer wording。\n4. 扩展 focused contract/CLI tests、query/admission fixtures 与 routing cases，验证同一候选 Context 的生产、查询、消费和渐进迁移边界。\n5. 运行 CLI self-test、实际 Context 校验、相关 Node tests、routing、OpenAI validation、所有受影响 skill 的 local quality gate/resource-boundary、残留搜索、`git diff --check` 与 CSL Tasks 门禁。",
+    "result": "- T1: 实际 `core/index/show` 已从当前 workspace 加载 Project Core，并按 metadata 命中、批量读取 `CTX-workspace-context`；query lifecycle tests 通过且默认消费者限制通常选择 1–3 Packs。\n- T2: `context.js` 校验 Project Core、稳定 CTX ID、五项 metadata 与允许的非空正文 sections；fixture 同时通过写入格式和 CLI 消费测试。\n- T3: `tasks/context.md` 已加入有效 Project Core 与正式 `CTX-workspace-context`，其余 50 个 legacy bullets 保持原位并以 deterministic hash IDs 可查询。\n- T4: `super-agent`、workflow gates 与 `csl-task` 已改为 Core + relevant Packs；npm tests、routing 13/13、OpenAI quick validation、CLI self-test、Context validation、symlink comparison 与 diff check 全部通过。\n- Review gate: Skipped — 用户未要求 adversarial、双 Agent 或独立 Reviewer 审查；按显式 review gate 跳过。",
+    "verification": "- Passed: `npm test` 全绿；Context CLI self-test/actual validate、routing eval、OpenAI quick validation、symlink consumer comparison 与 git diff check 通过；两项 local quality gate 仅有已允许的 1000-token initial-load overage。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

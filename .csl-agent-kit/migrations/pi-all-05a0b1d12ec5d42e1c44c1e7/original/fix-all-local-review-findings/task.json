@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "fix-all-local-review-findings",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复全部本地审查问题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "直接修改已审查任务的 Target 或其他规范内容并执行 sync 后，旧终态 Review gate 与 Verification 会失效，不能沿用旧证据完成。"
+    },
+    {
+      "id": "t2",
+      "description": "Task Review ledger 能拒绝重复 Review sections、未知 schema 版本及 ledger-like malformed 内容，同时保留单个历史自由格式 Review 的兼容性。"
+    },
+    {
+      "id": "t3",
+      "description": "task-maintenance 分离 Migrate、byte-identical duplicate Delete 与 empty-directory Delete，唯一非空内容只能先迁移，并在 Data Delete 前保护所有 live stable-ID consumers。"
+    },
+    {
+      "id": "t4",
+      "description": "Workspace Context 不再保留文件改动默认 Skipped 的旧规则，与 mandatory task-review 契约一致。"
+    },
+    {
+      "id": "t5",
+      "description": "聚焦行为覆盖、Skill/Context/Task 门禁与 mandatory task-review 修复循环共同证明全部确认问题已关闭。"
+    }
+  ],
+  "scope": "- 包含：修复 Task sync 审查失效、Review ledger 重复／未知 schema 绕过、Task Maintenance 结构删除与 stable-ID 引用门，以及 Context 中冲突的旧 `Skipped` 规则。\n- 不包含：实际执行任何数据／结构迁移、修改无关本地改动、运行远端操作，或扩大 mandatory review 与 stall policy。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-all-local-review-findings.md",
+    "sha256": "c72d740d9fb8a47858570e7efe8cb32460c809a50fe813ccf2d760eb553edb9e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-03 18:16)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done"
+    },
+    "reports": [],
+    "plan": "1. 让 active task 的 `sync` 失效终态审查／Verification，并让 Review ledger 对重复 section、未知 marker 和 ledger-like malformed 内容 fail closed。\n2. 将 Task Maintenance 结构操作拆成 Migrate、byte-identical duplicate Delete 与 empty-directory Delete，并补齐各自事务、回滚和 Data Delete live-consumer 门。\n3. 更新冲突 Context、routing/contract fixtures 与聚焦 Core／Skill 断言。\n4. 运行行为探针、语法、数据格式、Context／Task、Skill Quality 与差异检查，再执行 mandatory task-review 修复循环。",
+    "result": "- T1: Active Target-change probe shows sync invalidates terminal review/Verification and blocks completion; Completed sync is rejected until reopen, with Task and injected contracts aligned.\n- T4: Context now states every requested deliverable file change, including trivial edits, enters Task and mandatory task-review; Skipped remains only for no-file work and adversarial review stays explicit-only.\n- T3: Structure rollback is fail-closed at both final cleanup and no-replace restore call boundaries; the atomic primitive is verified before writes and late source reappearance preserves source/quarantine/destination/current refs. Operation and rollback fixtures cover all branches.\n- T2: List/finding container ownership now uses outer indentation plus quote depth: sibling quote entry removes the exited list item, truly nested quote preserves it, deeper quote items are removed on lower-depth markers, and all prior fence/HTML/schema/list-marker fail-closed cases remain covered.\n- T5: Mandatory task-review ran 10 fresh passes: every original and newly exposed TR-1 through TR-10 finding was remediated with substantive evidence, and pass 10 resolved the final TR-8 with no new finding or blocking evidence gap.\n- Review gate: Passed — Independent mandatory task-review pass 10 resolved the final TR-8 and found no Critical Finding, Concern, or Target-blocking evidence gap.",
+    "verification": "- Passed: Post-review probes passed sync invalidation, duplicate/container heading handling, malformed-ledger fail-closed, sibling/nested quote boundaries, 7 maintenance operation and 3 rollback cases, and Context alignment; JS syntax, JSON, Context/Lessons/Task validation, git diff and three Skill Quality gates passed with context-budget warnings only. Unit/project tests were not run.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

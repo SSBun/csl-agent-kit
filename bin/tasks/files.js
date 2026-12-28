@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
-const { check, id, version, record, graph, digest, encode, text, checkpoint } = require("./model.js");
+const { check, id, version, record, graph, digest, encode, text, progress } = require("./model.js");
 
 function stat(file) {
   const info = fs.lstatSync(file, { throwIfNoEntry: false });
@@ -36,14 +36,14 @@ function replace(file, value) {
   } finally { fs.rmSync(tmp, { force: true }); }
 }
 function folder(root, kind, key) {
-  check(kind === "task" || kind === "proposal" || kind === "topic", "Unknown record type");
+  check(kind === "task" || kind === "proposal", "Unknown record type");
   const base = path.join(root, kind + "s");
   check(stat(base)?.isDirectory(), "Missing record collection");
   const dir = path.join(base, id(key));
   stat(dir);
   return dir;
 }
-function open(workspace, init, optional = false) {
+function open(workspace, init, optional = false, kind = "task") {
   const base = fs.realpathSync(workspace);
   const home = path.join(base, ".csl-agent-kit");
   stat(home);
@@ -51,15 +51,29 @@ function open(workspace, init, optional = false) {
   const root = path.join(home, "tasks");
   const marker = path.join(root, "format.json");
   stat(root);
+  // Proposals use their own record schema. The format marker belongs to Tasks.
+  if (kind === "proposal") {
+    const collection = path.join(root, "proposals");
+    if (init) {
+      directory(home);
+      directory(root);
+      directory(collection);
+    }
+    if (optional && !stat(collection)) return null;
+    check(stat(root)?.isDirectory(), "Missing proposal store");
+    return root;
+  }
   if (init && !stat(marker)) {
+    if (stat(root)) check(fs.readdirSync(root).every(name => name === "conversations" || (name === "proposals" && stat(path.join(root, name))?.isDirectory())), "Unrecognized nonempty Task store. Use a fresh workspace.");
     directory(home);
     directory(root);
-    for (const name of ["tasks", "topics"]) directory(path.join(root, name));
-    replace(marker, encode({ schema: "task-storage/v2" }));
+    directory(path.join(root, "tasks"));
+    replace(marker, encode({ schema: "task-storage/v3" }));
   }
   if (optional && !stat(marker)) return null;
-  check(stat(root)?.isDirectory() && JSON.parse(read(marker)).schema === "task-storage/v2", "Initialize the workspace first");
-  if (init) directory(path.join(root, "proposals"));
+  const schema = stat(root)?.isDirectory() && JSON.parse(read(marker)).schema;
+  if (optional === true && schema === "task-storage/v2") return null;
+  check(schema === "task-storage/v3", "Expected task-storage/v3. Initialize a fresh workspace");
   return root;
 }
 
@@ -69,7 +83,7 @@ function eventTime(record) {
   const { ownership } = record;
   return ownership && ownership.taskVersion === record.version ? ownership.at : record.updatedAt;
 }
-const checkpointVersion = event => event.change?.taskVersion ?? event.version;
+const maxLine = 65536;
 const ownershipEvent = type => type === "task.assign" || type === "task.unassign";
 
 // Validate the committed prefix in bounded memory. Normal context reads never scan it.
@@ -83,8 +97,8 @@ function history(file, offset, kind, key, expected, expectedOwnership, lastAt, v
   const fd = fs.openSync(file, "r");
   const hash = require("node:crypto").createHash("sha256");
   const buffer = Buffer.alloc(65536);
-  const allowed = kind === "proposal" ? ["proposal.revised"] : kind === "topic" ? ["spec.revised", "topic.archive", "topic.restore"] : ["plan.revised", "execution.linked", "task.assign", "task.unassign", "task.feedback", "task.checkpoint", ...require("./lifecycle.js").actions.map(action => `task.${action}`)];
-  let seq = 0, ownershipRevision = 0, carry = "", at;
+  const allowed = kind === "proposal" ? ["proposal.revised"] : ["plan.revised", "execution.linked", "task.assign", "task.unassign", "task.feedback", "task.progress", ...require("./lifecycle.js").actions.map(action => `task.${action}`)];
+  let seq = 0, revision = 0, ownershipRevision = 0, carry = "", at;
   try {
     for (let pos = 0; pos < offset;) {
       const n = fs.readSync(fd, buffer, 0, Math.min(buffer.length, offset - pos), pos);
@@ -93,13 +107,21 @@ function history(file, offset, kind, key, expected, expectedOwnership, lastAt, v
       hash.update(buffer.subarray(0, n));
       const lines = (carry + buffer.toString("latin1", 0, n)).split("\n");
       carry = lines.pop();
-      check(carry.length <= 1024, "Invalid event length");
-      for (const line of lines) {
+      check(carry.length <= maxLine, "Invalid event length");
+      for (const raw of lines) {
+        check(raw.length <= maxLine, "Invalid event length");
+        const line = Buffer.from(raw, "latin1").toString("utf8");
         const event = JSON.parse(line);
         const typeValid = seq === 0 ? event.type === `${kind}.created` : allowed.includes(event.type);
         seq++;
         const change = event.change;
-        if (change !== undefined) {
+        const reporting = event.type === "task.progress";
+        if (reporting) progress.validate(change, true);
+        else {
+          revision++;
+          at = event.at;
+        }
+        if (!reporting && change !== undefined) {
           check(change && typeof change === "object" && !Array.isArray(change), "Invalid change");
           if (change.nodeId !== undefined) id(change.nodeId);
           if (change.targetId !== undefined) id(change.targetId);
@@ -114,26 +136,17 @@ function history(file, offset, kind, key, expected, expectedOwnership, lastAt, v
               check(change.proposalId === null, "Invalid unassigned proposal owner");
             }
           }
-          const progressKeys = ["checkpointId", "generation", "checkpointHash", "completed", "total", "taskVersion"];
-          if (event.type === "task.checkpoint") {
-            check(checkpointVersion(event) === seq - ownershipRevision, "Invalid checkpoint task version");
-            id(change.nodeId); id(change.checkpointId);
-            version(change.generation);
-            check(/^[a-f0-9]{64}$/.test(change.checkpointHash), "Invalid checkpoint event digest");
-            for (const n of [change.completed, change.total]) check(n === undefined || (Number.isSafeInteger(n) && n >= 0), "Invalid checkpoint event quantity");
-          }
           check(Object.keys(change).every(k => ["status", "planRevision", "nodeId", "nodeStatus", "targetId"].includes(k) ||
-            (event.type === "task.checkpoint" && progressKeys.includes(k)) ||
             (binding && ["ownershipRevision", "proposalId", "previousProposalId"].includes(k))), "Invalid change field");
         }
-        check(typeValid && event.id === key && event.version === seq &&
+        const eventRevision = revision - ownershipRevision;
+        check(typeValid && event.id === key && event.version === eventRevision && (event.seq === seq || (kind === "proposal" && event.seq === undefined && event.version === seq)) &&
           typeof event.at === "string" && new Date(event.at).toISOString() === event.at &&
-          line === JSON.stringify({ id: key, version: seq, type: event.type, at: event.at, change }), "Invalid event history");
-        at = event.at;
-        if (visit) visit(JSON.parse(Buffer.from(line, "latin1").toString("utf8")));
+          line === JSON.stringify({ id: key, version: eventRevision, seq: event.seq, type: event.type, at: event.at, change }), "Invalid event history");
+        if (visit) visit(event);
       }
     }
-    check(!carry && seq === expected && ownershipRevision === expectedOwnership && (!lastAt || at === lastAt), "Event history does not match current record");
+    check(!carry && revision === expected && ownershipRevision === expectedOwnership && (!lastAt || at === lastAt), "Event history does not match current record");
     return hash.digest("hex");
   } finally { fs.closeSync(fd); }
 }
@@ -159,39 +172,75 @@ function readRound(dir, index, ref) {
   check(["snapshot", "outcome", "runId"].every(k => ref[k] === report[k]), "Review archive identity mismatch");
   return report;
 }
-function checkpointFile(dir, ref) {
-  const key = digest(encode([ref.planRevision, ref.generation, ref.nodeId, ref.checkpointId]));
-  const archive = path.join(dir, "checkpoints");
-  if (stat(archive)) check(stat(archive).isDirectory(), "Invalid checkpoint directory");
-  return path.join(archive, `${key}.json`);
+// Walk backwards only as far as the latest requested steps. Split bytes before decoding UTF-8.
+function* recent(file, size) {
+  check(stat(file)?.isFile(), "Missing event log");
+  const fd = fs.openSync(file, "r");
+  let rest = Buffer.alloc(0);
+  try {
+    while (size > 0) {
+      const chunk = Buffer.alloc(Math.min(size, 16384));
+      size -= chunk.length;
+      check(fs.readSync(fd, chunk, 0, chunk.length, size) === chunk.length, "Truncated event log");
+      const data = Buffer.concat([chunk, rest]);
+      check(data.at(-1) === 10, "Incomplete event log");
+      let end = data.length - 1;
+      while (end > 0) {
+        const index = data.lastIndexOf(10, end - 1);
+        if (index < 0 && size) break;
+        check(end - index <= maxLine + 1, "Invalid event length");
+        yield JSON.parse(data.toString("utf8", index + 1, end));
+        end = index;
+      }
+      rest = data.subarray(0, end + 1);
+      check(rest.length <= maxLine + 1, "Invalid event length");
+    }
+  } finally { fs.closeSync(fd); }
 }
-function readCheckpoint(dir, ref) {
-  const file = checkpointFile(dir, ref);
-  if (!stat(file)) return;
-  const raw = read(file);
-  const value = JSON.parse(raw);
-  checkpoint.checkpoint(value);
-  check(raw === encode(value) && ["planRevision", "generation", "nodeId", "checkpointId"].every(key => ref[key] === value[key]), "Checkpoint identity mismatch");
-  if (ref.checkpointHash !== undefined) check(digest(raw) === ref.checkpointHash, "Checkpoint archive changed");
-  return value;
+function latestProgress(root, task, nodes) {
+  const pending = new Map(nodes.filter(n => progress.isTracked(n) && n.status !== "pending" && n.status !== "ready").map(n => [n.id, n]));
+  if (!task.progressGeneration || !pending.size) return;
+  const file = path.join(folder(root, "task", task.id), "events.jsonl");
+  for (const e of recent(file, stat(file)?.size)) {
+    if (e.version < task.progressGeneration) break;
+    if (e.type !== "task.progress") continue;
+    const p = e.change;
+    if (p.generation !== task.progressGeneration || p.planRevision !== task.planRevision || !pending.has(p.nodeId)) continue;
+    if (p.attempt !== pending.get(p.nodeId).attempt) continue;
+    progress.validate(p, true);
+    pending.get(p.nodeId).progress = { ...p, seq: e.seq, at: e.at };
+    pending.delete(p.nodeId);
+    if (!pending.size) break;
+  }
 }
-function apply(root, tx) {
-  const { kind, current, priorHash, content, previous, offset, event } = tx;
-  const dir = folder(root, kind, current.id);
-  record(kind, current.id, current);
+function nextSequence(log, offset) {
+  if (!offset) return 1;
+  for (const event of recent(log, offset)) {
+    const next = event.seq + 1;
+    version(next);
+    return next;
+  }
+  throw new Error("Missing event tail");
+}
+function apply(root, tx, recovering = false) {
+  const { kind, priorHash, content, previous, offset, event } = tx;
+  const dir = folder(root, kind, event.id);
   const file = path.join(dir, `${kind}.json`);
   const old = stat(file) ? read(file) : null;
+  const reporting = event.type === "task.progress";
+  const current = reporting ? JSON.parse(old) : tx.current;
+  record(kind, event.id, current);
   const next = encode(current);
+  if (reporting) check(digest(old) === priorHash, "Progress snapshot changed during recovery");
   check(old === next || (old === null ? priorHash === null : digest(old) === priorHash), "Recovery conflict");
-  const topic = kind === "topic";
   const proposal = kind === "proposal";
-  const aux = path.join(dir, proposal ? "proposal.md" : topic ? "spec.md" : "graph.json");
+  const aux = path.join(dir, proposal ? "proposal.md" : "graph.json");
   if (content !== undefined) {
     text(content);
-    check(digest(content) === (proposal ? current.bodyHash : topic ? current.specHash : current.graphHash), "Invalid transaction content");
+    check(digest(content) === (proposal ? current.bodyHash : current.graphHash), "Invalid transaction content");
     if (kind === "task") graph(JSON.parse(content));
   }
-  check(event.version === eventVersion(current) && event.id === current.id && event.at === eventTime(current), "Invalid event identity");
+  check(event.version === current.version && event.id === current.id && (reporting || event.at === eventTime(current)), "Invalid event identity");
   const ownershipRevision = current.ownership?.revision ?? 0;
   const binding = event.change?.ownershipRevision;
   if (binding !== undefined) {
@@ -199,8 +248,15 @@ function apply(root, tx) {
       event.change.proposalId === (current.proposalId ?? null), "Invalid ownership transaction");
   }
   const log = path.join(dir, "events.jsonl");
-  check(history(log, offset, kind, current.id, event.version - 1, ownershipRevision - Number(binding !== undefined)) === tx.historyHash,
-    "Event history changed during recovery");
+  if (reporting) {
+    progress.validate(event.change, true);
+    check(kind === "task" && old === next && event.change.generation === current.progressGeneration && event.change.planRevision === current.planRevision, "Invalid progress transaction");
+    if (recovering) history(log, offset, kind, current.id, eventVersion(current), ownershipRevision, eventTime(current));
+  } else {
+    check(history(log, offset, kind, current.id, eventVersion(current) - 1, ownershipRevision - Number(binding !== undefined)) === tx.historyHash,
+      "Event history changed during recovery");
+  }
+  check(event.seq === (proposal ? current.version : nextSequence(log, offset)), "Invalid event sequence");
   const bytes = Buffer.from(JSON.stringify(event) + "\n");
   const size = stat(log)?.size ?? 0;
   if (size > offset) {
@@ -218,7 +274,7 @@ function apply(root, tx) {
     directory(revisions);
     version(previous.revision);
     text(previous.content);
-    const archive = path.join(revisions, kind === "proposal" ? `proposal-${previous.revision}.json` : topic ? `spec-${previous.revision}.md` : `plan-${previous.revision}.json`);
+    const archive = path.join(revisions, kind === "proposal" ? `proposal-${previous.revision}.json` : `plan-${previous.revision}.json`);
     if (stat(archive)) check(read(archive) === previous.content, "Revision conflict");
     else replace(archive, previous.content);
   }
@@ -230,26 +286,13 @@ function apply(root, tx) {
     if (stat(dest)) check(read(dest) === tx.round, "Review conflict");
     else replace(dest, tx.round);
   }
-  if (event.type === "task.checkpoint") {
-    const { change } = event;
-    const item = current.checkpoints?.[change.nodeId];
-    check(item && item.version === checkpointVersion(event) && item.version === current.version && item.checkpointId === change.checkpointId && item.generation === change.generation &&
-      item.at === event.at && item.planRevision === change.planRevision && item.progress.completed === change.completed && item.progress.total === change.total,
-    "Invalid checkpoint transaction");
-    const raw = encode(item);
-    check(digest(raw) === change.checkpointHash, "Invalid checkpoint digest");
-    const file = checkpointFile(dir, item);
-    directory(path.dirname(file));
-    if (stat(file)) check(read(file) === raw, "Checkpoint archive conflict");
-    else replace(file, raw);
-  }
   if (content !== undefined) replace(aux, content);
   else if (previous && kind === "task" && !current.graphHash && stat(aux)) fs.unlinkSync(aux);
-  replace(file, next);
+  if (!reporting) replace(file, next);
   appendEvent(dir, bytes, size - offset);
   fs.unlinkSync(path.join(root, ".pending.json"));
   flush(root);
-  return current;
+  return reporting ? { ...event.change, at: event.at, seq: event.seq } : current;
 }
 function commit(root, kind, current, type, prior, content, previous, change = {}) {
   const dir = folder(root, kind, current.id);
@@ -257,7 +300,7 @@ function commit(root, kind, current, type, prior, content, previous, change = {}
     const archive = path.join(dir, "revisions");
     if (stat(archive)) {
       check(stat(archive).isDirectory(), "Invalid revisions directory");
-      const name = kind === "proposal" ? `proposal-${previous.revision}.json` : kind === "topic" ? `spec-${previous.revision}.md` : `plan-${previous.revision}.json`;
+      const name = kind === "proposal" ? `proposal-${previous.revision}.json` : `plan-${previous.revision}.json`;
       check(!stat(path.join(archive, name)), "Revision already exists");
     }
   }
@@ -265,11 +308,12 @@ function commit(root, kind, current, type, prior, content, previous, change = {}
   const logInfo = stat(log);
   check(!prior || (logInfo?.isFile() && logInfo.size > 0), "Missing event log");
   const offset = logInfo?.size ?? 0;
-  const seq = eventVersion(current);
-  const event = { id: current.id, version: seq, type, at: eventTime(current),
-    change: { status: current.status, planRevision: current.planRevision, ...change,
-      ...(type === "task.checkpoint" && seq !== current.version ? { taskVersion: current.version } : {}) } };
-  const historyHash = history(log, offset, kind, current.id, prior ? eventVersion(prior) : 0, prior?.ownership?.revision ?? 0, prior && eventTime(prior));
+  const reporting = type === "task.progress";
+  const event = { id: current.id, version: current.version, seq: kind === "proposal" ? current.version : nextSequence(log, offset), type,
+    at: reporting ? new Date().toISOString() : eventTime(current),
+    change: reporting ? change : { status: current.status, planRevision: current.planRevision, ...change } };
+  check(Buffer.byteLength(JSON.stringify(event)) <= maxLine, "Invalid event length");
+  const historyHash = reporting ? undefined : history(log, offset, kind, current.id, prior ? eventVersion(prior) : 0, prior?.ownership?.revision ?? 0, prior && eventTime(prior));
   let round;
   if (kind === "task" && current.reports?.length > (prior?.reports?.length ?? 0)) {
     const reviews = path.join(dir, "reviews");
@@ -279,7 +323,7 @@ function commit(root, kind, current, type, prior, content, previous, change = {}
     const { runId, snapshot, outcome } = report;
     current.reports[current.reports.length - 1] = { runId, snapshot, outcome, archiveHash: digest(round) };
   }
-  const tx = { kind, current, round, priorHash: prior ? digest(encode(prior)) : null, content, previous, offset, event, historyHash };
+  const tx = { kind, current: reporting ? undefined : current, round, priorHash: prior ? digest(encode(prior)) : null, content, previous, offset, event, historyHash };
   record(kind, current.id, current);
   const pending = path.join(root, ".pending.json");
   replace(pending, encode({ hash: digest(encode(tx)), tx }));
@@ -335,7 +379,11 @@ function locked(root, recover, action, interactive = false) {
       check(recover, "Pending transaction. Run recover first.");
       const { hash, tx } = JSON.parse(read(pending));
       check(hash === digest(encode(tx)), "Damaged transaction journal");
-      return apply(root, tx);
+      if (recover === "proposal") check(tx?.kind === "proposal", "Use Task recovery for pending Task writes");
+      check(tx?.event && typeof tx.event === "object", "Damaged transaction event");
+      check(Object.hasOwn(tx.event, "seq"),
+        "Unsupported transaction journal without an event sequence. Keep .pending.json intact. Run tasks --workspace <directory> recover with the version that wrote the journal, then retry with this version.");
+      return apply(root, tx, true);
     }
     return recover ? { recovered: false } : action();
   } finally { fs.unlinkSync(lock); }
@@ -349,4 +397,4 @@ function events(root, kind, record) {
   history(file, stat(file)?.size, kind, record.id, eventVersion(record), record.ownership?.revision ?? 0, eventTime(record));
   return read(file).trimEnd().split("\n").map(line => JSON.parse(line));
 }
-module.exports = { readRound, readCheckpoint, checkpointVersion, open, locked, commit, stat, folder, read, events, scanEvents, replace, directory, flush };
+module.exports = { readRound, latestProgress, open, locked, commit, stat, folder, read, events, scanEvents, replace, directory, flush };

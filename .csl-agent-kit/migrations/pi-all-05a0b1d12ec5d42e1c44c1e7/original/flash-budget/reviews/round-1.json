@@ -1,0 +1,85 @@
+{
+  "taskId": "flash-budget",
+  "snapshot": "snapshot:flash-budget:c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8",
+  "files": [
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/bench.mjs",
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/cases.mjs",
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/labels.txt",
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/report.md",
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/score.py",
+    ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/scores.csv"
+  ],
+  "runId": "2b6f11c7-e3c0-49cc-ad18-fb97541ac331",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/preview.log",
+      "sha256": "94049e64755548ebe3bb6ccc2b04d3c622dbffc903a7d82c7ed85e58b2804de5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/rubric.md",
+      "sha256": "e664591972a652669cfd2857c77d8fb931e2511fca085d9ad9ab0aecbd0512e5"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-messages01-2G.json",
+      "sha256": "cfef05ece4951018105f2e9824dd6ef5c3337150860f482021ebdf5c0c139cb3"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-messages10-1G.json",
+      "sha256": "dfd41b440a59a2ab9859662d234f4f229750ff3c7d22c2bc7113d34eab5f9d79"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-publish10-1G.json",
+      "sha256": "ae5fb97a5127963b8413de770d4081506fabebb01f2897c003239ceaa028f5de"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/16384-quota01-2G.json",
+      "sha256": "5a9530dbf5bff844ab7631eac755f65ea3cfd8b86e3cee377b168b3963d62065"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/2300-labels01-2G.json",
+      "sha256": "3d6e3508bdb4e670a03fd94f421b2224f07039a6f92d6bfbc24398f4434eb310"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-labels00-2G.json",
+      "sha256": "2a36f1446d8576a371015cf033adfa63c245e8a8274e2ed596e04a6ca8269018"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-messages11-1G.json",
+      "sha256": "d5b88e170bca7a2dadd8fe9bc2a4c946aeb8f0c11af787462c8a2df6dcca8328"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/retry-16384-messages01-2H.json",
+      "sha256": "70eb79eec94e75d80c4c11079c9693de2b8ef02d8c19765532561ceaa0aec057"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/2300-publish00-2G.json",
+      "sha256": "8c2562c92eb6dfebf01ea0d936c5455fa316462ba9e657faf37dbdb9d19771e9"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/4096-publish10-2G.json",
+      "sha256": "719463b58d7809aeb55fab19b06fa72289306c4674a916912b285e3c6cf8d0ef"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/8192-quota01-1G.json",
+      "sha256": "24afc7fd614e53cff6c86b70ad300c256a2a44268081bf156cedc8b8b083a413"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/flash-budget/evidence/retry-8192-quota01-1H.json",
+      "sha256": "a0ebf1b4b8d719f3ab931456d67a24bd41d6b5753164111f40bb81e88e7a55bf"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Performed one independent, read-only static review of snapshot flash-budget:c95c332d8bfb6bff7d2f85fb5e9951e1871d73c19046728731c27cc7edb801e8. Read all six review.files from the beginning through every continuation, plus the supplied rubric, historical preview and report parser. Traced cases.mjs configuration construction and public api.mjs entry points: quota scaling and remaining-value guards, messages numeric/string ordering and boxed/primitive empty bodies, publish timer and microtask completion, and labels spelling preservation. Traced bench.mjs setup, four-budget G grid, fresh sessions, recorded errors, one sequential H recovery with max(8192, original budget), and absence of first-output transfer. Traced score.py first/policy selection, distinct-root deduplication, failure exclusion, expected configuration bits, and cumulative attempt accounting. Inspected all seven requested counterevidence samples: 16384 messages01-2, messages10-1, publish10-1 and quota01-2; 2300 labels01-2; 4096 labels00-2 and messages11-1. Each contains evidence.counterevidence, which the strict observation schema in pi/lib/subagent-review-report.ts:7 rejects; their recorded errors, ! labels and invalid first-stage score rows agree. Static inspection shows that removing those extra fields leaves the required report fields and outcome/findings consistency intact. Also inspected retry-16384-messages01-2H: its new session, unchanged input hash, changed prompt, valid report and usage reconcile with the policy score row (41074 ms, 4 calls, 10804 tokens). Inspected both reported false-positive examples: the single-await notify callback runs before api.run resumes, supporting labels b and ab respectively and the corresponding false-positive counts. Inspected the unrecovered 8192 quota pair: the first uses effect instead of required impact, and recovery adds forbidden status; both remain invalid and receive no credit. No supported consequential defect was demonstrated.",
+  "authorEvidence": "Examined report.md, labels.txt, every scores.csv row, the historical preview.log and rubric.md, and twelve raw records covering the seven required samples, one successful recovery, two false-positive examples and the unrecovered quota pair. The author reports executing the fixture witnesses, parser checks and aggregate accounting. Those execution results are inherited evidence; this review independently inspected their logic and sampled consistency without executing them. The reported stage totals are consistent with the visible scoring rules and score-row validity, exactness and false-positive classifications.",
+  "limits": "Static review only. No parser, scorer, fixtures, experiments or tests were executed, and no files or task state were changed. All supplied snapshot pages were read, but raw-result inspection was sampled rather than a semantic audit of all 144 records. Aggregate token, cost and timing totals were not independently recomputed by execution; backend reasoning allocation and completeness of usage for failed requests remain outside this review's evidence. Git identifies bench.mjs as untracked, so its empty Git diff does not establish snapshot identity. Snapshot hashing and drift enforcement, including untracked files, remain host-owned as specified. This report covers the supplied snapshot and issues no completion authorization."
+}

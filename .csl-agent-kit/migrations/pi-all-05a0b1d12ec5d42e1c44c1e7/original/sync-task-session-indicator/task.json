@@ -1,0 +1,137 @@
+{
+  "schema": "task/v2",
+  "id": "sync-task-session-indicator",
+  "title": "同步校验会话活动与任务面板状态",
+  "version": 12,
+  "updatedAt": "2026-12-27T11:39:29.318Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T11:37:17.392Z",
+  "scope": "仅面板展示，保留任务生命周期、焦点与用户数据",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "display",
+      "description": "活动任务有真实运行信号才高亮和自动展开，空闲时紧凑呈现，保留进度和子代理状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "sync",
+      "description": "同步会话活动、任务和关联子代理显示"
+    },
+    {
+      "id": "check",
+      "description": "验证活动与空闲切换及进度展示"
+    }
+  ],
+  "startedAt": "2026-12-27T11:37:17.465Z",
+  "states": {
+    "sync": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:37:17.578Z",
+      "result": "会话事件和 isIdle 复核，运行任务与子代理展开，空闲保留进度和点击。",
+      "finishedAt": "2026-12-27T11:38:53.171Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-27T11:38:53.285Z",
+      "result": "读取 Coral 原任务以两种运行信号预览。运行时显示 7 个步骤，空闲时一行且保留 3/7。",
+      "finishedAt": "2026-12-27T11:39:28.310Z"
+    }
+  },
+  "results": {
+    "display": "检查 agent_start/end/settled 和刷新路径、关联执行与状态文本，Coral 渲染预览确认 idle 动画为 false，进度 3/7 不变。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "targetIds": [
+        "display"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/lib/task-projection.ts",
+      "targetIds": [
+        "display"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/task-renderer.ts",
+      "targetIds": [
+        "display"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "targetIds": [
+        "display"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "tests/pi-task-overlay.test.mjs",
+      "targetIds": [
+        "display"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "任务面板复核真实会话活动，空闲收起，保留进度。仅预览，未跑测试。类型检查受 panel-text.ts 已有重复键影响。",
+  "required": false,
+  "review": {
+    "reason": "范围限定于任务面板展示和回归用例，渲染预览直接核对展开与收起。不改任务数据、调度和权限，可刷新恢复，低风险且无强制审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "a3e2d5baa0e7261a4c6a4a34f09430c0bd7944e339713d182d1c8f47a7e75bf3",
+        "git": "5a088346d6f9a9ef2802babb993b02636a6528ce6a20ec2139d637b638450441"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "610fd062723a29f51058800abfc5785b0bc0736969abd82b94c36e358a07310b",
+        "git": "25a564610e23a57d49f3174f9bc494ddd9f7c1a1e030f2f2d2a38c3b12b2a789"
+      },
+      {
+        "file": "pi/lib/task-renderer.ts",
+        "sha256": "d68d7c1f136b0b06f788492bdf765c1ab63247f462de4e5088d4c59617c2599b",
+        "git": "dded93a621d3e509f8da01c599a21c6c81a15a21f4e5acca45c84ed7f50d580a"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "6c5c8b6b879b68f0e4dd13af61455487e9e87e132d9c1d2ee907037c493a20e1",
+        "git": "c2243fc1dc377128e31941e8bb160c6128a00484e13a3d60a51ca7235c57e768"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "15f8571b4458014cbc2aed34aece2875e6d472daf3f0c817be013349d1a5aa58",
+        "git": "26988b6b408cc6ed4909c551b0ee6639f2538cdb13adb5ecdd6b22418b15b264"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "854503abfda87abcfc7a56399002ce7cad0f87340e1aa9316a95c840fb39fd14",
+    "snapshot": "snapshot:sync-task-session-indicator:854503abfda87abcfc7a56399002ce7cad0f87340e1aa9316a95c840fb39fd14"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "Coral 任务实数据预览，node --check 和 git diff --check 通过。TS 5.9 ES2023 仅报 panel-text.ts:43 原有重复键。",
+    "at": "2026-12-27T11:39:29.075Z"
+  },
+  "completedAt": "2026-12-27T11:39:29.318Z"
+}

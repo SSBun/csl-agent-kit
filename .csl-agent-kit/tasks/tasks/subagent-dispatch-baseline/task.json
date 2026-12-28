@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-dispatch-baseline",
   "title": "建立可复现的子代理调度评测基线",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "snapshot",
-      "description": "核查基线差异"
+      "description": "核查基线差异",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "cases",
-      "description": "准备盲测数据与执行说明"
+      "description": "准备盲测数据与执行说明",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T03:58:07.074Z",
@@ -68,9 +74,8 @@
   ],
   "summary": "新增离线对照矩阵和评分说明。提交版仍缺少旧通信场景依赖。",
   "review": {
-    "grade": "R2",
     "reason": "评测隔离和版本差异需独立核查",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "evals/subagent/dispatch.md",
@@ -120,6 +125,12 @@
       "kind": "review",
       "text": "独立审查未发现阻塞。历史版本及编译由主代理分别通过 git archive 和 tsc 核查，审查者未独立复现编译。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T04:02:10.344Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

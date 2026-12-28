@@ -1,0 +1,120 @@
+{
+  "taskId": "atomic-task-completion",
+  "snapshot": "snapshot:atomic-task-completion:9ae055913ee228dc5b32a5c40c85cd6cf0ce872a72fb5cec1f09e113b93bc236",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "9ae055913ee228dc5b32a5c40c85cd6cf0ce872a72fb5cec1f09e113b93bc236",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/store.js",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-projection.ts",
+    "pi/lib/task-status.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Defect] P1：统一工作流必须兼容历史任务，使已有任务仍可完成或恢复。",
+        "location": "bin/tasks/files.js:86、bin/tasks/files.js:125、bin/tasks/files.js:302",
+        "trigger": "升级前的 task/v2 任务已经写入 task.checkpoint 事件。新版本仍能通过 model.record 读取其 checkpoints 字段，但执行 complete 时，commit 调用 history；事件白名单已删除 task.checkpoint，旧事件的附加 change 字段也不被接受，因而抛出 Invalid event history。",
+        "impact": "这些任务即使目标证据和审查均满足，也无法完成。pause、block、reset 等恢复操作同样经过 commit/history，不能通过正常生命周期解除阻塞。问题发生在发布事务日志之前，任务保持旧状态。",
+        "fix": "保留旧 checkpoint 事件及其字段、版本序列的验证兼容分支，或提供明确且可恢复的迁移。增加使用升级前真实事件格式的历史任务用例，验证 complete 和恢复操作均能继续；无需恢复旧进度写入接口。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "首次自检后不强制二次 verify，complete 自动检查并原子收尾。",
+        "location": "bin/tasks/lifecycle.js:288；bin/tasks/store.js:250；bin/tasks/files.js:283",
+        "observed": "complete 直接检查节点、目标证据、评估、审查和未决反馈，缺少 verification 时自动生成并与 completed 状态一次提交。两个调用者 A/B 均受存储锁串行化；B 在 A 获取锁前先完成时，A 的 expected 检查失败，不会重复提交。提交中断由 pending journal 恢复，普通读取在恢复前阻断。旧 verify 仍由 CLI 接受。"
+      },
+      {
+        "requirement": "保留强制审查、复审和证据变化阻断。",
+        "location": "bin/tasks/lifecycle.js:37、234、251、288；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56",
+        "observed": "required:true 不会被 invalidate 清除，assess 不能降级；反馈绑定任务、指纹、快照和文件清单；complete 阻断未决 ledger/feedback。result 捕获交付文件身份，assess 比较目标快照，complete 再验证评估及审查追加证据。反例：注册文件在 result 后或 assess 后改变，分别被对应检查阻断，失败不会提交新版本。"
+      },
+      {
+        "requirement": "按影响复验并保留复审义务。",
+        "location": "bin/tasks/lifecycle.js:275；bin/tasks/lifecycle.js:75；skills/meta/task/references/operations.md:73",
+        "observed": "有 findings 的 report 仅清除 affectedTargetIds 指定目标的结果及文件快照；未指定时清除全部目标。required 和 ledger 保留，重新评估前仍需补齐结果；保留目标的文件如随修复改变，assess 的快照比较仍会要求刷新。"
+      },
+      {
+        "requirement": "Pi 会话隐藏评估及最后两步，并显示检测到的阻塞。",
+        "location": "pi/lib/current-plan.ts:66；pi/lib/task-projection.ts:55；pi/lib/task-status.ts:12；bin/tasks/store.js:389；pi/lib/task-workflow.ts:110",
+        "observed": "会话 closingSteps 和 Workflow phases 已移除评估、最终验证及完成步骤，强制审查仍保留。当前任务通过 previewCompletion 预演完成门禁，错误转换为 completionIssue，再投影为 blocked 行；任务空闲时也保留 blocked 行。预演在 transition 后、commit 前返回，不写任务状态。"
+      },
+      {
+        "requirement": "历史存储兼容。",
+        "location": "bin/tasks/model.js:88；bin/tasks/files.js:86、125、302",
+        "observed": "旧 checkpoints/checkpointGeneration 字段仍允许读取，这是兼容措施；但完整历史校验不再接受旧 task.checkpoint 事件，导致正常写入和完成路径失败，见 TR-1。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已核对用户提供的作者证据摘要：临时工作区免审直接完成、评估前后文件漂移阻断、面板预览、TypeScript 和 task 技能检查通过，未运行单测。未提供这些检查的原始输出及版本记录，故不作为本次执行证据。另完整阅读了指定测试文件；其中新增测试覆盖直接完成和文件漂移，但没有旧 checkpoint 事件的升级兼容场景。",
+    "limits": "本次为只读审查，完整顺序读取 review.files 的全部文件及续页，并检查相关差异、存储锁、事务恢复、证据校验和 Pi 消费路径；未运行测试或修改文件。工作区混有其他未提交改动，TR-1 报告的是当前完整快照对兼容保证的实际影响，不推定其改动归属。快照身份由宿主 reviewScope 校验，本次未独立重算指纹；宿主审查身份校验实现未纳入本次验证。"
+  },
+  "runId": "54aad6f0-c156-4f35-ba81-a89bc91d8efc",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/subagent-review-report.ts",
+      "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "cf67bbfd7fa453e3420ccc8f2b29c17a5eec4d4ecff6fdffc0c003498372d5bf"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "88035b97d00eff5927738df3f69e147e25224cd0b9846f5210b204778958d41b"
+    },
+    {
+      "file": "pi/lib/subagent-delegation.ts",
+      "sha256": "a01160f324039f19b69fda5f6e7531c794920dfe3e8e1ce480f941c7c7fbba6f"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "20fe1afeabffca173d61774ce55dab6a3167ed417b0aa1c8fe13fb9c8d642af8"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Defect] P1：统一工作流必须兼容历史任务，使已有任务仍可完成或恢复。 at bin/tasks/files.js:86、bin/tasks/files.js:125、bin/tasks/files.js:302. 升级前的 task/v2 任务已经写入 task.checkpoint 事件。新版本仍能通过 model.record 读取其 checkpoints 字段，但执行 complete 时，commit 调用 history；事件白名单已删除 task.checkpoint，旧事件的附加 change 字段也不被接受，因而抛出 Invalid event history。 → 这些任务即使目标证据和审查均满足，也无法完成。pause、block、reset 等恢复操作同样经过 commit/history，不能通过正常生命周期解除阻塞。问题发生在发布事务日志之前，任务保持旧状态。. 保留旧 checkpoint 事件及其字段、版本序列的验证兼容分支，或提供明确且可恢复的迁移。增加使用升级前真实事件格式的历史任务用例，验证 complete 和恢复操作均能继续；无需恢复旧进度写入接口。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "首次自检后不强制二次 verify，complete 自动检查并原子收尾。 (bin/tasks/lifecycle.js:288；bin/tasks/store.js:250；bin/tasks/files.js:283): complete 直接检查节点、目标证据、评估、审查和未决反馈，缺少 verification 时自动生成并与 completed 状态一次提交。两个调用者 A/B 均受存储锁串行化；B 在 A 获取锁前先完成时，A 的 expected 检查失败，不会重复提交。提交中断由 pending journal 恢复，普通读取在恢复前阻断。旧 verify 仍由 CLI 接受。\n保留强制审查、复审和证据变化阻断。 (bin/tasks/lifecycle.js:37、234、251、288；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56): required:true 不会被 invalidate 清除，assess 不能降级；反馈绑定任务、指纹、快照和文件清单；complete 阻断未决 ledger/feedback。result 捕获交付文件身份，assess 比较目标快照，complete 再验证评估及审查追加证据。反例：注册文件在 result 后或 assess 后改变，分别被对应检查阻断，失败不会提交新版本。\n按影响复验并保留复审义务。 (bin/tasks/lifecycle.js:275；bin/tasks/lifecycle.js:75；skills/meta/task/references/operations.md:73): 有 findings 的 report 仅清除 affectedTargetIds 指定目标的结果及文件快照；未指定时清除全部目标。required 和 ledger 保留，重新评估前仍需补齐结果；保留目标的文件如随修复改变，assess 的快照比较仍会要求刷新。\nPi 会话隐藏评估及最后两步，并显示检测到的阻塞。 (pi/lib/current-plan.ts:66；pi/lib/task-projection.ts:55；pi/lib/task-status.ts:12；bin/tasks/store.js:389；pi/lib/task-workflow.ts:110): 会话 closingSteps 和 Workflow phases 已移除评估、最终验证及完成步骤，强制审查仍保留。当前任务通过 previewCompletion 预演完成门禁，错误转换为 completionIssue，再投影为 blocked 行；任务空闲时也保留 blocked 行。预演在 transition 后、commit 前返回，不写任务状态。\n历史存储兼容。 (bin/tasks/model.js:88；bin/tasks/files.js:86、125、302): 旧 checkpoints/checkpointGeneration 字段仍允许读取，这是兼容措施；但完整历史校验不再接受旧 task.checkpoint 事件，导致正常写入和完成路径失败，见 TR-1。",
+  "authorEvidence": "已核对用户提供的作者证据摘要：临时工作区免审直接完成、评估前后文件漂移阻断、面板预览、TypeScript 和 task 技能检查通过，未运行单测。未提供这些检查的原始输出及版本记录，故不作为本次执行证据。另完整阅读了指定测试文件；其中新增测试覆盖直接完成和文件漂移，但没有旧 checkpoint 事件的升级兼容场景。",
+  "limits": "本次为只读审查，完整顺序读取 review.files 的全部文件及续页，并检查相关差异、存储锁、事务恢复、证据校验和 Pi 消费路径；未运行测试或修改文件。工作区混有其他未提交改动，TR-1 报告的是当前完整快照对兼容保证的实际影响，不推定其改动归属。快照身份由宿主 reviewScope 校验，本次未独立重算指纹；宿主审查身份校验实现未纳入本次验证。"
+}

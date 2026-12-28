@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "commit-guard-ui-optimization",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交 Guard 界面优化及配套改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将本次Guard界面优化、预览和必要配套运行时及记录提交为本地Git提交，保留无关工作区改动及既有待审查状态，不推送远端。"
+    }
+  ],
+  "scope": "本地提交 Guard UI 优化、预览和设计稿，以及当前浮层所依赖的 Guard 模型、控制与恢复代码、文档和记录。排除 memory、SOP、插件注册和通用规则改动。仅暂存相关任务索引项，保留其余工作区内容。不推送远端。提交不表示待审查功能已通过审查。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-guard-ui-optimization.md",
+    "sha256": "bfd6435d1001ad418837b1eb8bb91360185c631880e8adae160a79ace4fb4c5d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 14:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对依赖和改动范围，精确暂存相关文件及任务索引。\n2. 检查实际暂存内容，创建本地提交。\n3. 核对提交树与文件清单、剩余工作区和审查状态，记录提交结果。",
+    "result": "- T1: 已创建本地提交0b9dafd（feat: redesign Guard overlay with Signal rail），100个文件与预定清单完全匹配；Guard源码字节一致、暂存区空、四项Blocked审查状态保留，无关改动未提交，未push。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 0b9dafd提交存在，100文件集合与清单相等；Guard源码与工作区一致，暂存区无剩余内容，其他改动保留。没有push，没有运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

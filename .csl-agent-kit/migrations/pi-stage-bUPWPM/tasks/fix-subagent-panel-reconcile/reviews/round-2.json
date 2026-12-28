@@ -1,0 +1,97 @@
+{
+  "taskId": "fix-subagent-panel-reconcile",
+  "snapshot": "snapshot:fix-subagent-panel-reconcile:2ac85d940f0d0a3d4fba2723555166bbe22879b40e0b162f11bdca910eaa045a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2ac85d940f0d0a3d4fba2723555166bbe22879b40e0b162f11bdca910eaa045a",
+  "files": [
+    "evals/role-e2e.mjs",
+    "pi/extensions/csl-panel.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/subagent-roles.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1: prior proposal assignment and unassignment must not cause false drift after owner task.report.",
+        "location": "pi/lib/subagent-roles.ts:41-61; bin/tasks/store.js:275-293; bin/tasks/files.js:66-67",
+        "observed": "Registration now captures saved.version plus ownership.revision, matching the timeline sequence domain. Assignment and unassignment history therefore cannot cause the registration's own task.feedback event to appear after the boundary. The matching task.report is accepted; subsequent events remain restricted to task.verify and task.complete for a passed review."
+      },
+      {
+        "requirement": "Owner task.report followed by reconcile or repeated wait must preserve a valid completed review.",
+        "location": "bin/tasks/lifecycle.js:206-240; pi/lib/subagent-roles.ts:47-63; pi/lib/subagent-runtime.ts:918-929,1023-1092",
+        "observed": "Report archives the exact feedback. Validation compares the expanded archive with registered feedback and checks snapshot, plan revision, state and event ordering. Both reconcile and wait call this validation. Reset, pause, cancellation and intervening execution changes fail the guards rather than being mistaken for an owner report."
+      },
+      {
+        "requirement": "Reviewed file drift must remain rejected after owner reporting.",
+        "location": "pi/lib/subagent-roles.ts:62-68; bin/tasks/lifecycle.js:91-95; skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56-64",
+        "observed": "The accepted post-report path still verifies current file hashes and captured Git identities, including additional workspace evidence. A changed reviewed file throws; runtime result handling marks the run failed and clears its output."
+      },
+      {
+        "requirement": "The main panel must visibly show slow, stalled and needs reply states.",
+        "location": "pi/lib/subagent-runtime.ts:491-520; pi/extensions/csl-subagent.ts:66-82; pi/extensions/csl-panel.ts:19-21,179-192; pi/lib/panel-text.ts:6",
+        "observed": "Health changes and parent requests trigger publication. The panel includes unfinished, nonqueued agents in all three attention states and forces their translated status labels visible even when status text is disabled. Recovery to normal republishes running status; finished agents are excluded."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 resolved by static inspection: registration.sequence now uses the same task-version-plus-ownership-revision domain as timeline events, covering prior assignment and unassignment history while retaining invalidating-transition guards."
+    ],
+    "authorEvidence": "No execution results or separate author evidence were supplied. Inspected evals/role-e2e.mjs:202-207 assertions cover report, reconcile, repeated wait and subsequent file drift, but the fixture contains no proposal ownership history. These assertions were not executed.",
+    "limits": "Read-only static review; no tests run. Read all 13 supplied files from the beginning through every continuation and the granted subagent-health.ts excerpt; inspected relevant diffs. No supported blocking defect found. The supplied snapshot fingerprint could not be independently recomputed with the available tools."
+  },
+  "runId": "4afcdf8d-311b-4ae2-808e-b3a7d44be49c",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "81c4a35ddebdb39d47aef39a75720fcd1266074dedca2e123d8aad581d95864d"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "519cdcdb0dac9f13ee7d532ed5a960c2a4bf5fc12c18bb25e38d1ebb4f628e59"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306"
+    },
+    {
+      "file": "pi/lib/workspace-preview.ts",
+      "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "pi/lib/subagent-health.ts",
+      "sha256": "5f22aaf07587270bb9d61933c27b38e95530694e94b6bb532dae2a0870284c08"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 resolved by static inspection: registration.sequence now uses the same task-version-plus-ownership-revision domain as timeline events, covering prior assignment and unassignment history while retaining invalidating-transition guards."
+  ],
+  "checks": "TR-1: prior proposal assignment and unassignment must not cause false drift after owner task.report. (pi/lib/subagent-roles.ts:41-61; bin/tasks/store.js:275-293; bin/tasks/files.js:66-67): Registration now captures saved.version plus ownership.revision, matching the timeline sequence domain. Assignment and unassignment history therefore cannot cause the registration's own task.feedback event to appear after the boundary. The matching task.report is accepted; subsequent events remain restricted to task.verify and task.complete for a passed review.\nOwner task.report followed by reconcile or repeated wait must preserve a valid completed review. (bin/tasks/lifecycle.js:206-240; pi/lib/subagent-roles.ts:47-63; pi/lib/subagent-runtime.ts:918-929,1023-1092): Report archives the exact feedback. Validation compares the expanded archive with registered feedback and checks snapshot, plan revision, state and event ordering. Both reconcile and wait call this validation. Reset, pause, cancellation and intervening execution changes fail the guards rather than being mistaken for an owner report.\nReviewed file drift must remain rejected after owner reporting. (pi/lib/subagent-roles.ts:62-68; bin/tasks/lifecycle.js:91-95; skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56-64): The accepted post-report path still verifies current file hashes and captured Git identities, including additional workspace evidence. A changed reviewed file throws; runtime result handling marks the run failed and clears its output.\nThe main panel must visibly show slow, stalled and needs reply states. (pi/lib/subagent-runtime.ts:491-520; pi/extensions/csl-subagent.ts:66-82; pi/extensions/csl-panel.ts:19-21,179-192; pi/lib/panel-text.ts:6): Health changes and parent requests trigger publication. The panel includes unfinished, nonqueued agents in all three attention states and forces their translated status labels visible even when status text is disabled. Recovery to normal republishes running status; finished agents are excluded.",
+  "authorEvidence": "No execution results or separate author evidence were supplied. Inspected evals/role-e2e.mjs:202-207 assertions cover report, reconcile, repeated wait and subsequent file drift, but the fixture contains no proposal ownership history. These assertions were not executed.",
+  "limits": "Read-only static review; no tests run. Read all 13 supplied files from the beginning through every continuation and the granted subagent-health.ts excerpt; inspected relevant diffs. No supported blocking defect found. The supplied snapshot fingerprint could not be independently recomputed with the available tools."
+}

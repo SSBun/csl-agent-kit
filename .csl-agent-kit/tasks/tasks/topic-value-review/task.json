@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "topic-value-review",
   "title": "评审 Topic 职责与保留价值",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "核实行为与使用"
+      "description": "核实行为与使用",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "evaluate",
-      "description": "评估替代方案与建议"
+      "description": "评估替代方案与建议",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T03:33:31.537Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "保留可选跨任务规格，优先修复重新采纳导致的进度重置，再衡量复用。未运行测试套件或 GUI。",
   "review": {
-    "grade": "R0",
     "reason": "仅聊天评审，无交付文件变动。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "3ec938a150781f1730bcf0d5548c4b593492429c9311d7b76ea12e0fa9558bcf",
@@ -61,5 +66,13 @@
     "evidence": "已核对 CLI 统计、隔离复现输出、视图与生命周期实现。区分历史记录和当前原生使用。",
     "at": "2026-12-16T03:34:43.329Z"
   },
-  "completedAt": "2026-12-16T03:34:43.438Z"
+  "completedAt": "2026-12-16T03:34:43.438Z",
+  "notes": [
+    {
+      "at": "2026-12-16T03:34:43.329Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

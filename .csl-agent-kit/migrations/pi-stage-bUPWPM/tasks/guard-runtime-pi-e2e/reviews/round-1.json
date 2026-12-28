@@ -1,0 +1,163 @@
+{
+  "taskId": "guard-runtime-pi-e2e",
+  "snapshot": "snapshot:guard-runtime-pi-e2e:2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d",
+  "files": [
+    "experiments/guard-runtime/README.md",
+    "experiments/guard-runtime/e2e.mjs",
+    "experiments/guard-runtime/guard.mjs",
+    "experiments/guard-runtime/live.mjs",
+    "experiments/guard-runtime/pi.mjs",
+    "experiments/guard-runtime/runtime.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "真实 Pi 会话适配，隔离旧系统及外部写入工具",
+        "location": "experiments/guard-runtime/pi.mjs:7–41；node_modules/@earendil-works/pi-coding-agent/dist/core/sdk.js:145–160",
+        "observed": "实际入口调用 createAgentSession，每轮使用独立内存 Session；显式提供唯一自定义工具和空资源加载器。SDK 将显式 tools 列表作为工具选择及允许范围，适配器还在发送请求前检查实际工具名。默认 Shell、文件工具或扩展被意外加载这一反例受到这些守卫阻断。"
+      },
+      {
+        "requirement": "主 Agent 从自然语言生成本地报告计划，创建与启动分离",
+        "location": "experiments/guard-runtime/guard.mjs:80–91；experiments/guard-runtime/pi.mjs:45–82；experiments/guard-runtime/runtime.mjs:27–42",
+        "observed": "create 经真实 Pi 的 configure_guard 生成计划，仅持久化 waiting 状态；start 才启动后台运行。可识别的轮数、间隔、长度及关键词覆盖模型输出，并强制全部轮次成功。模型误读示例中的轮数和关键词有 E2E 断言；其他自然语言仍依赖模型，README 已明确要求启动前核对。"
+      },
+      {
+        "requirement": "真实工具证据自动验收，拒绝口头完成及重复写入",
+        "location": "experiments/guard-runtime/runtime.mjs:94–115；experiments/guard-runtime/pi.mjs:85–99；experiments/guard-runtime/e2e.mjs:68–81",
+        "observed": "save_report 在事务内核对运行状态、操作、尝试和有效租约，再检查正文并保存会话及调用 ID；操作和尝试有唯一约束。结算只读取匹配数据库回执，不读取模型完成声明。无回执进入有限重试，已有回执则计入 verified；重复调用无法产生第二份报告。"
+      },
+      {
+        "requirement": "后台异常恢复、有限重试及重复启动隔离",
+        "location": "experiments/guard-runtime/guard.mjs:28–77；experiments/guard-runtime/runtime.mjs:50–85、107–126",
+        "observed": "监控器最多重启三次；调度器领取工作前获取五秒租约，并周期续租。恢复先在事务内核对旧尝试回执，再替换工作令牌：已有提交结算成功，无提交按 1、2、4 秒退避。旧尝试的迟到写入因令牌或尝试不匹配被拒绝；重复启动由租约阻止重复领取。整机或监控器退出后需手动 start，符合已声明边界。"
+      },
+      {
+        "requirement": "暂停、恢复、停止以及取消后的迟到结果隔离",
+        "location": "experiments/guard-runtime/runtime.mjs:128–155；experiments/guard-runtime/guard.mjs:50–57、115–118",
+        "observed": "暂停和停止先在数据库事务中撤销 worker 资格，保留已提交报告并清除未提交尝试；调度器随后发现续租失败并结束子进程。即使此期间模型返回，save 的状态及令牌检查也阻止写入。resume 仅接受 paused；stopped 无法恢复或重新启动。"
+      },
+      {
+        "requirement": "E2E 覆盖真实 SDK、故障恢复和控制操作",
+        "location": "experiments/guard-runtime/e2e.mjs:60–99；experiments/guard-runtime/live.mjs:15–33",
+        "observed": "完整读取两份脚本：脚本化端点经真实 Pi SDK 测试错误计划纠正、口头完成不计成功、提交后调度器崩溃恢复、暂停恢复、独立会话和停止后迟到写入；真实模型脚本检查两份报告及时间间隔。反向限制：暂停测试发生在轮间等待期，未直接执行在途暂停或连续重复控制场景；这些路径本次仅作静态追踪。"
+      }
+    ],
+    "risks": [
+      "E2E 动态证据来自作者提供的日志摘录，本次只读审查未运行测试；摘录不能独立证明所有错误、重复请求和恢复组合均已实际执行。",
+      "范围及快照身份采用宿主提供的 snapshot:guard-runtime-pi-e2e:2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d，快照一致性校验由宿主负责。"
+    ],
+    "previous": [],
+    "authorEvidence": "核对了所供 live.log 和 e2e.log 摘录。其输出分别对应真实模型两份报告完成，以及脚本化 Pi 的崩溃恢复、暂停恢复和停止隔离断言；与当前脚本一致。未读取日志原文件或独立验证所供哈希，作者观察与本次静态检查分开记载。",
+    "limits": "本次为单次只读审查，已从头完整读取全部六个指定文件，并补查实际安装 SDK 的工具选择入口。未执行测试、修改文件或改变任务状态。未发现有可行触发路径及可观察后果支持的阻塞缺陷；审查不覆盖旧系统替换、已有交互会话接管、外部写入或报告语义质量。"
+  },
+  "runId": "f87219ab-2f17-48f3-8c73-fe373fd1d4dd",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-runtime-pi-e2e/evidence/live.log",
+      "sha256": "955e69c8b915f75fd2f12d3a023f1a7a7a2bb8384ca28f82cfee067b5b6a4177"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/guard-runtime-pi-e2e/evidence/e2e.log",
+      "sha256": "fe04db869f7213d3e7919b448f290a22de5806aae1519c83cb26a639e12a0dea"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
+      "sha256": "f951bb4417b6bf5e1a405089508ecf011d11de655902b928666243365813ed1c"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts.map",
+      "sha256": "dcdffd7a35ff7f3296d93a03a984b416fac68ce55e9d5a023c13242789770518"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js",
+      "sha256": "a73f6318c5b972c3d7cf56da950a90a0920ae6b8677ad769a9b6e9fe2ec9d627"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.js.map",
+      "sha256": "2ea5910b89896df5cc200c675b9d130f0f48f6f6379918035e275405d24782b3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts",
+      "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.d.ts.map",
+      "sha256": "3c9188f9b5186b435a1b44710922eeb5cea85e03b1ca6dc4a387953f4732a504"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js",
+      "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/restore-sandbox-env.js.map",
+      "sha256": "cd23faf3b2c8a702f4b17b78bc34243e88f89b1172d3fd851e97162c8fac0a85"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts",
+      "sha256": "e3e54b8e709e711e0f78170d36847402c8a7adfabfb8b03a4298cce7715837fe"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.d.ts.map",
+      "sha256": "4dec73eed10ef683af75921917cf8b72e43a09864a13a4bb90065535e9b7fcaf"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js",
+      "sha256": "f1f423fa8b2ea7951747cce308c32cf2b932df5aee9bb76b260272ae343eee5f"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/runtime-setup.js.map",
+      "sha256": "504bd36733be4191cbd61bafb0b5d7c0633c3be5d8659c863e2ead43906135ea"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts",
+      "sha256": "24031cfccd184dbb6a79aa3023eb998ac6a3d8597ca2dd366df3eb48e6becc22"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
+      "sha256": "5d8a29d1090832d0cac88042df437601369cdbfbc62129eef29bfc306e785f08"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
+      "sha256": "8c975b87a65a2193fe32f4661d2f3a5b94da4a430865e30520906c2ae33f119d"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
+      "sha256": "41a2de9742f8f056cab790dc8f606800b128dcf256be8b850c313266e31d9082"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-5FHV3XZG.js",
+      "sha256": "6bc2c44ea94245b62a7eb249933bbae30d4237ac4af7b77011c1f7bdc0540d9a"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
+      "sha256": "f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-KLTRI2FU.js",
+      "sha256": "ba8f3f5a565b4b29cdad06a2eb2f1d7da005b0681454eb287d8ed372ac0f14a3"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
+      "sha256": "4444844370053c1f52b4fe381f4336b1e1a1255791c9fe737931eb6687edaa90"
+    },
+    {
+      "file": "node_modules/@earendil-works/pi-coding-agent/dist/core/sdk.js",
+      "sha256": "992a539079e42f9dc577064e971afa9972a01dbffedb035f7cb68ab204d36964"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "E2E 动态证据来自作者提供的日志摘录，本次只读审查未运行测试；摘录不能独立证明所有错误、重复请求和恢复组合均已实际执行。",
+    "范围及快照身份采用宿主提供的 snapshot:guard-runtime-pi-e2e:2f9a73560bc91ade081538c8e60516553475163b1944e359f6d08e802ae3d93d，快照一致性校验由宿主负责。"
+  ],
+  "previous": [],
+  "checks": "真实 Pi 会话适配，隔离旧系统及外部写入工具 (experiments/guard-runtime/pi.mjs:7–41；node_modules/@earendil-works/pi-coding-agent/dist/core/sdk.js:145–160): 实际入口调用 createAgentSession，每轮使用独立内存 Session；显式提供唯一自定义工具和空资源加载器。SDK 将显式 tools 列表作为工具选择及允许范围，适配器还在发送请求前检查实际工具名。默认 Shell、文件工具或扩展被意外加载这一反例受到这些守卫阻断。\n主 Agent 从自然语言生成本地报告计划，创建与启动分离 (experiments/guard-runtime/guard.mjs:80–91；experiments/guard-runtime/pi.mjs:45–82；experiments/guard-runtime/runtime.mjs:27–42): create 经真实 Pi 的 configure_guard 生成计划，仅持久化 waiting 状态；start 才启动后台运行。可识别的轮数、间隔、长度及关键词覆盖模型输出，并强制全部轮次成功。模型误读示例中的轮数和关键词有 E2E 断言；其他自然语言仍依赖模型，README 已明确要求启动前核对。\n真实工具证据自动验收，拒绝口头完成及重复写入 (experiments/guard-runtime/runtime.mjs:94–115；experiments/guard-runtime/pi.mjs:85–99；experiments/guard-runtime/e2e.mjs:68–81): save_report 在事务内核对运行状态、操作、尝试和有效租约，再检查正文并保存会话及调用 ID；操作和尝试有唯一约束。结算只读取匹配数据库回执，不读取模型完成声明。无回执进入有限重试，已有回执则计入 verified；重复调用无法产生第二份报告。\n后台异常恢复、有限重试及重复启动隔离 (experiments/guard-runtime/guard.mjs:28–77；experiments/guard-runtime/runtime.mjs:50–85、107–126): 监控器最多重启三次；调度器领取工作前获取五秒租约，并周期续租。恢复先在事务内核对旧尝试回执，再替换工作令牌：已有提交结算成功，无提交按 1、2、4 秒退避。旧尝试的迟到写入因令牌或尝试不匹配被拒绝；重复启动由租约阻止重复领取。整机或监控器退出后需手动 start，符合已声明边界。\n暂停、恢复、停止以及取消后的迟到结果隔离 (experiments/guard-runtime/runtime.mjs:128–155；experiments/guard-runtime/guard.mjs:50–57、115–118): 暂停和停止先在数据库事务中撤销 worker 资格，保留已提交报告并清除未提交尝试；调度器随后发现续租失败并结束子进程。即使此期间模型返回，save 的状态及令牌检查也阻止写入。resume 仅接受 paused；stopped 无法恢复或重新启动。\nE2E 覆盖真实 SDK、故障恢复和控制操作 (experiments/guard-runtime/e2e.mjs:60–99；experiments/guard-runtime/live.mjs:15–33): 完整读取两份脚本：脚本化端点经真实 Pi SDK 测试错误计划纠正、口头完成不计成功、提交后调度器崩溃恢复、暂停恢复、独立会话和停止后迟到写入；真实模型脚本检查两份报告及时间间隔。反向限制：暂停测试发生在轮间等待期，未直接执行在途暂停或连续重复控制场景；这些路径本次仅作静态追踪。",
+  "authorEvidence": "核对了所供 live.log 和 e2e.log 摘录。其输出分别对应真实模型两份报告完成，以及脚本化 Pi 的崩溃恢复、暂停恢复和停止隔离断言；与当前脚本一致。未读取日志原文件或独立验证所供哈希，作者观察与本次静态检查分开记载。",
+  "limits": "本次为单次只读审查，已从头完整读取全部六个指定文件，并补查实际安装 SDK 的工具选择入口。未执行测试、修改文件或改变任务状态。未发现有可行触发路径及可观察后果支持的阻塞缺陷；审查不覆盖旧系统替换、已有交互会话接管、外部写入或报告语义质量。"
+}

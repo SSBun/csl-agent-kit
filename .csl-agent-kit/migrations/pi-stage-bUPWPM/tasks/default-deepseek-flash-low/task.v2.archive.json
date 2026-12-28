@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "default-deepseek-flash-low",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将默认 DeepSeek Flash 思考级别设为 low",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "默认 deepseek-v4.1-flash 模型的 thinking level 为 low"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/default-deepseek-flash-low.md",
+    "sha256": "5216ad8872d1860868600b0a47599e9c3ba4e29a12a8386d8477812097d7654c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-04 09:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 用户配置中 enabledModels 后缀与 modelThinkingLevels 均已设为 low，JSON 解析和断言通过\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已回读并验证配置及其 SHA256；未运行测试，未验证当前会话加载",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

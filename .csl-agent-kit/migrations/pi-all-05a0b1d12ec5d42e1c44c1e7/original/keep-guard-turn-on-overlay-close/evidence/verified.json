@@ -1,0 +1,20 @@
+{
+  "sdk": "1.9.0",
+  "checks": [
+    "Pending intent is shown before the daemon accepts chat",
+    "Escape leaves the active model request connected while the overlay is hidden",
+    "Reopening during interpretation restores the pending input",
+    "Reopening displays the persisted reply",
+    "Echo and daemon history display one copy of the user message",
+    "Closing during daemon generation also leaves the turn running",
+    "A proposal generated while closed does not change settings",
+    "Reopening displays the exact operations that still need confirmation",
+    "An affirmative after reopening cannot execute the old proposal",
+    "Background model failure is visible on reopen",
+    "Stopping via Pi root command aborts pending interpretation and stops the daemon",
+    "Closing the owning Pi session still ends submitted work and stops the Guard"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "passed"
+}

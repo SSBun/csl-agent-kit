@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "memory-chip-list-format",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "明确主题记忆片的无序列表正文格式",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户级与当前项目的所有有效主题记忆片正文均为 Markdown 无序列表，每项包含有效的 YYYY-MM-DD 更新日期，保留知识及条件"
+    },
+    {
+      "id": "t2",
+      "description": "写作规范与后台提示采用统一格式，新写入校验日期和列表结构，旧正文、墓碑与历史审计保持可读且不改写"
+    },
+    {
+      "id": "t3",
+      "description": "经条件写入转换记忆并核对元数据、来源、关系及审计，说明日期回填依据与验证限制"
+    }
+  ],
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-chip-list-format.md",
+    "sha256": "10a34d2e22d2874cc2bf8df1b5faff32e0a3154cfb74b1f66a9cdf4620e30969",
+    "kind": "plan",
+    "status": "completed",
+    "original": "Completed (2026-11-09 11:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 已统一技能、后台提示与普通写入和提案校验，保留旧正文读取、保真导入、墓碑和历史恢复边界。\n2. 已通过 revision/hash 条件写入转换用户6片、当前项目19片，并完成正文字符、元数据、关联和审计核对。\n3. 基于最终内容完成自检、审查分级及交付；不运行未获本次授权的测试套件。",
+    "result": "- T1: 实际读取用户6片和项目19片，共162条有效日期扁平列表；转换前后去除结构标记的知识字符序列一致。转换证据含每片前后hash和事务。\n- T2: 技能、后台系统提示及写入工具统一格式；普通put/提案创建/批准增加校验，静态比对确认parseEntry、墓碑、保真导入及恢复路径不增加新正文校验。4个JS语法检查及技能质量门禁通过；新增测试未运行。\n- T3: 25片条件提交均审计committed、revision恰增1，来源及关联语义相等；逐项日期继承转换前updated并在reason注明。最终重读全部hash、两级generation与pending无漂移；服务PID29287运行。详见转换证据。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 收尾前再次实读25片hash及格式与两级index generation，均与转换证据一致、无pending；托管快照冻结46个工作区文件，保留已披露的测试和日期回填限制。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

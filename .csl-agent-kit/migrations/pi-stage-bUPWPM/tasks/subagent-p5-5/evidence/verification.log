@@ -1,0 +1,65 @@
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1219.710125
+# tests 74
+# suites 0
+# pass 72
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3154.153416
+node --experimental-strip-types --test tests/pi-subagent*.test.mjs
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 2 - partial write retains journal and recovery never writes
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+ok 4 - aborted application never starts writing
+ok 5 - drafts pin the authorized working text and isolate edits and queries
+ok 6 - invalid scope, host denial, collisions and interrupted reads fail closed
+ok 7 - cleanup protects current parents, changed ownership and stale previews
+ok 8 - archived statistics stay frozen after another instance saves
+ok 9 - worker edit approval, scope and cumulative budget
+ok 10 - frozen change sets survive restart without grants and reject stale revisions
+ok 11 - two active Workers announce overlapping intents until cancellation
+ok 12 - denial and revocation grant no draft access
+ok 13 - role tools read only on demand, track pagination and invalidate changed evidence
+ok 14 - report identity comes from the owner and incomplete output cannot clear review
+ok 15 - Explorer questions interrupt waits and replies are scoped to a pending request
+ok 16 - communication limits and cancellation leave no reusable approval
+ok 17 - each analysis has fresh context, no tools and an independent run handle
+ok 18 - new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 19 - Pi compaction projects history without replacing the original transcript
+ok 20 - continuations serialize by identity, retain prior answers and close independently
+ok 21 - preparation reserves capacity, honors read denial and isolates cancellation
+ok 22 - saved conversations restore without replaying runs or reopening closed identities
+ok 23 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 24 - terminal events are unique and partial output remains identifiable
+node tests/run-pi-tests.js
+not ok 5 - routes project SOP candidates and tool reminders through the built-in hook
+not ok 66 - storage drift cannot escape widget rendering or timer refresh
+standalone context hooks and task overlay
+not ok 5 - routes project SOP candidates and tool reminders through the built-in hook
+not ok 10 - storage drift cannot escape widget rendering or timer refresh
+snapshot hashes
+3e03fde58b79e41e6eb2caf2e8b159aa9e7b0233cf351d5d4eb1c8fb4db5563c  pi/lib/subagent-worker.ts
+e632437c3f7e7c166eabf7fa1c261cdbad972bba4c95d85d67695232c9a4264d  pi/lib/subagent-overlay.ts
+4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e  pi/lib/subagent-changes.ts
+6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e  pi/lib/subagent-apply.ts
+8fe68c9089b6dd507afeae22d3b496588875ef1fcb213d92df8a1dd6d73d5769  pi/lib/subagent-runtime.ts
+092103b2765a16269f05004b41ba897d6e61fed8d1107b5d422fa14b0dde457a  pi/extensions/csl-subagent.ts
+7294b387c4ae6fe11ee836d43786e2ca38985208bd791dc1ee8038386ada3d1b  tests/pi-subagent-worker.test.mjs
+03427a47c03ff77fe08e9f7fe9ee9116d49f10a7c672e35b46bac30c6f4cb51e  tests/pi-subagent-apply.test.mjs
+TypeScript 5.9.3 semantic.mjs
+[]
+[
+  [
+    2339,
+    "Property 'id' does not exist on type 'Promise<{ id: number; }>'."
+  ]
+]
+[]

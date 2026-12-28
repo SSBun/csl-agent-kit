@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "analyze-project-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "重写 analyze-project 双模式 skill",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "核对当前 skill、仓库分发模式与近邻 eval 约定，冻结最小文件集合。"
+    },
+    {
+      "id": "s2",
+      "description": "重写 `SKILL.md` 与必要模式 reference，删除旧多报告资源。"
+    },
+    {
+      "id": "s3",
+      "description": "添加最小 trigger/output eval 与契约检查，运行 Skill Creator、local quality gate 和仓库测试。"
+    },
+    {
+      "id": "s4",
+      "description": "R1：以任务专用 runner 实际执行 28 个契约 fixture，并保存逐项证据。"
+    },
+    {
+      "id": "s5",
+      "description": "R2：完成 Develop/ Learn 最小 output eval，保存匿名评分与可重放证据。"
+    },
+    {
+      "id": "s6",
+      "description": "R3：补齐 Develop unborn 仓库语义，明确仅依据未提交工作树且不伪造 revision。"
+    },
+    {
+      "id": "s7",
+      "description": "按项目规则复跑 local quality gate 审计与相关回归验证。"
+    },
+    {
+      "id": "s8",
+      "description": "通过独立 `adversarial-review`，完成任务记录与交付。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/analyze-project-skill.md",
+    "sha256": "1c45cf01c47d7ecb2174376e0f9d30938cd4b000529e1fb0b98565d33c74878b",
+    "status": "aborted",
+    "original": "Aborted (2026-07-26 16:30)",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "pending",
+      "s5": "pending",
+      "s6": "pending",
+      "s7": "pending",
+      "s8": "pending"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 核对当前 skill、仓库分发模式与近邻 eval 约定，冻结最小文件集合。\n- [x] 重写 `SKILL.md` 与必要模式 reference，删除旧多报告资源。\n- [x] 添加最小 trigger/output eval 与契约检查，运行 Skill Creator、local quality gate 和仓库测试。\n- [ ] R1：以任务专用 runner 实际执行 28 个契约 fixture，并保存逐项证据。\n- [ ] R2：完成 Develop/ Learn 最小 output eval，保存匿名评分与可重放证据。\n- [ ] R3：补齐 Develop unborn 仓库语义，明确仅依据未提交工作树且不伪造 revision。\n- [ ] 按项目规则复跑 local quality gate 审计与相关回归验证。\n- [ ] 通过独立 `adversarial-review`，完成任务记录与交付。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

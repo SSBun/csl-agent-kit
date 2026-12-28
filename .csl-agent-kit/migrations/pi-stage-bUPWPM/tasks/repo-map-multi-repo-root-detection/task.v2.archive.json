@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "repo-map-multi-repo-root-detection",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Repo Map Multi-Repo Root Detection",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update `repo-map` to detect whether the working folder is a git repo."
+    },
+    {
+      "id": "s2",
+      "description": "Add child git repository detection when the working folder is only a container."
+    },
+    {
+      "id": "s3",
+      "description": "Require separate maps/glossaries per child repository."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Validate the updated skill."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/repo-map-multi-repo-root-detection.md",
+    "sha256": "e2bd51ef02a1246f0b4fc90551d0130729dd61da605ad7b297900433139ed6e8",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update `repo-map` to detect whether the working folder is a git repo.\n- [x] Add child git repository detection when the working folder is only a container.\n- [x] Require separate maps/glossaries per child repository.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Validate the updated skill.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

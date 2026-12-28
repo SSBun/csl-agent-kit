@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-044",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "删除全部 Handoff 机制",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "删除仓库中的 handoff-save、handoff-restore 及所有当前产品声明。"
+    },
+    {
+      "id": "s2",
+      "description": "删除独立安装的 Pi handoff skill 和 `~/.agents/handoffs/` 用户数据。"
+    },
+    {
+      "id": "s3",
+      "description": "验证各平台 manifest、Pi 命令发现、npm pack、全量测试和残留引用。"
+    },
+    {
+      "id": "s4",
+      "description": "运行所需 local quality gate skill 审计并记录已知非阻塞缺口。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-044.md",
+    "sha256": "4d0f6d5cf30ad45651f12aa5f00bfdd5f3a03d08fdb71fb7dffce7fbf1b2adce",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 删除仓库中的 handoff-save、handoff-restore 及所有当前产品声明。\n- [x] 删除独立安装的 Pi handoff skill 和 `~/.agents/handoffs/` 用户数据。\n- [x] 验证各平台 manifest、Pi 命令发现、npm pack、全量测试和残留引用。\n- [x] 运行所需 local quality gate skill 审计并记录已知非阻塞缺口。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-013",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "收敛 analyze-project 的 Develop 模式 PRD",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "确认项目级长期地图、project/component scope、单报告、功能模块粒度、核心流程、精简 glossary，以及图表组合。"
+    },
+    {
+      "id": "s2",
+      "description": "按确认设计完整重写 Develop PRD，不实现 skill。"
+    },
+    {
+      "id": "s3",
+      "description": "运行结构、证据、路径和 Markdown 检查，并用 Typora 打开 PRD。"
+    },
+    {
+      "id": "s4",
+      "description": "在用户指定的无轮次上限下继续原审查 Gate，直到批准、需用户决定或停滞。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-013.md",
+    "sha256": "531a7328825823af22d075cf9a52c794c35166a81ae6941b5b043e5b6dfa3333",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 确认项目级长期地图、project/component scope、单报告、功能模块粒度、核心流程、精简 glossary，以及图表组合。\n- [x] 按确认设计完整重写 Develop PRD，不实现 skill。\n- [x] 运行结构、证据、路径和 Markdown 检查，并用 Typora 打开 PRD。\n- [x] 在用户指定的无轮次上限下继续原审查 Gate，直到批准、需用户决定或停滞。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

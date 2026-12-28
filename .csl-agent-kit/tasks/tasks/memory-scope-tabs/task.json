@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-scope-tabs",
   "title": "记忆面板按项目和全局切换",
   "version": 12,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "按范围组织列表并更新导航"
+      "description": "按范围组织列表并更新导航",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对数据范围和交互"
+      "description": "核对数据范围和交互",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-21T02:53:35.220Z",
@@ -105,5 +111,13 @@
     "evidence": "三个文件语法检查及 git diff --check 通过，组件双向切换和范围匹配已核验。",
     "at": "2026-12-21T02:55:26.541Z"
   },
-  "completedAt": "2026-12-21T02:55:26.951Z"
+  "completedAt": "2026-12-21T02:55:26.951Z",
+  "notes": [
+    {
+      "at": "2026-12-21T02:55:26.541Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

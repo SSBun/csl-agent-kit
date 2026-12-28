@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "csl-agent-kit-renaming-execution",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "CSL Agent Kit Renaming Execution",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Update package and plugin metadata from `CSL Skills` / `csl-skills` / skill-only wording to `CSL Agent Kit` / `csl-agent-kit` / toolkit wording."
+    },
+    {
+      "id": "s2",
+      "description": "Update README and install examples to use the new branding and repository path while preserving skill invocation compatibility."
+    },
+    {
+      "id": "s3",
+      "description": "Update installer output/comments to match the new project name."
+    },
+    {
+      "id": "s4",
+      "description": "Run JSON, script, package, stale-name, diff, and status verification."
+    },
+    {
+      "id": "s5",
+      "description": "Record review evidence and unresolved compatibility risks."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/csl-agent-kit-renaming-execution.md",
+    "sha256": "ea404de3e0fc4993161c1c94070689d7aed76cac4d1e744a0c3d6a1d91427751",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Update package and plugin metadata from `CSL Skills` / `csl-skills` / skill-only wording to `CSL Agent Kit` / `csl-agent-kit` / toolkit wording.\n- [x] Update README and install examples to use the new branding and repository path while preserving skill invocation compatibility.\n- [x] Update installer output/comments to match the new project name.\n- [x] Run JSON, script, package, stale-name, diff, and status verification.\n- [x] Record review evidence and unresolved compatibility risks.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

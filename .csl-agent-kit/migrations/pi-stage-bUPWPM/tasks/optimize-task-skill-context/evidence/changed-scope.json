@@ -1,0 +1,263 @@
+[
+  {
+    "path": ".claude-plugin/plugin.json",
+    "before": "55c4f63333b3ba6c8b604a3676b8205a803cbd83c5c5cdef40efee5ad95c3682",
+    "after": "df86d7cf14cddc2b16ff8e0bc0db2f36981bc5b46a26d2d1381368070728245c"
+  },
+  {
+    "path": "README.md",
+    "before": "9010d8a38919d53b5994ade5b0ff67cca0e71ca35cc6ede623d14909a89fa2da",
+    "after": "d8004840c4f0cfe97becd84ec3fb7d701935b9ffbee25ce88fdee374b9d3caad"
+  },
+  {
+    "path": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+    "before": "5efd6b3e8e844a7c14e1731788ee29dd17182ea58d945ba58d056330ca8bec46",
+    "after": "85671b1e2a5bf6b66f7dbadd973fb64f5b1694b343f33547b5cfbd03bba5d5cf"
+  },
+  {
+    "path": "skills/meta/agent-migration/evals/trigger_cases.json",
+    "before": "145c68e094f30236dfb46732a16573f63f29ffedbd7238d47ad15906f6f76d8f",
+    "after": "a666bd1ca2132e2500f11cf94de78fc9d4586547e295c83656cc9608960313d2"
+  },
+  {
+    "path": "skills/meta/csl-tasks/shared/protocols/task-alignment-evaluation.md",
+    "before": null,
+    "after": "f0cecc8bf244d497dfa5556419a8c1c80ace3af99b34c9dca7b10aba394c24e3"
+  },
+  {
+    "path": "skills/meta/csl-tasks/shared/protocols/task-review-grading.md",
+    "before": "ef47e6bf94d67e6e558de47309f43e38ea1f5999a615625e0dbcf80d7fe9b1be",
+    "after": "1227a031c2344344215fe6c0be6bcc98270727cec30d27054668210579ba74a7"
+  },
+  {
+    "path": "skills/meta/csl-tasks/shared/protocols/task-state-transitions.md",
+    "before": "ddc32fc72fac438ab77b3213d73dc3dd9fd6072fa0c983638af8ef580cd0adff",
+    "after": "2c8f71fc8b935933f41b8703cb10aed85d3d09c2ab16cead3fac68c1b6047b75"
+  },
+  {
+    "path": "skills/meta/csl-tasks/shared/protocols/task-target-alignment.md",
+    "before": "3902619fe1b0ba3152eac0616ac0247ef23abeea985409496c7331695498a642",
+    "after": "48b8598ebd41f1ae88099651ccdf0bab7c7507f5625f84a9ab59e25f80b83be7"
+  },
+  {
+    "path": "skills/meta/csl-tasks/shared/protocols/task-target-presentation.md",
+    "before": null,
+    "after": "864155a507010415d7760ca3ba22e79e366f640b5c13e409e12d1d8f32ad9bfc"
+  },
+  {
+    "path": "skills/meta/task-execute/SKILL.md",
+    "before": null,
+    "after": "c2ef427c43702e77a5edd99cc8fcc68fbdbf8c717540f19ac781ebb59c60151b"
+  },
+  {
+    "path": "skills/meta/task-execute/agents/openai.yaml",
+    "before": null,
+    "after": "aea6040585387359ccc2e6a0bcdc6c10f87491b67078744e8645f7b9b7798f70"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/review_gate_cases.json",
+    "before": null,
+    "after": "45ad87c61b439935d49949fcb3c8a2ef0177d9267e12df18f01f25937bf59e71"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/review_stall_cases.json",
+    "before": null,
+    "after": "bbc503eacadb521464570fd02b3418a8da014c3bf9a3e4401b7b68164e24650e"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/self_assessment_cases.json",
+    "before": null,
+    "after": "ca4ac9244dd6c95c1893d7dfaca6908514338df6f2767b1ac8f55428a44da2ac"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/semantic_config.json",
+    "before": null,
+    "after": "ff23d2018de1cd1780ec2c37030fc3550bd6df1411f01c14126b36eb9ef56c1e"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/task_ownership_cases.json",
+    "before": null,
+    "after": "bd6dcb704eeae73d553eb6755c653112c387412e31c74f7cbf4f10ab08244094"
+  },
+  {
+    "path": "skills/meta/task-execute/evals/trigger_cases.json",
+    "before": null,
+    "after": "b56fd6d293d69835963af2e18bf7148f7636372321c25c0bfe5272a283776001"
+  },
+  {
+    "path": "skills/meta/task-execute/references/artifacts.md",
+    "before": null,
+    "after": "3c57de6bf17ec1db924c073d5097c46187469027ef089dd15101003a54dae03f"
+  },
+  {
+    "path": "skills/meta/task-execute/references/finalize.md",
+    "before": null,
+    "after": "094ecc9bed180f360165d0aad2e1bf0ffcdeca7ae272f920b175adaa203227d5"
+  },
+  {
+    "path": "skills/meta/task-execute/references/pause-resume.md",
+    "before": null,
+    "after": "1dd126dadd77c211214f69463f1b3e2c7d0935ba8cc440593c52cf2eb706700f"
+  },
+  {
+    "path": "skills/meta/task-execute/references/record-contract.md",
+    "before": null,
+    "after": "ddda41cec9b756a111715efe0b62a9f30b0da4822d667b2f13303f57798c874a"
+  },
+  {
+    "path": "skills/meta/task-execute/references/review-loop.md",
+    "before": null,
+    "after": "2277ee93fe934387f4755cd6e477857a179f855dcee91037797638903dbc4463"
+  },
+  {
+    "path": "skills/meta/task-execute/references/self-assessment.md",
+    "before": null,
+    "after": "746bfeb54c3dde65d7b8a74c620d4bd390894467c72905db00da0132d7c021d2"
+  },
+  {
+    "path": "skills/meta/task-maintenance/SKILL.md",
+    "before": "302994f3d6564c07239697b9e6f2658b702f0c16a8bb595eba72fd09b16f4795",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task-maintenance/agents/openai.yaml",
+    "before": "a4dc088ba47341c5c09040242cc4780e7333fdd8fc3ab61c1ac86f9a42147548",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task-maintenance/evals/semantic_config.json",
+    "before": "612c10fa19aabd3d25b3a76d82dbac3ed056da169e7f72d6fdf220b8f7b5fe57",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task-maintenance/evals/structure_operation_cases.json",
+    "before": "d055c2acc6ea7f88e637786abc1adf3511004c6180d1e2c576471fd8abab3db7",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task-maintenance/evals/trigger_cases.json",
+    "before": "2eb8e6c95c8ff54da1682dc20f32971c6d1ac841e3b26024186d80c1cbcbd07c",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task-mode/SKILL.md",
+    "before": "1d44b5fd90f1121bc41608dab040553c49be64629e9c3799fea47946c5591fca",
+    "after": "bcefbb594bc87184b6f97068785e1cff68d7cefe242aa222cf6ae2f9466242d6"
+  },
+  {
+    "path": "skills/meta/task-mode/references/configuration.md",
+    "before": null,
+    "after": "ed4fad7b5afcbea09df7afc0d33778365ed032cc4a73d7f9d03cc22e6c22cf0e"
+  },
+  {
+    "path": "skills/meta/task-plan/SKILL.md",
+    "before": "206ca666edc497b84f147a8b41021e69ee41cc3148f23ace742d0786ddc009ef",
+    "after": "d95c8f0107363f76a06798818cd1372c082c4c488348bc35c4c1fdaeb5c53a0b"
+  },
+  {
+    "path": "skills/meta/task-queue/SKILL.md",
+    "before": "f8f0f159f60af754354e80d6be703e1f4f62a03eeca806826a269446bbdf1d04",
+    "after": "48f29b5a557d26587d9c3eda6c32b3658e722cccca97b2f4baafd5588ddf8ebd"
+  },
+  {
+    "path": "skills/meta/task-review/SKILL.md",
+    "before": "0f49bc486b4c10a57e83533c83c64558daa27f559d4ac26225b4bf0115ab4470",
+    "after": "79fbcc875fbc8b8f9583203c91612ee0deb4150042e8e3112acf4491f6781b92"
+  },
+  {
+    "path": "skills/meta/task-review/references/review_workflow.md",
+    "before": "8fcd930cd0509003b28b9932125c9263ee2328eb8c24ad72e821665cc88e771e",
+    "after": "c8cae4ae4ad2f6be5d0b77534facc2b45ade987a8ce26faaed2dc9ef8c34dfdc"
+  },
+  {
+    "path": "skills/meta/task-topic/SKILL.md",
+    "before": null,
+    "after": "4c4158eb1e92e76e235a0cf0ce14dbd2114189945708784a08897db6bd1f3e79"
+  },
+  {
+    "path": "skills/meta/task-topic/evals/trigger_cases.json",
+    "before": null,
+    "after": "48af853d4d4858cf153d5fc3fffa1747e204a0cb54c2405ecb64d60bd10df3fc"
+  },
+  {
+    "path": "skills/meta/task-topic/references/topic-contract.md",
+    "before": null,
+    "after": "ed26bddb39e46ad1d36f56cfdfbb1c820e3aea3e5114c11c9409e33a4596e413"
+  },
+  {
+    "path": "skills/meta/task/SKILL.md",
+    "before": "31ce23f9b51aef622b2bdc54e74a9bcbd5db4f405fb3501d803f8706b07f6d5e",
+    "after": "0e5fadecb68ceb2fa4e9b8c995ae73a51de357484a3a649b652dd9b6bd318c2c"
+  },
+  {
+    "path": "skills/meta/task/agents/openai.yaml",
+    "before": "2758cc622ce329e48dccdaab85bfa9acd10198dcfb434ceb7c001b19cf6855c0",
+    "after": "400b9206e843fe68d3b18636fa5ae340c8f2145af395f50cf8603ac85c523c95"
+  },
+  {
+    "path": "skills/meta/task/evals/review_gate_cases.json",
+    "before": "45ad87c61b439935d49949fcb3c8a2ef0177d9267e12df18f01f25937bf59e71",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task/evals/review_stall_cases.json",
+    "before": "bbc503eacadb521464570fd02b3418a8da014c3bf9a3e4401b7b68164e24650e",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task/evals/self_assessment_cases.json",
+    "before": "6573e10de415dae7dc18e3b442d2fcc48eaf13f76ed2f4ac9a86bf934183765e",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task/evals/semantic_config.json",
+    "before": "ff23d2018de1cd1780ec2c37030fc3550bd6df1411f01c14126b36eb9ef56c1e",
+    "after": "3bedf736d26cff355ca58cbee705371c0b5b6343411011db8ce4e57bba0c492e"
+  },
+  {
+    "path": "skills/meta/task/evals/task_ownership_cases.json",
+    "before": "bd6dcb704eeae73d553eb6755c653112c387412e31c74f7cbf4f10ab08244094",
+    "after": null
+  },
+  {
+    "path": "skills/meta/task/evals/trigger_cases.json",
+    "before": "b56fd6d293d69835963af2e18bf7148f7636372321c25c0bfe5272a283776001",
+    "after": "52339b8e2414982cbba30d0a6c54684e00b81a694863de125f63a7077aa5e2f7"
+  },
+  {
+    "path": "skills/meta/task/references/pause-resume.md",
+    "before": "a72fd228d7487711b4f937c4b652750f80e6f13e33f0faaaa0769c92682edb3e",
+    "after": null
+  },
+  {
+    "path": "skills/meta/topic/SKILL.md",
+    "before": "9e66eb479b0a3bc8d934c72b6c0a2abc13e9e091c3c2027a6e13c4cf5e6c8c9a",
+    "after": null
+  },
+  {
+    "path": "skills/meta/topic/evals/trigger_cases.json",
+    "before": "48af853d4d4858cf153d5fc3fffa1747e204a0cb54c2405ecb64d60bd10df3fc",
+    "after": null
+  },
+  {
+    "path": "skills/meta/topic/references/topic-contract.md",
+    "before": "76db83c554c10d0f6ec7e9f683a4a9b157a9fe117aa2c3591cbc120558b9771b",
+    "after": null
+  },
+  {
+    "path": "tests/cli-install-output.test.js",
+    "before": "cc4c442e9e30ae4c7d3c551815379a6c219bee9b1421cc747d8208fd90bdf851",
+    "after": "cb7a0c3190e30963d7abcce20040dc3e66284182c6eab3497584684acc7d5214",
+    "baselineBasis": "Exact one-line targeted edit reconstructed; other initial whole-file bytes are not attested."
+  },
+  {
+    "path": "tests/task-files.test.mjs",
+    "before": "5ad93ac9c24999d6fe67121f5aa282dc85502f1e31ed58b3c851580177a0835e",
+    "after": "419b01a4de44a434cfa67fc51de17d537f4afe84c7dea7f883e3d9e9951b020d"
+  },
+  {
+    "path": "tests/topics.test.mjs",
+    "before": "36bbed33044592a0f9570253d3e8f2f03d9628ba0382dcb400467242174777d4",
+    "after": "62df212525fbdc3d60acca6b23e4126c9927c1e8475514b56daad09cb7a6d3df"
+  }
+]

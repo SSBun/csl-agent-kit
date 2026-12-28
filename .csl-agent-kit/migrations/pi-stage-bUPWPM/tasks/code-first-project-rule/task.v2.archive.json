@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "code-first-project-rule",
+  "title": "保存确定性代码优先的项目规则",
+  "version": 8,
+  "updatedAt": "2026-12-23T04:24:05.172Z",
+  "status": "completed",
+  "createdAt": "2026-12-23T04:23:09.027Z",
+  "scope": "仅限当前项目规则",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "优先用确定性代码处理操作，仅在必要时调用模型，验证项目规则加载"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-23T04:23:15.951Z",
+  "results": {
+    "t1": "Pi hook active，加载结果与内置、用户、项目规则顺序拼接完全一致，新增规则仅在项目末尾。"
+  },
+  "deliverables": [
+    {
+      "id": "rule",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ],
+      "path": ".csl-agent-kit/agent-rules.md",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "已保存确定性代码优先规则，限制模型调用。仅改项目提示，未运行单元测试。",
+  "required": false,
+  "review": {
+    "reason": "仅保存用户明确指定的项目设计偏好，既有规则保留，影响限于本项目会话提示，可直接撤回。加载输出已核对，不修改运行时策略或权限，无其他审查义务。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/agent-rules.md",
+        "sha256": "54350a14c8a4cca16d9f122ef69341ed7bcc0feee6aee12876d4b5f1092d5218",
+        "git": "641a7610fa0f188c0caa03eb7c618c8ced777085288d2293468a3c54433642c8"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4778d997d4986401702d0430109ef64a0c66fedad57de5403b85cc53ff711d8b",
+    "snapshot": "snapshot:code-first-project-rule:4778d997d4986401702d0430109ef64a0c66fedad57de5403b85cc53ff711d8b"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核规则合并内容一致，git diff --check 通过，启动钩子 active。",
+    "at": "2026-12-23T04:24:04.851Z"
+  },
+  "completedAt": "2026-12-23T04:24:05.172Z"
+}

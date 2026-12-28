@@ -1,0 +1,48 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "apply-guard-status-icons-and-colors",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/preview-guard-status-icons-and-colors/specs/guard-status-icons.html",
+      "sha256": "f64e2982854d92ed9471bfae7cc81ca9c1a185d22bd34c86fe52159c8f772d0d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "c326b3b06893b777f3238a11ea42cf91e92a8136c661b2d6f43b4bdc08c27301",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "494d16173ef9aedfde2e8a1f595f34c828095660"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "494d16173ef9aedfde2e8a1f595f34c828095660",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "c8a6e78c59eea00ecf103b646c5c02f1d74ed02b47dfc0a7a84dcf55f7a5e151",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ff82bec2b9f8b7d5f742dcc08f42bc9f8ba6b934",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "harden-subagent-load",
   "title": "逐项修复子代理压力测试与集成问题",
   "version": 42,
@@ -20,31 +20,52 @@
   "steps": [
     {
       "id": "delivery",
-      "description": "保护未领取结果"
+      "description": "保护未领取结果",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "lock",
-      "description": "处理任务锁竞争"
+      "description": "处理任务锁竞争",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "report",
-      "description": "对齐报告及 Worker 交付"
+      "description": "对齐报告及 Worker 交付",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "panel",
-      "description": "迁移面板与 Hooks 测试"
+      "description": "迁移面板与 Hooks 测试",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "stress",
-      "description": "固化压力回归"
+      "description": "固化压力回归",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "capacity",
-      "description": "配置容量"
+      "description": "配置容量",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "metrics",
-      "description": "增加指标并验证"
+      "description": "增加指标并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T05:41:38.681Z",
@@ -107,14 +128,19 @@
       "kind": "review",
       "text": "核对 14 文件快照，确认只重试加锁、回收条件及容量默认值，与复跑结果一致。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:01:59.652Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v41: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
   "summary": "CLI 最长等待 10 秒，Pi 250ms。只重试加锁。修复交付与草稿编号，迁移测试，增加容量和指标。模拟模型，未重启原会话。",
   "review": {
-    "grade": "R2",
     "reason": "跨进程锁、会话恢复和容量边界",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/files.js",

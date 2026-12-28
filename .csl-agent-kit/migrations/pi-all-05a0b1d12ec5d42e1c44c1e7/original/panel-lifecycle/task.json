@@ -1,0 +1,120 @@
+{
+  "schema": "task/v2",
+  "id": "panel-lifecycle",
+  "title": "面板展示完整任务生命周期",
+  "version": 12,
+  "updatedAt": "2026-12-19T09:29:30.951Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T09:26:55.227Z",
+  "scope": "运行任务进度与完成状态",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "steps",
+      "description": "展示执行、审查及收尾步骤，全部完成与任务完成一致"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "render",
+      "description": "映射任务生命周期与进度"
+    },
+    {
+      "id": "preview",
+      "description": "核对不同审查路径与完成状态"
+    }
+  ],
+  "startedAt": "2026-12-19T09:27:00.798Z",
+  "states": {
+    "render": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:27:17.044Z",
+      "result": "由任务状态生成收尾步骤，主任务和子任务采用相同计数",
+      "finishedAt": "2026-12-19T09:29:09.272Z"
+    },
+    "preview": {
+      "status": "completed",
+      "startedAt": "2026-12-19T09:29:09.475Z",
+      "result": "以 panel-columns 上下文做状态预览，实施结束 2/6、R2 3/6、验证前后 4/6 和 5/6，完成 6/6",
+      "finishedAt": "2026-12-19T09:29:27.026Z"
+    }
+  },
+  "results": {
+    "steps": "跟踪 lifecycle.js 的 result、assess、report、verify、complete，使用实际完成任务和模拟中间状态渲染，独立审查显示 R2，验证通过仍为 5/6，completed 才 6/6。TypeScript、测试文件语法及差异检查通过，未执行单元测试或真实终端交互。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "plan",
+      "targetIds": [
+        "steps"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts"
+    },
+    {
+      "id": "fields",
+      "targetIds": [
+        "steps"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts"
+    },
+    {
+      "id": "text",
+      "targetIds": [
+        "steps"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts"
+    },
+    {
+      "id": "coverage",
+      "targetIds": [
+        "steps"
+      ],
+      "kind": "file",
+      "path": "tests/pi-task-overlay.test.mjs"
+    }
+  ],
+  "summary": "面板进度纳入整合、验收、审查、验证与确认完成，保留原任务完成条件。已做状态预览，未运行测试套件。",
+  "review": {
+    "grade": "R1",
+    "reason": "只读显示任务现有状态，满进度取决于 completed，语义明确。仅影响面板及其活动视图和相应断言，不影响任务写入、审查和完成条件，显示偏差可恢复。已逐项比对生命周期并预览各阶段、检查类型和语法。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "56663fa4589eb34c66477bafe0397c8dfb474b33d54316d9b6945127d021c92e",
+        "git": "a70aa9337eda903f5b022e756da8d0382dfe1ef07c4fd0dfaed02f64a3e8707e"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "3f4a1c4c7670001f6309bb1ff89e358de7aad500875d42958d71ac3a83704422",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "8434932b9611fa1ebd925d874763c76b79fb2c70b764b51fadf13cf4a355825b",
+        "git": "1e20646550a77b4b7e3010013e8c5515598755d912c003f52699b1bcf5d6e69b"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "d3be1b29895765df50b1e60662069c9d18c7469375f040c17de1a242bc23e895",
+        "git": "dc6f1b0185874058ea32d363862e76fe6c0291ade627e3b8cc61cf47caba15b3"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "719a4441add32f2a223c9470dada6c260116284368566a046e0332da91bf9022",
+    "snapshot": "snapshot:panel-lifecycle:719a4441add32f2a223c9470dada6c260116284368566a046e0332da91bf9022"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核面板入口类型通过，完成记录与预览进度一致。",
+    "at": "2026-12-19T09:29:30.708Z"
+  },
+  "completedAt": "2026-12-19T09:29:30.951Z"
+}

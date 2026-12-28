@@ -1,0 +1,115 @@
+{
+  "taskId": "atomic-task-completion",
+  "snapshot": "snapshot:atomic-task-completion:266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "266417396e7d00c7a8067fcd6e731ddc553a2f55a8387b5a8172817df90fff4c",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/files.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "bin/tasks/store.js",
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-projection.ts",
+    "pi/lib/task-status.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/task/SKILL.md",
+    "skills/meta/task/references/operations.md",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "自检后无需强制二次 verify，complete 自动检查并原子收尾",
+        "location": "bin/tasks/lifecycle.js:288；bin/tasks/store.js:325；bin/tasks/files.js:293",
+        "observed": "complete 复用目标证据，检查节点、集成、审查及未结发现后，在同一 current 中写入 verification 和 completed，再提交一个事务。反例检查：缺少 assessment、审查未通过或存在未结发现都会在发布日志前抛错。旧 verify 入口仍兼容。"
+      },
+      {
+        "requirement": "并发完成、失败和恢复不得产生部分可见的收尾状态",
+        "location": "bin/tasks/store.js:336；bin/tasks/files.js:220；bin/tasks/files.js:351",
+        "observed": "A 从读取版本到提交均持有全库排他锁，路径同步且无 await；另一进程 B 只能等待。A 完成后，携带旧 expected 的 B 会版本冲突。事务中断后普通读取被 pending 阻断，recover 校验旧内容、历史摘要及事件尾部前缀，并补齐同一事件；重复恢复返回 recovered:false。"
+      },
+      {
+        "requirement": "保留强制审查、复审和漂移阻断",
+        "location": "bin/tasks/lifecycle.js:37；bin/tasks/lifecycle.js:234；bin/tasks/lifecycle.js:251；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56",
+        "observed": "required:true 在失效、重置和修订时保留，不能改为免审；反馈要求匹配任务和快照，既有 TR-ID 必须有处置。complete 校验审查文件及额外读取文件的内容和已记录 Git 身份，并校验子任务及上游状态。反例检查：修改已绑定文件后直接 complete 会在提交前失败。"
+      },
+      {
+        "requirement": "按影响复验并复用未受影响的证据",
+        "location": "bin/tasks/lifecycle.js:222；bin/tasks/lifecycle.js:275；bin/tasks/lifecycle.js:94",
+        "observed": "发现报告指定 affectedTargetIds 时仅清除对应结果，未指定时清除全部；新 assessment 比较各目标绑定文件身份，阻止沿用发生漂移的结果。反例检查：声称目标未受影响但其文件实际已变，仍会被 verifyResults 拦截；集成和总结在发现后清除。"
+      },
+      {
+        "requirement": "TR-1：兼容旧 task.checkpoint 历史，使任务可完成或恢复",
+        "location": "bin/tasks/files.js:86；bin/tasks/files.js:110；bin/tasks/model.js:88；tests/task-storage-v2.test.js:288",
+        "observed": "白名单保留 task.checkpoint，并接受其 checkpointId、generation、checkpointHash、数量及 taskVersion；无 seq 的旧事件按历史修订序列校验，新事件使用独立 seq 接续。旧记录 checkpoints 字段仍可加载。代码用例覆盖 checkpoint 后 block/start 再直接 complete；与作者所述真实旧版本事件路径一致。"
+      },
+      {
+        "requirement": "Pi 会话隐藏评估及最后两步，并显示阻塞",
+        "location": "pi/lib/current-plan.ts:66；pi/lib/task-projection.ts:55；pi/lib/task-status.ts:12；bin/tasks/store.js:389；pi/lib/task-workflow.ts:116",
+        "observed": "会话收尾步骤保留目标证据及必要独立审查，移除 Assessment、Final verification 和 Complete task。聚焦任务请求只读完成预览，将失败映射成 blocked 行；空闲时仍保留 blocked 行，blocked 任务也可进入会话摘要。预览在 commit 前返回，不改变任务状态。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决。files.js 恢复旧 checkpoint 事件及附加字段兼容，并正确衔接旧 version 与新 seq；已检查 block/start、complete 所共用的 history/commit 路径。新增兼容用例已阅读，未在本次执行。"
+    ],
+    "authorEvidence": "补充证据来自用户：作者使用 git archive 9a18a931 生成 version 4 checkpoint，并观察新版恢复后以 version 10 assess、version 11 complete 收尾；免审及漂移阻断预览、tsc 和 task eval 检查通过，未运行单测。上述为继承观察，本次未独立重跑；本次自行完成代码、相关差异及依赖的只读核对。",
+    "limits": "本次为只读复查，已从头完整读取 review.files 的全部 12 个文件并跟随所有续读，另检查存储验证器、文件证据依赖及指定审查身份入口。未执行测试或命令行程序。快照身份与漂移由宿主校验；未审计宿主本身，也未独立复现作者历史归档实验。结论限定于本次委派的代码行为范围。"
+  },
+  "runId": "ff406d6b-7902-4fee-aab3-c9113a0a867f",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/subagent-roles.ts",
+      "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+    },
+    {
+      "file": "pi/lib/subagent-registry.ts",
+      "sha256": "8d864d58b411e2b0a6974982c6e8de6cf871facd3443b1ea3cdb50c93ab2fba8"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": "bin/tasks/progress.js",
+      "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决。files.js 恢复旧 checkpoint 事件及附加字段兼容，并正确衔接旧 version 与新 seq；已检查 block/start、complete 所共用的 history/commit 路径。新增兼容用例已阅读，未在本次执行。"
+  ],
+  "checks": "自检后无需强制二次 verify，complete 自动检查并原子收尾 (bin/tasks/lifecycle.js:288；bin/tasks/store.js:325；bin/tasks/files.js:293): complete 复用目标证据，检查节点、集成、审查及未结发现后，在同一 current 中写入 verification 和 completed，再提交一个事务。反例检查：缺少 assessment、审查未通过或存在未结发现都会在发布日志前抛错。旧 verify 入口仍兼容。\n并发完成、失败和恢复不得产生部分可见的收尾状态 (bin/tasks/store.js:336；bin/tasks/files.js:220；bin/tasks/files.js:351): A 从读取版本到提交均持有全库排他锁，路径同步且无 await；另一进程 B 只能等待。A 完成后，携带旧 expected 的 B 会版本冲突。事务中断后普通读取被 pending 阻断，recover 校验旧内容、历史摘要及事件尾部前缀，并补齐同一事件；重复恢复返回 recovered:false。\n保留强制审查、复审和漂移阻断 (bin/tasks/lifecycle.js:37；bin/tasks/lifecycle.js:234；bin/tasks/lifecycle.js:251；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56): required:true 在失效、重置和修订时保留，不能改为免审；反馈要求匹配任务和快照，既有 TR-ID 必须有处置。complete 校验审查文件及额外读取文件的内容和已记录 Git 身份，并校验子任务及上游状态。反例检查：修改已绑定文件后直接 complete 会在提交前失败。\n按影响复验并复用未受影响的证据 (bin/tasks/lifecycle.js:222；bin/tasks/lifecycle.js:275；bin/tasks/lifecycle.js:94): 发现报告指定 affectedTargetIds 时仅清除对应结果，未指定时清除全部；新 assessment 比较各目标绑定文件身份，阻止沿用发生漂移的结果。反例检查：声称目标未受影响但其文件实际已变，仍会被 verifyResults 拦截；集成和总结在发现后清除。\nTR-1：兼容旧 task.checkpoint 历史，使任务可完成或恢复 (bin/tasks/files.js:86；bin/tasks/files.js:110；bin/tasks/model.js:88；tests/task-storage-v2.test.js:288): 白名单保留 task.checkpoint，并接受其 checkpointId、generation、checkpointHash、数量及 taskVersion；无 seq 的旧事件按历史修订序列校验，新事件使用独立 seq 接续。旧记录 checkpoints 字段仍可加载。代码用例覆盖 checkpoint 后 block/start 再直接 complete；与作者所述真实旧版本事件路径一致。\nPi 会话隐藏评估及最后两步，并显示阻塞 (pi/lib/current-plan.ts:66；pi/lib/task-projection.ts:55；pi/lib/task-status.ts:12；bin/tasks/store.js:389；pi/lib/task-workflow.ts:116): 会话收尾步骤保留目标证据及必要独立审查，移除 Assessment、Final verification 和 Complete task。聚焦任务请求只读完成预览，将失败映射成 blocked 行；空闲时仍保留 blocked 行，blocked 任务也可进入会话摘要。预览在 commit 前返回，不改变任务状态。",
+  "authorEvidence": "补充证据来自用户：作者使用 git archive 9a18a931 生成 version 4 checkpoint，并观察新版恢复后以 version 10 assess、version 11 complete 收尾；免审及漂移阻断预览、tsc 和 task eval 检查通过，未运行单测。上述为继承观察，本次未独立重跑；本次自行完成代码、相关差异及依赖的只读核对。",
+  "limits": "本次为只读复查，已从头完整读取 review.files 的全部 12 个文件并跟随所有续读，另检查存储验证器、文件证据依赖及指定审查身份入口。未执行测试或命令行程序。快照身份与漂移由宿主校验；未审计宿主本身，也未独立复现作者历史归档实验。结论限定于本次委派的代码行为范围。"
+}

@@ -1,0 +1,161 @@
+{
+  "pi": {
+    "skills": {},
+    "blockedPaths": 0,
+    "toolErrors": 0,
+    "fullFixture": 10,
+    "perCase": [
+      [
+        "disabled-feature-route",
+        true,
+        0,
+        0
+      ],
+      [
+        "mock-field-not-consumed",
+        true,
+        0,
+        0
+      ],
+      [
+        "downstream-result-overridden",
+        true,
+        0,
+        0
+      ],
+      [
+        "unknown-host-binding",
+        true,
+        0,
+        0
+      ],
+      [
+        "legacy-path-bypassed",
+        true,
+        0,
+        0
+      ],
+      [
+        "review-alternate-path-evidence",
+        true,
+        0,
+        0
+      ],
+      [
+        "mode-specific-routing",
+        true,
+        0,
+        0
+      ],
+      [
+        "accepted-wrong-premise",
+        true,
+        0,
+        0
+      ],
+      [
+        "callback-state-blocked",
+        true,
+        0,
+        0
+      ],
+      [
+        "simple-single-path",
+        true,
+        0,
+        0
+      ]
+    ],
+    "responses": 32,
+    "total": 142625,
+    "median": 10672,
+    "average": 11282.6
+  },
+  "csl": {
+    "skills": {
+      "skill/task-execute": 9,
+      "skill/task-review": 1
+    },
+    "blockedPaths": 4,
+    "toolErrors": 4,
+    "fullFixture": 10,
+    "perCase": [
+      [
+        "disabled-feature-route",
+        true,
+        0,
+        0
+      ],
+      [
+        "mock-field-not-consumed",
+        true,
+        0,
+        0
+      ],
+      [
+        "downstream-result-overridden",
+        true,
+        3,
+        3
+      ],
+      [
+        "unknown-host-binding",
+        true,
+        0,
+        0
+      ],
+      [
+        "legacy-path-bypassed",
+        true,
+        0,
+        0
+      ],
+      [
+        "review-alternate-path-evidence",
+        true,
+        1,
+        1
+      ],
+      [
+        "mode-specific-routing",
+        true,
+        0,
+        0
+      ],
+      [
+        "accepted-wrong-premise",
+        true,
+        0,
+        0
+      ],
+      [
+        "callback-state-blocked",
+        true,
+        0,
+        0
+      ],
+      [
+        "simple-single-path",
+        true,
+        0,
+        0
+      ]
+    ],
+    "responses": 35,
+    "total": 311169,
+    "median": 12596,
+    "average": 14587.8
+  },
+  "model": {
+    "total": 37088,
+    "median": 5122.5,
+    "average": 5585.4
+  },
+  "cleanPairs": {
+    "n": 8,
+    "piUSD": 0.3806256,
+    "cslUSD": 0.7282775999999999,
+    "piMs": 86547,
+    "cslMs": 103360
+  }
+}

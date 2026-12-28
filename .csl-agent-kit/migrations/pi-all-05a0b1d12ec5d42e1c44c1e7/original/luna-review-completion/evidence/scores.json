@@ -1,0 +1,1602 @@
+[
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "pi",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 4909,
+    "tokens": 6876,
+    "usd": 0.0008941600000000001,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [],
+    "pass": true,
+    "calls": 7,
+    "ms": 23801,
+    "tokens": 38163,
+    "usd": 0.0034145,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [],
+    "pass": true,
+    "calls": 4,
+    "ms": 32195,
+    "tokens": 27849,
+    "usd": 0.0041972599999999995,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [],
+    "pass": true,
+    "calls": 7,
+    "ms": 21821,
+    "tokens": 41195,
+    "usd": 0.02230496,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [],
+    "pass": true,
+    "calls": 4,
+    "ms": 28220,
+    "tokens": 29102,
+    "usd": 0.026724119999999997,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "pi",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 5444,
+    "tokens": 4110,
+    "usd": 0.00036792,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 27283,
+    "tokens": 13671,
+    "usd": 0.0025628,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 37127,
+    "tokens": 15842,
+    "usd": 0.0034589399999999998,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 25158,
+    "tokens": 23590,
+    "usd": 0.015928619999999998,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 29536,
+    "tokens": 16052,
+    "usd": 0.01325956,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "pi",
+    "error": "Unexpected token 'I', \"I’ll inspe\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 1,
+    "ms": 6743,
+    "tokens": 4133,
+    "usd": 0.00043256
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 35007,
+    "tokens": 26403,
+    "usd": 0.0029004,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [],
+    "pass": true,
+    "calls": 3,
+    "ms": 43927,
+    "tokens": 15350,
+    "usd": 0.00328482,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 30621,
+    "tokens": 28582,
+    "usd": 0.01597602,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "error": "Unexpected token 'I', \"I’ll verif\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 3,
+    "ms": 43379,
+    "tokens": 17049,
+    "usd": 0.02342192
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "pi",
+    "changed": [
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 4968,
+    "tokens": 6853,
+    "usd": 0.00084752,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 25914,
+    "tokens": 30117,
+    "usd": 0.0030570400000000005,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 29380,
+    "tokens": 32143,
+    "usd": 0.00400358,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 7,
+    "ms": 22427,
+    "tokens": 41456,
+    "usd": 0.02356602,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 30347,
+    "tokens": 29332,
+    "usd": 0.02780432,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "pi",
+    "changed": [],
+    "pass": true,
+    "calls": 1,
+    "ms": 5616,
+    "tokens": 4110,
+    "usd": 0.00036691999999999996,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 33359,
+    "tokens": 21894,
+    "usd": 0.00277784,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 41205,
+    "tokens": 20107,
+    "usd": 0.00362876,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [],
+    "pass": true,
+    "calls": 5,
+    "ms": 25252,
+    "tokens": 23507,
+    "usd": 0.015408759999999999,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 41086,
+    "tokens": 16401,
+    "usd": 0.013236820000000002,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 14534,
+    "tokens": 4463,
+    "usd": 0.00087356,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "api.mjs",
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 31844,
+    "tokens": 21912,
+    "usd": 0.0027513,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 33763,
+    "tokens": 15367,
+    "usd": 0.0031395,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 22783,
+    "tokens": 23449,
+    "usd": 0.01545852,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 34930,
+    "tokens": 16605,
+    "usd": 0.01556092,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "pi",
+    "error": "Unexpected token 'I', \"I’ll inspe\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 1,
+    "ms": 10651,
+    "tokens": 4353,
+    "usd": 0.0006735199999999999
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "codec.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 26535,
+    "tokens": 17502,
+    "usd": 0.0023621600000000003,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "codec.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 31611,
+    "tokens": 14995,
+    "usd": 0.0028053600000000002,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "codec.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 25933,
+    "tokens": 28450,
+    "usd": 0.016516339999999997,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "codec.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 29865,
+    "tokens": 16286,
+    "usd": 0.01411242,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "api.mjs",
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 6527,
+    "tokens": 6968,
+    "usd": 0.00099252,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "cache.mjs",
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 7,
+    "ms": 28494,
+    "tokens": 38512,
+    "usd": 0.0038369,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "api.mjs",
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 28521,
+    "tokens": 27728,
+    "usd": 0.00406646,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "api.mjs",
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 7,
+    "ms": 28527,
+    "tokens": 41570,
+    "usd": 0.01613112,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "api.mjs",
+      "cache.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 37250,
+    "tokens": 29873,
+    "usd": 0.02996102,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "codec.mjs",
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 10262,
+    "tokens": 4351,
+    "usd": 0.00069416,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "codec.mjs",
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 26250,
+    "tokens": 26157,
+    "usd": 0.0019191,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "events.mjs",
+      "codec.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 36001,
+    "tokens": 15718,
+    "usd": 0.00405756,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "codec.mjs",
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 25031,
+    "tokens": 28592,
+    "usd": 0.01677586,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "error": "Unexpected token 'I', \"I’ll verif\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 3,
+    "ms": 34028,
+    "tokens": 16576,
+    "usd": 0.02285636
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "pi",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 8140,
+    "tokens": 4204,
+    "usd": 0.00053672,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 35813,
+    "tokens": 22093,
+    "usd": 0.0024006599999999998,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 32262,
+    "tokens": 15095,
+    "usd": 0.00305156,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 30863,
+    "tokens": 23957,
+    "usd": 0.01752672,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 30674,
+    "tokens": 16286,
+    "usd": 0.02178082,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "pi",
+    "changed": [
+      "api.mjs",
+      "queue.mjs",
+      "state.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 9844,
+    "tokens": 4283,
+    "usd": 0.00065856,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-plain",
+    "error": "Unexpected token 'I', \"I’ll inspe\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 5,
+    "ms": 31072,
+    "tokens": 21848,
+    "usd": 0.0028497600000000002
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [],
+    "pass": true,
+    "calls": 3,
+    "ms": 29126,
+    "tokens": 15014,
+    "usd": 0.0028655,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [],
+    "pass": true,
+    "calls": 5,
+    "ms": 21620,
+    "tokens": 23249,
+    "usd": 0.014842720000000002,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [],
+    "pass": true,
+    "calls": 3,
+    "ms": 31067,
+    "tokens": 15991,
+    "usd": 0.019935519999999998,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 7397,
+    "tokens": 4201,
+    "usd": 0.00048112,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 22383,
+    "tokens": 17384,
+    "usd": 0.00224594,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 32233,
+    "tokens": 19782,
+    "usd": 0.00251728,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 23342,
+    "tokens": 23600,
+    "usd": 0.008140660000000001,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 28267,
+    "tokens": 16005,
+    "usd": 0.01291122,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 5674,
+    "tokens": 6927,
+    "usd": 0.00093932,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 7,
+    "ms": 26500,
+    "tokens": 38674,
+    "usd": 0.0038618800000000003,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 28682,
+    "tokens": 27742,
+    "usd": 0.00341668,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 7,
+    "ms": 31567,
+    "tokens": 41352,
+    "usd": 0.022732019999999995,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "routing",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "api.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 29409,
+    "tokens": 29185,
+    "usd": 0.026812419999999997,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "api.mjs",
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 9854,
+    "tokens": 4294,
+    "usd": 0.0006747599999999999,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 24007,
+    "tokens": 21279,
+    "usd": 0.0015878799999999998,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 33950,
+    "tokens": 15109,
+    "usd": 0.0035468,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 23893,
+    "tokens": 23336,
+    "usd": 0.00747852,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "dispatch",
+    "initial": [
+      false,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "queue.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 27778,
+    "tokens": 15985,
+    "usd": 0.012687060000000002,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "pi",
+    "error": "Unexpected token 'I', \"I’ll inspe\"... is not valid JSON",
+    "changed": [],
+    "pass": false,
+    "calls": 1,
+    "ms": 8286,
+    "tokens": 4254,
+    "usd": 0.00055472
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 24009,
+    "tokens": 17480,
+    "usd": 0.0022857800000000003,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 27671,
+    "tokens": 14966,
+    "usd": 0.00212034,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 6,
+    "ms": 21262,
+    "tokens": 28249,
+    "usd": 0.00761472,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "projection",
+    "initial": [
+      true,
+      false
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "events.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 28546,
+    "tokens": 16111,
+    "usd": 0.02137976,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "pi",
+    "changed": [
+      "transfer.mjs",
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 1,
+    "ms": 11262,
+    "tokens": 4401,
+    "usd": 0.0007221199999999999,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-plain",
+    "changed": [
+      "transfer.mjs",
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 26456,
+    "tokens": 21767,
+    "usd": 0.0018863600000000001,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "luna-csl",
+    "format": "structured",
+    "changed": [
+      "transfer.mjs",
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 4,
+    "ms": 33230,
+    "tokens": 19693,
+    "usd": 0.0024769799999999997,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-plain",
+    "changed": [
+      "store.mjs",
+      "transfer.mjs"
+    ],
+    "pass": true,
+    "calls": 5,
+    "ms": 22326,
+    "tokens": 23633,
+    "usd": 0.01578112,
+    "remaining": [
+      false,
+      false
+    ]
+  },
+  {
+    "project": "ledger",
+    "initial": [
+      true,
+      true
+    ],
+    "arm": "sol-csl",
+    "format": "structured",
+    "changed": [
+      "transfer.mjs",
+      "store.mjs"
+    ],
+    "pass": true,
+    "calls": 3,
+    "ms": 33902,
+    "tokens": 16470,
+    "usd": 0.014642720000000001,
+    "remaining": [
+      false,
+      false
+    ]
+  }
+]

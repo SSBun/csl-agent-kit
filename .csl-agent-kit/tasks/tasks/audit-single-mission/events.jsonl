@@ -1,0 +1,14 @@
+{"id":"audit-single-mission","version":1,"seq":1,"type":"task.created","at":"2026-12-28T04:53:17.282Z","change":{"status":"pending","planRevision":1}}
+{"id":"audit-single-mission","version":2,"seq":2,"type":"task.start","at":"2026-12-28T04:53:17.376Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-single-mission","version":3,"seq":3,"type":"task.node","at":"2026-12-28T04:53:38.026Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"in_progress"}}
+{"id":"audit-single-mission","version":4,"seq":4,"type":"task.require-review","at":"2026-12-28T04:53:48.196Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-single-mission","version":5,"seq":5,"type":"task.node","at":"2026-12-28T04:54:09.234Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"completed"}}
+{"id":"audit-single-mission","version":6,"seq":6,"type":"task.node","at":"2026-12-28T04:54:09.364Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"in_progress"}}
+{"id":"audit-single-mission","version":7,"seq":7,"type":"task.node","at":"2026-12-28T04:55:26.310Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"completed"}}
+{"id":"audit-single-mission","version":8,"seq":8,"type":"task.describe","at":"2026-12-28T04:55:26.446Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-single-mission","version":9,"seq":9,"type":"task.result","at":"2026-12-28T04:55:26.595Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"audit-single-mission","version":10,"seq":10,"type":"task.note","at":"2026-12-28T04:55:26.721Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"audit-single-mission","version":11,"seq":11,"type":"task.assess","at":"2026-12-28T04:55:26.843Z","change":{"status":"in_review","planRevision":1}}
+{"id":"audit-single-mission","version":12,"seq":12,"type":"task.feedback","at":"2026-12-28T04:57:02.724Z","change":{"status":"in_review","planRevision":1}}
+{"id":"audit-single-mission","version":13,"seq":13,"type":"task.report","at":"2026-12-28T04:57:15.928Z","change":{"status":"in_review","planRevision":1}}
+{"id":"audit-single-mission","version":14,"seq":14,"type":"task.complete","at":"2026-12-28T04:57:16.077Z","change":{"status":"completed","planRevision":1}}

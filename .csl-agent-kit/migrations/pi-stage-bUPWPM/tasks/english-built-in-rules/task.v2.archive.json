@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "english-built-in-rules",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将两条内置规则保存为英文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "内置规则保留绝对路径规则，并保存已讨论的英文 ASD-STE100 回复规则，共两条英文规则。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/english-built-in-rules.md",
+    "sha256": "5feb099678cab6cb2e7f284c52bcbf1ac24bc82e4cb760f0ea14f8b15483a2e0",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 17:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已核对两条英文顶层规则；路径语义保留；实际加载器按内置、用户、项目顺序读取；Hook 有效且启用；git diff --check 通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终文件快照覆盖两条英文规则；实际加载结果符合预期，空白检查通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -21,9 +21,29 @@
     "CHANGELOG.md",
     "bin/",
     "pi/",
-    "prompts/",
+    "!bin/experimental/temporal-cli.js",
+    "!bin/experimental/temporal-form.js",
+    "!bin/experimental/unified-cli.js",
+    "!pi/dev/",
     "scripts/install.sh",
-    "skills/meta/"
+    "skills/meta/agent-guard/",
+    "skills/meta/agent-hooks/",
+    "skills/meta/agent-memory/",
+    "skills/meta/agent-migration/references/storage.md",
+    "skills/meta/agent-rules/",
+    "skills/meta/agent-sops/",
+    "skills/meta/archive/",
+    "skills/meta/task/",
+    "skills/meta/task-grill/",
+    "skills/meta/task-mode/",
+    "skills/meta/task-core-lib/shared/lib/task-mode.js",
+    "skills/meta/task-core-lib/shared/lib/task-storage.js",
+    "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+    "skills/meta/task-core-lib/shared/protocols/task-alignment-evaluation.md",
+    "skills/meta/task-core-lib/shared/protocols/task-memory.md",
+    "skills/meta/task-core-lib/shared/protocols/task-target-alignment.md",
+    "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+    "skills/meta/task-core-lib/shared/scripts/task-mode.js"
   ],
   "publishConfig": {
     "access": "public"
@@ -40,11 +60,11 @@
     "test:all": "npm test && npm run test:pi",
     "test:cli": "node --test tests/cli-install-output.test.js tests/third-party-skills.test.js",
     "test:agent-hooks": "node --test tests/agent-hooks.test.js",
-    "test:tasks": "node --test tests/task-storage-v2.test.js tests/task-files.test.mjs tests/csl-tasks-core.test.mjs tests/task-evidence.test.mjs tests/topics.test.mjs tests/task-mode.test.js",
+    "test:tasks": "node --test tests/task-storage.test.js tests/task-dispatch.test.js tests/task-mode.test.js && node --experimental-strip-types tests/task-progress-e2e.mjs",
     "test:archive": "node --test tests/archive-session.test.mjs",
     "test:pi": "node tests/run-pi-tests.js",
-    "check": "npm run evals -- validate && node --check bin/csl-agent-kit.js && npm run test:all && node bin/csl-agent-kit.js install --yes --dry-run --json",
-    "check:cli": "node --check bin/csl-agent-kit.js && npm run test:cli && node bin/csl-agent-kit.js install --yes --dry-run --json"
+    "check": "npm run evals -- validate && node --check bin/csl-agent-kit.js && npm run test:all && node bin/csl-agent-kit.js install --dry-run --json",
+    "check:cli": "node --check bin/csl-agent-kit.js && npm run test:cli && node bin/csl-agent-kit.js install --dry-run --json"
   },
   "keywords": [
     "pi-package",
@@ -65,21 +85,12 @@
       "./skills/meta/agent-guard",
       "./skills/meta/agent-hooks",
       "./skills/meta/agent-memory",
-      "./skills/meta/agent-migration",
       "./skills/meta/agent-rules",
       "./skills/meta/agent-sops",
       "./skills/meta/archive",
       "./skills/meta/task",
-      "./skills/meta/task-execute",
       "./skills/meta/task-grill",
-      "./skills/meta/task-mode",
-      "./skills/meta/task-plan",
-      "./skills/meta/task-queue",
-      "./skills/meta/task-review",
-      "./skills/meta/task-topic"
-    ],
-    "prompts": [
-      "./prompts"
+      "./skills/meta/task-mode"
     ]
   },
   "optionalDependencies": {

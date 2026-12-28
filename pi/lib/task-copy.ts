@@ -79,7 +79,7 @@ export function sectionText(s: Section, width: number, fenced = false) {
 		const graph = [...flow.before, ...flow.body, ...flow.after].join("\n");
 		parts.push(fenced ? `\`\`\`text\n${graph}\n\`\`\`` : graph,
 			[b.start, b.end].filter(Boolean).join(" → "), b.waiting ?? "", b.reason ?? "", b.result ?? "",
-			b.progress ? `${b.progress.completed}/${b.progress.total} steps` : "", ...b.checkpoint, b.review ?? "", ...b.refs);
+			b.progress ? `${b.progress.completed}/${b.progress.total} steps` : "", ...b.progressLines, b.review ?? "", ...b.refs);
 	}
 	if (data.other.length) parts.push("## Additional executions", ...data.other);
 	return [...parts, s.appendix].filter(Boolean).join("\n\n");

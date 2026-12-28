@@ -1,0 +1,14 @@
+# Review round 02
+
+- Schema: task-review-report/v1
+- Task: unify-task-agent-panel
+- Round: 02
+- Snapshot: snapshot:.csl-agent-kit/tasks/artifacts/unify-task-agent-panel/evidence/a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7.json#a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7
+- Task fingerprint: 3d9c1f0e3ea9b47e25ebb5165cbeff90d943b92e4fffe17b51b0c031f9025857
+- Outcome: findings
+- Mode: independent subagent
+- Run: c600d240-b0d5-461c-baeb-f19e402f0080
+
+## Reviewer feedback
+
+{"taskId":"unify-task-agent-panel","snapshot":"snapshot:.csl-agent-kit/tasks/artifacts/unify-task-agent-panel/evidence/a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7.json#a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7","model":"magpie/codex/gpt-6.1-sol:low","fingerprint":"3d9c1f0e3ea9b47e25ebb5165cbeff90d943b92e4fffe17b51b0c031f9025857","files":["pi/extensions/csl-panel.ts","pi/extensions/csl-subagent.ts","pi/extensions/csl-task-overlay.ts","pi/lib/panel.ts","pi/lib/subagent-runtime.ts","pi/lib/task-browser.ts","pi/lib/workspace-preview.ts"],"runId":"c600d240-b0d5-461c-baeb-f19e402f0080","mode":"independent subagent","workspaceEvidence":[{"file":".csl-agent-kit/tasks/tasks/unify-task-agent-panel.md","sha256":"413621c23de87b3afcc3d7973df13177748926ebb741fe76fa2ac0511597250f"},{"file":".csl-agent-kit/tasks/artifacts/unify-task-agent-panel/evidence/a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7.json","sha256":"a60af05f64a36dced07a2f8edc08ff34f95363668cb2beaa67569aae51c0c4b7"}],"outcome":"findings","findings":["TR-3｜严重性：中｜位置：pi/extensions/csl-panel.ts:52–56；pi/extensions/csl-task-overlay.ts:437–449｜问题：无聚焦任务但有活动代理时，正式面板会隐藏全部主题，超出了“聚焦时仅当前主题常驻”的例外范围。证据：代理事件经 csl-subagent.ts:54–58 进入正式容器；此时 TaskWidget.summary 为 undefined，但 agents.length 非零，容器直接返回 liveWorkspace，跳过 TaskWidget.render；liveWorkspace 未收到任何主题数据，因此已有活动主题不会显示。影响：启动独立代理后，无焦点面板原有主题消失，违反 T1 保留主题的要求。建议：无焦点时保留主题区域，并核对有活动主题、无焦点、独立代理运行及结束的展示。"],"risks":["快照身份：清单已提供且覆盖七个实现文件；当前工具未独立计算文件 SHA256，按授权由宿主终验。影响 T1 当前工作文件与指定快照的一致性；本代理的身份验证受限，最终验证仍待宿主完成。"],"previous":["TR-1：已解决。subagent-runtime.ts:668 将 panelTaskId 保存到 conversation.options；send:484 展开该 options，submit:660 将其写入后续运行，summary:155 与 csl-subagent.ts:56 将归属传至面板。","TR-2：实质进展。已授权并完整读取指定 evidence JSON，清单列出七个实现文件及 SHA256；身份摘要终验按用户指示留给宿主。","TR-3：实质进展。任务原文 T1 和用户明确修订已提供；聚焦时 summary 只携带当前主题，/tasks topics 使用 Infinity 加载全部活动主题。仍存在无焦点且有代理时主题全部消失的问题，沿用此 ID。"],"checks":"实际模式：只读复核。已从头至尾读取全部九个授权文件及所有续页；检查 csl-panel.ts、csl-task-overlay.ts 的 Git diff；静态追踪代理事件、follow_up 保存与继承、焦点摘要、三视图入口、详情返回与窄屏裁剪。未运行测试或类型检查。","authorEvidence":"已阅读任务文档日志 002、003 及 Result：作者声明严格 tsc 通过，模拟宿主加载真实索引并核对 32、72 列、关联与独立代理、三页切换和详情返回；未跑单测。上述属于继承证据，未提供可独立复查的运行输出。","limits":"范围为指定快照的七个实现文件、任务原文和清单；未访问授权范围之外的依赖或历史评审报告。前次问题依据所供 ledger 逐项分类。文件摘要一致性由宿主终验，本报告不授予完成许可。"}

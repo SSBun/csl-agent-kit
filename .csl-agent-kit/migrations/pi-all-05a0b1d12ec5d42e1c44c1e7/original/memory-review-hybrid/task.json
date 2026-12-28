@@ -1,0 +1,176 @@
+{
+  "schema": "task/v2",
+  "id": "memory-review-hybrid",
+  "title": "候选复核接入标准混合检索",
+  "version": 14,
+  "updatedAt": "2026-12-21T06:23:50.646Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T06:13:55.449Z",
+  "scope": "第三阶段使用统一混合检索并保留复核和显式纠错",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "按范围调用标准 hybrid 检索，提供相关知识和图关系供代理判断，安全处理回退及目标"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "wire",
+      "description": "替换本地排序并对接图关系"
+    },
+    {
+      "id": "verify",
+      "description": "核实检索通道与复核边界"
+    }
+  ],
+  "startedAt": "2026-12-21T06:14:16.769Z",
+  "states": {
+    "wire": {
+      "status": "completed",
+      "startedAt": "2026-12-21T06:14:28.981Z",
+      "result": "标准 retrieve hybrid 检索在工作线程执行，图关系和截断项限只读，保留显式目标。",
+      "finishedAt": "2026-12-21T06:16:19.732Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-21T06:16:20.106Z",
+      "result": "实库 Memory Agent 查询项目 hybrid 同时命中关系和 FTS5/vector，用户库缺少索引回退。已核对限定范围及图边不可修改。",
+      "finishedAt": "2026-12-21T06:16:20.648Z"
+    }
+  },
+  "results": {
+    "t1": "实际通过 recheck.retrieve 工作线程查询 Memory Agent，项目四项含两条图关系及两条 fts5/vector，用户库 INDEX_MISSING 回退 fts5。检查 worker 调用和 reconcile 禁止图边/截断项作为修改目标。语法差异通过。未调用真实模型复核或运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "core",
+      "path": "bin/memory/core.js",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "review",
+      "path": "bin/memory/formation/recheck.js",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "change": "modified"
+    },
+    {
+      "id": "worker",
+      "path": "bin/memory/formation/worker.js",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "change": "modified"
+    }
+  ],
+  "summary": "第三阶段改用标准混合检索，保持候选作用域及审批。项目实库观察到三种通道，全局库缺向量索引回退。",
+  "review": {
+    "reason": "涉及异步检索、跨范围隔离及复核目标",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/core.js",
+        "sha256": "3a48aa4588162f334c9555173cc23461cbe3500708192b0248f858f9cf0bffad",
+        "git": "ee6b70da0222f554c646598155d45cb1af2d46c9f504f4baff34f598d3b8dd40"
+      },
+      {
+        "file": "bin/memory/formation/recheck.js",
+        "sha256": "682f7aed130b5e9d68b07e5ee5efe4cc0403ce22df9a19adf9dc00e4bb40caab",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/formation/worker.js",
+        "sha256": "304d4e3ff0dadf22bd8feaadb147b9f2cb8acec3423cbf8d875b128b3e40d40a",
+        "git": "4cc90a72885d6a774ffaa83a2d189410cef97bf68a028edda2d8173f8c3c7b0e"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a1cd85d4876972c5144dcd2ab521187ae48da713dcde907cca09748900085e83",
+    "snapshot": "snapshot:memory-review-hybrid:a1cd85d4876972c5144dcd2ab521187ae48da713dcde907cca09748900085e83",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "bin/memory/formation/agent.js",
+        "sha256": "a347e159fe9789ef6fa9458d28cc4421f7a69940447cc13d71aabe305d5a2767"
+      },
+      {
+        "file": "bin/memory/formation/decisions.js",
+        "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+      },
+      {
+        "file": "bin/memory/retrieval.js",
+        "sha256": "91b3bf2190588d03a53e453e7fc5fe9da7a84b8095d2199788b2b9a018f9eb97"
+      },
+      {
+        "file": "bin/memory/graph-search.js",
+        "sha256": "1c18b40822d9aea8787f94b9e92fef36c164e67da3474fd1139748b0408beb38"
+      },
+      {
+        "file": "bin/memory/knowledge.js",
+        "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+      },
+      {
+        "file": "bin/memory/projects.js",
+        "sha256": "4aed7f8ca8c726fcdcb9aa35dd3066ff405da4f74a5d61bb94a1bab540b04102"
+      },
+      {
+        "file": "bin/memory/providers/local.js",
+        "sha256": "b0c94fdb5812b198ce99d03226f40c261a375ac4d635fca814a685d17ef0e8f2"
+      },
+      {
+        "file": "bin/memory/formation/queue.js",
+        "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+      },
+      {
+        "file": "bin/memory/graph.js",
+        "sha256": "efa144c5dd0581395137b25f846ee8dd068ba0e18274b386ac3f40580d9885ca"
+      },
+      {
+        "file": "bin/memory/store.js",
+        "sha256": "04380d98b68e6236612dcea8825dca619c56e3f70da091edfb67b2cb4a9ea8d9"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-21T06:23:50.095Z",
+      "kind": "review",
+      "text": "独立审查无阻断项，宿主完成快照校验。本人已实库核对第三阶段查询 Memory Agent 返回项目关系和融合结果，用户库 FTS5 回退。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "3af2c992-7f55-455a-b1af-e5725ff0dc0b",
+      "snapshot": "snapshot:memory-review-hybrid:a1cd85d4876972c5144dcd2ab521187ae48da713dcde907cca09748900085e83",
+      "outcome": "no blocking findings",
+      "archiveHash": "96aac26a285968f64e0ce6d53405a43db7343189446c67496df245d6df68f79c"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "再次核对三文件语法和差异；实库项目 hybrid 结果包括 fts5+knowledge、fts5+graph、两条 fts5+vector；全局 fts5 INDEX_MISSING。未运行测试或调用模型复核。",
+    "at": "2026-12-21T06:23:50.434Z"
+  },
+  "completedAt": "2026-12-21T06:23:50.646Z"
+}

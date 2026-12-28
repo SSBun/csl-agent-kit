@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "group-local-changes-into-commits-20260908",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按关注点提交当前全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部已跟踪和未跟踪改动按独立 feature 或 concern 划分，每个 Git commit 只包含一个逻辑关注点且不混入无关改动。"
+    },
+    {
+      "id": "t2",
+      "description": "每个 Git commit 使用清晰的 conventional-style message，并通过 staged diff 与 commit 内容检查证明分组边界。"
+    },
+    {
+      "id": "t3",
+      "description": "所有当前本地改动均成功提交，最终工作树无 staged、unstaged 或 untracked 遗留。"
+    }
+  ],
+  "scope": "- 包含：本次请求开始时工作树中的全部已跟踪与未跟踪改动，以及本任务产生的 canonical task lifecycle records。\n- 不包含：修改已有改动内容、amend、rebase、push 或其他既有历史改写。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/group-local-changes-into-commits-20260908.md",
+    "sha256": "b127af1fb19fe4fd70ce9543b6afef4b63ace9352cd5e19a754f184f91eb0988",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-08 15:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查 Git 状态、完整 diff、未跟踪文件和近期历史，识别互不混杂的逻辑关注点。\n2. 逐组暂存，检查 staged diff 与路径边界，并使用 conventional-style message 创建提交。\n3. 将 canonical task lifecycle records 作为最后的 bookkeeping 关注点提交，并检查每个新提交及最终工作树状态。",
+    "result": "- T1: Created two isolated concern commits: L2 confirmation coverage (36e1719) and the Perch persistent-panel RFC (12229da); only this task’s lifecycle bookkeeping remains.\n- T2: Before each commit, cached name-status, stat, task-index hunk, and diff --check matched the intended boundary; git show confirmed conventional messages and exact committed paths.\n- T3: Both substantive groups committed successfully; the sole remaining working-tree paths are this canonical task record and its exact index entry, forming the final bookkeeping commit that exhausts local changes.\n- Review gate: Skipped — This task changed no requested deliverable file content; it only grouped pre-existing changes into commits and maintained canonical task lifecycle records.",
+    "verification": "- Passed: Observed two successful concern commits, their git-show path boundaries, clean staged diff checks, and a remaining path set limited exactly to the final canonical task bookkeeping; no tests were run.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

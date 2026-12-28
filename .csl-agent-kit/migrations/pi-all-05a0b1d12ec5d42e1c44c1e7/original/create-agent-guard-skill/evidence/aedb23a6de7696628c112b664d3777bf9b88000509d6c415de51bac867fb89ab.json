@@ -1,0 +1,89 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "create-agent-guard-skill",
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "a3ee46ea3ec3024a23b1770a112f12bbf3799ae544f71eeedccd9748620ee3b5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "63321001495ac57672e9554b1b7faca3796ce7a8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "63321001495ac57672e9554b1b7faca3796ce7a8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/artifacts/create-agent-guard-skill/evidence/verification.json",
+      "sha256": "eb507dcf9950f8228b695edd931303451421cf3045c4f43542fb878b2e7bc731",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "444b566419de528b85fc68902ad2c281dda8390e600c1d6730a2437dcbdae6d1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5b3b6f1320c6b6df1a4021e8fa661ba1f5bab664"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5b3b6f1320c6b6df1a4021e8fa661ba1f5bab664",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "848ea81015fa2a6689e78ac4f779891582bedf4733261403f9c5b338c080914d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "099e176496231cbce3da6017be958734151676cd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "099e176496231cbce3da6017be958734151676cd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "sha256": "69d7c50bf9fce4664bdadb932ac95b30f530405648fdca9a85fc84f99b47b05b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/evals/trigger_cases.json",
+      "sha256": "21ae46e7354acb0ee3274c7b83645e5ea5652e9e7df2e7614be568264c871ae6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "sha256": "474cd17a004129c02f9edea348ec2cc714f74dec3b4d8eb758244c7e1ca38c5e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

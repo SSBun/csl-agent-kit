@@ -40,16 +40,16 @@ function targets(t: Task): Entry[] {
 }
 function quality(t: Task, count: number): Entry[] {
 	const gate = t.review, findings = t.reviewLedger?.entries ?? [];
-	const exempt = gate?.status === "not_required" || (gate?.status === "passed" && !t.required && gate.grade !== "R2");
-	const skipped = exempt || gate?.status === "skipped";
-	const runningReview = t.status === "in_review" && !gate?.feedback && !findings.length && !skipped && gate?.status !== "passed";
-	const state = gate?.feedback ? "ready" : findings.length ? "blocked" : skipped ? "skipped" : gate?.status === "passed" ? "completed" : runningReview ? "in_review" : gate?.status ?? "pending";
-	const review = gate?.feedback ? "Awaiting confirmation" : findings.length ? `${findings.length} open` : exempt ? "Not required" : skipped ? "Skipped" : state === "completed" ? "Passed" : runningReview ? "In review" : gate?.status ?? (t.required ? "Required" : "Undetermined");
+	const exempt = gate?.status === "not_required";
+	const skipped = exempt || !!gate?.unavailable;
+	const runningReview = t.status === "in_review" && gate?.status === "pending" && !gate.feedback;
+	const state = gate?.feedback ? "ready" : findings.length ? "blocked" : skipped ? "skipped" : gate?.status === "reviewed" ? "completed" : runningReview ? "in_review" : "pending";
+	const review = gate?.feedback ? "Awaiting confirmation" : findings.length ? `${findings.length} open` : exempt ? "Not required" : gate?.unavailable ? "No report" : state === "completed" ? "Reviewed" : runningReview ? "In review" : t.required ? "Pending" : "Undetermined";
 	const checks = t.verification;
 	return [
 		{ id: "check", title: "Target evidence", state: count === t.targets.length ? "completed" : "pending", meta: `${count}/${t.targets.length}`, action: count ? results : undefined },
-		{ id: "review", title: "Independent review", state, meta: join(gate?.grade, review), action: { section: "Review" },
-			details: [gate?.reason, gate?.feedback?.outcome, ...findings.map(f => f.finding), ...(t.reports ?? []).map((r,i) => `Report ${i+1} · ${r.outcome}`)].filter((s): s is string => !!s) },
+		{ id: "review", title: "Independent review", state, meta: join(review), action: { section: "Review" },
+			details: [gate?.reason, gate?.unavailable, gate?.feedback?.outcome, gate?.feedback?.limits, ...findings.map(f => f.finding), ...(t.reports ?? []).map((r,i) => `Report ${i+1} · ${r.outcome}`)].filter((s): s is string => !!s) },
 		{ id: "verify", title: "Verification", state: checks ? "completed" : "pending", meta: checks ? "Passed" : "Pending",
 			action: checks && { section: "Results", verification: true }, details: checks && [checks.evidence, ...(checks.checks ?? []).map(c => join(c.status, c.name, c.observed)), ...checks.limitations ?? []] },
 	];
@@ -76,21 +76,22 @@ export function workflowData(task: Task, warning?: string, children = new Map<st
 	const needsAttention = !!warning || urgent.length > 0 || attention(t.status) || t.status === "cancelled";
 	const transition = t.status === "blocked" ? "task.block" : t.status === "paused" ? "task.pause" : undefined;
 	const index = transition ? t.timeline?.findLastIndex(e => e.type === transition) : undefined;
-	const prior = index && index > 0 ? t.timeline?.[index - 1]?.change?.status : undefined;
+	const prior = index && index > 0 ? t.timeline?.slice(0, index).findLast(e => e.change?.status)?.change?.status : undefined;
 	if (needsAttention) rows.push({ id: "attention", title: t.status === "cancelled" ? "Cancelled" : t.status === "paused" ? "Paused" : "Attention required",
 		state: ["paused", "cancelled"].includes(t.status) ? t.status : "blocked", open: true, preview: warning,
 		details: prior ? [`Previous status  ${prior.replaceAll("_", " ")}`] : [], children: urgent, action: urgent.find(a => a.action)?.action });
 	const reviewFirst = t.status === "in_review" || !!t.reviewLedger?.entries.length || !!t.review?.feedback;
 	if (reviewFirst && !terminal) rows.push({ ...checks[1], open: true });
 	if (activity.length) rows.push({ id: "activity", title: "Current activity", meta: String(activity.length), open: true, children: activity, action: activity.find(a => a.action)?.action });
-	const latest = t.nodes.filter(n => n.result || n.checkpoint).sort((a,b) => (b.finishedAt ?? b.checkpoint?.at ?? "").localeCompare(a.finishedAt ?? a.checkpoint?.at ?? ""))[0];
-	const summary = t.summary || ((terminal || needsAttention) && (latest?.result || latest?.checkpoint?.summary));
+	const latest = t.nodes.filter(n => n.result || n.progress?.summary).sort((a,b) =>
+		(b.finishedAt ?? b.progress?.at ?? "").localeCompare(a.finishedAt ?? a.progress?.at ?? "") || (b.progress?.seq ?? 0) - (a.progress?.seq ?? 0))[0];
+	const summary = t.summary || ((terminal || needsAttention) && (latest?.result || latest?.progress?.summary));
 	if (summary) rows.push({ id: "summary", title: t.summary ? "Summary" : "Latest progress", open: true, details: [summary], action: t.summary ? undefined : plan(latest?.id) });
 	const files = (t.deliverables ?? []).map((d, file): Entry => {
 		const path = d.path ?? d.url ?? d.proposalId ?? d.id ?? d.kind;
 		const mark = d.change === "created" ? "+ " : d.change === "modified" ? "~ " : "";
 		return { id: `file:${file}`, title: mark + (d.label ?? d.path?.split("/").at(-1) ?? path),
-			details: [join(d.kind, path, d.change, d.version && `v${d.version}`), d.targetIds.join(", ")], action: d.proposalId ? link(d.proposalId, 1) : { file } };
+			details: [join(d.kind, path, d.change), d.targetIds.join(", ")], action: d.proposalId ? link(d.proposalId, 1) : { file } };
 	});
 	const outputs: Entry = { id: "files", title: "Deliverables", meta: String(files.length), open: terminal, action: results,
 		children: files.length <= 4 ? files : [...files.slice(0, 4), { id: "more", title: `${files.length - 4} more`, children: files.slice(4) }] };
@@ -109,12 +110,12 @@ export function workflowData(task: Task, warning?: string, children = new Map<st
 	const phases: Entry[] = [
 		{ id: "start", title: "Start", state: t.startedAt ? "completed" : "pending", meta: t.startedAt },
 		{ id: "build", title: "Steps", state: stepState,
-			meta: total ? `${completed}/${total} · Plan v${t.planRevision}` : "No steps", action: plan(),
+			meta: total ? `${completed}/${total} · Plan v${t.planRevision}` : `Atomic · ${t.atomicReason}`, action: plan(),
 			children: steps.map(s => ({ ...s, action: s.nodeId ? plan(s.nodeId) : undefined })) },
 	];
 	if (t.integration || t.nodes.some(n => n.taskId)) phases.push({ id: "integration", title: "Integration", state: t.integration ? "completed" : "pending", details: t.integration ? [t.integration] : [] });
-	phases.push(checks[0], { id: "assessment", title: "Assessment", state: t.review ? "completed" : "pending", meta: t.review?.grade, details: t.review ? [t.review.reason] : [] }, checks[1], checks[2],
-		{ id: "finish", title: t.status === "cancelled" ? "Cancelled" : "Finish", state: terminal ? t.status : "pending", meta: t.completedAt });
+	phases.push(checks[0]);
+	if (t.required) phases.push(checks[1]);
 	rows.push({ id: "workflow", title: "Workflow", children: phases });
 	if (!terminal && files.length) rows.push(outputs);
 	if (t.status !== "pending") rows.push(...context);
@@ -124,7 +125,6 @@ export function workflowData(task: Task, warning?: string, children = new Map<st
 	if (related.length) rows.push({ id: "related", title: "Related tasks", children: related, meta: String(related.length) });
 	const refs: Entry[] = [];
 	if (t.proposalId) refs.push({ id: "proposal", title: `Proposal · ${t.proposalId}`, action: link(t.proposalId, 1) });
-	if (t.topic) refs.push({ id: "topic", title: `Legacy topic · ${t.topic.id}`, details: [t.topic.specHash] });
 	for (const [i,r] of (t.references ?? []).entries()) refs.push({ id: `ref:${i}`, title: join(r.kind, r.label, r.path ?? r.url ?? r.id), action: r.id && ["task", "proposal"].includes(r.kind) ? link(r.id, r.kind === "task" ? 0 : 1) : undefined });
 	if (refs.length) rows.push({ id: "refs", title: "References", children: refs, meta: String(refs.length) });
 	rows.push({ id: "metadata", title: "Metadata", details: [t.title, t.id, join(t.intent, `v${t.version}`, `Plan v${t.planRevision}`),

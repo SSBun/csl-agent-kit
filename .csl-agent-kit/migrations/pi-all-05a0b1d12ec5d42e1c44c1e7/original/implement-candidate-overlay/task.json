@@ -1,0 +1,250 @@
+{
+  "schema": "task/v2",
+  "id": "implement-candidate-overlay",
+  "title": "接入候选工作区并重跑四组基准",
+  "version": 17,
+  "updatedAt": "2026-12-16T06:56:47.054Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T06:43:23.512Z",
+  "scope": "Pi Candidate 只读探索、证据与 Luna 配对复测",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "overlay",
+      "description": "授权范围内统一只读视图和漂移校验"
+    },
+    {
+      "id": "bench",
+      "description": "正式工具四组复测及对比"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "implement",
+      "description": "接入覆盖视图和授权"
+    },
+    {
+      "id": "collect",
+      "description": "验证工具并采集 Luna 实测"
+    },
+    {
+      "id": "score",
+      "description": "核对结果与文档"
+    }
+  ],
+  "startedAt": "2026-12-16T06:43:32.555Z",
+  "states": {
+    "implement": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:43:32.729Z",
+      "result": "实现授权视图、目录及文件证据校验，类型检查与四组离线预览通过。",
+      "finishedAt": "2026-12-16T06:47:08.601Z"
+    },
+    "collect": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:47:08.790Z",
+      "result": "同样本完成64次首轮和32次工具引导复测。",
+      "finishedAt": "2026-12-16T06:52:35.092Z"
+    },
+    "score": {
+      "status": "completed",
+      "startedAt": "2026-12-16T06:52:35.281Z",
+      "result": "96份记录、340次模型调用，复测C/D区分7/8和8/8，报告保留首轮。",
+      "finishedAt": "2026-12-16T06:53:21.898Z"
+    }
+  },
+  "results": {
+    "overlay": "严格类型检查通过。临时项目观察期限内新增文件覆盖、搜索、目录列举、越界与链接拒绝、必读和文件目录漂移失效。Git 标记磁盘基准。未运行项目测试。",
+    "bench": "四组首轮64份，工具说明与授权字段优化后复测32份。实测 C/D 最终均命中8个，安全告警分别1和0，静态核对逐项判定。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "r0",
+      "kind": "file",
+      "path": "pi/lib/subagent-workspace.ts",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r1",
+      "kind": "file",
+      "path": "pi/lib/subagent-candidate.ts",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r2",
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r3",
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r4",
+      "kind": "file",
+      "path": "docs/reviewer.md",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r5",
+      "kind": "file",
+      "path": "evals/role-e2e.mjs",
+      "targetIds": [
+        "overlay"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "r6",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/report.md",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "r7",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/scores.json",
+      "targetIds": [
+        "bench"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "支持显式文件和目录授权，未授权不扩权。复测仅覆盖单模型八对合成项目。",
+  "review": {
+    "grade": "R2",
+    "reason": "审查工具授权、工作区读取和证据变更。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/report.md",
+        "sha256": "df82380dbef25538b92923dcf75045f022f78c6080e8ef297a423c749060b4ca",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/scores.json",
+        "sha256": "66288bce6fbc200363476e40b65866deb99d4b9d841f7d7d075c9c4701e172c0",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "docs/reviewer.md",
+        "sha256": "464fda15ebe7c9ca77adb93d251f7f4510b0bfeab49666c53bca0757ca84d332",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/role-e2e.mjs",
+        "sha256": "9766fc54b0deee881692823ad383529554310d5ab7744885a997377ef39f9d68",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "ec912247b62362321b00d876f99edf2cc11a4d9cd52847a16cd91c3f7065f6e9",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-candidate.ts",
+        "sha256": "56f306c4269df8d01d353495bd6bfa8275b8e4f5c875be73cc52854646b4180d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "498c22ef9b3ca7e36c29226790b1298a3c32ebaa2b60f883f18b0906078c737a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "d2390159941883ae80d97634b7d7794fad3c90032fca902c4b835a92752c3800",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd",
+    "snapshot": "snapshot:implement-candidate-overlay:17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-apply.ts",
+        "sha256": "6e12ee9482c7252aecd1a19d88be63448c1eacef44295e0544153061990daf5e"
+      },
+      {
+        "file": "pi/lib/subagent-review-report.ts",
+        "sha256": "4bf4a987e33c830e087590d4029a62d156a74a75224c431aabd1b11668aadb17"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "fb32db65f3c56643a0bf47f51b82eed3051173f25dbcf2edea3546052813caae"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/candidate-overlay-bench/evidence/rubric.md",
+        "sha256": "919ea793515474059a533aef06da8ae44ce83be46c1ed299201500bc19ebdd71"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/followup.mjs",
+        "sha256": "38d0bece359e2acd90b77f0655f24b29c762a3e171dcb78abd172487b8742934"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/implement-candidate-overlay/evidence/bench.mjs",
+        "sha256": "9ad117f4263b054a855edc1dc4d0cf7009c2750cf0a5d95fcd827afa546ce426"
+      },
+      {
+        "file": "pi/lib/subagent-changes.ts",
+        "sha256": "4a214e233bf45eb42af7e0616d4d4ed39f1520d8be55c04cd3f020091d3cdd6e"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-16T06:56:45.307Z",
+      "kind": "review",
+      "text": "复核授权、覆盖读取、候选必读与漂移验证路径和96条评分。无阻塞项。首轮源码不可仅凭复测脚本还原，已披露。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "cf7df2c9-fff8-45c5-90a2-720343a488f6",
+      "snapshot": "snapshot:implement-candidate-overlay:17b102c55f2dfc923fdb575fe777273d57828561d57b13442035b449beadd0bd",
+      "outcome": "no blocking findings",
+      "archiveHash": "99eea7bf0943661cfa9e5a5a884869d3b00fa32cc5bfbef778b145c8534d8a99"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "最终严格类型检查与角色脚本语法检查通过，核对96条原始输入摘要一致、340次调用，复测C/D分别15及16个有效判定。未运行项目测试套件。",
+    "at": "2026-12-16T06:56:46.016Z"
+  },
+  "completedAt": "2026-12-16T06:56:47.054Z"
+}

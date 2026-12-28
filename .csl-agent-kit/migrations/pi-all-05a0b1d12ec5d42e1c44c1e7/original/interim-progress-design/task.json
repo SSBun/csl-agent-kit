@@ -1,0 +1,95 @@
+{
+  "schema": "task/v2",
+  "id": "interim-progress-design",
+  "title": "长任务阶段性进度与成果设计",
+  "version": 12,
+  "updatedAt": "2026-12-17T04:20:38.748Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T04:18:23.524Z",
+  "scope": "Task 工作量追踪、检查点、恢复、Pi 展示及可选 Guard 集成的实施设计",
+  "intent": "plan",
+  "required": false,
+  "targets": [
+    {
+      "id": "design",
+      "description": "交付逐步设计，覆盖进度写入、阶段成果、恢复、Pi 展示与验收"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核对现有 Task、Pi 与 Guard 入口"
+    },
+    {
+      "id": "plan",
+      "description": "编写分步方案与验收条件"
+    }
+  ],
+  "startedAt": "2026-12-17T04:18:27.142Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:18:27.262Z",
+      "result": "核对了 progress 备注、节点验收、计划重置、事务日志大小、Pi 轮询与 Guard 累计回执。",
+      "finishedAt": "2026-12-17T04:19:06.679Z"
+    },
+    "plan": {
+      "status": "completed",
+      "startedAt": "2026-12-17T04:19:06.790Z",
+      "result": "完成七步实施设计，核对结构、JSON 示例算术和源文件链接。",
+      "finishedAt": "2026-12-17T04:20:38.281Z"
+    }
+  },
+  "results": {
+    "design": {
+      "summary": "七步方案涵盖追踪协议、写入、恢复、展示、监督及验收。",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "deliverableId": "plan",
+          "observed": "全文七节，示例中 286+42=328，另有 10 项待复核。现有代码入口链接可读。"
+        }
+      ],
+      "limitations": [
+        "设计稿，未实施。"
+      ]
+    }
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "plan",
+      "targetIds": [
+        "design"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/artifacts/interim-progress-design/plan.md",
+      "label": "长任务的阶段性进度与成果设计",
+      "change": "created"
+    }
+  ],
+  "summary": "交付阶段进度和成果的七步实施设计，包含核验计数、原子检查点、中断恢复、Pi 和 Guard 接入。",
+  "review": {
+    "grade": "R1",
+    "reason": "交付物仅一份可逆设计文档。边界明确，未触及执行行为、存储协议与外部操作，拟议变更由后续实现单独验收。当前入口、示例口径、验收条件和文档链接已自查。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/artifacts/interim-progress-design/plan.md",
+        "sha256": "cf056d0e76b5322350c1967035a642a1c30bab6acf61c78f9f82a7b3a91aea9d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "db75b0400a122a305a41c2c78f5abfdc3d0e2368bf7029b339b5d7d24f91c846",
+    "snapshot": "snapshot:interim-progress-design:db75b0400a122a305a41c2c78f5abfdc3d0e2368bf7029b339b5d7d24f91c846"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核七个步骤均有可观察交付或验收，现有代码和拟议行为明确标注，示例 JSON 与计数及相对链接检查通过。",
+    "at": "2026-12-17T04:20:38.645Z"
+  },
+  "completedAt": "2026-12-17T04:20:38.748Z"
+}

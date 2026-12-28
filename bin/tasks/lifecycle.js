@@ -1,8 +1,9 @@
 "use strict";
 
-const { check, fields, id, text, digest, encode } = require("./model.js");
+const { check, fields, id, text, progress } = require("./model.js");
+const { randomBytes } = require("node:crypto");
 const evidence = require("../../skills/meta/task-core-lib/shared/lib/workspace-evidence.js");
-const actions = ["start", "pause", "block", "cancel", "reopen", "node", "note", "result", "require-review", "assess", "report", "verify", "complete", "adopt", "integrate", "reset", "describe"];
+const actions = ["start", "pause", "block", "cancel", "reopen", "node", "note", "result", "require-review", "assess", "report", "complete", "integrate", "reset", "describe"];
 
 function topology(plan) {
   if (plan.graph) return plan.graph;
@@ -19,8 +20,7 @@ function view(task, plan, child, enabled = true) {
       return { ...node, title: ref.title, status: ref.status, reason: ref.reason, version: ref.version };
     }
     const state = Object.hasOwn(task.states ?? {}, node.id) ? task.states[node.id] : {};
-    const checkpoint = Object.hasOwn(task.checkpoints ?? {}, node.id) ? { checkpoint: task.checkpoints[node.id] } : {};
-    return { ...node, title: node.description, status: "pending", ...state, ...checkpoint };
+    return { ...node, title: node.description, status: "pending", ...state };
   });
   const byId = new Map(rows.map(row => [row.id, row]));
   const ready = [];
@@ -42,27 +42,25 @@ function invalidate(task) {
   delete task.verification;
   delete task.completedAt;
 }
+function clearResults(task) {
+  task.results = {};
+  delete task.resultFiles;
+}
 function reset(task) {
   invalidate(task);
+  clearResults(task);
   task.states = {};
-  task.results = {};
   delete task.integration;
   delete task.deliverables;
   delete task.summary;
   delete task.childVersions;
-  delete task.checkpointGeneration;
-  delete task.checkpoints;
+  delete task.progressGeneration;
 }
-function capture(workspace, files) {
+function reviewFiles(workspace, files) {
   check(Array.isArray(files) && new Set(files).size === files.length, "Expected distinct workspace files");
   return [...files].sort().map(file => {
-    const entry = evidence.resolveEntry(workspace, file);
-    const sha256 = evidence.digestFile(entry);
-    try { return { file, sha256, git: evidence.gitIdentity(workspace, file) }; }
-    catch (error) {
-      if (!/not a git repository/i.test(String(error.stderr))) throw error;
-      return { file, sha256 };
-    }
+    evidence.resolveEntry(workspace, file);
+    return { file };
   });
 }
 function gates(task, nodes) {
@@ -73,8 +71,7 @@ function gates(task, nodes) {
 function updateLedger(task, report) {
   const prior = task.reviewLedger ?? { entries: [], pass: 0, nextFinding: 1 };
   const open = new Map(prior.entries.map(item => [item.id, item]));
-  const accounted = new Set(report.previous.flatMap(line => line.match(/\bTR-[1-9]\d*\b/g) ?? []));
-  for (const key of open.keys()) check(accounted.has(key), `Missing disposition for ${key}`);
+  // Only the owner can close a finding. A later reviewer may not have read it.
   let nextFinding = prior.nextFinding;
   const seen = new Set();
   const entries = report.findings.map(finding => {
@@ -87,13 +84,22 @@ function updateLedger(task, report) {
     seen.add(key);
     return { id: key, finding, firstPass: open.get(key)?.firstPass ?? prior.pass + 1 };
   });
-  task.reviewLedger = { entries, pass: prior.pass + 1, nextFinding };
+  task.reviewLedger = { entries: [...prior.entries.filter(item => !seen.has(item.id)), ...entries], pass: prior.pass + 1, nextFinding };
 }
-function verifyReview(workspace, task) {
-  const review = task.review;
-  check(review && review.planRevision === task.planRevision, "Stale assessment");
-  evidence.verifyAccess(workspace, review.files);
-  if (review.extra) evidence.verifyAccess(workspace, review.extra);
+function disposeFindings(task, decisions, note) {
+  if (decisions === undefined) return;
+  const open = task.reviewLedger?.entries ?? [];
+  fields(decisions, open.map(item => item.id));
+  for (const [key, decision] of Object.entries(decisions)) {
+    fields(decision, ["status", "evidence"]);
+    check(["fixed", "refuted"].includes(decision.status), `Resolve ${key} before completion`);
+    text(decision.evidence);
+    note("review", `${key} ${decision.status}: ${decision.evidence}`);
+  }
+  if (task.reviewLedger) task.reviewLedger.entries = open.filter(item => !Object.hasOwn(decisions, item.id));
+}
+function verifyReview(_workspace, task) {
+  check(task.review && task.review.planRevision === task.planRevision, "Stale assessment");
 }
 function transition(workspace, task, action, input, context) {
   const { nodes } = context;
@@ -137,12 +143,12 @@ function transition(workspace, task, action, input, context) {
     else from("in_review", "in_progress", "blocked", "paused");
     note(action, input.reason);
     if (input.goalRepair !== undefined) {
-      check(input.goalRepair === true && status === "completed" && task.required && task.review?.status === "passed" &&
-        task.verification?.status === "passed", "Goal repair requires an independently verified task");
+      check(input.goalRepair === true && status === "completed" && task.required && (task.review?.status === "reviewed" || task.review?.unavailable) &&
+        task.verification?.status === "passed", "Goal repair requires a verified task");
       verifyReview(workspace, task);
-      // Preserve work and checkpoints, but require fresh acceptance for every target.
+      // Preserve work and progress, but require fresh acceptance for every target.
       invalidate(task);
-      task.results = {};
+      clearResults(task);
       delete task.summary;
       delete task.integration;
       // Commit the repair and restart together. No pending state can escape on crash.
@@ -167,22 +173,30 @@ function transition(workspace, task, action, input, context) {
     }
     if (input.status === "in_progress") {
       check(node.status === "ready", "Node not ready");
-      if (node.tracking) task.checkpointGeneration ??= task.version;
+      if (progress.isTracked(node)) {
+        task.progressGeneration ??= task.version;
+        state.attempt = task.version;
+      }
     } else if (input.status === "completed") {
       check(node.status === "in_progress", "Start the node first");
+      if (node.attempt) state.attempt = node.attempt;
+      if (node.tracking.mode === "count" || node.tracking.mode === "milestone") {
+        const p = node.progress;
+        check(p && p.total !== undefined && p.completed === p.total, "Finish tracked progress first");
+      }
       text(input.result); state.result = input.result; state.finishedAt = at;
     } else {
       check(["blocked", "paused"].includes(input.status) && ["ready", "in_progress"].includes(node.status), "Invalid node transition");
       text(input.reason); state.reason = input.reason;
     }
     task.states = { ...task.states, [node.id]: state };
-    task.results = {};
+    clearResults(task);
     delete task.integration;
   } else if (action === "describe") {
     args("background", "references", "deliverables", "summary"); from("in_progress");
     const keys = Object.keys(input).filter(k => k !== "expected");
     check(keys.length, "No record fields supplied");
-    if (keys.includes("deliverables")) task.results = {};
+    if (keys.includes("deliverables")) clearResults(task);
     for (const key of keys) task[key] = input[key];
   } else if (action === "note") {
     args("kind", "text", "id", "reason", "source", "supersedes"); from("in_progress", "paused", "blocked");
@@ -208,6 +222,9 @@ function transition(workspace, task, action, input, context) {
     if (action === "integrate") { text(input.evidence); task.integration = input.evidence; }
     else {
       check(task.targets.some(t => t.id === input.targetId), "Unknown target");
+      const paths = new Set((task.deliverables ?? []).filter(d => d.path && d.targetIds.includes(input.targetId)).map(d => d.path));
+      for (const file of paths) evidence.resolveEntry(workspace, file);
+      if (task.resultFiles) delete task.resultFiles[input.targetId];
       task.results = { ...task.results, [input.targetId]: input.evidence };
     }
   } else if (action === "assess") {
@@ -219,26 +236,26 @@ function transition(workspace, task, action, input, context) {
     const scopeFiles = input.files ?? [];
     check(Array.isArray(scopeFiles), "Expected files");
     for (const d of task.deliverables ?? []) if (d.path) check(scopeFiles.includes(d.path), `Missing deliverable in review scope: ${d.path}`);
-    const files = capture(workspace, scopeFiles);
-    check(!required || files.length, "Independent review requires a snapshot");
+    const files = reviewFiles(workspace, scopeFiles);
+    check(!required || files.length, "Independent review requires files");
     task.required = required;
-    const fingerprint = digest(encode({ task, files }));
-    task.review = { reason: input.reason, status: required ? "required" : "not_required", files,
+    // Identify this round independently of file contents.
+    const fingerprint = randomBytes(32).toString("hex");
+    task.review = { reason: input.reason, status: required ? "pending" : "not_required", files,
       planRevision: task.planRevision, fingerprint, snapshot: `snapshot:${task.id}:${fingerprint}` };
     if (required) task.status = "in_review";
   } else if (action === "feedback" || action === "report") {
     if (action === "feedback") args("report");
-    else args("runId", "evidence");
+    else args("runId", "evidence", "affectedTargetIds", "dispositions");
     from("in_review");
     const review = task.review;
     const r = action === "feedback" ? input.report : review.feedback;
     verifyReview(workspace, task);
-    check(review.status === "required" && r?.taskId === task.id && r.fingerprint === review.fingerprint && r.snapshot === review.snapshot &&
+    check(review.status === "pending" && r?.taskId === task.id && r.fingerprint === review.fingerprint && r.snapshot === review.snapshot &&
       r.mode === "independent subagent" && JSON.stringify(r.files) === JSON.stringify(review.files.map(f => f.file)), "Review identity mismatch");
     for (const key of ["runId", "model", "checks", "authorEvidence", "limits"]) text(r[key]);
     for (const key of ["findings", "risks", "previous"]) { check(Array.isArray(r[key]), "Invalid review"); r[key].forEach(text); }
     check(!task.reports?.some(old => old.runId === r.runId), "Duplicate review");
-    evidence.verifyAccess(workspace, r.workspaceEvidence);
     check(r.findings.length ? r.outcome === "findings" : r.outcome === "no blocking findings", "Incomplete report");
     if (action === "feedback") {
       check(!review.feedback, "Pending feedback already registered");
@@ -250,19 +267,39 @@ function transition(workspace, task, action, input, context) {
     note("review", input.evidence);
     delete review.feedback;
     task.reports = [...task.reports ?? [], r];
-    if (r.findings.length) { invalidate(task); task.status = "in_progress"; task.results = {}; delete task.summary; delete task.integration; }
-    else { review.status = "passed"; review.extra = r.workspaceEvidence; }
-  } else if (action === "verify" || action === "complete") {
-    from("in_review", "in_progress"); gates(task, nodes); verifyReview(workspace, task);
-    if (status === "in_progress") check(task.required === false && task.review.status === "not_required", "Missing exemption");
-    else check(task.review.status === "passed", "Review not passed");
-    if (action === "verify") {
-      args("evidence", "checks", "limitations"); text(input.evidence);
-      task.verification = { status: "passed", evidence: input.evidence, at, checks: input.checks, limitations: input.limitations };
-    } else {
-      args(); check(task.verification?.status === "passed", "Final verification required");
-      task.status = "completed"; task.completedAt = at;
+    disposeFindings(task, input.dispositions, note);
+    if (task.reviewLedger.entries.length && r.findings.some(line => task.reviewLedger.entries.some(item => item.finding === line))) {
+      const affected = input.affectedTargetIds ?? task.targets.map(t => t.id);
+      check(Array.isArray(affected) && affected.length && affected.every(key => task.targets.some(t => t.id === key)), "Expected affected target IDs");
+      invalidate(task);
+      task.status = "in_progress";
+      for (const key of affected) {
+        delete task.results[key];
+        if (task.resultFiles) delete task.resultFiles[key];
+      }
+      delete task.summary;
+      delete task.integration;
     }
+    else review.status = "reviewed";
+  } else if (action === "complete") {
+    args("unavailable", "dispositions");
+    from("in_review", "in_progress"); gates(task, nodes);
+    verifyReview(workspace, task);
+    check(!task.review.feedback, "Report pending feedback before completion");
+    if (input.unavailable !== undefined) {
+      check(status === "in_review" && task.review.status === "pending", "Expected a pending review without feedback");
+      text(input.unavailable);
+      note("review", input.unavailable);
+      delete task.review.status;
+      task.review.unavailable = input.unavailable;
+    } else if (status === "in_progress") {
+      check(task.required === false && task.review.status === "not_required", "Missing exemption");
+    } else check(task.review.status === "reviewed", "Review not processed");
+    disposeFindings(task, input.dispositions, note);
+    check(!task.reviewLedger?.entries.length, "Unresolved review findings");
+    task.verification = { status: "passed", at, evidence: `Completion checks passed for ${task.review.snapshot} (${task.review.status ?? "no report"}).` };
+    if (task.review.unavailable) task.verification.limitations = [task.review.unavailable];
+    task.status = "completed"; task.completedAt = at;
   } else throw new Error("Unsupported action");
   if (["node", "result", "integrate", "assess"].includes(action)) {
     task.childVersions = Object.fromEntries(nodes.filter(n => n.taskId && n.status === "completed").map(n => [n.taskId, n.version]));

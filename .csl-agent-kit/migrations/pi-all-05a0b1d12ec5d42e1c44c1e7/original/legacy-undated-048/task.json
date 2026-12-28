@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-048",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复本地审计问题",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "先补回归测试：并发 tips 写入、畸形用户 SOP、跨轮 prompt 残留、失败的设计工具结果，以及无 Git 元数据的 doctor 包目录。"
+    },
+    {
+      "id": "s2",
+      "description": "在 `tips-add.sh` 中用实际 tips 文件旁的可移植锁包住“读取—校验—初始化—追加”整个临界区；锁等待有上限并通过 `trap` 清理，避免并发越限、重复和部分初始化。"
+    },
+    {
+      "id": "s3",
+      "description": "在共享 SOP loader 中把 `name`、`when_to_use` 和 `globs` 规范为安全类型，并让单个不可读或畸形 SOP 降级而非破坏整批加载；Pi 候选匹配继续单独容错，确保 tips 始终可注入。"
+    },
+    {
+      "id": "s4",
+      "description": "删除 Pi 的单槽 `latestPrompt`/`input` 缓存，直接使用当前 `before_agent_start` 的 `event.prompt`，消除被消费输入和排队输入造成的串轮状态。"
+    },
+    {
+      "id": "s5",
+      "description": "仅在匹配的设计工具成功时追加 `figma-describe` 提醒，并覆盖成功、失败和重复提醒三种结果。"
+    },
+    {
+      "id": "s6",
+      "description": "让 doctor 从脚本物理位置解析 package root，不再依赖 `.git`；保持现有源码仓库输出格式。"
+    },
+    {
+      "id": "s7",
+      "description": "运行聚焦测试、`npm run check`、Bash/Node/JSON/TypeScript 检查、hook parity、npm pack 隔离验证和 `git diff --check`。"
+    },
+    {
+      "id": "s8",
+      "description": "做对抗性复核：强制终止后的锁清理、并发首次创建、畸形 SOP 与有效 SOP 共存、多条排队 prompt、失败工具结果，以及 npm 安装目录无 Git 元数据。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-048.md",
+    "sha256": "67ef9bf7a086f7a489ba7224a4d036349d693c11727a75a4130d5c5fc202f230",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed",
+      "s8": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 先补回归测试：并发 tips 写入、畸形用户 SOP、跨轮 prompt 残留、失败的设计工具结果，以及无 Git 元数据的 doctor 包目录。\n- [x] 在 `tips-add.sh` 中用实际 tips 文件旁的可移植锁包住“读取—校验—初始化—追加”整个临界区；锁等待有上限并通过 `trap` 清理，避免并发越限、重复和部分初始化。\n- [x] 在共享 SOP loader 中把 `name`、`when_to_use` 和 `globs` 规范为安全类型，并让单个不可读或畸形 SOP 降级而非破坏整批加载；Pi 候选匹配继续单独容错，确保 tips 始终可注入。\n- [x] 删除 Pi 的单槽 `latestPrompt`/`input` 缓存，直接使用当前 `before_agent_start` 的 `event.prompt`，消除被消费输入和排队输入造成的串轮状态。\n- [x] 仅在匹配的设计工具成功时追加 `figma-describe` 提醒，并覆盖成功、失败和重复提醒三种结果。\n- [x] 让 doctor 从脚本物理位置解析 package root，不再依赖 `.git`；保持现有源码仓库输出格式。\n- [x] 运行聚焦测试、`npm run check`、Bash/Node/JSON/TypeScript 检查、hook parity、npm pack 隔离验证和 `git diff --check`。\n- [x] 做对抗性复核：强制终止后的锁清理、并发首次创建、畸形 SOP 与有效 SOP 共存、多条排队 prompt、失败工具结果，以及 npm 安装目录无 Git 元数据。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,5 +1,7 @@
-# CSL Agent Kit 统一存储规范
+# Task 存储规范
 
-权威规范随 `agent-migration` Skill 分发：[统一存储与过渡契约](../skills/meta/agent-migration/references/storage.md)。本页仅为文档导航，不维护第二份规则。
+项目根目录下的 `.csl-agent-kit/tasks/format.json` 必须声明 `task-storage/v3`。在空工作区执行 `csl-agent-kit tasks --workspace <绝对路径> init`。旧格式和缺少标记的非空目录会阻止初始化。仅含 `conversations` 会话归档或 `proposals` 提案目录时可以初始化。保留原始数据，另选空工作区验证新版。没有自动迁移、覆盖、双写或旧记录续跑。
 
-当前阶段只更新 Skill 和规范，不代表运行时路径已切换，也不执行旧项目数据迁移。旧项目必须先核对实际读写方能力，再通过显式迁移请求切换；工具源码及宿主发现入口保持原位。
+任务记录位于 `tasks/<id>/task.json`，格式为 `task/v3`。长期提案独立使用 `proposal/v2`，位于 `proposals/<id>/proposal.json`。提案读写不要求初始化 Task，也不依赖 Task 格式标记。双方按 ID 关联，任务交付物链接打开当前提案。提案自身仍支持按版本查看历史。若提案上下文返回 `taskError`，成员和活动统计暂不可用。新增任务产物引用仍需验证对应任务。两个集合继续共用事务锁，提案写入中断时使用 `csl-agent-kit proposals recover`。目录相对于上述存储根。通过 [Task 操作](../skills/meta/task/references/operations.md) 查询状态、历史、计划修订与证据。不要手工编辑记录或维护 Markdown 索引。
+
+首次登记时提交完整计划。不可再分的操作使用 `steps: []` 和 `atomicReason`。顺序步骤和有向无环图的每个本地节点必须声明 `tracking`。进度身份包括任务、计划修订、执行代次、节点和尝试次数。跨尝试复用结果前须重新核验。

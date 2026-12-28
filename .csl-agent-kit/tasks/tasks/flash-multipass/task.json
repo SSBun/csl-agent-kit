@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "flash-multipass",
   "title": "DeepSeek V4 Flash 多轮审查复测",
   "version": 17,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "prepare",
-      "description": "核对模型参数和样本一致性"
+      "description": "核对模型参数和样本一致性",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "run",
-      "description": "复跑与判分"
+      "description": "复跑与判分",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T10:00:28.187Z",
@@ -58,6 +64,12 @@
       "kind": "review",
       "text": "独立复核无阻塞，校对配对、失败分支与案例判分。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T10:24:36.629Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v16: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "deliverables": [
@@ -152,9 +164,8 @@
   ],
   "summary": "V4.1 Flash 75份有效发现，无已交付的根因级误报。14 份截断，3 份契约拒绝。",
   "review": {
-    "grade": "R2",
     "reason": "跨模型配对及无效分支计分",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/flash-multipass/evidence/audit-labels.txt",

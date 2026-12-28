@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "align-current-headings",
   "title": "Current 分区左对齐与粗体标题",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "layout",
-      "description": "调整标题样式与行缩进"
+      "description": "调整标题样式与行缩进",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "检查宽窄屏渲染与粗体"
+      "description": "检查宽窄屏渲染与粗体",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-15T16:30:17.452Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "Current 标题加粗，去除多余缩进和目标树装饰，保留 DAG 与留白。",
   "review": {
-    "grade": "R1",
     "reason": "局部显示样式，目标明确且可逆，保留详情默认边距和全部交互逻辑，宽窄屏组件与类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -76,5 +81,13 @@
     "evidence": "核对 Current 唯一显式零边距调用与分区留白。未运行单测。",
     "at": "2026-12-15T16:31:41.490Z"
   },
-  "completedAt": "2026-12-15T16:31:41.646Z"
+  "completedAt": "2026-12-15T16:31:41.646Z",
+  "notes": [
+    {
+      "at": "2026-12-15T16:31:41.490Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

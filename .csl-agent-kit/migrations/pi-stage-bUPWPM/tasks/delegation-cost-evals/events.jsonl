@@ -1,0 +1,16 @@
+{"id":"delegation-cost-evals","version":1,"seq":1,"type":"task.created","at":"2026-12-20T08:25:13.395Z","change":{"status":"pending","planRevision":1}}
+{"id":"delegation-cost-evals","version":2,"seq":2,"type":"task.start","at":"2026-12-20T08:25:21.230Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-cost-evals","version":3,"seq":3,"type":"task.node","at":"2026-12-20T08:25:47.244Z","change":{"status":"in_progress","planRevision":1,"nodeId":"policy","nodeStatus":"in_progress"}}
+{"id":"delegation-cost-evals","version":4,"seq":4,"type":"task.node","at":"2026-12-20T08:26:50.728Z","change":{"status":"in_progress","planRevision":1,"nodeId":"policy","nodeStatus":"completed"}}
+{"id":"delegation-cost-evals","version":5,"seq":5,"type":"task.node","at":"2026-12-20T08:26:50.893Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"in_progress"}}
+{"id":"delegation-cost-evals","version":6,"seq":6,"type":"task.node","at":"2026-12-20T08:28:09.289Z","change":{"status":"in_progress","planRevision":1,"nodeId":"trace","nodeStatus":"completed"}}
+{"id":"delegation-cost-evals","version":7,"seq":7,"type":"task.node","at":"2026-12-20T08:28:09.427Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"delegation-cost-evals","version":8,"seq":8,"type":"task.node","at":"2026-12-20T08:30:50.210Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"delegation-cost-evals","version":9,"seq":9,"type":"task.describe","at":"2026-12-20T08:30:50.335Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-cost-evals","version":10,"seq":10,"type":"task.result","at":"2026-12-20T08:30:50.538Z","change":{"status":"in_progress","planRevision":1,"targetId":"eval"}}
+{"id":"delegation-cost-evals","version":11,"seq":11,"type":"task.note","at":"2026-12-20T08:30:50.735Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"delegation-cost-evals","version":12,"seq":12,"type":"task.assess","at":"2026-12-20T08:30:50.928Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-cost-evals","version":13,"seq":13,"type":"task.feedback","at":"2026-12-20T08:32:41.048Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-cost-evals","version":14,"seq":14,"type":"task.report","at":"2026-12-20T08:32:59.809Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-cost-evals","version":15,"seq":15,"type":"task.note","at":"2026-12-20T08:33:11.817Z","change":{"status":"in_review","planRevision":1}}
+{"id":"delegation-cost-evals","version":16,"seq":16,"type":"task.complete","at":"2026-12-20T08:33:12.233Z","change":{"status":"completed","planRevision":1}}

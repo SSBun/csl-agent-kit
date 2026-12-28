@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-memory-scope-filter",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "记忆记录列表顶部增加用户及项目筛选面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "记忆记录列表顶部提供可见筛选面板，可选择仅用户记忆变更或指定项目的记忆变更。"
+    },
+    {
+      "id": "t2",
+      "description": "列表及分页与所选筛选范围一致，保留现有仅变更筛选、最新优先和详情查看。"
+    }
+  ],
+  "scope": "仅调整Dashboard前端筛选与呈现，不修改记忆或后台查询。当前源码已使用commits-only/v1的提交列表，复用现有scope/workspace筛选语义，不恢复旧jobs历史模型。项目候选来自已发现的Agent工作区及已加载提交，可手动输入其他项目绝对路径，不宣称候选是完整注册库。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-memory-scope-filter.md",
+    "sha256": "4e4d226525813213b9436554400b6c2f7b7897a5b8188e8819bff94e41ae9663",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 16:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 将作用域与项目筛选移至记录列表上方，保留高级会话及任务条件。\n2. 用户/全部范围不带项目路径；切换和重置同步分页，加载失败不残留旧范围结果。\n3. 验证真实数据的全部、用户、指定项目、分页、详情、重置和错误恢复，以及窄屏布局。",
+    "result": "- T1: 真实Chrome确认metrics下/records上筛选面板可见，全部/用户/项目可选，已发现项目7个候选并可输入路径；390px窄屏无溢出。\n- T2: 全部497条、指定项目128条、用户3条；页面行顺序与接口一致。项目分页21—40/128，切用户重置1—3/3且不带旧项目路径。详情scope对应正确，重置清空所有条件，无效项目不残留旧行并可切用户恢复。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终JS语法及diff检查通过，源码/截图快照一致；真实页面验证范围与分页及详情正确。本次未重启服务；task_focus异常已披露，规范任务记录正常维护。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

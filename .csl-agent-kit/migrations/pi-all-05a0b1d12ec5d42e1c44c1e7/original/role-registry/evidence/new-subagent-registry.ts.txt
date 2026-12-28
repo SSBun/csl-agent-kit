@@ -1,0 +1,181 @@
+import type { AgentTool } from "@earendil-works/pi-agent-core";
+import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
+import { Type, type TSchema } from "typebox";
+import { Value } from "typebox/value";
+import { loadReviewSettings, validateResolvedReview, type Profile } from "./csl-settings.ts";
+import { reviewMethod } from "./subagent-review-method.ts";
+import { candidateReview, candidatePrompt } from "./subagent-candidate.ts";
+import { reviewScope, reviewReport, rolePrompt, type Review } from "./subagent-roles.ts";
+import { openWorker, permissions, workerPrompt, type Worker, type Grants } from "./subagent-worker.ts";
+import { workspaceTools } from "./subagent-workspace.ts";
+import type { Candidate, Ref } from "./subagent-changes.ts";
+import type { ParentChannel } from "./subagent-parent.ts";
+import { instructions, materials } from "./subagent-materials.ts";
+
+type Thinking = ReturnType<ExtensionAPI["getThinkingLevel"]>;
+type Context = ExtensionToolContext;
+export interface Request {
+	task: string;
+	role?: string;
+	input?: unknown;
+	permissions?: Grants;
+	panelTaskId?: string;
+	panelTitle?: string;
+	review?: Review;
+	candidate?: { ref: Ref; model: string };
+	files?: string[];
+	directories?: string[];
+	maxTokens?: number;
+	maxTurns?: number;
+	timeoutMs?: number;
+}
+export interface Validation {
+	check(): unknown;
+	finalize(text: string): { output?: string; error?: string };
+}
+type Preparation = {
+	ctx: Context; signal: AbortSignal; runId: string; reads?: string[]; restored: boolean;
+	channel(): ParentChannel; setWorker(worker: Worker): void; candidate(ref: Ref): Candidate;
+};
+type Prepared = { prompt: string; input: object; tools: AgentTool[]; validation?: Validation };
+type Plan = {
+	grants?: Grants; title?: string; taskId?: string;
+	prepare(env: Preparation): Promise<Prepared>;
+};
+type Input = { task: string; files: string[]; directories: string[]; input: unknown; permissions?: Grants };
+export interface AgentRole {
+	id: string;
+	description: string;
+	profile: Profile;
+	resumable: boolean;
+	inputSchema?: TSchema;
+	resolveConfig?(ctx: Context, thinking: Thinking, input: unknown): { model: Context['model']; thinking: Thinking };
+	plan(input: Input): Plan;
+}
+
+export class AgentRegistry {
+	private roles = new Map<string, AgentRole>();
+	register(role: AgentRole) {
+		if (!/^[a-z][a-z0-9-]*$/.test(role.id) || this.roles.has(role.id)) throw new Error('Invalid or duplicate agent role');
+		this.roles.set(role.id, Object.freeze({ ...role }));
+		return this;
+	}
+	get(id: string) {
+		const role = this.roles.get(id);
+		if (!role) throw new Error('Unknown agent role');
+		return role;
+	}
+	resumable(id: string | undefined) { return this.roles.get(id === undefined ? 'analysis' : id)?.resumable === true; }
+	list() { return [...this.roles.values()]; }
+	fields() {
+		const roles = this.list();
+		return {
+			role: Type.Optional(Type.Union(roles.map(r => Type.Literal(r.id, { description: r.description })))),
+			input: Type.Optional(Type.Union(roles.flatMap(r => r.inputSchema ? [r.inputSchema] : []))),
+		};
+	}
+	resolve(request: Request, ctx: Context, thinking: Thinking) {
+		const { task, files = [], directories = [], review, candidate } = request;
+		// Translate old SDK callers once, before validating the role-specific payload.
+		if ((review || candidate) && (request.role !== undefined || request.input !== undefined || (review && candidate))) throw new Error('Conflicting review roles');
+		const role = this.get(review || candidate ? 'reviewer' : request.role === undefined ? 'analysis' : request.role);
+		let input = review ? { ...review, mode: 'task' } : candidate ? { ...candidate, mode: 'candidate' } : request.input;
+		if (request.permissions !== undefined) {
+			if (role.id !== 'worker' || input !== undefined) throw new Error('Invalid Worker permissions');
+			input = { permissions: request.permissions };
+		}
+		if (role.inputSchema ? !Value.Check(role.inputSchema, input) : input !== undefined) throw new Error(`Invalid ${role.id} input`);
+		const plan = role.plan({ task, files, directories, input });
+		const resolve = () => role.resolveConfig?.(ctx, thinking, input) ?? { model: ctx.model, thinking };
+		const config = resolve();
+		return { role, plan, ...config, revalidate() {
+			const now = resolve();
+			if (now.model?.id !== config.model?.id || now.model?.provider !== config.model?.provider || now.thinking !== config.thinking) throw new Error('Role configuration changed while queued');
+		} };
+	}
+}
+
+function requireScope(files: string[], directories: string[]) {
+	if (!files.length && !directories.length) throw new Error('Explicit file or directory grants required');
+}
+const analysis: AgentRole = {
+	id: 'analysis', description: 'Analyze supplied text without tools', profile: 'analysis', resumable: true,
+	plan({ task, files, directories }) {
+		if (directories.length || files.length > 8) throw new Error('Default analysis accepts up to eight files and no directories');
+		return { async prepare({ ctx, signal }) {
+			return { prompt: instructions, input: { task, documents: await materials(ctx, files, signal) }, tools: [] };
+		} };
+	},
+};
+const explorer: AgentRole = {
+	id: 'explorer', description: 'Inspect authorized workspace paths', profile: 'explorer', resumable: true,
+	plan({ task, files, directories }) {
+		requireScope(files, directories);
+		return { async prepare({ ctx, signal, reads, restored, channel }) {
+			if (!ctx.tools.some(tool => tool.name === 'read')) throw new Error('Workspace read unavailable');
+			const access = await workspaceTools(ctx, files, directories, signal, false, reads);
+			await access.reauthorize(!restored);
+			return { prompt: rolePrompt('explorer'), input: {task, files, directories}, tools: [...access.tools, ...channel().tools()] };
+		} };
+	},
+};
+const worker: AgentRole = {
+	id: 'worker', description: 'Edit isolated drafts with exact grants', profile: 'explorer', resumable: false,
+	inputSchema: Type.Object({ permissions }, {additionalProperties:false}),
+	plan({task, files, directories, input}) {
+		const grants = (input as {permissions: Grants}).permissions;
+		if (files.length || directories.length || !(grants.read?.length || grants.edit?.length || grants.create?.length)) throw new Error('Worker requires exact permissions only');
+		return { grants, async prepare({ctx, signal, channel, setWorker}) {
+			const parent = channel();
+			const draft = await openWorker(ctx, grants, signal, parent);
+			setWorker(draft);
+			return { prompt: workerPrompt, input: {task, files, directories, permissions: grants}, tools: [...draft.tools,...parent.tools()] };
+		} };
+	},
+};
+const required = Type.String({minLength:1});
+const refSchema = Type.Object({id:required, revision:Type.Integer({minimum:1}), digest:required});
+const reviewSchema = Type.Union([
+	Type.Object({mode:Type.Literal('task'),taskId:required,snapshot:required,model:required},{additionalProperties:false}),
+	Type.Object({mode:Type.Literal('candidate'),ref:refSchema,model:required},{additionalProperties:false}),
+]);
+type ReviewInput = (Review & {mode:'task'}) | {mode:'candidate'; ref:Ref; model:string};
+const reviewer: AgentRole = {
+	id:'reviewer', description:'Fresh read-only candidate or task review. Resolve csl_review_config first.',
+	profile:'reviewer', resumable:false, inputSchema:reviewSchema,
+	resolveConfig(ctx, thinking, input) {
+		const config = validateResolvedReview(loadReviewSettings(), ctx, thinking);
+		if (config.launch.model !== (input as ReviewInput).model) throw new Error('Refresh csl_review_config before dispatch');
+		return {model:ctx.modelRegistry.getAvailable().find(m=>`${m.provider}/${m.id}`===config.model),thinking:config.thinking};
+	},
+	plan({task, files, directories, input}) {
+		const review = input as ReviewInput;
+		if (review.mode === 'candidate') {
+			if (files.length || directories.length) throw new Error('Candidate accepts no workspace grants');
+			return { title:'Candidate review', async prepare({ctx, signal, candidate}) {
+				const view = await candidateReview(ctx, () => candidate(review.ref), signal);
+				return { prompt: `${candidatePrompt}\n${reviewMethod(task)}`, input:{task,candidate:view.input}, tools:[view.tool], validation:{
+					check:view.check, finalize(text) {
+						try { view.check(); } catch { return {error:'Incomplete or stale candidate review'}; }
+						return {output:JSON.stringify({...view.input,feedback:text})};
+					},
+				} };
+			} };
+		}
+		requireScope(files,directories);
+		const {taskId,snapshot,model}=review;
+		return { title:'Task review', taskId, async prepare({ctx,signal,runId}) {
+			const access=await workspaceTools(ctx,files,directories,signal,true);
+			const scope=reviewScope(ctx.cwd,{taskId,snapshot,model},access);
+			return {prompt:`${reviewMethod(task)}\n${rolePrompt('reviewer')}`, input:{task,files,directories,review:scope}, tools:access.tools, validation:{
+				check:scope.check, finalize(text) {
+					try {
+						const output=reviewReport(scope,access.inspected,runId,text);
+						return {output,error:JSON.parse(output).outcome==='incomplete'?'Incomplete review':undefined};
+					} catch { return {error:'Review incomplete, malformed or stale',output:text}; }
+				},
+			} };
+		} };
+	},
+};
+export const builtins = new AgentRegistry().register(analysis).register(explorer).register(worker).register(reviewer);

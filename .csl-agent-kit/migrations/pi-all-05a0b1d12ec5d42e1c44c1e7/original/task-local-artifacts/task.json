@@ -1,0 +1,230 @@
+{
+  "schema": "task/v2",
+  "id": "task-local-artifacts",
+  "title": "任务内按需存放可读文档与证据",
+  "version": 24,
+  "updatedAt": "2026-12-17T07:06:48.324Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:57:37.606Z",
+  "scope": "方案A，任务存放规则与详情，不迁移或触发生成",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "local",
+      "description": "已有文档按任务读取，内部证据分离，不强制生成"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "更新路径规则和文档入口"
+    },
+    {
+      "id": "verify",
+      "description": "核对路径、读取和质量门禁"
+    }
+  ],
+  "startedAt": "2026-12-17T06:57:37.673Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:57:37.789Z",
+      "result": "任务路径按需分离，详情复用资源浏览。",
+      "finishedAt": "2026-12-17T07:00:33.044Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-17T07:00:33.500Z",
+      "result": "临时工作区验证无空目录、可预览、隐藏证据、拒绝重定向，模块严格类型检查和三个Skill门禁无失败。",
+      "finishedAt": "2026-12-17T07:00:33.962Z"
+    }
+  },
+  "results": {
+    "local": "TR-1 移除自动内容读取，采用文件名及已登记标签。临时工作区验证预览和过滤，模块类型通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "f0",
+      "path": "pi/lib/current-plan.ts",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f1",
+      "path": "pi/lib/task-artifacts.ts",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f2",
+      "path": "pi/lib/panel-text.ts",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f3",
+      "path": "docs/guide.md",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f4",
+      "path": "skills/meta/agent-migration/references/storage.md",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f5",
+      "path": "skills/meta/task-execute/references/artifacts.md",
+      "targetIds": [
+        "local"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "f6",
+      "path": "skills/meta/task/references/operations.md",
+      "targetIds": [
+        "local"
+      ]
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T07:02:25.989Z",
+      "kind": "review",
+      "text": "确认 TR-1，标题读取在检查后另行打开文件，需要验证描述符与目录身份。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:04:42.931Z",
+      "kind": "review",
+      "text": "TR-1 祖先重定向的多次切换仍有窗口。改用文件名和已登记标签，取消自动打开文件读取标题。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:06:46.985Z",
+      "kind": "review",
+      "text": "TR-1 已核实关闭，发现时只读取元数据。用户主动打开复用既有资源处理。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b36599aa-e09b-44fe-a198-689427a31ec7",
+      "snapshot": "snapshot:task-local-artifacts:ad7db3ea12e9988b8a5c2b7a30f54656d9ee84ad37888be007fe35145baf9aa8",
+      "outcome": "findings",
+      "archiveHash": "9d8eb0c9e7bddc0c59c28aca5fef255b8bb2f5e4608fffae1f2c666cf23f6e08"
+    },
+    {
+      "runId": "5f99ac38-98f4-453c-9442-504c17b3c072",
+      "snapshot": "snapshot:task-local-artifacts:6508288216e87001a457987f1a8c6e607667fa3c037c736a558715eecd0d0c49",
+      "outcome": "findings",
+      "archiveHash": "a4cb7748277650f7f2e6c4b2b45102f4c5934232fa7a23319fec204a764bac4a"
+    },
+    {
+      "runId": "8eeec7f5-3874-44e0-ae0d-867be88b5275",
+      "snapshot": "snapshot:task-local-artifacts:e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3",
+      "outcome": "no blocking findings",
+      "archiveHash": "674030f837b8fea07a6cfc40635e83250f5d5217106fe3fc87bdaf13c4b81c22"
+    }
+  ],
+  "summary": "任务文档按需存放和预览，完整扩展既有TS2345，两个Skill有长度警告。",
+  "review": {
+    "grade": "R2",
+    "reason": "核实取消标题自动读取",
+    "status": "passed",
+    "files": [
+      {
+        "file": "docs/guide.md",
+        "sha256": "f4a80b5ac37f772cfe52306c9f90a5181c728f3f4c17b7db023a059202196a10",
+        "git": "40232de1fdb95a2365d595baf61a68dee8206beaf9543fd2b90df8c6cf828f22"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "ea484cd1be601ed521f6aec420b37bfb00ec688ee0d1283213043538d4a39dff",
+        "git": "3bddd6e2ff1b9ad37ad3961be51fe7b68f55261b97bf2a92574157d7730ccfac"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "e55b7b2824f52129929d009bc889dec73494f10f6a1082115c70c123a1caa52b",
+        "git": "552aef5a2325f7bb152ce1946d2589458fe6950421d845af064d0afdc5751eb2"
+      },
+      {
+        "file": "pi/lib/task-artifacts.ts",
+        "sha256": "f7b7eb602f103de41661dad22eeccb7cea73b47f8d52276d344d5993c5349d3a",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "skills/meta/agent-migration/references/storage.md",
+        "sha256": "134270f56a35afffcb641871ea1e2e5c077dae6a64dc5a7c50ad15f16a1df1f5",
+        "git": "b3f8ccd0d7b34019ff902f13260d769170b60645760f43b55fa49d5fd1497d43"
+      },
+      {
+        "file": "skills/meta/task-execute/references/artifacts.md",
+        "sha256": "b81b95f8dc612ecf6f703fe205d093ef8bffabc3a57f98fd86bafc3c1bfde69d",
+        "git": "bd433770e6334d7a9efeca659267760ff54fb93620e87d9b2a64dd4712638bdb"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "d5ced00ee680fe5d2d84f9e34af8453a6db398de760f0bc79167cffe5bafa00a",
+        "git": "05ca17b5a2c1449d0188e82ab71715572dcc83c22fd6a7e6ee92966c607ac78f"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3",
+    "snapshot": "snapshot:task-local-artifacts:e60af19903874f87c64cd8ae5d07210086e57ea769478e465e41a0a4f55b92f3",
+    "extra": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "dcc1fcb72409d18c06ddbe5ec9392b2823e3eeb9a5ea725277b19b88f11c0405"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts",
+        "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "d39eb73f7bc59860910a8545af8f31ad6db767fcc6656b169d278218aa8fcf55"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "fb95cfdb41e09c9d2ab382e4c0a1abeccb97731aa5f600560a6b53206a1f13e2"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "951e829239e61518484632a93fcfb472d42f7b671cb9800c166f9857c15b94ed"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "临时工作区预览、无文档和重定向检查、模块类型与三个技能门禁通过，完整扩展基线 TS2345。未运行单测或交互 TUI。",
+    "at": "2026-12-17T07:06:47.651Z"
+  },
+  "completedAt": "2026-12-17T07:06:48.324Z"
+}

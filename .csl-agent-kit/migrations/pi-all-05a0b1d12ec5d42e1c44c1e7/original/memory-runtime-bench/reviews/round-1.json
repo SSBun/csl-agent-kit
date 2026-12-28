@@ -1,0 +1,1012 @@
+{
+  "taskId": "memory-runtime-bench",
+  "snapshot": "snapshot:memory-runtime-bench:fc5b1a57b12c392940bb11e7ca6907fe168860003ccb36ab8c5d1d609ec14f2a",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "fc5b1a57b12c392940bb11e7ca6907fe168860003ccb36ab8c5d1d609ec14f2a",
+  "files": [
+    ".csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md",
+    "evals/memory/runtime-audit.py",
+    "evals/memory/runtime-bench.py",
+    "evals/memory/runtime-cases.js",
+    "evals/memory/runtime-cases.json",
+    "evals/memory/runtime-design.json",
+    "evals/memory/runtime-failures.json",
+    "evals/memory/runtime-lock.json",
+    "evals/memory/runtime-node.mjs",
+    "evals/memory/runtime-ort-single.json",
+    "evals/memory/runtime-ort-single.py",
+    "evals/memory/runtime-padding-lock.json",
+    "evals/memory/runtime-padding.py",
+    "evals/memory/runtime-plan.json",
+    "evals/memory/runtime-probe.jsonl",
+    "evals/memory/runtime-python.py",
+    "evals/memory/runtime-ranks.json",
+    "evals/memory/runtime-raw.jsonl",
+    "evals/memory/runtime-right.jsonl",
+    "evals/memory/runtime-score.json",
+    "evals/memory/runtime-serial-lock.json",
+    "evals/memory/runtime-serial-score.json",
+    "evals/memory/runtime-serial-score.py",
+    "evals/memory/runtime-serial.jsonl",
+    "evals/memory/runtime-serial.py",
+    "evals/memory/runtime.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Benchmark llama.cpp Q8_0, ONNX INT8 and MLX on the Apple M4, limited to embedding runtime.",
+        "location": "evals/memory/runtime-node.mjs:9; evals/memory/runtime-python.py:6; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1236",
+        "observed": "Traced actual backend entry points: llama loads the GGUF through Metal, ORT explicitly selects CPU execution, and MLX loads local safetensors. PyTorch MPS supplies the reference. The benchmark scripts encode frozen tokens and score vectors without calling Memory storage or product integration. The report limits its recommendation to integration candidates."
+      },
+      {
+        "requirement": "Use comparable inputs and disclose backend-specific differences.",
+        "location": "evals/memory/runtime-bench.py:16; evals/memory/runtime-node.mjs:15; evals/memory/runtime-python.py:25; evals/memory/runtime-padding.py:29",
+        "observed": "The frozen plan supplies common token IDs, one trailing 151643, and common batch contents. The llama path guards against additional special tokens. Python and ORT construct attention masks; the MLX supplement changes padding through two checked source replacements. Counterevidence to identical execution is explicitly disclosed: llama processes documents sequentially, ORT uses CPU INT8, and successful MLX measurements use right padding."
+      },
+      {
+        "requirement": "Preserve failures and distinguish diagnostic recovery from original results.",
+        "location": "evals/memory/runtime-bench.py:35; evals/memory/runtime-python.py:36; evals/memory/runtime-failures.json:261; evals/memory/runtime-probe.jsonl:3; evals/memory/runtime.md:34",
+        "observed": "Initial collection records subprocess failure without automatically retrying it. JSON serialization rejects NaN, and successful collection additionally checks vector shape, finiteness and nonzero norms. All three archived MLX failures identify the second document batch. The padding probe records 14 invalid left-padded rows and no invalid right-padded rows in that batch. The report retains the failures and does not claim that the original MLX configuration succeeded."
+      },
+      {
+        "requirement": "Base final performance comparisons on balanced, non-overlapping processes.",
+        "location": "evals/memory/runtime-serial.py:18; evals/memory/runtime-serial-score.py:10; evals/memory/runtime-serial.jsonl:1; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1248",
+        "observed": "Traced callers A and B through the serial collector: blocking subprocess.run completes A before its rows are read, scored and archived, and only then can B start. A subprocess error or timeout stops collection. Exclusive creation prevents a second collector from sharing the same archive. The scorer requires all 16 runs in four rotated orders and checks every adjacent end/start boundary. Read all archived runs; their recorded intervals do not overlap. The earlier overlapping supplement is explicitly excluded from the final performance table."
+      },
+      {
+        "requirement": "Compute reported latency, throughput and retrieval quality consistently with the saved observations.",
+        "location": "evals/memory/runtime-serial-score.py:18; evals/memory/runtime-audit.py:25; evals/memory/runtime-serial-score.json:1; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1250",
+        "observed": "The scorer uses nearest-rank quantiles, sums four consecutive microbatch times for 64-document throughput, and independently scores each trial's rankings against the gold sets. The report's table matches the saved serial summary. Counterevidence to equivalent quality is retained: ORT has 44/48 Top 3 source hits and 33/37 complete questions, while all arms complete Top 15. The report also states that repeated trials do not increase the number of independent questions."
+      },
+      {
+        "requirement": "Keep corpus provenance, diagnostic evidence and inference limits visible.",
+        "location": "evals/memory/runtime-cases.js:3; evals/memory/retrieval-cases.js:4; evals/memory/hybrid-unseen.js:3; evals/memory/runtime-ort-single.py:7; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1242",
+        "observed": "Traced the corpus generator to its unchanged source fixtures and read all saved cases and token-plan continuations. It excludes metadata-dependent groups, deduplicates labels within groups, and adds eight paired questions and sixteen distractors. The report identifies the reused and author-designed samples, short document lengths, lack of independent blind evaluation, and Top 15 ceiling. The ORT single-document experiment is presented as post-hoc diagnosis, including its worse Top 3 result, rather than replacing the original score."
+      },
+      {
+        "requirement": "Provide reviewable artifacts and reproducibility boundaries.",
+        "location": "evals/memory/runtime-lock.json:1; evals/memory/runtime-padding-lock.json:1; evals/memory/runtime-serial-lock.json:1; evals/memory/runtime.md:3",
+        "observed": "Read all 26 supplied files from their beginnings through every returned continuation, plus both corpus-source callers. Inspected scoped Git status and diff output. Source locks, backend weight hashes, separate raw archives, replay scorers and recollection instructions are supplied. The documentation correctly distinguishes replaying saved rankings and timings from recomputing vector cosine values using model artifacts."
+      }
+    ],
+    "risks": [
+      "For the embedding-runtime Target, original model files, vector caches, installed backend implementations and machine-state records were not supplied for independent execution inspection. Actual weight loading, cosine derivation and uncontended machine load therefore remain inherited observations; this does not block static review of the explicitly bounded claims.",
+      "Snapshot hash verification is assigned to the host. This pass did not independently calculate hashes or establish a second snapshot fingerprint; its conclusions apply to the supplied snapshot fc5b1a57b12c392940bb11e7ca6907fe168860003ccb36ab8c5d1d609ec14f2a."
+    ],
+    "previous": [],
+    "authorEvidence": "Examined the archived original timings, all MLX failure summaries, padding probes and supplement, rank/cosine diagnostics, ORT single-document diagnosis, all sixteen serial observations, both saved score summaries, locks, and report claims. The owner's successful runtime-audit.py check and runtime-serial-score.py comparison are inherited execution evidence. No commands or backend tests were executed independently in this read-only pass.",
+    "limits": "Independent read-only review of round 23 methodology and claims. Findings: none demonstrated. All 26 requested files and their continuations were read; historical report sections were treated as context rather than an unrelated product audit. Available tools permitted file reads, searches and scoped Git inspection, but no execution or independent hash calculation. Packaging size measurements lack underlying du output in the supplied artifacts and were not independently verified. No completion authorization is issued."
+  },
+  "runId": "e8e8f5f6-c0fc-4171-953f-378355a05579",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "evals/memory/README.md",
+      "sha256": "960a33cc0202202951a6b5b0780d0cf577a7279b8cd7608423d54858c75e5ee5"
+    },
+    {
+      "file": "evals/memory/after.json",
+      "sha256": "2153399cede94d332fbbbfd0e87d50f59a227e5c34778521ec627ae66264ff13"
+    },
+    {
+      "file": "evals/memory/auto-fact-boundaries.js",
+      "sha256": "58318a5777f82cfeff9a9458d7731cb62f8907e30c7f5b841987d02ca5adf8c1"
+    },
+    {
+      "file": "evals/memory/auto-fact-boundaries.json",
+      "sha256": "24cff6d5e8c0c56517ea4a654b3797fe777f3b45c5cb8af98ce03b00704fb064"
+    },
+    {
+      "file": "evals/memory/auto-fact-cases.js",
+      "sha256": "142620ea59d984aa80529ccb6173a7ba64f676271bac7ad0b58be3b50f2c9845"
+    },
+    {
+      "file": "evals/memory/auto-fact-design.json",
+      "sha256": "b6affc92f6719dac69187d7930778554bd48d1b5c4834ea4988e837748583ec6"
+    },
+    {
+      "file": "evals/memory/auto-fact-dev-inactive.jsonl",
+      "sha256": "627732ce43cad110d554d2c8bdd0a77eaa24180635a7107645342eaaa6ad4e83"
+    },
+    {
+      "file": "evals/memory/auto-fact-dev.jsonl",
+      "sha256": "ed992723682418651c7c1beceafb699c5f36357c11bd866d71f2ca0c55bae6bc"
+    },
+    {
+      "file": "evals/memory/auto-fact-inactive-lock.json",
+      "sha256": "2cd86f56a05d97ad5d30921b9811e21eeb154b6c5c863cb9c759c5b55a5f5f2f"
+    },
+    {
+      "file": "evals/memory/auto-fact-release.json",
+      "sha256": "8b2317e2091ea37a562ebce64e6562e60dc619e8dcbbe8a69b62e08ed2980953"
+    },
+    {
+      "file": "evals/memory/auto-fact-results.jsonl",
+      "sha256": "b2f6f8e5efb232d3c814928c99ef1ccac9b6f1ef5dc3cc2b260b1f0cf1b3774a"
+    },
+    {
+      "file": "evals/memory/auto-fact.js",
+      "sha256": "ea6f0a0efc757c1a09fd9ecc867fbad04002db4a9ae9fcfde42d2eb562a594ab"
+    },
+    {
+      "file": "evals/memory/baseline.json",
+      "sha256": "695c4e1cfbca983626ca043e24226c145ca90b6ae91d4932b2270c7b438bfe3c"
+    },
+    {
+      "file": "evals/memory/compare-real.js",
+      "sha256": "c6e08a6828879386e3828bec6fdf0e0df4485dd2ffb07c3642038f03904e050e"
+    },
+    {
+      "file": "evals/memory/compare.js",
+      "sha256": "b457b735738b13fce7bad6a7e8de877a00b90d1eba43d8b622509cd501c62e48"
+    },
+    {
+      "file": "evals/memory/concurrency-after.json",
+      "sha256": "e41fb8a32d26fff60042ed6301392f16e88fa7a0cdef15b23cef63f9d2201b45"
+    },
+    {
+      "file": "evals/memory/concurrency-before.json",
+      "sha256": "14e33a12379303c33e4333a3cb098966a3119b6402205ff6f04824d993c03a25"
+    },
+    {
+      "file": "evals/memory/concurrency.js",
+      "sha256": "5a69b08ae191f9d049678ea5fbfbbede879e191a755eb545228f815dc1736154"
+    },
+    {
+      "file": "evals/memory/contract-boundaries.js",
+      "sha256": "b4a366add82355dfb3216980057f49eb51b66ac95b099f1983682756bd2df97e"
+    },
+    {
+      "file": "evals/memory/contract-boundaries.json",
+      "sha256": "82350e660a0b2c2e65a264618eb4c21d8837f768dc717bd0fa7802aea9b0a706"
+    },
+    {
+      "file": "evals/memory/contract-cases.js",
+      "sha256": "0a387718f5edb0808a57a4a0845c2abf9034cf8f8b31bb948b2a4abae30fa7c0"
+    },
+    {
+      "file": "evals/memory/contract-design.json",
+      "sha256": "d637b82fb37896bb4200e454f6fc27840572dabc457a6bb52d88e81dd146b9ba"
+    },
+    {
+      "file": "evals/memory/contract-dev.jsonl",
+      "sha256": "887c3395d3b62bc712be183664025584632699ad0594591555c597d1c3bfb68d"
+    },
+    {
+      "file": "evals/memory/contract-probe.jsonl",
+      "sha256": "2897b727ea2ab902ef5b4598884e8a8dc9660d85e4c87e085cea1a92a26f029a"
+    },
+    {
+      "file": "evals/memory/contract-release.json",
+      "sha256": "8691d9df4a66ac0053cb7256e71653b3b5a1f6f28be85bc107146f1edad31927"
+    },
+    {
+      "file": "evals/memory/contract-results.jsonl",
+      "sha256": "adb8f9d1ab1befd6a594b41e15e9fb7c201049cf0b311a9007221f4228312feb"
+    },
+    {
+      "file": "evals/memory/contract.js",
+      "sha256": "95a286bf1ed6ad41035caf73fc647a8b38a5339748f5e8c172cc0163db67d7b2"
+    },
+    {
+      "file": "evals/memory/embedding-formation-results.json",
+      "sha256": "5ca2b0e57c674ae77575036e3661238c6cff896977ce5cb5eaa413b500f441d8"
+    },
+    {
+      "file": "evals/memory/embedding-formation.js",
+      "sha256": "c3cc1ea8f5b8385e887f3ad08cf22ce4a2ac9287ef32363862d4261e3c0f787d"
+    },
+    {
+      "file": "evals/memory/embedding-lifecycle-results.json",
+      "sha256": "a679f5a42b2de786f593371d10f5c6abe3a20454c163535331c0b96e1c24cab4"
+    },
+    {
+      "file": "evals/memory/embedding-lifecycle.js",
+      "sha256": "ad06499653327eba4471f35a41cf5bb5ef7d8da82b81d5900f6563065d7c67d5"
+    },
+    {
+      "file": "evals/memory/final-e2e-audit.js",
+      "sha256": "037adf2f47b42974347637c39a6670635db9eebfbe9ed550408a747e52520cf5"
+    },
+    {
+      "file": "evals/memory/final-e2e-audit.json",
+      "sha256": "6c35baea0fb63c29ed486065d31a5f545eb1cde731b9ace809f0e0d78e947667"
+    },
+    {
+      "file": "evals/memory/final-e2e-design.json",
+      "sha256": "eaa5c5487a95ac13b5eac75ffe86e4e18dfa3daac6b0749e33a2dd3f3ae58b21"
+    },
+    {
+      "file": "evals/memory/final-e2e-dev.jsonl",
+      "sha256": "465fe1e5db669e3b13f10d0cf59b071caec1c15eb2fee63b91d62299ac67e68b"
+    },
+    {
+      "file": "evals/memory/final-e2e-lock.json",
+      "sha256": "4dcc9f4485392443f75e697cd9908dc2ac6783a5b7ba062dac74d1cb63376757"
+    },
+    {
+      "file": "evals/memory/final-e2e-results.jsonl",
+      "sha256": "421c22afce1824356e5ed6b5ab12670e9492e2f8327bc077cf0d7a18d886af9e"
+    },
+    {
+      "file": "evals/memory/final-e2e-score.json",
+      "sha256": "6fe9f0eec5151903005c27dc5b634d4243820b832e3192573b93b0ef9afa4655"
+    },
+    {
+      "file": "evals/memory/final-e2e.js",
+      "sha256": "7773fd360cb1800f7ac62d2f7ee1d8cca84cc6d88e69f418bc6d3afc5adad3b2"
+    },
+    {
+      "file": "evals/memory/foreground.js",
+      "sha256": "a848a4a9b783641a6813ea65e1297f08df67330e1cc248e18c2455cd7b5278da"
+    },
+    {
+      "file": "evals/memory/formation-after.json",
+      "sha256": "c7bfec8729b89176fb95b499c9db8da30c3b28b50d8030b4fc0e305544766b45"
+    },
+    {
+      "file": "evals/memory/formation-before.json",
+      "sha256": "72f06adc465c8f6525f9834df2093453c3214d9ad0c3c1c6f78fdc7414f3b7d9"
+    },
+    {
+      "file": "evals/memory/formation-flow.json",
+      "sha256": "52093145f8f5e6cff14c54d64929e548f415cac61882639c0204cc319f9bc03b"
+    },
+    {
+      "file": "evals/memory/formation.js",
+      "sha256": "203394d0f74e6e226f89116c931635e63f9e6d587e4b780e5a2dc21ce032a75a"
+    },
+    {
+      "file": "evals/memory/graph-audit.js",
+      "sha256": "55fbb6c9363d76e3f0065b49b01b31504f97f56fef45891f00557ca3b3db64c3"
+    },
+    {
+      "file": "evals/memory/graph-cases.js",
+      "sha256": "ac5e7ce31908695e31c1d6da75efa28d7dbc1e5deb16b9618559f4a0b5144c40"
+    },
+    {
+      "file": "evals/memory/graph-cli-replay.js",
+      "sha256": "2e5d1bf78cf3e995977ca83e7a1e506fab22569f825119a5ee1dfac3596bfe73"
+    },
+    {
+      "file": "evals/memory/graph-cli-result.json",
+      "sha256": "f66c591dd8b9ddafd105a9a2a0d276fef3c23ed96412a39c988eac336adfcb44"
+    },
+    {
+      "file": "evals/memory/graph-design.json",
+      "sha256": "9ddee5a65280bf51bb0cfb3acc1f22b8f69c9843f6e091ab0c9fbaae5302ab63"
+    },
+    {
+      "file": "evals/memory/graph-detached-result.json",
+      "sha256": "16d6333809a695c49887a38ea6d9e8a68bd7e17a92f6572e3250c9c84dabff3c"
+    },
+    {
+      "file": "evals/memory/graph-detached-v3.json",
+      "sha256": "c1e883eb4143afe393d0f6a8ef633bb4cd0175f473e836613c733d145a1d3026"
+    },
+    {
+      "file": "evals/memory/graph-detached.js",
+      "sha256": "f950bb920124095a80e3203e66b4c2da069aa5ca4520f0ab33f1b39b5c242502"
+    },
+    {
+      "file": "evals/memory/graph-dev-incomplete.jsonl",
+      "sha256": "e01bd0fdac07601ae07662362ad731f527fc81a74fbf5e8c5a583077a20c603e"
+    },
+    {
+      "file": "evals/memory/graph-dev.jsonl",
+      "sha256": "3d502f0e62a41f9cd6b609eac807fa98c0f5d0347ed30c2e2de4758caf9e423d"
+    },
+    {
+      "file": "evals/memory/graph-e2e-design.json",
+      "sha256": "6e9f404c3605cf2dcdd343d40d6bda987b41781dbca18ea128e684a9dd00761d"
+    },
+    {
+      "file": "evals/memory/graph-e2e-final-score.json",
+      "sha256": "54629430a3c7703e949131bff737052bac77bb83d1d4f10e14ab4ae01abfc4eb"
+    },
+    {
+      "file": "evals/memory/graph-e2e-final.jsonl",
+      "sha256": "10e4897e670477aa5b348bb829b2e0b3ca8fa6a0910fdcdd1139ebec196215f0"
+    },
+    {
+      "file": "evals/memory/graph-e2e-final.jsonl.lock",
+      "sha256": "234132dc3aa7177d2022050a74946ca71ae944e4796267270863a310d34608b1"
+    },
+    {
+      "file": "evals/memory/graph-e2e-final.patch",
+      "sha256": "f78c7cf1517c9dfb559743af55c2fae037e7a5cd5510d8b957da4d6f69ef0250"
+    },
+    {
+      "file": "evals/memory/graph-e2e-original.patch",
+      "sha256": "3f2bc90d055888747f94c709fb03310727b038bc5e49b0944c9b430a3188e066"
+    },
+    {
+      "file": "evals/memory/graph-e2e-regression-score.json",
+      "sha256": "5186de4b7749c12b5d219a4ee5b0581365a767f05530a222ce1186b41eef7ef6"
+    },
+    {
+      "file": "evals/memory/graph-e2e-regression.jsonl",
+      "sha256": "44565f264cbebe2cfa3198ec50b3a3b0219143020dfaa517ebd5dcae92afdf84"
+    },
+    {
+      "file": "evals/memory/graph-e2e-regression.jsonl.lock",
+      "sha256": "ecaf6d7104c9890158f6d1c30797bdda951945673dbbe6d1075eb9e56540873d"
+    },
+    {
+      "file": "evals/memory/graph-e2e-regression.patch",
+      "sha256": "aa7373262880fbc499b41379a87bf6a3ed7fb15365c7c39882ffa67d134d9706"
+    },
+    {
+      "file": "evals/memory/graph-e2e-results.jsonl",
+      "sha256": "1d53249acea90f7851a70967672ebfb2670ab249e1dd842c37a81f665db594d7"
+    },
+    {
+      "file": "evals/memory/graph-e2e-results.jsonl.lock",
+      "sha256": "967190209079e0e43f58dfd4f50a6a0ac33f3e4f1d547da557517970020f624f"
+    },
+    {
+      "file": "evals/memory/graph-e2e-score.json",
+      "sha256": "34ec2f9ebe08b691535ce3a7ba61cf0eb0e15a27626da6d41e1b2b4ee6c30b75"
+    },
+    {
+      "file": "evals/memory/graph-e2e.js",
+      "sha256": "3bfbffcd8533bc6a2b518bbc993ad382e3faa78d9da62d55dc81f4b2e8b74f32"
+    },
+    {
+      "file": "evals/memory/graph-history.js",
+      "sha256": "7f5a672c8896eb3903e75b5417ce3a57330b27762ac37cd79ad535dffbc4ad33"
+    },
+    {
+      "file": "evals/memory/graph-legacy-input.js",
+      "sha256": "4201837435aaacd7158e5fd6839bd05610dae111a8e0783de4d8e9fabbc4aade"
+    },
+    {
+      "file": "evals/memory/graph-lifecycle-result.json",
+      "sha256": "65b63b4484163c10551996a7c8ba00ecdb50408e44c17457c520ab2f6eb57be7"
+    },
+    {
+      "file": "evals/memory/graph-lifecycle.js",
+      "sha256": "f4cfeaa72c3808526c3113c8de9a45e7e80139664012b172e367c1cd3c05ca22"
+    },
+    {
+      "file": "evals/memory/graph-recovery-result.json",
+      "sha256": "5b6240721f5a404b80f89d422a29b11b52bc1a96687dd4885107fa5ee7fd5afa"
+    },
+    {
+      "file": "evals/memory/graph-recovery.js",
+      "sha256": "942397fceb84696a1ad969c4877c6c4b37a8c012023e13106bbd8133b8f3492d"
+    },
+    {
+      "file": "evals/memory/graph-release.json",
+      "sha256": "1d0d6302616661b27824273da8a46755a6e33d760d0cdd3efe10bc287ba5e4fa"
+    },
+    {
+      "file": "evals/memory/graph-results.jsonl",
+      "sha256": "95d28666cc3761c5550d910448e9a74c2691e4c03ea57a02a5f9f949a95d949b"
+    },
+    {
+      "file": "evals/memory/graph-runner.js",
+      "sha256": "7536d96bfc8bd742731cef6b38175fcc76362a489518a071d8b3df016a91dbb5"
+    },
+    {
+      "file": "evals/memory/graph.js",
+      "sha256": "89af9e2877645bab52b4a06a7959a8321c562a1788a3c6b19c5750465f3bd61b"
+    },
+    {
+      "file": "evals/memory/hybrid-boundaries.js",
+      "sha256": "d577dcba97276604ab944f6a39a6f0d7742102f7523aa0d9ee721b082bc74824"
+    },
+    {
+      "file": "evals/memory/hybrid-design.json",
+      "sha256": "97e9b9f4824a0ef99e76bf6f37f5730062ea680a219e7d014ae19fa616f6ffdd"
+    },
+    {
+      "file": "evals/memory/hybrid-development.json",
+      "sha256": "af0e88fc3063774157a4d4f9b8dbd18b30a0b48f198dffa60bc3d5fe580d0ea1"
+    },
+    {
+      "file": "evals/memory/hybrid-final.json",
+      "sha256": "b209600b08785f18f1bfe420faeb774cb97aff0fcb192000534cd075964084b0"
+    },
+    {
+      "file": "evals/memory/hybrid-initial.json",
+      "sha256": "3a647c1741b1f8ab38e66e9719d8f00a8f41d2caf6f64c2a9c5dd6676868fc76"
+    },
+    {
+      "file": "evals/memory/hybrid-scale.js",
+      "sha256": "8b5bd9dcd9a876595e2dc5917cdc5344e38d8660eae1cadac9a343c5f66a0997"
+    },
+    {
+      "file": "evals/memory/hybrid-scale.json",
+      "sha256": "9fe2fbe91847fde395575def58c664c986c927930f8d497341c891bbab7b6dd3"
+    },
+    {
+      "file": "evals/memory/hybrid-unseen.js",
+      "sha256": "95932dd7e660d38252f19a6e10b16894d4538562181feed40bfc58d7cb76805e"
+    },
+    {
+      "file": "evals/memory/hybrid.js",
+      "sha256": "144b2703692f59c009e530b8206a2bb265d49f014d5f5ed8e9fa2704c92669e0"
+    },
+    {
+      "file": "evals/memory/incremental-results.json",
+      "sha256": "460a686c9e0f446aecbe8c17fa2b67244c08f6810b28320dcc2eddc83ff53707"
+    },
+    {
+      "file": "evals/memory/incremental.js",
+      "sha256": "53616ca72b6bd004751a4270ab3601e62baaf4cf0d3f17ab884de84be28d16f0"
+    },
+    {
+      "file": "evals/memory/isolated-after.json",
+      "sha256": "3f9ba10fe3d5d4ca7344acdc0e985ccaf944a77e40b8d3381e283a128da31f40"
+    },
+    {
+      "file": "evals/memory/isolated-agent.js",
+      "sha256": "7e2bb6eafd5b4966090c46fc8603cf5e1f2657e3bf145dfbeaff8dc0ed1c6673"
+    },
+    {
+      "file": "evals/memory/lifecycle.js",
+      "sha256": "c29a91b3f72236ce315d8747d0c40127447caffd9817467a7cf3f4ec2edbdd97"
+    },
+    {
+      "file": "evals/memory/lpg-design.json",
+      "sha256": "ec22bbce3ecb93af1824933965c7eeae279fcdccad106975e4ae7164988aec5f"
+    },
+    {
+      "file": "evals/memory/lpg-dev.jsonl",
+      "sha256": "63776205871f9cd6386aca2fab4f6d542123f74cd2563b0d4820bed14c713687"
+    },
+    {
+      "file": "evals/memory/lpg-lifecycle.js",
+      "sha256": "ab3758521b47b369871d94f1f48cdbef7bf7850750dfea3673684ac08d6e327b"
+    },
+    {
+      "file": "evals/memory/lpg-lifecycle.jsonl",
+      "sha256": "5c3d3f4fe0c2aa14a0a3197e329a94d3e968f3149ee7e6d688e4d765c13d29e1"
+    },
+    {
+      "file": "evals/memory/lpg-release.json",
+      "sha256": "e8010ffa66b2446d9bc08cb1483abd4950e437ad51fb6097b5d154dcc4f72baa"
+    },
+    {
+      "file": "evals/memory/lpg-results.jsonl",
+      "sha256": "33b3fa5756ec0e8edd6cd8942eac10b31b567efae69e2bc1d3ca19c4075cb9bd"
+    },
+    {
+      "file": "evals/memory/lpg-revision.js",
+      "sha256": "60c014571e3c42e3fd2733fac3a9fffd1dca8e4d751c3de65212ad63f1977467"
+    },
+    {
+      "file": "evals/memory/lpg-revision.jsonl",
+      "sha256": "dd5ea609f44bf801f413d7d2f45f6bea458dcb23a9db1797c0d151b75ab56852"
+    },
+    {
+      "file": "evals/memory/lpg.js",
+      "sha256": "821f306eb3fd2c6d761c0b14af67eba3e5c1dd16048bea86c02869c8b9a2adde"
+    },
+    {
+      "file": "evals/memory/multi-audit-results.json",
+      "sha256": "ebc770439366962f32d28ad7e6f4e3adc678752d95531f51f8d0852927fa3afc"
+    },
+    {
+      "file": "evals/memory/multi-audit.js",
+      "sha256": "91690d04e8b352d9a82707891a42508553db839c81422f551186c62f45d99238"
+    },
+    {
+      "file": "evals/memory/multi-before.json",
+      "sha256": "0348e873ab4d29e453dc54105d908d8677abf839b201e8707046ab1e6a5279f1"
+    },
+    {
+      "file": "evals/memory/multi-boundaries.js",
+      "sha256": "89573ef1cf32b92cb3c8f52e2ddb1214d3374dafd98b670b48f089c1c5c0e210"
+    },
+    {
+      "file": "evals/memory/multi-cases.js",
+      "sha256": "d4f54c7058e46a9c2b3863756a1852fd0c894216d1267ef4a4175354eab3b81b"
+    },
+    {
+      "file": "evals/memory/multi-design.json",
+      "sha256": "0121e803838d8f9b2ef2e2757f6201ec697bf355df2dacf2a19f4e93bd22af77"
+    },
+    {
+      "file": "evals/memory/multi-dev.js",
+      "sha256": "24b449a021acc80abd4ea0d4149bd07b9b134af946a403636ef1811d17cdda4c"
+    },
+    {
+      "file": "evals/memory/multi-development.json",
+      "sha256": "438ff1a5d1305bc04a7894fe1dcbb6b300e0a5984eb31e83d2432d318199273d"
+    },
+    {
+      "file": "evals/memory/multi-latency-results.json",
+      "sha256": "f6c50138b1349eecf0a8de83bd60cb2bd31ff9fac7e05a053aa700390a51a0a6"
+    },
+    {
+      "file": "evals/memory/multi-latency.js",
+      "sha256": "4e141c49a4ee4139c53e65a6a2619f35affd609f22c9d144239f877791ced1d1"
+    },
+    {
+      "file": "evals/memory/multi-pairs.js",
+      "sha256": "1598877608bfa1573ff9a83b20368416ec562f0ae627ac3462ec58e71241f9ff"
+    },
+    {
+      "file": "evals/memory/multi-regression-results.json",
+      "sha256": "c9805585315d8c3d092d14227f14686dd496ae0dc5818d3249e996e671637c2e"
+    },
+    {
+      "file": "evals/memory/multi-regression.js",
+      "sha256": "46999c99c4e8144842b7f0a7c094a3ddf6d49666b32303fb8dac448ff59631be"
+    },
+    {
+      "file": "evals/memory/multi-release.json",
+      "sha256": "41aabe67913d244209ebf58f29f5520b9f870d9b26d48c66fad562e444a23277"
+    },
+    {
+      "file": "evals/memory/multi-results.json",
+      "sha256": "d789a898326970891e4b902db1a8539f856e699f664fc6e151b31c5a13bf502d"
+    },
+    {
+      "file": "evals/memory/multi-store.js",
+      "sha256": "bed2c331614082c30ab5687de240856d3c9370f83288151549340d9eb782c2a1"
+    },
+    {
+      "file": "evals/memory/multi.js",
+      "sha256": "ec819d52979a04e224ffcf3cbdd9d11e29487014a10b2d460e973d87ac9694c2"
+    },
+    {
+      "file": "evals/memory/optional-controls.json",
+      "sha256": "6a35bd9e43cc3f13bd21e96850e5fdb35e565645a762c5b60d2af57b24ad458f"
+    },
+    {
+      "file": "evals/memory/optional-design.json",
+      "sha256": "9e83e585a6dc11530db647898f6f45264718f2eacb7ebc08b0ef8760c6b5a538"
+    },
+    {
+      "file": "evals/memory/optional-dev.jsonl",
+      "sha256": "56235cbd0cc6086933a21bbce25168a540abc42b74d4426d784891dd4c445164"
+    },
+    {
+      "file": "evals/memory/optional-final.jsonl",
+      "sha256": "20eb55b97dbb0815c2d4079a0dcb944eaa4b97ee62ead427186ccb5f285c6009"
+    },
+    {
+      "file": "evals/memory/optional-lock.json",
+      "sha256": "75e762c81312df016800cf0c68d55a9a10d55717fc9f63d9bc6d07eede7acbf9"
+    },
+    {
+      "file": "evals/memory/optional-mask-score.json",
+      "sha256": "8e23be26ae165e1dacbb6e91ec7cfc205b117fb1c8f7b0dbdaee194c5d0d4940"
+    },
+    {
+      "file": "evals/memory/optional-mask.js",
+      "sha256": "1eca23655a901694a1d359041f00778291786eceff94ee09d13f666ead83ef0d"
+    },
+    {
+      "file": "evals/memory/optional-mask.jsonl",
+      "sha256": "906769956b7c7840358072dda2173e80c0fc21ae82df1fb00e08e2b1049f3950"
+    },
+    {
+      "file": "evals/memory/optional-regression.jsonl",
+      "sha256": "8772aac6779b0955a8fa3fcc0f7ff16ee1a25323e783e557e30b296b340390d1"
+    },
+    {
+      "file": "evals/memory/optional-scale-raw.json",
+      "sha256": "be019192b74288cfb69ccbc820d0576e4025dced51f30a8f151c09eae03a6ad8"
+    },
+    {
+      "file": "evals/memory/optional-scale-score.json",
+      "sha256": "a31c391e262eb937215bb7cf896597678dfa31e4e5e5882fb1440fdadd3c5b25"
+    },
+    {
+      "file": "evals/memory/optional-scale.js",
+      "sha256": "5c4c19b4dd446cf61a2d58030d68968fd2221f6c4a889a98bd9955d2e7ef1aa7"
+    },
+    {
+      "file": "evals/memory/optional-score.json",
+      "sha256": "5e709fca3daedbf9efaadebd86e75b6202a2fb886135ac31005e30e0ab9fb84b"
+    },
+    {
+      "file": "evals/memory/optional-vector-raw.json",
+      "sha256": "e0cf5845c54cf23dca9f381890416e045e55a56f32f7e18b69f431791b99bc45"
+    },
+    {
+      "file": "evals/memory/optional-vector-score.json",
+      "sha256": "49da6a7dba9851db18bf894fd9c76dcdb35eadec098fb644663ac7862ff85e7e"
+    },
+    {
+      "file": "evals/memory/optional-vector.js",
+      "sha256": "e256be7e5261e37cf118e03a4ced331443f4d4a4648002e9d230f7c7762aac96"
+    },
+    {
+      "file": "evals/memory/optional.js",
+      "sha256": "279322ab6090a4d61cb211ace224424cf83a423fcb5b2bd518ecc8936896e453"
+    },
+    {
+      "file": "evals/memory/predicates-audit.js",
+      "sha256": "43fc220149ffc62acde8a6146d33552b91c82c0a6b386ec9f7ba66b749e2c779"
+    },
+    {
+      "file": "evals/memory/predicates-audit.json",
+      "sha256": "eb90c0e30b2ec63db31daab0a0b1ec59733164e787565bcfbbe796f04ba60175"
+    },
+    {
+      "file": "evals/memory/predicates-design.json",
+      "sha256": "ab1cd8650939febf6e0aad49e9131eb189064f756481d705e66bf99410bfc2ac"
+    },
+    {
+      "file": "evals/memory/predicates-dev.jsonl",
+      "sha256": "38da7a8a3b2e47bcef69ad3dbd6f021bf1d249a4c0e6f2e1fcfe00ea2805e7c7"
+    },
+    {
+      "file": "evals/memory/predicates-final.jsonl",
+      "sha256": "7b4d8595e3cbb9bcfcb911f9b65fdb253c6c6d556e4a029cb8a88413d2f38726"
+    },
+    {
+      "file": "evals/memory/predicates-lock.json",
+      "sha256": "5743436b9e9b0fc5a5c2a14e7e8fdef3f30e624524ebc976fd80bb70e75504d5"
+    },
+    {
+      "file": "evals/memory/predicates-regression.jsonl",
+      "sha256": "0627301c333bffad8d0d99e0ebf888b302a298ed8d48d5617f024f79d852cce9"
+    },
+    {
+      "file": "evals/memory/predicates-role.js",
+      "sha256": "209e2341dec92426140ce5bb42d8977ee8c34a0abe2307d33642413d6a88ba7a"
+    },
+    {
+      "file": "evals/memory/predicates-role.json",
+      "sha256": "5efc311794bfac22946868e32083e41245af1f0564ee1226092652418dd56f8a"
+    },
+    {
+      "file": "evals/memory/predicates-score.json",
+      "sha256": "3824a86c90badd8c0995106a1fd51ef0e91bdb2ee9edc1024881f0e8734f953e"
+    },
+    {
+      "file": "evals/memory/predicates.js",
+      "sha256": "aa2b7e75330a728a72c5c0b454e6056fdf87d7ab6f4fc930839f57210fe64dbb"
+    },
+    {
+      "file": "evals/memory/providers.js",
+      "sha256": "66eeab95f93c45e85817f6ee8860ed48f44e74f3935714e8ed1938244bc9a2cd"
+    },
+    {
+      "file": "evals/memory/real-after.json",
+      "sha256": "4e878d05d7b91ef8da6c25c3cd7e49ac9931aba2ab74d8aaec3d07e8a769c9d3"
+    },
+    {
+      "file": "evals/memory/real-baseline-prompt.txt",
+      "sha256": "c9bd30a61d45992f5a0449d030e61d288cbc4ceb3982506ff4fda8f14e706f7c"
+    },
+    {
+      "file": "evals/memory/real-before.json",
+      "sha256": "0ccfed7fd8376ebdac638f122f66fa1806094d6cdcf8815d7415f71d16a202bd"
+    },
+    {
+      "file": "evals/memory/real-formation.js",
+      "sha256": "88b3ec95b09c04315eefb6cf1fa3b71ac2ba4776f5f744605c3f4f164b3ff0d4"
+    },
+    {
+      "file": "evals/memory/real-retrieval.json",
+      "sha256": "ddc8d0f561b073af7d19adb54c34e3ab866345a50926fe48b2428328d1ddc53b"
+    },
+    {
+      "file": "evals/memory/real-zh-after.json",
+      "sha256": "1d424b1551b46706eb9fb35a14caf2283cc5637608f0650e7be4e3def7e26c1f"
+    },
+    {
+      "file": "evals/memory/real-zh.js",
+      "sha256": "ca60cd27febd486cddf55dce73afb59977611a2061924d8e01131e212610af0b"
+    },
+    {
+      "file": "evals/memory/real-zh.json",
+      "sha256": "cdf8998c3d345064f16365c09e1bc16d6bf233a12202f3bf8d1b8cfc781afdc7"
+    },
+    {
+      "file": "evals/memory/retrieval-boundaries.js",
+      "sha256": "708c9b53a19f82823f914bafa1bedc9ede9822de1395348f0ff9d7b3b30dd716"
+    },
+    {
+      "file": "evals/memory/retrieval-cases.js",
+      "sha256": "30065678204f8b2e121a9839ac35f46f895ecc3af3d589b527c38b847e15f0fb"
+    },
+    {
+      "file": "evals/memory/retrieval-design.json",
+      "sha256": "64cd7d67cb0317630bec7e02fcd99b433435a2e5228b9111d117e3930c9a7ca8"
+    },
+    {
+      "file": "evals/memory/retrieval-holdout-after.json",
+      "sha256": "c22cfb178a20befd7c2f52f932f0f8f7f5d0849043cdf094f4c768f207ea4b25"
+    },
+    {
+      "file": "evals/memory/retrieval-holdout-before.json",
+      "sha256": "e3108a015cf2df63531deec628d9af02d3f8ad480501d1d45d3a723b599a7116"
+    },
+    {
+      "file": "evals/memory/retrieval-original-after.json",
+      "sha256": "b5e83f02b649f82c3e3755509c77a556c8554a947ded2e0c76180156296f7ecf"
+    },
+    {
+      "file": "evals/memory/retrieval-original-before.json",
+      "sha256": "9946cde2b265b8112c974f3e5e9d2671db1601d3c561ee8c58f539da0956df70"
+    },
+    {
+      "file": "evals/memory/retrieval-paired.js",
+      "sha256": "0b1d52241e051fd1f55cc82765abeb26f0157f44aee44ba7e47baf2d3024ffbf"
+    },
+    {
+      "file": "evals/memory/retrieval-regression-after.json",
+      "sha256": "bf6144bdde17c701b5f6fd960981c0d93cd956a41e2b80d315edf4d80f674f6a"
+    },
+    {
+      "file": "evals/memory/retrieval-regression-before.json",
+      "sha256": "92960592295b4755973b15886d73d3b7e8307578416b3cbc03a1ace3898f3b4d"
+    },
+    {
+      "file": "evals/memory/retrieval-scale.json",
+      "sha256": "587f4692c29a8550540606897a26f8f75e9dddc006a4586840d37529b3dd77cc"
+    },
+    {
+      "file": "evals/memory/robust-cases.js",
+      "sha256": "89f38b4d375c18a7083de4f8d784feeec4269e2b1a407efac5ce9d68a99753b7"
+    },
+    {
+      "file": "evals/memory/robust-lock.json",
+      "sha256": "cb9bfa2130752d964b5c22f97aa07b9ac7fd3041082aa5c53f4bfd278bdb75ac"
+    },
+    {
+      "file": "evals/memory/robust-results.json",
+      "sha256": "a774505311e320ec2f82ded143ea2d6d96c4c3f8333220c0946f552448636247"
+    },
+    {
+      "file": "evals/memory/robust.js",
+      "sha256": "fb75726d05ecdc95aebbefdf413507e627441e3885fa80b36db0d17a0e21884e"
+    },
+    {
+      "file": "evals/memory/round10-source.patch",
+      "sha256": "f00e9791f4c8c5e03a9c2a4f3c86feb19fbeac7e57fe707e999a14f7d52cd0b1"
+    },
+    {
+      "file": "evals/memory/round11-source.patch",
+      "sha256": "47c8d626d904941136d3020525b760c13c6909b0860f3e03a5df7208b931b9b3"
+    },
+    {
+      "file": "evals/memory/round15-source.patch",
+      "sha256": "fe4c0639c34599261a4517e15f849526583f8dc86b2ca9aad91d2a1ad3a9eb86"
+    },
+    {
+      "file": "evals/memory/round15-temporal.patch",
+      "sha256": "9a9349790e08cc08997edce4ad4918ee2a1efffb11203d34e674f79a86bea360"
+    },
+    {
+      "file": "evals/memory/round16-source.patch",
+      "sha256": "19c04ff348340187a952c22ddcc4e332f34c1482aa03d55514c68f6dae5830f1"
+    },
+    {
+      "file": "evals/memory/round21-source.patch",
+      "sha256": "888260128375cf679c652d5720eb666df3a7a541acc4c27d055b708bf13bef12"
+    },
+    {
+      "file": "evals/memory/round5-decisions.txt",
+      "sha256": "4cbaed445e75775e6a1c0905541a7ae56d600ed9937b0986013b13998509b92c"
+    },
+    {
+      "file": "evals/memory/round5-prompt.txt",
+      "sha256": "a5af218aa874fd1c6b0a23e475e84456f2180ab6e7803edce5fe07931742a4a1"
+    },
+    {
+      "file": "evals/memory/round6-retrieval.txt",
+      "sha256": "3692f94a1a8015257312ca04f972770bd58adf0c3fc828ea1379f20a34b900c6"
+    },
+    {
+      "file": "evals/memory/round7-source.patch",
+      "sha256": "7a689b7353341544a378e20ae732e625bf7fdcfa595e2007a9dee2367ef79443"
+    },
+    {
+      "file": "evals/memory/round8-source.patch",
+      "sha256": "30f4bc82f1363a737219425dc46e21bb4d3c68f3dac6e402e9c93df6698b23ae"
+    },
+    {
+      "file": "evals/memory/round9-source.patch",
+      "sha256": "092cc369175e323d73844652be6a1522f9911442e487797522567177febf60f8"
+    },
+    {
+      "file": "evals/memory/run.js",
+      "sha256": "b8c6929e690319a494a5691dd9a3759819a554fdadc5e9bed4245b236206e73b"
+    },
+    {
+      "file": "evals/memory/scale-after.json",
+      "sha256": "91d1e52b088c6610c21d8895624029052b9a891140b5ea77cbc2f1d52426b373"
+    },
+    {
+      "file": "evals/memory/scale-before.json",
+      "sha256": "531b833861a94a34ad6dbe870c8c293815d67cbdd7239fdb57f6944ff71e5be0"
+    },
+    {
+      "file": "evals/memory/scale.js",
+      "sha256": "803be4e96fca6d63ad55a1afc7f207b9cc5350e5e285b64688df91a3f10451ed"
+    },
+    {
+      "file": "evals/memory/score-pre-formation.js",
+      "sha256": "cec976dcdb8a81c756cf39e1392801384068a952fd98802fe3d7c64bc195a70a"
+    },
+    {
+      "file": "evals/memory/score-round5.js",
+      "sha256": "0d643f2c288bb53ed5728fb48f3a71f11f70056560872024bb442a1500e3269e"
+    },
+    {
+      "file": "evals/memory/score-round6.js",
+      "sha256": "cc8eaf1a2c3eee76aeb873394e4727b7f1edd0ec093c68cd7644b28d06725af3"
+    },
+    {
+      "file": "evals/memory/selection-cases.js",
+      "sha256": "dcc84532ddcb14053c425725ce0b1d9c598c2bc1640c185aafb1010f2e2553bc"
+    },
+    {
+      "file": "evals/memory/selection-frozen.js",
+      "sha256": "61a7f94df1486e0809a782911496bea5b8f6d28851b66d819c0510581ef71deb"
+    },
+    {
+      "file": "evals/memory/selection-lock.json",
+      "sha256": "7bb35de24f0c18019d2097fccfb3c2611575c6b0df370da8a32fc3f16dd7202a"
+    },
+    {
+      "file": "evals/memory/selection-pairs.js",
+      "sha256": "bdf2f0a9a8cf6fc9cf8713588dcc31422b8ceef439dc6d92bcef256cc8f5cc72"
+    },
+    {
+      "file": "evals/memory/selection-results.json",
+      "sha256": "183c1d7b421acf9135a671699c48dcd7469e69c09f30c681bbdc9aabfedc2174"
+    },
+    {
+      "file": "evals/memory/selection.js",
+      "sha256": "2f60fed58d9662d92b326c4b1f98cf2ec1b883ae0c1e11bfc751b6c49e9b3460"
+    },
+    {
+      "file": "evals/memory/temporal-cases.js",
+      "sha256": "5f38c6dac004573c53d829ca7f3bb43c0b802cf47082fd7a37c179f8d8561fbd"
+    },
+    {
+      "file": "evals/memory/temporal-graph-design.json",
+      "sha256": "3a4aad235cae9c538444118184ebe253cc235e867ade4a1158d60cde9578c832"
+    },
+    {
+      "file": "evals/memory/temporal-graph-dev.jsonl",
+      "sha256": "8fa38ed5add82056ea758e5251f842fca600e1d4d1604758e8ba847aafeccdce"
+    },
+    {
+      "file": "evals/memory/temporal-graph-index.js",
+      "sha256": "d686e40360a7cab968198f12cd4617d1e055ffcef9288512d14b0d95c5ccffe5"
+    },
+    {
+      "file": "evals/memory/temporal-graph-index.json",
+      "sha256": "b5b6415a54030b2c968f2986f5ed0701b19f7fc62ed4b231c1d95bcea1304869"
+    },
+    {
+      "file": "evals/memory/temporal-graph-release.json",
+      "sha256": "3fc7ad5e7ce1e6cfafbc576e78968ba1d608ab7a5d90bfc6ede60c05ed7b483a"
+    },
+    {
+      "file": "evals/memory/temporal-graph-results.jsonl",
+      "sha256": "c4d255468ab293efc05ec83bc52230381c616500bd803701570be2b10e582131"
+    },
+    {
+      "file": "evals/memory/temporal-graph.js",
+      "sha256": "2d9af6d92f73f1ab0ea4f0cfa9856ff667f3f67132129c58510654ef1683a955"
+    },
+    {
+      "file": "evals/memory/temporal-holdout-design.json",
+      "sha256": "149211a84ebe46b95c6b5e5c113f3bd2ad539512f4a4f8d1c55b50e9a83ff0ee"
+    },
+    {
+      "file": "evals/memory/temporal-holdout-lock.json",
+      "sha256": "eff2941cddbebea98406d70d1f31c0b343a6a71e05758b6c213586ab804dde89"
+    },
+    {
+      "file": "evals/memory/temporal-holdout.json",
+      "sha256": "700e8aef952d77f62cb42f630db167ad98c2bf6db723b7bcea5ae12c1bb60a70"
+    },
+    {
+      "file": "evals/memory/temporal-regression-design.json",
+      "sha256": "b9655022ebc949fb5ebbf62f68df41b0984f368c56d67c8766460743ff03128d"
+    },
+    {
+      "file": "evals/memory/temporal-regression-lock.json",
+      "sha256": "f9f5c405ae334983e33074edb0246659b6a9b1e6df5890d75776aaa158647a1f"
+    },
+    {
+      "file": "evals/memory/temporal-regression.json",
+      "sha256": "b41ec82b656f7c8559670f67c66b91bb581ec9d66fbf0fc2f62edb11a6411719"
+    },
+    {
+      "file": "evals/memory/temporal.js",
+      "sha256": "d2da418d2776b76f2691e807efc5a7731f8c1798c7dda8819387a68c2e645a5e"
+    },
+    {
+      "file": "evals/memory/unified-answers.jsonl",
+      "sha256": "08313f4e09e929af6c7686acea287c0c9289876b0e9a081e1d59aa5a4f9f3d35"
+    },
+    {
+      "file": "evals/memory/unified-before.patch",
+      "sha256": "351fec399a596f80094ea625876def9f36558381b4d6fac700fcd7450ca86322"
+    },
+    {
+      "file": "evals/memory/unified-boundaries.js",
+      "sha256": "bfff2b353d0258b2ca5d2dfadb2dca3d6fe296255fd4860e83391c3bfb35ed23"
+    },
+    {
+      "file": "evals/memory/unified-boundaries.json",
+      "sha256": "c5f1d4d03900e9186611342ca3f4443d7b24107e1f20feaeca07f2cf8414b97a"
+    },
+    {
+      "file": "evals/memory/unified-design.json",
+      "sha256": "24c2f1bbcd8afb1c04802b4d7e1b9fb4c4054942d37d7d260030ef48175195fd"
+    },
+    {
+      "file": "evals/memory/unified-dev.jsonl",
+      "sha256": "8c5adf8237a79bdfa1851cf431c4557a2b8767880cde08186409ae890cc0127a"
+    },
+    {
+      "file": "evals/memory/unified-history-after.json",
+      "sha256": "e2961c54bb183767d445f9047d9a74501894390a305a141a827a43ac14821e5a"
+    },
+    {
+      "file": "evals/memory/unified-history-before.json",
+      "sha256": "6ec87d365310e9e9bb3c59ed384c2591dec6f6ba5bfaeb1e15993784917b9b70"
+    },
+    {
+      "file": "evals/memory/unified-history.js",
+      "sha256": "04e21fe299f6b34312dd28d2501580d5cd2132c01ee639c58541b65c8fbf9583"
+    },
+    {
+      "file": "evals/memory/unified-probe-lock.json",
+      "sha256": "636ce043fb24ad2ad0f923008fb62c6317f6369543ee12185584f2ebc3242306"
+    },
+    {
+      "file": "evals/memory/unified-probe.jsonl",
+      "sha256": "2806e6605547d6f4a5b0bc672ae8aa50228dcbd7f260fa6b1e59b28a93e2f85a"
+    },
+    {
+      "file": "evals/memory/unified-reader.js",
+      "sha256": "43879bfe67d193dad31b538dfad63edc218dc27a7b235a254f698328d68ba9c8"
+    },
+    {
+      "file": "evals/memory/unified-regression-lock.json",
+      "sha256": "8bdf40f58cbefcd42d7a4a8b094e049ce9f49b956d5d34340d6b2c4c36ffaa72"
+    },
+    {
+      "file": "evals/memory/unified-regression.jsonl",
+      "sha256": "ed8d7e8ca0f6741189631edfba1bb8abd28c9d800758fd6023dd35dd9b8d7fdc"
+    },
+    {
+      "file": "evals/memory/unified-release.json",
+      "sha256": "3b87800cc87e8b2b06281612a161b2cb10c47f78ae6e5407f40360ce56ce1899"
+    },
+    {
+      "file": "evals/memory/unified-replay.js",
+      "sha256": "14c6e00d966a8d1ef8adb83b9e144e21e84055671db25c4b7c7270fe83cfcd8e"
+    },
+    {
+      "file": "evals/memory/unified-results.jsonl",
+      "sha256": "a796182ea8e061b1323e423ebd2db32ef536efd060e60f51d2c3cf553c267dc6"
+    },
+    {
+      "file": "evals/memory/unified-worker.json",
+      "sha256": "2ee0455bd8e2082e0ed078a536bcf35582dc8dc589e5154723046ea51ed5d4d9"
+    },
+    {
+      "file": "evals/memory/unified.js",
+      "sha256": "3af9bc038055a71669441a9fe37fd66c9ac1511ebefb154127b7a0592d48a7f8"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "For the embedding-runtime Target, original model files, vector caches, installed backend implementations and machine-state records were not supplied for independent execution inspection. Actual weight loading, cosine derivation and uncontended machine load therefore remain inherited observations; this does not block static review of the explicitly bounded claims.",
+    "Snapshot hash verification is assigned to the host. This pass did not independently calculate hashes or establish a second snapshot fingerprint; its conclusions apply to the supplied snapshot fc5b1a57b12c392940bb11e7ca6907fe168860003ccb36ab8c5d1d609ec14f2a."
+  ],
+  "previous": [],
+  "checks": "Benchmark llama.cpp Q8_0, ONNX INT8 and MLX on the Apple M4, limited to embedding runtime. (evals/memory/runtime-node.mjs:9; evals/memory/runtime-python.py:6; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1236): Traced actual backend entry points: llama loads the GGUF through Metal, ORT explicitly selects CPU execution, and MLX loads local safetensors. PyTorch MPS supplies the reference. The benchmark scripts encode frozen tokens and score vectors without calling Memory storage or product integration. The report limits its recommendation to integration candidates.\nUse comparable inputs and disclose backend-specific differences. (evals/memory/runtime-bench.py:16; evals/memory/runtime-node.mjs:15; evals/memory/runtime-python.py:25; evals/memory/runtime-padding.py:29): The frozen plan supplies common token IDs, one trailing 151643, and common batch contents. The llama path guards against additional special tokens. Python and ORT construct attention masks; the MLX supplement changes padding through two checked source replacements. Counterevidence to identical execution is explicitly disclosed: llama processes documents sequentially, ORT uses CPU INT8, and successful MLX measurements use right padding.\nPreserve failures and distinguish diagnostic recovery from original results. (evals/memory/runtime-bench.py:35; evals/memory/runtime-python.py:36; evals/memory/runtime-failures.json:261; evals/memory/runtime-probe.jsonl:3; evals/memory/runtime.md:34): Initial collection records subprocess failure without automatically retrying it. JSON serialization rejects NaN, and successful collection additionally checks vector shape, finiteness and nonzero norms. All three archived MLX failures identify the second document batch. The padding probe records 14 invalid left-padded rows and no invalid right-padded rows in that batch. The report retains the failures and does not claim that the original MLX configuration succeeded.\nBase final performance comparisons on balanced, non-overlapping processes. (evals/memory/runtime-serial.py:18; evals/memory/runtime-serial-score.py:10; evals/memory/runtime-serial.jsonl:1; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1248): Traced callers A and B through the serial collector: blocking subprocess.run completes A before its rows are read, scored and archived, and only then can B start. A subprocess error or timeout stops collection. Exclusive creation prevents a second collector from sharing the same archive. The scorer requires all 16 runs in four rotated orders and checks every adjacent end/start boundary. Read all archived runs; their recorded intervals do not overlap. The earlier overlapping supplement is explicitly excluded from the final performance table.\nCompute reported latency, throughput and retrieval quality consistently with the saved observations. (evals/memory/runtime-serial-score.py:18; evals/memory/runtime-audit.py:25; evals/memory/runtime-serial-score.json:1; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1250): The scorer uses nearest-rank quantiles, sums four consecutive microbatch times for 64-document throughput, and independently scores each trial's rankings against the gold sets. The report's table matches the saved serial summary. Counterevidence to equivalent quality is retained: ORT has 44/48 Top 3 source hits and 33/37 complete questions, while all arms complete Top 15. The report also states that repeated trials do not increase the number of independent questions.\nKeep corpus provenance, diagnostic evidence and inference limits visible. (evals/memory/runtime-cases.js:3; evals/memory/retrieval-cases.js:4; evals/memory/hybrid-unseen.js:3; evals/memory/runtime-ort-single.py:7; .csl-agent-kit/tasks/topics/layered-memory-system/resources/memory-v2-implementation.md:1242): Traced the corpus generator to its unchanged source fixtures and read all saved cases and token-plan continuations. It excludes metadata-dependent groups, deduplicates labels within groups, and adds eight paired questions and sixteen distractors. The report identifies the reused and author-designed samples, short document lengths, lack of independent blind evaluation, and Top 15 ceiling. The ORT single-document experiment is presented as post-hoc diagnosis, including its worse Top 3 result, rather than replacing the original score.\nProvide reviewable artifacts and reproducibility boundaries. (evals/memory/runtime-lock.json:1; evals/memory/runtime-padding-lock.json:1; evals/memory/runtime-serial-lock.json:1; evals/memory/runtime.md:3): Read all 26 supplied files from their beginnings through every returned continuation, plus both corpus-source callers. Inspected scoped Git status and diff output. Source locks, backend weight hashes, separate raw archives, replay scorers and recollection instructions are supplied. The documentation correctly distinguishes replaying saved rankings and timings from recomputing vector cosine values using model artifacts.",
+  "authorEvidence": "Examined the archived original timings, all MLX failure summaries, padding probes and supplement, rank/cosine diagnostics, ORT single-document diagnosis, all sixteen serial observations, both saved score summaries, locks, and report claims. The owner's successful runtime-audit.py check and runtime-serial-score.py comparison are inherited execution evidence. No commands or backend tests were executed independently in this read-only pass.",
+  "limits": "Independent read-only review of round 23 methodology and claims. Findings: none demonstrated. All 26 requested files and their continuations were read; historical report sections were treated as context rather than an unrelated product audit. Available tools permitted file reads, searches and scoped Git inspection, but no execution or independent hash calculation. Packaging size measurements lack underlying du output in the supplied artifacts and were not independently verified. No completion authorization is issued."
+}

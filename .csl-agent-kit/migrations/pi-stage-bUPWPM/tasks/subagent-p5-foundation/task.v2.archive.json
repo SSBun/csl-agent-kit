@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-foundation",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5 规范与虚拟工作区基础",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 P5 授权与隔离设计纳入 Topic 并按 P5.1 验收独立草稿工作区，真实工作区不受草稿修改。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "scope": "仅交付 Subagent Topic 的 P5 规范及 P5.1 内存草稿，后续阶段不在本次实施范围。",
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-foundation.md",
+    "sha256": "e6e2a961c7a55c7eddc706d9051cfaf3af2210e212269a2e956823227f91d150",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. `subagent-p5-spec` 确立 P5 设计和各阶段验收基准。\n2. `subagent-virtual-workspace` 依据首项批准的 S11 完成并验证隔离草稿视图。",
+    "result": "- T1: 两子项均完成，S11 边界与集成观察一致，见日志 001。\n- Review gate: Skipped — 父任务仅衔接两项已审查结果，无独立产品变更。",
+    "verification": "- Passed: 集成及两子项快照均匹配，Topic 有效，首次读取并发及无效分页观察与 S11 一致。",
+    "block": ""
+  },
+  "graphHash": "29da44a3beb7e8ba3effc8c092b367e38d875f446a5a03ccafea5c34cef96e06",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

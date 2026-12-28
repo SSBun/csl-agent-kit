@@ -1,0 +1,167 @@
+{
+  "schema": "task/v2",
+  "id": "improve-parent-channel",
+  "title": "完善子代理通信与跨运行观察",
+  "version": 21,
+  "updatedAt": "2026-12-19T15:05:30.360Z",
+  "status": "completed",
+  "createdAt": "2026-12-19T14:50:41.034Z",
+  "scope": "父子代理通信，不改 Guard，不加 get_context",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "无限次提问、分类消息、回执恢复、跨运行观察和角色边界"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "channel",
+      "description": "更新通信工具和角色"
+    },
+    {
+      "id": "delivery",
+      "description": "接入等待、回执和观察，静态验证"
+    }
+  ],
+  "startedAt": "2026-12-19T14:50:49.879Z",
+  "states": {
+    "channel": {
+      "status": "completed",
+      "startedAt": "2026-12-19T14:51:04.414Z",
+      "result": "移除共享计数和重复问题限制，增加通知类型和 Analysis 通信白名单，更新旧断言。",
+      "finishedAt": "2026-12-19T14:52:27.296Z"
+    },
+    "delivery": {
+      "status": "completed",
+      "startedAt": "2026-12-19T14:52:27.416Z",
+      "result": "已接入批次回执、单次失败重试、跨运行等待、按 runId 查看与补充指令。Node 类型和语法检查通过。",
+      "finishedAt": "2026-12-19T14:55:45.736Z"
+    }
+  },
+  "results": {
+    "t1": "TR-2 在失败或未知回执处理后重新检查全部等待，保留批次匹配。TR-1 与其他通信目标复核通过。Node 类型、语法和差异检查通过，未运行测试。"
+  },
+  "childVersions": {},
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-19T15:01:07.240Z",
+      "kind": "review",
+      "text": "TR-1 确认。wait 的 finally 仅调整计数并安排自动投递，未唤醒其他已挂起的等待者，取消时可能错过请求。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T15:03:36.723Z",
+      "kind": "review",
+      "text": "TR-1 已解决。TR-2 已确认：超时从 sending 进入 unknown 使 urgent 为真，但 receipt 未唤醒已有等待。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T15:05:27.336Z",
+      "kind": "review",
+      "text": "复核等待取消清理和收据失败通知，状态变更后均会重新检查等待。独立审查无阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "37b920e0-a9cd-457f-8b45-cb0e13057891",
+      "snapshot": "snapshot:improve-parent-channel:f9098bb8c12078b75e9c5ed9fcdb9e9ce003a9b13cb9d05344ac0b63c543658c",
+      "outcome": "findings",
+      "archiveHash": "66865454b5fb6a9db9704af6014e528df674e4680d7e72c858567a3799801454"
+    },
+    {
+      "runId": "56a01b7f-cf60-4d7b-b160-33494a36abf7",
+      "snapshot": "snapshot:improve-parent-channel:c853f6c84ecceba5d2d77a62fd7e98a537fa7addbc29aae1f6dddd1109caccf6",
+      "outcome": "findings",
+      "archiveHash": "b144111ef3a8d5ba7a9bcec8c67d34bbd8c9f28c57563d2d8f441940b1144025"
+    },
+    {
+      "runId": "b364d897-b482-4066-b95c-ed2e91cc5000",
+      "snapshot": "snapshot:improve-parent-channel:5ca5f4a05a5f30af3b286b45b88d9591f4b039961048fcf8c2d0c6f95d8c8327",
+      "outcome": "no blocking findings",
+      "archiveHash": "fca1720911e8a2771e283e84d8dea72b9657f972c67640f494a7847240a5a40d"
+    }
+  ],
+  "review": {
+    "grade": "R2",
+    "reason": "TR-2 回执变化后重新检查等待",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/agents/analysis.md",
+        "sha256": "8ebd65a44725e4ff9b59c056569ed8b8c9bf99fdd6b057c05be84289aafced19",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/agents/explorer.md",
+        "sha256": "248c0faa1efd227463dfa60c2220dc105a15c8ec9edf32688a16b4153b5a38be",
+        "git": "737fb41f616f548271458b698a2c7d9aea9a98e73fb45666e011392b7adf6f82"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "b47438f28609f157d6b619709c84e6629e2404895faf168c45f0113627965836",
+        "git": "d79adad59cc569a3014e406d6ded6d62791b65a21eed0ba81550795e4e783344"
+      },
+      {
+        "file": "pi/lib/subagent-parent.ts",
+        "sha256": "9efcf7dd4d5d5edd2c3d46c37c09443a1cb5031fee2641b1268f08487536965d",
+        "git": "8a17d37b45454d2fd1898f15c1c8385e5f8111a702044384b0d090ff8f9576e1"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "ebf31d1a7ff6f6fa86c1ee3c7bbc2b5fcb5fd2e3dcbcf4d2270cee012a4f6306",
+        "git": "65f5b017596e9fdea620b43d159c362638a393286fd731d5edf0eac9c654b39b"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "a32eca612904e044e6d168baf01be1744237ea4714991aa057ac2075af7ef315",
+        "git": "53965cab52f3e295217dd964fdb62e40512c91764adec1faaf2e1b41c201d1f1"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs",
+        "sha256": "76b7a0c9defffac6c8c4a890dd95ce06fa7487a85ba028d0ff011352c3ce08ed",
+        "git": "784f70cf0143ad20f0bf32e85161b37810e8e6b78be47c151e6b1beb128ed97c"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "5ca5f4a05a5f30af3b286b45b88d9591f4b039961048fcf8c2d0c6f95d8c8327",
+    "snapshot": "snapshot:improve-parent-channel:5ca5f4a05a5f30af3b286b45b88d9591f4b039961048fcf8c2d0c6f95d8c8327",
+    "extra": [
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "10cc373d8c5dd7f412fa736fc7f6892747ee08605a764e6d1962e11e01a959c1"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts",
+        "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts",
+        "sha256": "deaa134ae65e3b8229313bf0934d2fd955e98ca1c004940f8c2d41818ff05e14"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts",
+        "sha256": "fd64c88f43bbba8adcd942f45e6d212f3dbffa8c54041ae63cd1e9a843d0cfa6"
+      },
+      {
+        "file": "pi/agents/reviewer.md",
+        "sha256": "0c4bcb5644b0e147d8ff79970e46b51e783dc357a8b516b1475d4f1e2dce1cfc"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "最终 Node TypeScript 类型检查、回归文件语法、git diff --check 通过。已检查未加入 get_context，无累计提问限制，未执行单元或运行时测试。",
+    "at": "2026-12-19T15:05:30.048Z"
+  },
+  "completedAt": "2026-12-19T15:05:30.360Z"
+}

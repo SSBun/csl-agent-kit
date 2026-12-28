@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "memory-safari-direct-link",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "恢复记忆图标直接链接并使用Safari",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "macOS默认网页浏览器为Safari。"
+    },
+    {
+      "id": "t2",
+      "description": "记忆图标直接打开Dashboard链接，使用Safari正常的新标签页行为，不再经过独立窗口中转。"
+    }
+  ],
+  "scope": "将本机默认网页浏览器改为Safari，恢复图标的普通Dashboard超链接。保留🗂️、状态计数、Dashboard与现有授权检查；删除上次添加且已无消费者的独立窗口启动代码。当前Pi会话需要用户执行/reload以替换已缓存的旧链接。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/memory-safari-direct-link.md",
+    "sha256": "d40b5a40cb8b5eabed913eb699d10de7ffe28364c8fc3788093cbbd764db58e9",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-06 16:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: LaunchServices独立读回HTTP与HTTPS均为com.apple.Safari；实际系统open链接由Safari接收。见evidence/observations.json。\n- T2: 桥接直接使用dashboard.url，专用中转文件/映射/POST分支已删除且无剩余引用；真实Dashboard外部打开后Safari窗口1→1、标签6→7。当前Pi需/reload加载新链接，未声称已操作运行中状态栏。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 现存文件和观察记录已建立5文件快照；父级再次核对三个启动文件缺失，Safari关联刚独立读回；Self Assessment与上述观察一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

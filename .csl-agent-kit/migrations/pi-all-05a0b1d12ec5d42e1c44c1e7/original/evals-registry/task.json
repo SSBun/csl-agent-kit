@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "evals-registry",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一四类评估套件与版本化契约",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "E2 统一发现、校验、契约与盲测输入，保留现有领域评分和数据。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-registry.md",
+    "sha256": "9b2f8be2ceb5c73e1946de661d717a4b931e43a1498c1fffb64c966bb0b64d88",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 17:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/evals-registry/reviews/round-01.md",
+        "hash": "96966081c02c1f5c2ff68a0c333990d15d86240df5a4b1f1779c56ee4bda33b1",
+        "snapshot": "artifacts/evals-registry/evidence/abea7e3bf6368c98c6c28a81b47124dc05189238690332cce66f3b1bdbe9f0de.json",
+        "digest": "abea7e3bf6368c98c6c28a81b47124dc05189238690332cce66f3b1bdbe9f0de",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/evals-registry/reviews/round-02.md",
+        "hash": "867eee11bac248fb09841f2b3b3bf78521dcec0d725209123f34e9bf048a78a6",
+        "snapshot": "artifacts/evals-registry/evidence/1a2ff3686015f057e4fd9b45178de6c3add62d0f7c6d8dc95a9ab30cdbe69f6b.json",
+        "digest": "1a2ff3686015f057e4fd9b45178de6c3add62d0f7c6d8dc95a9ab30cdbe69f6b",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "",
+    "result": "- T1: 四套默认 365 条和 17 条独立留出集通过结构与摘要核验。修正同查询不同上下文键冲突。非效果评测。\n- Review gate: Passed — 新审查确认不同检索上下文产生不同键，无阻断项。",
+    "verification": "- Passed: 默认 365 条和留出 17 条复跑一致，validate 9 通过 9 警告。未执行项目测试、模型评测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

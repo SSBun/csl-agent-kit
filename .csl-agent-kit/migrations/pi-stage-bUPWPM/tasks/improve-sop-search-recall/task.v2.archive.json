@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "improve-sop-search-recall",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提高 SOP 显式搜索召回率",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "显式搜索能用忽略大小写的完整名称词项找到 SOP，完整 SOP 名称优先，现有自动候选仍采用自己的触发阈值。"
+    },
+    {
+      "id": "t2",
+      "description": "SOP 的完整描述与可选中英文别名可用于检索，现有 SOP 仍可按当前目录和优先级正常查找。"
+    }
+  ],
+  "scope": "调整 Pi 的显式 `sop_search` 与 SOP 检索元数据。保留现有目录解析、优先级和自动候选行为。交付第 1、2 项优化。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/improve-sop-search-recall.md",
+    "sha256": "49ea2ce52ae42dc81978a2f286d6a2cb79e372d218d753e6897d4d3c7aacf32d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-13 10:49)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在现有共享匹配器内为显式查询增加名称、描述和别名匹配。按显式线索强度排序，再用任务、操作和文件线索排序。\n2. 说明可选别名格式并补工具入口回归。用实际 MyTwitter 目录和临时 SOP 验证结果，再核对自动候选、优先级、类型和 Skill Quality。",
+    "result": "- T1: 当前 sop_search 实际查询 MyTwitter 有效目录，mvp、Mvp、MVP、全角 MVP、完整名称和空格分隔的完整名称均将 x-mvp-user-discovery 排首；dmg 返回两条，vp 无结果。自动搜索、文件提示、任务线索、分页和 onlyNew 各用原入口复核，结果符合原行为。\n- T2: 实际目录的 high-follower 由 description 命中；隔离目录的 Popular Accounts、查找高影响力账号和行业专家分别命中英文别名、中文别名和中文描述。项目 SOP 覆盖同名用户 SOP，隐去用户别名，无效别名值不影响加载。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 五个变更文件的 SHA256 与已检查快照逐项一致，任务同步和记录检查通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

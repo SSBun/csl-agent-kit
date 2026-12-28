@@ -1,0 +1,63 @@
+{
+  "schema": "task/v2",
+  "id": "subagent-p5-5",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "P5.5  并行协作",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "登记意图及读写依赖。验证同文件竞争预警、依赖漂移拦截和跨文件集成检查。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "8c5223fc787f8a9cc32f1c075c27d82588dc5de7512462972ae91ac4f7e0c704"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/subagent-p5-5.md",
+    "sha256": "e9bdd06e52e28d7a18459a210615d59ca90863e7e9354e48c9d152ec53a30dd0",
+    "kind": "task",
+    "parent": "subagent-p5-delivery",
+    "status": "completed",
+    "original": "Completed (2026-12-15 11:54)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/subagent-p5-5/reviews/round-01.md",
+        "hash": "427e85fa8844b013ce3c14a0fc2c1ffa482299293060f7becede1659a441fcce",
+        "snapshot": "artifacts/subagent-p5-5/evidence/e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0.json",
+        "digest": "e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-p5-5/reviews/round-02.md",
+        "hash": "b6fdaf2b823060722b7252046372332438ed3e9d72a8595ad6672c31a49d6bf3",
+        "snapshot": "artifacts/subagent-p5-5/evidence/e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0.json",
+        "digest": "e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/subagent-p5-5/reviews/round-03.md",
+        "hash": "6d81295a8aac0dd57f8c5987420376c9ca98f0702964795816b2a5c238ccf7cf",
+        "snapshot": "artifacts/subagent-p5-5/evidence/e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0.json",
+        "digest": "e5294fc7965003782d0e52f8a229a3e2fdc576bcec67935a368e624489c8aab0",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "运行期用精确授权登记意图，完成后由变更集的读写集交叉比对。",
+    "result": "- T1: 实施与测试观察及局限见执行日志。\n- Review gate: Passed — 复审记录 99d88de3-15c4-4146-8de9-a5649efde332 已核对，TR-1 实测摘要和 TR-2 双 SDK 检查与语义示例已核验。",
+    "verification": "- Passed: 核对阶段测试、类型检查和快照报告。限制见日志。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

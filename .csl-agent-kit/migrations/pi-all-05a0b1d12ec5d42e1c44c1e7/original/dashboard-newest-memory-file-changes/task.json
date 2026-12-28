@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "dashboard-newest-memory-file-changes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Dashboard 最新记录置顶并默认展示记忆文件变更",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Dashboard 记录按时间倒序排列，新记录位于列表顶部。"
+    },
+    {
+      "id": "t2",
+      "description": "默认展示实际记忆文件变更，而非会话增量与维护核对详情。"
+    }
+  ],
+  "scope": "仅调整 Dashboard 队列排序与默认详情，不改变维护调度顺序、CLI默认排序、记忆文件或授权语义。保留筛选、分页与浮窗。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/dashboard-newest-memory-file-changes.md",
+    "sha256": "1ad61ec390dd764285145c1ed95403164e69e9a4a1ce9711ed1a1f18474f4b32",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 19:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. Dashboard请求分页前全局时间倒序，底层调度all()保持原顺序。\n2. 默认读取对应transactions的文件修改前后内容，维护核对作为次级入口。\n3. 安全加载后端改动并核验真实HTTP及浏览器行为。",
+    "result": "- T1: 真实API37条变更记录created全局倒序，前两页拼接ID与完整列表一致；Dashboard请求newestFirst=true。\n- T2: 真实Chrome点击查看默认标题为记忆文件变更，前后文本均包含文件名，元信息对应transaction；核对详情为次级入口且可返回文件变更。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前三份JS语法与git diff检查通过，实际服务已空闲重启加载相同代码，真实页面观察绑定当前快照。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

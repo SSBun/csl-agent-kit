@@ -1,0 +1,46 @@
+{
+  "5.0.0": {
+    "sha256": "cb28652acd2164b9629bc67ad612addcaa4351aea918cdb36647a3c8dcaca27a",
+    "entries": [
+      "package/pi/extensions/csl-context-hooks.ts",
+      "package/pi/extensions/csl-model-presets.ts",
+      "package/pi/extensions/csl-skill-commands.ts",
+      "package/pi/extensions/csl-task-overlay.ts",
+      "package/pi/extensions/openai-codex-fast.ts"
+    ]
+  },
+  "5.2.0": {
+    "sha256": "3ef9113439c88be6278c9c372e7dac18887e242eb6c3f976e671d4b4b44ee1de",
+    "entries": [
+      "package/pi/extensions/csl-ansi.ts",
+      "package/pi/extensions/csl-context-hooks.ts",
+      "package/pi/extensions/csl-file-protection.ts",
+      "package/pi/extensions/csl-guard-preview.ts",
+      "package/pi/extensions/csl-guard.ts",
+      "package/pi/extensions/csl-memory.ts",
+      "package/pi/extensions/csl-model-presets.ts",
+      "package/pi/extensions/csl-panel.ts",
+      "package/pi/extensions/csl-settings.ts",
+      "package/pi/extensions/csl-skill-commands.ts",
+      "package/pi/extensions/csl-subagent-storage.ts",
+      "package/pi/extensions/csl-subagent.ts",
+      "package/pi/extensions/csl-task-overlay.ts",
+      "package/pi/extensions/csl-task-session.ts",
+      "package/pi/extensions/csl-workspace-preview.ts",
+      "package/pi/extensions/openai-codex-fast.ts"
+    ]
+  },
+  "docs": {
+    "README.md": "b2063df945a41fc2397675ea7a55a86789c3828b80ebaa71344a9b3770ef1470",
+    "docs/release-candidate.md": "b8218c98a7653a9e6c02a8e46f9dc4b0e92d01a8b7682fb8c055f9458dc04c4f",
+    "docs/i18n/ja/README.md": "2f26192978dff21ff6e5e33bfef891f05f87dba6374f836f6b9e210ad33932d9",
+    "docs/i18n/ru/README.md": "d60dbccb2968747fec4ba9249024a981948cd67bb914ee19d0fb70821df789f1",
+    "docs/i18n/zh-CN/README.md": "e3186b1a44df9a69811496f402b203c6e75af8695bfe5128bb49ad8eaeb135a4",
+    "docs/i18n/zh-TW/README.md": "dcb7008ca4e3af6011f76557356d035e50dcef57daa070150525f483e9694a32",
+    "docs/i18n/pt-BR/README.md": "bbaa7edd982a7971f9d95adddf9fa85937e770c0681993e602cbd93ce5b116f5",
+    "docs/i18n/de/README.md": "ad5ca72a55fa17f139924f9bc9be662ccb3e51b590a1c315dea1ccc35b8fb5c8",
+    "docs/i18n/ko/README.md": "2d3ecbf72a6387a7ce5e40b0e74aadfab7f34684be121012da933148d305bdf9",
+    "docs/i18n/fr/README.md": "e1104b53cf18f0a1fb2630bf80167f19f0369a10a2c1bd7a6a2739f266043041",
+    "docs/i18n/es/README.md": "6e87e4587a233db25c34c73ba53eb5fe063b0401edc01215481ab235528a128d"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "task/v2",
+  "id": "coral-guard-rca",
+  "title": "分析 Coral Guard 中止截图",
+  "version": 8,
+  "updatedAt": "2026-12-27T13:04:37.276Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T13:03:36.541Z",
+  "scope": "只读核实本次失败",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "cause",
+      "description": "解释退出与 Unknown 的证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对本次会话和状态路径"
+    }
+  ],
+  "startedAt": "2026-12-27T13:03:44.575Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:03:56.972Z",
+      "result": "会话与 Guard 记录同一失败调用，首轮任务仍在进行。",
+      "finishedAt": "2026-12-27T13:04:36.777Z"
+    }
+  },
+  "results": {
+    "cause": "Coral 会话第66行 CDP 拒绝扩展目标，调用尾号 a50aab2f 与 Guard unknown 记录一致。9a18a931 工作区 toolResult 对失败 bash 调用 interrupt，清除 pending 后 turn_start 可中止。未确认扩展名称或实际 abort 调用栈。"
+  },
+  "childVersions": {},
+  "summary": "默认页触发 CDP 限制，Guard 将失败 bash 标为结果未知。仅查日志和源码，未重跑。",
+  "required": false,
+  "review": {
+    "reason": "单次只读诊断，调用编号与错误原因直接吻合，影响仅限解释本次失败，未改变运行行为，建议可逆，无独立评审要求。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "d370716ee737d9c0e1617d3183b1cba3a236397ed6ce22ae894bfc39b9fa5bdc",
+    "snapshot": "snapshot:coral-guard-rca:d370716ee737d9c0e1617d3183b1cba3a236397ed6ce22ae894bfc39b9fa5bdc"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T13:04:37.276Z",
+    "evidence": "Completion checks passed for snapshot:coral-guard-rca:d370716ee737d9c0e1617d3183b1cba3a236397ed6ce22ae894bfc39b9fa5bdc (not_required)."
+  },
+  "completedAt": "2026-12-27T13:04:37.276Z"
+}

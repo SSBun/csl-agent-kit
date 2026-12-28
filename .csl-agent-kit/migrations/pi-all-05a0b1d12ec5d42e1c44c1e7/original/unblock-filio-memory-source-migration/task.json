@@ -1,0 +1,64 @@
+{
+  "schema": "task/v2",
+  "id": "unblock-filio-memory-source-migration",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "解除 Filio 迁移的 Memory 旧来源路径阻塞",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "迁移能力安全处理Memory旧来源路径依赖，不破坏来源审计或形成活动Task双写"
+    },
+    {
+      "id": "t2",
+      "description": "Filio项目完成适用Task目录迁移，Memory及任务面板保持可用并保留恢复材料"
+    }
+  ],
+  "scope": "用户确认允许修复共享Kit迁移能力并迁移Filio；不改Filio产品代码、不改用户级数据、不改写不可变Memory审计、不停止共享服务、不重复升级current库，不运行测试套件。Filio既有migrate-kit-layout-memory记录保留，其源码禁改边界由本次跨仓授权补充；真实迁移前再resume并更新该记录。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/unblock-filio-memory-source-migration.md",
+    "sha256": "ba83a7718a626b2f9e7c07b937627e62cac3537fa8126a40813991cd6a9e341d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-04 15:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/unblock-filio-memory-source-migration/reviews/round-01.md",
+        "hash": "298ae98115c7604a734de588aa1a99519f44e821857e09125969b0937153f107",
+        "snapshot": "artifacts/unblock-filio-memory-source-migration/evidence/46ad935426a623919f8dcd213b41c6119d164dfbd0489827fe68b94518c735a3.json",
+        "digest": "46ad935426a623919f8dcd213b41c6119d164dfbd0489827fe68b94518c735a3",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unblock-filio-memory-source-migration/reviews/round-02.md",
+        "hash": "6e878f59b1d18f24ceb0401d954d9c86c4573fd13c93fb32398aa5aff505e792",
+        "snapshot": "artifacts/unblock-filio-memory-source-migration/evidence/6ba5e14fa21c442db59f608c24b7046b3b41c27e55e634583eaef8ff266fda7c.json",
+        "digest": "6ba5e14fa21c442db59f608c24b7046b3b41c27e55e634583eaef8ff266fda7c",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/unblock-filio-memory-source-migration/reviews/round-03.md",
+        "hash": "ab3070fc510e6f5d5756b36d2e26119d6aea11dd0a056f0f9bcad04c2d5e524f",
+        "snapshot": "artifacts/unblock-filio-memory-source-migration/evidence/a9c2a6b4e4adcc14fed9e549df58a9aa7ec50b3e207ab3c7880c4bd44d92a852.json",
+        "digest": "a9c2a6b4e4adcc14fed9e549df58a9aa7ec50b3e207ab3c7880c4bd44d92a852",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 共享Memory迁移读方复用Task清单定位，保留逻辑来源身份；提供只读legacy-sources核验入口，不新增双写或搬迁引擎。\n2. Filio已实际切换；保留原树、独立备份及Memory基线，不重复迁移。\n3. 用户已确认重启后恢复；完成代码与实际切换结果的R2独立复审和最终验证，不冒充Agent执行GUI检查。",
+    "result": "- T1: Memory inventory保持原逻辑来源身份；legacy-sources在旧Filio和已迁skills/Filio实际只读定位成功；清单摘要验证，原审计不改写。语法质量门无失败，新用例未运行。\n- T2: Filio迁移293文件89目录，三树完整核对通过；Memory155原文件不变，来源/Task/Topic正常；用户确认重启后任务面板链接及Memory恢复。TR-1链接恢复原beforeHash，终态前仍复核。\n- Review gate: Passed — fresh只读round-03无finding/阻断风险，TR-1/2/3均resolved；报告已登记，当前快照及3报告check-evidence通过，最终三树293文件89目录与Memory155原文件再次完整核验通过。",
+    "verification": "- Passed: 当前快照/3报告机械检查通过；终态前再次全量核对双原树及新根293文件89目录、Memory恰155原文件hash/大小/权限，只有记录的生命周期差异及精确beforeHash恢复；旧根不存在，来源逻辑path/hash不变，用户确认重启后Task/Memory正常。自评限制不变：未运行测试，agent-memory预算warning接受，跨仓focus不可用已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

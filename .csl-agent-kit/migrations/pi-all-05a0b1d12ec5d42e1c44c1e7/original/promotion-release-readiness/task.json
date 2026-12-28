@@ -1,0 +1,317 @@
+{
+  "schema": "task/v2",
+  "id": "promotion-release-readiness",
+  "title": "P8 首批优化：发行候选核验与十语安装说明",
+  "version": 14,
+  "updatedAt": "2026-12-27T10:01:16.781Z",
+  "status": "completed",
+  "proposalId": "public-promotion",
+  "createdAt": "2026-12-27T09:42:21.698Z",
+  "scope": "本地打包核验、数据风险初筛、首屏及安装与发行说明，不发布",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核查候选包及公开差异，十语说明一致并提供首用与发行资料"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "audit",
+      "description": "核对发行和候选包"
+    },
+    {
+      "id": "docs",
+      "description": "同步十语及发行资料并验证"
+    }
+  ],
+  "startedAt": "2026-12-27T09:42:40.236Z",
+  "states": {
+    "audit": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:42:51.031Z",
+      "result": "npm 5.0.0 五个入口，候选 5.2.0 十六个。隔离安装并跨进程读回 csv-export。",
+      "finishedAt": "2026-12-27T09:43:47.368Z"
+    },
+    "docs": {
+      "status": "completed",
+      "startedAt": "2026-12-27T09:43:47.492Z",
+      "result": "十语安装与首用说明及候选说明，链接检查通过",
+      "finishedAt": "2026-12-27T09:45:59.715Z"
+    }
+  },
+  "results": {
+    "t1": "f1013134 npm pack 与 registry 5.0.0 核对，16/5 入口。Node 22.22.3 禁脚本无可选依赖安装，dry-run 成功，禁用 Memory，两个 CLI 进程读回 csv-export。未运行 Pi 交互。十语说明与相对文件链接检查通过。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "doc0",
+      "kind": "file",
+      "path": "README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc1",
+      "kind": "file",
+      "path": "docs/i18n/ja/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc2",
+      "kind": "file",
+      "path": "docs/i18n/ru/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc3",
+      "kind": "file",
+      "path": "docs/i18n/zh-CN/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc4",
+      "kind": "file",
+      "path": "docs/i18n/zh-TW/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc5",
+      "kind": "file",
+      "path": "docs/i18n/pt-BR/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc6",
+      "kind": "file",
+      "path": "docs/i18n/de/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc7",
+      "kind": "file",
+      "path": "docs/i18n/ko/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc8",
+      "kind": "file",
+      "path": "docs/i18n/fr/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc9",
+      "kind": "file",
+      "path": "docs/i18n/es/README.md",
+      "change": "modified",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "id": "doc10",
+      "kind": "file",
+      "path": "docs/release-candidate.md",
+      "change": "created",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "首批发行说明与十语版本提示，未发布。origin/main 有 1558 个项目数据文件匹配 /Users/ 字符串，需独立脱敏检查。",
+  "review": {
+    "reason": "核验安装与数据处理说明，版本及首用路径",
+    "status": "passed",
+    "files": [
+      {
+        "file": "README.md",
+        "sha256": "b2063df945a41fc2397675ea7a55a86789c3828b80ebaa71344a9b3770ef1470",
+        "git": "24af5acdc57faca6f82b933f5bad82a222b5a16f5395057d98f227db6f02617e"
+      },
+      {
+        "file": "docs/i18n/de/README.md",
+        "sha256": "ad5ca72a55fa17f139924f9bc9be662ccb3e51b590a1c315dea1ccc35b8fb5c8",
+        "git": "ed36e2f7f72ce0aab56b3b95113ea3e152bfb6c724cc37d2e47f06f21dfdc1d8"
+      },
+      {
+        "file": "docs/i18n/es/README.md",
+        "sha256": "6e87e4587a233db25c34c73ba53eb5fe063b0401edc01215481ab235528a128d",
+        "git": "c88f0ddbb7a94acfdcc13d449c44b019190d5cb1c5f269bd8d0766f261adfcf5"
+      },
+      {
+        "file": "docs/i18n/fr/README.md",
+        "sha256": "e1104b53cf18f0a1fb2630bf80167f19f0369a10a2c1bd7a6a2739f266043041",
+        "git": "a4968735def1ca8e5c1135e9488c4852ee907acde2eefa87394970a20d50d08e"
+      },
+      {
+        "file": "docs/i18n/ja/README.md",
+        "sha256": "2f26192978dff21ff6e5e33bfef891f05f87dba6374f836f6b9e210ad33932d9",
+        "git": "57311ec263b827aeb4c7c122adb1d8f8c9ccf28ebc708730d45fb6334fd608f8"
+      },
+      {
+        "file": "docs/i18n/ko/README.md",
+        "sha256": "2d3ecbf72a6387a7ce5e40b0e74aadfab7f34684be121012da933148d305bdf9",
+        "git": "bc5d423d720a48ef0149997807e34ae773e7ac31a9460ec9d4d2078baf2eeb90"
+      },
+      {
+        "file": "docs/i18n/pt-BR/README.md",
+        "sha256": "bbaa7edd982a7971f9d95adddf9fa85937e770c0681993e602cbd93ce5b116f5",
+        "git": "bc6461a1733760297e525a03c1d9f34ead66dc4711407a56aa9b420f26b1c214"
+      },
+      {
+        "file": "docs/i18n/ru/README.md",
+        "sha256": "d60dbccb2968747fec4ba9249024a981948cd67bb914ee19d0fb70821df789f1",
+        "git": "d840ff361bcea481eb82fbc1964f05da531f1164cd74ffe5fddf923cd46eebf5"
+      },
+      {
+        "file": "docs/i18n/zh-CN/README.md",
+        "sha256": "e3186b1a44df9a69811496f402b203c6e75af8695bfe5128bb49ad8eaeb135a4",
+        "git": "ce92a32350edfde6f7b280b6966d5c2dfae04c3c5139ec069e9006ad939d5829"
+      },
+      {
+        "file": "docs/i18n/zh-TW/README.md",
+        "sha256": "dcb7008ca4e3af6011f76557356d035e50dcef57daa070150525f483e9694a32",
+        "git": "c371914a6ab1eb92d0399db209f539f97f3f2834346e3fc405daf8dcd0a26de9"
+      },
+      {
+        "file": "docs/release-candidate.md",
+        "sha256": "b8218c98a7653a9e6c02a8e46f9dc4b0e92d01a8b7682fb8c055f9458dc04c4f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "74a5573caa80aea31d3a9c44aaa00c2628c2e69690280964abe773a799c88b70",
+    "snapshot": "snapshot:promotion-release-readiness:74a5573caa80aea31d3a9c44aaa00c2628c2e69690280964abe773a799c88b70",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/promotion-release-readiness/evidence/packages.json",
+        "sha256": "0d4caa9572f67840fe0265b813a120e3f6a78f5a1d5577d6823c42a049c575de"
+      },
+      {
+        "file": "package.json",
+        "sha256": "c0525e91fbc00638503f1382cac2b94c168b440f03168ed1bcc6d31f2570c237"
+      },
+      {
+        "file": "bin/memory/providers/llama-install.js",
+        "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "5a2aae1b1aedec98132bd7f88b920e7b7965a9790b77c4f69596ff11d4712625"
+      },
+      {
+        "file": "skills/meta/task/evals/semantic_config.json",
+        "sha256": "bf61a2d9c4081dc93f68828c1945e50bf10a8e75cdd4ad3c515747dd9d9e8457"
+      },
+      {
+        "file": "skills/meta/task/evals/trigger_cases.json",
+        "sha256": "d4b4c2a0f9bfe4922943d1292c8f9956c1bc538bd6a9d7d5928760dc5389c955"
+      },
+      {
+        "file": "skills/meta/task/references/checkpoints.md",
+        "sha256": "86a70085243015d29ab1663cf0aad3757c2fe1b01bb0fc75c7b21e16d3232a4d"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "656c78071828bf86c482236fa4dc5084e6c2d61becd9bd31a1f9b2764776a4b6"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts",
+        "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05"
+      },
+      {
+        "file": "skills/meta/task-review/SKILL.md",
+        "sha256": "7bbe2006513d0e989f0ef174ac629aa03d60ffe7610aac0c802f762f83b5a8ec"
+      },
+      {
+        "file": "pi/lib/task-interaction.ts",
+        "sha256": "24db92c28f798bccd6682444183178f68b7d34bb86d90b52c28c2f4993b40493"
+      },
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6"
+      },
+      {
+        "file": "skills/meta/task-execute/references/review-loop.md",
+        "sha256": "1062c6d02f1b87c8a041da73ac0d8925deadbb1e762aee5325fecacd541a2f7e"
+      },
+      {
+        "file": "bin/memory/formation/defaults.js",
+        "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "23ad9c7eb7891a30294bd212e6e78fb11c358c13b096fe78a157f89126637638"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "b21fdd50bd6b00e3835ba6d32342ecbdd1478f8774a56de52aa786c2f055ed48"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T10:01:15.596Z",
+      "kind": "review",
+      "text": "核对11项摘要及两包清单，文档审查无阻塞发现，未证明宿主运行就绪。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "de16ad84-fa43-4c83-8629-e0cf746d6e29",
+      "snapshot": "snapshot:promotion-release-readiness:74a5573caa80aea31d3a9c44aaa00c2628c2e69690280964abe773a799c88b70",
+      "outcome": "no blocking findings",
+      "archiveHash": "dc773ef72a5d802ee96c7bf4574d21ac79a375b601d05f4fe597f196e0724c8e"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "11 份文件摘要一致，重打包仅 README 差异，15 个 Skill 均存在，无项目任务数据。",
+    "at": "2026-12-27T10:01:16.228Z"
+  },
+  "completedAt": "2026-12-27T10:01:16.781Z"
+}

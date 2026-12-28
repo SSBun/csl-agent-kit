@@ -1,0 +1,80 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "compact-task-status",
+  "files": [
+    {
+      "path": "pi/extensions/csl-panel.ts",
+      "sha256": "44ea4f1e17f3416556bba2b8e82ff5d032b7c89f205619afa7a2d0988267cc6e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "14c633cd949ca5fd26abde74de919edcb248cd19"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "14c633cd949ca5fd26abde74de919edcb248cd19",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "2b140f0b357f9f6e23070eaecd4147ead7dff1cd899a9df2072865b532883af2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "825a174d16dc1cd101d4f4136518a5631473a9b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "825a174d16dc1cd101d4f4136518a5631473a9b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-workspace-preview.ts",
+      "sha256": "0e18e2c8f11a4a18145d2534ebc667542aec9478fdbe5afd2d73d4acd84f11a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/agent-activity.ts",
+      "sha256": "caad745a78f48ee0d3d97e09886de2a7143227f7162d931c196904be05615d13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/task-browser.ts",
+      "sha256": "250978dc9bf97ef8594aa0e2cace6e31c30098d1a8c75839825fc9b8d781c6b2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/task-status.ts",
+      "sha256": "749b59cd42ef08a2ab3f337d71f25f4bc51c88a207133e7701c07b006f532a80",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/workspace-preview.ts",
+      "sha256": "40154cdb13c22d525ed67704296527e223b12c9ec323f8482cc377b3a13023aa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

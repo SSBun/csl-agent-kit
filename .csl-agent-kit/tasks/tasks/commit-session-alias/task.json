@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-session-alias",
   "title": "优化项目和会话提交命令",
   "version": 10,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "aliases",
-      "description": "定位并优化两个命令"
+      "description": "定位并优化两个命令",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对加载和提交范围"
+      "description": "核对加载和提交范围",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T11:25:01.742Z",

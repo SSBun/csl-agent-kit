@@ -1,0 +1,71 @@
+{
+  "schema": "task/v2",
+  "id": "panel-agent-column",
+  "title": "任务右侧显示子代理详情与分区留白",
+  "version": 11,
+  "updatedAt": "2026-12-17T03:50:00.852Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T03:48:36.409Z",
+  "scope": "Pi 会话面板",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "任务与提案间留白，子代理详情宽屏右列窄屏堆叠，完整显示且保留导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "调整布局与点击区域"
+    },
+    {
+      "id": "check",
+      "description": "检查不同宽度和状态"
+    }
+  ],
+  "startedAt": "2026-12-17T03:48:36.455Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:48:36.536Z",
+      "result": "任务与提案留白，活跃代理宽屏右列，双行详情和计时。",
+      "finishedAt": "2026-12-17T03:49:29.221Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T03:49:29.305Z",
+      "result": "32/95/96/160 列，12 个活跃代理，跨栏点击与计时、关闭。",
+      "finishedAt": "2026-12-17T03:50:00.410Z"
+    }
+  },
+  "results": {
+    "t1": "模拟正式组件：左栏任务和提案间一空行，96 列起右侧 12 个代理共 25 行，窄屏堆叠，左侧任务、提案和右侧双行点击均对应，计时从 0:00 到 0:01，结束恢复。TS 5.9.3 通过。"
+  },
+  "childVersions": {},
+  "summary": "任务提案留白，代理宽屏右列。未跑单元测试或真实客户端。",
+  "review": {
+    "grade": "R1",
+    "reason": "单组件布局和重绘，复用现有事件，仅读取状态，没有存储和调度影响，可单独撤回。模拟验证宽度分界、点击区域、状态切换、时间更新和关闭，类型通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "e02226fa9a0d9106a1e47da16f5f5ee1146d8c2ab9770d2cf7986e0332fd8e0b",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c7a3a5388de9b6a0fe43cbc66ce055f24c907febd8ea5992cfe22a9c131a399d",
+    "snapshot": "snapshot:panel-agent-column:c7a3a5388de9b6a0fe43cbc66ce055f24c907febd8ea5992cfe22a9c131a399d"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对宽窄屏输出，修正模拟订阅返回函数后确认组件关闭正常。",
+    "at": "2026-12-17T03:50:00.749Z"
+  },
+  "completedAt": "2026-12-17T03:50:00.852Z"
+}

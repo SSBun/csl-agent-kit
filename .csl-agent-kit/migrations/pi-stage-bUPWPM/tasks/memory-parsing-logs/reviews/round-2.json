@@ -1,0 +1,69 @@
+{
+  "taskId": "memory-parsing-logs",
+  "snapshot": "snapshot:memory-parsing-logs:976f7e811e22f2bfcc37661cd73f4d6a4c1f0d1d7004ccb83c32df07ae20d6ef",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "976f7e811e22f2bfcc37661cd73f4d6a4c1f0d1d7004ccb83c32df07ae20d6ef",
+  "files": [
+    "bin/memory/formation/agent.js",
+    "bin/memory/formation/control.js",
+    "bin/memory/formation/decisions.js",
+    "bin/memory/formation/diagnostics.js",
+    "bin/memory/formation/worker.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1: Preserve available phase metadata after disabling during extraction without resuming jobs.",
+        "location": "bin/memory/formation/worker.js:39; bin/memory/formation/queue.js:59",
+        "observed": "Disable changes the epoch, clears ownership and pauses active jobs with STOPPED. The heartbeat aborts extraction; the interruption handler now saves diagnostics independently of the revoked lease. Its fallback requires the same job, paused state, STOPPED error and matching attempt count, clears candidate context and appends only interrupted-attempt diagnostics. It does not mutate job or service state. A subsequent retry changes state or attempt count and blocks this fallback."
+      },
+      {
+        "requirement": "Provide local, bounded, best-effort automatic parsing diagnostics and failure context.",
+        "location": "bin/memory/formation/agent.js:73; bin/memory/formation/decisions.js:13; bin/memory/formation/diagnostics.js:6; bin/memory/formation/worker.js:54",
+        "observed": "Traced setup, prompt, response, JSON parsing, normalization, candidate validation, staging, application and indexing markers through success and failure persistence. Candidate failures retain the validation rule and bounded excerpts with credential screening; exception messages use an allowlist. The local queue retains at most 200 diagnostic records. Persistence exceptions are swallowed without changing job disposition. Setup failures retain the preceding workspace/model phase; raw responses and arbitrary exception messages are not stored."
+      },
+      {
+        "requirement": "Keep old jobs readable and distinguish retries and recovery.",
+        "location": "bin/memory/formation/control.js:40; bin/memory/formation/diagnostics.js:48; bin/memory/formation/worker.js:10",
+        "observed": "Show returns an empty logs array when the diagnostics table is absent, so existing queue databases require no diagnostics migration. Malformed diagnostic JSON produces INVALID_LOG rather than failing the entire read. Attempt records include attempt number and model. Stale-worker recovery records an interruption with an explicitly unknown last phase before resetting running jobs; retry handling preserves prior records."
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1 resolved by static inspection: worker.js:39-52 adds a guarded append after epoch revocation, preserving phase metadata for the paused attempt without restoring ownership or resuming work."
+    ],
+    "authorEvidence": "None supplied beyond the host's snapshot-validation assertion. No author test results were examined.",
+    "limits": "Read-only static review of the supplied snapshot and relevant formation callers. Read every supplied file completely, including continuations. Git reported worker.js as untracked, so current file contents were reviewed directly rather than relying on a tracked diff. Snapshot identity was validated by the host; no independent fingerprint calculation was available. No tests were run, as instructed."
+  },
+  "runId": "e1d179c4-763f-483b-a2d8-b1ca9a0ecd84",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/knowledge.js",
+      "sha256": "b1450e6a8ad9689ab578e36522ceddaf46bf3fb4015b95864540e3e6b4adc544"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "388f793bd0cab3296df8bec8f6c49ce7b7541a7daab9d718126cdb0dc0d45fee"
+    },
+    {
+      "file": "bin/memory/formation/graph-contract.js",
+      "sha256": "c875032fed532b16e572a919a557a86cde599c82069d2252d6f5aa721bb08b52"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1 resolved by static inspection: worker.js:39-52 adds a guarded append after epoch revocation, preserving phase metadata for the paused attempt without restoring ownership or resuming work."
+  ],
+  "checks": "TR-1: Preserve available phase metadata after disabling during extraction without resuming jobs. (bin/memory/formation/worker.js:39; bin/memory/formation/queue.js:59): Disable changes the epoch, clears ownership and pauses active jobs with STOPPED. The heartbeat aborts extraction; the interruption handler now saves diagnostics independently of the revoked lease. Its fallback requires the same job, paused state, STOPPED error and matching attempt count, clears candidate context and appends only interrupted-attempt diagnostics. It does not mutate job or service state. A subsequent retry changes state or attempt count and blocks this fallback.\nProvide local, bounded, best-effort automatic parsing diagnostics and failure context. (bin/memory/formation/agent.js:73; bin/memory/formation/decisions.js:13; bin/memory/formation/diagnostics.js:6; bin/memory/formation/worker.js:54): Traced setup, prompt, response, JSON parsing, normalization, candidate validation, staging, application and indexing markers through success and failure persistence. Candidate failures retain the validation rule and bounded excerpts with credential screening; exception messages use an allowlist. The local queue retains at most 200 diagnostic records. Persistence exceptions are swallowed without changing job disposition. Setup failures retain the preceding workspace/model phase; raw responses and arbitrary exception messages are not stored.\nKeep old jobs readable and distinguish retries and recovery. (bin/memory/formation/control.js:40; bin/memory/formation/diagnostics.js:48; bin/memory/formation/worker.js:10): Show returns an empty logs array when the diagnostics table is absent, so existing queue databases require no diagnostics migration. Malformed diagnostic JSON produces INVALID_LOG rather than failing the entire read. Attempt records include attempt number and model. Stale-worker recovery records an interruption with an explicitly unknown last phase before resetting running jobs; retry handling preserves prior records.",
+  "authorEvidence": "None supplied beyond the host's snapshot-validation assertion. No author test results were examined.",
+  "limits": "Read-only static review of the supplied snapshot and relevant formation callers. Read every supplied file completely, including continuations. Git reported worker.js as untracked, so current file contents were reviewed directly rather than relying on a tracked diff. Snapshot identity was validated by the host; no independent fingerprint calculation was available. No tests were run, as instructed."
+}

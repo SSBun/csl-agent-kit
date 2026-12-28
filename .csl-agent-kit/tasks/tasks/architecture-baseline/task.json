@@ -1,0 +1,56 @@
+{
+  "schema": "task/v3",
+  "id": "architecture-baseline",
+  "title": "固化五项架构原则并合并本地工作区变更",
+  "version": 7,
+  "updatedAt": "2026-12-28T09:27:00.585Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T09:25:42.801Z",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "baseline",
+      "description": "规则加载及全部变更的本地 Git 基线"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "项目规则随当前工作区共同提交为单一基线",
+  "steps": [],
+  "startedAt": "2026-12-28T09:25:51.966Z",
+  "results": {
+    "baseline": "项目规则保留前三项，新增五条强制架构约束。加载钩子 active，内置、用户、项目四种组合逐字匹配；规则 diff 检查通过。全部工作区变更已暂存，无冲突条目。基线仅归集工作区，未验收各既有功能。"
+  },
+  "deliverables": [
+    {
+      "id": "rules",
+      "targetIds": [
+        "baseline"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/agent-rules.md",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "项目架构规则和全部工作区变更归集为 main 本地提交，提交后核对树与状态。",
+  "required": false,
+  "review": {
+    "reason": "仅新增项目规则与归集既有变更，按项目规则以结构与实际加载输出核验，不修改既有功能。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/agent-rules.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b5fc081d5290790ee4e236e4ab22e49f530543943b49d2362a17ef7c65d981d3",
+    "snapshot": "snapshot:architecture-baseline:b5fc081d5290790ee4e236e4ab22e49f530543943b49d2362a17ef7c65d981d3"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T09:27:00.585Z",
+    "evidence": "Completion checks passed for snapshot:architecture-baseline:b5fc081d5290790ee4e236e4ab22e49f530543943b49d2362a17ef7c65d981d3 (not_required)."
+  },
+  "completedAt": "2026-12-28T09:27:00.585Z"
+}

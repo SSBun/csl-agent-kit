@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-cutover",
   "title": "Guard 最终替换与恢复验收",
   "version": 57,
@@ -25,15 +25,24 @@
   "steps": [
     {
       "id": "verify",
-      "description": "隔离验证并修复异常"
+      "description": "隔离验证并修复异常",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "replace",
-      "description": "移除旧入口并同步文档与检查"
+      "description": "移除旧入口并同步文档与检查",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "audit",
-      "description": "验证安装和回滚"
+      "description": "验证安装和回滚",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-24T09:10:50.679Z",
@@ -85,6 +94,12 @@
       "kind": "review",
       "text": "核对 TR-1 失败写入立即中止、一次写入无再次推理。复核外部任务变更、锁恢复及旧版兼容证据。审查通过，宿主仅实测 Pi 1.10。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-24T10:07:36.827Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v56: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reviewLedger": {
@@ -424,7 +439,7 @@
   "summary": "Guard 已切换到进程内。最终复验覆盖同轮未知写入、任务变动和回收锁崩溃，旧配置保留。未发布或切换当前会话。",
   "review": {
     "reason": "复核 TR-1 以及正式入口替换与兼容性",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/guard-cutover/evidence/checksums.txt",

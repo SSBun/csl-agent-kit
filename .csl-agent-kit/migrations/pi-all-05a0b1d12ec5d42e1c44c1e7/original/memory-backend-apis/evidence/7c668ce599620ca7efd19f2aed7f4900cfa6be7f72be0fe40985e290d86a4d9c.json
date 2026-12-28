@@ -1,0 +1,46 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "memory-backend-apis",
+  "files": [
+    {
+      "path": "bin/memory/providers/README.md",
+      "sha256": "2103d3c6bc0dfd1ed3c80536d11e6d2b4ef048040297334c1208a7138ff30289",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/example.ts",
+      "sha256": "fbb1c85b324c2a55d4dfe678077b5285dfde8ddcc1656c2b9faa8356dc10f2f2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/index.d.ts",
+      "sha256": "9750e7003647a16f2dda3ffb23afdb2cd800d22ad5d54fd80f4fbb6932c52d2c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "bin/memory/providers/index.js",
+      "sha256": "c75c368742c69e389db6d68d336df6b42eb9ee3854935028bca5b85b9b575939",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "evals/memory/providers.js",
+      "sha256": "66eeab95f93c45e85817f6ee8860ed48f44e74f3935714e8ed1938244bc9a2cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

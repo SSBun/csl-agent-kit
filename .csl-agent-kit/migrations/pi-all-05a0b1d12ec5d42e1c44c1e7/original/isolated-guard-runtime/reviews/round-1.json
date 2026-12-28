@@ -1,0 +1,73 @@
+{
+  "taskId": "isolated-guard-runtime",
+  "snapshot": "snapshot:isolated-guard-runtime:7dfeee6e3ed91addc90b034845cc30b5c477ecebe00d3cffb379e1936dc0ee02",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "7dfeee6e3ed91addc90b034845cc30b5c477ecebe00d3cffb379e1936dc0ee02",
+  "files": [
+    ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md",
+    "experiments/guard-runtime/README.md",
+    "experiments/guard-runtime/demo.mjs",
+    "experiments/guard-runtime/runtime.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "串行调度，投递前持久化操作身份",
+        "location": "experiments/guard-runtime/runtime.mjs:11-21,45-51",
+        "observed": "claim 在 BEGIN IMMEDIATE 事务内检查 waiting、pending 和到期时间，再写入 running 及操作／尝试身份，提交后才返回工具任务。重复或并发 claim 在已有 pending 时返回 null，无法再次领取同一在途操作。"
+      },
+      {
+        "requirement": "断点恢复保留已完成进度，明确未执行的错误有界退避",
+        "location": "experiments/guard-runtime/runtime.mjs:55-80；experiments/guard-runtime/demo.mjs:28-51",
+        "observed": "回执历史与状态在同一事务提交；重开数据库后，演示先处理 pending 回执再领取下一轮。not_started 不增加完成数，按一、二、四秒退避，第四次仍未启动则进入 exhausted；事务异常回滚，已有进度不被清空。"
+      },
+      {
+        "requirement": "按模拟工具回执验收，区分成功、失败及轮数上限",
+        "location": "experiments/guard-runtime/demo.mjs:6-10,31-34,45-53；experiments/guard-runtime/runtime.mjs:57-80",
+        "observed": "模拟工具单独保存绑定 operation 和 attempt 的回执；observe 拒绝身份不匹配的结果，只有 verified 增加成功数。已消费回执因 pending 清除而不能重复计数；达到成功目标进入 completed，仅达到轮数上限进入 limit_reached。可信适配器边界在 README 中明确声明。"
+      },
+      {
+        "requirement": "未知结果不重放，允许迟到回执恢复",
+        "location": "experiments/guard-runtime/runtime.mjs:47,54-66；experiments/guard-runtime/demo.mjs:31-37",
+        "observed": "unknown 将状态设为 blocked 并保留 pending；claim 同时受状态和 pending 阻止。observe 未限定只能在 running 接收回执，因此同一身份的迟到确定回执可解除阻塞。缺少本地回执时，演示提交 unknown 后停止，不重新执行工具。"
+      },
+      {
+        "requirement": "目标达到后停止投递",
+        "location": "experiments/guard-runtime/runtime.mjs:47,74-80；experiments/guard-runtime/demo.mjs:39-41",
+        "observed": "成功或轮数上限触发终态后，claim 返回 null，演示退出循环；不存在终态后继续投递的入口。early 场景将成功门槛设为三次，直接覆盖提前结束路径。"
+      },
+      {
+        "requirement": "第一阶段保持独立，旧 Guard 不切换",
+        "location": ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md:9-12；experiments/guard-runtime/README.md:20-24；experiments/guard-runtime/demo.mjs:1-4,18-25",
+        "observed": "提案将真实 Pi、取消控制及切换列入后续阶段。所审演示只依赖本地 runtime 和 Node 内置模块，新建临时沙盒或恢复指定沙盒，没有调用旧 Guard、修改其配置或执行切换的路径。"
+      }
+    ],
+    "risks": [
+      "仓库级文本搜索工具返回作用域错误，因此未独立完成全仓调用点搜索；隔离结论限于提供的完整四文件快照及其实际入口。未发现该入口连接旧 Guard 的路径。",
+      "作者日志在 interrupt 场景处截断，未展示完整的跨进程 interrupt/resume 记录；该恢复路径本轮由静态代码核对，未独立动态验证。"
+    ],
+    "previous": [],
+    "authorEvidence": "已在完成代码路径检查后比对用户提供的 demo.log 摘录。recover、unknown、early、limit、exhaust 的输出与静态状态转换一致；日志附有 Node 版本和四文件哈希，但 interrupt 后续记录缺失。日志属于作者证据，本轮未运行演示，也未独立计算哈希；snapshot 身份按委托由宿主核对。",
+    "limits": "本轮为只读静态审查，已从头完整读取 review.files 的四个文件，检查事务、重复请求、失败回滚、恢复及终态路径。四文件均显示为未跟踪文件，Git 无可用基线差异，因此按完整交付内容审查。未运行测试，未审查后续真实 Pi、用户取消、跨进程故障注入或旧 Guard 切换；这些不属于本阶段承诺。"
+  },
+  "runId": "7868ee6e-f159-4f4c-86fd-a8b062658653",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/isolated-guard-runtime/evidence/demo.log",
+      "sha256": "9f184fca7148ee1d7ddaa5b2c2ff44400028fac98438f43f2ef3c3d2b7df3f24"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "仓库级文本搜索工具返回作用域错误，因此未独立完成全仓调用点搜索；隔离结论限于提供的完整四文件快照及其实际入口。未发现该入口连接旧 Guard 的路径。",
+    "作者日志在 interrupt 场景处截断，未展示完整的跨进程 interrupt/resume 记录；该恢复路径本轮由静态代码核对，未独立动态验证。"
+  ],
+  "previous": [],
+  "checks": "串行调度，投递前持久化操作身份 (experiments/guard-runtime/runtime.mjs:11-21,45-51): claim 在 BEGIN IMMEDIATE 事务内检查 waiting、pending 和到期时间，再写入 running 及操作／尝试身份，提交后才返回工具任务。重复或并发 claim 在已有 pending 时返回 null，无法再次领取同一在途操作。\n断点恢复保留已完成进度，明确未执行的错误有界退避 (experiments/guard-runtime/runtime.mjs:55-80；experiments/guard-runtime/demo.mjs:28-51): 回执历史与状态在同一事务提交；重开数据库后，演示先处理 pending 回执再领取下一轮。not_started 不增加完成数，按一、二、四秒退避，第四次仍未启动则进入 exhausted；事务异常回滚，已有进度不被清空。\n按模拟工具回执验收，区分成功、失败及轮数上限 (experiments/guard-runtime/demo.mjs:6-10,31-34,45-53；experiments/guard-runtime/runtime.mjs:57-80): 模拟工具单独保存绑定 operation 和 attempt 的回执；observe 拒绝身份不匹配的结果，只有 verified 增加成功数。已消费回执因 pending 清除而不能重复计数；达到成功目标进入 completed，仅达到轮数上限进入 limit_reached。可信适配器边界在 README 中明确声明。\n未知结果不重放，允许迟到回执恢复 (experiments/guard-runtime/runtime.mjs:47,54-66；experiments/guard-runtime/demo.mjs:31-37): unknown 将状态设为 blocked 并保留 pending；claim 同时受状态和 pending 阻止。observe 未限定只能在 running 接收回执，因此同一身份的迟到确定回执可解除阻塞。缺少本地回执时，演示提交 unknown 后停止，不重新执行工具。\n目标达到后停止投递 (experiments/guard-runtime/runtime.mjs:47,74-80；experiments/guard-runtime/demo.mjs:39-41): 成功或轮数上限触发终态后，claim 返回 null，演示退出循环；不存在终态后继续投递的入口。early 场景将成功门槛设为三次，直接覆盖提前结束路径。\n第一阶段保持独立，旧 Guard 不切换 (.csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md:9-12；experiments/guard-runtime/README.md:20-24；experiments/guard-runtime/demo.mjs:1-4,18-25): 提案将真实 Pi、取消控制及切换列入后续阶段。所审演示只依赖本地 runtime 和 Node 内置模块，新建临时沙盒或恢复指定沙盒，没有调用旧 Guard、修改其配置或执行切换的路径。",
+  "authorEvidence": "已在完成代码路径检查后比对用户提供的 demo.log 摘录。recover、unknown、early、limit、exhaust 的输出与静态状态转换一致；日志附有 Node 版本和四文件哈希，但 interrupt 后续记录缺失。日志属于作者证据，本轮未运行演示，也未独立计算哈希；snapshot 身份按委托由宿主核对。",
+  "limits": "本轮为只读静态审查，已从头完整读取 review.files 的四个文件，检查事务、重复请求、失败回滚、恢复及终态路径。四文件均显示为未跟踪文件，Git 无可用基线差异，因此按完整交付内容审查。未运行测试，未审查后续真实 Pi、用户取消、跨进程故障注入或旧 Guard 切换；这些不属于本阶段承诺。"
+}

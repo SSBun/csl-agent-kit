@@ -1,0 +1,173 @@
+{
+  "patterns": {
+    "home": "/Users/|/home/|[A-Za-z]:\\\\+Users\\\\+",
+    "mac": "/Users/",
+    "email": "\\b[\\w.+-]{1,64}@[\\w.-]{1,100}\\.[a-zA-Z]{2,20}\\b",
+    "key": "-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----",
+    "token": "\\b(?:gh[pousr]_[a-zA-Z0-9]{36,}|github_pat_[a-zA-Z0-9_]{50,}|npm_[a-zA-Z0-9]{36,}|sk-(?:proj-)?[a-zA-Z0-9_-]{32,}|AKIA[A-Z0-9]{16})\\b",
+    "urlAuth": "https?://[^\\s/@:]{1,80}:[^\\s/@]{6,150}@"
+  },
+  "remote": {
+    "all": {
+      "count": 25326,
+      "home": 1595,
+      "mac": 1587,
+      "binary": 135,
+      "email": 17,
+      "urlAuth": 13
+    },
+    "other": {
+      "count": 863,
+      "home": 29,
+      "mac": 29,
+      "binary": 29,
+      "email": 5,
+      "urlAuth": 1
+    },
+    "records": {
+      "count": 5506,
+      "home": 539,
+      "mac": 537,
+      "binary": 45,
+      "email": 2,
+      "urlAuth": 2
+    },
+    "migration": {
+      "count": 13282,
+      "home": 721,
+      "mac": 721,
+      "binary": 16,
+      "email": 8,
+      "urlAuth": 8
+    },
+    "artifacts": {
+      "count": 5672,
+      "home": 304,
+      "mac": 298,
+      "binary": 45,
+      "email": 2,
+      "urlAuth": 2
+    },
+    "conversations": {
+      "count": 3,
+      "home": 2,
+      "mac": 2
+    }
+  },
+  "head": {
+    "all": {
+      "count": 25434,
+      "home": 1603,
+      "mac": 1595,
+      "binary": 135,
+      "email": 17,
+      "urlAuth": 13
+    },
+    "other": {
+      "count": 856,
+      "home": 29,
+      "mac": 29,
+      "binary": 29,
+      "email": 5,
+      "urlAuth": 1
+    },
+    "records": {
+      "count": 5620,
+      "home": 547,
+      "mac": 545,
+      "binary": 45,
+      "email": 2,
+      "urlAuth": 2
+    },
+    "migration": {
+      "count": 13282,
+      "home": 721,
+      "mac": 721,
+      "binary": 16,
+      "email": 8,
+      "urlAuth": 8
+    },
+    "artifacts": {
+      "count": 5673,
+      "home": 304,
+      "mac": 298,
+      "binary": 45,
+      "email": 2,
+      "urlAuth": 2
+    },
+    "conversations": {
+      "count": 3,
+      "home": 2,
+      "mac": 2
+    }
+  },
+  "addedOrChanged": {
+    "all": {
+      "count": 179,
+      "home": 8,
+      "mac": 8
+    },
+    "records": {
+      "count": 115,
+      "home": 8,
+      "mac": 8
+    },
+    "artifacts": {
+      "count": 1
+    },
+    "other": {
+      "count": 63
+    }
+  },
+  "pastOnly": {
+    "count": 2953,
+    "home": 174,
+    "mac": 174,
+    "email": 11,
+    "binary": 3,
+    "urlAuth": 4
+  },
+  "worktreeDelta": {
+    "all": {
+      "count": 97,
+      "home": 2,
+      "mac": 2
+    },
+    "other": {
+      "count": 50
+    },
+    "records": {
+      "count": 47,
+      "home": 2,
+      "mac": 2
+    }
+  },
+  "5.0.0": {
+    "all": {
+      "count": 166,
+      "home": 1,
+      "mac": 1,
+      "email": 1,
+      "binary": 2
+    },
+    "other": {
+      "count": 166,
+      "home": 1,
+      "mac": 1,
+      "email": 1,
+      "binary": 2
+    },
+    "integrity": "sha512-Ok6yo9EmtRwbO1UcWjMsq09Ijg+nfFDsOASaemmlKvFLrTJ1YM88PfcaM5ipMl7XOg3e9T5PxPmWOapLap6I/Q=="
+  },
+  "5.2.0": {
+    "all": {
+      "count": 266,
+      "binary": 1
+    },
+    "other": {
+      "count": 266,
+      "binary": 1
+    },
+    "integrity": "sha512-Vk59cY++0vxEjPR6EL1VlShx9yHzXUpjRgcZ2GplMgq3FZQulCMvNs8OFgs2isTRHJjZ+Jbiax8o2c2FpVRH4g=="
+  }
+}

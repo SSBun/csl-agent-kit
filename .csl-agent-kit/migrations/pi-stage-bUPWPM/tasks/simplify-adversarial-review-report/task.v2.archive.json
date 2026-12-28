@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-adversarial-review-report",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "轻量化 adversarial review 最终报告",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/simplify-adversarial-review-report.md",
+    "sha256": "15282d1ab79f6c016e750ee90a58145adbbddb21ae4e7626c17ae4e19c74f295",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 精简默认 agent 模板中的任务与审查原则，并撤回项目规则中的任务级细节。\n2. 简化 adversarial-review 的记录生命周期、任务状态和最终报告契约。\n3. 更新相应 eval、经验和工作区约定，执行 skill 校验与独立复核。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

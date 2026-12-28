@@ -1,0 +1,262 @@
+{
+  "schema": "task/v3",
+  "id": "live-review-progress",
+  "title": "实时显示独立审查公开进展",
+  "version": 24,
+  "updatedAt": "2026-12-27T12:08:58.902Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T12:00:19.296Z",
+  "scope": "Reviewer 公开事件与任务行",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "单行显示公开进展、工具状态和耗时，隔离报告"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "stream",
+      "description": "接入公开进展事件",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "panel",
+      "description": "渲染并验证运行状态",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T12:00:19.384Z",
+  "states": {
+    "stream": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:05:40.876Z",
+      "result": "按 reviewer profile 初始化活动",
+      "finishedAt": "2026-12-27T12:05:51.686Z"
+    },
+    "panel": {
+      "status": "completed",
+      "startedAt": "2026-12-27T12:05:51.917Z",
+      "result": "内置和预设均显示摘要",
+      "finishedAt": "2026-12-27T12:06:12.630Z"
+    }
+  },
+  "results": {
+    "t1": "TR-1 改用 profile 与活动标识。TypeScript 通过，直接渲染内置和预设均显示进展和 2s，先前分片与计时预览正常，未在重载 Pi 实测。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T12:05:36.238Z",
+      "kind": "reset",
+      "text": "首轮未完成，修复 TR-1 自定义 reviewer 角色识别",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T12:08:46.410Z",
+      "kind": "review",
+      "text": "核对 profile 初始化、活动匹配、单行计时与报告解析路径，TR-1 已修复，复查无阻塞项。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T12:08:58.494Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/review-activity.ts",
+      "change": "created"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/workspace-preview.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    }
+  ],
+  "summary": "独立审查行展示可选公开进展、工具和计时。",
+  "review": {
+    "reason": "跨运行时事件及审查报告格式",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-subagent.ts",
+        "sha256": "88035b97d00eff5927738df3f69e147e25224cd0b9846f5210b204778958d41b",
+        "git": "8204a769f1ca9b1e4a91e7a10d26c5c12b007fb0313bfefe3aab8ad954c3c2db"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "8b21730c0c3fb15585729084746834990e8ecc1f3558f4df8b24f1d0dbb0c7cc",
+        "git": "149dcba848f483f0893b6bc9b89c18a3b47f4bb940fb647b111224660d0fe161"
+      },
+      {
+        "file": "pi/lib/review-activity.ts",
+        "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts",
+        "sha256": "8d864d58b411e2b0a6974982c6e8de6cf871facd3443b1ea3cdb50c93ab2fba8",
+        "git": "a8964b3a8fc890cd46643a1c003e3e269b3ec6d2d5884f8346f3600c8d5aafea"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts",
+        "sha256": "20fe1afeabffca173d61774ce55dab6a3167ed417b0aa1c8fe13fb9c8d642af8",
+        "git": "0291387fc38091f92644fa2228ce7d6b943c934b8718cf1b76cef3b419afb4a9"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "f3b2f9be266aaeb00afe300cd8d909870f5d0abd7818731836ac4d9527a0b7fd",
+        "git": "c2243fc1dc377128e31941e8bb160c6128a00484e13a3d60a51ca7235c57e768"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "dbed5a717490d72c43b2c0c7403ef6367861d240cbe9d119ec26175358499fe2",
+        "git": "397e86b01d1998ae6388da190b3ea814881b70f7ebed97c0515f6f1e9221a9ed"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f5ac7e893a4e4960717f876a62f0254f4543ac0c6685a87bb4051f4ebc40094e",
+    "snapshot": "snapshot:live-review-progress:f5ac7e893a4e4960717f876a62f0254f4543ac0c6685a87bb4051f4ebc40094e",
+    "extra": [
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts",
+        "sha256": "fd41128231cb94110cc95a50468aaebeb6b6c907a511a3a4e02bc08c30ad2078"
+      },
+      {
+        "file": "pi/lib/panel.ts",
+        "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+      },
+      {
+        "file": "pi/lib/task-renderer.ts",
+        "sha256": "d68d7c1f136b0b06f788492bdf765c1ab63247f462de4e5088d4c59617c2599b"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+      },
+      {
+        "file": "pi/lib/task-progress.ts",
+        "sha256": "870c1dd19bb1c920cc21d368be204b240865dbaff4c2896b88f7604d8c912959"
+      },
+      {
+        "file": "pi/lib/task-steps.ts",
+        "sha256": "d186ddeb7d263ac945c3e38d128f8fa1a08e9f866d8a036803b6ffd2a93a6792"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "a147c7f532b420e065a0e14f220be5c0ee10fba6ef68d192da17d05ae9dce8e7"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "610fd062723a29f51058800abfc5785b0bc0736969abd82b94c36e358a07310b"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts",
+        "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts",
+        "sha256": "c6e14cb9d295cc17364b191fa21446dec5338a69f826e0cc57bf91308fb2a437"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "b6c5cee7d285f9d8772535cef0fb2eed2daf6a8112d400d73953bdde83b774a7"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts",
+        "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "39e9de15-7927-468e-8b71-5ad87ba546f1",
+      "snapshot": "snapshot:live-review-progress:f5ac7e893a4e4960717f876a62f0254f4543ac0c6685a87bb4051f4ebc40094e",
+      "outcome": "no blocking findings",
+      "archiveHash": "503fd6bb9e6cc3714025327ca372042dfa9d42dbe6df7fa66df3b98569d4106b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复查后 TypeScript 与 git diff --check 通过，渲染预览符合目标，未运行测试或重载会话。",
+    "at": "2026-12-27T12:08:58.494Z"
+  },
+  "completedAt": "2026-12-27T12:08:58.902Z"
+}

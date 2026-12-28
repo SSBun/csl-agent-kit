@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "figma-describe-hook",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Figma Describe Hook",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add a Codex `SessionStart` lifecycle hook for CSL SOP routing."
+    },
+    {
+      "id": "s2",
+      "description": "Add a Codex `PostToolUse` lifecycle hook for Figma/MasterGo design-fetch MCP tools."
+    },
+    {
+      "id": "s3",
+      "description": "Document `hooks/` in the repository layout."
+    },
+    {
+      "id": "s4",
+      "description": "Verify hook JSON, matcher coverage, and workspace status."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/figma-describe-hook.md",
+    "sha256": "cb7ee96239763547932e42c0dae1d6ad76b1820adc3102b39cddc5405becd29e",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add a Codex `SessionStart` lifecycle hook for CSL SOP routing.\n- [x] Add a Codex `PostToolUse` lifecycle hook for Figma/MasterGo design-fetch MCP tools.\n- [x] Document `hooks/` in the repository layout.\n- [x] Verify hook JSON, matcher coverage, and workspace status.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

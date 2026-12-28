@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "inspect-memory-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "分析当前 agent-memory 架构与潜在问题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "说明当前架构，给出有依据的潜在问题和改进建议"
+    }
+  ],
+  "scope": "分析工作区源码与 Task 协议，不修改产品。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inspect-memory-design.md",
+    "sha256": "3d0a3dc40a69a6638b71e5fcba0b6da7a01a74eae4e5e813601a98f0bf903020",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-14 16:03)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "追踪 CLI、范围、存储和检索，使用隔离目录观察预算和中文查询，再按影响分级。",
+    "result": "- T1: fa0e15d 的 CLI 与 SQLite 源码核对完成，临时 CLI 观察到预算 2 返回 21818 字节及逆序零命中，锁竞争仅静态分析。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: git diff HEAD 确认 CLI 和存储源码未变化，已区分实测与推断",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

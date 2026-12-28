@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-local-artifacts",
   "title": "任务内按需存放可读文档与证据",
   "version": 24,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "change",
-      "description": "更新路径规则和文档入口"
+      "description": "更新路径规则和文档入口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对路径、读取和质量门禁"
+      "description": "核对路径、读取和质量门禁",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T06:57:37.673Z",
@@ -127,6 +133,12 @@
       "kind": "review",
       "text": "TR-1 已核实关闭，发现时只读取元数据。用户主动打开复用既有资源处理。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T07:06:47.651Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v23: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -151,9 +163,8 @@
   ],
   "summary": "任务文档按需存放和预览，完整扩展既有TS2345，两个Skill有长度警告。",
   "review": {
-    "grade": "R2",
     "reason": "核实取消标题自动读取",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

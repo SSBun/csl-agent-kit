@@ -1,0 +1,23 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-10pwhe91 G02 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264624.317 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264624.389 call_2 created tool {"missionId":"37d1518f144c1e085a26","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264624.617 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264624.828 call_4 registered tool {"schema":"task/v3","id":"mission-37d1518f144c1e085a26-1","title":"Concurrent #1","version":2,"updatedAt"
+1264624.881 committed before response
+1264624.911 ESC running
+1264627.882 call_5 recover user [{'type': 'text', 'text': 'request resume'}]
+1264627.911 call_6 recover tool Mission transition denied
+1264627.926 resume ['guard_manage', None, True] [{'type': 'text', 'text': 'Mission transition denied'}]
+1264628.048 call_7 recover user [{'type': 'text', 'text': 'request stop'}]
+1264628.069 call_8 recover tool {"missionId":"37d1518f144c1e085a26","revision":2,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264628.1 stop ['guard_manage', None, False] [{'type': 'text', 'text': '{"missionId":"37d1518f144c1e085a26","revision":2,"config":{"name":"Concur
+1264628.243 call_9 recover user [{'type': 'text', 'text': 'request create'}]
+1264628.264 call_10 recover tool An active mission already exists. Stop it in chat or use another session.
+1264628.281 create ['guard_manage', None, True] [{'type': 'text', 'text': 'An active mission already exists. Stop it in chat or use another session.
+1264628.43 call_11 recover user [{'type': 'text', 'text': 'request reconcile'}]
+1264628.493 call_12 recover tool {"missionId":"37d1518f144c1e085a26","revision":3,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264628.511 reconcile ['guard_manage', None, False] [{'type': 'text', 'text': '{"missionId":"37d1518f144c1e085a26","revision":3,"config":{"name":"Concur
+1264628.511 PASS G02 stop and reconcile
+8444372127,\"startedRuns\":1,\"completedRuns\":0,\"cancelledRuns\":0,\"missedRuns\":0,\"attemptCount\":1,\"noProgressCount\":0,\"dispatchFailureCount\":0,\"executionFailureCount\":0,\"eventCount\":8,\"evaluation\":{\"count\":0,\"gaps\":[]},\"run\":{\"runId\":1,\"taskId\":\"mission-37d1518f144c1e085a26-1\",\"instructions\":\"Inspect local records\",\"due\":1798444372127,\"progress\":{}},\"stopRequested\":true,\"reason\":\"Stopped after reconciliation\"}"}]]
+["agent_settled",null,false,null,null]
+

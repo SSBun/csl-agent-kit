@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "panel-tp-labels",
   "title": "任务 T 编号与提案 P 编号纵向排列",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "编号及单列布局"
+      "description": "编号及单列布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对排序、引用和点击"
+      "description": "核对排序、引用和点击",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T03:38:09.237Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "按分支首次聚焦和项目创建顺序编号。单列任务、提案、子代理。未运行单元测试或真实客户端。",
   "review": {
-    "grade": "R1",
     "reason": "限定在面板显示、只读编号和列表已有创建时间的返回，原始标识、存储和执行权限不变，可直接撤回。逐项核对列表顺序、编号多引用、未知编号、重排和点击路径，类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "bin/tasks/proposals.js",
@@ -77,5 +82,13 @@
     "evidence": "确认三类纵向排列，宽窄屏、跳转和中英文引用模拟通过。",
     "at": "2026-12-17T03:40:49.221Z"
   },
-  "completedAt": "2026-12-17T03:40:49.405Z"
+  "completedAt": "2026-12-17T03:40:49.405Z",
+  "notes": [
+    {
+      "at": "2026-12-17T03:40:49.221Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

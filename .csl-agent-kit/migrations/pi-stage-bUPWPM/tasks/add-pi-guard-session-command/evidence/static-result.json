@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "syntax": true,
+  "strictTypesAgainstPi": "1.8.0",
+  "markdownLinks": true,
+  "whitespace": true,
+  "packageResources": [
+    "pi/lib/guard-chat.ts",
+    "pi/extensions/csl-guard.ts",
+    "bin/guards/client.js",
+    "pi/GUARDS.md"
+  ],
+  "hashes": [
+    {
+      "path": "pi/lib/guard-chat.ts",
+      "sha256": "70c1828a1290ee17c6f762af5025b404f17061bace8446e1dbc21c602da16540"
+    },
+    {
+      "path": "pi/extensions/csl-guard.ts",
+      "sha256": "63606f757b5271dce708e7d26ce3e951ddf8ca9f01ffe6b1a8887fb6bdbe6989"
+    },
+    {
+      "path": "bin/guards/client.js",
+      "sha256": "2860f7bf34d17ee67e605b047a093e03c3d20b7d35fe5e0790fe6146032f4810"
+    },
+    {
+      "path": "pi/GUARDS.md",
+      "sha256": "ee9468f3dbb0abf604d29ac027f3a5281b0699266b481cce036a9edfb2221289"
+    }
+  ],
+  "testsRun": false
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "task/v2",
+  "id": "memory-default-background",
+  "title": "记忆窗口使用任务面板默认背景",
+  "version": 8,
+  "updatedAt": "2026-12-17T06:18:53.392Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:18:22.487Z",
+  "scope": "记忆窗口渲染",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "取消窗口底色并保留任务式边框"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T06:18:22.557Z",
+  "results": {
+    "t1": "深浅主题分别渲染两个页签，四种组合没有背景色控制码，均保留圆角边框。类型检查通过。"
+  },
+  "deliverables": [
+    {
+      "id": "ui",
+      "kind": "file",
+      "path": "pi/lib/memory-permission.ts",
+      "targetIds": [
+        "t1"
+      ],
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "记忆窗口改用终端默认背景。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标明确，仅取消单行背景着色，影响局限于窗口输出，不改行为和存储，风险低，四种组合渲染及类型检查可直接核验。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/memory-permission.ts",
+        "sha256": "868f42960b85cd3ff47bc8c395eecd9f2995a5cca87d665512bbcdf69775f9d3",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "9b481da8186fb00b3f7377c29eecc8750149f4ce09f3556643cd6403b02ff579",
+    "snapshot": "snapshot:memory-default-background:9b481da8186fb00b3f7377c29eecc8750149f4ce09f3556643cd6403b02ff579"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对最终渲染和类型检查通过，未运行项目测试。",
+    "at": "2026-12-17T06:18:53.231Z"
+  },
+  "completedAt": "2026-12-17T06:18:53.392Z"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "exploration-without-target-checkpoint",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Skip Target checkpoints for exploration tasks",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Exploration can inspect, analyze and report without a Target confirmation while retaining task records and required clarification."
+    },
+    {
+      "id": "t2",
+      "description": "Moving from exploration into implementation restores the applicable confirmation and authorization checks, with consumers and evaluation cases consistent."
+    }
+  ],
+  "scope": "Implement the exploration exemption proposed in the preceding response and authorized by the user's “continue”: inspection, research, analysis and planning proceed without generic Target confirmation; necessary user decisions and the implementation boundary retain their checks. Keep existing task ownership, quality gates and mode configuration. Do not implement the other optimization proposals from the earlier analysis.",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/exploration-without-target-checkpoint.md",
+    "sha256": "1548ca4dcd238badab38b2fc1f82952c44ce09a9b487c754b890e3ee097d0162",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-10-23 14:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. Define exploration eligibility, allowed outputs, explicit holds and the transition into implementation in the shared alignment protocol; update its direct workflow and injected-contract consumers.\n2. Extend the existing versioned evaluation contract and contrast cases for exploration continuation, scope escape, user decisions, explicit holds and implementation handoff; keep scorer regressions aligned.\n3. Run permitted structural, fixture, syntax and Skill Quality validation, update affected Context, self-check the task-owned diff, then apply the required review/completion gates.\n- Required input: A fresh reviewer API with actual read-only tool restrictions. Tests and model/host replays remain unrun without explicit authorization; the recorded source and structural checks are available for the review.\n- Current artifacts: Shared protocol and Task/Plan/Queue consumers, injected Contract, v6 evaluation suite and scoped diff under this task's evidence directory.\n- Next action: Run a fresh independent Task Review with actual read-only tool restrictions against the recorded snapshot; remediate findings, refresh affected evidence and complete final verification.",
+    "result": "- T1: Shared protocol, Task and Task Plan now dispatch equivalent exploration through null-level continue_exploration, preserving records, requested findings reports and genuine decision/explicit-hold checks. Source/consumer self-check and task-scoped diff confirm the rule; real Agent interaction remains unrun.\n- T2: Implementation transition, mixed investigate-and-fix and Queue rules retain normal implementation gates. v6 validator passes 61 scenarios/122 cases; 122 oracle-free requests prepared; syntax/layout/Context and five Skill Quality gates have no failures. See Decisions and evidence/task-changes.diff for scope and known warnings; tests/self-tests/model replays unrun.\n- Review gate: Required — R2 requires a fresh independent Task Review of the recorded 16-file snapshot. Capability preflight found no host-enforced read-only restriction in the available fresh-agent API; no placeholder or prompt-only review was launched.",
+    "verification": "",
+    "block": "- Reason: This changes confirmation/authorization policy across workflows and the evaluation schema, so the actual result is R2. Task Review requires a fresh agent with host-enforced read-only tool restrictions; the available collaboration.spawn_agent supports fresh context but has no tool-restriction argument. A prompt alone does not satisfy that requirement. No placeholder review was launched and no independent pass is claimed.\n- Unblock when: A host-provided fresh reviewer with actual read-only tool restrictions can access the recorded sources and task-scoped diff, run the authorized checks and return feedback. The owner must address findings, record the real review outcome and perform current final verification before completion."
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

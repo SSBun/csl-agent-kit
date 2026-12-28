@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "persist-guard-goal-until-complete-or-stopped",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "让 Guard 持有 Goal 并持续指导主 Agent",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户通过 Guard 聊天设定 Goal、讨论进度和调整做法。已确认 Goal 范围内的具体执行决策由 Guard 负责，可直接给主 Agent 发指令，无需用户逐步接力。"
+    },
+    {
+      "id": "t2",
+      "description": "Goal 只有经证据核验完成或用户明确停止时才结束。无进展、重复指令、模型或工具失败、暂时阻碍均保留 Goal。Guard 主动诊断、尝试已授权的替代做法或延时复查，并在条件允许时继续推进，避免重复无效派发。"
+    },
+    {
+      "id": "t3",
+      "description": "保留用户设定的派发时机、实际审批、显式暂停或中止和投递去重。若某一步确实需要用户决定，Guard 在自己的聊天中说明，同时继续找已有授权内可推进的工作；依赖该决定的步骤等待条件满足。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/persist-guard-goal-until-complete-or-stopped.md",
+    "sha256": "18bcc331b09437e68ca788987a1b53f83202892d4efb109d87faf3c96ad5e7cc",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 23:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Pi 1.9.0 验证 Guard 系统提示进入模型请求；目标只是问是否继续时 Guard 直接决定并发送具体下一步。见 observations.json。\n- T2: 隔离 Guard 在重复和达到无进展阈值时分别延时后换方案并完成；模型短暂中断后自动恢复。外部阻碍保留 Goal 并复查，显式停止取消复查。见 observations.json。\n- T3: 真实 Pi 确认拦截派发，纯定时规则保留，中止后暂停；旧或重复指令不重发，外部阻碍的说明记录到 Guard 活动。见 observations.json。\n- Review gate: Required — 需要独立只读检查恢复、停止与派发边界。",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话没有可调用的独立只读 Reviewer。实现、隔离运行和快照已经核对。\n- Unblock when: 可调度独立只读 Reviewer 检查已固定的源码和验证证据。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

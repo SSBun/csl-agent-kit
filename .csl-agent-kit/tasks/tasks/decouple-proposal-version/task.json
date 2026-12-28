@@ -1,0 +1,110 @@
+{
+  "schema": "task/v3",
+  "id": "decouple-proposal-version",
+  "title": "解耦提案与任务版本",
+  "version": 8,
+  "updatedAt": "2026-12-28T06:28:55.711Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T06:23:34.521Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "links",
+      "description": "独立存储校验，按 ID 关联并保留现有提案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "tracking": {
+        "mode": "none"
+      },
+      "id": "decouple",
+      "description": "解耦并验证版本"
+    }
+  ],
+  "startedAt": "2026-12-28T06:23:34.597Z",
+  "states": {
+    "decouple": {
+      "status": "completed",
+      "startedAt": "2026-12-28T06:23:54.614Z",
+      "result": "独立 Proposal Schema、ID 交付物、面板和文档更新。",
+      "finishedAt": "2026-12-28T06:28:36.549Z"
+    }
+  },
+  "results": {
+    "links": "8 条原提案与历史已读，临时副本修订成功，双向版本隔离与任务记录不变已核验。"
+  },
+  "childVersions": {},
+  "summary": "Proposal 保留自身 v2，Task v3 单独管理。关联只保存 ID。未运行单元测试。",
+  "review": {
+    "reason": "Shared storage boundary",
+    "files": [
+      {
+        "file": "bin/tasks/cli.js"
+      },
+      {
+        "file": "bin/tasks/files.js"
+      },
+      {
+        "file": "bin/tasks/model.js"
+      },
+      {
+        "file": "bin/tasks/proposals.js"
+      },
+      {
+        "file": "bin/tasks/record.js"
+      },
+      {
+        "file": "bin/tasks/store.js"
+      },
+      {
+        "file": "docs/storage.md"
+      },
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/proposal-resource.ts"
+      },
+      {
+        "file": "pi/lib/task-detail.ts"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts"
+      },
+      {
+        "file": "pi/lib/task-references.ts"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "caea1120fcf20d38b24662eca9727039aefd63c6b7e196e5ee3636f964bd0984",
+    "snapshot": "snapshot:decouple-proposal-version:caea1120fcf20d38b24662eca9727039aefd63c6b7e196e5ee3636f964bd0984",
+    "unavailable": "Reviewer 启动被当前工作区 Task v2 标记阻止，无报告。已手工核验提案历史及隔离读写。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T06:28:55.711Z",
+      "kind": "review",
+      "text": "Reviewer 启动被当前工作区 Task v2 标记阻止，无报告。已手工核验提案历史及隔离读写。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T06:28:55.711Z",
+    "evidence": "Completion checks passed for snapshot:decouple-proposal-version:caea1120fcf20d38b24662eca9727039aefd63c6b7e196e5ee3636f964bd0984 (no report).",
+    "limitations": [
+      "Reviewer 启动被当前工作区 Task v2 标记阻止，无报告。已手工核验提案历史及隔离读写。"
+    ]
+  },
+  "completedAt": "2026-12-28T06:28:55.711Z"
+}

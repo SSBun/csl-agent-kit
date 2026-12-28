@@ -1,0 +1,114 @@
+{
+  "schema": "task/v2",
+  "id": "review-row-summary",
+  "title": "在独立审查行显示一句动态简介",
+  "version": 8,
+  "updatedAt": "2026-12-27T11:48:40.699Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T11:47:04.900Z",
+  "scope": "Pi 会话任务面板",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前审查单行摘要随状态更新"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-27T11:47:04.978Z",
+  "results": {
+    "t1": "工作区直接加载 Pi 面板和摘要渲染函数，65 列显示同任务标题首句，28 列截断，反馈待确认和通过均更新。未启动完整会话。"
+  },
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/workspace-preview.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-status.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "独立审查行显示本轮标题首句，缺省显示阶段。",
+  "required": false,
+  "review": {
+    "reason": "仅给审查步骤追加单行文字，沿用已有会话活动、任务 ID 与截断逻辑，不改调度和记录，显示问题可逆。直接渲染确认宽窄屏、其他任务隔离、反馈和完成状态，无既有审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "a147c7f532b420e065a0e14f220be5c0ee10fba6ef68d192da17d05ae9dce8e7",
+        "git": "61c4ae20ed66b3c893420b1260535a3ff5bca5e3c50791ba8105b84186d77bdb"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "b6c5cee7d285f9d8772535cef0fb2eed2daf6a8112d400d73953bdde83b774a7",
+        "git": "86ef1144230c7feb0f329b5b05379ef377bc978e1a54bb4623330160f354c4e7"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "00584767fba38b8e4f7c2d082e3c0e04d863d0c5182885a43320533d7e0e8557",
+        "git": "149dcba848f483f0893b6bc9b89c18a3b47f4bb940fb647b111224660d0fe161"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "2c003441c08d01487db548160ccd3253bf798dcfbe66de9458475b59b6c8b0b2",
+        "git": "c2243fc1dc377128e31941e8bb160c6128a00484e13a3d60a51ca7235c57e768"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "99c161f30aa9153d34ba96d285d923c61ddcb36b846de322198ff3f199fb72d7",
+        "git": "397e86b01d1998ae6388da190b3ea814881b70f7ebed97c0515f6f1e9221a9ed"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2c2f968302e64dfa91faf8b88073aeb6055f4f05309ac7048d6a8e6ba37b513b",
+    "snapshot": "snapshot:review-row-summary:2c2f968302e64dfa91faf8b88073aeb6055f4f05309ac7048d6a8e6ba37b513b"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "面板模块加载和渲染预览正常，git diff --check 无错误。",
+    "at": "2026-12-27T11:48:40.255Z"
+  },
+  "completedAt": "2026-12-27T11:48:40.699Z"
+}

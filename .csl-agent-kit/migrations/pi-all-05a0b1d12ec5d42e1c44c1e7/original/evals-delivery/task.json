@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "evals-delivery",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "交付 E3–E8 评估系统",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "集成执行、统计、比较、门禁与报告，通过离线复核。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "scope": "内部 Evals E3–E8，生产任务系统与真实模型评测除外。",
+  "intent": "execute",
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-delivery.md",
+    "sha256": "1b550030cab5a97e6c747b3a46d65d97425fc1cde18ce057411b3bbd1f04b4ee",
+    "kind": "queue",
+    "status": "completed",
+    "original": "Completed (2026-12-15 18:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "evals-pipeline 基于 E1/E2 的统一流水线并行分工，先接执行和记录，再接分析、门禁和报告。父任务复核集成结果。",
+    "result": "- T1: E3–E8 已由 evals-pipeline 实现并通过独立复审。以 baseline 和 safe 各重复两次、标记变体对比，得到四个配对和两个聚类，仅属合成数据。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 主题检查与子任务证据均有效，未运行项目测试、真实模型评测或线上 CI。",
+    "block": ""
+  },
+  "graphHash": "8a547a3bff5ea2ce36cebda416a043b026e0f91a648d7c4f183bf6ffeb31d5c6",
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

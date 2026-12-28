@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "finish-artifact-migration",
   "title": "补齐全部历史附件的任务内位置",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "copy",
-      "description": "核查权属与冲突，补齐历史审查和快照"
+      "description": "核查权属与冲突，补齐历史审查和快照",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对完整映射、旧引用和清理边界"
+      "description": "核对完整映射、旧引用和清理边界",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T08:26:39.589Z",
@@ -58,9 +64,8 @@
   ],
   "summary": "本次补齐 199 份历史审查与 341 份快照。原件保留，不双写。",
   "review": {
-    "grade": "R2",
     "reason": "批量历史数据迁移，快照包含集合摘要和执行校验代码。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/migrations/task-attachments-20261217/.gitignore",
@@ -131,6 +136,12 @@
       "kind": "review",
       "text": "已核实独立审查样本、持锁执行及全量摘要记录，无阻断发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T08:34:15.353Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

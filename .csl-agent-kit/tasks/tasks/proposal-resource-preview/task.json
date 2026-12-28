@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "proposal-resource-preview",
   "title": "Proposal 资源预览与打开",
   "version": 13,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "实现选择预览与打开"
+      "description": "实现选择预览与打开",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "核对交互及错误处理"
+      "description": "核对交互及错误处理",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:07:55.897Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "资源选择和预览，默认打开通过模拟调用验证，未启动真实应用或运行测试套件。",
   "review": {
-    "grade": "R2",
     "reason": "文件读取与外部应用调用",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -138,6 +143,12 @@
       "kind": "review",
       "text": "核实输入、打开路径与返回逻辑，无阻塞发现。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T08:13:34.969Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v12: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

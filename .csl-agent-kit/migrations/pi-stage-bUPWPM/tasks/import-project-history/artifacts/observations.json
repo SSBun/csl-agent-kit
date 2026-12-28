@@ -1,0 +1,152 @@
+{
+  "manifest": "ad9892a6d605f47458554d550d8c152b4ffdd63afce762918f4bb638b96918d3",
+  "backup": 4786,
+  "outputs": 2372,
+  "verify": {
+    "id": "history-20261215-b",
+    "status": "completed",
+    "hash": "701386d1e6cc8d90b24ffab08691265c67691c6a5f257454c3d4c59156e78942",
+    "tasks": 777,
+    "topics": 6,
+    "versions": 34,
+    "resources": 13,
+    "members": 71,
+    "historicalLinks": 21,
+    "olderSpecs": 31,
+    "queues": 17,
+    "children": 50,
+    "statuses": {
+      "in_progress": 13,
+      "completed": 599,
+      "pending": 9,
+      "blocked": 44,
+      "cancelled": 1,
+      "in_review": 1,
+      "unknown": 108,
+      "aborted": 2
+    },
+    "reports": {
+      "matched": 161,
+      "missing": 3,
+      "unverified": 15
+    },
+    "missing": [
+      {
+        "task": "memory-topic-organization",
+        "report": "artifacts/memory-topic-organization/reviews/round-01.md",
+        "snapshot": "artifacts/memory-topic-organization/evidence/77c94a41184f2817d63dc6a2c79d5ee20caca986c306b95d3ca1ec7a2e36984b.json"
+      },
+      {
+        "task": "memory-file-count-budget",
+        "report": "artifacts/memory-file-count-budget/reviews/round-01.md",
+        "snapshot": "artifacts/memory-file-count-budget/evidence/278cc1fd2046ab8dc592512adaa16768627e7d892eff9e59d857a641b9d90e5a.json"
+      },
+      {
+        "task": "memory-file-count-budget",
+        "report": "artifacts/memory-file-count-budget/reviews/round-02.md",
+        "snapshot": "artifacts/memory-file-count-budget/evidence/144bf9b796dc7e82c3e9d1db95871724b1bcea0194a27520d1d954758b8e3e36.json"
+      }
+    ],
+    "sources": 4786,
+    "records": 783,
+    "sourceUnchanged": false
+  },
+  "code": [
+    [
+      ".csl-agent-kit/migrations/history-20261215-b/state.json",
+      "4d5b691a9d6022e075e76be32c06c3fcce74aa58403351bda008fb2bdd6f8f4c"
+    ],
+    [
+      "bin/tasks/cli.js",
+      "b4e328a823cf68bb294332feef9853b29b3bd4da59bf6dad78e49523d8063155"
+    ],
+    [
+      "bin/tasks/files.js",
+      "09bf9e2894729c715210f7b07de345cd44a14fe0c01ce03b6ff46c5c2225b0c5"
+    ],
+    [
+      "bin/tasks/legacy.js",
+      "67afb448a241aea12073a358d51ea1e3c0e735762f8ffead582959e78cf7abb5"
+    ],
+    [
+      "bin/tasks/migrate.js",
+      "fc8f6e70de10c52cf1eae8a4956d44067f478db665df98a7dd9bad315f54f0ce"
+    ],
+    [
+      "bin/tasks/model.js",
+      "2e351624019e5076d69dada81579f69e979c164ba19857db8e48637f2dacf522"
+    ],
+    [
+      "bin/tasks/store.js",
+      "3005fb521b43663e724fb8f6deab0d404a210d34a2d72eb188fa9e686e2d9ce2"
+    ],
+    [
+      "pi/extensions/csl-task-overlay.ts",
+      "1661e01e9b628a86ee37990f54020e8b0476360230609980b7c1a6367be68229"
+    ],
+    [
+      "pi/lib/current-plan.ts",
+      "57304b0155d32cdcd113460306a1d058eea8212f58193737f6a19328bc38ce57"
+    ],
+    [
+      "pi/lib/sop-discovery.ts",
+      "45ae33a596ad762068ee5e465eba5102729ad02d80caea0cb8a7cc58a253cd4e"
+    ],
+    [
+      "pi/lib/subagent-roles.ts",
+      "54c5ada5db575ab824f8771d2ccd24e9c3d631f9d0c963dc9f48d1bf310f64fa"
+    ],
+    [
+      "pi/lib/task-browser.ts",
+      "0656d179b1f8383b97c40ce042b24fadbfe7971074b8ded05fa4162a55b8d671"
+    ],
+    [
+      "pi/lib/task-store.ts",
+      "ea31a39c996f52efdfba4d1e6a68e889012f5c8e08c28aa06c0968452bda098b"
+    ],
+    [
+      "skills/meta/agent-migration/SKILL.md",
+      "65c835f01200af1b5909c1da383b1a4ee1177a88b71eae5c67fb16379aa969aa"
+    ],
+    [
+      "skills/meta/agent-migration/references/historical-import.md",
+      "cef1df9e6a31bb6473ef57d5212ab98e5dd6c728c47ee63deb4c06942d11a262"
+    ]
+  ],
+  "delta": {
+    "added": [
+      "artifacts/cab-blind-review/evidence/7d82315231ba60bd00d45df7a686a5fbc8895fd89da3b8aa401f0a7cbb14c569.json",
+      "artifacts/cab-blind-review/evidence/report.md",
+      "artifacts/cab-blind-review/evidence/reproduce.mjs",
+      "artifacts/cab-blind-review/evidence/reproduction.log",
+      "artifacts/cab-blind-review/evidence/review.json",
+      "artifacts/memory-temporal-formation/evidence/070b0c8180bca662fc72263f63a5b7488e1e23bd157d6c9d0484324dd61f750b.json",
+      "artifacts/memory-temporal-formation/reviews/round-01.md"
+    ],
+    "changed": [
+      "tasks.md",
+      "tasks/cab-blind-review.md",
+      "tasks/memory-temporal-formation.md",
+      "topics/layered-memory-system/resources/memory-v2-implementation.md"
+    ],
+    "removed": []
+  },
+  "relationships": {
+    "originals": 777,
+    "parents": 50,
+    "adoptions": 71,
+    "workspace": 779,
+    "topics": 6
+  },
+  "sandbox": {
+    "hash": "701386d1e6cc8d90b24ffab08691265c67691c6a5f257454c3d4c59156e78942",
+    "interruption": "Simulated interruption",
+    "read": "Incomplete history import. Resume or roll back first.",
+    "resume": "completed",
+    "repeat": 783,
+    "verify": 783,
+    "rollback": "rolled-back",
+    "remaining": 0,
+    "sourcePreserved": true
+  }
+}

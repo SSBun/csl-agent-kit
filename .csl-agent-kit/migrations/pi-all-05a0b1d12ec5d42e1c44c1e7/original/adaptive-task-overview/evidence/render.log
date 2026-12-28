@@ -1,0 +1,68 @@
+    "snapshot": "snapshot:adaptive-task-overview:bfa24b0453974dfcadb4bd1dc5bb36ae798bbad4d06c6ae0ddc6cb2dd1f4b0ab"
+TypeScript 5.9 退出码 0
+pending [ 45, 80, 120 ] │ 实施交互式计划页改版                                               ○ pending │
+│ implement-plan-tab                                                           │
+│ › ▾ Task target                                            0/1 with evidence │
+│     ○ ▸ 统一进度、依赖图和执行详情，支持折叠、定位、刷新及完整复制           │
+│   ▾ Background                                                               │
+│     problem Demo                                                             │
+blocked [ 45, 80, 120 ] │ 实施交互式计划页改版                                               ! blocked │
+│ implement-plan-tab                                                 2710m 47s │
+│ █████████████████████░░░░░░░░░░░  2/3 steps  66%                             │
+│ › ! ▾ Attention required                                                     │
+│     Needs approval                                                           │
+│     ! ▸ 检查交互、宽度和边界情况                                     blocked │
+paused [ 45, 80, 120 ] │ 实施交互式计划页改版                                                Ⅱ paused │
+│ implement-plan-tab                                                 2710m 47s │
+│ █████████████████████░░░░░░░░░░░  2/3 steps  66%                             │
+│ › Ⅱ ▾ Paused                                                                 │
+│     Needs approval                                                           │
+│     Ⅱ ▸ 检查交互、宽度和边界情况                                      paused │
+in_review [ 45, 80, 120 ] │ 实施交互式计划页改版                                             ◎ in review │
+│ implement-plan-tab                                                 2710m 47s │
+│ █████████████████████░░░░░░░░░░░  2/3 steps  66%                             │
+│ › ◎ ↗ Independent review                                           In review │
+│   ▾ Current activity                                                       1 │
+│     ◎ ▸ 检查交互、宽度和边界情况                       in review · 2705m 51s │
+cancelled [ 45, 80, 120 ] │ 实施交互式计划页改版                                             × cancelled │
+│ implement-plan-tab                                                   15m 30s │
+│ █████████████████████░░░░░░░░░░░  2/3 steps  66%                             │
+│ › ×   Cancelled                                                              │
+│     Needs approval                                                           │
+│   ▾ Latest progress                                                          │
+completed [ 45, 80, 120 ] │ 实施交互式计划页改版                                             ✓ completed │
+│ implement-plan-tab                                                   15m 30s │
+│ ████████████████████████████████  3/3 steps  100%                            │
+│ › ▾ Summary                                                                  │
+│     Plan 统一展示任务状态、可滚动阻塞提示、进度与节点执行详情。模拟终端检查  │
+│     通过，未运行测试套件。                                                   │
+选中 │ ›   ▸ ~ current-plan.ts                                                      │
+[
+  '│ [Preview · file0 · pi/lib/current-plan.ts]                               1/1 │',
+  '│   export type Item = { proposalIds?: string[]; proposalId?: string; tags?:   │'
+]
+返回 │ ›   ▸ ~ current-plan.ts                                                      │
+选中 │ ›   ✓ ▸ Independent review                                       R2 · Passed │
+[
+  '│ 概览  计划  结果  [审查]  历史                                           4/5 │',
+  '│ TR-1: [Requirement Gap] 保留阻塞提示。严重性：中。 at                        │'
+]
+返回 │ ›   ✓ ▸ Independent review                                       R2 · Passed │
+选中 │ ›   ✓ ▸ Verification                                                  Passed │
+[
+  '│ 概览  计划  [结果]  审查  历史                                           3/5 │',
+  '│ Verification                                                                 │'
+]
+返回 │ ›   ✓ ▸ Verification                                                  Passed │
+in_progress [ 45, 80, 120 ] │ 实施交互式计划页改版                                           ⠋ in progress │
+│ implement-plan-tab                                                 2710m 47s │
+│ █████████████████████░░░░░░░░░░░  2/3 steps  66%                             │
+│ › ▾ Current activity                                                       1 │
+│     ⠋ ▸ 检查交互、宽度和边界情况                     in progress · 2705m 52s │
+│   ▾ Task target                                            0/1 with evidence │
+定位 │ › ⠋  Step 3  ▾ 检查交互、宽度和边界情况                          in progress │
+折叠复制 true true true
+关联任务 │ ›   ↗ Parent · related                                                       │ true
+返回 │ ›   ↗ Parent · related                                                       │
+刷新 │ ›   ↗ Parent · related                                                       │
+聚焦 │ › ▾ Current activity                                                       1 │

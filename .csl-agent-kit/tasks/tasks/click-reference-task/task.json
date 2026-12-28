@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "click-reference-task",
   "title": "单击参考任务打开详情",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "click",
-      "description": "按渲染行映射任务"
+      "description": "按渲染行映射任务",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "模拟点击和返回"
+      "description": "模拟点击和返回",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T07:15:17.217Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "提案任务列表支持单击，保留键盘导航。使用真实数据模拟终端，未运行单元测试。",
   "review": {
-    "grade": "R1",
     "reason": "明确的单击跳转，仅提案列表渲染与行命中，复用既有只读导航，错误可返回无数据变更。模拟终端验证换行滚动、返回、拖选及键盘。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/current-plan.ts",
@@ -77,5 +82,13 @@
     "evidence": "确认点击与键盘目标详情标题和 ID，Esc 恢复滚动位置。类型检查通过。",
     "at": "2026-12-16T07:17:37.866Z"
   },
-  "completedAt": "2026-12-16T07:17:38.009Z"
+  "completedAt": "2026-12-16T07:17:38.009Z",
+  "notes": [
+    {
+      "at": "2026-12-16T07:17:37.866Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

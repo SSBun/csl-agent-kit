@@ -1,0 +1,27 @@
+{
+  "sdk": "1.9.0",
+  "checks": [
+    "Reading target reply needs no confirmation",
+    "Ambiguous goal asks one focused question",
+    "One goal turn proposes criteria and startup before changing settings",
+    "The main agent executed the concrete next instruction",
+    "Guard continues after a textual question with a different specific instruction",
+    "The referee evaluates the public target result",
+    "The model request carries the supervisor authority as system instructions",
+    "The referee separately confirms completion with public tool evidence",
+    "Direct manual dispatch needs no second confirmation",
+    "Timer-only setting holds event dispatch even if the referee has a next step",
+    "Real user confirmation blocks timer dispatch",
+    "Repeating an unchanged instruction after zero progress never retriggers the target",
+    "After deferral Guard changes its instruction and reaches verified completion",
+    "A transient model error is retried and recovered without another user prompt",
+    "The no-progress threshold delays a different attempt instead of ending supervision",
+    "A nonexistent evidence citation cannot complete the goal",
+    "A verified blocker holds dispatch and keeps reassessing the active Goal",
+    "Explicit Guard stop ends automatic reassessment",
+    "Explicit interruption remains a hold"
+  ],
+  "testsRun": false,
+  "productionGuardTouched": false,
+  "status": "passed"
+}

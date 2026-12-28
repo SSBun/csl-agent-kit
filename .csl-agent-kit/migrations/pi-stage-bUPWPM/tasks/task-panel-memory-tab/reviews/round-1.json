@@ -1,0 +1,77 @@
+{
+  "taskId": "task-panel-memory-tab",
+  "snapshot": "snapshot:task-panel-memory-tab:9bf991d42153b57e3d9fc8ada3c6b17a7b295bcf7b4b776ec2d80a8f579a2443",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "9bf991d42153b57e3d9fc8ada3c6b17a7b295bcf7b4b776ec2d80a8f579a2443",
+  "files": [
+    "pi/extensions/csl-memory.ts",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/memory-permission.ts",
+    "pi/lib/task-browser.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Memory is the fourth Task browser tab instead of a separate overlay.",
+        "location": "pi/extensions/csl-task-overlay.ts:58-84; pi/lib/task-browser.ts:15-28; pi/lib/memory-permission.ts:43-76",
+        "observed": "Task setup produces Workspace, Proposals, Artifacts and Memory pages. Initial entry and subsequent tab switches load Memory rows through the shared browser. The former separate Memory overlay is removed. Status failures produce an informational row without decision actions."
+      },
+      {
+        "requirement": "Preserve command and footer event routing.",
+        "location": "pi/extensions/csl-memory.ts:17-35; pi/extensions/csl-task-overlay.ts:55-57,234-241; pi/lib/guard-status.ts:39-71",
+        "observed": "/memory-review and /tasks memory enter the shared browser at Memory. The footer emits OPEN_MEMORY with the current session ID; the receiver checks that ID and TUI mode. Footer bindings are released on shutdown, and the browser's browsing guard prevents concurrent openings."
+      },
+      {
+        "requirement": "Preserve proposal decisions, permission scope, revocation and retry behavior.",
+        "location": "pi/lib/task-browser.ts:309-312,542; pi/lib/memory-permission.ts:79-93; bin/memory/formation/decisions.js:108-150; bin/memory/formation/queue.js:55-68",
+        "observed": "Only inspected proposal details expose decision actions. Confirmation occurs after the browser closes. Before consuming the decision, the code rechecks active context, enabled status, pending state and proposal hash. Backend transactions enforce service epoch, proposal identity and write scope. Interrupted approved writes remain retryable with the same idempotency key; rejection of an already approved write is blocked. Errors produce a warning rather than a success notification."
+      },
+      {
+        "requirement": "Preserve Memory detail and browser navigation.",
+        "location": "pi/lib/task-browser.ts:187-200,286-297,354-384,477-479; pi/lib/memory-permission.ts:67-70",
+        "observed": "Memory rows open through Enter or a single click. Proposal Summary and Details use shared section navigation, with D also switching sections. Escape returns from details to the list, where tab navigation remains available. Revisiting Memory reloads its rows, providing recovery from unavailable or stale proposals."
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "None supplied; no author test results or self-check claims were used as evidence.",
+    "limits": "Read-only static pass of the supplied snapshot: all four review target files were read in full, task-browser.ts first through its end. Relevant supplied routing, page construction, artifact setup and backend permission paths were inspected. No tests or writes were performed, as requested. Runtime event delivery and rendering were not exercised. Snapshot identity validation is delegated to the host."
+  },
+  "runId": "520b33e7-0392-4528-b034-633bd553e3c5",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/memory/formation/control.js",
+      "sha256": "c16ca5e6ce062ab69553cee5c6fd7baba17902d75ce5e0ea054bcce2e4a9bef7"
+    },
+    {
+      "file": "bin/memory/formation/decisions.js",
+      "sha256": "b2a5cfbb1579ece8c8e3d3cd3cb5846bb3955aacf7eff53cf4fbff3c16fd0318"
+    },
+    {
+      "file": "bin/memory/formation/queue.js",
+      "sha256": "57f79de66df925950051406813753c0f60dc86968f12abcd52c190c6845bb046"
+    },
+    {
+      "file": "pi/lib/guard-status.ts",
+      "sha256": "4a9480741c5e5891ed1025168b268a5b3740bc62198c5368f567ce76ad1291aa"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "c412e2439cf92c80a346e4db43dfeb71ca9ff7e685c8cfee432b74fa2a48311f"
+    },
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "b9615ce6674a72f135e7441adc3273fe5570998b3c83b8aa663dc2f4791ba570"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Memory is the fourth Task browser tab instead of a separate overlay. (pi/extensions/csl-task-overlay.ts:58-84; pi/lib/task-browser.ts:15-28; pi/lib/memory-permission.ts:43-76): Task setup produces Workspace, Proposals, Artifacts and Memory pages. Initial entry and subsequent tab switches load Memory rows through the shared browser. The former separate Memory overlay is removed. Status failures produce an informational row without decision actions.\nPreserve command and footer event routing. (pi/extensions/csl-memory.ts:17-35; pi/extensions/csl-task-overlay.ts:55-57,234-241; pi/lib/guard-status.ts:39-71): /memory-review and /tasks memory enter the shared browser at Memory. The footer emits OPEN_MEMORY with the current session ID; the receiver checks that ID and TUI mode. Footer bindings are released on shutdown, and the browser's browsing guard prevents concurrent openings.\nPreserve proposal decisions, permission scope, revocation and retry behavior. (pi/lib/task-browser.ts:309-312,542; pi/lib/memory-permission.ts:79-93; bin/memory/formation/decisions.js:108-150; bin/memory/formation/queue.js:55-68): Only inspected proposal details expose decision actions. Confirmation occurs after the browser closes. Before consuming the decision, the code rechecks active context, enabled status, pending state and proposal hash. Backend transactions enforce service epoch, proposal identity and write scope. Interrupted approved writes remain retryable with the same idempotency key; rejection of an already approved write is blocked. Errors produce a warning rather than a success notification.\nPreserve Memory detail and browser navigation. (pi/lib/task-browser.ts:187-200,286-297,354-384,477-479; pi/lib/memory-permission.ts:67-70): Memory rows open through Enter or a single click. Proposal Summary and Details use shared section navigation, with D also switching sections. Escape returns from details to the list, where tab navigation remains available. Revisiting Memory reloads its rows, providing recovery from unavailable or stale proposals.",
+  "authorEvidence": "None supplied; no author test results or self-check claims were used as evidence.",
+  "limits": "Read-only static pass of the supplied snapshot: all four review target files were read in full, task-browser.ts first through its end. Relevant supplied routing, page construction, artifact setup and backend permission paths were inspected. No tests or writes were performed, as requested. Runtime event delivery and rendering were not exercised. Snapshot identity validation is delegated to the host."
+}

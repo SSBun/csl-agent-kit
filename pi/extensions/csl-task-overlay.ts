@@ -24,6 +24,9 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 				const lines = projectGroups(ctx.cwd);
 				return publish(lines.length ? lines : undefined);
 			}
+			// An agent run is necessary: compaction can also make isIdle() false.
+			// Recheck on every refresh in case the end event was missed.
+			if (mainRunning && ctx.isIdle?.()) mainRunning = false;
 			const branch = branchIndex(ctx.sessionManager.getBranch());
 			const view = projectTasks(ctx.cwd, branch, browser.viewed, mainRunning, workers);
 			if (!view) return publish(undefined);
@@ -68,6 +71,7 @@ export default function cslTaskOverlay(pi: ExtensionAPI) {
 	}
 	pi.on("agent_start", (_event, ctx) => activity(ctx, true));
 	pi.on("agent_end", (_event, ctx) => activity(ctx, false));
+	pi.on("agent_settled", (_event, ctx) => activity(ctx, false));
 	pi.on("session_shutdown", () => {
 		clearInterval(timer);
 		browser.dispose();

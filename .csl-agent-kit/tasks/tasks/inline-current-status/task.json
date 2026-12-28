@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "inline-current-status",
   "title": "任务状态紧随对应内容",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "layout",
-      "description": "调整状态位置和换行"
+      "description": "调整状态位置和换行",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证宽窄屏和动画"
+      "description": "验证宽窄屏和动画",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T00:41:23.345Z",
@@ -47,9 +53,8 @@
   "childVersions": {},
   "summary": "Current 与预览状态在文字后两格显示。",
   "review": {
-    "grade": "R1",
     "reason": "单文件只读排版，保留其他页签原有列布局和状态来源，可逆，模拟布局和类型检查通过。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/task-browser.ts",
@@ -66,5 +71,13 @@
     "evidence": "38、72、120、180 列逐项验证，17 项状态均在末行文字两格后。未运行单测。",
     "at": "2026-12-16T00:42:24.193Z"
   },
-  "completedAt": "2026-12-16T00:42:24.301Z"
+  "completedAt": "2026-12-16T00:42:24.301Z",
+  "notes": [
+    {
+      "at": "2026-12-16T00:42:24.193Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

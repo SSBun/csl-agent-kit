@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "inner-reviewer-design",
   "title": "完成内置 Reviewer 设计",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "核对审查链路"
+      "description": "核对审查链路",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "spec",
-      "description": "完成并核验设计"
+      "description": "完成并核验设计",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T04:41:54.652Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "完成 docs/reviewer.md，未改变运行逻辑，未执行测试或模型评测。",
   "review": {
-    "grade": "R1",
     "reason": "独立说明文档，范围明确，只影响阅读者，无运行时或权限变化，可直接撤回。已核对两条源码路径与文档引用。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "docs/reviewer.md",
@@ -78,5 +83,13 @@
     "evidence": "核对文档五节、两种审查模式、六项验收与七个有效引用。仅设计，未运行测试。",
     "at": "2026-12-16T04:43:42.737Z"
   },
-  "completedAt": "2026-12-16T04:43:43.482Z"
+  "completedAt": "2026-12-16T04:43:43.482Z",
+  "notes": [
+    {
+      "at": "2026-12-16T04:43:42.737Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

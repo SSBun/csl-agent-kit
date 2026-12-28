@@ -1,0 +1,190 @@
+{
+  "schema": "task/v3",
+  "id": "guard-loop-warning",
+  "title": "分离 Loop 单轮失败提醒与调度",
+  "version": 12,
+  "updatedAt": "2026-12-27T13:47:00.867Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T13:43:02.245Z",
+  "scope": "普通定时 Loop，保留 Goal 与不确定交付保护",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "loop",
+      "description": "已确认单轮失败后提醒并照常调度，调度状态独立"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "change",
+      "description": "调整结算、提示与用例",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "验证调度和展示边界",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T13:43:10.326Z",
+  "states": {
+    "change": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:43:32.639Z",
+      "result": "分离 warning 与调度状态，更新展示、指令、回归用例和恢复保护。",
+      "finishedAt": "2026-12-27T13:45:18.583Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-27T13:45:18.871Z",
+      "result": "tsc、语法、技能、差异检查通过，未运行测试",
+      "finishedAt": "2026-12-27T13:45:21.987Z"
+    }
+  },
+  "results": {
+    "loop": "静态追踪 settled、finishRound、settleLoop 和 tick，取消计数后保持 waiting 或 completed，后续成功清除提醒，保留失败次数。未确认交付仍暂停。类型、语法、差异、技能门禁通过。未运行测试。"
+  },
+  "childVersions": {},
+  "summary": "普通 Loop 单轮取消后独立提示 Needs Attention，后续照常派发，末轮结束。未改变已有计划状态，未实测。",
+  "review": {
+    "reason": "跨调度、失败与防重边界",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-guard.ts",
+        "sha256": "98a5426c169e9b22b16da9808e29d1dfe3029b882e0494a9fb21cbb1fc6a46c6",
+        "git": "3f0f5f3728d996b81abeedd9e2c59a1d8c2288838f9ac9828ab5c573a537f53a"
+      },
+      {
+        "file": "pi/lib/embedded-guard.ts",
+        "sha256": "57e16532ebe61d79a57f27e48d20c7b6e37503f5c53772be1c7f601277da4dbb",
+        "git": "dac38644d7310b750ff86449c62712cfd9ced96a41dcdcac07a46f5f334b1075"
+      },
+      {
+        "file": "pi/lib/guard-label.ts",
+        "sha256": "d9a756a7e4a3ae000ab8768b06ae84196be63699d8c0b09b435b50377d1b033b",
+        "git": "815796cdf861d2cfbc3a77ddd2ce4aa03b8a15ee305782dc977217c3be8c69be"
+      },
+      {
+        "file": "pi/lib/guard-loop.ts",
+        "sha256": "1593fd31da77f7c6d8a10d917fb2c6c743726498a0e65a4bb5d108f790f53076",
+        "git": "927b05279ea433a68d5526c814bd07a213ea227c6e757650bb6b7c3b28124f1e"
+      },
+      {
+        "file": "pi/lib/guard-runtime-preview.ts",
+        "sha256": "8f932e9e0dc0e593a04a4fdf0e1706afe725defe431c87c77045049bafac459a",
+        "git": "8ee07a8f724a3b0365fe67baf9d65fdd76419d3cc9df6e93ddd26606eed85baf"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md",
+        "sha256": "8534c493d3ca0136fda6742f307c69d2721300fb2a96268b1a7b6057b70d10b9",
+        "git": "5910b90f9725c47fc2e920721b84a3c6fe0a275dbeace66ac0d9b6264402c4c9"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md",
+        "sha256": "172f18eea0f5f6f29510964d80c1e08e9559c97b71fc682c1b571d83e67a53db",
+        "git": "7571e3c1be86b0ea9027a8b2ba2cdd609e77a64e4ef33750353872559738655c"
+      },
+      {
+        "file": "tests/guard-controller.test.mjs",
+        "sha256": "a1bb3b1131470e2b55a2e82939403d3319c9e385eef005990a4a173619e06567",
+        "git": "4c07e35f6ab380386cefffff3b0ff0406fe6879778b4705d34ca6c15d45749c1"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483",
+    "snapshot": "snapshot:guard-loop-warning:7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483",
+    "extra": [
+      {
+        "file": "pi/lib/guard-controller.ts",
+        "sha256": "a38cebe3f84bbc1540fd5a97beadd6cd185fe376bda2cb2df3448a3d9e6b0672"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+      },
+      {
+        "file": "bin/guards/schedule.js",
+        "sha256": "1344354bea9bbbae21e012cf49bd1b4d2f2dadc757900233e940e366d3521dec"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "034859abaad3a043176aee32e6bd1efe7ff7df3b6fc02d6c9f96e2cb5171c4a0"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "1cea399e635426876ec0ef7b88b577f0df8b8e80a950b4de4d9fcc6bb6f37781"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "ddd89cf5e7ee55bf4bafda4b93fc5d1630dd8d94dd46ca62f5abb35163d044c2"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "13cdf0d5f733ff4e88e344e1448688dd25064d302a22094dc6c60409cbabe8ee"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "55ca49c6429192d0666834de306714590798e0a1e5db69491afd10fa215b6b3b"
+      },
+      {
+        "file": "bin/tasks/progress.js",
+        "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T13:47:00.440Z",
+      "kind": "review",
+      "text": "核对结算、调度和面板路径，确认单轮取消只设置 warning，末轮保留详情，显式暂停和未确认交付仍受保护。独立静态审查未发现阻塞项。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "f482b123-614b-468f-92fe-3860f7648cb8",
+      "snapshot": "snapshot:guard-loop-warning:7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483",
+      "outcome": "no blocking findings",
+      "archiveHash": "8cad166f9f4d9d24033274ee15d2cef842db129aef34b8df11181a3df2ad04e8"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T13:47:00.867Z",
+    "evidence": "Completion checks passed for snapshot:guard-loop-warning:7f1bcb02b952060bc41e0654405c7de2c2d59ce1643bd118a2d1e2d327efb483 (passed)."
+  },
+  "completedAt": "2026-12-27T13:47:00.867Z"
+}

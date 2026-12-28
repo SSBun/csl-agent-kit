@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "proposal-tags",
   "title": "用结构化 Proposal 与组合标签替代 Topic",
   "version": 15,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "core",
-      "description": "提案持久化与任务关联"
+      "description": "提案持久化与任务关联",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "ui",
-      "description": "Pi 与操作协议"
+      "description": "Pi 与操作协议",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "隔离验证"
+      "description": "隔离验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T05:37:53.296Z",
@@ -58,9 +67,8 @@
   "childVersions": {},
   "summary": "提案替代新增主题，领域用组合标签，历史只读。未运行测试套件及交互 Pi。",
   "review": {
-    "grade": "R2",
     "reason": "持久化格式及 CLI、Pi 跨模块修改",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/cli.js",
@@ -153,6 +161,12 @@
       "kind": "review",
       "text": "核实 13 个快照哈希，CLI 和 Pi 页面数据已独立验证，未发现阻塞问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T05:48:28.515Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v14: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

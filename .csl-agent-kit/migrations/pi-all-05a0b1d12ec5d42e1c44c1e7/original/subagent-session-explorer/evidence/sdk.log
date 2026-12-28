@@ -1,0 +1,60 @@
+1.4.0
+68635fa95e12c8e208b379adb7b9d9fab28f8d2b07550ddf67cf5b7490249883  pi/lib/subagent-runtime.ts
+1a194df98d866e7c4942bb7591d15ad21af2c62703cf18ec5e05c0ce66281ba4  pi/lib/subagent-session.ts
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+auth false
+request Alpha false false [ 'system', 'user' ] 0
+completed 1 Alpha undefined 1
+request Beta false true [ 'system', 'user', 'assistant', 'user' ] 0
+completed 1 Beta undefined 2
+request Gamma false true [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] 0
+completed 1 Gamma undefined 3
+request Core false false [ 'system', 'user' ] 0
+completed 1 Core undefined 3
+request Limit false false [ 'system', 'user' ] 0
+limit_reached 1 Limit Token budget reached 4
+timed_out 1 undefined Execution deadline exceeded 5
+request Recovery false false [ 'system', 'user' ] 0
+completed 1 Recovery undefined 6
+closed 6 unclaimed 0
+1.10.0
+68635fa95e12c8e208b379adb7b9d9fab28f8d2b07550ddf67cf5b7490249883  pi/lib/subagent-runtime.ts
+1a194df98d866e7c4942bb7591d15ad21af2c62703cf18ec5e05c0ce66281ba4  pi/lib/subagent-session.ts
+waiting_for_reply [
+  'ask_parent',
+  'find',
+  'git_diff',
+  'git_status',
+  'ls',
+  'notify_parent',
+  'read',
+  'request_access',
+  'search'
+]
+PASS scoped read, denied read, parent, restore, cancellation 2 3
+auth false
+request Alpha false false [ 'system', 'user' ] 0
+completed 1 Alpha undefined 1
+request Beta false true [ 'system', 'user', 'assistant', 'user' ] 0
+completed 1 Beta undefined 2
+request Gamma false true [ 'system', 'user', 'assistant', 'user', 'assistant', 'user' ] 0
+completed 1 Gamma undefined 3
+request Core false false [ 'system', 'user' ] 0
+completed 1 Core undefined 3
+request Limit false false [ 'system', 'user' ] 0
+limit_reached 1 Limit Token budget reached 4
+timed_out 1 undefined Execution deadline exceeded 5
+request Recovery false false [ 'system', 'user' ] 0
+completed 1 Recovery undefined 6
+closed 6 unclaimed 0

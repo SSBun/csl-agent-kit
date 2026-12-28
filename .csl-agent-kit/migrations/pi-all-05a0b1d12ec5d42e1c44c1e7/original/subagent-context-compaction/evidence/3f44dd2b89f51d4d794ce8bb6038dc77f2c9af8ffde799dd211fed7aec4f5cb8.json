@@ -1,0 +1,71 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "subagent-context-compaction",
+  "files": [
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/architecture.md",
+      "sha256": "442162e12d8af6c506f7bb5b627b6ad4584de08f4ad5628c8520fd87693a5826",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": ".csl-agent-kit/tasks/topics/subagent/resources/roadmap.md",
+      "sha256": "397dc182812a24de7e2060fcb6dce5ae9d0ab62fafcd89ab5a6c78ac5bfd04f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/guide.md",
+      "sha256": "8d9a82ce42d2c5b298cd0d47569c9eb40c48addfd71012f3a720df32b2fa32ba",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a870106ba1011d1dc15797394b5699735ba179c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a870106ba1011d1dc15797394b5699735ba179c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "pi/extensions/csl-subagent.ts",
+      "sha256": "88096cad4ba73a683654c31b9cd2f1bc9b4253fe4a7136378f27277170aa6b5d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-compaction.ts",
+      "sha256": "be441747ad4ac77b10a24068c17f86cb9b80f2fc4667e9fab07552c34ce9619b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "sha256": "69419a50ab2b797f4871a98f6a7ec75425d1dcc29e14e6f43ad5ae34dcf5be31",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tests/pi-subagent.test.mjs",
+      "sha256": "c0bf41728c1fb95d7f4fc21638b1dc0f774ddb98db33c76b84e258107ca2cd90",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

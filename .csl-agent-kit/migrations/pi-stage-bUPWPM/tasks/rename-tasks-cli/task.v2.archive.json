@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "rename-tasks-cli",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "统一 tasks 命令入口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "CLI、帮助和现行示例统一使用 tasks，不提供 tasks-v2 别名。"
+    }
+  ],
+  "topic": {
+    "id": "task-system-v2",
+    "specHash": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/rename-tasks-cli.md",
+    "sha256": "391b101da49645322fab1f0eeaf0ba28ce8d5a643f9b6c10c94bc0bb4e6d5e31",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 14:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "替换入口与现行文档，核对帮助和路由。",
+    "result": "- T1: 命令路由、帮助与示例为 tasks，无旧别名。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 再次运行新命令帮助确认入口有效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

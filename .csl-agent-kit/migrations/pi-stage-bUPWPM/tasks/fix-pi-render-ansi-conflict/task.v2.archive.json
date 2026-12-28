@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "fix-pi-render-ansi-conflict",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Pi render_ansi 工具注册冲突",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "正常加载扩展启动 Pi 时不再出现 render_ansi 重复注册导致的启动失败"
+    }
+  ],
+  "scope": "仅处理 render_ansi 重复加载；按用户后续指示删除用户目录中的相同副本，仅保留 CSL Agent Kit 版本、ANSI 能力及其他扩展。不修改加载配置，不使用全局禁用扩展的绕过方式。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-pi-render-ansi-conflict.md",
+    "sha256": "f6c2a57b3f3590e30ba0ed43e7acd8142fb4b0ae72cfd2c3fde8221cd97a5a67",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-15 20:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 复现正常扩展发现路径的启动失败，并核对两个注册来源。\n2. 核对内容一致后，删除用户目录中的独立副本，保留包内扩展。\n3. 验证配置差异、实际启动与工具加载来源，记录证据和验证限制。",
+    "result": "- T1: 修改前通过 PTY 启动 pi --offline --no-session 复现 render_ansi 冲突，退出码 1；删除用户目录的逐字节相同副本后，同一命令正常进入 TUI，扩展列表包含 csl-ansi.ts 且不含 colored-text.ts，无扩展加载错误，/quit 正常退出码 0。未发起模型请求，未运行单元测试。\n- Review gate: Skipped — R1 四项依据及启动前后对比已记录，用户未要求独立审查。",
+    "verification": "- Passed: 最终复核用户副本不存在、包内 SHA256 未变、settings 无扩展排除且仍加载本地包；PTY 启动已正常并退出 0；Context validate 与 git diff --check 通过。未运行单元测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

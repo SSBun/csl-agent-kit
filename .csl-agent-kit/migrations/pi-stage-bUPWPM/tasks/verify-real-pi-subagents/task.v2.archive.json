@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "verify-real-pi-subagents",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "核实当前 Pi 模型的并发与取消",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "以非敏感输入观察独立上下文、并发取消、登录复用与用量。"
+    }
+  ],
+  "topic": {
+    "id": "subagent",
+    "specHash": "fbeb8449b4526a2b29d8f99bf72a2361b6f8f2e644b7e2b00ea6a052ca0614d1"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/verify-real-pi-subagents.md",
+    "sha256": "fda7de6a389a0d08d66124f092da2507a0360c9677b68daa74b25ecff6ea5751",
+    "kind": "task",
+    "parent": "subagent-review-integration",
+    "status": "completed",
+    "original": "Completed (2026-12-14 20:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "并发派发非敏感样例，分别等待取消和完成。",
+    "result": "- T1: 两个真实运行同时处于 running，取消一项后另一项仅返回自己的样例，131/15，宿主无需重新登录。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对两个独立终态和返回文本",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

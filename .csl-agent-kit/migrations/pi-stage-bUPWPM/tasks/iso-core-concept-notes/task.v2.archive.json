@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "iso-core-concept-notes",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提炼五项 ISO 标准核心概念",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "五项已讨论的ISO标准各有一份独立Markdown核心概念说明，注明版次与来源并区分标准原则和Memory应用建议"
+    }
+  ],
+  "scope": "只提炼此前讨论的五项ISO标准，不增加RFC文件，不修改Memory规则或运行时。中文独立说明基于公开摘要和委员会资料，不冒充标准全文摘录、条款级检查或认证结论。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/iso-core-concept-notes.md",
+    "sha256": "70668ddc1be57e28f0318a93ccb7c72eebde039acdc10d7df231049170fe6a01",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 10:34)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 已核对五项标准的名称、范围及公开资料。\n2. 已分别创建五份核心概念说明，并分离标准归纳和本地Memory应用。\n3. 已检查文件数量、标题、必要章节及来源；完成内容身份复核后交付。",
+    "result": "- T1: 五份独立Markdown已完成，逐份对照公开官方范围及名称，标准归纳与Memory建议分开；数量、必要章节、官方来源和围栏结构检查通过。未取得全文，不声称逐条合规；30401修订件范围已标注。\n- Review gate: Skipped — 当前R1四项依据齐全；无显式独立审查要求。",
+    "verification": "- Passed: 五文件当前快照一致，结构与来源边界检查通过；无代码或Skill修改，未运行单元测试或项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

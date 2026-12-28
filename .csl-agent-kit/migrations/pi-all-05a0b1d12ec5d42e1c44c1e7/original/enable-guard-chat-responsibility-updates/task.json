@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "enable-guard-chat-responsibility-updates",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "支持在 Guard 对话中更新自身职责",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 Guard 查看会话中直接以自然语言调整其职责，变更持久保存并用于后续监督，无需返回主会话或输入配置命令。"
+    },
+    {
+      "id": "t2",
+      "description": "自身职责变更仅由 Guard 会话中的直接用户输入授权，目标历史和自动唤醒内容不能改写管理配置；保留已有任务授权、暂停恢复及未知结果保护。"
+    },
+    {
+      "id": "t3",
+      "description": "对话响应与真实更新结果一致，失败不伪报成功；相关操作说明同步，现有查看、人工对话和监督流程保持可用。"
+    }
+  ],
+  "scope": "补齐 Guard 查看会话内的自然语言职责更新，涉及受控自管理工具、职责持久化及后续 SDK 提示同步、客户端反馈和必要使用说明。只验证隔离的本地 SDK／IPC 场景，不修改用户现有 Guard，不执行截图中的业务批次，不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/enable-guard-chat-responsibility-updates.md",
+    "sha256": "6300004549f7a30d8afb99dc0965c8d0dbe5a69997507bf06466fa53ea3e5c05",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:23)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/enable-guard-chat-responsibility-updates/reviews/round-01.md",
+        "hash": "d0af13c6f0c228459ce8e622629a7946addde5a728a1db29321a23c2fcf59e1b",
+        "snapshot": "artifacts/enable-guard-chat-responsibility-updates/evidence/0142c8ef328c2b98a3ada2dcaff87e1e316630a377ab558093b9751cfc083fed.json",
+        "digest": "0142c8ef328c2b98a3ada2dcaff87e1e316630a377ab558093b9751cfc083fed",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 用真实 SDK、隔离存储和本机确定性模型复现普通对话无法持久更新职责的缺口。\n2. 在 daemon 内提供仅当前直接用户输入轮次可用的职责更新工具，复用配置校验和持久化，并使后续 SDK 轮次使用新提示。\n3. 补充客户端接收／更新反馈及使用说明，验证正常更新、暂停保持、自动轮次拒绝、陈旧输入拒绝和原配置入口。\n4. 运行语法与技能质量检查，保存观察和自评；此改动增加受控自管理能力，按 R2 完成独立只读审查和最终验证。",
+    "result": "- T1: 真实 SDK 1.8.0、GuardDaemon、IPC 和原生 client 的隔离集成冒烟：同一普通文字输入经受控工具持久更新职责；后续人工及自动提示使用新职责，恢复同一 SDK 会话仍使用保存值。见 evidence/chat-baseline.json、chat-smoke-result.json、chat-smoke.cjs；本机确定性模型仅证明协议链路。\n- T2: 更新工具仅直接输入轮次公开并验证当前 claimed 输入ID；自动轮次读取目标历史后尝试更新失败，旧ID、无效职责和只读客户端拒绝。暂停、活跃timer与其他配置保持，自动轮次恢复原五工具，无目标提示投递；原授权、未知投递和恢复逻辑未放宽。见自查及集成结果。\n- T3: 真实客户端输出观察到消息接收及实际保存职责；工具只在校验、SDK提示刷新和原子写入后返回配置成功，原外部configure仍刷新提示。语法、技能质量0失败0警告、6个本地链接及2个JSON示例检查通过，Pi指南和技能说明已同步。未重启用户现有Guard、未运行测试套件或真实业务模型。\n- Review gate: Passed — round-01 为实际 fresh 只读 Reviewer 的独立反馈，无确认finding或Target阻断风险；负责人复核当前16文件快照和Git身份一致，保留模型语义及存储故障未实跑的边界，不将其表述为已验证。",
+    "verification": "- Passed: 独立报告已保存并核验，16文件内容及Git身份与审查快照一致；T1-T3及三维自评仍适用于最终版本。真实SDK1.8/IPC/原生client的持久更新、后续提示和会话恢复、拒绝路径、timer及暂停保持的观察有效，语法和Skill Quality证据未失效。未运行测试套件或真实业务模型；未实跑磁盘写入故障，未操作用户现有Guard，旧daemon需受控重启加载。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

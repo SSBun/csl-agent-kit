@@ -1,0 +1,197 @@
+
+--- receipt-blocked.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+guard_record_progress call_3 ok
+This operation was aborted
+unknown Cannot confirm previous effects [ [ 'c78ef96d5ce8f3510030:1', 'unknown', 0 ] ]
+blocked unknown retained across reload
+
+--- receipt-cancel.log ---
+(node:84890) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance rejected
+External cancel blocked before execution
+Pi 1.10.0 cancel OK [ 'unknown' ] 3 model calls
+
+--- receipt-claim.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+exhausted No verified progress [ [ '48df8281848a32ca1085:1', 'retry', 0 ] ]
+claim exhausted retained across reload
+
+--- receipt-compact.log ---
+(node:84906) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 compact OK [ 'completed' ] 8 model calls
+
+--- receipt-crash.log ---
+(node:85019) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+(node:84902) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Pi 1.10.0 crash OK [ 'unknown' ] 0 model calls
+
+--- receipt-failed-write.log ---
+(node:94750) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+effect rejected
+One write, no second inference after error
+Pi 1.10.0 failed-write OK [ 'unknown' ] 3 model calls
+
+--- receipt-live-repeat.log ---
+(node:84894) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+read ok
+read ok
+read ok
+Pi 1.10.0 live-repeat OK [ 'completed' ] 8 model calls
+
+--- receipt-missing.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 [
+  {
+    type: 'text',
+    text: "ENOENT: no such file or directory, access '/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/pi-embedded-W4tfBm/missing.txt'"
+  }
+]
+exhausted No verified progress [ [ 'ad8c1f16f7b2649006db:1', 'retry', 1 ] ]
+missing exhausted retained across reload
+
+--- receipt-multi.log ---
+(node:84921) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage ok
+read ok
+read ok
+Pi 1.10.0 multi OK [ 'completed', 'completed' ] 7 model calls
+
+--- receipt-panel.log ---
+(node:84898) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 panel OK [ 'stopped' ] 2 model calls
+
+--- receipt-pause.log ---
+(node:84888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance rejected
+External pause blocked before execution
+Pi 1.10.0 pause OK [ 'unknown' ] 3 model calls
+
+--- receipt-revise.log ---
+(node:84892) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance rejected
+External revise blocked before execution
+Pi 1.10.0 revise OK [ 'unknown' ] 3 model calls
+
+--- receipt-rollback.log ---
+claimed held
+observed held
+unknown held
+unexpected held
+owner SIGKILL
+reaper SIGKILL
+Waiting restored; mutual exclusion OK. Legacy reader and lock restored 32f69afb7d3f5750b84f63f416f9c867f034e9e2 before ecace2aa2f428a9143a0f6a4cee0531e21240a58cbd323bf045bbbbdd16c5fd4 after ecace2aa2f428a9143a0f6a4cee0531e21240a58cbd323bf045bbbbdd16c5fd4
+(node:87399) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/embedded-guard.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- receipt-stop.log ---
+(node:84904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 stop OK [ 'stopped' ] 3 model calls
+
+--- receipt-tamper.log ---
+(node:84909) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+guard_manage rejected
+Pi 1.10.0 tamper OK [ 'unknown' ] 3 model calls
+
+--- receipt-task.log ---
+(node:84896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+advance ok
+advance ok
+advance ok
+Pi 1.10.0 task OK [ 'limit_reached' ] 8 model calls
+
+--- receipt-ten.log ---
+Pi 1.10.0 [ 'read', 'guard_manage', 'guard_record_progress' ]
+guard_manage call_1 ok
+read call_3 ok
+Guard c6144cfb45314827fc04 · paused info
+Guard c6144cfb45314827fc04 · waiting info
+Paused, reloaded and resumed
+read call_5 ok
+read call_7 ok
+read call_9 ok
+read call_11 ok
+read call_13 ok
+read call_15 ok
+read call_17 ok
+read call_19 ok
+read call_21 ok
+completed  [
+  [ 'c6144cfb45314827fc04:10', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:9', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:8', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:7', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:6', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:5', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:4', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:3', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:2', 'verified', 1 ],
+  [ 'c6144cfb45314827fc04:1', 'verified', 1 ]
+]
+One main session, verified rounds: 10 inference calls including setup: 22
+
+--- receipt-tree.log ---
+(node:84911) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-focus.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/caishilin/Desktop/personal/csl-agent-kit/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+guard_manage ok
+Pi 1.10.0 tree OK [ 'paused' ] 2 model calls

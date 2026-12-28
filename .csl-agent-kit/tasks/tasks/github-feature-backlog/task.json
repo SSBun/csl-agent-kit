@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "github-feature-backlog",
   "title": "在 GitHub 跟踪未实现需求并建立长期规则",
   "version": 16,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "scan",
-      "description": "比对项目记录、源码及远程议题"
+      "description": "比对项目记录、源码及远程议题",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "publish",
-      "description": "逐项发布并核验议题"
+      "description": "逐项发布并核验议题",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "rules",
-      "description": "设置项目规则和按需流程并验证"
+      "description": "设置项目规则和按需流程并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-23T05:52:00.969Z",
@@ -259,7 +268,7 @@
   "summary": "6 份提案、930 条历史及当前任务记录筛查，创建 13 条议题。新规则在下次会话加载，SOP 当前已可发现。未修改其他任务或全局设置，未运行产品测试。",
   "review": {
     "reason": "项目长期规则和公开发布内容核对",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/agent-rules.md",
@@ -574,6 +583,12 @@
       "kind": "review",
       "text": "清单及 SOP 独立审查无阻塞发现。补充来源和版本比对，核对 13 条远程记录一致。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-23T06:14:56.343Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v15: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

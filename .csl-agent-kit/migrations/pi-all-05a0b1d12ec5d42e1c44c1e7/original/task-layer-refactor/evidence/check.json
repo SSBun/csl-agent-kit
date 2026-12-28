@@ -1,0 +1,21 @@
+{
+  "snapshot": "snapshot:task-layer-refactor:a0341359050011f74bb1665c1dca650c75cdaa0eb8c2ee955f4e7b3e9aa30e3c",
+  "sha256": {
+    "pi/GUARDS.md": "914ddc862210930b92ace3ced0d88c7320f308690ca9c8391882700ca3bc8b1d",
+    "pi/extensions/csl-guard.ts": "027dce460dbcb7b1025bf9efdd0b220e993b461b09cc0e0473a9d325a9177196",
+    "pi/extensions/csl-task-overlay.ts": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05",
+    "pi/extensions/csl-task-session.ts": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d",
+    "pi/lib/task-interaction.ts": "5ac643e246be3449cf8ab5eaeca8cda14b8ed9bff357e33334d30a275dfc9a17",
+    "pi/lib/task-projection.ts": "43ad40112aa4451078b17416433350190f6f86e36be0ba95abfe2180d5109376",
+    "pi/lib/task-references.ts": "5501a87c00031f7259e75f86ae4f3a48185327fff1d66caa277cafd754483607",
+    "pi/lib/task-renderer.ts": "ce49c351fed4cff077d65b030b06ae39e9bc558d1124a0975cbb856abcc10bb9",
+    "pi/lib/task-status.ts": "53288900624c86b778324a6b8d0d10e733a739798eae377e4d4ead7343998ce2",
+    "tests/pi-task-overlay.test.mjs": "daa49af3eb52a3855fc691b98d20999d56c0bc213d0aef616931a739d0fcad00"
+  },
+  "checks": [
+    "十个文件的当前 SHA-256 与 CLI review.files 全部相符",
+    "tsc --noEmit --target esnext --lib esnext --types node --module esnext --moduleResolution bundler --allowImportingTsExtensions --skipLibCheck pi/extensions/csl-task-{overlay,session}.ts pi/extensions/csl-panel.ts 退出 0",
+    "node --check tests/pi-task-overlay.test.mjs 退出 0",
+    "未运行测试。Guard 额外类型检查使用宿主配套 TUI 1.4.0，默认工作区两版类型冲突。"
+  ]
+}

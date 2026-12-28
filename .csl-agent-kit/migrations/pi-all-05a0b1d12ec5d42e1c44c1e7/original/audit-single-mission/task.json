@@ -1,0 +1,106 @@
+{
+  "schema": "task/v2",
+  "id": "audit-single-mission",
+  "title": "单 Mission 重构前审计",
+  "version": 14,
+  "updatedAt": "2026-12-28T04:57:16.077Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T04:53:17.282Z",
+  "scope": "只读核对旧 Guard 运行、存储与管理，按优先级提出无兼容设计清单",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付带源码依据和验收条件的删改优化清单"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "追踪历史与当前入口"
+    },
+    {
+      "id": "report",
+      "description": "核对边界并整理清单"
+    }
+  ],
+  "startedAt": "2026-12-28T04:53:17.376Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-28T04:53:38.026Z",
+      "result": "追踪五次历史提交与当前工作树，核对扩展、存储、Task 和评估入口",
+      "finishedAt": "2026-12-28T04:54:09.234Z"
+    },
+    "report": {
+      "status": "completed",
+      "startedAt": "2026-12-28T04:54:09.364Z",
+      "result": "按状态、入口和调用链形成 P0–P2 清单及验收情形",
+      "finishedAt": "2026-12-28T04:55:26.310Z"
+    }
+  },
+  "results": {
+    "t1": "核对 9a18a931 及工作树扩展、状态机、落盘、Task、Evaluator、文档，清单覆盖五项 P0、七项 P1 及界面迁移。未做动态验证。"
+  },
+  "childVersions": {},
+  "notes": [
+    {
+      "at": "2026-12-28T04:53:48.196Z",
+      "kind": "decision",
+      "text": "无兼容切换涉及执行权和未决外部操作，需核对建议边界",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-28T04:57:15.928Z",
+      "kind": "review",
+      "text": "复核管理入口、状态、未决副作用和历史边界，静态审查无阻塞发现，未动态执行。",
+      "planRevision": 1
+    }
+  ],
+  "required": true,
+  "deliverables": [
+    {
+      "id": "audit",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md",
+      "change": "created"
+    }
+  ],
+  "summary": "完成单 Mission 重构前源码审计，交付优先级及验收清单，未修改产品、未运行测试。",
+  "review": {
+    "reason": "核对无兼容重构的管理和恢复边界",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/audit-single-mission/artifacts/audit.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834",
+    "snapshot": "snapshot:audit-single-mission:b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "303d5342-1566-4a79-b3d0-47b52bbf6ff4",
+      "snapshot": "snapshot:audit-single-mission:b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834",
+      "outcome": "no blocking findings",
+      "archiveHash": "506f4f641ed964a45b512e6366b827ec0e8c16a92b419b09998504ee761a5e81"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T04:57:16.077Z",
+    "evidence": "Completion checks passed for snapshot:audit-single-mission:b66fe37b5bc4740df752e10d4df00777552fda452647ee13193e78908cac4834 (reviewed)."
+  },
+  "completedAt": "2026-12-28T04:57:16.077Z"
+}

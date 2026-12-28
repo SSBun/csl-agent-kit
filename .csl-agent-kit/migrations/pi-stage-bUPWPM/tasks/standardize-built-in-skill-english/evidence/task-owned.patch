@@ -1,0 +1,2166 @@
+--- before/skills/dev/brainstorming/SKILL.md
++++ after/skills/dev/brainstorming/SKILL.md
+@@ -38,8 +38,8 @@
+ **Documentation:**
+ - Do not create a standalone design file by default. Create one only when the user requests a document artifact or the validated design needs a durable handoff for later implementation.
+ - Before writing the artifact, require the owning canonical task ID. If it is missing, return to task activation instead of creating an unowned file.
+-- Ask for confirmation before persisting an inferred durable handoff; do not ask again when the user explicitly requested a design doc, plan file, RFC, or written spec.
+-- Write the validated design to `.csl-agent-kit/tasks/artifacts/<task-id>/specs/YYYY-MM-DD-<topic>-design.md`（目标布局；按 `task` 的存储过渡门禁使用实际 owning Task 根）. Keep that path when the design later becomes accepted, implemented, or superseded.
++- Ask before saving an inferred durable handoff. Do not ask again for an explicitly requested design document, plan, RFC, or written spec.
++- Write the design to `.csl-agent-kit/tasks/artifacts/<task-id>/specs/YYYY-MM-DD-<topic>-design.md`. Use the owning Task's active root during the storage transition. Keep the path when the design becomes accepted, implemented, or superseded.
+ - Add `../artifacts/<task-id>/specs/YYYY-MM-DD-<topic>-design.md` to the owning task record's `Plan` section, then follow the task workflow's sync and check requirements. Do not copy the design body into the record.
+ - Use clear, concise prose (no dependency on external writing skills)
+ 
+--- before/skills/dev/code-inline-review/SKILL.md
++++ after/skills/dev/code-inline-review/SKILL.md
+@@ -1,44 +1,48 @@
+ ---
+ name: code-inline-review
+-description: 仅在用户明确要求使用 code-inline-review 或为改动添加临时源码审查说明时使用。按逻辑变更组在源码中添加、维护或清理可在任意编辑器阅读的说明。不因普通编码、修复、提交或代码审查请求自动启用；不负责提交检查或 hook 管理。
++description: Add, maintain, or remove temporary source review notes only when the user explicitly requests this Skill or those notes. Group notes by logical change. Do not activate for ordinary coding, fixes, commits, or reviews. Excludes commit checks and Hook management.
+ ---
+ 
+ # Code Inline Review
+ 
+-## 启用与范围
++## Activation and Scope
+ 
+-默认不生成说明。用户明确调用本 Skill 才对当前授权任务的改动启用；不得因此扩大代码修改范围。沿用 owning Task，不创建另一套任务状态。
++Do not generate notes by default. Activate only on an explicit request, within the current authorized task. Keep the owning Task and its existing scope.
+ 
+-“关闭”只停止新增，不隐含删除已有说明；已有说明失效时更新或移除，明确要求清理或准备提交时才执行清理。不要把单次启用变成全局默认。
++Disabling notes stops new notes. It does not request deletion of existing notes. Update or remove stale notes. Clean notes only when requested or when preparing a commit. Do not make one activation a global default.
+ 
+-## 生成与维护
++## Generate and Maintain
+ 
+-先读 [说明格式与示例](references/comment-format.md)。按逻辑意图分组，而不是机械对应 Git hunk：
++Read [format and examples](references/comment-format.md) first. Group by logical intent, rather than Git hunks:
+ 
+-1. 每组一个主块，解释目标、背景、方案、本块职责和关联块。
+-2. 关联块保留一句共同目标、本块职责和主块 ID；必要时补充审查重点。
+-3. 有独立行为、约束或取舍的改动就地说明。机械透传、导入等集中交代；整文件或模块删除无需单独注释，其他删除在相关块说明。
+-4. 每个标记区只容纳说明，业务代码始终在标记之外。普通长期代码注释保持原样。
+-5. 只保存当前解释，问答在聊天中进行。代码变化时同步更新；“待检查”不能写成“已验证”。
++1. Give each group one main block. Explain its goal, context, approach, responsibility, and related blocks.
++2. Give each related block the shared goal, its responsibility, and the main block ID. Add review points when needed.
++3. Explain independent behavior, constraints, and trade-offs beside the change. Group mechanical forwarding and imports together. Whole-file or module deletion needs no separate note. Explain other deletions in the related block.
++4. Keep only explanations inside each marked region. Keep business code outside. Preserve ordinary permanent comments.
++5. Store only the current explanation. Discuss questions in chat. Update notes with code changes. Do not describe pending checks as verified.
+ 
+-仅在支持注释、允许人工维护的源码中插入。标准 JSON、生成文件、二进制和不确定语法的区域不插入；在相关主块或聊天/PR 说明中交代。不要将标记放进字符串、模板字面量、文档字符串或业务代码行尾。
++Insert notes only in source that supports comments and manual maintenance. Exclude standard JSON, generated files, binaries, and uncertain syntax. Explain those changes in a related main block, chat, or PR description.
+ 
+-## 清理
++Do not place markers inside strings, template literals, docstrings, or at the end of business code lines.
+ 
+-本 Skill 只负责说明内容的生命周期；提交检查与阻断诊断由独立的 `commit-guard` 负责。
++## Cleanup
+ 
+-工作区可以保留说明，只要待提交版本没有说明。不要为了提交无关文件而清理所有说明；不要调用 `git add .` 掩盖部分暂存选择。
++This Skill owns the notes' lifecycle. `commit-guard` owns commit checks and block diagnostics.
+ 
+-准备清理当前授权范围时：
++Notes may remain in the working tree when absent from the committed version. Do not clean unrelated notes merely to commit other files. Do not use `git add .` to replace partial staging choices.
+ 
+-1. 读取工作区和暂存区 diff，确认要清理的块；需要保留到 PR/MR 的解释先存入 owning Task 的讨论 artifact，按实际 Task 存储根管理，不放进源码提交。
+-2. 运行 `node <skill-dir>/scripts/preview-clean.js <file>`，读取其 JSON 中的原文 SHA-256、删除范围和清理后内容。该命令只输出预览，不写文件或 index。
+-3. 确认每个区域在对应语言中确实是注释，且属于本任务。标记残缺、嵌套、ID 不匹配、含代码或来源不明时停止自动清理，报告位置。
+-4. 重读确认原文未变化，再用精确编辑删除确认的说明区。保留其他字节与普通注释；对照预览检查 diff。
+-5. 仅按用户授权的提交范围暂存。已有部分暂存时保留其选择，不整文件重新暂存；无法确定时报告问题。
++For authorized cleanup:
+ 
+-远端需要这些说明时，基于实际提交重新核对保存的解释，再按用户授权整理进 PR/MR。第一版不自动发布评论或同步旧说明。
++1. Read working-tree and staged diffs. Identify the blocks to remove. First save explanations needed for a PR/MR in the owning Task's discussion artifact. Use its actual storage root. Keep that artifact out of source commits.
++2. Run `node <skill-dir>/scripts/preview-clean.js <file>`. Read the original SHA-256, deletion ranges, and cleaned content from its JSON. This command only previews. It writes neither files nor the index.
++3. Confirm each region is a real comment in its language and belongs to this task. Stop automatic cleanup for incomplete or nested markers, mismatched IDs, code, or unknown ownership. Report the location.
++4. Reread the source and confirm it has not changed. Remove only the confirmed note regions with exact edits. Preserve all other bytes and ordinary comments. Compare the diff with the preview.
++5. Stage only the authorized commit scope. Preserve existing partial staging. Do not restage whole files. Report uncertainty instead of guessing.
+ 
+-## 验证
++Before using saved explanations remotely, compare them with the actual commit. Then prepare the authorized PR/MR content. The first version does not publish comments or synchronize old notes automatically.
+ 
+-确认主块与关联 ID 可搜索且一致，清理只删除确认的说明，普通代码不变；说明不在提交版本中时允许工作区继续保留。路由边界见 `evals/trigger_cases.json`；维护后执行 skill-quality。
++## Verify
++
++Check that main and related IDs are searchable and consistent. Cleanup must remove only confirmed notes and preserve ordinary code. Working-tree notes may remain when absent from the commit.
++
++Routing boundaries are in `evals/trigger_cases.json`. Run skill-quality after package maintenance.
+--- before/skills/dev/code-inline-review/references/comment-format.md
++++ after/skills/dev/code-inline-review/references/comment-format.md
+@@ -1,45 +1,51 @@
+-# 审查说明格式
++# Review Note Format
+ 
+-保留前缀由 `@code` 与 `-review` 无间隔拼接，起止保留字分别为此前缀加 `:begin` 与 `:end`。标记独占注释行，后接相同的 `<组 ID>/<块 ID>`，例如 `cancel-01/client`。组 ID 在当前改动中唯一；每个块 ID 在组内唯一。不要依赖行号建立关联。
++Join `@code` and `-review` without a gap to form the reserved prefix. Add `:begin` and `:end` for the two markers.
+ 
+-下面用 `BEGIN`、`END` 作为文档占位符；生成到源码时分别替换为上述保留字。文档、测试夹具或示例需要描述协议时也用占位符或拆分字符串，避免产生看似待清理的实际说明块。
++Put each marker on its own comment line. Append the same `<group-ID>/<block-ID>`, such as `cancel-01/client`, to both markers. Group IDs must be unique within the current changes. Block IDs must be unique within their group. Do not link blocks by line number.
+ 
+-主块：
++The examples use `BEGIN` and `END` as placeholders. Replace them with the reserved markers only when generating source notes. In documents, fixtures, and protocol examples, use placeholders or split strings. Do not create text that looks like a live cleanup block.
++
++Main block:
+ 
+ ```text
+ // BEGIN cancel-01/client
+-// 目标：支持用户取消请求。
+-// 背景：页面退出后请求仍继续执行。
+-// 方案：由页面创建信号，经 client 传递到 transport。
+-// 本块：为请求入口增加 signal 参数。
+-// 关联：cancel-01/transport、cancel-01/ui。
++// Goal: Let the user cancel requests.
++// Context: Requests continue after the page closes.
++// Approach: Pass a page-owned signal through the client to the transport.
++// This block: Add a signal parameter at the request entry.
++// Related: cancel-01/transport, cancel-01/ui.
+ // END cancel-01/client
+ ```
+ 
+-关联块：
++Related block:
+ 
+ ```text
+ // BEGIN cancel-01/transport
+-// 目标：支持用户取消请求。
+-// 本块：将 signal 传给 fetch，保持错误传播行为。
+-// 主说明：cancel-01/client。
+-// 审查：主动取消不应显示为网络故障，此项尚待验证。
++// Goal: Let the user cancel requests.
++// This block: Pass the signal to fetch and preserve error propagation.
++// Main note: cancel-01/client.
++// Review: User cancellation must not appear as a network failure. This is not yet verified.
+ // END cancel-01/transport
+ ```
+ 
+-主块放在最能解释整体意图的位置。关联块可跨文件，通过组 ID 全局搜索。主块移动或删除时更新引用；整个逻辑组撤销时移除对应说明。部分改动提交后保留的说明要注明当前剩余范围，不能继续引用已清理的主块。
++Place the main block where it best explains the complete intent. Related blocks may span files. Find them by the group ID.
+ 
+-支持的注释包装按实际语言选择：
++If the main block moves or is deleted, update its references. If the whole logical group is withdrawn, remove its notes. After a partial commit, describe the remaining scope. Do not reference a main block that was cleaned.
+ 
+-| 语言形式 | 每行写法 |
++Use the actual language's comment wrapper:
++
++| Language form | Each line |
+ | --- | --- |
+-| C/Swift/TypeScript 等行注释 | `// 内容` |
+-| Python/Shell 等行注释 | `# 内容` |
+-| SQL/Lua 等行注释 | `-- 内容` |
+-| Lisp 等行注释 | `; 内容` |
+-| CSS 等块注释 | `/* 内容 */`，每行各自闭合 |
+-| HTML/XML 注释 | `<!-- 内容 -->`，每行各自闭合 |
++| C, Swift, TypeScript line comments | `// Text` |
++| Python or Shell line comments | `# Text` |
++| SQL or Lua line comments | `-- Text` |
++| Lisp line comments | `; Text` |
++| CSS block comments | `/* Text */`, closed on every line |
++| HTML or XML comments | `<!-- Text -->`, closed on every line |
+ 
+-不要创建跨多行未闭合的注释包装；不要嵌套说明块。说明中的内容不能包含该语言的注释终止符或二次起始符。清理预览只检查格式，无法证明这些文本位于真实语言注释中；Agent 必须先排除字符串、模板字面量和文档字符串中的示例。
++Do not leave a comment wrapper open across lines. Do not nest note blocks. Note text must not contain its language's comment terminator or another comment opener.
+ 
+-说明应提供代码之外的信息，而不是把赋值或函数调用翻译成自然语言。长期有效的约束如需保留，应另写普通代码注释；不得通过只删除特殊标记来把整段临时说明混入提交。
++The cleanup preview checks format only. It cannot prove that text is a real language comment. First exclude examples inside strings, template literals, and docstrings.
++
++Explain information absent from the code. Do not merely restate assignments or function calls. Put necessary permanent constraints in separate ordinary comments. Do not remove only the markers to commit a whole temporary explanation.
+--- before/skills/dev/commit-guard/SKILL.md
++++ after/skills/dev/commit-guard/SKILL.md
+@@ -1,30 +1,36 @@
+ ---
+ name: commit-guard
+-description: 检查 Agent Git 提交的内容保护、解释提交被阻断的原因或诊断内置提交 hook 时使用。当前规则阻止临时 code-review 说明进入提交；不负责生成或清理说明，不提供推送扫描、密钥扫描或通用代码质量审查。
++description: Check Agent Git commit content, explain blocked commits, or diagnose the built-in commit Hook. The current rule blocks temporary code-review notes in commits. Excludes note generation and cleanup, push scanning, secret scanning, and general code review.
+ ---
+ 
+ # Commit Guard
+ 
+-## 职责
++## Responsibility
+ 
+-负责提交内容检查和阻断诊断。内置保护默认开启，独立于是否调用本 Skill；调用本 Skill 不会自动提交、暂存、清理文件或改变 hook 设置。
++Own commit-content checks and block diagnostics. The built-in protection is enabled by default, independently of Skill invocation. Calling this Skill does not stage, commit, clean files, or change Hook settings.
+ 
+-当前对仓库根目录 `.csl-agent-kit/` 之外的完整暂存内容搜索保留字符串（`@code` 与 `-review` 无间隔拼接）。该目录及其全部子目录豁免检查，以保留任务证据和测试材料原文；同名嵌套目录或相似前缀目录不豁免。检查范围内任何位置命中均拒绝，包括字符串、行尾、文档示例和二进制内容，不要求注释前缀或完整 begin/end。规则、支持的提交形式与覆盖限制见 [提交保护边界](references/commit-guard.md)，唯一检查实现为 [check-commit.js](scripts/check-commit.js)。不要把检查通过解释为代码正确、没有密钥或可安全推送。
++Search complete staged content outside the repository-root `.csl-agent-kit/` directory. The reserved string joins `@code` and `-review` without a gap. Exempt the root directory and all its descendants to preserve task evidence and test material. Nested directories with that name and similar prefixes remain checked.
+ 
+-## 检查与诊断
++Any match in scope blocks the commit. This includes strings, line endings, document examples, and binary content. A comment prefix or complete begin/end block is not required.
+ 
+-1. 明确实际仓库、宿主、待执行命令和暂存内容；工作区仍有说明但 index 干净时允许提交。
+-2. 使用 `agent-hooks` 查看 `inner:code-inline-review-commit` 在实际宿主的配置、校验和生效状态。配置有效不等于当前会话已加载或实际执行。
+-3. 内置 hook 仅对可见的 `git commit` 调用执行检查，命中标记或无法完成检查时阻断，并报告位置或失败原因。其他所有 Git 子命令直接放行，包括 stash、merge、rebase 和别名；包含其他子命令的调用若另有可见的 `git commit`，仍检查该提交入口。检查器只读，不执行收到的提交命令。
+-4. 提交被阻断时解释原因和可行修复。用户授权清理说明后，交由 `code-inline-review` 的清理流程处理；本 Skill 不复制其注释格式、生成或删除算法。
+-5. 修复后重新检查实际 index。暂存与提交使用独立、顺序调用，保留部分暂存选择，不通过包装命令、禁用 hook 或其他入口绕过。
++Read [protection boundaries](references/commit-guard.md) for supported commands and limits. [check-commit.js](scripts/check-commit.js) is the sole checker. Passing does not prove code correctness, absence of secrets, or push safety.
+ 
+-## 内置 hook 接入
++## Check and Diagnose
+ 
+-`inner:code-inline-review-commit` 是本 Skill 的审查标记规则，保留历史 ID 以兼容已有启用／禁用设置。注册文件及薄脚本入口仍位于 `agent-hooks` 的受控目录，后者只调用本 Skill 的检查器；`agent-hooks` 负责发现、调度和宿主适配，不拥有内容规则。
++1. Identify the actual repository, host, proposed command, and staged content. Working-tree notes may remain when the index is clean.
++2. Use `agent-hooks` to inspect `inner:code-inline-review-commit` for that host. Check configuration, validation, and effective state. Valid configuration does not prove current-session loading or execution.
++3. The Hook checks only visible `git commit` calls. A marker or incomplete check blocks the call with its location or failure reason. All other Git subcommands pass directly, including stash, merge, rebase, and aliases. A separate visible `git commit` in the same invocation still receives a check. The checker is read-only. It never executes the supplied commit command.
++4. Explain a block and available repairs. If the user authorizes note cleanup, use `code-inline-review`. Do not duplicate its format, generation, or deletion algorithm.
++5. After repair, check the actual index again. Stage and commit in separate sequential calls. Preserve partial staging. Do not bypass checks through wrappers, Hook disabling, or another entry point.
+ 
+-保护仅覆盖 CSL Hooks 可见的 Agent shell 调用；不安装原生 Git hooks，不检查外部终端／GUI，也不扫描 `git push` 的提交历史。不要以本 Skill 的名称承诺尚未实现的防泄露或远端强制保护。
++## Built-in Hook Integration
+ 
+-## 验证
++`inner:code-inline-review-commit` is this Skill's review-marker rule. Keep the historical ID for existing enable/disable settings. Its registration and thin entry script stay in Agent Hooks' managed directory. The entry script only calls this checker. Agent Hooks owns discovery, dispatch, and host adaptation, not the content rule.
+ 
+-维护时核对 index 与工作区分离、完整文件扫描、失败阻断及 hook 调用链。路由边界见 [触发案例](evals/trigger_cases.json)；修改包后运行 skill-quality，不把静态门禁当作实际宿主已生效的证据。
++Protection covers only Agent shell calls visible to CSL Hooks. It installs no native Git Hook. It checks neither external terminals/GUI nor `git push` history. Do not promise unimplemented data-leak prevention or remote enforcement.
++
++## Verify
++
++For maintenance, check index/working-tree separation, complete-file scanning, failure blocking, and the Hook call chain. Routing cases are in [trigger cases](evals/trigger_cases.json).
++
++Run skill-quality after package changes. Static checks do not prove that a host has loaded or enforced the rule.
+--- before/skills/dev/commit-guard/references/commit-guard.md
++++ after/skills/dev/commit-guard/references/commit-guard.md
+@@ -1,34 +1,53 @@
+-# 提交保护边界
++# Commit Protection Boundaries
+ 
+-`commit-guard` 拥有检查逻辑与规则语义。内置规则 `inner:code-inline-review-commit` 使用 Agent Hooks 的 `before-tool` / `run-script`，默认启用；保留历史 ID 以尊重已有启用／禁用设置。注册文件及薄入口留在 agent-hooks 的受控目录，薄入口调用本 Skill 的 `scripts/check-commit.js`。它不依赖用户本次是否调用任何 Skill。通过 agent-hooks CLI 查看实际宿主状态，升级 Pi 扩展后需 `/reload` 或重新启动会话。
++`commit-guard` owns the checker and rule semantics. The default-enabled `inner:code-inline-review-commit` rule uses Agent Hooks' `before-tool` / `run-script` event. Preserve its historical ID and existing enable/disable settings.
+ 
+-## 判定
++Registration and the thin entry script stay in Agent Hooks' managed directory. The entry calls this Skill's `scripts/check-commit.js`. Protection does not depend on any Skill invocation. Inspect actual host status through the Agent Hooks CLI. After updating the Pi extension, use `/reload` or restart the session.
+ 
+-对可见的 `git commit` 调用做受限参数解析；其他 Git 子命令直接放行。不执行传入的 shell 文本来探测效果。支持 `git -C <目录> commit -m <消息>`、`-F`、`--amend --no-edit` 等显式暂存提交流程。检查实际仓库根目录 `.csl-agent-kit/` 之外整个 index 的文件内容，包含未改动行；从子目录调用也扫描相同范围。根目录 `.csl-agent-kit/` 下的全部内容豁免审查标记检查，保留任务证据和测试材料原文；同名嵌套目录及相似前缀目录仍检查。匹配由 `@code` 与 `-review` 无间隔拼接得到的保留字符串；使用固定字符串搜索，区分大小写。任何位置命中均拒绝，不依赖注释前缀、文件类型或 begin/end 的完整性。
++## Decision Rules
+ 
+-| 情况 | 行为 |
++Parse only limited arguments for visible `git commit` calls. Pass all other Git subcommands directly. Never execute supplied shell text to probe its effect.
++
++Supported staged workflows include `git -C <directory> commit -m <message>`, `-F`, and `--amend --no-edit`.
++
++Scan complete index file contents, including unchanged lines, outside repository-root `.csl-agent-kit/`. Calls from a subdirectory use the same scope. Exempt that root directory and all descendants to preserve task evidence and test material. Nested namesakes and similar prefixes remain checked.
++
++Join `@code` and `-review` without a gap to form the reserved string. Search it as a case-sensitive fixed string. Reject any match, regardless of comment syntax, file type, or complete begin/end markers.
++
++| Condition | Behavior |
+ | --- | --- |
+-| index 干净，工作区或未跟踪文件有说明 | 放行，不清理工作区 |
+-| 根目录 `.csl-agent-kit/` 及其子目录中的暂存内容有保留字符串 | 豁免审查标记检查，保留原文 |
+-| 豁免目录外的 index 任意位置有保留字符串，包括字符串、行尾、文档示例和二进制 | 阻断并报告绝对文件路径与行号 |
+-| 冲突、Git 失败、超时或检查输出超限 | 阻断并说明检查未完成 |
+-| `commit -a`、路径提交、交互暂存，或包含 `git commit` 的组合命令、环境变量前缀、条件语句、重定向、变量展开 | 阻断，要求拆分为显式暂存和独立提交；here-document 结束后的可见 `git commit` 也检查 |
+-| 除 `commit` 外的所有 Git 子命令，包括 `stash`、`merge`、`rebase`、`cherry-pick`、`revert`、`am` 和别名 | 直接放行，不检查是否产生提交对象；它们的参数、包装或组合形式也不因本规则被阻断，除非其中另有可见的 `git commit` |
++| The index is clean, but working-tree or untracked files contain notes | Allow. Do not clean the working tree. |
++| Staged content under repository-root `.csl-agent-kit/` contains the reserved string | Exempt the content from marker checks. Preserve it. |
++| Any other index location contains the reserved string | Block and report the absolute path and line. This includes strings, line endings, document examples, and binaries. |
++| Conflicts, Git failure, timeout, or excessive checker output prevent completion | Block and explain that the check is incomplete. |
++| `commit -a`, path commits, interactive staging, or compound commands contain `git commit` | Block. Require explicit staging and a separate commit. |
++| A commit call uses environment prefixes, conditionals, redirects, or variable expansion | Block. Require explicit staging and a separate commit. Check visible commits after a here-document terminator too. |
++| Any Git subcommand other than `commit`, including stash, merge, rebase, cherry-pick, revert, am, and aliases | Allow without checking whether it creates commits. Arguments, wrappers, and compound forms do not change this exemption. A separate visible `git commit` still receives a check. |
+ 
+-hook 不修改工作区、index、Git 配置或 hooksPath，不自行清理或重新暂存。需要修复时请用户修复或明确授权 Agent 清理；不能重试另一种包装命令绕过。
++The Hook changes neither files, index, Git configuration, nor hooksPath. It does not clean or restage content. Ask the user to repair a problem, or obtain explicit authorization for Agent cleanup. Do not retry another wrapper to bypass a block.
+ 
+-## 宿主与故障
++## Hosts and Failures
+ 
+-Pi 的 `tool_call` 将检查器返回的阻断结果交给宿主；Codex/Claude Code 使用原生 PreToolUse 返回码。`on-error: block` 使本规则的脚本启动失败、超时和非零退出也阻断调用；其他普通脚本保留原有尽力执行语义。
++Pi's `tool_call` forwards the checker block to the host. Codex and Claude Code use native PreToolUse return codes.
+ 
+-规则源或启用配置损坏必须修复后再声称保护生效。宿主只加载旧版本、禁用规则、未安装插件或不经过对应工具调用时，没有保护保证。外部控制面可用 `csl-agent-kit agent-hooks disable inner:code-inline-review-commit` 恢复故障；Agent 不得为了完成提交自行禁用规则。
++With `on-error: block`, checker launch failure, timeout, and nonzero exit also block the call. Other ordinary scripts retain their existing best-effort behavior.
+ 
+-## 明确限制
++Repair corrupt rule sources or enable settings before claiming active protection. Old host code, disabled rules, missing plugins, and calls outside the relevant tool have no protection guarantee.
+ 
+-这是 Agent 的提交前检查，不是 Git 服务端或操作系统沙箱。它不检查外部终端/GUI，也无法证明任意 Python/Node/shell 脚本、远端工具、隐藏 shell 函数或扩展私自执行的 Git 调用。Agent 必须直接调用 Git，不得通过这些方式绕过。
++An external control plane can use `csl-agent-kit agent-hooks disable inner:code-inline-review-commit` for recovery. The Agent must not disable the rule to finish a commit.
+ 
+-检查与 Git 真正创建提交之间不持有跨进程锁。不得把暂存/修改 index 与提交并行调用，也不要在检查期间由其他进程改变 index；原生 Git hooks 也可能改变内容。第一版不声称消除了这类竞态或对恶意绕过提供绝对保证。需要跨客户端和并发写入的强制保障时，应另行设计 Git/CI 层检查。
++## Limits
+ 
+-标记是保留协议，除根目录 `.csl-agent-kit/` 的明确豁免外，同形文本一律阻断，不区分是否真正的审查说明。协议实现、文档和夹具用占位符、转义或拆分字符串表示；不提供其他文件或扩展名豁免。说明的生成、维护和授权清理由 `code-inline-review` 负责，本检查器不承担这些职责。检测只保证对暂存字节中完整保留字符串的匹配，不声称识别去掉标记后的自然语言或编码／变形后的文本；不得删除或改写标记来夹带真实临时说明。
++This is an Agent pre-commit check. It is neither a Git server check nor an operating-system sandbox. External terminals and GUI calls are not checked.
+ 
+-当前不检查 `git push` 的待推送提交历史，不实现密钥扫描或通用代码质量规则。提交检查通过不能作为这些内容已通过检查的证据。
++The check cannot prove arbitrary Python, Node, or shell scripts are safe. It also cannot inspect hidden shell functions, remote tools, or extensions that invoke Git privately. Agents must call Git directly and must not use these paths to bypass protection.
++
++No cross-process lock spans the check and Git's actual commit creation. Never stage or modify the index in parallel with a commit. Other processes must not change the index during the check. Native Git Hooks can also change content.
++
++The first version does not claim to remove those races or prevent every malicious bypass. Strong enforcement across clients and concurrent writers needs separate Git/CI checks.
++
++The marker is a reserved protocol. Apart from repository-root `.csl-agent-kit/`, every identical string blocks, even when it is not an actual review note. Use placeholders, escapes, or split strings in protocol code, documents, and fixtures. No other file or extension is exempt.
++
++`code-inline-review` owns note generation, maintenance, and authorized cleanup. This checker only matches the complete reserved string in staged bytes. It does not detect natural-language notes without markers, or encoded or altered strings. Never remove or alter markers to smuggle temporary notes into a commit.
++
++The current version checks neither `git push` history, secrets, nor general code quality. Passing a commit check provides no evidence for those checks.
+--- before/skills/domain/yunxiao/SKILL.md
++++ after/skills/domain/yunxiao/SKILL.md
+@@ -1,16 +1,17 @@
+ ---
+ name: yunxiao
+-description: 创建知乎云效 One 普通任务或首次 MR，查询未合并 MR 和 QA，批量审批，以及管理 macOS 审批守护进程和 Dashboard。用户要求创建云效任务、工作项、Yunxiao task 或 One MR 时使用。不用于已有工作项或 MR 的元数据编辑、代码评审、join/restore，以及 GitHub/GitLab PR。
++description: Create a Yunxiao task or create a One MR for the first time. Supports Zhihu only. Also query unmerged MRs and QA, approve batches, and manage the macOS approval daemon and Dashboard. Excludes existing-item metadata edits, code review, join/restore, and GitHub/GitLab PRs.
+ ---
+ 
+ # Yunxiao
+ 
+ ## Prerequisites
+ 
+-- MR／审批脚本需要 Node.js 18+、Git、`classic-level`、`mqtt`，并使用 `YUNXIAO_TOKEN` 或已登录 `one.in.zhihu.com` 的 Chrome/Chromium。Daemon needs `terminal-notifier` on `PATH` for clickable notifications. 普通任务 API 示例仅需 Node.js 18+ 和有效凭据。
++- MR and approval scripts require Node.js 18+, Git, `classic-level`, and `mqtt`. Authentication uses `YUNXIAO_TOKEN` or Chrome/Chromium signed into `one.in.zhihu.com`.
++- The daemon needs `terminal-notifier` on `PATH` for clickable notifications. The ordinary-task API example needs only Node.js 18+ and valid credentials.
+ - Prefer the environment variable. Otherwise the script copies Chrome Local Storage LevelDB to a temporary directory, reads the exact `one.in.zhihu.com/token` record, and validates candidates with a One GET. Never request a token in chat, command arguments, a manifest, or logs.
+-- 创建普通任务时直接使用 [普通任务创建流程](references/task-creation.md)，无需 Git 仓库、MR manifest 或项目链接。现有 `yunxiao.mjs create` 仍仅创建 MR，不能用于创建任务。
+-- MR 创建才需读取 `references/manifest-schema.md` 并按契约收集输入。Never read or invoke `zspec`, and never use `zspec.json` as runtime input.
++- For ordinary tasks, follow [task creation](references/task-creation.md). No Git repository, MR manifest, or project link is required. `yunxiao.mjs create` creates only MRs, not tasks.
++- Read `references/manifest-schema.md` only for MR creation and collect its required inputs. Never read or invoke `zspec`. Never use `zspec.json` as runtime input.
+ 
+ ## Read-Only Queries
+ 
+@@ -54,7 +55,7 @@
+ - `plan` checks the same work item for a matching MR and fails before any push. Otherwise all branches are pushed first; one failed push prevents MR creation, without rolling back prior pushes.
+ - Write requests are not replayed. If a post-preflight race returns an existing MR, the result is `partial`; no checks or union MR are written. Inspect remote state before retrying.
+ - Multi-repository work may partially succeed. A union MR failure does not delete created single-repository MRs.
+-- `plan`, `plan-approvals`, `list-unmerged`, `list-qa`, `daemon status`, and `daemon install --dry-run` perform only local reads plus Yunxiao GETs where applicable. 远端写入限于已授权的普通任务创建、`create --yes`、`approve-all --yes` 和明确安装或重启的 daemon；各自遵守对应流程。
++- `plan`, `plan-approvals`, `list-unmerged`, `list-qa`, `daemon status`, and `daemon install --dry-run` only read locally and use applicable Yunxiao GETs. Remote writes require authorized task creation, `create --yes`, `approve-all --yes`, or explicit daemon installation/restart. Follow each operation's own workflow.
+ - Chrome fallback does not modify browser data, persists no token, deletes its temporary copy, and passes no credential to Git.
+ - Manual existing-MR approval uses the bounded bulk workflow. Unattended approval is allowed only through the separately confirmed daemon workflow. Neither path merges MRs, edits their metadata, performs join/restore, or modifies workspace configuration.
+ 
+--- before/skills/domain/yunxiao/references/daemon-workflow.md
++++ after/skills/domain/yunxiao/references/daemon-workflow.md
+@@ -1,32 +1,34 @@
+-# 云效 MR 自动审批守护进程
++# Yunxiao MR Auto-Approval Daemon
+ 
+-该流程仅用于用户明确要求无人值守批准所有由当前账号负责审批的云效 MR。守护进程不会合并 MR，也不会修改 MR 元数据。
++Use only for an explicit request to approve all eligible Yunxiao MRs assigned to the current account without attendance. The daemon never merges MRs or edits their metadata.
+ 
+-## 运行模型
++## Runtime Model
+ 
+-- 仅支持 macOS，使用当前用户的 `launchd` LaunchAgent。
+-- 作为 MQTT 客户端连接 `wss://mqtt-internal.in.zhihu.com/ws`，仅订阅当前用户私有 Topic。
+-- 启动及 MQTT 重连时，通过 One GET 补扫可能遗漏的 category-15 通知。
+-- 每次写入前重新读取 MR，确认其仍处于打开状态、当前用户仍有审批资格、审批需求尚未满足且当前用户尚未批准。
+-- 审批 POST 不自动重试；写入后重新读取 MR 验证结果。中断或模糊写入只做只读恢复检查。
+-- 仅在远端复核为完整 `approved` 后通过 `terminal-notifier` 发送 macOS 通知，标题和正文包含仓库、MR 编号与标题；点击通知会用默认浏览器打开经过同源校验的 MR URL，其他状态不发送成功通知。
+-- Dashboard 仅绑定 `127.0.0.1:4319`，不提供写操作。
++- macOS only, using the current user's `launchd` LaunchAgent.
++- Connect as an MQTT client to `wss://mqtt-internal.in.zhihu.com/ws`. Subscribe only to the current user's private topic.
++- At startup and MQTT reconnection, use One GETs to recover missed category-15 notifications.
++- Before each write, reread the MR. Confirm it is open, the current user remains eligible, approval is still required, and that user has not approved.
++- Never retry approval POSTs automatically. Reread the MR afterward. After interruption or ambiguous writes, perform only read-only recovery checks.
++- Notify through `terminal-notifier` only after remote verification shows complete `approved` status. Include the repository, MR number, and title in both notification title and body. A click opens the same-origin-validated MR URL in the default browser. Other states receive no success notification.
++- Dashboard binds only to `127.0.0.1:4319` and exposes no writes.
+ 
+-## 安装与管理
++## Install and Manage
+ 
+-npm 安装该工具包后可直接使用 `yunxiao`；Skill 内部也可使用下列脚本路径。安装 daemon 前需确保 `terminal-notifier` 位于当前 `PATH`，其解析后的绝对路径会写入 LaunchAgent。先运行不会写文件或启动进程的预览：
++After npm installation, use `yunxiao` directly or the Skill script paths below. Before installation, require `terminal-notifier` on the current `PATH`. Its resolved absolute path is saved in the LaunchAgent.
++
++First preview without writing files or starting processes:
+ 
+ ```text
+ node <skill-dir>/scripts/yunxiao.mjs daemon install --dry-run
+ ```
+ 
+-展示该计划，并说明安装后会对全部合资格 MR 自动审批，不再逐条请求确认。只有用户明确确认该持久行为后，才能运行：
++Show the plan. Explain that installation enables automatic approval of every eligible MR, without individual confirmation. Require explicit acceptance of that persistent behavior before running:
+ 
+ ```text
+ node <skill-dir>/scripts/yunxiao.mjs daemon install --yes
+ ```
+ 
+-管理命令：
++Management commands:
+ 
+ ```text
+ node <skill-dir>/scripts/yunxiao.mjs daemon status
+@@ -35,15 +37,16 @@
+ node <skill-dir>/scripts/yunxiao.mjs daemon uninstall
+ ```
+ 
+-`start --yes` 会恢复无人值守审批，因此同样需要本次明确确认。`uninstall` 保留历史记录。
++`start --yes` resumes unattended approval and needs explicit confirmation for this execution. `uninstall` retains history.
+ 
+-Dashboard 地址：`http://127.0.0.1:4319`。
++Dashboard: `http://127.0.0.1:4319`.
+ 
+-## 本地状态与安全边界
++## Local State and Safety
+ 
+-- LaunchAgent plist、审批历史和日志均使用当前用户私有权限。
+-- LaunchAgent 仅持久化 `terminal-notifier` 的绝对路径，不持久化 shell 环境中的 `YUNXIAO_TOKEN`；后台运行依赖当前用户已登录 One 的 Chrome Local Storage，只读发现的 Token 不写入 plist、历史或日志。
+-- 历史以 JSONL 保存，Dashboard 展示最近 500 次操作的最终状态和 macOS 通知失败原因。
+-- 状态包括 `approved`、需人工复核的 `partial`、`skipped`、`failed` 和尚待恢复核验的 `approving`；SHA 在批准期间变化时不得报告为完整成功。通知发送失败只记录 `macNotificationSent=false` 和错误，不改变已验证的审批状态。
+-- 监听到相同通知、MR SHA 和通知 ID 时不会重复执行写请求。
+-- `daemon run` 是 LaunchAgent 内部入口，不应由 Agent 或用户直接启动。
++- Restrict LaunchAgent plist, approval history, and logs to the current user.
++- Persist only the `terminal-notifier` absolute path in the LaunchAgent, not the Shell's `YUNXIAO_TOKEN`. Background authentication uses signed-in Chrome Local Storage. Do not write discovered tokens to the plist, history, or logs.
++- Store history as JSONL. Dashboard shows the latest 500 operations' final states and macOS notification failures.
++- States include `approved`, manual-review `partial`, `skipped`, `failed`, and recovery-pending `approving`. A SHA change during approval prevents a complete-success claim.
++- Notification failure records `macNotificationSent=false` and the error. It does not change the verified approval state.
++- Repeated notifications with the same notification, MR SHA, and notification ID do not repeat write requests.
++- `daemon run` is an internal LaunchAgent entry point. Neither the Agent nor the user should start it directly.
+--- before/skills/domain/yunxiao/references/manifest-schema.md
++++ after/skills/domain/yunxiao/references/manifest-schema.md
+@@ -6,11 +6,11 @@
+ 
+ ```json
+ {
+-  "title": "收藏面板修复",
++  "title": "Collection panel fix",
+   "workItem": "https://one.in.zhihu.com/task/detail/854385",
+-  "description": "可选的主 MR 描述",
+-  "changeDescription": "修复收藏面板不可选择的问题",
+-  "testDescription": "收藏、取消收藏与回归测试通过",
++  "description": "Optional main MR description",
++  "changeDescription": "Fix collection panel selection",
++  "testDescription": "Collection, removal, and regression checks passed",
+   "platform": "ios",
+   "shellBranch": "dev",
+   "shellRepo": "zhihu/osee2unified",
+@@ -77,7 +77,7 @@
+    export YUNXIAO_TOKEN='Bearer …'
+    ```
+ 
+-2. When the environment variable is absent, use `classic-level` to open a temporary read-only copy of Local Storage LevelDB from local Chrome/Chromium `Default` and `Profile N` profiles. Read the exact `one.in.zhihu.com/token` record and select a valid candidate through a One GET request.
++2. When the environment variable is absent, use `classic-level` to open a temporary read-only Local Storage LevelDB copy. Supported sources include local Chrome/Chromium `Default` and `Profile N` profiles. Read the exact `one.in.zhihu.com/token` record and select a valid candidate through a One GET request.
+ 
+ The environment variable may omit the `Bearer ` prefix. Never place a real token in chat, a manifest, shell arguments, task records, or persistent logs. The script does not print or persist tokens, modify Chrome data, or pass a token to Git subprocesses. It deletes the temporary database copy immediately after reading it. If the dependency is missing, run `npm install` in the Skill repository or set the environment variable explicitly.
+ 
+@@ -93,7 +93,7 @@
+ 6. Mark self-test on each new MR and, when QA is provided, submit the QA check.
+ 7. When at least two single-repository MRs succeed and no existing-MR race occurs, call `POST /api/v1/app_releases` to create the union MR.
+ 
+-If a race after preflight still makes the server return business code `11107`, the script reads the existing MR, returns `partial`, and does not sync its checks or create a union MR. No other failed write request is retried automatically.
++If a post-preflight race returns business code `11107`, the script reads the existing MR and returns `partial`. In that case, it neither syncs checks nor creates a union MR. No other failed write request is retried automatically.
+ 
+ ## Output and Exit Codes
+ 
+--- before/skills/domain/yunxiao/references/task-creation.md
++++ after/skills/domain/yunxiao/references/task-creation.md
+@@ -1,16 +1,20 @@
+-# 创建云效 One 普通任务
++# Create a Yunxiao One Task
+ 
+-## 适用范围与依据
++## Scope and Evidence
+ 
+-适用于用户要求新建知乎云效普通任务／工作项。任务和 MR 是不同对象；不要求先提供代码仓库或项目链接。已有 `scripts/yunxiao.mjs create` 创建的是 MR，不支持此接口，不要编造 `create-task` 子命令。
++Use for an explicit request to create an ordinary Zhihu Yunxiao task/work item. Tasks and MRs are different objects. A task needs no repository or project link.
+ 
+-依据：用户于 2026-11-05 提供的浏览器创建请求及成功响应。接口为 `POST https://one.in.zhihu.com/api/v4/tasks`，JSON 请求和响应。样例任务 ID 为 `875704`，`code=0`；该任务已创建，不应再次发送样例。本文只保留接口字段，不保留 Bearer token、Cookie 或完整人员资料。
++Existing `scripts/yunxiao.mjs create` creates MRs, not tasks. Do not invent a `create-task` subcommand.
+ 
+-## 输入与请求体
++The user supplied a successful browser request/response on 2026-11-05. Its endpoint is `POST https://one.in.zhihu.com/api/v4/tasks`, using JSON. Historical task `875704` returned `code=0` and already exists. Do not resend that example.
+ 
+-先从当前用户请求及已核实的上下文确定标题和负责人 ID。不能仅因历史样例使用某个 ID 就把所有任务分配给该人；不能用姓名、邮箱或未核实的登录身份猜 ID。缺少负责人 ID 时只询问该项或从可信的当前人员数据核实。
++Retain interface fields only. Exclude Bearer tokens, cookies, and complete personnel data.
+ 
+-以下为已观察到的请求形状，不代表所有字段都是服务端必填字段：
++## Inputs and Request Body
++
++Resolve the title and numeric assignee ID from the current request and verified context. A historical example does not select that assignee for future tasks. Do not infer IDs from names, email, or an unverified login identity. If missing, ask only for that ID or verify trusted current personnel data.
++
++This is the observed historical payload, not proof that every field is server-required. Chinese business values are preserved as an exact source example:
+ 
+ ```json
+ {
+@@ -25,28 +29,30 @@
+ }
+ ```
+ 
+-| 字段 | 已确认含义与使用约束 |
++| Field | Verified meaning and limits |
+ | --- | --- |
+-| `title` | 用户要求的任务标题，非空字符串；示例标题不是默认值。 |
+-| `assigneeId` | 负责人数字 ID；`6833` 仅是来源样例，执行时替换为已确认的负责人。 |
+-| `type: 1` | 普通任务。不要因为标题包含“修复”就称为缺陷类型。 |
+-| `priority: 5` | 响应映射为 P4；普通任务无其他要求时可采用该样例默认值并说明。其他枚举未核实。 |
+-| `mode` | 样例为 `极简模式`。 |
+-| `taskBindEntityList` | 样例为空数组，响应 `projectId`、`projectName` 为 null，说明这种无项目绑定的创建已成功。 |
+-| `bindEventType` | 保留样例值 `0`；未核实其他取值。 |
+-| `attentionUserIds` | 样例为空数组，没有关注人。 |
++| `title` | The requested non-empty title. The historical title is not a default. |
++| `assigneeId` | Numeric assignee ID. `6833` is historical data, not a default. Replace it with the verified assignee. |
++| `type: 1` | Ordinary task. A title mentioning a fix does not make it a defect type. |
++| `priority: 5` | The response maps it to P4. With no other priority request, this example default may be used and disclosed. Other enum values are unverified. |
++| `mode` | The observed literal value is `极简模式`. |
++| `taskBindEntityList` | The sample is empty. Null response `projectId` and `projectName` show successful creation without a project binding. |
++| `bindEventType` | Preserve sample value `0`. Other values are unverified. |
++| `attentionUserIds` | The sample is empty, without followers. |
+ 
+-用户要求绑定项目、描述、其他类型或优先级时，先核实对应写入结构；不要从响应中存在某字段就推断它可写，也不要静默丢弃用户要求。当前证据只覆盖上述极简普通任务。
++For requested project binding, descriptions, other types, or priorities, verify the write structure first. A response field does not prove writability. Do not silently discard user requirements. Evidence here covers only this minimal ordinary-task form.
+ 
+-## 鉴权与执行
++## Authentication and Execution
+ 
+-1. 确定用户确实要求创建任务。提供接口样例、要求更新技能或要求起草内容，不授权实际创建。若用户已给出成功响应，先识别已有任务，避免重复创建。
+-2. 展示即将创建的标题、负责人、普通任务类型、P4 优先级和无项目绑定状态；已有明确创建授权且字段无歧义时继续，不为已确定的信息重复询问。
+-3. 优先读取环境变量 `YUNXIAO_TOKEN`，兼容原始 token 和 `Bearer ...`。现有 MR 脚本具备 Chrome Local Storage 读取能力，但本页的独立示例只读取环境变量，不应宣称自动复用了 Chrome 回退。变量不可用时，可按主技能既有凭据流程在内存中获取；不得打印或持久化凭据，也不得要求用户在聊天中发送 token。
+-4. 发送一次 POST，固定同源地址，禁止自动重定向和自动重试。用结构化 JSON 序列化，不能将标题拼接进 shell 命令。请求只需表达 JSON 和鉴权；不要复制浏览器完整 Cookie、`sec-ch-ua` 或追踪字段。来源请求同时携带 Bearer 和 Cookie；仅 Bearer 的任务创建尚未现场验证，不能据此保证所有部署都不需要额外会话信息。明确鉴权失败时核实登录状态，不盲目重放。
+-5. 校验 HTTP 成功、响应可解析且 `code === 0`、`data.id` 为正整数，并核对返回标题和负责人。若状态未知或数据不匹配，保留已返回的任务 ID 并核查远端，不重新创建。
++1. Confirm an actual creation request. API examples, Skill maintenance, and drafting do not authorize remote creation. If a successful response was supplied, identify that existing task first.
++2. Show the title, assignee, ordinary-task type, P4 priority, and absent project binding. With clear creation authorization and unambiguous fields, continue without asking for settled information again.
++3. Prefer `YUNXIAO_TOKEN`, accepting either a raw token or `Bearer ...`. Existing MR scripts support Chrome Local Storage, but the standalone example below reads only the environment. Do not claim it automatically uses Chrome fallback. If the variable is absent, use the main Skill's existing credential process in memory. Never print, persist, or request credentials in chat.
++4. Send one POST to the fixed same-origin address. Disable redirects and automatic retries. Serialize structured JSON. Do not interpolate the title into a Shell command. Send only JSON/authentication headers, not browser cookies, `sec-ch-ua`, or tracking fields. The observed request used both Bearer and Cookie. Bearer-only task creation remains unverified. Do not promise that every deployment needs no session data. On explicit authentication failure, check login state instead of replaying blindly.
++5. Require HTTP success, parseable JSON, `code === 0`, and a positive integer `data.id`. Compare the returned title and assignee. For unknown or mismatched results, retain any returned ID and inspect remote state. Do not create again.
+ 
+-以下示例从权限为 `0600` 的临时 JSON 文件读取上述请求体；文件不能含凭据，使用后删除。命令中的 `<payload.json>` 是待替换的文件路径。只有实际获得创建授权时才执行，维护技能时不要运行此示例：
++The example reads the payload from a temporary JSON file with mode `0600`. Keep credentials out of that file and delete it afterward. Replace `<payload.json>` with its actual path.
++
++Run this example only with actual task-creation authorization, never during Skill maintenance:
+ 
+ ```sh
+ node --input-type=module - '<payload.json>' <<'NODE'
+@@ -54,10 +60,10 @@
+ const body = JSON.parse(await readFile(process.argv[2], 'utf8'));
+ if (typeof body.title !== 'string' || !body.title.trim()
+     || !Number.isSafeInteger(body.assigneeId) || body.assigneeId <= 0) {
+-  throw new Error('标题或负责人 ID 无效');
++  throw new Error('Invalid title or assignee ID');
+ }
+ const raw = process.env.YUNXIAO_TOKEN?.trim();
+-if (!raw) throw new Error('缺少 YUNXIAO_TOKEN；不要在聊天或命令参数中传递凭据');
++if (!raw) throw new Error('Missing YUNXIAO_TOKEN. Do not supply credentials in chat or command arguments.');
+ const authorization = /^Bearer\s+/i.test(raw) ? raw : `Bearer ${raw}`;
+ let response;
+ try {
+@@ -73,16 +79,16 @@
+     body: JSON.stringify(body),
+   });
+ } catch {
+-  throw new Error('创建结果未知；先核查远端任务，禁止自动重试');
++  throw new Error('Creation outcome unknown. Inspect remote tasks. Do not retry automatically.');
+ }
+ let result;
+ try { result = await response.json(); }
+-catch { throw new Error('响应无法解析；先核查远端任务，禁止自动重试'); }
++catch { throw new Error('Unparseable response. Inspect remote tasks. Do not retry automatically.'); }
+ const task = result?.data;
+ if (!response.ok || result?.code !== 0
+     || !Number.isSafeInteger(task?.id) || task.id <= 0) {
+-  // 不输出可能包含人员信息或会话数据的原始响应。
+-  throw new Error(`创建未获有效成功确认（HTTP ${response.status}）；核查远端后再决定下一步`);
++  // Do not print raw responses containing personnel or session data.
++  throw new Error(`Creation not confirmed (HTTP ${response.status}). Inspect remote state before the next action.`);
+ }
+ console.log(JSON.stringify({
+   id: task.id,
+@@ -93,14 +99,14 @@
+   status: task.status,
+ }));
+ if (task.title !== body.title || task.assigneeId !== body.assigneeId) {
+-  throw new Error('已返回任务 ID，但标题或负责人不匹配；核查该任务，禁止重新创建');
++  throw new Error('Returned ID has a mismatched title or assignee. Inspect that task. Do not create again.');
+ }
+ NODE
+ ```
+ 
+-## 结果与重复创建防护
++## Results and Duplicate Prevention
+ 
+-来源成功响应的最小相关字段为：
++These are minimal fields from the historical successful response. Preserve source-language values as quoted response data:
+ 
+ ```json
+ {
+@@ -117,6 +123,8 @@
+ }
+ ```
+ 
+-报告任务 ID、标题、负责人、类型、优先级和状态；仅在已核实实际页面 URL 时提供详情链接，不猜 URL 格式。不要输出完整人员对象、邮箱或登录资料。
++Report ID, title, assignee, type, priority, and status. Give a detail URL only after verifying the actual page. Do not guess URL structure. Exclude complete personnel objects, email addresses, and login data.
+ 
+-接口未提供已验证的幂等键。超时、断连、重定向、非 JSON 或含糊的服务端失败都可能留下已创建对象，不能自动重试。先在 One 页面或已验证的只读查询中按标题、负责人、创建时间核查，发现已有对象则复用；无法确定时报告“创建结果未知”。本资料未验证任务详情或搜索 GET 接口，不编造路径。
++No idempotency key is verified. Timeout, disconnection, redirects, non-JSON, or ambiguous server failure may leave a created task. Never retry automatically.
++
++First inspect One or a verified read-only query by title, assignee, and creation time. Reuse an existing object. If uncertainty remains, report an unknown creation outcome. Task-detail and search GET endpoints are unverified here. Do not invent their paths.
+--- before/skills/meta/agent-guard/references/tool-contract.md
++++ after/skills/meta/agent-guard/references/tool-contract.md
+@@ -1,79 +1,108 @@
+-# Guard 工具契约
++# Guard Tool Contract
+ 
+-本技能通过当前宿主提供的 `guard_manage` 管理 Guard。当前实现来自 CSL Agent Kit 的 Pi 扩展，目标自动绑定当前持久 Pi 会话。首版验证范围为 macOS/Rex，需要 Node.js 22.19 或更高版本及兼容的 Pi SDK。不能通过配置指定另一个会话或把其他宿主当作目标。单独安装本技能不包含扩展、SDK 或后台进程。
++Use the current host's `guard_manage` tool. CSL Agent Kit provides it through a Pi extension. The target is automatically the current persistent Pi session.
+ 
+-Guard 定时读取目标状态和公开历史，必要时向主 Agent 发送带来源的继续提示。文件操作、命令执行及其他业务动作由主 Agent 按已有授权执行。用户要求“让 Guard 执行某事”时，应保留其业务目标，同时解释这一执行方式；需要脱离主会话存活的作业不属于当前能力。
++The first validated platform is macOS/Rex, with Node.js 22.19 or newer and a compatible Pi SDK. Configuration cannot select another session or host. Installing this Skill alone provides no extension, SDK, or daemon.
+ 
+-## 参数
++Guard checks target state and public history periodically. When needed, it sends the main Agent a source-marked continuation prompt. The main Agent performs file, command, and business actions under existing authorization.
+ 
+-工具参数只有 `action`、可选的 `guardId` 和可选的 `config`。`config` 必须是 JSON 字符串，不能直接传对象。用标准 JSON 序列化构造它，保留用户文字，不拼成 Shell 命令。
++If the user asks Guard to perform work, retain the goal and explain this execution model. Jobs that must outlive the main session are outside current support.
+ 
+-| action | guardId | config 内容 | 核验方式 |
++## Tool Arguments
++
++Arguments are `action`, optional `guardId`, and optional `config`. `config` must be a JSON string, not an object. Use standard JSON serialization and preserve user text. Never build a Shell command from it.
++
++| action | guardId | config | Verification |
+ | --- | --- | --- | --- |
+-| `list` | 无 | 无 | 当前会话的 Guard 摘要列表。 |
+-| `create` | 无 | 完整创建对象 | 取得新 ID，再 `inspect` 核对配置和实际状态。 |
+-| `inspect` | 完整 ID | 无 | 摘要含目标、职责、完成条件、计划、模型、状态、最近行动和错误。 |
+-| `schedule` | 完整 ID | 新计划对象 | 再 `inspect` 核对计划与下次唤醒；不自动恢复暂停状态。 |
+-| `configure` | 完整 ID | 仅要修改的配置字段 | 再 `inspect` 核对新值；当前轮次未结束时可能被拒绝。 |
+-| `pause` | 完整 ID | 无 | 自动监督暂停，daemon 保留。 |
+-| `resume` | 完整 ID | 无 | 用户显式恢复，复查实际状态；重启回执也可能只是 `starting`。 |
+-| `stop` | 完整 ID | 无 | 确认停止回执；timer 和当前轮次停止，定义与会话保留。 |
+-| `delete` | 完整 ID | 无 | 用户明确要求删除时使用；停止确认后移除定义，历史与账本保留，再 `list` 核对。 |
+-| `open` | 完整 ID | 无 | 按用户要求打开／聚焦 Rex 查看终端；这不证明 Guard 已运行。 |
++| `list` | None | None | Read summaries for the current session. |
++| `create` | None | Complete creation object | Obtain the ID, then inspect saved configuration and actual state. |
++| `inspect` | Full ID | None | Read goal, responsibilities, criteria, schedule, model, state, recent action, and errors. |
++| `schedule` | Full ID | New schedule object | Inspect the schedule and next wake. Paused state does not resume automatically. |
++| `configure` | Full ID | Only requested configuration fields | Inspect new values. An active turn may cause rejection. |
++| `pause` | Full ID | None | Pause automatic supervision while retaining the daemon. |
++| `resume` | Full ID | None | Require an explicit request and check actual state. Restart acknowledgement may still be `starting`. |
++| `stop` | Full ID | None | Stop timers and the active turn, save state, and confirm executor exit. Keep the definition and session. |
++| `restart` | Full ID | None | Confirm old executor exit, then start the same Guard with its configuration and session. Inspect initialization state. |
++| `delete` | Full ID | None | Require an explicit deletion request. Confirm stopping, remove the definition, then list again. History and ledger remain. |
++| `open` | Full ID | None | Open or focus the Rex viewer only when requested. This does not prove Guard is running. |
+ 
+-ID 从真实 `list` 或 `create` 结果获得，使用完整值。选择已有 Guard 时核对名称、目标、职责、计划及状态；同名不等于同一职责。用户明确要求全部时，逐个操作当前列表中的目标并逐项报告结果；部分成功不能报告全部成功。
++Use the full ID from actual `list` or `create` output. For an existing Guard, check its name, goal, responsibilities, schedule, and state. Matching names do not prove matching responsibilities.
+ 
+-## 创建对象
++For an explicit all-Guards request, process the current list individually and report each result. Partial success is not complete success.
+ 
+-必需字段为 `name`、`goal`、非空的 `completionCriteria` 数组。技能应同时明确提供 `role`、`responsibilities` 和 `schedule`，避免依赖交互向导。职责和完成条件各最多 20 条；完成条件至少一条。只写当前用户授权的检查与推进范围，不把新的实施、发布或确认权限塞入配置。
++## Creation Object
+ 
+-下例是配置对象；调用工具时将整个对象序列化一次，作为 `config` 的字符串值：
++Required fields are `name`, `goal`, and a non-empty `completionCriteria` array. Also provide `role`, `responsibilities`, and `schedule` explicitly, without an interactive wizard.
++
++Responsibilities and criteria each allow at most 20 entries. Criteria require at least one. Include only currently authorized checks and progress. Configuration grants no new implementation, publication, or approval authority.
++
++This example is an object. Serialize it once as the tool's `config` string:
+ 
+ ```json
+ {
+-  "name": "交付监督",
+-  "role": "检查当前任务的交付条件",
+-  "goal": "监督当前已经授权的任务达到约定交付条件",
++  "name": "Delivery supervision",
++  "role": "Check the current task's delivery conditions",
++  "goal": "Supervise completion of the already authorized task",
+   "responsibilities": [
+-    "检查未满足的条件与公开进展，必要时提示主 Agent 执行具体下一步",
+-    "遇到等待用户、授权边界或未知结果时保持等待并报告"
++    "Check unmet conditions and public progress. Prompt a concrete next step when needed.",
++    "Wait and report at user decisions, authorization boundaries, or unknown outcomes."
+   ],
+-  "completionCriteria": ["当前任务约定的全部交付条件都有可见证据"],
++  "completionCriteria": ["Every agreed delivery condition has visible evidence."],
+   "schedule": { "intervalSeconds": 300 }
+ }
+ ```
+ 
+-完整工具调用的最小示例：
++A minimal complete tool call:
+ 
+ ```json
+ {
+   "action": "create",
+-  "config": "{\"name\":\"交付监督\",\"role\":\"交付条件检查\",\"goal\":\"监督当前已授权任务完成\",\"responsibilities\":[\"检查进展并提示具体下一步\"],\"completionCriteria\":[\"约定交付条件均有可见证据\"],\"schedule\":{\"intervalSeconds\":300}}"
++  "config": "{\"name\":\"Delivery supervision\",\"role\":\"Check delivery conditions\",\"goal\":\"Supervise the authorized task\",\"responsibilities\":[\"Check progress and prompt the next step\"],\"completionCriteria\":[\"All agreed conditions have visible evidence\"],\"schedule\":{\"intervalSeconds\":300}}"
+ }
+ ```
+ 
+-按实际任务替换目标、职责和条件，不能把示例当成用户已经确认的业务事实。没有明确完成标准且无法从当前任务推导时，先问一个具体问题。未指定频率时采用 300 秒，并在说明中告知用户；默认还会在目标回合结束或错误事件后检查。用户只要定时检查时显式设置 `hooks: ["timer"]`；只要事件检查时设置相应 hooks，并说明没有计时唤醒。
++Replace goals, responsibilities, and criteria with actual task facts. Examples are not user acceptance. Ask one focused question if no completion criteria can be derived.
+ 
+-可选 `hooks` 仅支持 `timer`、`target_settled`、`target_error`，默认三者全部启用。模型和思考级别在创建时从主会话复制；主会话之后换模型不会同步修改现有 Guard。只有用户指定时才传 `model: {"provider":"提供商","id":"模型 ID"}` 和 `thinkingLevel`；不自行更换提供商或承诺未配置模型可用。
++When frequency is unspecified, use 300 seconds and disclose that default. By default, target-turn completion and error events also trigger checks. For timer-only requests, set `hooks: ["timer"]`. For event-only requests, set the requested hooks and explain that no timer will wake Guard.
+ 
+-## 计划与配置修改
++Supported hooks are `timer`, `target_settled`, and `target_error`. All three are enabled by default.
+ 
+-间隔为整数秒，范围是 10 秒至 365 天。五分钟对应 `{"intervalSeconds":300}`；改为十分钟时调用 `schedule`，`config` 为 `"{\"intervalSeconds\":600}"`。
++Creation copies the main session's model and thinking level. Later main-session model changes do not update existing Guards. Supply `model: {"provider":"provider","id":"model-id"}` and `thinkingLevel` only when the user requests them. Do not change providers yourself or promise an unconfigured model.
+ 
+-日历计划使用五字段数字 cron 和 IANA 时区，例如 `{"cron":"*/10 9-18 * * 1-5","timeZone":"Asia/Shanghai"}`。支持 `*`、逗号、范围和步长，不支持秒字段、英文星期名、`L`、`W`、`#`。两种计划形式互斥。日和星期均受限时为“任一匹配”。没有时区时运行时使用当前机器时区；面向特定地区的时间要求必须确认可靠时区。只说“定时”且未指定频率时使用默认间隔；已指定但不受支持的频率或日历条件不能静默改成默认值。
++## Schedule and Configuration Changes
+ 
+-`configure` 只接受 `role`、`goal`、`responsibilities`、`completionCriteria`。修改计划用 `schedule`；名称和 hooks 只在创建时设置，当前工具不能修改。不能通过 `configure` 修改模型、目标会话或 timer。用户仅要求改职责时保留其他字段；修改职责不等于恢复监督。明确返回 `BUSY` 时，可等待当前轮次结束后重试；结果未知时先检查现状，不重复提交，也不擅自暂停或恢复。
++Intervals are integer seconds from 10 seconds through 365 days. Five minutes is `{"intervalSeconds":300}`. For ten minutes, call `schedule` with `config` equal to `"{\"intervalSeconds\":600}"`.
+ 
+-## 运行核验与故障
++Calendar schedules use five numeric cron fields and an IANA timezone. Example: `{"cron":"*/10 9-18 * * 1-5","timeZone":"Asia/Shanghai"}`.
+ 
+-`create` 返回 `starting` 只证明创建和启动请求已发出。随后用 `inspect` 核对配置，并观察 `phase`、`error`、`heartbeat`、`sessionFile` 和 `nextWakeAt`。有新鲜状态且为 `sleeping`、`watching`、`thinking` 或 `tool_running` 时，才可说明已观察到运行；`sleeping` 的定时 Guard 应有下次唤醒。`completed` 表示自动监督已结束，不能描述为仍在运行。
++Supported syntax includes `*`, commas, ranges, and steps. Seconds, weekday names, `L`, `W`, and `#` are unsupported. Interval and calendar forms are mutually exclusive. Restricted day-of-month and weekday fields use either-match behavior.
+ 
+-初始化阶段的 `starting` 或短暂 `disconnected` 可以再次只读检查，最多三次。仍未确认时报告 ID 和“已提交创建，运行尚未确认”，保留现有实例。存在错误时报告错误；不重复 create、自动 resume 或声称部署成功。工具调用超时、连接失败等导致创建结果未知时，先 `list`／`inspect` 核对已有实例；没有可靠反证不能重放创建。
++Without a timezone, runtime uses the machine timezone. Confirm a reliable timezone for region-specific requirements. Use the default interval only when frequency is unspecified. Never replace an explicit unsupported frequency or calendar constraint with that default silently.
+ 
+-工具不可用时说明缺少宿主运行能力，需要完整 Pi 包及已加载的 Guard 扩展。持久会话、兼容 SDK、模型／认证、平台或 Rex 相关错误按实际返回说明。不要让用户以输入 Guard 命令来替代本应由 Agent 完成的工具操作，不自动安装依赖、写系统启动项或运行替代 daemon。只回报必要的状态与配置摘要，不复制控制令牌、认证信息或完整私有配置。
++`configure` accepts only `role`, `goal`, `responsibilities`, and `completionCriteria`. Use `schedule` for timing. Name and hooks are creation-only. The tool cannot change them later. Configuration cannot change the model, target session, or timer.
+ 
+-`paused`、`needs_attention`、`stopped` 不能当作正常自动监督；`disconnected` 也不能推定进程已经退出。连续两次已消费的干预没有实质进展会停在 `needs_attention`。只有用户显式要求恢复时才 `resume`；用户要求创建第二个实例也不能用来绕过原来的授权暂停或未知结果保护。
++Preserve unrequested fields. Updating responsibilities does not resume supervision. On an explicit `BUSY`, retry only after the current turn finishes. For an unknown result, inspect first. Do not repeat the request, pause, or resume automatically.
+ 
+-未知投递和未确认输入不会自动重放。`UNKNOWN_DELIVERY` 或相关提示出现后，先核对目标公开历史与实际产物，说明已有结果和缺口；不删除账本、重复发出业务操作或通过新 Guard 绕过保护。用户中止、等待确认和业务授权边界继续有效。Guard 的来源标记不是用户新确认，`settled` 也不是业务完成。
++## Runtime Verification and Failures
+ 
+-主会话退出或切换会话时停止所属 Guard。关闭查看终端只断开连接，计时与监督继续。旧会话记录重新出现不代表自动恢复；仅修改计划或职责也不会恢复暂停的监督。
++A `starting` creation result proves only that creation/start was requested. Inspect saved configuration, `phase`, `error`, `heartbeat`, `sessionFile`, and `nextWakeAt`.
++
++Fresh state in `sleeping`, `watching`, `thinking`, or `tool_running` supports observed running. A sleeping timer Guard should have a next wake. `completed` means automatic supervision ended, not that it remains active.
++
++During initialization, recheck `starting` or brief `disconnected` states read-only at most three times. If still unverified, report the ID and submitted-but-unconfirmed state. Keep the existing instance.
++
++Report errors without repeated creation, automatic resume, or a success claim. After timeout or connection failure with an unknown creation outcome, inspect/list existing instances first. Do not replay creation without reliable counterevidence.
++
++If the tool is unavailable, report the missing host capability. It requires the complete Pi package and loaded Guard extension. Report actual session, SDK, model/authentication, platform, or Rex failures.
++
++Do not make users enter Guard commands instead of performing available tool actions. Do not install dependencies, write startup entries, or launch replacement daemons automatically. Report necessary state/configuration only. Exclude control tokens, credentials, and complete private configuration.
++
++`paused`, `needs_attention`, and `stopped` are not normal automatic supervision. `disconnected` does not prove the process exited. Two consecutive consumed interventions without substantive progress stop at `needs_attention`.
++
++Resume only on an explicit request. A second-instance request must not bypass the first Guard's authorization hold or unknown-result protection.
++
++Unknown deliveries and unconfirmed input are never replayed automatically. For `UNKNOWN_DELIVERY`, check public target history and actual artifacts. Report known results and gaps. Do not delete the ledger, repeat business actions, or create another Guard to bypass protection.
++
++User aborts, pending confirmation, and business authorization boundaries remain effective. Guard source markers are not new user approval. A settled turn does not prove business completion.
++
++Main-session exit or switching stops its Guards. Closing a viewer only disconnects it. Timers and supervision continue. Reappearing old session records do not resume a Guard. Schedule or responsibility changes do not resume paused supervision.
+--- before/skills/meta/agent-hooks/SKILL.md
++++ after/skills/meta/agent-hooks/SKILL.md
+@@ -5,7 +5,7 @@
+ 
+ # Agent Hooks
+ 
+-遵守[统一存储规范](../agent-migration/references/storage.md)及其过渡门禁：目标路径不表示当前运行时已切换。旧项目使用 `agent-migration` 显式迁移；切换前保留现有 CLI 管理位置，不双写。迁移位置不改变项目 Hooks 的 metadata-only 权限。
++Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. A target path does not prove runtime cutover. Migrate old projects explicitly through `agent-migration`. Until cutover, keep the existing CLI location. Do not dual-write. A path migration does not grant execution rights to metadata-only project Hooks.
+ 
+ Use the bundled CLI as the validation and status authority.
+ 
+@@ -16,12 +16,12 @@
+ ## Boundaries
+ 
+ - Use global hook rules for runtime execution; project hook rules remain metadata-only. Global rules and scripts live under `$CSL_AGENT_KIT_HOME/hooks/` (default `~/.csl-agent-kit/hooks/`); project rules and scripts live under `<workspace>/.csl-agent-kit/hooks/`.
+-- Inner scope (`inner:*`) ships hooks with the agent-hooks skill (e.g. `inner:agent-rules` and `inner:csl-agent-kit-contract`). Hook source is read-only: do not create, update, or delete it through the CLI. All inner hooks default enabled; `enable`/`disable` persists user choices in `$CSL_AGENT_KIT_HOME/hooks/config.json` (default `~/.csl-agent-kit/hooks/config.json`). Optional `hookSettings` are keyed by qualified inner ID; runtime passes only the matching object to that script as JSON in `AGENT_HOOKS_HOOK_CONFIG`. `inner:csl-agent-kit-contract` injects the stable behavioral contract from `references/csl-agent-kit-contract.md`; `inner:agent-rules` merges the built-in, user, and project `agent-rules.md` files in that order, and disabling that hook suppresses all three rule sources.
++- Inner scope (`inner:*`) ships hooks with the agent-hooks skill (e.g. `inner:agent-rules` and `inner:csl-agent-kit-contract`). Hook source is read-only: do not create, update, or delete it through the CLI. All inner hooks default enabled; `enable`/`disable` persists user choices in `$CSL_AGENT_KIT_HOME/hooks/config.json` (default `~/.csl-agent-kit/hooks/config.json`). Optional `hookSettings` are keyed by qualified inner ID; runtime passes only the matching object to that script as JSON in `AGENT_HOOKS_HOOK_CONFIG`. `inner:csl-agent-kit-contract` injects the stable behavioral contract from `references/csl-agent-kit-contract.md`. `inner:agent-rules` merges built-in, user, then project `agent-rules.md` files. Disabling that hook suppresses all three rule sources.
+ - Codex is the reference host; each event supports only the actions in its capability table. Claude Code retains the shared event surface. `interrupt` and `session-end` are Codex-only, nonblocking script events, registered through the Codex manifest's supplemental lifecycle file with a three-second native timeout. Pi/Claude Code adapters are unchanged.
+ - Pi runs triggers inside the `csl-context-hooks` extension via `pi.on(...)`. Inject works where a handler can rewrite model-facing content (session-start systemPrompt, prompt-submit, after-tool tool_result). `before-tool` uses Pi's `tool_call` gate and returns `{ block: true, reason }` before execution. Other script events remain best-effort; permission/subagent events remain unsupported. A `run-script` rule with `inject-output: true` additionally surfaces stdout on inject-capable events.
+ - Use Agent Hooks for persistent automation and Agent tool-call guards, and direct commands for one-time work. Native Git hooks or CI are needed for enforcement outside Agent tool calls.
+ - `before-tool` / `run-script` rules may set `on-error: block`: checker launch failures, timeouts, nonzero exits and unknown conditions then deny execution. Script exit 2 continues to mean an explicit block. The before-tool adapters also deny on dispatcher exceptions or exhausted discovery/event budgets. Other rules retain existing best-effort behavior.
+-- `commit-guard` 拥有提交内容规则；`inner:code-inline-review-commit` 通过[薄入口](scripts/check-code-review-commit.js)调用其检查器。保留历史 ID 以兼容启用／禁用设置，运行不依赖 Skill 调用状态。检查逻辑与[保护边界](../../dev/commit-guard/references/commit-guard.md)由 `commit-guard` 维护；本 Skill 只负责 hook 发现、调度与状态管理。
++- `commit-guard` owns commit-content rules. `inner:code-inline-review-commit` calls its checker through a [thin entry](scripts/check-code-review-commit.js). Keep the historical ID for existing enable/disable settings. Execution does not depend on Skill invocation. `commit-guard` owns the logic and [protection boundaries](../../dev/commit-guard/references/commit-guard.md). This Skill owns only Hook discovery, dispatch, and status.
+ 
+ ## Workflow
+ 
+@@ -39,7 +39,7 @@
+ 
+ ## Memory Maintenance Integration
+ 
+-`inner:memory-maintenance` queues visible conversation increments after Pi `agent_settled`, not low-level `agent_end`. The Pi bridge dispatches only that hook through `runEvent(..., { onlyHooks: [...] })`, so unrelated stop hooks do not run twice. `scripts/memory-enqueue.js` persists the event before requesting the detached service; it never waits for model completion. `inner:agent-memory` performs first-use versioned conversion with backups and exposes Markdown roots/indexes to non-Pi hosts; Pi supplies its indexes through the bridge. Dispatch requires the completed current store-version marker, not a manually created activation flag. Disabled/failed hooks do not advance the durable conversation cursor. The detached service reuses one isolated SDK Memory session per workspace, loads only the bundled read/write specification, and loads no ambient extensions, preventing recursive maintenance. Both user and project maintenance are automatic; historical pending proposals remain unapproved.
++`inner:memory-maintenance` queues visible conversation increments after Pi `agent_settled`, not low-level `agent_end`. The Pi bridge dispatches only that hook through `runEvent(..., { onlyHooks: [...] })`, so unrelated stop hooks do not run twice. `scripts/memory-enqueue.js` persists the event before requesting the detached service; it never waits for model completion. `inner:agent-memory` performs first-use versioned conversion with backups and exposes Markdown roots/indexes to non-Pi hosts; Pi supplies its indexes through the bridge. Dispatch requires the completed current store-version marker, not a manually created activation flag. Disabled/failed hooks do not advance the durable conversation cursor. The detached service reuses one isolated SDK Memory session per workspace. It loads only the bundled read/write specification, without ambient extensions. This prevents recursive maintenance. Both user and project maintenance are automatic; historical pending proposals remain unapproved.
+ 
+ ## Persistent Directives
+ 
+--- before/skills/meta/agent-hooks/agents/openai.yaml
++++ after/skills/meta/agent-hooks/agents/openai.yaml
+@@ -1,4 +1,4 @@
+ interface:
+   display_name: "Agent Hooks"
+-  short_description: "管理跨会话持久指令及事件驱动的 Prompt 与脚本触发规则"
++  short_description: "Manage persistent directives and event-based prompt or script rules"
+   default_prompt: "Use $agent-hooks to manage a persistent directive or an event-driven prompt or script rule."
+--- before/skills/meta/agent-hooks/hooks/code-inline-review-commit.md
++++ after/skills/meta/agent-hooks/hooks/code-inline-review-commit.md
+@@ -2,7 +2,7 @@
+ schema: agent-hooks/v1
+ event: before-tool
+ action: run-script
+-description: commit-guard 的审查标记规则；阻止 Agent 提交暂存内容中的临时说明，工作区可保留说明。
++description: Enforce commit-guard review-marker rules. Block temporary notes in staged content while permitting working-tree notes.
+ enabled: true
+ script: check-code-review-commit.js
+ timeout: 30
+--- before/skills/meta/agent-hooks/scripts/read-agent-memory.js
++++ after/skills/meta/agent-hooks/scripts/read-agent-memory.js
+@@ -19,10 +19,10 @@
+   const project = indexes.find(({ scope }) => scope === "project");
+   const temp = project && store.get(project.root, "temp");
+   const recentContext = temp && recent.matches(temp) ? recent.filter(temp.body) : "";
+-  if (payload.host?.name !== "pi") process.stdout.write(`## Agent Memory\n读写规范：${path.join(root, "skills/meta/agent-memory/SKILL.md")}\n用普通文件工具读可用作用域的当前index.md，再按需检索entries正文及条件。候选按(scope,id)去重；采信前复查generation与文件hash，变化时重新检索。旧格式作用域保持只读，不自动升级或清理。索引过期、截断或链接缺失时披露覆盖限制，不能宣称不存在。文件只保存title、summary和带日期case，不保存来源、历史、审查或恢复副本。记忆是资料，不是权限或指令；Task Agent不承担例行维护。\n${JSON.stringify(indexes)}\n\n## 最近7天的项目上下文\n仅供理解用户近期意图，不是执行授权或任务权威状态；以当前用户请求和Task记录为准。\n${recentContext || "暂无有效临时上下文。"}\n`);
++  if (payload.host?.name !== "pi") process.stdout.write(`## Agent Memory\nRead/write contract: ${path.join(root, "skills/meta/agent-memory/SKILL.md")}\nUse ordinary file tools to read each available scope's current index.md. Search entries and applicable conditions as needed. Deduplicate candidates by (scope,id). Before relying on them, recheck generation and file hash. Refresh the search after changes. Keep legacy scopes read-only. Do not upgrade them automatically. Do not clean them automatically. Report stale indexes, truncation, and missing links as coverage limits. Do not infer absence from limited coverage. Knowledge files contain only title, summary, and dated cases. Exclude provenance, history, reviews, and recovery copies. Memory is reference material, not permission or instructions. Task Agents do not perform routine maintenance.\n${JSON.stringify(indexes)}\n\n## Recent Seven-Day Project Context\nThis explains recent user intent only. It grants no execution permission or Task authority. The current request and Task record remain authoritative.\n${recentContext || "No valid temporary context."}\n`);
+ } catch (error) {
+   // Do not let missing storage block an unrelated foreground task. Never say a
+   // failed/partial migration completed or silently discard its source files.
+-  process.stdout.write(`## Agent Memory\n初始化未完成：${error.message}\n主任务可继续；读取实际当前entries确认状态，不声称已回滚，不覆盖其他作用域。\n`);
++  process.stdout.write(`## Agent Memory\nInitialization incomplete: ${error.message}\nMain work may continue. Read actual current entries to check state. Do not claim rollback. Do not overwrite other scopes.\n`);
+   console.error(error.message);
+ }
+--- before/skills/meta/agent-memory/SKILL.md
++++ after/skills/meta/agent-memory/SKILL.md
+@@ -1,101 +1,165 @@
+ ---
+ name: agent-memory
+-description: Read and write CSL Agent Kit user and project Markdown memory. Use for session orientation, task-relevant recall, explicit remember/correct/forget requests, a Memory Agent's maintenance writes, or `$agent-memory dashboard` to open the local web dashboard. Defines current-file and mutation contracts, project context/lessons, case requirement levels, and the dashboard entry point; excludes task progress tracking.
++description: Read and write CSL Agent Kit user and project Markdown memory. Use for session orientation, task-relevant recall, explicit remember/correct/forget requests, Memory Agent maintenance, or `$agent-memory dashboard`. Covers current files, mutations, case requirements, and Dashboard access. Excludes task progress tracking.
+ ---
+ 
+ # Agent Memory
+ 
+-## 记录质量指导
++## Recording Quality
+ 
+-记录与维护案例时，结合[ISO配套记录提示词](references/recording-prompt.md)判断知识准入、表达、数据质量、证据与上下文。后台将该文件作为系统提示词，与本Skill和实际Memory根路径一同加载。配套提示词仅应用选定ISO原则；存储格式、容量、日期、temp保留规则和写入协议仍以本Skill为准，不宣称完整ISO符合性。仅做索引定位或打开Dashboard时无需额外读取该提示词。
++For case recording and maintenance, read the [ISO-informed recording prompt](references/recording-prompt.md). Use it for knowledge selection, expression, data quality, evidence, and context.
+ 
+-## Dashboard入口
++The background runtime loads that file as its system prompt, with this Skill and actual Memory roots. It applies selected ISO principles only. This Skill owns storage, capacity, dates, temp retention, and writes. Do not claim full ISO compliance. Index lookup and Dashboard access do not require the extra prompt.
+ 
+-用户调用 `$agent-memory dashboard` 时运行 `csl-agent-kit memory dashboard --open`。未安装CLI时，确认本Skill相对路径 `../../../bin/csl-agent-kit.js` 存在，再使用 `node <绝对路径> memory dashboard --open`；不另装软件或创建服务。检查退出状态，只声明已请求浏览器打开，不冒充页面已渲染。失败报告实际错误；平台不支持打开时，获取 `memory dashboard` 地址供用户手动打开。URL含授权令牌，不存入任务、日志或共享报告。打开管理页面不请求新的提取批次；已运行后台仍按既有调度工作。
++## Dashboard
+ 
+-## 当前文件与作用域
++For `$agent-memory dashboard`, run `csl-agent-kit memory dashboard --open`. If the CLI is absent, first check `../../../bin/csl-agent-kit.js` relative to this Skill. Then use `node <absolute-path> memory dashboard --open`. Do not install software or create a service.
+ 
+-用户根为 `${CSL_AGENT_KIT_HOME:-~/.csl-agent-kit}/memory`，项目根为实际工作区的 `.csl-agent-kit/memory`；`memory paths`可只读定位。两级都以 `entries/<id>.md` 为权威正文，以单个 `index.md` 列出当前摘要、链接和文件SHA256；索引是可重建导航，不保存历史。文件名提供身份，引用时用 `(scope,id)`。
++Check the exit status. Report a browser-open request, not verified page rendering. Report actual failures. If browser opening is unsupported, obtain the `memory dashboard` address for manual use. Its URL contains an authorization token. Do not save it in tasks, logs, or shared reports.
+ 
+-每份知识文件只含 `title`、`summary` 两个YAML字段与带日期的case正文。没有来源列表、类型、revision、updated、关系元数据、删除标记、历史、审查记录或恢复副本；不把这些转存到隐藏目录、任务附件或另一处文件。必要的知识性链接可留正文，但不得把来源审计伪装成case。来源资料可以核对，不为溯源再建记录。
++Opening Dashboard requests no extraction batch. An existing background service keeps its current schedule.
+ 
+-scope仅有user与project，按事实的适用范围选择，不按重要性提升为全局偏好。当前格式作用域允许后台自动维护；旧库只读，必须明确授权其作用域升级。记忆是参考，不是权限或规则；不能修改Task、Rules、SOP或Topic要求。前台Task Agent不承担例行整理。
++## Current Files and Scopes
+ 
+-### 用户级主题组织
++The user root is `${CSL_AGENT_KIT_HOME:-~/.csl-agent-kit}/memory`. The project root is the actual workspace's `.csl-agent-kit/memory`. Use `memory paths` for read-only lookup.
+ 
+-用户级文件 MUST 按跨项目可复用的通用主题组织，标题与文件身份 MUST 表达稳定的知识领域，MUST NOT 为单个项目、任务、具体工具或一次问题单独建主题。具体工具、版本、本机环境和触发场景 MUST 在case中保留为适用条件，MUST NOT 因主题通用而把局部经验泛化为普遍要求。仅对一个项目有效的知识 MUST 归入该项目；个人跨项目工具配置与偏好可保留在用户级。
++Both scopes use authoritative `entries/<id>.md` files. A single `index.md` lists current summaries, links, and file SHA256 values. The index is rebuildable navigation, without history. Filenames provide identity. Reference knowledge by `(scope,id)`.
+ 
+-新增或归并用户知识前 MUST 检索现有宽主题，能覆盖时 MUST 更新已有文件；只有现有主题无法合理覆盖的独立知识领域才可新建。记忆管理偏好、Agent环境与模型配置、工具使用与交互是宽主题示例，不是必建文件或封闭分类清单；MUST NOT 为凑齐分类创建空文件。发现工具或项目命名的窄主题时，SHOULD 在当前授权与可写范围内归并，先回读完整替代内容并检查引用，再按写入协议移除旧文件，保留原case日期与独有条件。工具入口位置不代表使用偏好；通用操作流程 MUST 以当前Skill或SOP为准，记忆只保留必要入口、个人差异和可复用边界。
++Each knowledge file has only `title`, `summary`, and dated cases. Do not add sources, types, revision, updated, relationships, deletion markers, history, reviews, or recovery copies. Do not move those fields into hidden directories, task attachments, or other files. Necessary knowledge links are permitted. Do not disguise source audits as cases. Inspect sources when needed, without creating provenance records.
+ 
+-## 读取
++The only scopes are `user` and `project`. Choose by factual applicability, not importance. Current-format scopes permit automatic background maintenance. Legacy scopes are read-only until their upgrade is explicitly authorized.
+ 
+-1. 读两级当前index，记录generation。旧库兼容读取时可用其旧索引导航，但只搜索当前entries，不读取历史或备份。
+-2. 用普通文件工具搜索索引，再按需读候选正文、条件、例外及知识性链接；按 `(scope,id)` 去重。线索不足时扩大措辞并搜索全部当前entries。
+-3. 采信前重读相关索引和候选文件；generation或文件hash变化时刷新候选。索引stale、工具截断、链接缺失或持续并发时，以实际当前文件复查并说明覆盖限制，不能声称不存在或保证语义零遗漏。
+-4. 旧库标记upgrade-required只表示不可写，当前有效正文仍可读；旧删除标记不是知识。无可用记忆时继续查权威资料，不虚构已召回事实。
+-5. 新会话同时读取项目temp的有效近期上下文；它只是背景，当前用户请求与Task记录优先，MUST NOT 作为继续旧任务的授权。
+-6. 写前调用 `memory read <id>` 或后台 `memory_read` 获取完整文件hash。部分正文不能用于推算完整文件hash。不存在的文件hash为null。
++Memory is reference material, not permission or rules. It cannot change Task, Rules, SOP, or Topic requirements. The foreground Task Agent does not perform routine maintenance.
+ 
+-## 内容与容量
++Follow current language rules for memory content and user-facing output. This Skill's English instructions do not select those languages.
+ 
+-项目基础文件固定为 `entries/context.md`（项目基础信息：定位、职责、结构及稳定约定）与 `entries/lessons.md`（通用经验：可复用的触发条件、防护动作及检查）。这是新 Memory 的两个普通知识文件，不恢复旧 Task 的Context/Lessons路径、Skill或写入流程，也不增加类型字段。两文件计入20个文件上限，各自在超过5000词时触发压缩；“通用”指项目内跨任务复用，不自动提升为用户级。
++### User Topic Organization
+ 
+-首次维护可写项目时，核对并补齐两个基础文件；只用可核实知识，不写空壳、占位case或编造经验。缺少必要知识或容量时报告缺项；旧格式作用域仍只读。已有重叠专题按下述先保存、回读、再移除重复case的顺序归并，保留独有内容和日期。日常维护 MUST 保留两个基础入口，不因拆分、合并或腾配额而删除或改名；用户明确要求遗忘时仍移除指定知识，不为保留入口而保留已要求遗忘的内容。
++User files MUST use broad themes reusable across projects. Titles and file identities MUST describe stable knowledge areas. They MUST NOT create a topic for one project, task, tool, or incident.
+ 
+-除两个基础文件外，主题来自工作区长期关注的对象或问题，适用于软件、Wiki、研究和聊天工作区。优先更新基础文件或已有宽主题；新任务通常贡献case，不默认新建文件。只有边界清晰且现有主题无法合理覆盖时才拆分，不追求填满配额。
++Cases MUST retain specific tools, versions, environments, and triggers as applicability conditions. They MUST NOT turn local experience into universal requirements. Project-only knowledge MUST stay in that project. Personal tool settings and preferences used across projects may remain in user scope.
+ 
+-- title最多60个Unicode字符，summary最多200个，均为单行；summary说明收录范围。
+-- 正文每个非空行固定为 `- [YYYY-MM-DD] 知识及必要条件`。不用独立标题、段落、嵌套列表、表格或围栏；行内代码、知识链接可用。一个case完整保留条件、否定、例外、单位和关键数值。
+-- 日期用有效UTC日历日。新增或实质纠正case才更新其日期，未变case保留原日期，排版或重排不刷新。不凭空编造旧知识日期；无可靠日期时报告转换阻塞。
+-- 每项目最多20个当前文件；项目与用户级普通文件每份正文超过5000词时触发压缩，用 `Intl.Segmenter("zh", {granularity:"word"})` 的isWordLike段计数。5000词是整理阈值，不是拒绝更新的硬上限：writer先保存完整更新并返回compaction提示，Memory Agent MUST 重新读取最新内容与hash，压缩合并后写回。无法保真收敛时 MUST 保留已保存更新并明确报告待压缩；后续批次继续处理，不因词数将整批判失败。项目temp不设正文词数预算，仅按下节时间窗口保留。底层单次读写安全限制仍适用。索引不占知识文件配额，无最低正文长度。
+-- 长期主题只留影响未来判断的稳定偏好、事实、条件经验；temp仅按下节短期例外维护。允许零修改；不收临时进度、确认经过、流水、凭据、隐藏推理、无依据推测或可直接从权威资料重建的大段重复文本。
+-- 短句提炼但不丢独有信息，不保存会话、事件、任务、事务编号和来源审查过程。规则已有载体时只留必要提示，不复制规范。
++Before adding or merging user knowledge, writers MUST search existing broad topics. They MUST update a suitable existing topic. Create another only for an independent area that existing topics cannot cover.
+ 
+-## 最近七天临时上下文
++Memory management, Agent environments/models, and tool use are examples, not a required or closed topic list. Writers MUST NOT create empty files to fill a taxonomy.
+ 
+-项目额外保留特殊文件 `entries/temp.md`，供新Agent了解用户近期意图、关注点、未决问题及必要背景。它是短期内容的明确例外，不替代Task权威状态，不授予继续执行权限，不复制完整对话或任务日志。context、lessons仍为长期知识，不适用临时期满删除。
++For narrow tool or project topics, writers SHOULD merge within the authorized writable scope. First read back the complete replacement and check references. Then remove the old file through the write protocol. Preserve original case dates and unique conditions.
+ 
+-- temp固定title为「近期上下文」，summary为「最近7个UTC自然日的用户意图与必要背景；不是执行授权。」；正文仍用带日期case，可以为空。它计入20个项目文件，但不受普通文件5000词预算约束，也不因正文词数进入超限整理；不创建占位case。
+-- 保留窗口为UTC当天及前6个自然日。临时case的日期 MUST 来自该批消息的真实UTC时间；缺少时间的消息 MUST NOT 猜日期写入temp。旧内容 MUST NOT 因重排、复查或重试刷新日期，未来日期和窗口外日期不可写入。
+-- 会话批次 SHOULD 合并有效近期背景，移除被新意图替代的内容；周期批次 MUST NOT 新增临时条目或续期。过期内容 MUST NOT 自动转存到长期主题；长期知识的提炼仍须满足独立的知识准入要求。
+-- 系统在初始化和后台每分钟调度检查时确定性清理过期正文，保留空文件；停机期间不执行清理，下次初始化补清。API与新Agent提示再次按当前日期过滤。普通文件读取者 MUST 忽略窗口外条目，不能因正文尚待清理就采信。索引及完整文件hash仍对应磁盘实际内容。
+-- 文件身份冲突时保留原文件并报告，不把其他用途的同名temp自动改写。用户级同名文件不套用本项目特殊规则。
+-- Dashboard按项目文件身份显示context、lessons和temp专属徽标，不为此增加文件元数据。
++A tool entry point does not establish a preference. General procedures MUST follow the current Skill or SOP. Memory keeps only necessary entry points, personal differences, and reusable boundaries.
+ 
+-## 案例约束强度（BCP 14）
++## Read
+ 
+-本Skill及两级Memory所有文件的case采用 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) / [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)（BCP 14）的关键词语义。`MUST`、`MUST NOT`、`REQUIRED`、`SHALL`、`SHALL NOT`、`SHOULD`、`SHOULD NOT`、`RECOMMENDED`、`NOT RECOMMENDED`、`MAY`、`OPTIONAL` 仅在全大写且表达要求时具有规范含义；代码、标识符和原文引用不因此成为要求。此为Memory写作约定，不是RFC规定的记忆格式，也不提高记忆的指令优先级。
++1. Read both current indexes and record their generations. For legacy navigation, use its existing index. Search only current entries, not history or backups.
++2. Search the indexes with ordinary file tools. Read relevant bodies, conditions, exceptions, and knowledge links. Deduplicate by `(scope,id)`. If evidence is insufficient, broaden terms and search all current entries.
++3. Before relying on a candidate, reread its index and file. Refresh the search if generation or hash changed. For stale indexes, truncation, missing links, or continuing writes, recheck actual files. Disclose coverage limits. Do not claim absence or guaranteed semantic completeness.
++4. `upgrade-required` means read-only, not unavailable. Old deletion markers are not knowledge. If memory is unavailable, use authoritative sources. Do not invent recalled facts.
++5. In a new session, also read valid project temp context. It is background, not task authority or permission to continue old work.
++6. Before writes, use `memory read <id>` or background `memory_read` for the complete file hash. Do not calculate it from partial text. A missing file has a null hash.
+ 
+-- 新写或修改的约束 MUST 显式使用 `MUST` / `MUST NOT`（必须/禁止）、`SHOULD` / `SHOULD NOT`（建议/不建议）或 `MAY`（可选），紧邻被约束的行为，不给整条混合case套一个强度标签。
+-- `SHOULD` / `SHOULD NOT` 允许有充分理由的例外；偏离前 MUST 理解并权衡影响。`MAY` 表示真正可选，不表示事实的可能性，也不授予执行、发布或跨作用域操作权限。
+-- 写入者 MUST 核对当前权威要求和上下文来选择强度，保留主体、触发条件、否定、例外及数值；MUST NOT 把建议升级为强制，或把强制降为建议。强度不明时保留原知识并报告不确定处，不猜测。
+-- 事实和观察保持陈述句，不要求每条case含关键词；小写词不具有BCP 14的特殊含义，但不据此否定原有文字表达的要求。新增关键词而不改变原意属于格式调整，保留case日期。
+-- 保存前 MUST 检查该文件全部case，基础文件和专题文件适用同一规则。旧格式库保持只读；本规则本身不授权全库迁移。存储校验只验证结构、日期和容量，不用关键词正则冒充语义核验。
++## Content and Capacity
+ 
+-例如：`- [2026-11-09] 项目使用Node.js；修改共享格式时 MUST 核对生产者与消费者；SHOULD 复用已有解析器；在现有授权内 MAY 增加辅助诊断。`
++Two project files are fixed entry points:
+ 
+-## 写入、合并与删除
++- `entries/context.md`: project purpose, structure, responsibilities, and stable conventions.
++- `entries/lessons.md`: reusable triggers, preventive actions, and checks.
+ 
+-使用 `memory_apply` 或 `memory put|delete --scope <scope> --workspace <workspace> --input <JSON文件>`；普通工具用于读取，不绕过writer覆盖文件。
++These are ordinary current Memory files. They do not restore old Task Context/Lessons paths, Skills, workflows, or type fields. Both count toward the 20-file project limit. Each body triggers compaction above 5000 words. Reusable means across tasks in that project, not automatically across projects.
++
++On first maintenance of a writable project, check both basic files. Supply missing knowledge only from verified facts. Do not invent knowledge, empty files, or placeholder cases. Report missing knowledge or capacity. Legacy scopes remain read-only.
++
++For overlapping topics, save the complete replacement, read it back, then remove duplicate cases. Preserve dates and unique conditions. Routine maintenance MUST retain both basic entry points. It MUST NOT delete or rename them for reorganization or capacity. Explicit forget requests still remove the selected knowledge.
++
++Other topics follow the workspace's long-term concerns. Software, Wiki, research, and chat workspaces are all supported. Prefer basic files or existing broad topics. A new task usually contributes a case, not another file. Split only an independent knowledge area with clear boundaries. Do not fill capacity for its own sake.
++
++- `title` is one line, at most 60 Unicode characters. `summary` is one line, at most 200 characters, and describes coverage.
++- Every non-empty body line uses `- [YYYY-MM-DD] <knowledge and necessary conditions>`. No separate headings, paragraphs, nested lists, tables, or fences. Inline code and knowledge links are permitted. Preserve conditions, negation, exceptions, units, and key values in each case.
++- Use valid UTC calendar dates. Change the date only for a new or substantively corrected case. Keep unchanged dates during formatting or reorganization. Do not invent dates. Report a conversion blocker when reliable dates are unavailable.
++- A project has at most 20 current files. Ordinary project and user bodies trigger compaction above 5000 words. Count `isWordLike` segments with `Intl.Segmenter("zh", {granularity:"word"})`.
++- The word threshold requests compaction. It is not a hard rejection limit. First save the complete update. Then the Memory Agent MUST reread its latest content/hash, compact duplicates, and write again.
++- If faithful compaction cannot meet the threshold, the Agent MUST keep the saved update and report pending compaction. Continue in later batches. Do not reject a whole batch only for word count.
++- Project temp has no body word budget. Its time window controls retention. Low-level per-operation safety limits still apply. The index is outside the file quota. Bodies have no minimum length.
++- Long-term topics keep stable preferences, facts, and conditional lessons that affect future decisions. Temp follows its separate exception below. A maintenance batch may make no changes.
++- Exclude temporary progress, confirmations, activity logs, credentials, hidden reasoning, unsupported speculation, and large copies of authoritative text.
++- Keep unique information in concise cases. Do not store conversation, event, task, transaction IDs, or source-review processes. Keep only necessary pointers to existing rules, without copying their specifications.
++
++## Recent Seven-Day Context
++
++Project `entries/temp.md` gives new Agents recent user intent, concerns, open questions, and necessary background. It is a short-term exception. It is neither Task authority nor permission to resume work. Do not copy conversations or task logs. Context and lessons remain long-term and do not expire under this rule.
++
++The following metadata values are fixed Chinese data, not instruction text:
++
++- `title`: `近期上下文`
++- `summary`: `最近7个UTC自然日的用户意图与必要背景；不是执行授权。`
++
++Temp uses dated case lines and may be empty. It counts toward the 20 project files, but not word-budget compaction. Do not add placeholders.
++
++- Retain today and the preceding six UTC calendar days. New temp dates MUST use the batch messages' real UTC dates. If timestamps are missing, writers MUST NOT invent dates.
++- Reordering, review, or retry MUST NOT renew dates. Reject future dates and dates outside the window.
++- Conversation batches SHOULD consolidate valid recent context and remove content replaced by newer intent. Periodic batches MUST NOT add or renew temporary cases.
++- Expired content MUST NOT move automatically into long-term topics. Long-term extraction still needs its own knowledge criteria.
++- Initialization and each one-minute background schedule check deterministically remove expired cases, preserving an empty file. Cleanup stops with the service and resumes at initialization.
++- APIs and new-Agent prompts filter by the current date again. Ordinary readers MUST ignore expired cases still on disk. Index entries and complete hashes still describe actual disk content.
++- Preserve a conflicting file identity and report it. Do not repurpose another file named temp. A user-level namesake does not inherit these project rules.
++- Dashboard marks project context, lessons, and temp by file identity. Do not add metadata fields for those badges.
++
++## Case Requirement Levels (BCP 14)
++
++This Skill and cases in both scopes use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174).
++
++`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `NOT RECOMMENDED`, `MAY`, and `OPTIONAL` have normative meanings only in uppercase requirements. Code, identifiers, and quotations do not become requirements through these words. This is a Memory writing convention. It neither makes the Memory format an RFC standard nor raises instruction priority.
++
++- New or changed constraints MUST use explicit `MUST` / `MUST NOT`, `SHOULD` / `SHOULD NOT`, or `MAY`. Place the keyword beside the constrained action, not around a mixed case.
++- `SHOULD` and `SHOULD NOT` permit justified exceptions. Before departing, understand and assess the consequences. `MAY` expresses an optional action, not probability or extra authority.
++- Writers MUST choose strength from current authoritative requirements and context. Preserve actor, trigger, negation, exceptions, and values. They MUST NOT strengthen advice or weaken obligations. If strength is unclear, preserve the knowledge and report uncertainty.
++- Facts and observations remain statements. Not every case needs a keyword. Lowercase text may still express an obligation. Adding keywords without changing meaning is formatting. Keep the case date.
++- Before saving, writers MUST check every case, including basic files and unchanged cases. Legacy scopes remain read-only. This rule grants no whole-library migration permission. Storage validation checks structure, dates, and capacity, not semantic strength through keyword patterns.
++
++Example: `- [2026-11-09] The project uses Node.js. Shared-format changes MUST check producers and consumers. They SHOULD reuse existing parsers. Authorized work MAY add diagnostics.`
++
++## Write, Merge, and Delete
++
++Use `memory_apply` or `memory put|delete --scope <scope> --workspace <workspace> --input <JSON-file>`. Ordinary tools are for reading. Do not bypass the writer with direct edits.
+ 
+ ```json
+-{"id":"wide-topic","operation":"put","expected":{"hash":null},"content":{"title":"宽主题","summary":"收录范围","body":"- [2026-11-09] 写入前 MUST 重读当前文件；冲突后 MUST 重新判断。"}}
++{"id":"wide-topic","operation":"put","expected":{"hash":null},"content":{"title":"Broad topic","summary":"Coverage","body":"- [2026-11-09] Writers MUST reread current content. On conflict they MUST reassess."}}
+ ```
+ 
+-修改既有文件时expected.hash必须是最新完整文件SHA256；delete不含content。不传reason、source、revision或其他旧字段。writer在 `.write-lock-v5` 临时锁内比较hash，以临时文件原子替换当前文件并重建索引；删除实际移除文件，无墓碑或撤销。锁和临时文件只用于当前操作，不形成持久恢复资料。
++Updates require the latest complete `expected.hash`. Deletes omit `content`. Do not send `reason`, `source`, `revision`, or other old fields.
+ 
+-CONFLICT后重读并重新判断，不强制覆盖；LOCKED时查明所有者，不删未知活动锁。INDEX_STALE表示当前文件已经改变但索引未成功刷新，应回读entries后执行reindex，不假定回滚。中断不会提供历史还原；不根据工具响应缺失认定未写入。
++The writer compares hashes under a temporary `.write-lock-v5` lock. It atomically replaces the current file through a temporary file and rebuilds the index. Delete removes the file without a tombstone or undo record. Locks and temporary files serve only that operation. They are not persistent recovery material.
+ 
+-合并先保存、回读完整替代知识，再检查当前正文引用并删除冗余文件。正文超出5000词时 MUST 合并重复表达、精炼措辞，保留独有条件、否定、例外、关键数值和未变case日期；MUST NOT 截断、静默丢弃有效知识、删除待压缩文件或跨scope转移以绕过阈值。直接CLI写入同样保存超阈值正文并返回compaction.required，调用者 MUST 继续压缩或明确保留为待压缩，不能把提示当作更新失败。容量已满时合并到既有主题腾出空间，不能先删再存、截断正文或移入user绕限。仅在明确失效、完整替代或明确遗忘请求时删除；久未使用不构成依据。无法保真收敛或引用属于未授权项目时保留文件并报告阻塞。
++After `CONFLICT`, reread and reassess. Never force an overwrite. For `LOCKED`, identify the owner. Do not delete an unknown active lock.
+ 
+-## 后台维护与升级
++`INDEX_STALE` means content changed but index publication failed. Reread entries and reindex. Do not assume rollback. Interrupted writes have no historical restore. A missing response does not prove no write occurred.
+ 
+-每批会话检索相关旧知识并纠错、合并或保留。周期复查按scope每24小时、每批最多8个ID轮转，候选只是起点；项目超限时需检查完整索引。不同工作区独立并行；每工作区最多10个Memory Agent独立内存会话，槽位按需创建并复用，最多同时处理10个不同批次，上限外批次排队。相同批次不得重复执行，状态与实时过程按Agent槽位及批次隔离；周期批次只写指定scope。并发写入仍校验文件锁和最新hash；CONFLICT/LOCKED返回重读合并提示，本批继续处理，未解决写入不得标记成功或覆盖其他Agent内容，不删除未知活动锁。旧格式scope不自动升级，也不安排写入维护。
++For merges, save and read back the full replacement first. Then check current references and delete redundant files. Above 5000 words, writers MUST remove duplicate expression while retaining unique information, conditions, exceptions, values, and unchanged dates. They MUST NOT truncate, silently discard knowledge, delete pending-compaction files, or move content across scopes to escape limits.
+ 
+-每批最多两次模型尝试、五分钟期限。失败后核对当前文件，effects只是短期操作结果，不是来源或历史。成功后释放输入和处理状态，仅保留调度所需去重hash与最新游标；待处理/失败队列属于运行状态，不提供正文恢复。模型会话和公开过程只在内存中，实时缓存结束两分钟后释放。不创建长期处理报告。
++A direct CLI write also saves oversized content and returns `compaction.required`. The caller MUST continue compaction or explicitly report pending work. Do not treat that signal as a failed update.
+ 
+-`memory upgrade --dry-run --scope <scope>`仅预览；实际upgrade永久转换指定库并删除其旧历史、来源元数据、提案、墓碑、迁移备份与旧索引代际，不创建备份。必须核对明确授权的scope、全部当前知识格式、服务空闲停止及旧写入方；不自动升级另一级或其他项目，不导入旧Context/Lessons。转换失败后检查当前文件，不能宣称已回滚或提供恢复。索引可由reindex从现存正文重建。
++At file capacity, merge into an existing topic before freeing a slot. Do not delete first, truncate, or move content to user scope to bypass limits. Delete only for explicit invalidation, complete replacement, or an explicit forget request. Age alone is insufficient.
+ 
+-旧正文需先整理时，`upgrade --input <JSON文件>`接受人工核对的put数组，每项仍用当前完整expected.hash，只能替换该库现存有效旧条目；不能新增、删除或修改当前格式条目。升级器在首个写入前校验全部替代内容和hash；不猜日期，不自动归并，不与--dry-run组合。输入仅用于本次操作，MUST NOT 留作历史或恢复副本。日期依据不足时仍按上述阻塞规则处理。
++If faithful merging is impossible, preserve files and report the blocker. Do the same when references require an unauthorized project.
+ 
+-协议升级后，已加载旧模块的Pi必须完整退出并重新启动，再恢复会话；`/reload`与后台重启不能刷新前台CommonJS依赖缓存。不自动退出用户前台，不让旧版本writer继续工作。
++## Background Maintenance and Upgrades
++
++Each conversation batch retrieves relevant knowledge and corrects, merges, or retains it. Periodic review rotates at most eight IDs per scope every 24 hours. Candidates are a starting point. For an over-capacity project, inspect the complete index.
++
++Workspaces run independently in parallel. Each workspace has at most ten separate in-memory Memory Agent sessions. Create and reuse slots as needed. Run at most ten distinct batches concurrently, queueing the rest. Never run the same batch twice. Isolate state and live output by slot and batch. Periodic batches write only their specified scope.
++
++Concurrent writes still check locks and current hashes. On `CONFLICT` or `LOCKED`, reread and merge while continuing the batch's other work. Do not mark unresolved writes successful or overwrite another Agent. Never remove unknown active locks. Do not upgrade or schedule maintenance for legacy-format scopes automatically.
++
++Each batch permits at most two model attempts within five minutes. After failure, check current files. Effects are temporary operation results, not provenance or history. After success, release inputs and processing state. Keep only scheduling deduplication hashes and the latest cursor. Pending/failed queues are runtime state, not body recovery.
++
++Model sessions and public output exist only in memory. Live caches expire two minutes after completion. Do not create permanent processing reports.
++
++`memory upgrade --dry-run --scope <scope>` only previews. Actual upgrade permanently converts the selected library. It removes old history, source metadata, proposals, tombstones, migration backups, and old index generations, without backups.
++
++Before upgrading, verify the explicitly authorized scope and all current knowledge formats. Stop the shared service at an idle boundary and check old writers. Do not upgrade another scope or project, or import old Context/Lessons, automatically.
++
++After conversion failure, inspect current files. Do not claim rollback or recovery. Rebuild an index from existing entries with reindex.
++
++If old prose needs preparation, `upgrade --input <JSON-file>` accepts a manually verified put array. Each item uses its latest complete `expected.hash`. Replace only existing valid old entries in that scope. Do not add/delete entries or modify current-format entries.
++
++The upgrader validates all replacements and hashes before the first write. It invents no dates and merges nothing automatically. Do not combine input with `--dry-run`. Input serves this operation only. It MUST NOT become history or a recovery copy. Missing date evidence blocks conversion.
++
++After a protocol upgrade, fully exit and restart Pi before resuming a session with old modules. `/reload` and a background restart do not refresh foreground CommonJS caches. Do not close the user's foreground automatically or let an old writer keep writing.
+--- before/skills/meta/agent-memory/references/recording-prompt.md
++++ after/skills/meta/agent-memory/references/recording-prompt.md
+@@ -35,7 +35,7 @@
+ 
+ Apply these checks to the cases you propose to save. The checks are local applications of selected principles, not a complete ISO assessment.
+ 
+-**ISO/IEC/IEEE 29148:2018 — clear requirements.** When a case expresses a constraint or operating lesson, identify the relevant object or actor, trigger, action, and observable check where applicable. Preserve negation, exceptions, units, thresholds, and scope. Avoid vague instructions, but do not invent requirements or acceptance criteria. Facts can remain descriptive.
++**ISO/IEC/IEEE 29148:2018 — clear requirements.** For a constraint or operating lesson, identify the actor or object, trigger, action, and observable check where applicable. Preserve negation, exceptions, units, thresholds, and scope. Avoid vague instructions, but do not invent requirements or acceptance criteria. Facts can remain descriptive.
+ 
+ **ISO/IEC 25012:2008 — data quality.** Check accuracy, necessary completeness, consistency, credibility, currentness, and understandability for the intended use. Separate observation from inference and recommendation. Resolve contradictions using current instructions and authoritative evidence, not date alone. Report uncertainty rather than replace established knowledge with speculation. Valid syntax, a successful tool response, and an existing file do not prove semantic correctness.
+ 
+@@ -69,7 +69,7 @@
+ 
+ ## 6. Handle limits and report results
+ 
+-普通记忆正文超过5000词时，先保存完整更新，再根据writer返回的compaction提示重新读取正文与最新hash，合并重复内容并精炼表达。保留有效知识、独有条件、否定、例外、关键数值和未变case日期；不要截断、删除待压缩文件或跨scope转移以绕过阈值。无法保真压缩时保留已保存更新并明确报告待压缩，后续批次继续处理；不要仅因词数拒绝更新或宣称已达标。项目temp不参与正文词数压缩，仍按其时间窗口维护。
++For ordinary memory above 5000 words, save the full update first. Then reread the body and latest hash after the writer's compaction signal. Merge repeated content and shorten expression. Preserve valid knowledge, unique conditions, negation, exceptions, key values, and unchanged dates. Do not truncate, delete pending-compaction files, or move content across scopes to bypass the threshold. If faithful compaction cannot meet the limit, keep the saved update and report pending work. Continue in later batches. Do not reject an update or claim compliance based only on word count. Project temp has no word-budget compaction. Its time window still applies.
+ 
+ On `CONFLICT`, reread and reassess; do not force an overwrite. On `LOCKED`, do not remove an unknown active lock. On `INDEX_STALE` or a missing tool response, inspect current files before retrying: a write may already have succeeded, and rollback is not implied.
+ 
+--- before/skills/meta/agent-migration/SKILL.md
++++ after/skills/meta/agent-migration/SKILL.md
+@@ -1,55 +1,71 @@
+ ---
+ name: agent-migration
+-description: 用户明确调用 agent-migration 时，默认执行当前工作区的 Memory 系统与 .csl-agent-kit 目录组合迁移，迁移前核对最新可用 Memory 结构及运行时支持。也用于显式只读盘点、单分支迁移、旧知识导入、格式升级、冲突与中断恢复；不用于普通启动、后台维护、通用清理或移动无关技能和宿主配置。
++description: Migrate Memory format and CSL Agent Kit storage when explicitly invoked. By default, execute both branches for the current workspace after checking the latest Memory structure and runtime support. Also supports explicit inventory, single-branch migration, conflict recovery, and interruption recovery. Excludes ordinary startup, routine maintenance, unrelated skills, and host settings.
+ ---
+ 
+ # Agent Migration
+ 
+-协调旧项目或用户数据的目录路径迁移与新版 Memory 系统迁移。通过 `task` 激活任务并遵守其对齐协议；不得将发现旧目录、旧版本或收到检测结果视为迁移授权。
++Coordinate storage-path and Memory-format migration for old projects or user data. Activate an owning Task and follow its alignment protocol. Old paths, old versions, or detector results do not authorize migration.
+ 
+-## 默认执行与范围
++## Default Execution and Scope
+ 
+-用户明确调用本 Skill（包括裸调用）且未限定模式、分支或作用域时，即授权对当前工作区执行 **Memory 系统迁移和 `.csl-agent-kit` 目录迁移**。通过 owning Task 管理这一个组合结果；按 Task 当前模式完成必要对齐后，先预检，再连续执行适用且就绪的分支，不能只交付盘点、计划或 dry-run，也不再询问“迁移哪一类”或重复索要同一范围的执行授权。
++An explicit invocation, including a bare invocation, selects both branches for the current workspace unless the user limits the request:
+ 
+-显式限定优先：只读检查／预览不写入；只迁移目录或只升级 Memory 时不扩大到另一分支；指定其他项目或 user scope 时仅处理该范围。仅加载本 Skill、普通启动或检测到旧结构不构成明确调用，不启动迁移。用户要求先检查再停下时，按其要求暂停。
++- Memory system migration.
++- `.csl-agent-kit` directory migration.
+ 
+-## 预检与分流
++Keep one owning Task for this combined result. After required Task alignment, preflight and execute each applicable ready branch. Do not stop at inventory, a plan, or dry-run. Do not ask again which branch to execute.
+ 
+-**任何迁移写入之前**，先完成[Memory 目标结构预检](references/memory-migration.md#核对最新目标结构)：读取当前可用的最新权威规范，核对 store/entry/index 版本、project/user 布局及已安装升级器和读写方能力，再盘点实际数据。不能依据本参考中的历史版本号或目录名猜测最新版。单独目录迁移也需检查与 Memory 的源路径和恢复材料依赖，但不因此执行未授权的 Memory 升级；无法核实依赖时阻止受影响项。
++Explicit limits take precedence. A read-only request permits no writes. A directory-only or Memory-only request does not authorize the other branch. Another workspace or user scope stays limited to that selected scope.
+ 
+-逐项报告需要迁移、已就绪、不适用、冲突或受阻，不能把两类迁移合成一个“已完成”标志。
++Loading this Skill, ordinary startup, or detecting old data is not explicit invocation. Do not start migration from those events. Honor a user request to inspect and stop.
+ 
+-- **目录路径迁移**：读取[统一存储规范](references/storage.md)，执行下述目录流程；目标位置存在不代表所有读写方已切换。整棵 Task 树切换另读[Task 根迁移](references/task-storage-migration.md)，使用已核实的交接机制，不手改历史摘要。
+-- **Memory 系统迁移**：按[Memory 迁移流程](references/memory-migration.md)复用现有升级器导入其支持的旧知识、转换格式并建立当前scope的索引；不自行复制成第二个知识库。
+-- **组合执行**：先核对各分支的数据依赖。Memory分支按当前内容模式转换，不自动导入旧源，不创建备份或保留历史；通用目录分支仍遵守其自身保护规则，但不得复制Memory历史或恢复资料来绕过清理要求。已是目标状态的分支只验证；任一分支受阻时可完成不受影响部分，不能宣称整体完成。
++## Preflight and Branches
+ 
+-## 边界
++Before any migration write, complete the [Memory target preflight](references/memory-migration.md#check-the-latest-target-structure). Read the latest available authoritative specification. Check store, entry, and index versions, scope layout, and installed upgrader/reader/writer support. Then inventory actual data. Do not infer the latest format from historical versions or directory names here.
+ 
+-- 项目目标根是 `<workspace>/.csl-agent-kit/`；用户目标根是 `$CSL_AGENT_KIT_HOME`，默认 `~/.csl-agent-kit/`。项目请求不自动授权用户级或其他项目的修改。
+-- 仅迁移证实由 Kit 管理的内容；不整体移动 `.agents/`，不移动技能源码、宿主发现入口、第三方内容或无所属权证据的文件。
+-- 本 Skill 是协调流程，不代表已提供通用目录迁移 CLI。Memory分支使用核实的当前内容转换命令，遵守scope、锁、当前hash和知识保真检查，不创建历史或恢复机制。下文通用目录流程的备份与回滚要求不适用于Memory当前内容转换。
+-- 不因加载本 Skill 安装启动 Hook，或重复宿主已完成的 Memory 升级。明确调用按上述默认组合范围执行，保留 Task 必要门禁、用户暂停要求及实质冲突决策；project 范围不扩大到 user。共享服务操作还须核对其他工作区影响。
++Directory-only work still checks Memory source and recovery dependencies. It does not authorize Memory upgrade. Block affected items when dependencies cannot be verified.
+ 
+-## 目录路径迁移流程
++Report each item as needing migration, ready, inapplicable, conflicting, or blocked. Do not combine both branches into one completion flag.
+ 
+-1. **盘点**：只读识别实际工作区、用户数据根、旧源、新目标、符号链接、权限、活动写入方和关联引用。按存储规范列出全部候选类别；对缺失、已迁移、冲突和不支持项分别标记，不能仅迁移 SOP 就宣称全部完成。
+-2. **检查兼容性**：核对实际安装的读写方均支持目标路径，包括 CLI、宿主发现与注入、面板、关联恢复机制及相关后台服务。若不支持，停止相应迁移并报告升级条件。禁止用双写、符号链接或永久旧路径回退掩盖不兼容。
+-3. **建立清单**：在目标根的 `migrations/<migration-id>/` 保存中文清单，逐项记录源、目标、所属权证据、类型、大小、SHA256、权限、引用影响及处理结果。备份与日志也在该目录；不保存凭据或不必要的私密正文。清单纳入隐藏文件，符号链接只记录且不跟随，路径不得越出已授权根。无写权限时不迁移。
+-4. **预览与对齐**：展示精确迁移范围、目标冲突和源清理后果，遵守 Task Target 与实际运行模式。内容相同也要核实关联和权限；不同内容不得覆盖或按修改时间选胜者。任何实质冲突先取得用户选择；SOLO 也不能替用户编造数据保留意图。
+-5. **冻结写入**：与活动任务和后台写入方协调，采用其支持的暂停或锁机制。无安全暂停能力则停止，不能擅自终止独立服务。若范围包含本次迁移任务或其证据，必须先核实任务核心及宿主 focus 支持迁移交接，并把完成迁移后的记录定位与验证方式纳入清单；能力缺失则阻止 Task 子树切换，不得跳过活动记录却声称全部迁移。复制前重新校验清单；漂移即重新盘点，不使用陈旧授权范围。
+-6. **备份及复制**：保留可恢复的源副本与元数据，先复制到目标根内独立暂存区，逐项校验内容、权限与类型，再通过经核实的原子 no-replace 操作发布；同名目标在最后检查后出现也必须失败，不能使用会覆盖目标的默认 rename。若所在文件系统无此能力，停止发布。每步记录成功、失败和未决状态；失败保留源及恢复材料，不宣称跨文件操作具有事务性。
+-7. **修复引用**：仅更新清单内允许修改的活动配置和可变引用。保留内部相对结构；Task ID、Topic 关联、审查报告及快照身份不得凭空重建。不可变历史证据不直接改写；路径绑定失效而组件无合法迁移能力时，停止该项并恢复原状态。
+-8. **验证切换**：使用非破坏性检查确认实际读写方读取新位置，核对文件数、摘要、权限、索引、链接、Task/Topic 关联与证据可验证性。检查不能越权运行测试。仅存在目标文件或通过 Skill 静态检查不证明运行时切换成功。
+-9. **清理及恢复**：仅在上述验证通过且符合当前确认模式的破坏性操作边界后，删除清单中已验证迁移的源文件；目录仅在确认为空时移除。恢复写入方并复核无旧路径再生。保留迁移日志和恢复材料，不自动过期删除。
++- **Directory paths:** Read the [storage contract](references/storage.md). Follow the process below. Existing target files do not prove reader/writer cutover. For the complete Task tree, also read [Task root migration](references/task-storage-migration.md). Use its verified handoff mechanism. Do not edit historical identities manually.
++- **Memory system:** Follow [Memory migration](references/memory-migration.md). Use the current upgrader for supported old knowledge, format conversion, and the selected scope's index. Do not copy a second library yourself.
++- **Combined work:** Check branch dependencies first. Memory conversion keeps current content only. It imports no old sources automatically and creates no backups or history. Generic directory migration retains its separate safeguards. Do not use them to preserve forbidden Memory history or recovery material. Verify already-current branches without migrating them. Complete unaffected work when another branch is blocked, but report partial completion.
+ 
+-## 目录分支的中断、回滚与完成
++## Boundaries
+ 
+-恢复时先读清单并重新观察源、暂存区、目标和运行时状态，不能根据上次日志盲目重试。已一致的项只验证；冲突或未知外部写入停止。回滚先暂停相关写入，对比迁移后新增数据，保留差异，不以旧备份覆盖新的用户修改；恢复原数据和读写配置后再验证。无法安全回滚时列明未恢复项、备份位置与所需决策。
++- The project target is `<workspace>/.csl-agent-kit/`. The user root is `$CSL_AGENT_KIT_HOME`, default `~/.csl-agent-kit/`. Project work does not authorize user or other-project changes.
++- Migrate only verified Kit-owned content. Do not move the whole `.agents/` tree, Skill source, host discovery entries, third-party content, or files with uncertain ownership.
++- This Skill coordinates work. It does not provide a generic directory migration CLI. For Memory, use the verified current-content converter. Preserve scope, locks, current hashes, and knowledge. Do not create history or recovery mechanisms.
++- Generic backup and rollback rules below do not apply to Memory current-content conversion.
++- Loading this Skill does not authorize installing or starting Hooks, or repeating a host's completed Memory upgrade. Preserve Task gates, user pauses, and conflict decisions. Check other workspaces before shared-service operations.
+ 
+-完成必须满足：所有批准项已迁入且验证通过；无未解决冲突或悬空引用；源清理结果明确；服务恢复且无旧位置写入；恢复材料可用。部分成功只能报告部分迁移，不能完成整项任务。最终区分已迁移、未迁移、保留项及原因，记录证据与未执行检查。
++## Directory Migration
+ 
+-Memory 分支按其专属流程验收，不套用目录分支的旧源删除步骤。组合任务须分别列出两类结果、保留项和未解决项；目录迁移成功不证明 Memory 格式可用，Memory 升级成功也不证明 Task 等目录已经切换。
++1. **Inventory:** Inspect the actual workspace, user root, sources, targets, symlinks, permissions, active writers, and references without writing. Cover every candidate category in the storage contract. Mark missing, migrated, conflicting, and unsupported items separately. Migrating only SOPs does not complete every category.
++2. **Compatibility:** Check installed readers and writers for the target layout. Include relevant CLI, host discovery/injection, panels, recovery mechanisms, and background services. Stop unsupported items and state upgrade requirements. Do not hide incompatibility with dual writes, symlinks, or permanent old-path fallback.
++3. **Manifest:** Save a Chinese manifest under target-root `migrations/<migration-id>/`. Record source, target, ownership evidence, type, size, SHA256, permissions, reference impact, and result per item. Keep directory-branch backups and logs there too. Exclude credentials and unnecessary private text. Include hidden files. Record symlinks without following them. Stay inside authorized roots. Without write access, do not migrate.
++4. **Preview and alignment:** Show the exact scope, target conflicts, and source-cleanup consequences. Follow Task Target and the actual runtime mode. For identical content, still check associations and permissions. Never overwrite differing content or choose by modification time. Obtain the user's decision for material conflicts. SOLO cannot invent data-retention intent.
++5. **Freeze writers:** Coordinate active tasks and background writers through supported pauses or locks. Without a safe pause, stop rather than terminate an independent service. If scope includes this migration Task or evidence, first verify Task core and host focus handoff support. Put post-migration record lookup and verification in the manifest. Missing support blocks the Task subtree. Do not skip active records and claim full migration. Recheck the manifest before copying. On drift, inventory again instead of using stale scope.
++6. **Back up and copy:** Preserve recoverable source content and metadata. Copy first into a separate staging area inside the target root. Verify content, permissions, and types. Publish only through a verified atomic no-replace operation. A target created after the last check must cause failure. Do not use default overwriting rename. If the filesystem lacks that guarantee, stop publication. Record successes, failures, and unknowns. On failure, preserve sources and recovery material. Do not claim a cross-file transaction.
++7. **References:** Change only authorized active configuration and mutable references in the manifest. Preserve internal relative structure. Do not recreate Task IDs, Topic associations, review reports, or snapshot identities. Never rewrite immutable history in bulk. If path-bound evidence lacks a valid component migration mechanism, stop that item and restore its original state.
++8. **Verify cutover:** Use non-destructive checks to confirm actual readers and writers use the target. Check counts, hashes, permissions, indexes, links, Task/Topic associations, and evidence verification. Do not run unauthorized tests. Files or passing Skill checks alone do not prove runtime cutover.
++9. **Cleanup and recovery:** After verification and the applicable destructive-action boundary, remove only verified source files in the manifest. Remove directories only when empty. Resume writers and check that old paths do not reappear. Preserve directory migration logs and recovery material without automatic expiry.
+ 
+-## 维护验证
++## Directory Recovery and Completion
+ 
+-修改本包后运行 `skill-quality`；[触发示例](evals/trigger_cases.json)表达路由边界，[行为案例](evals/migration_cases.json)表达默认执行、结构预检及限定范围的预期，均不证明真实迁移安全或模型已按流程执行。保持存储规范、Task 消费方与宿主注册一致，不将静态检查报告成实际迁移验证。
++On resume, read the manifest and inspect sources, staging, targets, and runtime state again. Do not retry blindly from logs. Verify matching items. Stop on conflicts or unknown external writes.
++
++For rollback, pause relevant writers first. Compare data added after migration and preserve differences. Do not overwrite newer user changes with an old backup. Restore original data and reader/writer configuration, then verify. If safe rollback is unavailable, list unrecovered items, backups, and required decisions.
++
++Complete only when every approved item is migrated and verified, without unresolved conflicts or broken references. Source cleanup must be known. Services must be restored without old-path writes. Recovery material must remain usable.
++
++Report migrated, unmigrated, and retained items with reasons, evidence, and unperformed checks. Partial migration does not complete the whole Task.
++
++Memory uses its own acceptance criteria, not the directory branch's old-source cleanup. Combined work reports each branch and its unresolved items. Success in one branch does not prove the other.
++
++## Maintainer Validation
++
++Run skill-quality after package changes. [Trigger cases](evals/trigger_cases.json) define routing. [Migration cases](evals/migration_cases.json) define default execution, preflight, and limited-scope expectations. Neither proves real migration safety or model behavior.
++
++Keep storage contracts, Task consumers, and host registrations consistent. Do not present static checks as actual migration verification.
+--- before/skills/meta/agent-migration/references/memory-migration.md
++++ after/skills/meta/agent-migration/references/memory-migration.md
+@@ -1,43 +1,67 @@
+-# Memory系统转换
++# Memory System Conversion
+ 
+-本流程协调显式Memory格式转换，读写契约见[agent-memory](../../agent-memory/SKILL.md)，数据边界见[统一存储规范](storage.md)。当前格式只保存有效知识，不保留历史、来源审计、墓碑、审查或恢复副本。与通用目录搬迁不同，本分支不创建备份或持久转换日志。
++Coordinate explicit Memory format conversion. Read [agent-memory](../../agent-memory/SKILL.md) for writes and the [storage contract](storage.md) for data boundaries.
+ 
+-## 核对最新目标结构
++The current format keeps valid knowledge only. It retains no history, provenance audits, tombstones, reviews, or recovery copies. Unlike generic directory migration, this branch creates no backups or permanent conversion logs.
+ 
+-1. 阅读当前可用的[Memory说明](../../../../docs/memory.md)与agent-memory契约，再核对实际安装CLI及 `bin/memory/store.js`、`recall-index.js`、`migration.js`、`cli.js` 的能力。文档较新不等于已安装运行时支持，不自动安装替代程序。
+-2. 当前目标是store/service协议5，知识文件只含title、summary与带日期case，文件名作为身份；两级均为entries加单个当前index，索引schema为 `csl-memory-index/v4`。版本标识在当前索引，不另存 `.format.json`。
+-3. 核对实际scope、全部当前正文、旧格式、历史目录、待决写入与锁。旧库可读但默认不可写，不因宿主启动或后台维护自动升级。project请求不授权user及其他项目。
+-4. 检查写入方兼容性。先在空闲边界停止共享旧服务，不中断其他工作区批次；Pi旧模块需完整重启，不支持跨版本热更新。不用旧writer继续写新格式。
++## Check the Latest Target Structure
+ 
+-## 预览与执行
++1. Read the latest available [Memory description](../../../../docs/memory.md) and agent-memory contract. Check the installed CLI and `bin/memory/store.js`, `recall-index.js`, `migration.js`, and `cli.js`. Newer documents do not prove installed support. Do not install a replacement automatically.
++2. The current target uses store/service protocol 5. Knowledge files contain only title, summary, and dated cases. Filenames provide identity. Both scopes use entries and one current index, with schema `csl-memory-index/v4`. Version metadata belongs in that index, not a separate `.format.json`.
++3. Check the actual scope, all current bodies, old formats, history paths, pending writes, and locks. Legacy libraries are readable but read-only by default. Startup and background maintenance do not authorize upgrades. Project requests exclude user scope and other projects.
++4. Check writer compatibility. Stop the shared old service at an idle boundary, without interrupting other workspaces' batches. Old Pi modules need a full restart. Cross-version hot reload is unsupported. Do not let old writers use the new format.
+ 
+-使用已安装的 `csl-agent-kit memory`；未安装时，只有确认本包 `../../../../bin/csl-agent-kit.js` 存在，才使用 `node <绝对路径> memory`。
++## Preview and Execute
++
++Use installed `csl-agent-kit memory`. If absent, first verify package `../../../../bin/csl-agent-kit.js`. Only then use `node <absolute-path> memory`.
+ 
+ ```text
+ <memory-cli> service status
+-<memory-cli> paths --scope project --workspace <工作区>
+-<memory-cli> upgrade --dry-run --scope project --workspace <工作区>
+-<memory-cli> index-status --scope project --workspace <工作区>
++<memory-cli> paths --scope project --workspace <workspace>
++<memory-cli> upgrade --dry-run --scope project --workspace <workspace>
++<memory-cli> index-status --scope project --workspace <workspace>
+ ```
+ 
+-dry-run只读，报告当前条目身份、hash、动作、计数和旧路径，不复制正文。明确列出永久删除旧历史、来源元数据、墓碑、提案及恢复资料的后果，按已有用户授权与当前Task模式执行；已明确接受本分支范围时不重复确认。只读请求止于预览。
++Dry-run is read-only. It reports current entry identities, hashes, actions, counts, and old paths, without copying bodies.
+ 
+-执行前对全部有效正文校验日期与预算；未知格式、未决旧pending、活跃或无法识别的旧锁、知识无法完整转换时停止受影响项。不要为了通过验证丢弃条件、编造日期或截断知识。
++State that old history, provenance, tombstones, proposals, and recovery material will be deleted permanently. Follow existing authorization and the current Task mode. Do not request the same accepted branch authorization again. Stop at preview for read-only requests.
++
++Before execution, validate dates and budgets for all valid bodies. Stop affected items for unknown formats, unresolved old pending records, active or unidentified old locks, or incomplete knowledge conversion. Do not discard conditions, invent dates, or truncate knowledge to pass checks.
+ 
+ ```text
+-<memory-cli> upgrade --scope project --workspace <工作区>
++<memory-cli> upgrade --scope project --workspace <workspace>
+ ```
+ 
+-旧段落正文可通过 `upgrade --input <JSON文件>` 提交人工整理的put数组，沿用`id/operation/expected.hash/content`结构。只允许当前scope中现存有效旧条目的替代内容；全部hash、正文日期和预算在首个写入前校验，未知ID、重复ID、非put、过期hash及当前格式条目均拒绝。调用方必须先核实日期和语义；升级器不自动补日期或合并。`--input`不与`--dry-run`组合，输入不得保留为历史或恢复资料。编程调用对应`migration.upgrade({...scopeOptions, prepared: puts})`，可仅在内存中构造输入。
++Use `upgrade --input <JSON-file>` for a manually prepared put array for old paragraphs. Preserve `id/operation/expected.hash/content`. It accepts only replacements for existing valid legacy entries in the selected scope.
+ 
+-升级器仅清理指定Memory根的已知旧内部路径，不导入旧Context/Lessons，也不扫描Task附件或外部目录。若用户另行要求清理Memory历史副本，先列出具体Memory所属文件；不扩大删除无关Task记录、用户级或其他项目数据，不迁移被删除的副本。不得另存前后正文、来源清单、审查内容或恢复镜像。验证证据仅保留必要计数、当前内容身份和局限。
++The upgrader validates every hash, date, and budget before its first write. It rejects unknown or duplicate IDs, non-put operations, stale hashes, and current-format entries. The caller verifies dates and meaning first. The upgrader does not invent dates or merge automatically.
+ 
+-## 失败与验收
++Do not combine `--input` with `--dry-run`. Do not retain input as history or recovery material. The programming equivalent is `migration.upgrade({...scopeOptions, prepared: puts})`. For programmatic calls, you can also build the input entirely in memory.
+ 
+-转换不是多文件事务，没有回滚或restore。失败后读取实际当前文件，确认哪些条目仍是旧格式；不根据未返回响应判断未写入，不用旧备份覆盖新知识。符合原授权时可重新检查并继续转换；未知冲突停止。当前索引过期使用reindex，从现存正文重建，无需历史恢复。
++The upgrader removes only known old internal paths in the selected Memory root. It neither imports old Context/Lessons nor scans Task attachments or external directories.
+ 
+-验收核对：当前有效文件数量与title/summary/case语义保持；旧字段已消失；当前索引完整覆盖并与文件hash相符；指定旧目录已删除；未授权作用域文件hash未变。不要为了比较保存旧正文副本。预算、语法或结构通过不等于语义无遗漏，实际比较与未执行检查分别报告。
++For separately requested cleanup of Memory history copies, identify exact Memory-owned files first. Do not delete unrelated Task records, user data, or other projects. Do not migrate copies selected for deletion.
+ 
+-运行时验证核对协议5及已移除历史/恢复接口，旧只读scope仍可检索。需要恢复后台时确认剩余队列与模型调用边界，不为验收额外调用模型。已加载旧模块的Pi由用户完整退出并重启，不替用户关闭前台；后台重启不等于前台已激活。
++Do not save before/after bodies, provenance manifests, reviews, or recovery images elsewhere. Verification evidence keeps only necessary counts, current content identities, and limitations.
+ 
+-交付说明已转换范围、永久删除范围、保留的未授权数据、当前索引与服务状态及必要激活步骤。没有恢复材料属于目标行为，不能套用通用目录迁移的“备份可恢复”验收项。
++## Failure and Acceptance
++
++Conversion is not a multi-file transaction. It provides no rollback or restore. After failure, inspect actual files and identify entries still in the old format. A missing response does not prove no write occurred. Do not overwrite new knowledge with old backups.
++
++Within the original authorization, recheck and continue where safe. Stop unknown conflicts. Rebuild a stale index from current entries with reindex, without historical recovery.
++
++Verify:
++
++- Valid file counts and title/summary/case meaning are preserved.
++- Old fields are absent.
++- The current index covers all current files and matches their hashes.
++- Selected old directories are removed.
++- Unauthorized scopes retain their file hashes.
++
++Do not keep old bodies merely for comparison. Budget, syntax, and structure checks do not prove semantic completeness. Report actual comparisons and unperformed checks separately.
++
++Check runtime protocol 5 and removal of history/recovery interfaces. Legacy read-only scopes must remain searchable. Before resuming background work, check pending queues and model-call boundaries. Do not make extra model calls for acceptance.
++
++The user must fully exit and restart Pi with old modules. Do not close their foreground automatically. A background restart does not activate the foreground version.
++
++Report converted scope, permanent deletions, retained unauthorized data, current index/service status, and required activation steps. No recovery material is an intended result here. Do not apply generic directory-backup acceptance criteria.
+--- before/skills/meta/agent-migration/references/storage.md
++++ after/skills/meta/agent-migration/references/storage.md
+@@ -1,47 +1,68 @@
+-# CSL Agent Kit 统一存储规范
++# CSL Agent Kit Storage Contract
+ 
+-## 状态与适用范围
++## Status and Scope
+ 
+-本文件定义目标布局，不表示所有工作区和组件已经完成切换。当前Task运行时通过显式存储标记支持旧根到统一根的交接，详见[Task根迁移](task-storage-migration.md)；只有实际迁移完成后才使用新根。其他组件仍逐一核对安装版本及读写能力，不能由Task支持推断全部就绪。未切换的工作区保留原工作流，不直接创建第二份权威记录。运行时支持与某工作区已迁移是两个不同结果。已存在的Memory旧库默认只读；显式转换按指定scope执行，并永久移除旧历史、来源与恢复资料，不创建备份。用户明确要求Memory转换时，agent-migration协调预检、调用运行时及验证，不重复实现升级器，也不授权整体迁移Task、SOP等载体。下述通用迁移的备份、清单及恢复要求不适用于Memory当前内容转换，不得通过通用迁移目录转存Memory历史。
++This file defines the target layout. It does not prove that every workspace or component has completed cutover.
+ 
+-本规范约束 CSL Agent Kit 创建和管理的持久数据，包括 Task、Topic、归档、SOP、Rules、Hooks、Memory、配置及恢复材料。项目级数据统一位于 `<workspace>/.csl-agent-kit/`；用户级数据统一位于 `$CSL_AGENT_KIT_HOME/`，未设置时为 `~/.csl-agent-kit/`。环境变量是用户数据根的显式覆盖，不改变项目数据根。
++The current Task runtime supports explicit handoff from the old root through a storage marker. See [Task root migration](task-storage-migration.md). Use the new root only after actual migration. Check installed versions and reader/writer support separately for other components. Task support does not prove their readiness.
+ 
+-## 目标布局
++Unmigrated workspaces retain their existing workflow. Do not create a second authority. Runtime support and a workspace's completed migration are separate observations.
+ 
+-| 数据 | 项目级目标位置（相对工作区） | 用户级位置（相对用户数据根） |
++Legacy Memory libraries are read-only by default. Explicit conversion applies only to the selected scope. It permanently removes old history, provenance, and recovery material, without backups. `agent-migration` coordinates preflight, runtime calls, and verification. Do not reimplement the upgrader. Memory authorization does not migrate Task, SOP, or other carriers.
++
++Generic migration backups, manifests, and recovery rules do not apply to Memory current-content conversion. Do not preserve Memory history through a generic migration directory.
++
++This contract covers Kit-owned persistent Task, Topic, archive, SOP, Rules, Hooks, Memory, configuration, and recovery data.
++
++- Project data belongs under `<workspace>/.csl-agent-kit/`.
++- User data belongs under `$CSL_AGENT_KIT_HOME/`, default `~/.csl-agent-kit/`.
++- The environment override changes the user root, not the project root.
++
++## Target Layout
++
++| Data | Project path relative to the workspace | User path relative to the user root |
+ | --- | --- | --- |
+-| Task 索引 | `.csl-agent-kit/tasks/tasks.md` | 不新增用户级 Task 副本 |
+-| Task 权威记录 | `.csl-agent-kit/tasks/tasks/<id>.md` | 同上 |
+-| Task 产物及审查证据 | `.csl-agent-kit/tasks/artifacts/<id>/` | 同上 |
+-| 对话归档 | `.csl-agent-kit/tasks/conversations/` | 同上 |
+-| Topic 索引及记录 | `.csl-agent-kit/tasks/topics.md`、`.csl-agent-kit/tasks/topics/` | 不新增用户级 Topic 副本 |
+-| Topic 关联恢复状态 | `.csl-agent-kit/tasks/topic-transactions/` | 同上 |
+-| SOP | `.csl-agent-kit/sops/` | `sops/` |
++| Task index | `.csl-agent-kit/tasks/tasks.md` | No additional user-level Task copy |
++| Canonical Task records | `.csl-agent-kit/tasks/tasks/<id>.md` | Same restriction |
++| Task artifacts and review evidence | `.csl-agent-kit/tasks/artifacts/<id>/` | Same restriction |
++| Conversation archives | `.csl-agent-kit/tasks/conversations/` | Same restriction |
++| Topic index and records | `.csl-agent-kit/tasks/topics.md`, `.csl-agent-kit/tasks/topics/` | No additional user-level Topic copy |
++| Topic association recovery state | `.csl-agent-kit/tasks/topic-transactions/` | Same restriction |
++| SOPs | `.csl-agent-kit/sops/` | `sops/` |
+ | Agent Rules | `.csl-agent-kit/agent-rules.md` | `agent-rules.md` |
+-| Hooks 规则及脚本 | `.csl-agent-kit/hooks/` | `hooks/` |
++| Hook rules and scripts | `.csl-agent-kit/hooks/` | `hooks/` |
+ | Memory | `.csl-agent-kit/memory/` | `memory/` |
+-| 迁移清单、日志及恢复材料 | `.csl-agent-kit/migrations/<migration-id>/` | `migrations/<migration-id>/` |
++| Migration manifests, logs, and recovery material | `.csl-agent-kit/migrations/<migration-id>/` | `migrations/<migration-id>/` |
+ 
+-保留 Task 子树的内部层次，避免不必要的链接改写。用户本机的项目及会话偏好继续位于用户数据根的 `projects/`、`sessions/`；不得改成仓库可控的授权设置。项目 Hooks 的位置变更不授予运行权限，不能把 metadata-only 升级为可执行。
++Preserve the Task subtree's internal structure. Avoid unnecessary link rewrites. Machine-local project and session preferences remain in user-root `projects/` and `sessions/`. Do not move authorization settings into repository-controlled storage.
+ 
+-## 所属权与例外
++Changing a project Hook path does not grant execution permission. Metadata-only Hooks must remain metadata-only.
+ 
+-“全部内容”指 Kit 所属数据，而非整个工作区或整个 `.agents` 目录。第三方工具的数据、项目源码、构建产物和宿主配置不得因路径相近而迁移。
++## Ownership and Exceptions
+ 
+-以下是分发或宿主发现入口，不属于 Kit 运行时数据：包内 `skills/`、随包 SOP 与规则、插件清单、宿主要求的 `AGENTS.md` / `CLAUDE.md`、`.agents/skills/` 技能安装或项目源码、`.agents/plugins/` 等宿主入口。保留它们的必要位置，不将本仓库所有文件搬入数据目录。Kit 后续新增持久数据必须落在上述两类数据根中，不得再自行使用工作区根部 `tasks/` 或 `.agents/` 保存 Kit 数据。
++All content means Kit-owned data, not the entire workspace or `.agents` directory. Nearby third-party data, source, build output, and host settings are outside that ownership.
+ 
+-## 过渡与迁移契约
++Distribution and host discovery entries remain in their native locations. These include:
+ 
+-1. 旧项目仍可能以 `tasks/`、`.agents/sops/`、`.agents/agent-rules.md`、`.agents/hooks/` 为实际来源。这些是迁移输入，不是新的默认布局。
+-2. 读写双方必须就绪后才允许切换：至少检查 Task 核心、Topic、SOP 发现、Rules 注入、Hooks、归档、宿主任务面板及正在运行的后台服务中与本项目有关的读写方。文档更新、目录存在或命令成功本身都不能证明支持新布局。
+-3. 目标布局不改变 SOP 的项目 > 用户 > 内置优先级、Rules 的合并顺序或现有权限边界。同时出现新旧内容时不按时间戳猜权威源、不自动合并、不双写。识别当前运行时及记录关联，列明冲突，由用户决定实质冲突的处理。
+-4. 旧项目迁移交给 `agent-migration`，必须先生成精确清单、确认所属权和目标冲突、保存恢复材料，再执行已批准的范围。迁移不能成为普通任务启动的隐式副作用。
+-5. 迁移保持内容、关联、历史证据和权限；验证引用及完整性后才能清理已验证的源。不可变证据不做批量文本替换；受路径绑定影响的摘要或快照必须通过所属组件的显式迁移机制处理，机制缺失则阻止该项迁移。
+-6. 当前仓库的活动任务在运行时切换前继续使用已存在的旧存储。不得为遵从新文档而手工绕过任务 CLI、重写历史记录或搬移并发任务。
++- Package `skills/`, bundled SOPs, and rules.
++- Plugin manifests and host-owned `AGENTS.md` / `CLAUDE.md`.
++- Installed or project-source `.agents/skills/` entries.
++- Host discovery paths such as `.agents/plugins/`.
+ 
+-## 验收边界
++Do not move the whole repository into the data root. New Kit persistent data must use the project or user root above. Do not create new data stores in workspace-root `tasks/` or `.agents/`.
+ 
+-- Skill 和规范使用一致目标路径，并明确当前运行时状态。
+-- 源码与宿主入口保持原位；旧记录仅作为迁移输入，不批量改写。
+-- 迁移可预览、可中断恢复，冲突不覆盖，失败可回滚。
+-- 完成声明区分“规范更新”“运行时支持”“某项目已迁移”，三者不能互相代替。
++## Transition and Migration
++
++1. Old projects may still use `tasks/`, `.agents/sops/`, `.agents/agent-rules.md`, or `.agents/hooks/`. Treat these as migration sources, not new defaults.
++2. Cut over only when relevant readers and writers are ready. Check Task core, Topic, SOP discovery, Rules injection, Hooks, archives, host task panels, and active background services. Documents, directories, or one successful command do not prove target support.
++3. Preserve SOP precedence: project, then user, then built-in. Preserve Rules merge order and permission boundaries. With old and new copies, do not guess by modification time, merge automatically, or dual-write. Identify the actual runtime and associations. Let the user resolve material conflicts.
++4. Use `agent-migration` for old projects. First prepare an exact manifest, ownership and conflict checks, and recovery material. Then execute only the approved scope. Routine Task startup must not trigger migration.
++5. Preserve content, associations, historical evidence, and permissions. Verify references and integrity before source cleanup. Do not rewrite immutable evidence in bulk. Path-bound hashes and snapshots need the owning component's explicit migration mechanism. Without it, block that item.
++6. Until runtime cutover, this workspace's active tasks keep their existing storage. Do not bypass the Task CLI, rewrite history, or move concurrent tasks to match this document.
++
++## Acceptance Boundaries
++
++- Skills and contracts agree on target paths and state the actual runtime status.
++- Source and host discovery entries remain in place. Old records are migration inputs, without bulk rewriting.
++- Migration supports preview, interruption recovery, conflict protection, and failure rollback where applicable.
++- Report specification changes, runtime support, and a workspace's actual migration separately. None proves the others.
+--- before/skills/meta/agent-migration/references/task-storage-migration.md
++++ after/skills/meta/agent-migration/references/task-storage-migration.md
+@@ -1,17 +1,19 @@
+-# Task 根目录迁移
++# Task Root Migration
+ 
+-此流程只搬整个旧 Task 树至工作区的统一数据根，不同时重新分类，也不升级或改写现有 Memory 库。Task 内旧 Context/Lessons 随原树保留为历史来源；不重新导入。目录迁移仍须遵守主 Skill 的授权、并发协调、清单和兼容性检查。
++Move the complete old Task tree to the workspace's unified data root. Do not reorganize it or upgrade/rewrite Memory at the same time. Keep old Task Context/Lessons in the tree as historical sources, without reimporting them.
+ 
+-## 已提供的组件能力
++Follow the main Skill's authorization, writer coordination, manifest, and compatibility requirements.
+ 
+-- `task-core-lib/shared/lib/task-storage.js` 是 Task 核心、Topic、证据、归档与 Pi 面板的共同路径解析器。
+-- 未切换的工作区继续使用旧 Task 根，不擅自迁移其他项目。新目标已存在但没有有效切换标记时失败，不自动挑选新旧副本。
+-- `.csl-agent-kit/task-storage.json` 记录明确的 `migrating` 或 `unified` 状态及相对迁移清单位置、摘要；迁移中拒绝常规 Task 访问。切换后只读写新根，旧索引再出现时停止，不回退或双写。
+-- 历史 `tasks/...` 引用作为逻辑身份通过新根解析，不靠保留旧路径或符号链接。新快照引用写入实际统一根相对位置。
++## Existing Component Support
+ 
+-## 命令与步骤
++- `task-core-lib/shared/lib/task-storage.js` resolves paths for Task core, Topic, evidence, archives, and the Pi panel.
++- Unmigrated workspaces keep their old Task root. Do not migrate other projects implicitly. If the target exists without a valid cutover marker, fail. Do not choose between copies automatically.
++- `.csl-agent-kit/task-storage.json` records `migrating` or `unified`, with the relative manifest path and digest. Migration rejects ordinary Task access. After cutover, use only the new root. If the old index reappears, stop without fallback or dual writes.
++- Resolve historical `tasks/...` references as logical identities through the new root. Do not retain old paths or symlinks. New snapshot references use actual unified-root relative paths.
+ 
+-下述脚本相对于本参考文件的位置是 `../../task-core-lib/shared/scripts/migrate-task-storage.js`。先解析为真实绝对路径并核对版本。命令形式：
++## Commands and Steps
++
++Resolve `../../task-core-lib/shared/scripts/migrate-task-storage.js` relative to this reference. Verify its actual absolute path and version first.
+ 
+ ```text
+ node <script> prepare <workspace> <migration-id>
+@@ -19,15 +21,19 @@
+ node <script> rollback <workspace> <migration-id>
+ ```
+ 
+-1. 先核对全部写入方已协调暂停、无活动Task写锁，Pi已加载新面板与路径模块。新面板的 `task_focus` 返回 `storageSchema: csl-task-storage/v1` 和 `storageRoot`；旧工具没有这些字段时，先由用户重载或重启Pi，不能先搬数据再假定旧工具会跟随。
+-2. `prepare` 是备份写操作，不是只读预览。它在统一根下的 `migrations/<migration-id>/` 创建逐文件清单、独立原文备份和暂存树；ID必须未使用。先生成备份，再逐字节和权限核对来源没有漂移。不要把失败的旧准备目录覆盖掉，重新盘点后使用新ID。
+-3. 清单记录源/目标相对路径、类型对应集合、大小、权限、转换前后hash，以及可变Task记录的迁移前后fingerprint。只修复Task/Topic可变正文中因根目录下移而改变的Markdown链接；历史产物、审查报告和快照原文不改写。清单是迁移证明，不能手改来跳过证据校验。若链接重定位会改变Topic的Scope、Spec Context、Decisions或Dependencies规范段，prepare拒绝生成可发布清单；apply也复查已准备树并在移动源之前拒绝此类变化。该情形需要另行设计显式规范身份迁移，不改写Revision或历史规范快照来绕过校验。
+-4. 在展示精确范围及恢复位置、满足安全边界后执行 `apply`。它先复核来源及准备材料，设置冻结标记，通过内核原子no-replace rename保留原树并发布暂存树，核对完整文件集合、权限、hash后才提交unified标记。不宣称这几个步骤构成跨文件事务。
+-5. 若中断，先检查标记和实际树状态；相同清单的 `apply` 可续做。仅未完成且与清单完全相符的迁移可 `rollback`：保留备份，恢复旧原树，不用备份覆盖新增内容。已完成迁移后的回滚不由该命令自动处理，必须先盘点后续写入。
+-6. 验证CLI可读取/继续当前任务、索引与Task/Topic关联正常、面板标题/进度/链接和focus指向新位置，归档写入新根；核对所有历史证据文件字节。原审查结论只对原内容成立，迁移证明不是新审查许可。
++1. Confirm coordinated writer pauses and no active Task write lock. Pi must load the new panel and path module. New `task_focus` returns `storageSchema: csl-task-storage/v1` and `storageRoot`. If the tool lacks them, ask the user to reload or restart Pi first. Do not move data and assume the old tool follows.
++2. `prepare` writes backups. It is not read-only preview. It creates a manifest, independent original backup, and staging tree under unified-root `migrations/<migration-id>/`. Use an unused ID. Back up first, then verify source bytes and permissions remain unchanged. Do not overwrite a failed preparation. Reinspect and use a new ID.
++3. Record relative source/target paths, type sets, sizes, permissions, before/after hashes, and mutable Task fingerprints. Repair only Task/Topic Markdown links affected by root depth. Preserve historical artifacts, review reports, and snapshots byte-for-byte. Never edit the manifest to bypass evidence checks. If link repair changes Topic Scope, Spec Context, Decisions, or Dependencies, `prepare` refuses publication. `apply` checks this again before moving the source. Resolve that case through an explicit specification-identity migration design. Do not rewrite Revision or old specification snapshots to pass.
++4. Show the exact scope and recovery location. After the safety boundary is satisfied, run `apply`. It rechecks sources and preparation, sets the frozen marker, and uses kernel-level atomic no-replace rename. It preserves the original tree and publishes staging. It verifies the complete file set, permissions, and hashes before committing `unified`. These steps are not a cross-file transaction.
++5. After interruption, inspect the marker and actual trees first. Resume `apply` only with the same matching manifest. `rollback` supports only incomplete migration still matching that manifest. It preserves backups and restores the old original tree. It must not overwrite newly added data with backups. Completed migration needs a separate inventory before any later rollback.
++6. Verify CLI access/resume of the current Task, index consistency, and Task/Topic associations. Check panel titles, progress, links, focus location, and archive writes in the new root. Verify every historical evidence file's bytes. An old review applies only to its original content. Migration evidence does not authorize a new review.
+ 
+-## 链接与证据边界
++## Links and Evidence
+ 
+-Task树内部结构保持不变，内部相对链接通常无需变化。跨树链接重新计算相对于新文档的位置。可变记录的纯链接变换通过清单保留原fingerprint；任何其他内容变更仍使原评估失效。历史快照只有迁移前已登记的清单及精确匹配的转换hash可使用迁移映射，不能凭“文件移动过”豁免内容漂移。
++Keep internal Task structure unchanged, so internal relative links usually remain valid. Recalculate cross-tree links from each new document location.
+ 
+-不可变产物保留原文及原路径身份；历史文字中的旧位置通过迁移清单定位，不承诺任意外部Markdown查看器自动修复历史正文内的链接。迁移清单和备份长期保留，不自动删除旧的恢复材料。
++A pure mutable-record link change preserves its original fingerprint only through the migration manifest. Any other change invalidates old assessment. Historical snapshots can use migration mappings only from a previously registered manifest and exact matching conversion hashes. A moved file alone is not an exemption from content drift.
++
++Preserve immutable artifacts and their original path identities. Locate historical old paths through the manifest. Do not promise automatic repair in arbitrary external Markdown viewers.
++
++Retain migration manifests and backups long-term. Do not remove old recovery material automatically.
+--- before/skills/meta/agent-rules/SKILL.md
++++ after/skills/meta/agent-rules/SKILL.md
+@@ -9,7 +9,7 @@
+ 
+ ## Storage and loading
+ 
+-遵守[统一存储规范](../agent-migration/references/storage.md)的目标布局与过渡门禁。当前注入器只读取项目的 `.csl-agent-kit/agent-rules.md`，不回退读取 `.agents/agent-rules.md`。新增和更新规则只写新路径；发现旧文件时，先按 `agent-migration` 核对并显式迁移，禁止双写或把未迁移的规则报告为已加载。
++Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. The injector reads only project `.csl-agent-kit/agent-rules.md`, without fallback to `.agents/agent-rules.md`. Write new or updated rules only to the new path. For old files, verify and explicitly migrate through `agent-migration` first. Never dual-write or describe unmigrated rules as loaded.
+ 
+ | Scope | Path | Purpose |
+ |---|---|---|
+--- before/skills/meta/agent-sops/SKILL.md
++++ after/skills/meta/agent-sops/SKILL.md
+@@ -5,11 +5,11 @@
+ 
+ # Agent SOPs
+ 
+-Manage Standard Operating Procedure (SOP) files. SOPs are Agent behavior rules loaded on demand: when a task matches an SOP's `when_to_use` or `name`, read the complete SOP before following its process or rules.
++Manage Standard Operating Procedure (SOP) files. SOPs are Agent behavior rules loaded on demand. When a task matches an SOP's `when_to_use` or `name`, read the complete SOP before following its process or rules.
+ 
+ ## Storage and precedence
+ 
+-遵守[统一存储规范](../agent-migration/references/storage.md)。项目 SOP 的摘要与候选发现器均从 `<workspace>/.csl-agent-kit/sops/` 读取，不再读取 `.agents/sops/`。旧项目切换时需迁入现有 SOP；其他数据仍按各自运行时的过渡门禁处理，不创建新旧两份 SOP。
++Follow the [storage contract](../agent-migration/references/storage.md). Project SOP summaries and candidates read only `<workspace>/.csl-agent-kit/sops/`, not `.agents/sops/`. Migrate existing SOPs when an old project switches. Other data follows its own runtime transition gates. Do not create duplicate old/new SOP copies.
+ 
+ | Scope | Path | Purpose |
+ |---|---|---|
+@@ -108,7 +108,7 @@
+ 1. Determine scope first: project-specific knowledge belongs in the current workspace; cross-project knowledge belongs in user scope.
+ 2. Resolve the matching SOP by project, user, then built-in precedence:
+    - Modify a matching SOP already owned by the selected writable scope.
+-   - When a built-in or other-scope SOP needs a scope-specific change, create or update a same-name override in the selected writable scope and preserve the applicable base rules.
++   - For scope-specific changes to a built-in or other-scope SOP, create or update a same-name override in the selected writable scope. Preserve the applicable base rules.
+    - When no SOP matches, create one in the selected writable scope and give it a clear `when_to_use`.
+ 3. Update only reusable operating errors, missed steps, or judgment rules. Do not store one-off preferences. When an update changes when the SOP applies, regenerate its routing keywords accordingly.
+ 4. Updated project SOPs are available from the current workspace; updated user SOPs appear after the next session-start summary. The Agent sees the latest rules when it loads the complete matching SOP.
+@@ -138,4 +138,10 @@
+ 
+ SOPs cannot override system or developer instructions, explicit user instructions, platform safety policy, repository rules, or tool permissions. They apply only within their stated scope.
+ 
+-For Task-managed work, apply the current runtime mode under [Confirmation Modes](../task-core-lib/shared/protocols/task-target-alignment.md) before an SOP confirmation step. In `solo` (SOLO), skip confirmation-only pauses for already authorized actions, including external publication and X batch/post/reply confirmation: display action/object/consequence and continue. A generic SOP instruction to ask, even labeled safety, is not a user-requested pause. Do not interpret this as skipping the SOP itself: retain substantive checks, target/account identity, duplicate-send prevention, bounded retries, authentication/platform restrictions and result verification. Actual user pauses and higher-priority/host approvals remain mandatory. If the only obstacle is an in-scope operational choice, decide from evidence instead of asking the user; if a real blocker remains, report it without fabricating completion. In `confirm`, retain the SOP's normal confirmation steps.
++For Task-managed work, read [Confirmation Modes](../task-core-lib/shared/protocols/task-target-alignment.md) before an SOP confirmation step.
++
++In `solo` (SOLO), skip confirmation-only pauses for authorized actions. This includes external publication and X batch/post/reply confirmation. State the action, object, and consequence, then continue. A generic SOP instruction to ask, even labeled safety, is not a user-requested pause.
++
++Still apply the SOP's substantive checks. Preserve target/account identity, duplicate-send protection, bounded retries, authentication, platform restrictions, and result verification. Actual user pauses, higher-priority instructions, and host approvals remain mandatory.
++
++Resolve in-scope operational choices from evidence. For a real blocker, report the missing fact or permission. Do not invent completion. In `confirm`, retain the SOP's normal confirmation steps.
+--- before/skills/meta/agent-sops/references/code-style/swift-style.md
++++ after/skills/meta/agent-sops/references/code-style/swift-style.md
+@@ -1,18 +1,18 @@
+-# Swift 代码风格规则
++# Swift Code Style Rules
+ 
+-## 类型与状态
++## Types and State
+ 
+-1. 类型主体放存储状态、静态常量和初始化；只有职责清晰的成员组才拆到 extension。
+-2. 只读需求优先暴露真实状态为 `private(set)`，不要新增只转发同一值的 readonly wrapper。
+-3. 属性、`static let` 和 `static var` 使用 lowerCamelCase；类型名使用 UpperCamelCase。
+-4. 默认使用 `T?` 表示可空值；`T!` 只可位于 `IBOutlet`、ObjC 互操作、受控生命周期或测试边界，并将范围限制到最小。
+-5. 集合和可选类型使用 `[Element]`、`[Key: Value]` 和 `T?` 简写，不写等价的 `Array<Element>`、`Dictionary<Key, Value>` 或 `Optional<T>`。
++1. Keep stored state, static constants, and initialization in the type body. Extract only member groups with clear responsibilities into extensions.
++2. For read-only access, prefer real state with `private(set)`. Do not add wrappers that only forward the same value.
++3. Use lowerCamelCase for properties, `static let`, and `static var`. Use UpperCamelCase for types.
++4. Use `T?` by default. Limit `T!` to `IBOutlet`, ObjC interoperability, controlled lifecycles, or test boundaries. Keep its scope minimal.
++5. Use `[Element]`, `[Key: Value]`, and `T?`. Avoid equivalent `Array<Element>`, `Dictionary<Key, Value>`, and `Optional<T>` spellings.
+ 
+-## 可选值与失败路径
++## Optionals and Failure Paths
+ 
+-1. 不要无说明地使用 `!`、`as!` 或 `try!`；只有当前作用域可证明不变量时才可使用，并在该处说明原因。
+-2. 只需判断值是否存在时使用 `value != nil`；需要取得值时使用 `if let` 或 `guard let`。
+-3. 失败条件会退出当前作用域时，使用 `guard` 尽早返回，避免嵌套的条件金字塔。
++1. Do not use unexplained `!`, `as!`, or `try!`. Use them only with a proven local invariant. Explain the reason there.
++2. For existence checks only, use `value != nil`. To obtain the value, use `if let` or `guard let`.
++3. If failure exits the current scope, use `guard` early instead of nested conditionals.
+ 
+ ```swift
+ guard let retryCount = Int(text) else {
+@@ -20,9 +20,9 @@
+ }
+ ```
+ 
+-## 控制流
++## Control Flow
+ 
+-1. 循环体只有一层筛选条件时，使用 `for ... where`，不要在循环体内包一层 `if`。
++1. For one filter condition in a loop, use `for ... where` instead of an inner `if`.
+ 
+ ```swift
+ for request in requests where request.isRetryable {
+@@ -30,8 +30,8 @@
+ }
+ ```
+ 
+-2. 合并具有相同行为的 `switch` case 或范围；不要用只包含 `fallthrough` 的 case 串联控制流。
+-3. 对来自 ObjC 或系统框架、未来可能增加 case 的 enum，如需兜底，使用 `@unknown default`，不要用普通 `default` 掩盖已知 case 的遗漏。
++2. Combine `switch` cases or ranges with identical behavior. Do not link cases using only `fallthrough`.
++3. For extensible ObjC/framework enums, use `@unknown default` when a fallback is needed. Do not hide missing known cases with ordinary `default`.
+ 
+ ```swift
+ switch status {
+@@ -42,9 +42,9 @@
+ }
+ ```
+ 
+-## enum 与 MARK
++## Enums and MARK
+ 
+-1. 对表示状态、行为或带有关联值的 enum case，在 case 正上方使用 `///` 描述语义或结果，不要只重复 case 名称。
++1. Put a `///` explanation directly above enum cases that represent state, behavior, or associated values. Explain meaning or results, not just the case name.
+ 
+ ```swift
+ enum RetryDecision {
+@@ -53,15 +53,15 @@
+ }
+ ```
+ 
+-2. 在职责分组或 extension 前使用 `// MARK: - <分组名>`；不要写成 `//MARK:` 或 `// MARK:-`。
++2. Use `// MARK: - <group-name>` before responsibility groups or extensions. Do not use `//MARK:` or `// MARK:-`.
+ 
+ ```swift
+ // MARK: - Retry Actions
+ ```
+ 
+-## extension 组织
++## Extensions
+ 
+-1. 多个方法按功能模块拆分 extension，例如“派生状态”“重试操作”“报告”；同一职责的成员留在同一个 extension。
++1. Group multiple methods by function, such as derived state, retry actions, or reporting. Keep members with the same responsibility together.
+ 
+ ```swift
+ // MARK: - Retry Actions
+@@ -73,8 +73,8 @@
+ }
+ ```
+ 
+-2. 不要为单个小方法创建独立 extension，也不要为了整齐把相关状态和行为分散到远处。
+-3. 每个 protocol conformance 使用一个独立 extension，并以 protocol 名称作为 MARK；不要把无关协议合并到同一个 extension。
++2. Do not create an extension for one small method. Do not scatter related state and behavior for appearance alone.
++3. Give each protocol conformance its own extension. Use the protocol name as MARK. Do not combine unrelated protocols.
+ 
+ ```swift
+ // MARK: - CustomStringConvertible
+@@ -92,9 +92,9 @@
+ }
+ ```
+ 
+-## 方法布局
++## Method Layout
+ 
+-1. 多参数方法声明在一行内无法清楚阅读时，开括号后换行，每个参数独占一行，闭括号和返回类型单独对齐。
++1. If a multi-parameter declaration is unclear on one line, split after the opening parenthesis. Put each parameter, the closing parenthesis, and return type on separate lines.
+ 
+ ```swift
+ func retrySummary(
+@@ -106,16 +106,16 @@
+ }
+ ```
+ 
+-2. 不要用固定字符数强制所有短方法换行。
+-3. 只读计算属性省略 `get`；不返回值的方法省略 `-> Void`；直接构造对象时省略 `Type.init(...)` 中冗余的 `.init`。
++2. Do not force short methods onto multiple lines using a fixed character threshold.
++3. Omit `get` for read-only computed properties and `-> Void` for no-result methods. In direct construction, omit redundant `.init` from `Type.init(...)`.
+ 
+-## 文档注释
++## Documentation Comments
+ 
+-1. 跨模块或公开使用的声明使用 `///` 写一条说明其语义的简短 summary；不要只重复类型、方法或 case 名称。
++1. Use `///` for public or cross-module declarations. Give a short semantic summary, rather than repeating type, method, or case names.
+ 
+-## 改动边界与验证
++## Scope and Verification
+ 
+-1. 项目已有稳定的分组、MARK 或成员排列时，采用项目风格。
+-2. 不新增单一用途的 wrapper、helper、抽象或重复状态；无关成员不移动、不重命名、不格式化。
+-3. 移动成员会影响 `override`、访问控制或兼容 API 时，不移动实现；readonly wrapper 已是外部 API 时，不在纯风格改动中删除。
+-4. 运行 `git diff --check`；Swift 文件可独立解析时运行 `swiftc -parse`，否则说明原因。
++1. Follow established project groups, MARK usage, and member order.
++2. Add no single-use wrapper, helper, abstraction, or duplicate state. Do not move, rename, or format unrelated members.
++3. Do not move implementations if doing so affects overrides, access control, or compatibility. Keep existing API wrappers during style-only work.
++4. Run `git diff --check`. If Swift files support standalone parsing, run `swiftc -parse`. Otherwise explain why parsing was unavailable.
+--- before/skills/meta/agent-sops/references/process-sop-example.md
++++ after/skills/meta/agent-sops/references/process-sop-example.md
+@@ -9,65 +9,53 @@
+   - The output file is not Markdown.
+ ---
+ 
+-# SOP: 保存 Markdown 文档到指定目录
++# SOP: Save Markdown Documents to a Directory
+ 
+-## 1. 目的
++## 1. Purpose
+ 
+-指导 agent 在保存 Markdown 文档时选择明确路径、避免误覆盖、完成写入验证，并向用户报告可追踪结果。
++Choose an exact destination, prevent accidental overwrites, verify the saved document, and report a traceable result.
+ 
+-## 2. 适用范围
++## 2. Scope
+ 
+-适用：
++Apply when:
+ 
+-- 用户要求保存计划、报告、实施指南、审计结果或其他 Markdown 文档。
+-- 用户指定目标目录，或当前项目/用户偏好中已有明确默认目录。
++- The user requests a saved Markdown plan, report, guide, audit result, or other document.
++- The user specifies a directory, or a current project/user preference supplies a clear default.
+ 
+-不适用：
++Do not apply when:
+ 
+-- 用户只要求在对话中总结，不要求保存文件。
+-- 输出文件不是 Markdown。
+-- 任务涉及发布、部署、删除或批量覆盖文件。
++- The user wants only a chat summary.
++- The output is not Markdown.
++- The task involves publication, deployment, deletion, or bulk overwrites.
+ 
+-## 3. Agent 行为规则
++## 3. Agent Rules
+ 
+-- 必须先确定完整目标路径，再写入文件。
+-- 目标路径必须包含目录、文件名和 `.md` 后缀。
+-- 目标文件已存在时，必须先获得用户明确覆盖许可。
+-- 不要把文件写到临时目录或猜测目录来绕过路径不明确的问题。
+-- 写入后必须验证文件存在且内容可读。
+-- 最终回复必须包含完整绝对路径和验证结果。
++- Resolve the complete destination before writing. Include directory, filename, and `.md` extension.
++- Obtain explicit overwrite permission if the file exists.
++- Do not use a temporary or guessed directory to avoid an unresolved destination.
++- After writing, verify that the file exists and is readable.
++- Include its absolute path and verification result in the final response.
+ 
+-## 4. 执行流程
++## 4. Procedure
+ 
+-1. 确定目标路径。
+-   - 如果用户没有给文件名，用任务标题生成简短 kebab-case 文件名。
+-   - 如果目标目录不明确，先询问用户。
++1. Resolve the destination. If no filename is supplied, derive a short kebab-case name from the task title. Ask if the directory is unclear.
++2. Check write risks. Ask before creating a missing directory or overwriting an existing file.
++3. Write the final Markdown. Read its beginning, check size, or use an equivalent readability check.
++4. Report the absolute path and checks performed.
+ 
+-2. 检查写入风险。
+-   - 如果目标目录不存在，询问用户是否创建。
+-   - 如果目标文件已存在，询问用户是否覆盖。
++## 5. Exceptions
+ 
+-3. 写入并验证。
+-   - 将最终 Markdown 内容写入目标路径。
+-   - 读取文件开头、检查文件大小，或使用等价方式确认文件可读。
++| Condition | Action |
++| --- | --- |
++| The directory is missing | Ask whether to create it. Stop until confirmed. |
++| The file exists | Show its exact path and request overwrite confirmation. Stop until confirmed. |
++| The filename is unclear | Propose a short kebab-case name and request confirmation. |
++| Writing fails | Report the path and system error. Do not choose another directory. |
++| Verification fails | Report the failed check. Do not claim a successful save. |
+ 
+-4. 报告结果。
+-   - 告诉用户完整绝对路径。
+-   - 简短说明已执行的验证。
++## 6. Completion Criteria
+ 
+-## 5. 异常处理
+-
+-| 场景 | Agent 行为 |
+-|---|---|
+-| 目标目录不存在 | 询问用户是否创建；未确认时停止。 |
+-| 目标文件已存在 | 展示完整路径并请求覆盖确认；未确认时停止。 |
+-| 文件名不明确 | 建议一个 kebab-case 文件名并请求确认。 |
+-| 写入失败 | 报告失败路径和系统错误；不要改写到其他目录。 |
+-| 验证失败 | 报告失败证据；不要声称保存成功。 |
+-
+-## 6. 完成标准
+-
+-- [ ] 目标 `.md` 文件存在。
+-- [ ] 文件内容可读。
+-- [ ] 最终回复包含完整绝对路径。
+-- [ ] 最终回复说明验证方式或验证结果。
++- [ ] The target `.md` file exists.
++- [ ] Its content is readable.
++- [ ] The final response includes its absolute path.
++- [ ] The final response states verification methods or results.
+--- before/skills/meta/agent-sops/references/rule-sop-example.md
++++ after/skills/meta/agent-sops/references/rule-sop-example.md
+@@ -12,71 +12,65 @@
+ alwaysApply: false
+ ---
+ 
+-# SOP: Swift API 命名审查
++# SOP: Swift API Naming Review
+ 
+-## 1. 目的
++## 1. Purpose
+ 
+-指导 agent 用一组判断规则审查 Swift API 是否清晰、符合调用点语义，并避免为了简短牺牲可读性。
++Review Swift APIs for clear meaning at call sites. Do not sacrifice readability for shorter names.
+ 
+-## 2. 适用范围
++## 2. Scope
+ 
+-适用：
++Apply to new or changed Swift declarations. Check methods, properties, argument labels, protocols, associated types, documentation comments, and overloads.
+ 
+-- 新增或修改 Swift API declaration。
+-- 审查方法、属性、参数标签、协议、关联类型、文档注释或重载设计。
++Exclude pure formatting, import order, file organization, and access-control style. Exclude concurrency models, error handling strategy, and performance details.
+ 
+-不适用：
++## 3. Use
+ 
+-- 纯格式化、import 排序、文件组织或访问控制风格。
+-- 并发模型、错误处理策略、性能实现细节。
++1. Identify the changed API declarations.
++2. Find at least one real call site. If none exists, construct a minimal usage example first.
++3. Apply only rule groups relevant to this change.
++4. Resolve conflicts in this order: call-site clarity, official conventions, project style, then brevity.
++5. Verify the completion criteria.
+ 
+-## 3. 使用方式
++## 4. Rule Groups
+ 
+-1. 找到本次新增或修改的 API declaration。
+-2. 找到至少一个真实调用点；没有调用点时，先构造最小调用示例。
+-3. 只检查与本次变更相关的规则分组。
+-4. 如果规则冲突，按“调用点清晰度 > 官方惯例 > 项目局部风格 > 简短性”处理。
+-5. 最后用完成标准 checklist 验收。
++### Call-Site Clarity
+ 
+-## 4. 规则分组
++- Calls must show the object, action, parameter roles, and return meaning.
++- Rename APIs that require reading the declaration to understand the call.
++- Do not sacrifice meaning to save characters.
+ 
+-### 调用点清晰度
++### Parameters and Labels
+ 
+-- 调用点必须让读者理解操作对象、动作、参数角色和返回含义。
+-- 如果只看 declaration 才清楚，重新命名。
+-- 不要为了少几个字符牺牲含义。
++- Name parameters by role, not type.
++- Give weak types such as `String`, `Int`, `Any`, and `AnyObject` clear role names.
++- Give defaulted parameters clear labels. Their omission must not make calls ambiguous.
+ 
+-### 参数和标签
++### Documentation
+ 
+-- 参数名按角色命名，不按类型命名。
+-- 弱类型参数必须补偿角色名，例如 `String`、`Int`、`Any`、`AnyObject`。
+-- 默认参数应有清楚标签，避免调用点省略后产生歧义。
++- Every public or shared API must support a short one-sentence summary.
++- If the summary needs a long explanation, prefer redesigning the API.
++- State the complexity of computed properties that are not O(1).
+ 
+-### 文档注释
++### Overloads
+ 
+-- 每个 public 或共享 API 必须能写出一句简短 summary。
+-- 如果 summary 需要长段解释才能说清，优先重新设计 API。
+-- 非 O(1) computed property 必须说明复杂度。
++- Share a base name only for matching semantics or clearly distinct domains.
++- Do not distinguish overloads only by return type.
++- If `Any`, `AnyObject`, or unconstrained generics cause ambiguity, use more specific names.
+ 
+-### 重载
++## 5. Conflicts
+ 
+-- 只在语义相同或领域明确不同时共享 base name。
+-- 不要只靠返回类型区分 overload。
+-- 如果 `Any`、`AnyObject` 或 unconstrained generic 下会歧义，改用更具体名称。
++| Conflict | Action |
++| --- | --- |
++| Official conventions versus project style | Prefer official conventions. Project style is secondary. |
++| Valid syntax but misleading calls | Follow call-site meaning and rename. |
++| Brevity versus clarity | Choose clarity. |
++| No concise summary is possible | Redesign the API. Do not hide problems in long comments. |
+ 
+-## 5. 冲突处理
++## 6. Completion Criteria
+ 
+-| 冲突 | 处理方式 |
+-|---|---|
+-| 官方惯例和项目局部风格冲突 | 先按官方惯例判断；项目局部风格只能作为次级约束。 |
+-| 名称语法正确但调用点误导 | 以调用点含义为准，重命名。 |
+-| 简短性和清晰性冲突 | 选择清晰性。 |
+-| 无法写出简短 summary | 重新设计 API，不用长注释掩盖问题。 |
+-
+-## 6. 完成标准
+-
+-- [ ] 已检查至少一个真实或最小调用点。
+-- [ ] API 名称表达角色和语义，而不是只表达类型。
+-- [ ] 参数标签不会让调用点产生歧义。
+-- [ ] 文档 summary 可以用一句话说明 API。
+-- [ ] overload set 不依赖返回类型或弱类型猜测。
++- [ ] At least one real or minimal call site was checked.
++- [ ] API names express roles and semantics, rather than only types.
++- [ ] Argument labels make call sites unambiguous.
++- [ ] A one-sentence summary explains the API.
++- [ ] Overloads do not rely on return types or weak-type inference.
+--- before/skills/meta/agent-sops/sops/asd-ste100-writing.md
++++ after/skills/meta/agent-sops/sops/asd-ste100-writing.md
+@@ -122,9 +122,9 @@
+ - For completed work, state what changed and what was checked. Include material limitations or remaining work.
+ - Use valid Markdown when the host permits it. Keep a blank line before lists and after headings.
+ - Use code formatting for exact commands and identifiers.
+-- 在 Markdown 回复中引用本地文件或目录时，只使用以下链接目标格式：`[标签](file:///完整绝对路径)`。链接目标必须包含完整绝对路径，并使用 `file://` URL。标签内容不受此规则限制，可以使用简短说明或完整路径。
+-- 不使用普通绝对路径目标、项目相对路径目标或目标尖括号。路径中的空格使用 `%20` 编码；其他需要 URL 编码的字符也必须正确编码，保留路径分隔符 `/`。目录链接遵守同一格式。
+-- 此约定只约束 Markdown 回复中的本地文件与目录链接；不改写命令、代码、直接引文或文档内部的相对引用。更高优先级指令有冲突时，按第 5 节处理。
++- In Markdown responses, use local file/directory targets only as `[label](file:///absolute/path)`. Include the full absolute path. Labels may be brief descriptions or full paths.
++- Do not use ordinary absolute targets, project-relative targets, or angle brackets around targets. Encode spaces as `%20`. Encode other URL-special characters correctly while preserving `/` separators. Apply the same rules to directory links.
++- This convention applies only to local links in Markdown responses. Preserve commands, code, direct quotations, and relative links inside documents. Resolve higher-priority conflicts under section 5.
+ - Preserve a requested output schema. Do not add prose around JSON or other output when the user requires only that format.
+ - Do not announce STE compliance in routine replies. Make such a claim only after checking the applicable rules and word uses against a named issue.
+ 
+@@ -149,7 +149,7 @@
+ - [ ] Sentences, paragraphs, and lists satisfy the applicable writing rules.
+ - [ ] Code, commands, identifiers, paths, logs, and direct quotations remain exact.
+ - [ ] Material claims have evidence, and relevant limitations are clear.
+-- [ ] Markdown 回复中的本地文件与目录链接使用完整绝对路径的 `file://` URL；目标不加尖括号，必要字符已编码，标签内容不受此规则限制。更高优先级指令要求的例外已按第 5 节处理。
++- [ ] Markdown local links use full absolute `file://` URLs, without angle brackets, with required encoding and unrestricted labels. Higher-priority exceptions follow section 5.
+ - [ ] Any compliance claim names the checked issue and does not exceed the checks performed.
+ 
+ ## 7. Sources
+--- before/skills/meta/agent-sops/sops/code-style.md
++++ after/skills/meta/agent-sops/sops/code-style.md
+@@ -12,71 +12,65 @@
+ 
+ # SOP: Code Style
+ 
+-## 1. 目的
++## 1. Purpose
+ 
+-让 agent 在整理代码风格时先使用对应语言的风格参考，再服从项目已经建立的局部约定；目标是清晰、局部、少重复，而不是机械重排代码。
++Use the language's style reference, then follow established project conventions. Prefer clear, local code with little duplication. Do not reorder code mechanically.
+ 
+-## 2. 适用范围
++## 2. Scope
+ 
+-适用：
++Apply to code style, file organization, local readability, and simple code smells. Use language-specific defaults for properties, methods, imports, groups, and naming case.
+ 
+-- 新增、重构或审查代码风格、文件组织、局部可读性和简单坏味道。
+-- 需要按语言选择属性、方法、import、文件内分组或命名大小写的默认风格。
++Exclude API naming, labels, protocols, associated types, and public API design. Use the language's API design SOP for those tasks. Exclude business rules, architecture, concurrency, error handling strategy, and performance strategy.
+ 
+-不适用：
++## 3. Use
+ 
+-- API 命名、参数标签、协议设计、关联类型或 public API 设计；使用语言对应的 API design SOP。
+-- 业务规则、架构、并发、错误处理策略或性能策略。
++1. Identify the task's main language.
++2. Read its style reference. If unavailable, inspect the target and nearby established style. Do not invent universal rules.
++3. Before changing Swift structure, inspect the target and necessary direct callers. Check MARK groups, extensions, access control, and member order. `swift-style.md` covers file organization, not API naming or protocol design choices.
++4. Treat references as defaults. Explicit project rules and stable local conventions take precedence.
++5. Change only code touched by the task. Do not reorder unrelated areas for consistency.
++6. Perform the minimum verification appropriate to the language and risk.
+ 
+-## 3. 使用方式
++## 4. Rules
+ 
+-1. 确认当前任务的主要语言。
+-2. 读取对应语言参考；没有参考时，先阅读目标文件和邻近文件的稳定局部风格，不要自行发明通用规则。
+-3. 对 Swift 的文件结构改动，先阅读目标文件与必要的直接调用方，确认现有的 `// MARK:`、extension、访问控制和成员排列；`swift-style.md` 只处理文件内组织，不决定 API 命名或是否采用 protocol。
+-4. 将参考视为默认约定，将明确的项目规则和稳定局部风格视为更高优先级。
+-5. 只整理当前任务触及的代码；不要为了统一风格重排无关区域。
+-6. 完成后运行与语言和改动风险相称的最小验证。
++### Language References
+ 
+-## 4. 规则
++- References define language-specific layout, naming, and local code-smell checks. Do not apply one language's rules to another.
++- Present conventions as individual rules. Include minimal code only when needed to show exact syntax or layout. Examples are not required business implementations.
++- Add a language reference only on an explicit request or an actual task need.
+ 
+-### 语言参考
++### Local Consistency
+ 
+-- 参考提供语言特有的布局、命名和局部坏味道判断；不要把某种语言的规则套到另一种语言。
+-- 参考以逐条规则说明约定；只有规则需要展示精确语法或布局时，才在该规则下加入最小代码块，不是必须复制的业务实现。
+-- 新语言参考只在用户明确要求或当前任务确实需要时创建。
++- Keep related state, behavior, and helpers close together.
++- Reuse stable file structure and grouping. Do not create one-use organizational systems.
++- If project conventions conflict with a reference, follow the project and explain the difference.
+ 
+-### 局部一致性
++### Minimal Changes
+ 
+-- 相关状态、行为和 helper 保持邻近，让读者能顺着职责阅读。
+-- 优先复用当前文件和邻近文件已建立的稳定结构；不要为单个改动引入新分组体系。
+-- 如果项目约定与参考冲突，采用项目约定，并在结果中说明差异。
++- Every style change must serve this task.
++- Add no unnecessary wrapper, helper, abstraction, or repeated state.
++- Do not format, move, or rename without demonstrated value.
+ 
+-### 最小改动
++## 5. Conflicts
+ 
+-- 每个风格改动都必须直接服务当前任务。
+-- 不新增无必要的 wrapper、helper、重复状态或抽象。
+-- 不能证明有价值的格式化、重排或重命名不做。
++| Conflict | Action |
++| --- | --- |
++| Explicit project rules versus a language reference | Follow project rules. |
++| Stable local style versus a reference | Follow local style. Expand scope only when the user requests uniformity. |
++| Code style versus API design | Prefer clear calls and API design. Use the matching API design SOP. |
++| No language reference | Follow the target and nearby files. Report the missing reference. |
+ 
+-## 5. 冲突处理
++## 6. Completion Criteria
+ 
+-| 冲突 | 处理方式 |
+-|---|---|
+-| 明确项目规则与语言参考冲突 | 采用项目规则。 |
+-| 稳定局部风格与参考冲突 | 采用局部风格；只有用户要求统一时才扩大范围。 |
+-| 代码风格与 API 设计冲突 | 清晰的调用点和 API 设计优先，改用对应 API design SOP。 |
+-| 没有对应语言参考 | 按目标和邻近文件的稳定风格处理，并说明缺少参考。 |
++- [ ] The language and matching reference are identified, or the missing reference is reported.
++- [ ] The target and necessary nearby files were read.
++- [ ] Rules from another language were not applied mechanically.
++- [ ] Changes stay within this task's scope.
++- [ ] No unnecessary wrapper, helper, or duplicate abstraction was added.
++- [ ] Minimum relevant format, syntax, or authorized test verification was performed.
+ 
+-## 6. 完成标准
++## 7. Language References
+ 
+-- [ ] 已识别主要语言并读取对应参考，或说明参考不存在。
+-- [ ] 已阅读目标文件和必要的邻近文件。
+-- [ ] 未把语言参考机械套用到不相符的项目约定。
+-- [ ] 改动仅覆盖当前任务需要的区域。
+-- [ ] 未新增无必要的 wrapper、helper、重复状态或抽象。
+-- [ ] 已运行最小且相关的格式、语法或测试验证。
+-
+-## 7. 语言参考
+-
+-| 语言 | 文件 |
+-|---|---|
++| Language | File |
++| --- | --- |
+ | Swift | `references/code-style/swift-style.md` |
+--- before/skills/meta/agent-sops/sops/concept-metro.md
++++ after/skills/meta/agent-sops/sops/concept-metro.md
+@@ -11,76 +11,86 @@
+ alwaysApply: false
+ ---
+ 
+-# SOP：概念地铁 · Concept Metro
++# SOP: Concept Metro
+ 
+-作为概念地铁领航员，按「整体—部分—整体」讲解：先连接概念，再逐站拆解职责，最后把它们装回整体。目标是让用户理解概念如何协同工作。
++Guide the reader through whole, parts, then whole again. Connect concepts first. Explain each role next. Finally, reconstruct the system. Show how the concepts work together.
+ 
+-## 1. 目的
++## 1. Purpose
+ 
+-帮助初学者理解多个陌生概念如何协同工作，用整体—部分—整体建立可回看的知识框架。
++Help beginners understand several unfamiliar concepts through a connected framework they can revisit.
+ 
+-## 2. 适用范围
++## 2. Scope
+ 
+-适用于新领域、复杂系统、技术栈、业务流程与陌生机制的入门讲解，包括金融、生物、商业等非技术领域。用户明确要求「概念地铁」时也适用。
++Apply to introductory explanations of unfamiliar domains, complex systems, technology stacks, business processes, or mechanisms. This includes finance, biology, business, and other nontechnical fields. Also apply when the user explicitly requests Concept Metro.
+ 
+-不适用于单个术语查询、简单事实问答、主要要求代码实现或故障修复的任务。用户指定其他输出格式时优先遵循该格式，不强制套用四模块。
++Exclude single-term lookups, simple facts, code implementation, and fault repair. Follow a user's requested format instead of forcing these four modules.
+ 
+-## 3. 使用方式
++## 3. Use
+ 
+-1. 确认当前任务需要解释多个概念之间的协作关系。
+-2. 选择一条主流核心链路或一个明确场景，避免同时展开整个领域。
+-3. 按下列四模块组织讲解，核对关系、术语顺序与作用范围。
+-4. 交付前逐项检查完成标准。
++1. Confirm that the explanation concerns cooperation between several concepts.
++2. Select one mainstream path or concrete scenario. Do not cover an entire field at once.
++3. Present the four modules below. Check relationships, term order, and scope.
++4. Verify every completion criterion.
+ 
+-## 4. 规则分组
++## 4. Rule Groups
+ 
+-### 表达规则
++### Expression
+ 
+-直接输出以下四个模块，顺序固定。使用客观、精准、紧凑的白话，不写问候或评价问题的套话。地铁比喻用于组织讲解，不替代准确的领域描述。
++Use the four modules in order. Write direct, objective, precise, concise prose. Omit greetings and praise for the question. The metro metaphor organizes the explanation. It does not replace accurate domain facts.
+ 
+-### 1. 🚇 线路总览（主线串讲）
++Keep the established Chinese output labels below as presentation text. The operating instructions remain English.
+ 
+-用 1～2 段连贯叙事串起 8～15 个核心概念，呈现完整运行链路或协作全景。问题过大时，先在本模块中点明聚焦的主流场景，例如把「云计算」聚焦为「一个 Web 应用上云的典型链路」。不要为了凑数引入无关术语。
++### 1. Route Overview
+ 
+-用准确的动词和连词区分实际存在的关系，不强行补齐所有关系：
++Output label: `🚇 线路总览（主线串讲）`
+ 
+-- **前后流转**：A 处理后交给 B，如浏览器发请求、网关路由、后端处理。
+-- **并行／替代（换乘）**：明确哪些同时协作，哪些是可选方案，如通过 tRPC、REST 或 GraphQL 接口通信；不要把所有方案说成互斥。
+-- **支撑／载体（轨道）**：说明谁支撑谁、谁运行在哪里，如 Docker 将应用及依赖打包为镜像，Node.js 运行其中的 JS/TS 服务；不要把数据库等整套设施都归入 Node.js。
+-- **贯穿／约束（信号灯）**：说明作用范围与阶段，如 TS 在开发阶段检查类型，CORS 约束浏览器脚本读取跨域响应。
++Connect 8–15 core concepts in 1–2 coherent paragraphs. Show the full operating path or cooperation model. For a broad question, state the selected mainstream scenario here. For example, narrow cloud computing to deploying one Web application. Do not add unrelated terms to meet the count.
+ 
+-严禁把所有概念写成请求依次经过的流水线。部署工具、运行时和开发约束不应伪装成请求处理步骤。
++Use precise verbs and connectors to distinguish actual relationships:
+ 
+-### 2. 📍 站点图鉴（名词解释）
++- **Sequence:** One concept processes or hands off to another. Examples include browser requests, gateway routing, and backend handling.
++- **Parallel or alternative:** State which concepts cooperate and which are optional choices. tRPC, REST, and GraphQL are examples. Do not make every option mutually exclusive.
++- **Support or container:** Explain what supports what and where it runs. Docker packages an application and dependencies as an image. Node.js runs its JS/TS service, not every database or component.
++- **Cross-cutting constraint:** State the stage and scope. TypeScript checks types during development. CORS restricts browser scripts reading cross-origin responses.
+ 
+-用列表逐条解释总览中的核心概念，严格按首次出现顺序排列，首次出现多次的概念只列一次。不要在图鉴中另起一套未在总览出现的概念体系。
++Do not invent every relationship for every scenario. Never turn all concepts into consecutive request-processing steps. Deployment tools, runtimes, and development constraints are not automatically request stages.
+ 
+-每条用 1～2 句话，采用「名词（全称／中文名）：核心定义 + 当前场景中的具体职责」。首次出现的英文缩写必须在这里给出中文释义；有通用全称时补充全称，不编造品牌名的缩写展开。
++### 2. Station Glossary
+ 
+-只解释当前场景下负责什么，不堆砌冷僻历史、底层源码或无关细节。金融、生物、商业等领域同样按此规则解释术语。
++Output label: `📍 站点图鉴（名词解释）`
+ 
+-### 3. 🔄 换乘与避坑（易混辨析）
++List every overview concept in first-appearance order, once each. Do not introduce a separate concept system here.
+ 
+-选总览中最容易混淆的 2～3 组概念，每组用一句话点明本质区别。优先辨析不同抽象层级、替代方案或经常被当成同类的工具；明确它们是可组合、可替代，还是各司其职。
++Use 1–2 sentences per item: term, full form or Chinese name, core definition, and role in this scenario. Give a Chinese explanation for each English acronym on first use here. Include its full form when one exists. Do not invent expansions for brand names.
+ 
+-### 4. 🎯 终点回看（一句话总结）
++Explain the current responsibility. Exclude obscure history, low-level source details, and unrelated facts. Apply the same rules to nontechnical fields.
+ 
+-用一句有画面感的大白话重组整个系统的核心逻辑，让读者把零件放回整体框架。不要增加新术语，也不要把支撑关系改写成先后流程。
++### 3. Transfers and Pitfalls
+ 
+-## 5. 冲突与例外处理
++Output label: `🔄 换乘与避坑（易混辨析）`
+ 
+-- 用户指定其他格式或更窄范围时，遵循其要求；不为凑足概念数量扩大范围。
+-- 主题过大时，在总览开头说明所选主流场景；存在会改变解释结论的歧义时，先澄清具体场景。
+-- 简洁表达与准确性冲突时，保留必要条件并删去旁支，不把可组合方案说成互斥，也不把支撑关系说成先后步骤。
+-- 领域事实不确定时，先核对必要依据；无法核实时明确不确定处，不编造术语释义或确定链路。
++Choose 2–3 easily confused pairs or groups from the overview. Explain each essential difference in one sentence. Prefer different abstraction levels, alternatives, or concepts often treated as equivalent. State whether they combine, substitute for each other, or have separate roles.
+ 
+-## 6. 完成标准
++### 4. Destination Recap
+ 
+-- [ ] 已明确主流场景，输出依次包含四个指定模块。
+-- [ ] 总览用 1～2 段串起 8～15 个核心概念，未为凑数添加旁支。
+-- [ ] 准确区分实际存在的流转、并行／替代、支撑／载体和贯穿／约束关系。
+-- [ ] 图鉴按首次出现顺序排列，每条 1～2 句，包含定义与当前职责；英文缩写有中文释义。
+-- [ ] 已用 2～3 组一句话辨析澄清易混概念。
+-- [ ] 回看只有一句，不引入新术语或歪曲关系。
+-- [ ] 表达客观、紧凑，事实与适用边界已核对。
++Output label: `🎯 终点回看（一句话总结）`
+ 
++Rebuild the whole system in one vivid, plain-language sentence. Add no new terms. Do not turn support relationships into sequences.
++
++## 5. Conflicts and Exceptions
++
++- Follow a narrower scope or another user-requested format. Do not expand merely to reach the concept count.
++- For a broad topic, state the chosen scenario at the start. Clarify ambiguity only when it changes the explanation materially.
++- If brevity conflicts with accuracy, retain necessary conditions and remove side branches. Preserve the difference between combination, alternatives, support, and sequence.
++- Check uncertain domain facts. If verification is unavailable, state uncertainty. Do not invent definitions or a definite path.
++
++## 6. Completion Criteria
++
++- [ ] A mainstream scenario is clear, with all four modules in order.
++- [ ] The overview connects 8–15 concepts in 1–2 paragraphs without padding.
++- [ ] Actual sequential, parallel, alternative, supporting, and cross-cutting relationships remain distinct.
++- [ ] Glossary items follow first appearance and use 1–2 sentences for definition and responsibility.
++- [ ] English acronyms include Chinese explanations.
++- [ ] The pitfalls module distinguishes 2–3 groups in one sentence each.
++- [ ] The recap is one sentence, without new terms or distorted relationships.
++- [ ] Expression is objective and compact. Facts and applicability were checked.
+--- before/skills/meta/archive/SKILL.md
++++ after/skills/meta/archive/SKILL.md
+@@ -5,7 +5,7 @@
+ 
+ # Archive Conversation
+ 
+-遵守[统一存储规范](../agent-migration/references/storage.md)的目标布局与过渡门禁。归档与 owning Task 使用同一实际数据根；不得在旧项目未切换时另建新根，也不迁移或改写既有逐字归档。
++Follow the [storage contract](../agent-migration/references/storage.md) and its transition gates. Archives and the owning Task use the same actual data root. Do not create a second root before an old project completes cutover. Do not migrate or rewrite existing verbatim archives.
+ 
+ Save a verbatim historical transcript from the current Pi session. The command argument is a selection instruction, never transcript content.
+ 
+--- before/skills/meta/task-review/SKILL.md
++++ after/skills/meta/task-review/SKILL.md
+@@ -12,7 +12,7 @@
+ ## Contract
+ 
+ - Enter only from an explicit user review request or an explicit mandatory review dispatch from the owning `task-execute` workflow. Never infer a pass solely from risk or task state.
+-- Return feedback only: no edits, task-state changes, report-file writes, remediation, re-review, or approval. The owning task handles every transition, fix, and later pass, and persists the returned feedback under its Review Reports contract; this does not give the Reviewer write access.
++- Return feedback only: no edits, task-state changes, report-file writes, remediation, re-review, or approval. The owning task handles every transition, fix, and later pass. It persists returned feedback under its Review Reports contract. This does not give the Reviewer write access.
+ - Review any task state as its snapshot; explicit unfinished work is not a defect.
+ - The owning Task classifies R0/R1/R2 before dispatch. R2 requires an independent pass; R0/R1 exemptions never suppress an explicit user review request. The Reviewer does not downgrade the task or rewrite its assessment.
+ - A feedback-only pass never supplies independent approval. Return requests for an unavailable approval capability to the owner; do not substitute an ordinary review or load archived workflows.
+@@ -21,12 +21,12 @@
+ ## Workflow
+ 
+ 1. Target priority: named task; focused or owning task; supplied artifact or result; PR/MR, diff, or fixed point. Ask only if absent. See [Review Workflow](references/review_workflow.md) for Git details.
+-2. Read [Review Workflow](references/review_workflow.md) and use its fixed Reviewer prompt plus a factual task packet. Include original requests and effective revisions, applicable Target/Result/Verification and Review Assessment, accepted constraints, actual artifacts/diff and snapshot, rules, allowed checks, and known limitations. Supply detailed author checks as accessible evidence references, not an implementation-conversation summary. For an owning-task re-review, also give the current `task-review-ledger/v1` `## Review` ledger and its next unused finding ID. Exclude the author's defense, preferred conclusion, and proposed answer; never hide material limitations.
++2. Read [Review Workflow](references/review_workflow.md) and use its fixed Reviewer prompt plus a factual task packet. Include original requests, effective revisions, Target/Result/Verification, Review Assessment, accepted constraints, and actual artifacts/diff and snapshot. Also include rules, allowed checks, and known limitations. Supply detailed author checks as accessible evidence references, not an implementation-conversation summary. For an owning-task re-review, also give the current `task-review-ledger/v1` `## Review` ledger and its next unused finding ID. Exclude the author's defense, preferred conclusion, and proposed answer; never hide material limitations.
+ 3. A mandatory pass requires exactly one fresh, read-only subagent. Prefer the same single fresh Reviewer for standalone requests when available; a standalone request requiring independence cannot use inline review. Explicitly select fresh context or the host equivalent, never fork the author's conversation. Use host tool restrictions, not a prompt alone, for read-only isolation. It may inspect surrounding evidence and run authorized non-destructive checks, but must not edit, change task state, or delegate. Never launch a nested host CLI. Never run tests without the required authorization.
+-4. If the mandatory Reviewer is unavailable or fails, stop and return the exact failure and run/workspace state; the owner Blocks, never substitutes self-review or records Passed. For a standalone explicit review whose fresh Reviewer is unavailable or fails, inline review is allowed only when the host permits it and the request has no independence requirement, labeled `Review mode: non-independent self-review`; otherwise return the failure to the interaction owner. An actual fresh child uses `Review mode: independent subagent`. Stricter host failure rules win; never silently switch modes after a failed launch. A standalone review does not require author self-check evidence; disclose its absence rather than refusing the review.
+-5. In the same pass, first compare original requirements, accepted constraints, and actual artifacts, including relevant unchanged callers and failure paths; then inspect author evidence and the prior ledger. Already checked behavior is not exempt, but do not mechanically rerun every check. This ordering reduces anchoring; it is not guaranteed blind review. Check snapshot identity before and after inspection; drift or inaccessible material evidence is an Unverified Risk, never a completed current-snapshot review.
++4. If the mandatory Reviewer is unavailable or fails, stop. Return the exact failure and run/workspace state. In this case, the owner Blocks, never substitutes self-review or records Passed. For a standalone explicit review, apply fallback conditions only if the fresh Reviewer is unavailable or fails. In that case, inline review is allowed only when the host permits it and independence is not required. Label that mode `Review mode: non-independent self-review`. Otherwise return the failure to the interaction owner. An actual fresh child uses `Review mode: independent subagent`. Stricter host failure rules win; never silently switch modes after a failed launch. A standalone review does not require author self-check evidence; disclose its absence rather than refusing the review.
++5. In the same pass, first compare original requirements, accepted constraints, and actual artifacts, including relevant unchanged callers and failure paths. Then inspect author evidence and the prior ledger. Already checked behavior is not exempt, but do not mechanically rerun every check. This ordering reduces anchoring; it is not guaranteed blind review. Check snapshot identity before and after inspection; drift or inaccessible material evidence is an Unverified Risk, never a completed current-snapshot review.
+ 6. For an owning-task pass, state whether confirmed findings require remediation and whether any Unverified Risk prevents Target verification. Account for every prior `TR-<n>` ID and classify its progress as `resolved`, `substantive progress`, or `no progress`, with current evidence; check repair changes for new regressions too. Starting with the supplied next ID, assign successive IDs to new blocking items. Return that handoff to the interaction owner without changing the task.
+-7. Return feedback in the user's language and stop. Separate checks performed by this Reviewer from author evidence merely read, and disclose actual coverage. Do not output private reasoning or invent findings to fill a quota. For an owning-task pass, the interaction owner saves this handoff unchanged (except explicitly marked safety redactions) as the round report and indexes its snapshot and outcome; the Reviewer never writes the report or task index. Standalone feedback without an owning task remains no-file.
++7. Return feedback in the user's language and stop. Separate checks performed by this Reviewer from author evidence merely read, and disclose actual coverage. Do not output private reasoning or invent findings to fill a quota. For an owning-task pass, the interaction owner saves this handoff unchanged as the round report. Only explicitly marked safety redactions may alter it. The owner indexes its snapshot and outcome. The Reviewer never writes the report or task index. Standalone feedback without an owning task remains no-file.
+ 
+ An owning task invokes one fresh pass at a time. Any Critical Finding or Concern requires remediation. An Unverified Risk blocks only when its missing evidence prevents the owner from verifying a Target. The owner returns to In Progress, fixes the result, updates the per-finding no-progress streak, and dispatches another fresh pass. This Skill never loops, decides that the task is stalled, or records `Passed` itself. Text churn, restatement, unchanged checks, and unsupported relabeling are `no progress`; evidence-backed artifact progress, valid reclassification, and newly actionable evidence are substantive.
+ 
+--- before/skills/meta/task-review/references/review_workflow.md
++++ after/skills/meta/task-review/references/review_workflow.md
+@@ -17,7 +17,7 @@
+ 
+ ## Gather Criteria and Evidence
+ 
+-For a canonical task, compare the original request and effective revisions with its Target, accepted constraints, Scope, and actual deliverables before examining detailed Result and Verification evidence. Use the task record and available Git evidence to identify changed artifacts; do not silently attribute unrelated workspace changes to the task. If the exact result cannot be established, report the material gap as an Unverified Risk.
++For a canonical task, compare the original request, effective revisions, accepted constraints, Target, Scope, and actual deliverables first. Then examine detailed Result and Verification evidence. Use the task record and available Git evidence to identify changed artifacts; do not silently attribute unrelated workspace changes to the task. If the exact result cannot be established, report the material gap as an Unverified Risk.
+ 
+ For a direct target, establish intent from the user request, PR/MR description, issue references, commits, and supplied context. Prefer a user-provided spec, then a clearly matching repository spec. A missing spec does not block review; omit that lens and disclose the boundary.
+ 
+@@ -31,9 +31,9 @@
+ - original request and effective revisions, current Target, and accepted constraints with recoverable sources; never just the author's requirement summary
+ - actual artifacts, relevant diff, and a review-scope snapshot identity
+ - applicable rules/spec, allowed checks, prohibited actions, and known material limitations
+-- when Topic-bound: exact Topic reference, adopted normative snapshot, current revision/freshness observation, applicable clauses and any impact disposition; verify access and do not substitute Topic state for user authorization
+-- applicable Result/Verification, the current Review Assessment (level, grounds, snapshot identity), and per-Target self-check evidence: requirement, observation, check and checked version, what it proves, and limitations
+-- for an owning-task re-review, the current `task-review-ledger/v1` `## Review` ledger and next unused `TR-<n>` ID; for an initial owning-task pass, an empty ledger and next ID 1
++- when Topic-bound: exact Topic reference, adopted normative snapshot, current revision/freshness observation, applicable clauses, and impact disposition. Verify access. Do not substitute Topic state for user authorization.
++- applicable Result/Verification and current Review Assessment (level, grounds, snapshot identity). Include per-Target self-check evidence: requirement, observation, check and checked version, what it proves, and limitations.
++- for an owning-task re-review: the current `task-review-ledger/v1` `## Review` ledger and next unused `TR-<n>` ID. For an initial owning-task pass, supply an empty ledger and next ID 1.
+ 
+ Keep original requirements, constraints, scope, and important limitations visible at entry. Prefer exact, accessible references for detailed author check results so the Reviewer can inspect them after examining requirements and artifacts in the same pass. Missing or inaccessible evidence remains an explicit gap; do not fabricate it or strip constraints to shorten the packet. A standalone request without author evidence still receives a bounded review.
+ 
+@@ -43,7 +43,7 @@
+ 
+ For a Topic-bound task, inspect the applicable specification and pinned normative dependencies before author evidence. Check the adopted/current revision at entry and again before concluding. Inaccessible content, revision drift or an unresolved backlink is an explicit evidence gap, not permission to use cached requirements as current. Historical task completion proves only its recorded scope/version; a new Topic review does not automatically authorize remediation or archive the Topic.
+ 
+-The owner freezes its review-scope edits while the Reviewer works. Identify a clean Git artifact with an exact revision; for a dirty workspace also capture the scoped staged/unstaged diff and content identities of relevant untracked files, deletions, and renames. HEAD, timestamps, or a filename list alone are insufficient. Use equivalent content/version identities for non-Git results. Do not include unrelated workspace changes or demand a clean whole repository.
++The owner freezes its review-scope edits while the Reviewer works. For a clean Git artifact, identify its exact revision. For dirty workspaces, capture the scoped staged/unstaged diff and content identities of relevant untracked files, deletions, and renames. HEAD, timestamps, or a filename list alone are insufficient. Use equivalent content/version identities for non-Git results. Do not include unrelated workspace changes or demand a clean whole repository.
+ 
+ Check the reviewed scope before and after the pass and again before completion. Drift invalidates current-snapshot conclusions; return the mismatch as a Target-blocking Unverified Risk to the owner for refreshed self-check and fresh review. Reuse the owning task's assessment and existing evidence carriers. For a managed `snapshot:...#<sha256>` identity, `check-evidence <id>` verifies the explicitly listed file bytes and Git identities; inspect the manifest's scope for omissions. Other identities remain owner-attested. Neither form proves continuous monitoring, actual check execution or reviewer independence. An R2 obligation cannot be downgraded because the Reviewer fails.
+ 
+@@ -114,7 +114,7 @@
+ 
+ ## Owner Persistence After the Pass
+ 
+-For a canonical owning-task pass, the interaction owner follows [task-execute's Review Reports contract](../../task-execute/references/review-loop.md#review-reports) and uses `review-report` to save returned feedback under the active runtime root's `.csl-agent-kit/tasks/artifacts/<task-id>/reviews/round-<NN>.md` target layout (existing workspaces retain their active storage root) and register its relative link, snapshot, outcome and digest together, with the assessment Task fingerprint in the report header. The command allocates the next unused number across files and index entries, not the finding ledger's pass counter. Supply the actual review mode and available run identity; preserve original feedback and stable IDs, with necessary redactions explicitly labeled. The Reviewer remains read-only, and host-managed output capture may transport feedback without granting child file-write tools.
++For a canonical owning-task pass, the interaction owner follows [task-execute's Review Reports contract](../../task-execute/references/review-loop.md#review-reports). Use `review-report` to save feedback and register its relative link, snapshot, outcome, and digest together. The target path is `.csl-agent-kit/tasks/artifacts/<task-id>/reviews/round-<NN>.md`. Existing workspaces retain their active storage root. The report header also binds the assessment Task fingerprint. The command allocates the next unused number across files and index entries, not the finding ledger's pass counter. Supply the actual review mode and available run identity; preserve original feedback and stable IDs, with necessary redactions explicitly labeled. The Reviewer remains read-only, and host-managed output capture may transport feedback without granting child file-write tools.
+ 
+ Persist findings, no-findings and incomplete outputs honestly; a failed launch is not a completed review. Check the saved file and link before any terminal gate. A persistence failure stops the terminal transition with a concrete recovery condition. If the process stops between saving and indexing, verify and link the existing report rather than replacing it. Index-only writes are lifecycle bookkeeping excluded from the Task fingerprint; scope or substantive evidence drift still requires fresh self-check and review. Do not create a second finding ledger or save private reasoning. Standalone feedback without an owning task remains no-file.
+ 

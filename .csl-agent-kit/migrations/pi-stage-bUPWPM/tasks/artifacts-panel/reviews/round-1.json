@@ -1,0 +1,122 @@
+{
+  "taskId": "artifacts-panel",
+  "snapshot": "snapshot:artifacts-panel:316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e",
+  "files": [
+    "docs/guide.md",
+    "pi/extensions/csl-task-overlay.ts",
+    "pi/lib/task-artifacts.ts",
+    "pi/lib/task-browser.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "/artifacts 与 /tasks artifacts 提供相同的项目级产物入口。",
+        "location": "pi/extensions/csl-task-overlay.ts:216-230、241-244",
+        "observed": "两个命令均将去除首尾空白的查询交给 showArtifacts，再通过 projectArtifacts 构造资源列表。TUI 直接进入 Artifacts 分区；空结果及非 TUI 模式使用通知展示。入口异常会转为警告。检查未发现两个入口的查询或结果路径不一致。"
+      },
+      {
+        "requirement": "枚举任务 artifacts 直属非隐藏 Markdown，并包含没有结构化记录的旧任务。",
+        "location": "pi/lib/task-artifacts.ts:6-51；bin/tasks/store.js:47-53、351-373；bin/tasks/files.js:46-63",
+        "observed": "项目枚举直接读取任务根目录的子目录，不以结构化任务列表作为候选集合；结构化列表仅提供标题。taskArtifacts 只接受合法任务 ID，筛选直属非隐藏 .md 文件（大小写不敏感），并验证真实路径及普通文件类型。反例检查：旧任务仅有 artifacts 而没有 task.json 时，keys 会跳过其结构化记录，但 projectArtifacts 仍独立枚举该目录；没有 format.json 时，可选 list 返回空数组，不阻断随后目录枚举。缺失任务根目录返回空列表。"
+      },
+      {
+        "requirement": "关键词按文件名、任务 ID 或任务标题进行全部匹配，排序稳定，筛选不读取正文。",
+        "location": "pi/lib/task-artifacts.ts:11-22、33-48；docs/guide.md:61-63",
+        "observed": "任务目录和文件名分别排序；标签由文件名、任务 ID 和可用标题构成，查询按空白拆词并使用 every 进行不区分大小写的包含匹配。正文读取只封装在 preview 回调中，枚举及筛选使用目录、路径和文件元数据。空查询产生空字符串条件，可匹配全部条目；缺少标题时仍保留文件名和任务 ID。"
+      },
+      {
+        "requirement": "支持选择、预览、默认应用打开和逐层返回，并处理资源失效。",
+        "location": "pi/lib/task-browser.ts:95-121、221-227、325-365、410-442；pi/lib/proposal-resource.ts:12-31、53-64",
+        "observed": "上下键及翻页键更新资源选择；Enter 调用所选资源的 preview；O 从列表或预览调用同一资源的 open。预览保存分区、滚动位置和选择，Esc 恢复这些状态，根分区 Esc 关闭。资源在实际操作时重新检查真实路径和普通文件状态；读取或打开失败显示提示，用户可再次尝试。预览最多读取 256 KiB，文件描述符在 finally 中关闭；打开路径经过工作区边界和可执行文件检查。"
+      },
+      {
+        "requirement": "不新增持久索引，不在浏览或筛选时自动读取产物正文；核对可选 list 行为。",
+        "location": "pi/lib/task-artifacts.ts:1-52；pi/extensions/csl-task-overlay.ts:216-226；bin/tasks/store.js:352-355；bin/tasks/files.js:46-63、310-325",
+        "observed": "新增面板仅构造内存资源列表，没有索引写入或产物目录创建。store 的 list 将 optional=true 传入 open，缺少格式标记时直接返回空列表，不执行初始化。反向证据：已有结构化存储上的 list 仍经过既有 locked 实现，会短暂创建并删除锁相关文件；这不构成新增持久索引。结构化记录读取用于获取标题，产物正文仅在用户请求预览时读取。"
+      }
+    ],
+    "risks": [
+      "宿主负责核对给定快照 snapshot:artifacts-panel:316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e 的身份与最终漂移；本次没有可独立计算该快照指纹的工具证据。",
+      "未运行测试或真实 TUI、默认应用交互，符合本次禁止运行测试的约束；终端按键编码及各平台默认应用的实际表现仅经静态路径检查。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供独立的作者自检记录、测试结果或运行证据。docs/guide.md 中的功能说明作为待核对的行为承诺处理，没有将其当作验证证据。",
+    "limits": "实际模式为独立只读静态审查。已从首行按续读顺序完整读取 review.files 的四个文件，并检查相关命令差异、current-plan 的产物调用、task-store、proposal-resource 及 bin/tasks 中决定可选 list、旧任务筛选和锁行为的实现。仅审查产物面板功能，未审查并行翻译及其他无关变更；没有编辑文件、运行测试或改变任务状态。未发现有可行触发路径及可观察后果支持的阻塞缺陷。"
+  },
+  "runId": "b6d730b6-a824-4d24-aa2b-1742b4798827",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "1725632b82d8cd031a5182eaadad52eebb64baffe99e430a85c271f63f02d968"
+    },
+    {
+      "file": "pi/lib/proposal-resource.ts",
+      "sha256": "e96e6d89fb3a83c4daf984de0af3470404e94a77d3c29ae1bcf7e9a2a355a1e4"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "963bc3ae90b2d3dfd302fb6f420d6a840429464e688ff08bb0dc9fee817df587"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242",
+      "git": "355e417c65ae487742e3615ecde3b238d9849aad59e243e938b9150b7f51729b"
+    },
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88",
+      "git": "412629a464698917ea0550cebedce91ac65d0ea3a8c5b556b3ec47650a68ea12"
+    },
+    {
+      "file": "bin/tasks/checkpoint.js",
+      "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+    },
+    {
+      "file": "bin/tasks/cli.js",
+      "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+    },
+    {
+      "file": "bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": "bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": "bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": "bin/tasks/model.js",
+      "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+    },
+    {
+      "file": "bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": "bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "宿主负责核对给定快照 snapshot:artifacts-panel:316d6d55690d2687384a2bbb4ef64057716b93fd087f041c7facf235dff7d64e 的身份与最终漂移；本次没有可独立计算该快照指纹的工具证据。",
+    "未运行测试或真实 TUI、默认应用交互，符合本次禁止运行测试的约束；终端按键编码及各平台默认应用的实际表现仅经静态路径检查。"
+  ],
+  "previous": [],
+  "checks": "/artifacts 与 /tasks artifacts 提供相同的项目级产物入口。 (pi/extensions/csl-task-overlay.ts:216-230、241-244): 两个命令均将去除首尾空白的查询交给 showArtifacts，再通过 projectArtifacts 构造资源列表。TUI 直接进入 Artifacts 分区；空结果及非 TUI 模式使用通知展示。入口异常会转为警告。检查未发现两个入口的查询或结果路径不一致。\n枚举任务 artifacts 直属非隐藏 Markdown，并包含没有结构化记录的旧任务。 (pi/lib/task-artifacts.ts:6-51；bin/tasks/store.js:47-53、351-373；bin/tasks/files.js:46-63): 项目枚举直接读取任务根目录的子目录，不以结构化任务列表作为候选集合；结构化列表仅提供标题。taskArtifacts 只接受合法任务 ID，筛选直属非隐藏 .md 文件（大小写不敏感），并验证真实路径及普通文件类型。反例检查：旧任务仅有 artifacts 而没有 task.json 时，keys 会跳过其结构化记录，但 projectArtifacts 仍独立枚举该目录；没有 format.json 时，可选 list 返回空数组，不阻断随后目录枚举。缺失任务根目录返回空列表。\n关键词按文件名、任务 ID 或任务标题进行全部匹配，排序稳定，筛选不读取正文。 (pi/lib/task-artifacts.ts:11-22、33-48；docs/guide.md:61-63): 任务目录和文件名分别排序；标签由文件名、任务 ID 和可用标题构成，查询按空白拆词并使用 every 进行不区分大小写的包含匹配。正文读取只封装在 preview 回调中，枚举及筛选使用目录、路径和文件元数据。空查询产生空字符串条件，可匹配全部条目；缺少标题时仍保留文件名和任务 ID。\n支持选择、预览、默认应用打开和逐层返回，并处理资源失效。 (pi/lib/task-browser.ts:95-121、221-227、325-365、410-442；pi/lib/proposal-resource.ts:12-31、53-64): 上下键及翻页键更新资源选择；Enter 调用所选资源的 preview；O 从列表或预览调用同一资源的 open。预览保存分区、滚动位置和选择，Esc 恢复这些状态，根分区 Esc 关闭。资源在实际操作时重新检查真实路径和普通文件状态；读取或打开失败显示提示，用户可再次尝试。预览最多读取 256 KiB，文件描述符在 finally 中关闭；打开路径经过工作区边界和可执行文件检查。\n不新增持久索引，不在浏览或筛选时自动读取产物正文；核对可选 list 行为。 (pi/lib/task-artifacts.ts:1-52；pi/extensions/csl-task-overlay.ts:216-226；bin/tasks/store.js:352-355；bin/tasks/files.js:46-63、310-325): 新增面板仅构造内存资源列表，没有索引写入或产物目录创建。store 的 list 将 optional=true 传入 open，缺少格式标记时直接返回空列表，不执行初始化。反向证据：已有结构化存储上的 list 仍经过既有 locked 实现，会短暂创建并删除锁相关文件；这不构成新增持久索引。结构化记录读取用于获取标题，产物正文仅在用户请求预览时读取。",
+  "authorEvidence": "未提供独立的作者自检记录、测试结果或运行证据。docs/guide.md 中的功能说明作为待核对的行为承诺处理，没有将其当作验证证据。",
+  "limits": "实际模式为独立只读静态审查。已从首行按续读顺序完整读取 review.files 的四个文件，并检查相关命令差异、current-plan 的产物调用、task-store、proposal-resource 及 bin/tasks 中决定可选 list、旧任务筛选和锁行为的实现。仅审查产物面板功能，未审查并行翻译及其他无关变更；没有编辑文件、运行测试或改变任务状态。未发现有可行触发路径及可观察后果支持的阻塞缺陷。"
+}

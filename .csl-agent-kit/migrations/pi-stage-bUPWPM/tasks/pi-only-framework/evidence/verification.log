@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "target": "pi",
+      "ok": true,
+      "changes": [
+        {
+          "action": "command",
+          "command": "pi install /Users/caishilin/Desktop/personal/csl-agent-kit",
+          "dryRun": true
+        }
+      ]
+    }
+  ]
+}
+Error: Unknown target: codex-plugin. Use pi.
+Error: Unknown target: cursor. Use pi.
+Error: Unknown target: claude-code. Use pi.
+[
+  [ 'inner:agent-rules', 'active' ],
+  [ 'inner:csl-agent-kit-contract', 'active' ],
+  [ 'inner:refresh-tab-title', 'active' ],
+  [ 'inner:sop-candidates', 'active' ]
+]
+Error: Only Pi is supported
+Only Pi sessions are supported
+skills/meta/agent-hooks Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/agent-memory Summary: 1 passed, 0 warning, 0 failed.
+skills/meta/agent-migration Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/task Summary: 1 passed, 0 warning, 0 failed.
+skills/meta/task-execute Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/task-plan Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/task-queue Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/task-mode Summary: 0 passed, 1 warning, 0 failed.
+skills/meta/skill-quality Summary: 1 passed, 0 warning, 0 failed.
+.agents/skills/integrate-third-skills Summary: 1 passed, 0 warning, 0 failed.
+
+> @ssbun/csl-agent-kit@5.2.0 prepack
+> node bin/check-skill-tree.js
+
+196 files
+1.4.0 13 [] [
+  'agent-guard',  'agent-hooks',
+  'agent-memory', 'agent-migration',
+  'agent-rules',  'agent-sops',
+  'archive',      'skill-quality',
+  'task',         'task-execute',
+  'task-grill',   'task-mode',
+  'task-plan',    'task-queue',
+  'task-review',  'task-topic'
+]
+1.10.0 13 [] [
+  'agent-guard',  'agent-hooks',
+  'agent-memory', 'agent-migration',
+  'agent-rules',  'agent-sops',
+  'archive',      'skill-quality',
+  'task',         'task-execute',
+  'task-grill',   'task-mode',
+  'task-plan',    'task-queue',
+  'task-review',  'task-topic'
+]
+{
+  "ok": true,
+  "results": [
+    {
+      "target": "pi",
+      "ok": true,
+      "changes": [
+        {
+          "action": "command",
+          "command": "pi install /Users/caishilin/Desktop/personal/csl-agent-kit",
+          "status": 0
+        }
+      ]
+    }
+  ]
+}
+{
+  "ok": false,
+  "results": [
+    {
+      "target": "pi",
+      "ok": false,
+      "changes": [
+        {
+          "action": "command",
+          "command": "pi install /Users/caishilin/Desktop/personal/csl-agent-kit",
+          "status": 3
+        }
+      ],
+      "error": "Pi install failed (3)"
+    }
+  ]
+}
+checks complete

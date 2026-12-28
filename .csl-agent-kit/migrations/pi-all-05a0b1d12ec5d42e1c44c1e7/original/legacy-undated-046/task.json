@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-046",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复复审发现的全部问题",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "为自定义 tips 路径、C locale Unicode 边界、Node 18 测试面和发布版本归属补回归检查。"
+    },
+    {
+      "id": "s2",
+      "description": "统一 Pi 与 shell readers 的 `CSL_AGENT_KIT_TIPS_FILE`/`CSL_AGENT_KIT_TIPS_DIR` 路径解析。"
+    },
+    {
+      "id": "s3",
+      "description": "使用 Node Unicode code-point 计数替代 locale-sensitive 的 Bash/AWK 长度计算。"
+    },
+    {
+      "id": "s4",
+      "description": "将未发布功能移回 CHANGELOG `[Unreleased]`，保留已发布 `2.0.0` 的真实内容，不执行版本发布动作。"
+    },
+    {
+      "id": "s5",
+      "description": "拆分 Node 18 CLI/tips 测试与 Node 22.19+ Pi 测试，并在 CI 覆盖两条运行时边界。"
+    },
+    {
+      "id": "s6",
+      "description": "运行 Node 18/20/22、全量检查、npm pack、trigger eval、local quality gate audit 和 diff 验证。"
+    },
+    {
+      "id": "s7",
+      "description": "调用独立只读 Pi reviewer 复审完整 diff；若发现有效问题则继续修复并重复验证。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-046.md",
+    "sha256": "608bd8a1e4d284afaa602c5c10bf33dd7f6deebaa41855c8c281d097cedaa8cd",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed",
+      "s6": "completed",
+      "s7": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 为自定义 tips 路径、C locale Unicode 边界、Node 18 测试面和发布版本归属补回归检查。\n- [x] 统一 Pi 与 shell readers 的 `CSL_AGENT_KIT_TIPS_FILE`/`CSL_AGENT_KIT_TIPS_DIR` 路径解析。\n- [x] 使用 Node Unicode code-point 计数替代 locale-sensitive 的 Bash/AWK 长度计算。\n- [x] 将未发布功能移回 CHANGELOG `[Unreleased]`，保留已发布 `2.0.0` 的真实内容，不执行版本发布动作。\n- [x] 拆分 Node 18 CLI/tips 测试与 Node 22.19+ Pi 测试，并在 CI 覆盖两条运行时边界。\n- [x] 运行 Node 18/20/22、全量检查、npm pack、trigger eval、local quality gate audit 和 diff 验证。\n- [x] 调用独立只读 Pi reviewer 复审完整 diff；若发现有效问题则继续修复并重复验证。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

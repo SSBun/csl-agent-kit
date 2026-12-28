@@ -1,4 +1,4 @@
-import { checkpointQuantity } from "./task-checkpoint.ts";
+import { progressQuantity } from "./task-progress.ts";
 import type { Task } from "./current-plan.ts";
 import type { Section } from "./task-detail.ts";
 
@@ -25,7 +25,7 @@ function results(t: Task): Section | undefined {
 		checks = t.verification,
 		data = t.results ?? {};
 	const answered = t.targets.filter((target) => Object.hasOwn(data, target.id)).length;
-	const self = t.review?.status === "not_required" || (t.review?.status === "passed" && !t.required && t.review.grade !== "R2");
+	const self = t.review?.status === "not_required";
 	if (!files.length && !answered && !checks && !t.integration && !self) return;
 	const limits = [...(checks?.limitations ?? [])];
 	const evidence: string[] = [],
@@ -90,7 +90,7 @@ function results(t: Task): Section | undefined {
 			bullets((checks?.checks ?? []).map((c) => join(c.status, c.name, c.observed))),
 		],
 		[
-			self ? join(t.review?.grade, t.review?.reason, t.review?.snapshot) : undefined,
+			self ? join(t.review?.reason, t.review?.snapshot) : undefined,
 			group(
 				"Artifact references",
 				files.map((d) =>
@@ -98,7 +98,6 @@ function results(t: Task): Section | undefined {
 						d.id,
 						d.kind,
 						d.path ?? d.url ?? d.proposalId,
-						d.version && `v${d.version}`,
 						d.targetIds.join(", "),
 					),
 				),
@@ -114,34 +113,13 @@ function review(t: Task): Section | undefined {
 		pending = gate?.feedback,
 		ledger = t.reviewLedger?.entries ?? [];
 	const rounds = [...(t.reports ?? []), ...(pending ? [pending] : [])];
-	if (
-		!rounds.length &&
-		!ledger.length &&
-		!t.required &&
-		gate?.grade !== "R2" &&
-		gate?.status !== "required" &&
-		gate?.status !== "incomplete" &&
-		gate?.status !== "failed" &&
-		gate?.status !== "skipped"
-	)
-		return;
-	const latest = rounds.at(-1);
-	const state =
-		pending?.outcome === "incomplete"
-			? "Incomplete"
-			: pending
-				? "Awaiting owner confirmation"
-				: ledger.length
-					? "Open findings"
-					: (t.required || gate?.grade === "R2") && gate?.status === "passed"
-						? "Passed"
-						: gate?.status === "skipped"
-							? "Skipped"
-							: gate?.status === "failed" || gate?.status === "incomplete" || latest?.outcome === "incomplete"
-								? "Incomplete"
-								: t.required || gate?.status === "required"
-									? "Required"
-									: "Past reviews";
+	if (!rounds.length && !ledger.length && !t.required) return;
+	const latest = gate?.unavailable ? undefined : rounds.at(-1);
+	const state = pending ? "Awaiting owner confirmation"
+		: ledger.length ? "Open findings"
+		: gate?.unavailable ? "No report"
+		: gate?.status === "reviewed" ? "Reviewed"
+		: t.required ? "Pending" : "Past reviews";
 	const entries = new Map<
 		string,
 		{ text: string; first: number; history: string[]; open: boolean; pending: boolean; disposition?: string }
@@ -154,7 +132,6 @@ function review(t: Task): Section | undefined {
 				const entry = entries.get(key);
 				if (!entry) continue;
 				entry.history.push(`Round ${round} · ${line}`);
-				if (r !== pending) entry.disposition = line;
 			}
 		}
 		for (const [j, text] of r.findings.entries()) {
@@ -174,6 +151,11 @@ function review(t: Task): Section | undefined {
 			bullets([...r.previous, ...r.findings, ...r.risks]),
 			paragraphs([r.checks, r.authorEvidence, r.limits]),
 		);
+	}
+	for (const note of t.notes ?? []) {
+		const key = note.kind === "review" && /^(TR-\d+) (?:fixed|refuted):/.exec(note.text)?.[1];
+		const entry = key && entries.get(key);
+		if (entry) entry.disposition = note.text;
 	}
 	for (const item of ledger) {
 		const key = item.id ?? ids(item.finding)[0] ?? item.finding;
@@ -219,6 +201,7 @@ function review(t: Task): Section | undefined {
 			),
 			t.reason,
 			gate?.reason,
+			gate?.unavailable,
 			items.length ? "## Findings" : undefined,
 			...items,
 			group("Latest report · risks", latest?.risks ?? []),
@@ -229,7 +212,7 @@ function review(t: Task): Section | undefined {
 		],
 		[
 			gate ? "## Assessment" : undefined,
-			join(gate?.grade, gate?.status, gate?.snapshot),
+			join(gate?.status, gate?.snapshot),
 			...issues
 				.filter(([, e]) => e.history.length > 1)
 				.map(([key, e]) => `**${key} · Changes**\n\n${bullets(e.history)}`),
@@ -246,10 +229,10 @@ function review(t: Task): Section | undefined {
 function history(t: Task): Section | undefined {
 	const notes = t.notes ?? [],
 		decisions = notes.filter((n) => n.kind === "decision");
-	const events = (t.timeline ?? []).map(({ at, type, change }) => ({
+	const events = (t.timeline ?? []).map(({ seq, at, type, change }) => ({
 		at, type,
-		text: type === "task.checkpoint" && change
-			? join(at, "Checkpoint", change.nodeId, change.checkpointId, checkpointQuantity(change), `Plan ${change.planRevision} · Generation ${change.generation}`)
+		text: type === "task.progress" && change
+			? join(at, "Progress", change.nodeId, `#${seq}`,  progressQuantity(change), `Plan ${change.planRevision} · Generation ${change.generation}`)
 			: change?.ownershipRevision
 				? join(at, change.proposalId ? "Proposal assigned" : "Proposal unassigned", change.proposalId ?? change.previousProposalId ?? undefined)
 				: join(at, type, change?.nodeId, change?.nodeStatus, change?.targetId, change?.status),
@@ -259,8 +242,8 @@ function history(t: Task): Section | undefined {
 		.map((n) => ({ at: n.at, type: "note", text: join(n.at, n.kind, n.text, n.reason, n.source) }));
 	if (!notes.length && !events.length) return;
 	const lines = [...events, ...others].sort((a, b) => a.at.localeCompare(b.at));
-	const checkpoints = lines.filter(l => l.type === "task.checkpoint");
-	const ordinary = lines.filter(l => l.type !== "task.checkpoint");
+	const progress = lines.filter(l => l.type === "task.progress");
+	const ordinary = lines.filter(l => l.type !== "task.progress");
 	const keyEvents = ordinary.filter((l) => l.type !== "task.node" && l.type !== "task.note");
 	const important = keyEvents.length || decisions.length ? keyEvents : ordinary;
 	return page(
@@ -281,14 +264,14 @@ function history(t: Task): Section | undefined {
 					n.source && `**Source** — ${n.source}`,
 				]),
 			),
-			group("Recent checkpoints", checkpoints.slice(-10).map(row => row.text)),
+			group("Recent progress", progress.slice(-10).map(row => row.text)),
 			group(
 				"Timeline",
 				important.map((l) => l.text),
 			),
 		],
 		[
-			important.length + Math.min(10, checkpoints.length) !== lines.length
+			important.length + Math.min(10, progress.length) !== lines.length
 				? group(
 						"All events",
 						lines.map((l) => l.text),

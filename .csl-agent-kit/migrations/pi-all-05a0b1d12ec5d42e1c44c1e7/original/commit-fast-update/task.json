@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "commit-fast-update",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "提交已审查的 Fast 更新",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本地提交仅包含已审查的 /fast 更新，保留其他未提交改动"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/commit-fast-update.md",
+    "sha256": "214f68bb99280e9a3e4e99c800139f11ada5ae83cd3759c7304c90a80157bc4a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-10-29 17:30)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: git show --stat 确认 dac1883 仅包含 README.md 与 pi/extensions/openai-codex-fast.ts；提交前两文件 SHA256 与独立审查快照一致；git status 确认其他改动仍未提交。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 本地提交 dac1883 成功，仅两个目标文件；未推送，未运行测试，其他变更保留。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "task-outcome-view",
   "title": "任务详情突出交付、审查问题与决策",
   "version": 20,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "view",
-      "description": "建立展示转换和详情操作"
+      "description": "建立展示转换和详情操作",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核验记录与交互"
+      "description": "核验记录与交互",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T09:02:26.125Z",
@@ -132,6 +138,12 @@
       "kind": "review",
       "text": "已核对 TR-1 取原 sections，两个入口复制逐字一致，复审无阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-16T09:21:08.661Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v19: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reviewLedger": {
@@ -155,9 +167,8 @@
   ],
   "summary": "Results 按目标展示交付和验收依据，Review 追踪问题，History 优先展示决策。\n\n## 使用方法\n\nFiles 已并入 Results。按 F 浏览交付物，D 展开证据，m 复制完整记录。未运行真实终端或外部打开。",
   "review": {
-    "grade": "R2",
     "reason": "重新核对完整复制与视图行为",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",

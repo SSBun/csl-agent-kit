@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "commit-all-local-changes-20260829"
+    },
+    {
+      "id": "n2",
+      "taskId": "fix-github-build-before-4-1-0"
+    },
+    {
+      "id": "n3",
+      "taskId": "prepare-csl-agent-kit-4-1-0"
+    },
+    {
+      "id": "n4",
+      "taskId": "publish-csl-agent-kit-4-1-0"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "kind": "after"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "kind": "after"
+    }
+  ]
+}

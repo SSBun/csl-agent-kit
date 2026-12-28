@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "isolated-guard-runtime",
   "title": "新 Guard Runtime 提案及隔离原型",
   "version": 15,
@@ -24,11 +24,17 @@
   "steps": [
     {
       "id": "proposal",
-      "description": "登记设计与替换条件"
+      "description": "登记设计与替换条件",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "runtime",
-      "description": "实现独立原型和可运行示例并验证"
+      "description": "实现独立原型和可运行示例并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-23T07:56:20.703Z",
@@ -98,7 +104,7 @@
   "summary": "新提案与独立 SQLite 原型，虚拟时钟和模拟回执，尚未连接 Pi 或替换旧 Guard。",
   "review": {
     "reason": "检查中断恢复和防止重放的原型边界",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/proposals/guard-runtime-continuity/proposal.md",
@@ -142,6 +148,12 @@
       "kind": "review",
       "text": "独立审查无阻塞项。已补核完整日志，进程恢复核对第七轮后完成十轮，pi 和 bin 无改动。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-23T08:02:31.413Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v14: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

@@ -1,0 +1,28 @@
+{
+  "schema": "task/v2",
+  "id": "save-code-review-graph-map-to-wiki",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将 code-review-graph 项目地图保存到 Wiki",
+  "targets": [],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/save-code-review-graph-map-to-wiki.md",
+    "sha256": "7bc6d35c8db4048c685c7c259a0f6639fa53985770751de37f06f231802fa5e0",
+    "status": "completed",
+    "original": "已完成（2026-07-21）",
+    "steps": {},
+    "targetStates": {},
+    "reports": [],
+    "plan": "1. 确认目标不存在且源报告可读。\n2. 原样写入 Wiki 目标文件，并验证字节级 hash 一致。\n3. 独立复核最终 Wiki 文件与来源、格式和保存位置。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

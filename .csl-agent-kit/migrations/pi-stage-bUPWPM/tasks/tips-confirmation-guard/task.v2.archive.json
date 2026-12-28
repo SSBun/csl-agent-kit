@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "tips-confirmation-guard",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Tips Confirmation Guard",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Require explicit confirmation before any tip write."
+    },
+    {
+      "id": "s2",
+      "description": "Update `tips-add.sh` so old direct calls fail without `--confirmed`."
+    },
+    {
+      "id": "s3",
+      "description": "Document the show-then-ask workflow in `skills/tips/SKILL.md`."
+    },
+    {
+      "id": "s4",
+      "description": "Record the correction in `tasks/lessons.md`."
+    },
+    {
+      "id": "s5",
+      "description": "Verify confirmed writes, unconfirmed rejection, and validation."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/tips-confirmation-guard.md",
+    "sha256": "6791d6eab4648b1ae4e42162d750af8f92337bd1ff8af650a05a2c3fbdd8eef2",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Require explicit confirmation before any tip write.\n- [x] Update `tips-add.sh` so old direct calls fail without `--confirmed`.\n- [x] Document the show-then-ask workflow in `skills/tips/SKILL.md`.\n- [x] Record the correction in `tasks/lessons.md`.\n- [x] Verify confirmed writes, unconfirmed rejection, and validation.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,32 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-adgg3l41 E03 /Users/caishilin/Desktop/personal/csl-agent-kit/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1264871.947 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1264872.048 call_2 created tool {"missionId":"6c1b9768129394b4e74f","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1264872.705 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1264873.098 call_4 registered tool {"schema":"task/v3","id":"mission-6c1b9768129394b4e74f-1","title":"Concurrent #1","version":2,"updatedAt"
+1264873.32 call_5 spawn tool Focused task: mission-6c1b9768129394b4e74f-1
+1264873.493 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1264873.495 call_7 spawn tool {"runId":"3756be97-fd8a-4f79-ad0e-2b293b25a9d2","panelTaskId":"mission-6c1b9768129394b4e74f-1","panelTitl
+1264873.496 branch A
+1264873.755 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1264873.762 branch B
+1264873.767 call_9 spawn tool {"runId":"6fa1f94d-2739-455b-8a28-43bd788fceb3","panelTaskId":"mission-6c1b9768129394b4e74f-1","panelTitl
+1264873.923 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1264873.926 branch C
+1264873.925 call_11 spawn tool {"runId":"b8fafa07-a8d9-4cd1-b638-ec0ec13ea3ce","panelTaskId":"mission-6c1b9768129394b4e74f-1","panelTitl
+1264873.986 overlap ['3756be97-fd8a-4f79-ad0e-2b293b25a9d2', '6fa1f94d-2739-455b-8a28-43bd788fceb3', 'b8fafa07-a8d9-4cd1-b638-ec0ec13ea3ce']
+1264874.168 before ESC {'3756be97-fd8a-4f79-ad0e-2b293b25a9d2': 'completed', '6fa1f94d-2739-455b-8a28-43bd788fceb3': 'completed', 'b8fafa07-a8d9-4cd1-b638-ec0ec13ea3ce': 'running'}
+1264874.175 ESC running
+1264874.532 call_12 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1264874.704 call_13 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1264875.485 after ESC {'3756be97-fd8a-4f79-ad0e-2b293b25a9d2': 'completed', '6fa1f94d-2739-455b-8a28-43bd788fceb3': 'completed', 'b8fafa07-a8d9-4cd1-b638-ec0ec13ea3ce': 'completed'}
+1264875.486 blocked {'code': 'outcome_unconfirmed', 'message': 'Execution interrupted', 'recovery': 'Check the Task and external effects. Reconcile in chat without repeating writes.', 'at': 1798444622169, 'taskId': 'mission-6c1b9768129394b4e74f-1', 'runId': 1, 'attemptId': '158fe7e1194ed34147ff'}
+1264875.486 PASS interrupt E03
+ns\":0,\"createdAt\":1798444621567,\"startedAt\":1798444621567,\"toolCalls\":0,\"usage\":{\"input\":0,\"output\":0,\"total\":0,\"estimatedUSD\":null}}"}]]
+["tool_execution_start","csl_subagent_wait",null,null,null]
+["tool_execution_end","csl_subagent_wait",null,true,[{"type":"text","text":"Wait interrupted"}]]
+["agent_settled",null,true,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,false,null,null]
+["agent_start",null,null,null,null]
+["agent_settled",null,false,null,null]
+

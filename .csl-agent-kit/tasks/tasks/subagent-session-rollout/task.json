@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "subagent-session-rollout",
   "title": "完成 P5 统一会话系统与切换验证",
   "version": 15,
@@ -21,15 +21,24 @@
   "steps": [
     {
       "id": "reviewer",
-      "description": "迁移 Reviewer 并核验报告"
+      "description": "迁移 Reviewer 并核验报告",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "agent",
-      "description": "实现按授权委派的 Agent"
+      "description": "实现按授权委派的 Agent",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "rollout",
-      "description": "验证全角色与切换条件"
+      "description": "验证全角色与切换条件",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T09:22:10.108Z",
@@ -59,9 +68,8 @@
   "childVersions": {},
   "summary": "默认 Pi Session，保留旧身份及显式 Core。Agent 按需借用宿主工具，未新建子扩展连接。未修改用户设置或安装。",
   "review": {
-    "grade": "R2",
     "reason": "切换默认引擎与宿主委派权限",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -231,6 +239,12 @@
       "kind": "review",
       "text": "复核权限交集、Reviewer 完整性、存档及受控运行记录。独立审查未发现阻塞项。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T09:42:05.841Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v14: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

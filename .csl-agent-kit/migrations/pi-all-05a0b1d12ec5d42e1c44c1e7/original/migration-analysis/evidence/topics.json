@@ -1,0 +1,138 @@
+{
+  "evals-system": {
+    "状态": "Active",
+    "当前版本": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4",
+    "版本数": 1,
+    "成员": 9,
+    "历史": 1,
+    "资源": [],
+    "目标占用": [
+      "revisions"
+    ]
+  },
+  "guard-execution-system": {
+    "状态": "Active",
+    "当前版本": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b",
+    "版本数": 2,
+    "成员": 2,
+    "历史": 1,
+    "资源": [
+      [
+        "../artifacts/unify-guard-session-state/specs/guard-execution-flow.html",
+        "normative",
+        true
+      ]
+    ],
+    "目标占用": [
+      "revisions"
+    ]
+  },
+  "guard-ui-design": {
+    "状态": "Active",
+    "当前版本": "dc32a7750d8860cfcfae20bc6b450c23005a90b9c6b08071dc32fa3e9bd39589",
+    "版本数": 1,
+    "成员": 1,
+    "历史": 18,
+    "资源": [
+      [
+        "../artifacts/guard-overlay-html-redesign/specs/guard-overlay.html",
+        "reference",
+        true
+      ],
+      [
+        "../artifacts/preview-guard-status-icons-and-colors/specs/guard-status-icons.html",
+        "reference",
+        true
+      ],
+      [
+        "../artifacts/preview-guard-overlay-components/specs/guard-overlay.html",
+        "reference",
+        true
+      ],
+      [
+        "../artifacts/prefer-overlay-for-guard-chat/specs/guard-panel-colors.html",
+        "reference",
+        true
+      ]
+    ],
+    "目标占用": [
+      "revisions"
+    ]
+  },
+  "layered-memory-system": {
+    "状态": "Active",
+    "当前版本": "c2f27f9b2d418a039bac118c14e86aba2ac966a6934ac0e0cdf617c6fe32fa4f",
+    "版本数": 3,
+    "成员": 20,
+    "历史": 1,
+    "资源": [
+      [
+        "layered-memory-system/resources/detailed-design.md",
+        "normative",
+        true
+      ],
+      [
+        "layered-memory-system/resources/memory-v2-goals.md",
+        "reference",
+        true
+      ],
+      [
+        "layered-memory-system/resources/memory-v2-implementation.md",
+        "reference",
+        true
+      ],
+      [
+        "../conversations/2026-12-14-2209-%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E4%B8%89%E4%B8%AA%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98.md",
+        "reference",
+        true
+      ]
+    ],
+    "目标占用": [
+      "revisions"
+    ]
+  },
+  "subagent": {
+    "状态": "Active",
+    "当前版本": "42d979c963d10f9f11598922d10a30eed1e4198167f61d53203ecddcb67ce9a1",
+    "版本数": 26,
+    "成员": 32,
+    "历史": 0,
+    "资源": [
+      [
+        "subagent/resources/architecture.md",
+        "normative",
+        true
+      ],
+      [
+        "subagent/resources/roadmap.md",
+        "normative",
+        true
+      ]
+    ],
+    "目标占用": [
+      "revisions"
+    ]
+  },
+  "task-system-v2": {
+    "状态": "Active",
+    "当前版本": "49f348d52752c560fe0aeffc5ca63a4497a0b7457ba4e9a51e984b049a3c9e57",
+    "版本数": 1,
+    "成员": 6,
+    "历史": 0,
+    "资源": [
+      [
+        "task-system-v2/resources/storage-decisions.md",
+        "reference",
+        true
+      ],
+      [
+        "task-system-v2/resources/local-storage.md",
+        "reference",
+        true
+      ]
+    ],
+    "目标占用": [
+      "revisions"
+    ]
+  }
+}

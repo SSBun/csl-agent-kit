@@ -1,0 +1,239 @@
+{
+  "taskId": "advisory-review",
+  "snapshot": "snapshot:advisory-review:dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "dfbf90eafd17436f20a7726e85f0bec14288f024079305eadb2795dfcecd1a7c",
+  "files": [
+    "bin/tasks/cli.js",
+    "bin/tasks/lifecycle.js",
+    "bin/tasks/model.js",
+    "pi/agents/reviewer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/current-plan.ts",
+    "pi/lib/embedded-guard.ts",
+    "pi/lib/guard-loop.ts",
+    "pi/lib/review-resources.ts",
+    "pi/lib/reviewer-prompt.txt",
+    "pi/lib/subagent-candidate.ts",
+    "pi/lib/subagent-delegation.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-review-report.ts",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/agent-guard/references/tool-contract.md",
+    "skills/meta/agent-hooks/references/csl-agent-kit-contract.md",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-subagent.test.mjs",
+    "tests/task-storage-v2.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：仅辅助审查证据过期时，允许保留交付验证并通过 reviewLimit 完成。",
+        "location": "bin/tasks/lifecycle.js:288–326；bin/tasks/model.js:160–178",
+        "observed": "已接受审查的 passed 状态现可进入回退分支；代码在 verifyReview 前删除 review.extra，仍验证 review.files，随后持久化 incomplete、限制说明及完成状态。A 接受审查后，另一进程 B 仅修改辅助文件，A 携 reviewLimit 完成时不再验证该辅助文件；归档报告仍保留原辅助证据。普通 complete 仍会拒绝过期辅助证据。"
+      },
+      {
+        "requirement": "辅助证据回退不得绕过交付身份、目标证据、上游状态或保持条件。",
+        "location": "bin/tasks/store.js:273–319；bin/tasks/lifecycle.js:70–74、108–112、296–323；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56–64",
+        "observed": "complete 仍检查节点、目标结果、上游授权和依赖状态，并核对交付文件内容及已记录的 Git 身份。实际交付变化仍抛错。状态修改发生于 prior 的深复制对象；校验失败不会发布该对象或完成事件。"
+      },
+      {
+        "requirement": "完成与限制记录应一致提交，并保留重试及恢复边界。",
+        "location": "bin/tasks/store.js:325–394；bin/tasks/files.js:220–326、351–384",
+        "observed": "存储操作在跨进程排他锁内读取版本、检查状态并提交；第二调用方无法在锁内插入任务写入。过期 expected 被拒绝。提交通过持久化日志恢复，未完成事务阻止普通操作；恢复校验已有事件前缀后补齐，避免重复事件。工作区文件写入不受此任务锁保护。"
+      },
+      {
+        "requirement": "Reviewer 继承授权只读资源，覆盖不足作为限制，不能形成独立通过。",
+        "location": "pi/extensions/csl-subagent.ts:49–58；pi/lib/review-resources.ts:12–50；pi/lib/subagent-registry.ts:358–440；pi/lib/subagent-roles.ts:80–100",
+        "observed": "资源桥接限于主会话提供的只读工具，调用前后检查会话、取消及当前工具策略；角色工具集合不含编辑或 shell。未读快照且无发现时输出降为 incomplete，不注册通过反馈。资源不可用仍可能令审查失败，但主任务可使用 reviewLimit 回退。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决（静态路径核验）。passed 状态可通过 reviewLimit 转为 incomplete，辅助证据在交付验证前移除；交付快照与上游检查仍保留。未发现同根问题的剩余阻断路径。"
+    ],
+    "authorEvidence": "未提供独立作者运行证据。已另行阅读所列测试源码及其差异：tests/task-storage-v2.test.js:16–34 覆盖 required 状态下的限制完成及交付变化拒绝；未覆盖 passed 后仅辅助证据变化的 TR-1 完整场景。测试源码不视为执行成功证据。",
+    "limits": "本轮为只读复核，已从头读完 review.files 所列 22 个文件及全部续页，并检查相关差异、存储与资源依赖。未编辑、未运行测试、未读取动态任务记录。结论限于所供快照的静态代码路径；指纹由宿主核验，未独立验证运行时结果或主会话外部资源服务。未提供更早的原始需求全文，外围功能变化仅按可见契约核对。"
+  },
+  "runId": "da106643-87cb-48ca-8585-474792395c07",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "bin/tasks/store.js",
+      "sha256": "2feb7c68c71d9289c878f9ab3deccfa37d2e4b09fc17bf628d56d2012b27d32a"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "bf4591c1b29c111bd46f72b4582121a32f57e05483f2d7b07bb76e400bf20033"
+    },
+    {
+      "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+      "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "tests/agent-hooks.test.js",
+      "sha256": "9efd125a1d942de3a0622217ae5de3caf83583eec9acaaa3b04633311d2eaf91"
+    },
+    {
+      "file": "tests/archive-session.test.mjs",
+      "sha256": "54c81b99814cc1b186b92830484f3b1a86f2e8b55c778f81eaef05373a99b285"
+    },
+    {
+      "file": "tests/cli-install-output.test.js",
+      "sha256": "8b9124f999b31997ca11d1e193ae388d613e6b442370a8e9b519812939444ecd"
+    },
+    {
+      "file": "tests/csl-tasks-core.test.mjs",
+      "sha256": "20bc397b1ab026c0ba198fe0b6bee6c85fef68f0ba57075301065d26145180ec"
+    },
+    {
+      "file": "tests/evals.test.mjs",
+      "sha256": "e888c138442c43d0a6abd8a84d40be3953a19dc81aba16286a7bdee6198fe02e"
+    },
+    {
+      "file": "tests/fixtures/agent-memory-session.mjs",
+      "sha256": "ab569027bb29e2034a0e8d1d4242b7d2190e56e3b8a2a57f4b60aa3c6e94448c"
+    },
+    {
+      "file": "tests/fixtures/agent-session.mjs",
+      "sha256": "7f750830846992ef74543222b49dfcc0d1e49d7d429ba9b925a76e9f2fa6c33f"
+    },
+    {
+      "file": "tests/fixtures/worker-session.mjs",
+      "sha256": "a74c781ef23b15e29b6aecda8277fd54cc1e8fb77a4a95970bd62d5dfd0bbe21"
+    },
+    {
+      "file": "tests/guard-controller.test.mjs",
+      "sha256": "a1bb3b1131470e2b55a2e82939403d3319c9e385eef005990a4a173619e06567"
+    },
+    {
+      "file": "tests/memory-update.test.js",
+      "sha256": "c58ca0deb306e599210f3af91174034e32dad597f2aab7d9bbd980d6a6b6d77e"
+    },
+    {
+      "file": "tests/pi-context-hooks.test.mjs",
+      "sha256": "af4cfbe175ec4e54a0f9c27f189e643ee0dc25a475a2bba70bf89470e708b4e3"
+    },
+    {
+      "file": "tests/pi-file-protection.test.mjs",
+      "sha256": "b56e7bf03a2c8807a306e296eee288ab69b11ab0adfb9fcd8d31cf664398794d"
+    },
+    {
+      "file": "tests/pi-guard.test.mjs",
+      "sha256": "67a1727601a65c037571958eb9a3f3ee52ddf397ce687aa85aff6499100a531a"
+    },
+    {
+      "file": "tests/pi-model-presets.test.mjs",
+      "sha256": "5cd65bbaf128f22a83c9f4e6c53368879e26b907446811f22e71b8071e6159f1"
+    },
+    {
+      "file": "tests/pi-settings.test.mjs",
+      "sha256": "7d4501d799b3cb74a091d5213aa40c448f844fd040dcb6714d8101f6b79221bb"
+    },
+    {
+      "file": "tests/pi-skill-commands.test.mjs",
+      "sha256": "cbdcd50b6dcd4595becadd0c980e950ad9066c72c530cd00b3d4cd1aa7316659"
+    },
+    {
+      "file": "tests/pi-subagent-apply.test.mjs",
+      "sha256": "970441d5745cf336159b7607fd8acb3803ff421c446042313b0584b8e20144c8"
+    },
+    {
+      "file": "tests/pi-subagent-overlay.test.mjs",
+      "sha256": "19821cbc6140323b716f3cb2622a7389c311ce243128070680d7b050a8bfdcb8"
+    },
+    {
+      "file": "tests/pi-subagent-storage.test.mjs",
+      "sha256": "c63ad9245fa5ee79c20cc146043254ab64b4b0cb008c766efa73f4f99b7b22c0"
+    },
+    {
+      "file": "tests/pi-subagent-worker.test.mjs",
+      "sha256": "0d50ae3a919dc78c8430b9f1b5e74064a1f79e7ddaa534621c1b29a75099017e"
+    },
+    {
+      "file": "tests/pi-task-overlay.test.mjs",
+      "sha256": "0272ee552e284738b6a54b9ac566526b19f290c37401caec5db8ffe93e7c01d1"
+    },
+    {
+      "file": "tests/run-pi-tests.js",
+      "sha256": "db6946d94858e7f88123d455c76dad8c89015e88818ec2cc0bbfd79577836fad"
+    },
+    {
+      "file": "tests/skill-quality.test.mjs",
+      "sha256": "d9f5f174634fa98c360b6f0a24acf648eb98951f70171e5330512aa591108a23"
+    },
+    {
+      "file": "tests/subagent-delegation.test.mjs",
+      "sha256": "d1c9ea0976d19fee3f4600e7100989d19ec03f0169fa0676bbb5b5f8aa500d91"
+    },
+    {
+      "file": "tests/task-evidence.test.mjs",
+      "sha256": "0aa5df18ccb8bc6e42df5b4aa19ebfb7c0e51f9c8be2b774a17ad114c0a245b7"
+    },
+    {
+      "file": "tests/task-files.test.mjs",
+      "sha256": "241324cef86c708234c153e6d978661269eb838750912fea95078a72bf0db8ad"
+    },
+    {
+      "file": "tests/task-mode.test.js",
+      "sha256": "d25ae192029533a311a40ec413038e2fc966cb720b750ed45f33cb99ef90460f"
+    },
+    {
+      "file": "tests/task-progress-e2e.mjs",
+      "sha256": "a01a95d6355eb3726298a7598dc754750cc7a27f0353d577980392590c27dc70"
+    },
+    {
+      "file": "tests/task-storage-migration.test.mjs",
+      "sha256": "9324d8a12c615739b1d28dd67e5476f503bb3c32c21684afd4ea5a27c352df69"
+    },
+    {
+      "file": "tests/third-party-skills.test.js",
+      "sha256": "eab661ae795810dc79e3be1be31eeedb2f542b65d5c2b0288010ea45e85f51cc"
+    },
+    {
+      "file": "tests/topics.test.mjs",
+      "sha256": "7897ffbace541712d5ee56286b3dd551bda8e6796f7b0bdb4cca868204057d7d"
+    },
+    {
+      "file": "pi/lib/subagent-memory.ts",
+      "sha256": "730085285cabc49765e589e6808e2fea9f88a1f7c7c74c8cb10a6394cd9e0ee2"
+    },
+    {
+      "file": "pi/lib/subagent-workspace.ts",
+      "sha256": "bbb9e5dffb2394ea800266e38ac21f254552f6a9101e88696a88f0d88fee237e"
+    },
+    {
+      "file": "pi/lib/subagent-exposure.ts",
+      "sha256": "48efc03fd2f44038ba77197968688c90c47a0a7ab311d404f31753cc98af7e07"
+    },
+    {
+      "file": "pi/lib/review-activity.ts",
+      "sha256": "65c3fcabef5263ed82d79e791ec8c7be344e87a8a17371747a980e095e8cc153"
+    },
+    {
+      "file": "bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": "pi/lib/subagent-session.ts",
+      "sha256": "6c877d98d1ddcdc4fe3ff404ae402cecfc6d1f7a1fd2ae108316eed018287a68"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决（静态路径核验）。passed 状态可通过 reviewLimit 转为 incomplete，辅助证据在交付验证前移除；交付快照与上游检查仍保留。未发现同根问题的剩余阻断路径。"
+  ],
+  "checks": "TR-1：仅辅助审查证据过期时，允许保留交付验证并通过 reviewLimit 完成。 (bin/tasks/lifecycle.js:288–326；bin/tasks/model.js:160–178): 已接受审查的 passed 状态现可进入回退分支；代码在 verifyReview 前删除 review.extra，仍验证 review.files，随后持久化 incomplete、限制说明及完成状态。A 接受审查后，另一进程 B 仅修改辅助文件，A 携 reviewLimit 完成时不再验证该辅助文件；归档报告仍保留原辅助证据。普通 complete 仍会拒绝过期辅助证据。\n辅助证据回退不得绕过交付身份、目标证据、上游状态或保持条件。 (bin/tasks/store.js:273–319；bin/tasks/lifecycle.js:70–74、108–112、296–323；skills/meta/task-core-lib/shared/lib/workspace-evidence.js:56–64): complete 仍检查节点、目标结果、上游授权和依赖状态，并核对交付文件内容及已记录的 Git 身份。实际交付变化仍抛错。状态修改发生于 prior 的深复制对象；校验失败不会发布该对象或完成事件。\n完成与限制记录应一致提交，并保留重试及恢复边界。 (bin/tasks/store.js:325–394；bin/tasks/files.js:220–326、351–384): 存储操作在跨进程排他锁内读取版本、检查状态并提交；第二调用方无法在锁内插入任务写入。过期 expected 被拒绝。提交通过持久化日志恢复，未完成事务阻止普通操作；恢复校验已有事件前缀后补齐，避免重复事件。工作区文件写入不受此任务锁保护。\nReviewer 继承授权只读资源，覆盖不足作为限制，不能形成独立通过。 (pi/extensions/csl-subagent.ts:49–58；pi/lib/review-resources.ts:12–50；pi/lib/subagent-registry.ts:358–440；pi/lib/subagent-roles.ts:80–100): 资源桥接限于主会话提供的只读工具，调用前后检查会话、取消及当前工具策略；角色工具集合不含编辑或 shell。未读快照且无发现时输出降为 incomplete，不注册通过反馈。资源不可用仍可能令审查失败，但主任务可使用 reviewLimit 回退。",
+  "authorEvidence": "未提供独立作者运行证据。已另行阅读所列测试源码及其差异：tests/task-storage-v2.test.js:16–34 覆盖 required 状态下的限制完成及交付变化拒绝；未覆盖 passed 后仅辅助证据变化的 TR-1 完整场景。测试源码不视为执行成功证据。",
+  "limits": "本轮为只读复核，已从头读完 review.files 所列 22 个文件及全部续页，并检查相关差异、存储与资源依赖。未编辑、未运行测试、未读取动态任务记录。结论限于所供快照的静态代码路径；指纹由宿主核验，未独立验证运行时结果或主会话外部资源服务。未提供更早的原始需求全文，外围功能变化仅按可见契约核对。"
+}

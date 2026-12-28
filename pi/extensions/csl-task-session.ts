@@ -67,12 +67,12 @@ export default function cslTaskSession(pi: ExtensionAPI) {
 				const row = resolveNumber(ctx, params.taskNumber);
 				if (!row) throw new Error(`Unknown session task T${params.taskNumber}. Check the session branch or ask for the task ID.`);
 				return { content: [{ type: "text", text: `Session task T${params.taskNumber}: ${row.id} · ${clean(row.title)} · ${row.status}` }],
-					details: { taskId: row.id, taskNumber: params.taskNumber, storageSchema: "task-storage/v2" } };
+					details: { taskId: row.id, taskNumber: params.taskNumber, storageSchema: "task-storage/v3" } };
 			}
 			if (typeof params.taskId === "string") setFocus(ctx, params.taskId);
 			const taskId = focus && sessionTasks(ctx.cwd).some(t => t.id === focus) ? focus : null;
 			return { content: [{ type: "text", text: taskId ? `Focused task: ${taskId}` : "No focused task in this session." }],
-				details: { taskId, storageSchema: "task-storage/v2" } };
+				details: { taskId, storageSchema: "task-storage/v3" } };
 		},
 	});
 	pi.registerCommand("task-focus", {

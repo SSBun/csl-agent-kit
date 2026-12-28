@@ -156,7 +156,7 @@ export default function cslPanel(pi: ExtensionAPI): void {
 							taskWidth = leftWidth;
 							const icon = frames[frame];
 							const lines = [...task.render(leftWidth, showText, t, icon)];
-							status = task.summary ? taskStatus(task.summary, leftWidth, theme, showText, t, icon, task.runtime) : undefined;
+							status = task.summary ? taskStatus(task.summary, leftWidth, theme, showText, t, icon, task.runtime, agents) : undefined;
 							// The focused task is first, immediately below the list heading.
 							if (status) lines.splice(1, 1, ...status.lines);
 							taskHeight = lines.length;

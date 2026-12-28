@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "adaptive-task-overview",
   "title": "实施动态任务 Overview",
   "version": 28,
@@ -20,15 +20,24 @@
   "steps": [
     {
       "id": "view",
-      "description": "实现动态概览与信息折叠"
+      "description": "实现动态概览与信息折叠",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "navigate",
-      "description": "接入浏览器、跨页导航和默认入口"
+      "description": "接入浏览器、跨页导航和默认入口",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "验证多状态、宽度与操作"
+      "description": "验证多状态、宽度与操作",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T06:02:24.419Z",
@@ -67,6 +76,12 @@
       "kind": "review",
       "text": "独立复核无阻塞问题。TR-1 已在概览启用实时读取后验证，refresh.log 观察 completed 切回 in_progress 及 Enter 对应步骤，范围为模拟终端。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:20:58.810Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v27: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "childVersions": {},
@@ -173,9 +188,8 @@
   ],
   "summary": "动态概览按状态展示活动、证据及成果，支持跨页跳转和终态刷新。模拟终端验证。",
   "review": {
-    "grade": "R2",
     "reason": "复核概览展示、导航和终态刷新。",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-panel.ts",

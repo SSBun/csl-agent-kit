@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "fix-agent-hooks-unit-test-regressions",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复 Hook 单元测试的既有失败",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "脚本退出映射、内置文件链接与 Git 调用的测试符合当前 Hook 行为，并保留关键提交拦截检查。"
+    },
+    {
+      "id": "t2",
+      "description": "完整 test:agent-hooks 通过，包含两条 Task Target P0。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/fix-agent-hooks-unit-test-regressions.md",
+    "sha256": "97d34f4432df68a33c6c75c8c12d185f149e732c1ca5f03a2ea3c699b3f036ab",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 11:06)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 隔离脚本状态测试的分发，更新链接断言和 Commit Guard 的调用分组。\n2. 跑完整 Hook 套件并核对独立的宿主 Hook 测试。",
+    "result": "- T1: 已隔离状态映射用例，更新链接断言并重新归类十个 Git 调用。Pi 夹具使用现行用户事件。显式提交、暂存标记与空命令拦截用例均通过。\n- T2: test:agent-hooks 125 项通过，两条 P0 均通过。四个 Hook 测试文件合并执行 139 项通过，无失败或跳过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 内容快照绑定，四个测试文件合并通过，差异检查再次通过。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

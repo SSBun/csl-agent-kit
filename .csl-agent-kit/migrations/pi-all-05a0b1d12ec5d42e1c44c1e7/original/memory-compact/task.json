@@ -1,0 +1,133 @@
+{
+  "schema": "task/v2",
+  "id": "memory-compact",
+  "title": "精简 Memory 底栏并自动隐藏顶部临时进度",
+  "version": 12,
+  "updatedAt": "2026-12-17T02:31:17.727Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T02:29:10.144Z",
+  "scope": "Pi TUI Memory 显示",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "顶部仅显示临时下载校验，底部精简常驻信息"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "调整上下栏"
+    },
+    {
+      "id": "check",
+      "description": "验证显示状态和收起"
+    }
+  ],
+  "startedAt": "2026-12-17T02:29:10.546Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:29:10.977Z",
+      "result": "顶部只读下载标记，底部省略零项",
+      "finishedAt": "2026-12-17T02:30:41.492Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T02:30:57.337Z",
+      "result": "真实组件读取隔离标记，下载和校验前后任务标题均为第一行，三种底栏计数及六组历史复算通过",
+      "finishedAt": "2026-12-17T02:31:14.928Z"
+    }
+  },
+  "results": {
+    "t1": "面板模拟显示 49%、校验 100%、收起，无空行；底部 Mem idle、Mem 1 active、Mem 2 review · 1 failed。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "path": "pi/extensions/csl-panel.ts",
+      "id": "f0",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "path": "pi/lib/system-toolbar.ts",
+      "id": "f1",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "path": "bin/memory/panel-status.js",
+      "id": "f2",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "path": "bin/memory/formation/bridge.js",
+      "id": "f3",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ]
+    },
+    {
+      "path": "evals/memory/round23-source.patch",
+      "id": "f4",
+      "kind": "file",
+      "targetIds": [
+        "t1"
+      ]
+    }
+  ],
+  "summary": "仅下载校验显示顶栏，底栏省略零计数。未跑单元测试。",
+  "review": {
+    "grade": "R1",
+    "reason": "显示目标明确，只改变面板行与既有计数的文案，静态只读标记不触发下载或数据库写入，失败仅隐藏行。隔离组件验证行数变化和计数，类型与历史复算通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "388f793bd0cab3296df8bec8f6c49ce7b7541a7daab9d718126cdb0dc0d45fee",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/memory/panel-status.js",
+        "sha256": "97d3412a255d651ca39034c275d88c332407693fe8b42d0ee469003350eb1465",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "evals/memory/round23-source.patch",
+        "sha256": "da69e49d360d311c34e5ab31664cd174da09b6f7553f308a9bf42774d40a9d5d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "cb6f4b10ad7fa03752af7820b83c9a4ddda375bea2798a401b11982686ed45c0",
+        "git": "2c70ea2f24b76f44407e28693ab49e8ef364d30ecc3f6b1ba4474a3e548bd125"
+      },
+      {
+        "file": "pi/lib/system-toolbar.ts",
+        "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c531ec15658e3b60000fb82e77a13f04db102a6b65c546a7d1ea4af11492b22d",
+    "snapshot": "snapshot:memory-compact:c531ec15658e3b60000fb82e77a13f04db102a6b65c546a7d1ea4af11492b22d"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "JS 和 TS 检查、隔离组件状态变化和六组历史归档分数复算通过，未执行单元测试和实际终端交互。",
+    "at": "2026-12-17T02:31:17.182Z"
+  },
+  "completedAt": "2026-12-17T02:31:17.727Z"
+}

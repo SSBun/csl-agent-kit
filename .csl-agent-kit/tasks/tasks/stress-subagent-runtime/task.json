@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "stress-subagent-runtime",
   "title": "子代理多场景与并发压力验证",
   "version": 22,
@@ -87,11 +87,17 @@
   "steps": [
     {
       "id": "suite",
-      "description": "运行自动化及并发压力验证"
+      "description": "运行自动化及并发压力验证",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "live",
-      "description": "检查真实并发、交付与异常恢复"
+      "description": "检查真实并发、交付与异常恢复",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-18T08:44:54.764Z",
@@ -115,9 +121,8 @@
   "childVersions": {},
   "summary": "测试完成，未改产品。未覆盖长时间真实模型满载或 Nacre 原会话。另有面板 10、Hooks 2 项失败，任务锁曾短暂冲突。",
   "review": {
-    "grade": "R0",
     "reason": "仅测试和反馈，无交付文件改动。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "4ba9c8fc0f4a8b6f3b99145b66d48c5a5fc6baac3898c6c637874ccbb226e52a",
@@ -128,5 +133,13 @@
     "evidence": "复跑子代理套件确认 1 项失败，单独验证报告拒绝及队列回收。11 次运行已收取，未应用候选。",
     "at": "2026-12-18T08:48:36.367Z"
   },
-  "completedAt": "2026-12-18T08:48:36.442Z"
+  "completedAt": "2026-12-18T08:48:36.442Z",
+  "notes": [
+    {
+      "at": "2026-12-18T08:48:36.367Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v21: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

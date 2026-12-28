@@ -38,7 +38,7 @@ function validators({ check, fields, text, id, unique }) {
     if (references !== undefined) {
       check(Array.isArray(references), "Invalid references");
       for (const ref of references) {
-        if (["task", "proposal", "topic"].includes(ref.kind)) {
+        if (["task", "proposal"].includes(ref.kind)) {
           fields(ref, ["kind", "id", "label"]); id(ref.id);
         } else {
           check(["file", "url"].includes(ref.kind), "Invalid reference kind");
@@ -49,9 +49,8 @@ function validators({ check, fields, text, id, unique }) {
     }
     if (deliverables !== undefined) unique(deliverables, item => {
       if (item.kind === "proposal") {
-        fields(item, ["id", "kind", "proposalId", "version", "targetIds", "label", "change"]);
+        fields(item, ["id", "kind", "proposalId", "targetIds", "label", "change"]);
         id(item.proposalId);
-        check(Number.isSafeInteger(item.version) && item.version > 0, "Expected proposal version");
       } else {
         fields(item, ["id", "kind", item.kind === "url" ? "url" : "path", "targetIds", "change", "label"]);
         check(["file", "report", "url"].includes(item.kind), "Invalid deliverable kind");

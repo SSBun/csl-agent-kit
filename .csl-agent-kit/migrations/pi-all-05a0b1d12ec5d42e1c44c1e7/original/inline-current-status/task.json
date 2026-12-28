@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "inline-current-status",
+  "title": "任务状态紧随对应内容",
+  "version": 11,
+  "updatedAt": "2026-12-16T00:42:24.301Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T00:41:16.454Z",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "inline",
+      "description": "Current 和复杂预览状态紧随文字，换行不丢状态"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "layout",
+      "description": "调整状态位置和换行"
+    },
+    {
+      "id": "check",
+      "description": "验证宽窄屏和动画"
+    }
+  ],
+  "startedAt": "2026-12-16T00:41:23.345Z",
+  "states": {
+    "layout": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:41:42.115Z",
+      "result": "状态跟随最后一行，保留首行状态图标。",
+      "finishedAt": "2026-12-16T00:42:04.967Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T00:42:05.046Z",
+      "result": "严格类型检查、38/72/120 列预览、动画和子任务返回通过。",
+      "finishedAt": "2026-12-16T00:42:18.365Z"
+    }
+  },
+  "results": {
+    "inline": "原生预览检查根任务、目标、步骤、孙任务、阻塞状态的间距及导航。"
+  },
+  "childVersions": {},
+  "summary": "Current 与预览状态在文字后两格显示。",
+  "review": {
+    "grade": "R1",
+    "reason": "单文件只读排版，保留其他页签原有列布局和状态来源，可逆，模拟布局和类型检查通过。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "bc5a14784fc53e091607e7b1852d881eae183cba1697c826b803934b94193f44",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "bc199352db587e193d00d159c134094059bca1926aa809b2253de087c41d7e8f",
+    "snapshot": "snapshot:inline-current-status:bc199352db587e193d00d159c134094059bca1926aa809b2253de087c41d7e8f"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "38、72、120、180 列逐项验证，17 项状态均在末行文字两格后。未运行单测。",
+    "at": "2026-12-16T00:42:24.193Z"
+  },
+  "completedAt": "2026-12-16T00:42:24.301Z"
+}

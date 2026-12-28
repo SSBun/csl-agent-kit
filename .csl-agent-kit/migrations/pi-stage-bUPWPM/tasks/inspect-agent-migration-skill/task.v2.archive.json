@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "inspect-agent-migration-skill",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "查看 agent-migration 技能内容",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "读取 agent-migration 技能及必要引用，说明职责、流程、限制及内容中可确认的问题。"
+    }
+  ],
+  "scope": "只读查看技能、统一存储规范和路由示例；不执行迁移、不修改技能、不推断运行时迁移能力已经就绪。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/inspect-agent-migration-skill.md",
+    "sha256": "2548b94f121e16c691b71b3d5e1bebd03e960e363d215739f431c5e44c05438c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-03 17:48)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 完整阅读SKILL.md、storage.md、trigger_cases.json；用途为明确授权的统一目录迁移，包含九步迁移/恢复流程及严格防覆盖边界；不提供自动CLI保证，明确区别于Memory格式升级。文本间无明显矛盾，实际运行时支持未核实。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 主文、引用规范与触发示例的目标路径和排除边界一致；未执行迁移、测试或修改技能，不宣称运行时就绪。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

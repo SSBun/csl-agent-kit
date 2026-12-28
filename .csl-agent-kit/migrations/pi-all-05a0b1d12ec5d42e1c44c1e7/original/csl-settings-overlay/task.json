@@ -1,0 +1,36 @@
+{
+  "schema": "task/v2",
+  "id": "csl-settings-overlay",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "Pi 设置浮层",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 Pi 执行 /csl-settings 打开浮层，可查看和修改 CSL Agent Kit 设置并返回会话。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/csl-settings-overlay.md",
+    "sha256": "fcb012e2f845dcbc6c89701c53907ba8e759dd771efe9df734654a6404e79ed4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 01:04)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "复用现有选择与保存流程，增加浮层导航，再核对命令入口、渲染和配置写入。",
+    "result": "- T1: 隔离预览命令产生居中浮层、过滤和返回；静态核对确认回传原始值至既有校验保存及循环重读，取消退出。未在实际 Pi 会话写配置。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 文件摘要一致，git diff --check 通过，未运行测试套件",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

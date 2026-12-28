@@ -1,0 +1,112 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import {createRequire} from 'node:module';
+import {stripVTControlCharacters} from 'node:util';
+const kit='/Users/caishilin/Desktop/personal/csl-agent-kit';
+const evidence=path.dirname(new URL(import.meta.url).pathname);
+const temp=fs.mkdtempSync('/tmp/gui-');
+process.env.CSL_AGENT_KIT_HOME=temp;
+process.env.PI_CODING_AGENT_DIR=path.join(temp,'agent');
+process.env.PI_OFFLINE='1';
+delete process.env.REX_BLOCK;
+const require=createRequire(import.meta.url),r=require(path.join(kit,'bin/guards/runtime.js'));
+const root='/Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent';
+const sdk=await import(root+'/dist/index.js');
+const {visibleWidth}=await import(root+'/node_modules/@earendil-works/pi-tui/dist/index.js');
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const observations={sdk:sdk.VERSION,checks:[],testsRun:false,productionGuardTouched:false};
+const observe=(value,label)=>{if(!value)throw Error(label);observations.checks.push(label)};
+async function until(read,accept,label){const end=Date.now()+15000;while(Date.now()<end){const v=await read();if(accept(v))return v;await pause(40)}throw Error(label)}
+let runtime,mode,input,resize,calls=0;
+const server=http.createServer(async(req,res)=>{
+ for await(const chunk of req){} calls++;
+ res.writeHead(200,{'Content-Type':'text/event-stream'});
+ const emit=(delta,finish_reason=null)=>res.write('data: '+JSON.stringify({id:'sample',object:'chat.completion.chunk',created:1,model:'overlay',choices:[{index:0,delta,finish_reason}]})+'\n\n');
+ if(calls===1){emit({role:'assistant',tool_calls:[{index:0,id:'call_status_01',type:'function',function:{name:'guard_target_status',arguments:'{}'}}]});emit({},'tool_calls')}
+ else {for(const content of ['Live overlay reply. ','Sample tool evidence retained.'])emit({role:'assistant',content});emit({},'stop')}
+ res.end('data: [DONE]\n\n');
+});
+try{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const agentDir=r.privateDir(process.env.PI_CODING_AGENT_DIR);
+ r.write(path.join(agentDir,'models.json'),{providers:{'overlay-local':{baseUrl:`http://127.0.0.1:${server.address().port}/v1`,api:'openai-completions',apiKey:'local-only',models:[{id:'overlay',name:'Overlay observation',reasoning:false,input:['text'],cost:{input:0,output:0,cacheRead:0,cacheWrite:0},contextWindow:32000,maxTokens:500}]}}});
+ const modelRuntime=await sdk.ModelRuntime.create({authPath:path.join(agentDir,'auth.json'),modelsPath:path.join(agentDir,'models.json'),allowModelNetwork:false});
+ const settingsManager=sdk.SettingsManager.inMemory({quietStartup:true,compaction:{enabled:false},retry:{enabled:false},tuiMode:'fullscreen'});
+ const factory=async({sessionManager})=>{const services=await sdk.createAgentSessionServices({cwd:temp,agentDir,modelRuntime,settingsManager,resourceLoaderOptions:{noExtensions:true,noContextFiles:true,noSkills:true,noPromptTemplates:true,noThemes:true,additionalExtensionPaths:[path.join(kit,'pi/extensions/csl-guard.ts'),path.join(kit,'pi/extensions/csl-guard-preview.ts')]}});const created=await sdk.createAgentSessionFromServices({services,sessionManager,model:modelRuntime.getModel('overlay-local','overlay'),thinkingLevel:'off',tools:['guard_manage']});return{...created,services,diagnostics:services.diagnostics}};
+ runtime=await sdk.createAgentSessionRuntime(factory,{cwd:temp,agentDir,sessionManager:sdk.SessionManager.create(temp,path.join(temp,'sessions'))});
+ const terminal={start(onInput,onResize){input=onInput;resize=onResize},stop(){},write(){},columns:132,rows:46,kittyProtocolActive:true,moveBy(){},hideCursor(){},showCursor(){},clearLine(){},clearFromCursor(){},clearScreen(){},setTitle(){},setProgress(){},setProgramStatus(){}};
+ mode=new sdk.InteractiveMode(runtime,{tuiMode:'fullscreen',terminal});await mode.init();
+ const screen=()=>{mode.ui.renderNow(true);return(mode.renderer.previousScreen||mode.renderer.previousLines).map(stripVTControlCharacters).join('\n')};
+ const component=()=>mode.ui.getFocusedComponent();
+ const command=text=>runtime.session.prompt(text);
+ const send=async text=>{input('\x1b[200~'+text+'\x1b[201~');input('\r');await pause(70)};
+ mode.editor.setText('Parent draft preserved');
+ let pending=command('/guard chat');await until(screen,s=>s.includes('No Guard deployed'),'idle');observe(screen().includes('Not deployed'),'Undeployed overlay renders English');input('\x1b');await pending;
+ await command('/guard create '+JSON.stringify({name:'Signal Live',role:'Evidence supervisor',goal:'Observe the isolated UI',responsibilities:['Inspect sample progress'],completionCriteria:['Evidence verified'],hooks:[],schedule:{intervalSeconds:600}}));
+ const target=fs.readdirSync(path.join(temp,'guards','targets'))[0];
+ const config=await until(()=>r.list(target)[0],Boolean,'created');
+ const state=()=>r.read(path.join(r.location(target,config.guardId),'state.json'));
+ await until(state,s=>['watching','sleeping'].includes(s?.phase),'initialized');
+ await command('/guard pause '+config.guardId);
+ pending=command('/guard chat '+config.guardId);
+ await until(screen,s=>s.includes('Chat available')&&s.includes('Signal Live'),'live overlay');
+ observe(screen().includes('Evidence supervisor')&&screen().includes('Evidence verified')&&screen().includes('Every 600s'),'Header displays actual role, completion and schedule');
+ observe(screen().includes('overlay-local / overlay')&&screen().includes('Thinking: off'),'Header displays actual model and thinking');
+ if (!fs.existsSync(path.join(evidence,'before.json'))) {
+   fs.writeFileSync(path.join(evidence,'before.json'),JSON.stringify({singleMarkdown:!!component().markdown,typedMessageList:!!component().messageList,observedProblem:'Real overlay renders history as one Markdown document; preview uses typed colored messages.'},null,2)+'\n');
+ }
+ const raw=component().render(118);fs.writeFileSync(path.join(evidence,'live-header.ansi'),raw.join('\n')+'\n');
+ observe(raw.filter(line=>/\x1b\[48[;:]/.test(line)).length===1,'Only status strip has a background');
+ await send('/schedule {"intervalSeconds":180}');await until(screen,s=>s.includes('Every 180s'),'schedule refresh');observe(true,'Schedule updates immediately after real IPC response');
+ await send('/configure {"role":"Updated supervisor","completionCriteria":["New evidence verified"]}');await until(screen,s=>s.includes('Updated supervisor')&&s.includes('New evidence verified'),'configuration refresh');observe(true,'Role and completion refresh from configuration event');
+ const liveEvents=[];
+ const receive=component().receiveMessage.bind(component());
+ component().receiveMessage=event=>{liveEvents.push({kind:event.kind,name:event.value?.name,state:event.value?.state});receive(event)};
+ await send('Hello from the real overlay');await until(screen,s=>s.includes('Live overlay reply.'),'chat reply');observe(calls===2,'Real tool call and follow-up reach the isolated model');
+ await until(()=>component().messages,m=>m?.some(item=>item.kind==='tool-result'),'structured history');
+ observe(liveEvents.some(event=>event.kind==='tool'&&event.state==='running')&&liveEvents.some(event=>event.kind==='tool'&&event.state==='finished')&&liveEvents.some(event=>event.kind==='text'),'Live IPC emits typed tool start, result and streaming text into the shared message path');
+ const realRenderer=component().messageList;
+ const projectedMessages=JSON.parse(JSON.stringify(realRenderer.messages));
+ const renderedMessages=realRenderer.render(80);
+ const messageText=renderedMessages.map(stripVTControlCharacters).join('\n');
+ observe(!component().markdown&&messageText.includes('TOOL CALL')&&messageText.includes('guard_target_status')&&messageText.includes('TOOL RESULT'),'Real snapshot retains named tool calls and results in colored blocks');
+ observe(renderedMessages.some(line=>line.includes('\x1b[38;2;130;206;170m'))&&renderedMessages.some(line=>line.includes('\x1b[38;2;134;185;212m')),'Real assistant and tool headers contain distinct RGB colors');
+ observe(!component().messages.some(item=>!item.kind&&!item.text.trim()),'Tool-only assistant messages do not create empty blocks');
+ fs.writeFileSync(path.join(evidence,'real-message-blocks.ansi'),renderedMessages.join('\n')+'\n');
+ const referenceBlocks=renderedMessages.join('\n');
+ const Renderer=realRenderer.constructor, sharedTheme=component().theme;
+ const fixtureRenderer=new Renderer(sharedTheme);
+ fixtureRenderer.setMessages([{author:'mcp__sample__lookup',kind:'mcp',status:'ERROR',text:'Synthetic MCP failure',detail:JSON.stringify({items:Array.from({length:100},(_,i)=>({index:i,value:'a long sample output'}))})}]);
+ const fixtureOutput=fixtureRenderer.render(60),fixtureText=fixtureOutput.map(stripVTControlCharacters).join('\n');
+ observe(fixtureText.includes('MCP INVOKE')&&fixtureText.includes('[ERROR]')&&fixtureText.includes('output shortened')&&fixtureOutput.length<25,'MCP error fixture and large JSON use the same bounded renderer');
+ const {publicHistory,publicArguments}=require(path.join(kit,'bin/guards/messages.js'));
+ const publicFixture=publicHistory([{role:'assistant',timestamp:1,content:[{type:'thinking',thinking:'PRIVATE_SENTINEL'},{type:'toolCall',name:'mcp__sample__lookup',id:'call_mcp',arguments:{inputId:'INTERNAL_SENTINEL',token:'TOKEN_SENTINEL',query:'visible'}}]},{role:'toolResult',timestamp:2,toolName:'mcp__sample__lookup',toolCallId:'call_mcp',isError:true,content:[{type:'text',text:'Sample failure'}]}]);
+ observe(!JSON.stringify(publicFixture).includes('PRIVATE_SENTINEL')&&!JSON.stringify(publicFixture).includes('INTERNAL_SENTINEL')&&!JSON.stringify(publicFixture).includes('TOKEN_SENTINEL')&&publicFixture[1].toolName==='mcp__sample__lookup','History projection retains public tool identity and excludes private thinking and credential fields');
+ const savedSnapshot=await r.request(r.credentials(config),'inspect');
+ observe(savedSnapshot.history.some(item=>item.calls?.some(call=>call.name==='guard_target_status'))&&savedSnapshot.history.some(item=>item.toolName==='guard_target_status'),'Daemon inspect preserves tool identity in saved public history');
+ input('\x1b');await pending;
+ pending=command('/guard chat '+config.guardId);
+ await until(()=>component().messages,m=>m?.some(item=>item.kind==='tool-call'&&item.author==='guard_target_status'),'reopened typed history');
+ observe(component().messageList.render(80).map(stripVTControlCharacters).join('\n').includes('TOOL RESULT'),'Reopening reconstructs colored call and result blocks from history');
+ await send('/status');await until(screen,s=>s.includes('Completion criteria:'),'status details');observe(true,'Config details remain available through existing command');
+ const before=component().render(118).slice(0,component().editorTop-component().scroll.viewportHeight-1);input('\x1b[5~');screen();const after=component().render(118).slice(0,before.length);observe(before.map(stripVTControlCharacters).join('\n')===after.map(stripVTControlCharacters).join('\n'),'History scroll keeps header fixed');
+ for(const rows of [12,20,28,36,46]){terminal.rows=rows;resize();for(const width of [20,32,44,80,118]){const lines=component().render(width);observe(lines.every(line=>visibleWidth(line)<=width)&&lines.length<=Math.max(1,rows-2),`Bounds ${width}×${rows}`)}}
+ terminal.rows=46;resize();screen();
+ input('/');await pause(100);input('sch');await pause(100);observe(screen().includes('/schedule'),'Command autocomplete remains usable');input('\x1b');input('\x15');
+ const c=component();c.render(118);const stop=c.controls.find(item=>item.command==='/stop');observe(!!stop,'Toolbar exposes authorized stop action');
+ c.editor.setText('Keep this unsent draft');c.render(118);observe(c.controls.length===0,'Draft content disables toolbar actions');c.handleMouse({type:'click',button:'left',x:stop.start+1,y:stop.y});observe(c.editor.getExpandedText()==='Keep this unsent draft'&&state().phase!=='stopped','Toolbar cannot discard a draft or stop while it is present');c.editor.setText('');
+ const priorState=c.state;c.state={phase:priorState.phase,writable:false,controller:false};c.render(118);observe(c.controls.every(item=>item.command==='/status'),'Read-only UI exposes no control or check actions');c.state=priorState;c.render(118);
+ c.handleMouse({type:'click',button:'left',x:stop.start+1,y:stop.y});await until(state,s=>s.phase==='stopped','stop receipt');await until(screen,s=>s.includes('Stopped'),'stop UI');observe(true,'Toolbar routes stop through existing client control');
+ input('\x1b');await pending;observe(mode.editor.getText()==='Parent draft preserved'&&runtime.session.messages.length===0,'Closing preserves main draft and model context');
+ mode.switchTuiMode('regular');pending=command('/guard chat '+config.guardId);await until(()=>component().state,s=>s?.phase==='stopped'&&s.controller,'regular stopped');screen();observe(screen().includes('Control only'),'Stopped overlay retains control-only access');input('\x1b');await pending;
+ pending=command('/guard-preview');await until(()=>component().content,Boolean,'preview renderer');
+ observe(component().content.constructor.prototype.render.toString()===Renderer.prototype.render.toString(),'Real overlay and preview load the same renderer implementation');
+ component().content.setMessages(projectedMessages);
+ observe(component().content.render(80).join('\n')===referenceBlocks,'Identical messages render byte-for-byte the same in real and preview renderers');
+ input('\x1b');await pending;
+ observations.status='passed';observations.modelCalls=calls;
+}catch(error){if(mode?.renderer)fs.writeFileSync(path.join(evidence,'failure-screen.txt'),(mode.renderer.previousScreen||mode.renderer.previousLines||[]).map(stripVTControlCharacters).join('\n'));throw error}
+finally{await runtime?.dispose();mode?.ui.stop({preserveScreen:true});mode?.footerDataProvider.dispose();for(const cleanup of mode?.signalCleanupHandlers||[])cleanup();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));fs.rmSync(temp,{recursive:true,force:true})}
+fs.writeFileSync(path.join(evidence,'observations.json'),JSON.stringify(observations,null,2)+'\n');console.log(JSON.stringify(observations,null,2));

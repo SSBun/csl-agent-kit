@@ -1,0 +1,40 @@
+{
+  "schema": "task/v2",
+  "id": "evals-pi-comparison",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "十例对比纯模型、原生 Pi 与 Pi 加载 CSL",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "相同场景与模型进行三组对照，核验上下文、工具轨迹、正确性、耗时、用量和局限。"
+    }
+  ],
+  "topic": {
+    "id": "evals-system",
+    "specHash": "24e4ab08029aa51e9d4a71fbe98063cccc06963844a1a8723e7ac6d456680ec4"
+  },
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/evals-pi-comparison.md",
+    "sha256": "f546af1b80142c95dee918f1ef5a2dbb64094284b46828c8b379474e2f09b544",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-15 20:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 复用十例纯模型，新增 20 次独立 Pi 会话，三组回答各 10/10。原生和 CSL 上下文组 32/35 次请求，估算 $0.482/$0.954，详见 assessment.md 与 audit.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 重新核验 20 份会话回答与用量，输入提示配对一致，所有样本文件未改。CSL 为受限只读配置。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

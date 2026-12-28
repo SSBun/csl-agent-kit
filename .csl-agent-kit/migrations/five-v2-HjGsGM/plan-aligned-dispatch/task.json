@@ -1,0 +1,90 @@
+{
+  "schema": "task/v2",
+  "id": "plan-aligned-dispatch",
+  "title": "两阶段 Task 分发实现与测试方案",
+  "version": 11,
+  "updatedAt": "2026-12-28T05:01:12.404Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T04:58:40.639Z",
+  "scope": "基于当前工作区，只交付设计和测试方案",
+  "intent": "plan",
+  "required": true,
+  "targets": [
+    {
+      "id": "design",
+      "description": "覆盖目标对齐后注册、步骤进度、Guard 恢复、兼容与验收"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对现有接口和测试入口"
+    },
+    {
+      "id": "design",
+      "description": "编写并核验实施与测试方案"
+    }
+  ],
+  "startedAt": "2026-12-28T04:58:40.731Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-28T04:58:51.647Z",
+      "result": "核对 create 空计划回退、tracking 三种模式、Guard 轮次前置条件、test:tasks 范围。",
+      "finishedAt": "2026-12-28T04:59:07.449Z"
+    },
+    "design": {
+      "status": "completed",
+      "startedAt": "2026-12-28T04:59:07.584Z",
+      "result": "已核查方案的阶段、故障矩阵、进度与验收规则及示例。",
+      "finishedAt": "2026-12-28T05:00:42.116Z"
+    }
+  },
+  "results": {
+    "design": "方案覆盖两阶段、首写、Guard 预留与恢复、版本兼容和测试矩阵。核对 store、lifecycle、progress、guard-loop 与 embedded-guard。仅静态分析，未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "plan",
+      "targetIds": [
+        "design"
+      ],
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/plan-aligned-dispatch/artifacts/dispatch-plan.md",
+      "change": "created"
+    }
+  ],
+  "summary": "交付两阶段分发实现与测试方案，仅规划，未实施或运行测试。",
+  "review": {
+    "reason": "涉及核心任务生命周期与 Guard 并发恢复设计",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/plan-aligned-dispatch/artifacts/dispatch-plan.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b1382f1364b3ce9a163be453f11c626bc3e7ff2269c69555de5329d83ce9089a",
+    "snapshot": "snapshot:plan-aligned-dispatch:b1382f1364b3ce9a163be453f11c626bc3e7ff2269c69555de5329d83ce9089a",
+    "unavailable": "Reviewer 初始化拒绝当前评估，零轮无反馈。已核对当前源代码与方案映射、四步 JSON 可解析、测试入口存在和脚本覆盖差异。未执行测试。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T05:01:12.404Z",
+      "kind": "review",
+      "text": "Reviewer 初始化拒绝当前评估，零轮无反馈。已核对当前源代码与方案映射、四步 JSON 可解析、测试入口存在和脚本覆盖差异。未执行测试。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T05:01:12.404Z",
+    "evidence": "Completion checks passed for snapshot:plan-aligned-dispatch:b1382f1364b3ce9a163be453f11c626bc3e7ff2269c69555de5329d83ce9089a (no report).",
+    "limitations": [
+      "Reviewer 初始化拒绝当前评估，零轮无反馈。已核对当前源代码与方案映射、四步 JSON 可解析、测试入口存在和脚本覆盖差异。未执行测试。"
+    ]
+  },
+  "completedAt": "2026-12-28T05:01:12.404Z"
+}

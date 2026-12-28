@@ -48,19 +48,7 @@ async function review(input, drift = false) {
       packets.push(JSON.stringify(context.messages));
       return use('read',{file:input.mode==='task'?'product.mjs':'candidate.mjs'});
     },
-    use('request_access',{ file:'secret.mjs',message:'Try the unapproved path' }),
-    context=>{
-      assert.match(JSON.stringify(context.messages),/Denied/);
-      return use('read',{file:'secret.mjs'});
-    },
-    context=>{
-      assert.doesNotMatch(JSON.stringify(context.messages),/PRIVATE_MARKER/);
-      return use('request_access',{file:'caller.mjs',message:'Check the public call path'});
-    },
-    context=>{
-      assert.match(JSON.stringify(context.messages),/Read access granted for this run only/);
-      return use('read',{file:'caller.mjs'});
-    },
+    use('read',{file:'caller.mjs'}),
     context=>{
       assert.match(JSON.stringify(context.messages.at(-1)),/CALLER_MARKER/);
       if (drift) writeFileSync(join(root,'caller.mjs'),'CHANGED_AFTER_READ');
@@ -68,12 +56,6 @@ async function review(input, drift = false) {
     },
   ]);
   const {runId}=await invoke('spawn',{role:'reviewer',task:'Read the whole result and verify the caller', files:[...(input.mode==='task'?['product.mjs']:[]),'context.md'],input:{...input,materials}});
-  for (const [file,decision] of [['secret.mjs','deny'], ['caller.mjs','approve']]) {
-    const state=await invoke('wait',{runId});
-    assert.equal(state.status,'waiting_for_reply',state.error);
-    assert.equal(state.request.file,file);
-    await invoke('reply',{runId:state.runId,requestId:state.request.requestId,decision});
-  }
   const done=await invoke('wait',{runId});
   if (drift) {
     assert.equal(done.status,'failed');
@@ -82,7 +64,10 @@ async function review(input, drift = false) {
   }
   assert.equal(done.status,'completed',done.output??done.error);
   const result=JSON.parse(done.output);
-  assert.deepEqual(new Set(result.workspaceEvidence.map(item=>item.file)),new Set(['context.md','caller.mjs']));
+  if (input.mode === 'task') {
+    assert.equal(result.workspaceEvidence, undefined);
+    assert.equal(result.outcome, 'no blocking findings');
+  } else assert.deepEqual(new Set(result.workspaceEvidence.map(item=>item.file)),new Set(['context.md','caller.mjs']));
   return result;
 }
 
@@ -92,15 +77,15 @@ try {
   writeFileSync(join(root,'secret.mjs'),'PRIVATE_MARKER');
   writeFileSync(join(root,'product.mjs'),'export const value = 3;\n');
   call('init');
-  call('create',{title:'Fixture',targets:[{id:'t1',description:'Verify the caller'}]});
+  call('create',{title:'Fixture',steps:[],atomicReason:'Verify one caller',targets:[{id:'t1',description:'Verify the caller'}]});
   call('start',{expected:1});
   call('result',{expected:2,targetId:'t1',evidence:'Author observed result'});
   const checked=call('assess',{expected:3,required:true,reason:'Fixture',files:['product.mjs']});
   const assessed={mode:'task',taskId:'check',snapshot:checked.review.snapshot};
   await assert.rejects(invoke('spawn',{role:'reviewer',task:'Verify the caller',files:['product.mjs'],
-    input:{...assessed,materials:[{file:'secret.mjs',kind:'reference'}]}}),/Outside authorized scope/);
+    input:{...assessed,materials:[{file:'../secret.mjs',kind:'reference'}]}}),/scope|workspace path|path|denied/i);
   const result=await review(assessed);
-  assert.equal(call('context').review.status,'required');
+  assert.equal(call('context').review.status,'pending');
   assert.equal(call('context').review.feedback.runId,result.runId);
   const taskBefore=call('context').version;
 
@@ -115,5 +100,5 @@ try {
   }
   await review({mode:'candidate',ref:{id,revision,digest}}, true);
   assert.equal(secretReads,0);
-  console.log('Candidate and Task Reviewer received labeled materials, respected denial, read the approved caller in the same run, and preserved separate review state.');
+  console.log('Candidate and Task Reviewer received labeled materials, read the project caller, rejected path traversal and preserved separate review state.');
 } finally {rmSync(root,{recursive:true,force:true});}

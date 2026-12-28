@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "group-local-changes-into-commits-20260903",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按关注点提交全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部已跟踪和未跟踪改动按独立 feature 或 concern 划分，每个 Git commit 只包含一个逻辑关注点且不混入无关文件。"
+    },
+    {
+      "id": "t2",
+      "description": "每个 commit 使用清晰的 conventional-style message，并在提交前后通过 staged diff、commit 内容和路径检查证明边界正确。"
+    },
+    {
+      "id": "t3",
+      "description": "所有计划分组均成功提交，最终工作树无 staged、unstaged 或 untracked 遗留。"
+    },
+    {
+      "id": "t4",
+      "description": "不 amend、rebase、push 或改写既有历史。"
+    }
+  ],
+  "scope": "- 包含：当前工作树中的 CLI 帮助、Yunxiao daemon、Yunxiao zip 删除、Task review workflow、Task Maintenance migration workflow，以及对应 tests、Context、README 与 canonical task records。\n- 不包含：修改这些已审查内容、运行 unit/project tests、push 或重写历史。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/group-local-changes-into-commits-20260903.md",
+    "sha256": "a233a5dee0c4a9a44fbd24d223f2457f5e38f7b9a4b9098432eb17772906f169",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-09-03 19:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 提交 CLI 顶层帮助版本与更新状态。\n2. 分别提交 Yunxiao daemon 生命周期修复和 obsolete zip 删除。\n3. 提交 mandatory Task review／stall workflow 及其 Core、契约与覆盖。\n4. 提交 Task Maintenance architecture migration workflow 及其消费者、事务约束与覆盖。\n5. 完成当前任务记录，将全部 canonical task records／索引作为最终 bookkeeping commit，并验证工作树清洁及每个 commit 边界。",
+    "result": "- T1: Five feature/concern commits were created for CLI help (caa778f), Yunxiao daemon (8e21d12), Yunxiao archive removal (e0612fb), mandatory Task review (ab56422), and Task Maintenance migration (117c877); the sole remaining group contains only canonical task bookkeeping.\n- T2: Each group passed cached diff check plus staged stat/name inspection before commit, and git show/diff-tree confirmed the committed path boundary with conventional-style messages.\n- T3: After five feature commits, the final staged diff contains exactly tasks/tasks.md and nine canonical task records with no non-task path; committing this deterministic final group exhausts the remaining local changes.\n- T4: All commits were appended linearly to main with ordinary git commit; no amend, rebase, push, reset, force operation, or existing-history rewrite was performed.\n- Review gate: Skipped — This task changed no requested deliverable file content; it only grouped already-reviewed changes and updated canonical task lifecycle records.",
+    "verification": "- Passed: Observed staged diff checks, per-commit git show/diff-tree boundaries, five feature commit hashes, and a final bookkeeping-only staged path set; unit/project tests were not run.",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

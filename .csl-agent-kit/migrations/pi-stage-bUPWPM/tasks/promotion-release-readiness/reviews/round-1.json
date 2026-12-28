@@ -1,0 +1,137 @@
+{
+  "taskId": "promotion-release-readiness",
+  "snapshot": "snapshot:promotion-release-readiness:74a5573caa80aea31d3a9c44aaa00c2628c2e69690280964abe773a799c88b70",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "74a5573caa80aea31d3a9c44aaa00c2628c2e69690280964abe773a799c88b70",
+  "files": [
+    "README.md",
+    "docs/i18n/de/README.md",
+    "docs/i18n/es/README.md",
+    "docs/i18n/fr/README.md",
+    "docs/i18n/ja/README.md",
+    "docs/i18n/ko/README.md",
+    "docs/i18n/pt-BR/README.md",
+    "docs/i18n/ru/README.md",
+    "docs/i18n/zh-CN/README.md",
+    "docs/i18n/zh-TW/README.md",
+    "docs/release-candidate.md"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "十语引言表达项目可理解性与跨会话任务追踪，并说明 Pi 支持边界。",
+        "location": "README.md:7；docs/i18n/{de,es,fr,ja,ko,pt-BR,ru,zh-CN,zh-TW}/README.md:7",
+        "observed": "完整读取全部十语 README，包括所有续页。各语言均包含不再逐行编写代码仍需了解项目的引言，以及跨会话查看进展的主张。英文明确说明同一项目内用 /tasks 找回任务；九份译文在快速开始补充同项目新会话查看进度与决定的例子。各文档均标明 Pi 支持范围，未发现实质相反的译文。"
+      },
+      {
+        "requirement": "在安装前披露默认记忆、模型下载、本地明文、模型服务商传输、关闭方式与费用。",
+        "location": "README.md:47-53；九份译文 README.md:47-53；docs/release-candidate.md:14-23；package.json:35；bin/memory/providers/llama-install.js:35-54、208-230；bin/memory/formation/bridge.js:60-79",
+        "observed": "十语披露均位于安装命令之前，包含约 639 MB 下载、明文记录、可能向配置的模型提供商发送内容，以及 CSL_MEMORY_ENABLED=0 和 CSL_MEMORY_EMBEDDING=0 的区别。源码 postinstall 指向模型安装器；安装器检查禁用变量、SQLite 与可选依赖，仅在 node_modules 安装路径启动后台准备。Pi 会话入口在 CSL_MEMORY_ENABLED=0 时直接返回；默认准备受 SQLite 和项目条件约束。下载失败有状态记录，源码安装可在项目会话启动时再次准备，与文档的条件性表述一致。"
+      },
+      {
+        "requirement": "准确区分 5.0.0 npm 包与 5.2.0 源码，不把清单版本当作已发布证明。",
+        "location": "十语 README.md:47、76 附近；docs/release-candidate.md:3；package.json:3、60-80；.csl-agent-kit/tasks/tasks/promotion-release-readiness/evidence/packages.json:2-31",
+        "observed": "各文档均要求核对 npm 版本，说明 5.0.0 缺少 Guard、Memory、Settings、Subagent 扩展，并区分源码与 npm。附件所列 5.0.0 的五个扩展不含上述扩展，5.2.0 清单包含对应文件；当前 manifest 为 5.2.0，通过扩展目录加载 Pi 集成。候选说明明确指出 manifest 版本不能识别已发布构建，也提醒旧包任务命令可能不同。反证检查：文档没有声称运行 npm view 即能证明某个已安装包的内容。"
+      },
+      {
+        "requirement": "提供可执行的源码首用流程，覆盖同项目跨会话读取、故障排查和移除后的数据保留。",
+        "location": "docs/release-candidate.md:18-40；pi/extensions/csl-task-overlay.ts:14、51-63；pi/lib/task-interaction.ts:20-49、68-94；pi/lib/current-plan.ts:169-175；pi/lib/task-store.ts:33-35",
+        "observed": "首用流程在 npm ci 前导出禁用记忆变量，要求两次会话保留环境；先安装本地 checkout，再进入同一个演示目录，两次检查任务标题、状态与 JSON 决定。/tasks 实际注册入口按 ctx.cwd 读取项目任务；详情读取 record，打开记录的入口未调用任务启动操作。错误路径显示通知，文档相应提示检查目录、重复包、加载错误和重载。移除流程使用 pi list 显示的准确 source，并说明卸载或禁用记忆不会删除既有记录、用户根可能被多个项目共享。"
+      },
+      {
+        "requirement": "审查措辞保持独立审查义务，失败后重试或阻塞，不宣称交互验证已完成。",
+        "location": "README.md:89；九份译文 README.md:89；docs/release-candidate.md:9、42-44；skills/meta/task/SKILL.md:14；skills/meta/task/references/operations.md:57-74；skills/meta/task-review/SKILL.md:14-31",
+        "observed": "十语均说明复杂或高风险工作需要独立审查，无法完成时重试或保持阻塞。当前 task 操作说明明确禁止用作者验证、候选反馈或可用性豁免替代已要求的独立审查；review 技能限定只读反馈，失败返回拥有者处理。候选说明明确把交互 walkthrough、默认下载、审查执行和 Guard 调度列为待干净 Pi 环境验证，没有把 CLI 第二进程读取等同于交互实测。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已直接读取附件对应的 packages.json，内容与所供摘录一致：包含两版压缩包摘要、扩展清单及十语 README 和候选说明的文档摘要。这些属于作者证据，本次未重新解包或独立计算摘要。另读取 docs/release-candidate.md:44 中作者对既有 CLI 检查的说明；未将其记作本次执行的检查。",
+    "limits": "本次为独立只读文档与包清单核查，完整读取 review.files 的 11 份文件，并检查相关 manifest、安装入口、记忆禁用守卫、任务浏览消费者及审查规则；检查了英文及简体中文 README 的 Git diff。未运行测试、安装、模型下载、Pi 交互或外部服务调用，未独立读取两份压缩包原始字节，故结论限于文档与所供包清单的一致性，不证明运行时发行就绪。两次 pi 目录级文本搜索被工具拒绝，随后改为直接读取相关文件，未留下本次范围内的必要覆盖缺口。快照一致性按委派由宿主与主代理在 report 时校验；本报告不独立认证所给 fingerprint，也不构成发布或完成授权。"
+  },
+  "runId": "de16ad84-fa43-4c83-8629-e0cf746d6e29",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/tasks/tasks/promotion-release-readiness/evidence/packages.json",
+      "sha256": "0d4caa9572f67840fe0265b813a120e3f6a78f5a1d5577d6823c42a049c575de"
+    },
+    {
+      "file": "package.json",
+      "sha256": "c0525e91fbc00638503f1382cac2b94c168b440f03168ed1bcc6d31f2570c237"
+    },
+    {
+      "file": "bin/memory/providers/llama-install.js",
+      "sha256": "9adff9e21fd73978f803377aa73b6ab3d1c8aaa563b7bca1bf0eb064c8eba741"
+    },
+    {
+      "file": "skills/meta/task/SKILL.md",
+      "sha256": "5a2aae1b1aedec98132bd7f88b920e7b7965a9790b77c4f69596ff11d4712625"
+    },
+    {
+      "file": "skills/meta/task/evals/semantic_config.json",
+      "sha256": "bf61a2d9c4081dc93f68828c1945e50bf10a8e75cdd4ad3c515747dd9d9e8457"
+    },
+    {
+      "file": "skills/meta/task/evals/trigger_cases.json",
+      "sha256": "d4b4c2a0f9bfe4922943d1292c8f9956c1bc538bd6a9d7d5928760dc5389c955"
+    },
+    {
+      "file": "skills/meta/task/references/checkpoints.md",
+      "sha256": "86a70085243015d29ab1663cf0aad3757c2fe1b01bb0fc75c7b21e16d3232a4d"
+    },
+    {
+      "file": "skills/meta/task/references/operations.md",
+      "sha256": "656c78071828bf86c482236fa4dc5084e6c2d61becd9bd31a1f9b2764776a4b6"
+    },
+    {
+      "file": "pi/extensions/csl-memory.ts",
+      "sha256": "9e96e053839a9536584ddf2476487ce8b37f569de686249965140a2e2564c19c"
+    },
+    {
+      "file": "pi/extensions/csl-task-overlay.ts",
+      "sha256": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05"
+    },
+    {
+      "file": "skills/meta/task-review/SKILL.md",
+      "sha256": "7bbe2006513d0e989f0ef174ac629aa03d60ffe7610aac0c802f762f83b5a8ec"
+    },
+    {
+      "file": "pi/lib/task-interaction.ts",
+      "sha256": "24db92c28f798bccd6682444183178f68b7d34bb86d90b52c28c2f4993b40493"
+    },
+    {
+      "file": "bin/memory/formation/bridge.js",
+      "sha256": "e30e7ae34941143fc8355202882e39e11c49e9294814293344ed09c3f2ddd9b6"
+    },
+    {
+      "file": "skills/meta/task-execute/references/review-loop.md",
+      "sha256": "1062c6d02f1b87c8a041da73ac0d8925deadbb1e762aee5325fecacd541a2f7e"
+    },
+    {
+      "file": "bin/memory/formation/defaults.js",
+      "sha256": "77a0f18804a987c80c106efea70898c05220e36d731c9fef2d89edbc921ed4d6"
+    },
+    {
+      "file": "pi/lib/current-plan.ts",
+      "sha256": "23ad9c7eb7891a30294bd212e6e78fb11c358c13b096fe78a157f89126637638"
+    },
+    {
+      "file": "pi/lib/task-store.ts",
+      "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+    },
+    {
+      "file": "pi/lib/task-detail.ts",
+      "sha256": "b21fdd50bd6b00e3835ba6d32342ecbdd1478f8774a56de52aa786c2f055ed48"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "十语引言表达项目可理解性与跨会话任务追踪，并说明 Pi 支持边界。 (README.md:7；docs/i18n/{de,es,fr,ja,ko,pt-BR,ru,zh-CN,zh-TW}/README.md:7): 完整读取全部十语 README，包括所有续页。各语言均包含不再逐行编写代码仍需了解项目的引言，以及跨会话查看进展的主张。英文明确说明同一项目内用 /tasks 找回任务；九份译文在快速开始补充同项目新会话查看进度与决定的例子。各文档均标明 Pi 支持范围，未发现实质相反的译文。\n在安装前披露默认记忆、模型下载、本地明文、模型服务商传输、关闭方式与费用。 (README.md:47-53；九份译文 README.md:47-53；docs/release-candidate.md:14-23；package.json:35；bin/memory/providers/llama-install.js:35-54、208-230；bin/memory/formation/bridge.js:60-79): 十语披露均位于安装命令之前，包含约 639 MB 下载、明文记录、可能向配置的模型提供商发送内容，以及 CSL_MEMORY_ENABLED=0 和 CSL_MEMORY_EMBEDDING=0 的区别。源码 postinstall 指向模型安装器；安装器检查禁用变量、SQLite 与可选依赖，仅在 node_modules 安装路径启动后台准备。Pi 会话入口在 CSL_MEMORY_ENABLED=0 时直接返回；默认准备受 SQLite 和项目条件约束。下载失败有状态记录，源码安装可在项目会话启动时再次准备，与文档的条件性表述一致。\n准确区分 5.0.0 npm 包与 5.2.0 源码，不把清单版本当作已发布证明。 (十语 README.md:47、76 附近；docs/release-candidate.md:3；package.json:3、60-80；.csl-agent-kit/tasks/tasks/promotion-release-readiness/evidence/packages.json:2-31): 各文档均要求核对 npm 版本，说明 5.0.0 缺少 Guard、Memory、Settings、Subagent 扩展，并区分源码与 npm。附件所列 5.0.0 的五个扩展不含上述扩展，5.2.0 清单包含对应文件；当前 manifest 为 5.2.0，通过扩展目录加载 Pi 集成。候选说明明确指出 manifest 版本不能识别已发布构建，也提醒旧包任务命令可能不同。反证检查：文档没有声称运行 npm view 即能证明某个已安装包的内容。\n提供可执行的源码首用流程，覆盖同项目跨会话读取、故障排查和移除后的数据保留。 (docs/release-candidate.md:18-40；pi/extensions/csl-task-overlay.ts:14、51-63；pi/lib/task-interaction.ts:20-49、68-94；pi/lib/current-plan.ts:169-175；pi/lib/task-store.ts:33-35): 首用流程在 npm ci 前导出禁用记忆变量，要求两次会话保留环境；先安装本地 checkout，再进入同一个演示目录，两次检查任务标题、状态与 JSON 决定。/tasks 实际注册入口按 ctx.cwd 读取项目任务；详情读取 record，打开记录的入口未调用任务启动操作。错误路径显示通知，文档相应提示检查目录、重复包、加载错误和重载。移除流程使用 pi list 显示的准确 source，并说明卸载或禁用记忆不会删除既有记录、用户根可能被多个项目共享。\n审查措辞保持独立审查义务，失败后重试或阻塞，不宣称交互验证已完成。 (README.md:89；九份译文 README.md:89；docs/release-candidate.md:9、42-44；skills/meta/task/SKILL.md:14；skills/meta/task/references/operations.md:57-74；skills/meta/task-review/SKILL.md:14-31): 十语均说明复杂或高风险工作需要独立审查，无法完成时重试或保持阻塞。当前 task 操作说明明确禁止用作者验证、候选反馈或可用性豁免替代已要求的独立审查；review 技能限定只读反馈，失败返回拥有者处理。候选说明明确把交互 walkthrough、默认下载、审查执行和 Guard 调度列为待干净 Pi 环境验证，没有把 CLI 第二进程读取等同于交互实测。",
+  "authorEvidence": "已直接读取附件对应的 packages.json，内容与所供摘录一致：包含两版压缩包摘要、扩展清单及十语 README 和候选说明的文档摘要。这些属于作者证据，本次未重新解包或独立计算摘要。另读取 docs/release-candidate.md:44 中作者对既有 CLI 检查的说明；未将其记作本次执行的检查。",
+  "limits": "本次为独立只读文档与包清单核查，完整读取 review.files 的 11 份文件，并检查相关 manifest、安装入口、记忆禁用守卫、任务浏览消费者及审查规则；检查了英文及简体中文 README 的 Git diff。未运行测试、安装、模型下载、Pi 交互或外部服务调用，未独立读取两份压缩包原始字节，故结论限于文档与所供包清单的一致性，不证明运行时发行就绪。两次 pi 目录级文本搜索被工具拒绝，随后改为直接读取相关文件，未留下本次范围内的必要覆盖缺口。快照一致性按委派由宿主与主代理在 report 时校验；本报告不独立认证所给 fingerprint，也不构成发布或完成授权。"
+}

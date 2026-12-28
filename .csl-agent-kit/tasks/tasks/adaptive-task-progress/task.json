@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "adaptive-task-progress",
   "title": "更新 Task 进度提示词并对比新旧行为",
   "version": 22,
@@ -57,7 +57,10 @@
   "steps": [
     {
       "id": "edit",
-      "description": "核对协议并重组提示词"
+      "description": "核对协议并重组提示词",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "bench",
@@ -70,7 +73,10 @@
     },
     {
       "id": "verify",
-      "description": "核对评分与技能质量"
+      "description": "核对评分与技能质量",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T12:28:26.161Z",
@@ -98,29 +104,6 @@
     "t1": "三层英文提示词已核对，移除固定提交时机。六次独立模型会话，A–G均14/14，H自主时机从0/2到2/2。自然规划均主动配置，未观察到漏配差异。技能检查无警告。"
   },
   "childVersions": {},
-  "checkpointGeneration": 5,
-  "checkpoints": {
-    "bench": {
-      "planRevision": 1,
-      "generation": 5,
-      "nodeId": "bench",
-      "checkpointId": "both",
-      "progress": {
-        "completed": 2,
-        "total": 2
-      },
-      "summary": "两版六个会话已核对",
-      "evidence": {
-        "observed": "A至G两版均14/14，H新版两轮可自选"
-      },
-      "resume": "核对报告",
-      "requestHash": "ef8a67da8dc8c82c72adbc24fb1f035675e9a1689cbe12b9700b21731f6c3348",
-      "unit": "variants",
-      "at": "2026-12-19T12:32:25.246Z",
-      "advancedAt": "2026-12-19T12:32:25.246Z",
-      "version": 13
-    }
-  },
   "deliverables": [
     {
       "id": "file-0",
@@ -206,9 +189,8 @@
   ],
   "summary": "Task 可自主选择执行与上报策略。模拟对照支持频率自主，未验证实际长任务或 UI。",
   "review": {
-    "grade": "R1",
     "reason": "目标清楚，仅调整 Task 进度提示及其参考文档和本地对照报告。影响限于提示策略，未改变运行时、授权或存储，可直接回退。逐段核对接口、六会话行为对照与技能质量检查覆盖文案要求，未推断实际漏配率。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/tasks/adaptive-task-progress/artifacts/benchmark.md",
@@ -265,5 +247,25 @@
     "evidence": "最终技能检查1通过0警告，差异检查通过，三份提示摘要与报告一致。模型对照仅评估决策。",
     "at": "2026-12-19T12:32:43.839Z"
   },
-  "completedAt": "2026-12-19T12:32:44.289Z"
+  "completedAt": "2026-12-19T12:32:44.289Z",
+  "notes": [
+    {
+      "at": "2026-12-19T12:31:24.514Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.checkpoint v10: {\"status\":\"in_progress\",\"planRevision\":1,\"nodeId\":\"bench\",\"generation\":5,\"checkpointId\":\"old-pair\",\"checkpointHash\":\"bc659d52f3b689270696181eaaedd170942273ccacc1d47db5a7c5e0c52c8348\",\"completed\":1,\"total\":2}"
+    },
+    {
+      "at": "2026-12-19T12:32:25.246Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.checkpoint v13: {\"status\":\"in_progress\",\"planRevision\":1,\"nodeId\":\"bench\",\"generation\":5,\"checkpointId\":\"both\",\"checkpointHash\":\"11311c2cb1f6d800f8af8a99a47c019e5a700a2a41fa0e83b28c349eabbbfd3f\",\"completed\":2,\"total\":2}"
+    },
+    {
+      "at": "2026-12-19T12:32:43.839Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v21: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

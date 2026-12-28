@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-20260719-009",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "修复用户级 super-agent 规则链接",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "按已确认路径备份旧链接并创建新链接。"
+    },
+    {
+      "id": "s2",
+      "description": "验证链接目标、源文件与备份路径。"
+    },
+    {
+      "id": "s3",
+      "description": "完成独立 adversarial review。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-20260719-009.md",
+    "sha256": "37413bd936ff59bd8dba72ffb4ba18418089a9bdbae970b6b19dedfa3264b22a",
+    "status": "completed",
+    "original": "已完成（2026-07-19）",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 按已确认路径备份旧链接并创建新链接。\n- [x] 验证链接目标、源文件与备份路径。\n- [x] 完成独立 adversarial review。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

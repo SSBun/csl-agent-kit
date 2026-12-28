@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "memory-actionable-footer",
+  "title": "仅提示可手动处理的记忆失败项",
+  "version": 8,
+  "updatedAt": "2026-12-21T02:51:12.891Z",
+  "status": "completed",
+  "createdAt": "2026-12-21T02:49:59.860Z",
+  "scope": "Pi 记忆状态栏",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "失败数只包含可手动处理项，零时隐藏警示"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-21T02:50:21.334Z",
+  "results": {
+    "t1": "当前工作区只读查询显示 4 条历史失败、0 条 approved，使用修改后的查询与 memoryLabel 输出 Mem。面板对 approved 提供 A Retry save，保存成功转 applied。语法及差异检查通过，未运行测试或重载界面。"
+  },
+  "deliverables": [
+    {
+      "id": "bridge",
+      "targetIds": [
+        "t1"
+      ],
+      "kind": "file",
+      "path": "bin/memory/formation/bridge.js",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "状态栏只统计面板能重试保存的记忆，保留后台失败历史。只读核验，未运行测试。",
+  "required": false,
+  "review": {
+    "reason": "仅调整状态栏只读计数，面板操作和历史保持不变，失败回退仍显示警告。当前队列和标签输出已直接核实，误差仅影响显示且可恢复，无独立审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "bin/memory/formation/bridge.js",
+        "sha256": "2513dfc36faadffc8e3018515e63bf610785bf46275426230b50d87656cebe92",
+        "git": "2b8ac1b86d7869b27771c8bb7acc45d9644065de88374c63ca4ad7a39e19c4a5"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "b2623e0547ea9a8889ca1a79fdf3ba865604b0d61129762af968dfb6d94445de",
+    "snapshot": "snapshot:memory-actionable-footer:b2623e0547ea9a8889ca1a79fdf3ba865604b0d61129762af968dfb6d94445de"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "再次通过 node --check 与 git diff --check。当前数据渲染 Mem，已确认计数条件与面板重试保存一致。",
+    "at": "2026-12-21T02:51:12.711Z"
+  },
+  "completedAt": "2026-12-21T02:51:12.891Z"
+}

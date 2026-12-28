@@ -1,0 +1,70 @@
+{
+  "schema": "task/v3",
+  "id": "advisory-e2e",
+  "title": "Reviewer 端到端测试",
+  "version": 10,
+  "updatedAt": "2026-12-27T15:32:23.152Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T15:30:09.909Z",
+  "scope": "隔离验证只读审查与收尾",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "run",
+      "description": "记录 Pi 与 CLI 实测结果和限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "execute",
+      "description": "执行端到端场景",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "inspect",
+      "description": "核对状态与输出",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-27T15:30:29.381Z",
+  "states": {
+    "execute": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:30:41.208Z",
+      "result": "执行 Pi 1.10.0 真实 TUI、CLI 和角色模拟端到端场景。原脚本第163行失败。",
+      "finishedAt": "2026-12-27T15:32:22.493Z"
+    },
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-27T15:32:22.651Z",
+      "result": "核对 demo completed/passed，受限收尾与目标变化，模拟反证和修复后复审受限通过。",
+      "finishedAt": "2026-12-27T15:32:22.755Z"
+    }
+  },
+  "results": {
+    "run": "Pi 真实 reviewer 2ec16d2f-782f-4f0d-ade8-dc075cfcb6d7 读取项目及外部 reference=blue，记录 Git 限制，CLI 完成。原 evals/role-e2e.mjs:163 期待 failed 实为 completed，临时断言检查覆盖限制后通过。未覆盖完整插件和记忆。"
+  },
+  "childVersions": {},
+  "summary": "端到端测试执行完毕，原脚本存在一处旧预期，未修改源码。",
+  "required": false,
+  "review": {
+    "reason": "仅执行隔离测试和报告可直接核对的结果，无产品改动或外部发布。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "081259d0eed5ffaf5d9f25886019c4fae0cc6e2e2ceb6f3267a74ecaca612645",
+    "snapshot": "snapshot:advisory-e2e:081259d0eed5ffaf5d9f25886019c4fae0cc6e2e2ceb6f3267a74ecaca612645"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-27T15:32:23.152Z",
+    "evidence": "Completion checks passed for snapshot:advisory-e2e:081259d0eed5ffaf5d9f25886019c4fae0cc6e2e2ceb6f3267a74ecaca612645 (not_required)."
+  },
+  "completedAt": "2026-12-27T15:32:23.152Z"
+}

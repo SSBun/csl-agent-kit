@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-053",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "在 Pi 中安装 Caveman 和 Ponytail",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "记录当前 Pi package/settings 状态，并确认目标资源尚未安装。"
+    },
+    {
+      "id": "s2",
+      "description": "通过官方原生 Pi package 安装 Ponytail。"
+    },
+    {
+      "id": "s3",
+      "description": "从现有可信 Codex plugin 源中只安装 Caveman 主回答风格 skill。"
+    },
+    {
+      "id": "s4",
+      "description": "验证 Pi package 注册、Caveman 发现路径、源文件完整性和目标资源冲突。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-053.md",
+    "sha256": "c6890c7074163a395fbadefdbc5b686b4fe811c9f947d3d7676d3a50d5391853",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 记录当前 Pi package/settings 状态，并确认目标资源尚未安装。\n- [x] 通过官方原生 Pi package 安装 Ponytail。\n- [x] 从现有可信 Codex plugin 源中只安装 Caveman 主回答风格 skill。\n- [x] 验证 Pi package 注册、Caveman 发现路径、源文件完整性和目标资源冲突。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

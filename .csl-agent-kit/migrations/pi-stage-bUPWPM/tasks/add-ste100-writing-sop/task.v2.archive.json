@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "add-ste100-writing-sop",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "内置英文 STE100 写作 SOP 与参考资源",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "英文内置 SOP 指导 Agent 编写内部文档及组织回复，并明确 STE 适用边界"
+    },
+    {
+      "id": "t2",
+      "description": "规则 Markdown 与词典 JSON 作为内置 SOP 配套来源，引用与资源完整性验证通过"
+    }
+  ],
+  "scope": "用户明确要求英文内置 SOP，并复制已精简的规则和词典作为来源。新增 SOP 与参考文件，不修改现有常驻规则、发现器、运行时或其他工作区改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/add-ste100-writing-sop.md",
+    "sha256": "a6c426a995504e69fbe7458edd72a74bdbd25ff677aaeb0379f60e7a1eaa5187",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-09 18:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 英文SOP具备完整YAML、七节结构及完成清单；覆盖内部文档和英文回复，区分STE语言规则与本地排版约定；现有发现器识别built-in，两个相关请求路由匹配。\n- T2: 规则9节53条、词典2198条七字段及语态图复制字节一致，全部本地引用存在；独立NOTICE保留来源、转换限制和版权信息。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 完成前五个交付文件SHA256全部与校验记录一致，托管快照覆盖所有交付文件和验证证据；未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

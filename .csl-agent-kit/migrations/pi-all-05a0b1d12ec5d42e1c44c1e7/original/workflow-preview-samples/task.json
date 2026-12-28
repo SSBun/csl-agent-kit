@@ -1,0 +1,76 @@
+{
+  "schema": "task/v2",
+  "id": "workflow-preview-samples",
+  "title": "Workspace Preview 字符工作流样例",
+  "version": 11,
+  "updatedAt": "2026-12-16T08:48:05.327Z",
+  "status": "completed",
+  "createdAt": "2026-12-16T08:44:26.713Z",
+  "scope": "仅 Pi 预览",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "预览固定区和可切换展开的多种执行步骤"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "ui",
+      "description": "实现样例"
+    },
+    {
+      "id": "check",
+      "description": "验证渲染和交互"
+    }
+  ],
+  "startedAt": "2026-12-16T08:44:26.755Z",
+  "states": {
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:44:26.839Z",
+      "result": "接入 workflow 场景、原生字符树与快捷键。",
+      "finishedAt": "2026-12-16T08:46:57.423Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-16T08:46:57.531Z",
+      "result": "模拟命令入口核对 4 种宽度、13 场景与键鼠回放。",
+      "finishedAt": "2026-12-16T08:48:04.887Z"
+    }
+  },
+  "results": {
+    "t1": "32/48/80/120 列未溢出。点击折叠、空格定位、滚动固定、I 收起、End 跳末、P 从规划推进到 Ready。tsc 通过。"
+  },
+  "childVersions": {},
+  "summary": "仅内存样例，默认 workflow，旧 complex 显式可用。未运行测试套件或真实 Pi。",
+  "review": {
+    "grade": "R1",
+    "reason": "目标明确，仅预览入口及隔离的只读示例，无真实任务影响，原入口可显式访问，类型与模拟终端核实交互和宽度。",
+    "status": "passed",
+    "files": [
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/workflow-preview.ts",
+        "sha256": "49689351bb517d12b1d01bf4133a05ae411a7161bfaeca401201258e84f6e5fa",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f6be04f6ed6316ea65be2287013246759dce63e4a0cb475141e5700b314b66e6",
+    "snapshot": "snapshot:workflow-preview-samples:f6be04f6ed6316ea65be2287013246759dce63e4a0cb475141e5700b314b66e6"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "核对命令选项、自动回放、步骤展开和类型，未运行单元测试。",
+    "at": "2026-12-16T08:48:05.211Z"
+  },
+  "completedAt": "2026-12-16T08:48:05.327Z"
+}

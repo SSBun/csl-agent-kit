@@ -26,12 +26,11 @@ test("registers nested skill commands without removed Matt Pocock skills", () =>
 
   const selectedNames = [
     "archive",
-    "task-review",
     "task",
-    "task-plan",
-    "task-queue",
+    "task-grill",
   ];
   const removedNames = [
+    "task-execute", "task-review", "task-plan", "task-queue", "task-topic", "agent-migration",
     "skill-quality",
     "csl-evals",
     "align",

@@ -7,6 +7,6 @@
 
 ## Task Files
 
-- Follow `docs/storage.md`: the target layout stores each task in `.csl-agent-kit/tasks/tasks/<task-slug>.md` and its title, status and relative link in `.csl-agent-kit/tasks/tasks.md`.
-- This is a specification-first transition: until the actual task runtime supports the new root and an explicit `agent-migration` completes cutover, keep this workspace's existing `tasks/` records under the current CLI. Never dual-write or manually relocate active tasks to satisfy the target layout.
-- Update only the owning task file and its exact index entry; do not rewrite unrelated task records or recreate legacy Context/Lessons stores.
+- Follow `docs/storage.md`. Use the Task CLI for structured records under `.csl-agent-kit/tasks/tasks/<task-id>/task.json`.
+- Preserve existing storage. Never dual-write, relocate, convert or delete older records as part of initialization. Use a fresh workspace for v3 verification.
+- Update only the owning task. Do not recreate Markdown indexes or legacy Context/Lessons stores.

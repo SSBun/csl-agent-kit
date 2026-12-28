@@ -1,0 +1,15 @@
+{"id":"memory-runtime-bench","version":1,"type":"task.created","at":"2026-12-16T10:19:50.936Z","change":{"status":"pending","planRevision":1}}
+{"id":"memory-runtime-bench","version":2,"type":"task.start","at":"2026-12-16T10:19:51.027Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-runtime-bench","version":3,"type":"task.node","at":"2026-12-16T10:20:17.442Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prep","nodeStatus":"in_progress"}}
+{"id":"memory-runtime-bench","version":4,"type":"task.node","at":"2026-12-16T10:28:40.503Z","change":{"status":"in_progress","planRevision":1,"nodeId":"prep","nodeStatus":"completed"}}
+{"id":"memory-runtime-bench","version":5,"type":"task.node","at":"2026-12-16T10:28:40.637Z","change":{"status":"in_progress","planRevision":1,"nodeId":"bench","nodeStatus":"in_progress"}}
+{"id":"memory-runtime-bench","version":6,"type":"task.node","at":"2026-12-16T10:34:04.315Z","change":{"status":"in_progress","planRevision":1,"nodeId":"bench","nodeStatus":"completed"}}
+{"id":"memory-runtime-bench","version":7,"type":"task.node","at":"2026-12-16T10:34:04.455Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"in_progress"}}
+{"id":"memory-runtime-bench","version":8,"type":"task.node","at":"2026-12-16T10:35:09.413Z","change":{"status":"in_progress","planRevision":1,"nodeId":"report","nodeStatus":"completed"}}
+{"id":"memory-runtime-bench","version":9,"type":"task.describe","at":"2026-12-16T10:35:09.545Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"memory-runtime-bench","version":10,"type":"task.result","at":"2026-12-16T10:35:09.672Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"memory-runtime-bench","version":11,"type":"task.assess","at":"2026-12-16T10:35:09.793Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-runtime-bench","version":12,"type":"task.feedback","at":"2026-12-16T10:39:42.773Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-runtime-bench","version":13,"type":"task.report","at":"2026-12-16T10:39:57.168Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-runtime-bench","version":14,"type":"task.verify","at":"2026-12-16T10:40:05.049Z","change":{"status":"in_review","planRevision":1}}
+{"id":"memory-runtime-bench","version":15,"type":"task.complete","at":"2026-12-16T10:40:10.413Z","change":{"status":"completed","planRevision":1}}

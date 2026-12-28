@@ -4,7 +4,9 @@
 
 # CSL Agent Kit
 
-**Um framework de agentes nativo para Pi.**
+*Mesmo que eu já não escreva cada linha de código, ainda preciso entender o que está acontecendo no meu projeto.*
+
+**Acompanhe suas tarefas entre sessões do Pi.**
 
 Exclusivo para Pi. Gerencie tarefas, subagentes, revisões, memória, regras e sessões.
 
@@ -22,11 +24,25 @@ Exclusivo para Pi. Gerencie tarefas, subagentes, revisões, memória, regras e s
 
 </div>
 
-## Exemplos de uso
+## Três tarefas. Qual delas precisa da sua decisão?
+
+Ontem você decidiu manter a saída JSON. Hoje, ao abrir `/tasks` em outra sessão do Pi, vê duas tarefas bloqueadas. Só uma espera sua decisão.
+
+| Exemplo | Estado | Próximo passo |
+| --- | --- | --- |
+| `api-fields` | Bloqueada | Escolha a ordem das colunas CSV, `id,name` ou `name,id`. |
+| `csv-export` | Bloqueada | Aguarde a definição da ordem e confira a decisão sobre JSON. |
+| `fix-label` | Em andamento | Continue a correção do erro de digitação em paralelo. |
+
+[Criar registros sem chamar o modelo (chinês)](../../three-tasks.md) · [Instalar pelo código-fonte (inglês)](../../release-candidate.md)
+
+<details>
+<summary>Exemplos de pedidos e ajuda da CLI</summary>
+
 
 ```text
-Use task-plan para planejar esta mudança. Deixe o código do produto intacto por enquanto.
-Use task-review para revisar as alterações atuais e apontar problemas sem editar arquivos.
+Use task para planejar esta mudança. Deixe o código do produto intacto por enquanto.
+Use task para revisar as alterações atuais e apontar problemas sem editar arquivos.
 Use agent-rules para listar as regras que se aplicam a este projeto.
 ```
 
@@ -40,11 +56,25 @@ Usage:
 Run "csl-agent-kit install --help" for details.
 ```
 
+</details>
+
 ## Início rápido
+
+Este guia descreve o código-fonte. Confira `npm view @ssbun/csl-agent-kit version`. O pacote npm 5.0.0 não inclui as extensões Guard, Memory, Settings e Subagent. [Guia em inglês](../../release-candidate.md)
+
+Memory vem ativada. Em sistemas macOS e Linux compatíveis, um modelo de cerca de 639 MB pode ser baixado na instalação ou na primeira sessão do projeto. Os registros locais ficam em texto simples. Conversas visíveis e evidências do projeto podem ser enviadas ao provedor de modelos configurado. Na instalação e ao executar o Pi, use `CSL_MEMORY_ENABLED=0` para desativar Memory ou `CSL_MEMORY_EMBEDDING=0` para desativar apenas os embeddings. Chamadas adicionais podem gerar custos.
+
+Peça ao Pi que apenas planeje a exportação CSV e registre a decisão de manter o JSON. Abra `/tasks` em outra sessão do mesmo projeto para consultar o progresso e a decisão.
 
 Instale o Pi primeiro. A CLI requer Node.js 18 ou superior.
 
-Confira a prévia da instalação.
+### Demonstração pelo código-fonte
+
+Siga o [guia de duas sessões (inglês)](../../release-candidate.md) para instalar a cópia local com Memory desativada.
+
+### Pacote publicado no npm
+
+Confira a prévia da instalação. Mesmo com `--dry-run`, o `npx` pode baixar o pacote e executar scripts de instalação.
 
 ```bash
 npx @ssbun/csl-agent-kit install --dry-run
@@ -73,25 +103,25 @@ As habilidades básicas funcionam sem o CSL Skills. Para adicionar habilidades d
 
 | Situação | Recursos | Resultado |
 | --- | --- | --- |
-| Planejar uma mudança | `task-plan`, `task-grill` | Defina o resultado esperado e esclareça as dúvidas antes de alterar o código. |
-| Executar tarefas | `task-execute`, `task-queue` | Execute uma tarefa ou coordene várias em sequência. Salve o progresso para continuar depois. |
-| Aplicar requisitos comuns a várias tarefas | `task-topic`, `agent-rules`, `agent-sops` | Mantenha especificações duradouras, regras persistentes e procedimentos para situações específicas. |
-| Revisar alterações | `task-review` | Receba observações sem editar arquivos. |
+| Planejar uma mudança | `task`, `task-grill` | Defina o resultado esperado e esclareça as dúvidas antes de alterar o código. |
+| Executar tarefas | `task` | Execute uma tarefa ou coordene várias em sequência. Salve o progresso para continuar depois. |
+| Aplicar requisitos comuns a várias tarefas | `task`, `agent-rules`, `agent-sops` | Mantenha especificações duradouras, regras persistentes e procedimentos para situações específicas. |
+| Revisar alterações | `task` | Receba observações sem editar arquivos. |
 
-O fluxo de tarefas permite preparar um plano, executar um resultado ou coordenar vários resultados. O modo de confirmação padrão mostra o objetivo antes de uma implementação substancial. SOLO reduz confirmações repetidas dentro do escopo autorizado pelo usuário. A revisão depende do risco. Trabalhos complexos ou de alto risco passam por revisão independente quando o ambiente oferece subagentes isolados. Caso contrário, o agente registra e informa a omissão da revisão automática. A autoverificação, a verificação final e as revisões solicitadas explicitamente continuam obrigatórias.
+O fluxo de tarefas permite preparar um plano, executar um resultado ou coordenar vários resultados. O modo de confirmação padrão mostra o objetivo antes de uma implementação substancial. SOLO reduz confirmações repetidas dentro do escopo autorizado pelo usuário. A revisão depende do risco. Tarefas complexas ou de alto risco exigem revisão independente. Se a revisão não puder ser concluída, tente novamente ou mantenha a tarefa bloqueada.
 
 ## Session Guard
 
-`/guard` · Activity · Guard Instructions · [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md)
+`/guard` · Mission · Activity · Instructions · History · [Guia do Session Guard (em chinês)](../../../pi/GUARDS.md)
 
 ## Catálogo de habilidades
 
-O diretório [skills/meta](../../../skills/meta/) do código-fonte atual inclui 15 habilidades. Cada link abre o arquivo `SKILL.md` correspondente.
+[Pi](../../../package.json) · [skills/meta](../../../skills/meta/) · 9 `SKILL.md`
 
 | Categoria | Habilidades |
 | --- | --- |
-| Tarefas e tópicos | [task](../../../skills/meta/task/SKILL.md), [task-execute](../../../skills/meta/task-execute/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md), [task-plan](../../../skills/meta/task-plan/SKILL.md), [task-queue](../../../skills/meta/task-queue/SKILL.md), [task-review](../../../skills/meta/task-review/SKILL.md), [task-topic](../../../skills/meta/task-topic/SKILL.md) |
-| Ferramentas do agente | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-migration](../../../skills/meta/agent-migration/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
+| Tarefas e tópicos | [task](../../../skills/meta/task/SKILL.md), [task-grill](../../../skills/meta/task-grill/SKILL.md), [task-mode](../../../skills/meta/task-mode/SKILL.md) |
+| Ferramentas do agente | [agent-guard](../../../skills/meta/agent-guard/SKILL.md), [agent-hooks](../../../skills/meta/agent-hooks/SKILL.md), [agent-memory](../../../skills/meta/agent-memory/SKILL.md), [agent-rules](../../../skills/meta/agent-rules/SKILL.md), [agent-sops](../../../skills/meta/agent-sops/SKILL.md) |
 | Utilitários | [archive](../../../skills/meta/archive/SKILL.md) |
 
 O [CSL Skills](https://github.com/SSBun/csl-skills#readme) oferece 14 habilidades instaladas separadamente, incluindo `repo-map`, `bug-fix` e `git-conflict`. O hook de commit integrado foi removido. Você ainda pode executar `commit-guard` manualmente a partir dessa coleção. **Repositório privado. É necessário ter permissão de acesso**.
@@ -109,7 +139,7 @@ Use estes comandos no Pi com as extensões carregadas.
 
 `/csl-settings` define o modelo de revisão, o nível de raciocínio e a preferência de confirmação de tarefas. Por padrão, o modelo e o nível de raciocínio vêm da sessão pai. `solo` salva a preferência do projeto atual. `inherit` remove a preferência específica do projeto. Esses comandos do Pi dependem das extensões.
 
-O diretório padrão dos dados do usuário é `~/.csl-agent-kit/`. Use `CSL_AGENT_KIT_HOME` para alterá-lo. O layout previsto para os dados do projeto usa `.csl-agent-kit/`. Antes de mover dados de um espaço de trabalho antigo, verifique o que os componentes de leitura e gravação instalados aceitam e execute a migração explicitamente com `agent-migration`.
+O diretório padrão dos dados do usuário é `~/.csl-agent-kit/`. Use `CSL_AGENT_KIT_HOME` para alterá-lo. O layout previsto para os dados do projeto usa `.csl-agent-kit/`. Antes de mover dados de um espaço de trabalho antigo, verifique o que os componentes de leitura e gravação instalados aceitam e execute a migração explicitamente com [docs/storage.md](../../../docs/storage.md).
 
 Consulte o [guia de configuração](../../../docs/guide.md) e a [especificação de armazenamento](../../../docs/storage.md).
 
@@ -119,7 +149,7 @@ Consulte o [guia de configuração](../../../docs/guide.md) e a [especificação
 - Após atualizar, recarregue o ambiente conforme as instruções dele. Uma sessão aberta pode continuar usando habilidades ou extensões em cache.
 - Modelos e serviços externos podem exigir credenciais ou cotas próprias. A instalação não concede acesso.
 - O seletor de idioma se aplica ao README do projeto. Os idiomas disponíveis na interface e nos documentos de referência podem variar.
-- O repositório inclui uma [imagem para compartilhamento](../../../docs/assets/social-preview.png) e seu [SVG editável](../../../docs/assets/social-preview.svg). O repositório do GitHub ainda usa a prévia de compartilhamento padrão.
+- [Imagem do GitHub](../../assets/github-preview.png) · [SVG editável](../../assets/github-preview.svg) · [Kit de imprensa](../../press-kit.md)
 
 ## Documentação
 
@@ -127,7 +157,7 @@ Consulte o [guia de configuração](../../../docs/guide.md) e a [especificação
 | --- | --- |
 | Escolher um modo de instalação, configurar regras ou usar extensões do Pi | [Guia de configuração](../../../docs/guide.md) |
 | Entender locais de dados e limites de migração | [Especificação de armazenamento](../../../docs/storage.md) |
-| Gerenciar tópicos permanentes e especificações compartilhadas | [Contrato de Topic](../../../skills/meta/task-topic/references/topic-contract.md) |
+| Gerenciar tópicos permanentes e especificações compartilhadas | [Contrato de Topic](../../../skills/meta/task/references/operations.md) |
 | Criar ou gerenciar hooks de automação | [Agent Hooks](../../../skills/meta/agent-hooks/SKILL.md), [Notas de projeto](../../../docs/rfcs/agent-hooks.md) |
 | Verificar a origem de habilidades de terceiros e alterações nos projetos de origem | [Procedimento de integração de habilidades de terceiros](../../../.agents/skills/integrate-third-skills/SKILL.md) |
 | Ver o que mudou | [CHANGELOG](../../../CHANGELOG.md) |

@@ -1,0 +1,58 @@
+{
+  "schema": "task/v2",
+  "id": "middle-subagents",
+  "title": "子代理居中排列",
+  "version": 8,
+  "updatedAt": "2026-12-20T10:40:09.017Z",
+  "status": "completed",
+  "createdAt": "2026-12-20T10:39:11.741Z",
+  "scope": "Pi 面板列顺序",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "order",
+      "description": "任务、子代理、提案依次排列，无子代理不占位"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-20T10:39:20.257Z",
+  "results": {
+    "order": "实际面板代码模拟渲染，180 列与 38 列分别横排和纵排任务、子代理、提案，点击命中 a 和 p，移除子代理后 200 列恢复两栏。"
+  },
+  "deliverables": [
+    {
+      "id": "panel",
+      "targetIds": [
+        "order"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-panel.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "子代理位于任务和提案之间，无子代理不占位。未重载 Pi 或运行测试套件。",
+  "required": false,
+  "review": {
+    "reason": "仅移动面板提案渲染顺序，边界明确、局部可逆、不修改业务状态，已验证三种布局和点击。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "44f29d9fcc1bc461ce91c5ae8d79d4ea6769a33eca7bda26cd71baeb8008f80d",
+        "git": "fa8587ca4aa5f120769f7b089c9521a895562a89eb8e5a0ba0ece0d6c73c5ee9"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7fcd33af0227eff4c1e5517958830470e9f4bd598ee686bbe8413c6f71b2600a",
+    "snapshot": "snapshot:middle-subagents:7fcd33af0227eff4c1e5517958830470e9f4bd598ee686bbe8413c6f71b2600a"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "确认提案坐标在子代理绘制后计算，模拟点击正确，差异格式检查通过。",
+    "at": "2026-12-20T10:40:08.826Z"
+  },
+  "completedAt": "2026-12-20T10:40:09.017Z"
+}

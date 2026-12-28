@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "guard-cycle-reconnect",
   "title": "Guard 重连诊断和逐轮执行展示",
   "version": 31,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "inspect",
-      "description": "追踪恢复与轮次记录"
+      "description": "追踪恢复与轮次记录",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "ui",
-      "description": "实现并检查执行显示和重连处理"
+      "description": "实现并检查执行显示和重连处理",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-19T05:44:52.322Z",
@@ -68,6 +74,12 @@
       "kind": "review",
       "text": "TR-1 逐帧含换行大小限制已核实，独立复核无阻断问题。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-19T06:04:57.929Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v30: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -149,9 +161,8 @@
   ],
   "summary": "面板省略重复回放，后台控制响应大小，接收端逐帧检查。执行页展示当前监督保留的自动投递，Ctrl+D 切换详情。保留证据阻断。",
   "review": {
-    "grade": "R2",
     "reason": "复核 TR-1 接收端逐帧限制及连接和执行页",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/guards/client.js",

@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "compact-guard-status",
   "title": "紧凑英文工具状态与 Guard 短名称",
   "version": 19,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "ui",
-      "description": "实现紧凑状态和短名称规则"
+      "description": "实现紧凑状态和短名称规则",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证宿主显示和技能"
+      "description": "验证宿主显示和技能",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T07:33:51.358Z",
@@ -63,6 +69,12 @@
       "kind": "review",
       "text": "核对 P4 碰撞规则、实际宿主 Footer 版本和映射，以及点击模拟和清理。复审无阻断。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-25T08:07:28.322Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "required": true,
@@ -129,7 +141,7 @@
   ],
   "review": {
     "reason": "按原方案 P4 复核短名冲突和底栏适配",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "pi/extensions/csl-guard.ts",

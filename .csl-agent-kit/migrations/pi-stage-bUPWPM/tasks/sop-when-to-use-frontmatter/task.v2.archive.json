@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "sop-when-to-use-frontmatter",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "SOP When-To-Use Frontmatter",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add an explicit SOP frontmatter field for agent routing conditions."
+    },
+    {
+      "id": "s2",
+      "description": "Keep old SOPs compatible by falling back to `description`."
+    },
+    {
+      "id": "s3",
+      "description": "Update built-in examples and `swift-api-design` to demonstrate the field."
+    },
+    {
+      "id": "s4",
+      "description": "Validate summary output, skill metadata, and changed rule files."
+    },
+    {
+      "id": "s5",
+      "description": "Audit the SOP manager change with `skill-quality`."
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/sop-when-to-use-frontmatter.md",
+    "sha256": "c30d3a0d285713e868f9bce6976dfdde71d034744aca19bdafcbb58f090d3999",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed",
+      "s5": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] Add an explicit SOP frontmatter field for agent routing conditions.\n- [x] Keep old SOPs compatible by falling back to `description`.\n- [x] Update built-in examples and `swift-api-design` to demonstrate the field.\n- [x] Validate summary output, skill metadata, and changed rule files.\n- [x] Audit the SOP manager change with `skill-quality`.",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

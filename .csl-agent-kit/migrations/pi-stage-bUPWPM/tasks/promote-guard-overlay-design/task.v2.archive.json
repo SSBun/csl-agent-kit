@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "promote-guard-overlay-design",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "将新版 Guard 浮窗接入正式 Pi 入口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本机 Pi 正式 /guard 浮窗使用审阅过的新版布局，固定显示目标、状态、当前活动和下一步；周期目标显示实际批次与唤醒时间。"
+    },
+    {
+      "id": "t2",
+      "description": "真实 Guard 的对话页可见事件处理过程，橙色 need_attention 提供阻塞原因及下一步；原有查看、输入和控制入口可用。"
+    },
+    {
+      "id": "t3",
+      "description": "正式本机 Pi 安装直接加载新版浮窗，并通过隔离的实际 Pi 会话验证。"
+    }
+  ],
+  "topic": {
+    "id": "guard-execution-system",
+    "specHash": "ea0a6bf6da4faaee66b15f02b8c2edc7b9c25bd16d16a48b746cf1dc3ff2c35b"
+  },
+  "scope": "将 [Guard 执行架构中的面板设计](../artifacts/unify-guard-session-state/specs/guard-execution-flow.html#panel) 应用到本机 Pi 的真实 Guard 浮窗。使用现有包路径和授权入口。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/promote-guard-overlay-design.md",
+    "sha256": "97d044424b941f2929f38ae51067f7afe503b56f6b8a26ad3614a6896559e2c9",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 11:54)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 让真实浮窗和预览共用版式，以各自的状态提供 Goal、当前活动、下一步和批次。\n2. 用真实 Pi Guard 的正常入口核对事件、受阻操作、周期唤醒、设置与草稿。\n3. 核对本机安装路径和现有会话刷新边界。",
+    "result": "- T1: Pi 1.10.0 两种终端模式通过正式 /guard chat 观察 Goal、Status、Now、Next。周期任务等待时显示快照中的实际唤醒时间，派发后在原浮窗显示下一批。\n- T2: 真实模型替身驱动事件从评估到完成及受阻。橙色状态正确，返回主会话、活动和设置可用，未发送草稿在重开时恢复。\n- T3: Pi 用户包及扩展入口均指向已更新的工作区。隔离正式入口、严格类型、差异检查通过。当前已打开会话尚未重载。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 确认安装路径、当前快照和已通过的观察相符。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Guard 聊天浮窗 · 组件预览</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0d1117;
+      --surface: #121923;
+      --well: #0e151f;
+      --line: #2c3848;
+      --text: #edf3fa;
+      --muted: #a6b3c5;
+      --cyan: #7dd3fc;
+      --green: #78dfac;
+      --amber: #facc69;
+      --rose: #fda4af;
+      --violet: #d7bcff;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-family: -apple-system, "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--page);
+      color: var(--text);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    button, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, summary:focus-visible, textarea:focus-visible, .transcript:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    p, h1, h2, h3 { margin: 0; }
+    main { max-width: 1232px; margin: auto; padding: 44px clamp(16px, 4vw, 56px) 56px; }
+    .intro { margin-bottom: 24px; }
+    h1 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -.035em; line-height: 1.2; }
+    .intro p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .workbench { display: grid; grid-template-columns: 186px minmax(0, 1fr); gap: 26px; align-items: start; }
+    .sidebar h2 { font-size: 13px; font-weight: 650; margin-bottom: 10px; color: var(--muted); }
+    .scenarios { display: grid; gap: 5px; }
+    .scenarios button {
+      min-height: 42px; padding: 8px 10px; text-align: left; border: 1px solid transparent;
+      border-radius: 7px; background: transparent; font-size: 14px;
+    }
+    .scenarios button:hover { background: var(--surface); }
+    .scenarios button[aria-pressed="true"] { background: #152838; border-color: #345a72; color: var(--cyan); }
+    .nav-mark { color: var(--cyan); display: inline-block; text-align: center; width: 2em; font-family: var(--mono); }
+    .key { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 17px; }
+    .key ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .key li { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+    .mark { color: var(--tone, var(--muted)); display: inline-block; flex: 0 0 1.7em; text-align: center; font: 700 13px/1.4 var(--mono); }
+    .user-color { --tone: var(--violet); }
+    .guard-color { --tone: var(--cyan); }
+    .tool-color { --tone: var(--green); }
+    .system-color { --tone: var(--muted); }
+    .warning-color { --tone: var(--amber); }
+    .error-color { --tone: var(--rose); }
+    .window {
+      min-width: 0; border: 1px solid #41647b; border-radius: 12px; overflow: hidden;
+      background: var(--surface); box-shadow: 0 16px 42px #0004;
+    }
+    .window-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #161f2c; }
+    .window-title { margin-right: auto; color: var(--cyan); font: 700 15px/1.4 var(--mono); }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--tone, var(--muted)); font-size: 12px; font-weight: 650; }
+    .status::before { content: ''; width: .48rem; height: .48rem; border-radius: 50%; background: currentColor; flex: none; }
+    .connection { color: var(--muted); font-size: 12px; }
+    .close { border: 1px solid transparent; background: transparent; padding: 1px 7px; border-radius: 5px; font: 20px/1.2 var(--mono); color: var(--muted); }
+    .close:hover { border-color: var(--line); color: var(--text); }
+    .transcript { height: 392px; overflow: auto; scrollbar-color: #50657e var(--well); padding: 14px clamp(11px, 3vw, 24px) 16px; background: var(--well); }
+    .transcript:focus-visible { outline-offset: -3px; }
+    .message { width: fit-content; max-width: min(86%, 650px); margin: 0 0 12px; padding: 9px 12px 10px; border-left: 3px solid var(--tone); border-radius: 0 7px 7px 0; font-size: 14px; line-height: 1.58; overflow-wrap: anywhere; }
+    .message header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 9px; margin-bottom: 3px; font-size: 12px; }
+    .message strong { color: var(--tone); }
+    .message time, .message .receipt { color: var(--muted); font-size: 11px; }
+    .message p { white-space: pre-wrap; }
+    .message-you { margin-left: auto; border-left: 0; border-right: 3px solid var(--tone); border-radius: 7px 0 0 7px; background: #252037; }
+    .message-guard { background: #172735; }
+    .message-guard ul { margin: 3px 0 0; padding-left: 19px; }
+    .mono, code, kbd { font-family: var(--mono); }
+    code { color: #d9e7f8; font-size: .88em; overflow-wrap: anywhere; }
+    pre { margin: 8px 0 0; padding: 8px 10px; background: #0d1621; border: 1px solid #2a4255; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .event { margin: 0 0 9px; color: var(--muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+    .event .mark { margin-right: 3px; }
+    .event-label { color: var(--tone); font-weight: 650; }
+    .event-detail { padding: 3px 5px 3px 0; }
+    .event-detail summary { cursor: pointer; width: fit-content; }
+    .event-detail pre { margin-left: 24px; }
+    .divider { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; margin: 0 0 12px; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid #273446; }
+    .notice { padding: 8px 10px; border: 1px solid #594929; border-left: 3px solid var(--tone); border-radius: 5px; background: #272116; color: #f3e2b9; }
+    .notice.error-color { border-color: #674050; border-left-color: var(--rose); background: #2b1c27; color: #f9e1e9; }
+    dl.configuration { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; max-width: 680px; margin: 0 0 12px; padding: 11px 13px; border: 1px solid #344357; border-radius: 6px; font-size: 13px; }
+    .configuration dt { color: var(--muted); }
+    .configuration dd { margin: 0; min-width: 0; }
+    .configuration .missing { color: var(--amber); }
+    .composer { padding: 11px 15px 10px; border-top: 1px solid var(--line); }
+    .commands { margin-bottom: 8px; border: 1px solid #3d536b; border-radius: 6px; padding: 4px; background: #141e2b; }
+    .command-option { display: flex; align-items: baseline; gap: 12px; width: 100%; border: 0; border-radius: 4px; background: transparent; padding: 5px 8px; text-align: left; font-size: 12px; }
+    .command-option[aria-selected="true"], .command-option:hover { background: #20384c; }
+    .command-option code { color: var(--cyan); min-width: 9ch; }
+    .command-option span { color: var(--muted); }
+    .draft { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; padding: 9px 11px; border: 1px solid #475f76; border-radius: 6px; background: #0d141e; }
+    .draft:focus-within { border-color: #7eaccc; }
+    .draft-prompt { color: var(--cyan); font: 700 14px/1.4 var(--mono); }
+    textarea { padding: 0; width: 100%; min-height: 22px; resize: vertical; border: 0; background: none; color: var(--text); font: 13px/1.55 var(--mono); outline: none !important; }
+    textarea::placeholder { color: var(--muted); }
+    textarea:disabled { color: var(--muted); resize: none; }
+    .arg { grid-column: 2; color: var(--muted); font: 12px/1.4 var(--mono); }
+    .shortcuts { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    kbd { color: #c8d6e6; font-size: 1em; }
+    .reopen { padding: 42px 16px; text-align: center; }
+    .reopen button { background: #152838; border: 1px solid #41647b; border-radius: 6px; padding: 8px 12px; color: var(--cyan); }
+    .states { margin-top: 28px; }
+    .states h2 { margin-bottom: 11px; font-size: 17px; }
+    .state-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .state-sample { padding: 9px 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; line-height: 1.55; }
+    .state-sample p { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    @media (max-width: 780px) {
+      main { padding-top: 25px; }
+      .workbench { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .sidebar h2 { margin-bottom: 4px; }
+      .scenarios { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .scenarios button { padding-inline: 5px; font-size: 12px; }
+      .key { margin-top: 10px; padding-top: 8px; }
+      .key ul { display: flex; flex-wrap: wrap; gap: 7px 12px; }
+      .key li { gap: 2px; }
+      .transcript { height: 400px; }
+    }
+    @media (max-width: 480px) {
+      .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .window-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+      .window-title { grid-column: 1; grid-row: 1; margin-right: 0; }
+      .close { grid-column: 2; grid-row: 1; justify-self: end; }
+      .window-head .status { grid-column: 1; grid-row: 2; }
+      .connection { grid-column: 2; grid-row: 2; text-align: right; }
+      .transcript { height: 340px; }
+      .message { max-width: 93%; }
+      .command-option { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Guard 聊天浮窗</h1>
+    <p>切换场景查看消息、命令补全和异常反馈。所有输入仅在此预览页内生效。</p>
+  </header>
+  <div class="workbench">
+    <aside class="sidebar">
+      <h2 id="scenario-label">预览场景</h2>
+      <div class="scenarios" role="group" aria-labelledby="scenario-label">
+        <button type="button" data-scene="chat" aria-controls="transcript" aria-pressed="true"><span class="nav-mark" aria-hidden="true">▤</span> 日常对话</button>
+        <button type="button" data-scene="commands" aria-controls="transcript" aria-pressed="false"><span class="nav-mark" aria-hidden="true">/</span> 命令补全</button>
+        <button type="button" data-scene="setup" aria-controls="transcript" aria-pressed="false"><span class="nav-mark" aria-hidden="true">◇</span> 初始配置</button>
+        <button type="button" data-scene="warning" aria-controls="transcript" aria-pressed="false"><span class="nav-mark" aria-hidden="true">!</span> 中断与回执</button>
+      </div>
+      <section class="key" aria-labelledby="key-label">
+        <h2 id="key-label">消息标记</h2>
+        <ul>
+          <li class="user-color"><span class="mark" aria-hidden="true">▸</span> 你的消息</li>
+          <li class="guard-color"><span class="mark" aria-hidden="true">▏</span> Guard 回复</li>
+          <li class="tool-color"><span class="mark" aria-hidden="true">⌘</span> 工具与回执</li>
+          <li class="system-color"><span class="mark" aria-hidden="true">·</span> 系统事件</li>
+          <li class="warning-color"><span class="mark" aria-hidden="true">!</span> 警告</li>
+        </ul>
+      </section>
+    </aside>
+    <div class="window" aria-label="Guard 浮窗预览">
+      <div id="window-body">
+        <div class="window-head">
+          <h2 class="window-title"><span aria-hidden="true">🛡</span> Release Guard</h2>
+          <span class="status warning-color" id="phase">等待用户</span>
+          <span class="connection" id="connection">可对话</span>
+          <button class="close" type="button" id="close" aria-label="关闭预览浮窗" title="Esc 关闭">×</button>
+        </div>
+        <div class="transcript" id="transcript" tabindex="0" aria-label="对话与事件" aria-live="polite"></div>
+        <div class="composer">
+          <div class="commands" id="commands" role="listbox" aria-label="命令补全" hidden></div>
+          <label class="draft" for="draft">
+            <span class="draft-prompt" aria-hidden="true">❯</span>
+            <textarea id="draft" rows="1" aria-label="输入 Guard 消息或命令" aria-autocomplete="list" aria-controls="commands" placeholder="输入 / 查看命令"></textarea>
+            <span class="arg" id="argument" hidden></span>
+          </label>
+          <div class="shortcuts" id="shortcuts">
+            <span><kbd>Enter</kbd> 发送</span><span><kbd>Shift+Enter</kbd> 换行</span>
+            <span><kbd>PgUp/PgDn</kbd> 历史</span><span><kbd>Esc</kbd> 关闭</span>
+          </div>
+        </div>
+      </div>
+      <div class="reopen" id="reopen" hidden><button type="button">重新打开预览浮窗</button></div>
+    </div>
+  </div>
+  <section class="states" aria-labelledby="states-label">
+    <h2 id="states-label">浮窗状态与权限</h2>
+    <div class="state-grid">
+      <article class="state-sample"><span class="status tool-color">定时等待 · 可对话</span><p>下次检查 16:45。事件触发模式显示「监听中」。</p></article>
+      <article class="state-sample"><span class="status warning-color">等待用户 · 可对话</span><p>目标在等待输入。仍可和 Guard 聊天。</p></article>
+      <article class="state-sample"><span class="status guard-color">思考中 · 请求处理中</span><p>显示流式回复。调用期间可显示「工具运行中」。</p></article>
+      <article class="state-sample"><span class="status guard-color">待配置 · 可对话</span><p>可填写目标、职责、完成条件，再输入 <code>/start</code>。</p></article>
+      <article class="state-sample"><span class="status tool-color">已完成 · 可对话</span><p>可在原聊天配置并开始新一轮监督。</p></article>
+      <article class="state-sample"><span class="status warning-color">已暂停 · 可对话</span><p>自动监督暂停，仍可查看历史和发送消息。</p></article>
+      <article class="state-sample"><span class="status warning-color">只读</span><p>查看历史。当前连接没有聊天写权限。</p></article>
+      <article class="state-sample"><span class="status warning-color">已停止 · 仅控制</span><p>可打开命令补全，使用 <code>/resume</code> 或 <code>/restart</code>。</p></article>
+      <article class="state-sample"><span class="status error-color">需要关注</span><p>检查错误、进展报告或未确认的投递。</p></article>
+      <article class="state-sample"><span class="status error-color">连接断开或失败</span><p>显示重连进度或失败原因。保留草稿。</p></article>
+      <article class="state-sample"><span class="status guard-color">启动中 · 连接中</span><p>连接到 Guard 后才允许输入。</p></article>
+      <article class="state-sample"><span class="status system-color">尚未部署</span><p>可按 <kbd>Esc</kbd> 返回，再运行 <code>/guard create</code>。</p></article>
+      <article class="state-sample"><span class="status system-color">窗口过小</span><p>增大终端窗口，或按 <kbd>Esc</kbd> 关闭。</p></article>
+    </div>
+  </section>
+</main>
+<template id="scene-chat">
+  <div class="divider">最近对话</div>
+  <article class="message message-you user-color">
+    <header><strong>▸ 你</strong><time datetime="16:41">16:41</time></header>
+    <p>看一下发布检查做到哪了，还有什么没完成？</p>
+  </article>
+  <details class="event event-detail tool-color">
+    <summary><span class="mark" aria-hidden="true">⌘</span><span class="event-label">工具</span> <code>guard_target_status</code> · 已完成</summary>
+    <pre><code>{ "phase": "waiting_user", "revision": 28 }</code></pre>
+  </details>
+  <article class="message message-guard guard-color">
+    <header><strong>▏ Guard</strong><time datetime="16:41">16:41</time></header>
+    <p><b>发布前检查已完成两项。</b> 还差签名验证回执。</p>
+    <ul><li>构建和打包已记录。</li><li>目标会话在等待用户输入。我将在下一次唤醒时重新检查。</li></ul>
+  </article>
+  <div class="event system-color"><span class="mark" aria-hidden="true">·</span><span class="event-label">状态</span> 等待用户 · 下次检查 <time class="mono" datetime="16:45">16:45</time></div>
+  <div class="event tool-color"><span class="mark" aria-hidden="true">✓</span><span class="event-label">监督报告</span> 等待签名验证回执</div>
+</template>
+<template id="scene-commands">
+  <article class="message message-guard guard-color">
+    <header><strong>▏ Guard</strong></header>
+    <p>可用 <code>/schedule</code> 调整检查频率。先按 <kbd>Tab</kbd> 补全，再填写参数。</p>
+    <pre><code>/schedule {"intervalSeconds":120}</code></pre>
+  </article>
+  <div class="event system-color"><span class="mark" aria-hidden="true">·</span><span class="event-label">编辑器</span> <kbd>↑</kbd> <kbd>↓</kbd> 选择。<kbd>Tab</kbd> 或 <kbd>Enter</kbd> 填入草稿。再按 <kbd>Enter</kbd> 提交。</div>
+</template>
+<template id="scene-setup">
+  <div class="event system-color"><span class="mark" aria-hidden="true">·</span><span class="event-label">配置</span> 自动监督尚未开启</div>
+  <dl class="configuration">
+    <dt>监督目标</dt><dd>核对发布检查</dd>
+    <dt>职责</dt><dd>记录已核对项目和缺少的证据</dd>
+    <dt>完成条件</dt><dd class="missing">待填写</dd>
+    <dt>检查间隔</dt><dd>每 5 分钟</dd>
+  </dl>
+  <article class="message message-you user-color">
+    <header><strong>▸ 你</strong></header><p>看到签名验证回执就算完成。</p>
+  </article>
+  <div class="event tool-color"><span class="mark" aria-hidden="true">✓</span><span class="event-label">配置已保存</span> 完成条件已更新</div>
+  <article class="message message-guard guard-color">
+    <header><strong>▏ Guard</strong></header><p>已保存「看到签名验证回执」。准备好后可以输入 <code>/start</code> 开启监督。</p>
+  </article>
+</template>
+<template id="scene-warning">
+  <div class="divider">较早显示内容已截取</div>
+  <article class="message message-you user-color">
+    <header><strong>▸ 你</strong><span class="receipt">待确认</span></header>
+    <p>请把「核对签名验证回执」交给目标会话。</p>
+  </article>
+  <details class="event event-detail tool-color">
+    <summary><span class="mark" aria-hidden="true">⌘</span><span class="event-label">工具</span> <code>guard_dispatch_instruction</code> · 已提交</summary>
+    <pre><code>{ "submittedToViewer": true, "requestId": "sample-07" }</code></pre>
+  </details>
+  <div class="event notice warning-color"><span class="mark" aria-hidden="true">!</span><span class="event-label">投递结果未确认</span> 请核对目标会话，避免重复提交。</div>
+  <div class="event notice error-color"><span class="mark" aria-hidden="true">!</span><span class="event-label">连接断开</span> 正在重连同一实例，草稿已保留。</div>
+  <div class="event system-color"><span class="mark" aria-hidden="true">·</span><span class="event-label">输出有缺口</span> 重连后将加载最近的公开历史。</div>
+  <div class="event error-color"><span class="mark" aria-hidden="true">!</span><span class="event-label">输入未发送</span> <code>READ_ONLY</code> · 这个浮窗没有写权限。</div>
+</template>
+<script>
+  const views = {
+    chat: { phase: '等待用户', tone: 'warning-color', connection: '可对话', draft: '' },
+    commands: { phase: '定时等待', tone: 'tool-color', connection: '可对话', draft: '/s' },
+    setup: { phase: '待配置', tone: 'guard-color', connection: '可对话', draft: '' },
+    warning: { phase: '需要关注', tone: 'error-color', connection: '只读 / 未连接', draft: '查看配置', disabled: true },
+  };
+  const choices = [
+    ['/send', '手动派发到空闲目标', '‹指令原文›'],
+    ['/status', '查看已保存的监督配置'],
+    ['/start', '显式开启监督'],
+    ['/schedule', '调整检查计划', '例如 {"intervalSeconds":120}'],
+    ['/configure', '修改监督配置', '‹配置 JSON›'],
+    ['/resume', '恢复自动监督'],
+    ['/restart', '重启 Guard 进程'],
+    ['/pause', '暂停自动监督'],
+    ['/stop', '停止 Guard 进程'],
+    ['/back', '返回主会话'],
+    ['/detach', '关闭查看浮窗'],
+  ];
+  const transcript = document.getElementById('transcript');
+  const draft = document.getElementById('draft');
+  const menu = document.getElementById('commands');
+  const argument = document.getElementById('argument');
+  const shortcuts = document.getElementById('shortcuts');
+  const windowBody = document.getElementById('window-body');
+  const reopen = document.getElementById('reopen');
+  const buttons = [...document.querySelectorAll('[data-scene]')];
+  let scene = 'chat';
+  let selected = 0;
+  let matches = [];
+
+  function showMenu(resetSelection = true) {
+    const text = draft.value;
+    if (resetSelection) selected = 0;
+    matches = /^\/[a-z]*$/.test(text) && !draft.disabled
+      ? choices.filter(([command]) => command.startsWith(text) && (command !== '/start' || scene === 'setup'))
+      : [];
+    menu.hidden = !matches.length;
+    menu.replaceChildren();
+    draft.removeAttribute('aria-activedescendant');
+    if (matches.length) {
+      const start = Math.max(0, selected - 2);
+      for (const [offset, [command, label]] of matches.slice(start, start + 3).entries()) {
+        const index = start + offset;
+        const option = document.createElement('button');
+        const key = document.createElement('code');
+        const description = document.createElement('span');
+        option.type = 'button';
+        option.className = 'command-option';
+        option.id = `command-${index}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', String(index === selected));
+        key.textContent = command;
+        description.textContent = label;
+        option.append(key, description);
+        option.addEventListener('click', () => applyCommand(index));
+        menu.append(option);
+      }
+      draft.setAttribute('aria-activedescendant', `command-${selected}`);
+    }
+    const hint = choices.find(([command]) => command === text.trimEnd())?.[2];
+    argument.hidden = !hint || !menu.hidden;
+    argument.textContent = hint || '';
+    shortcuts.firstElementChild.innerHTML = menu.hidden ? '<kbd>Enter</kbd> 发送' : '<kbd>Tab / Enter</kbd> 补全';
+    shortcuts.firstElementChild.hidden = draft.disabled;
+    shortcuts.children[1].hidden = draft.disabled;
+  }
+
+  function applyCommand(index) {
+    const [command, , hint] = matches[index];
+    draft.value = command + (hint ? ' ' : '');
+    showMenu();
+    hideMenu();
+    draft.focus();
+    draft.setSelectionRange(draft.value.length, draft.value.length);
+  }
+
+  function hideMenu() {
+    menu.hidden = true;
+    draft.removeAttribute('aria-activedescendant');
+    argument.hidden = !argument.textContent;
+    shortcuts.firstElementChild.innerHTML = '<kbd>Enter</kbd> 发送';
+  }
+
+  function setOpen(open) {
+    windowBody.hidden = !open;
+    reopen.hidden = open;
+    if (!open) reopen.querySelector('button').focus();
+  }
+
+  function renderScene(name) {
+    scene = name;
+    const view = views[name];
+    const phase = document.getElementById('phase');
+    phase.textContent = view.phase;
+    phase.className = `status ${view.tone}`;
+    document.getElementById('connection').textContent = view.connection;
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === name)));
+    transcript.replaceChildren(document.getElementById(`scene-${name}`).content.cloneNode(true));
+    draft.disabled = !!view.disabled;
+    draft.value = view.draft;
+    setOpen(true);
+    transcript.scrollTop = 0;
+    showMenu();
+  }
+
+  function addLocalMessage(text) {
+    const message = document.createElement('article');
+    const header = document.createElement('header');
+    const label = document.createElement('strong');
+    const body = document.createElement('p');
+    message.className = 'message message-you user-color';
+    label.textContent = '▸ 你（预览）';
+    body.textContent = text;
+    header.append(label);
+    message.append(header, body);
+    transcript.append(message);
+    transcript.scrollTop = transcript.scrollHeight;
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    renderScene(button.dataset.scene);
+    if (scene === 'commands') {
+      draft.focus();
+      draft.setSelectionRange(draft.value.length, draft.value.length);
+    }
+  }));
+  document.getElementById('close').addEventListener('click', () => setOpen(false));
+  reopen.querySelector('button').addEventListener('click', () => {
+    setOpen(true);
+    if (draft.disabled) transcript.focus();
+    else draft.focus();
+  });
+  draft.addEventListener('input', () => showMenu());
+  draft.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'PageUp' || event.key === 'PageDown') {
+      event.preventDefault();
+      transcript.scrollBy(0, event.key === 'PageUp' ? -transcript.clientHeight : transcript.clientHeight);
+    } else if (!menu.hidden && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.preventDefault();
+      selected = (selected + matches.length + (event.key === 'ArrowDown' ? 1 : -1)) % matches.length;
+      showMenu(false);
+    } else if (!menu.hidden && ['Tab', 'Enter'].includes(event.key) && !event.shiftKey) {
+      event.preventDefault();
+      applyCommand(selected);
+    } else if (event.key === 'Enter' && !event.shiftKey && draft.value.trim()) {
+      event.preventDefault();
+      addLocalMessage(draft.value);
+      draft.value = '';
+      showMenu();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || windowBody.hidden || event.isComposing) return;
+    if (!menu.hidden) hideMenu();
+    else setOpen(false);
+  });
+  renderScene('chat');
+</script>
+</body>
+</html>

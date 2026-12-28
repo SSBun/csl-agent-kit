@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "reviewer-project-read",
   "title": "Reviewer 默认全项目只读",
   "version": 14,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "access",
-      "description": "调整审查视图与工具集"
+      "description": "调整审查视图与工具集",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "sync",
-      "description": "同步说明、回归场景及静态核验"
+      "description": "同步说明、回归场景及静态核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-22T06:08:33.263Z",
@@ -114,7 +120,7 @@
   "summary": "Reviewer 默认只读全项目，文件清单不再限制范围，保留路径保护与候选内容。无 Shell、写入及权限请求。未重载宿主。",
   "review": {
     "reason": "审查角色权限边界变化",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "docs/guide.md",
@@ -325,6 +331,12 @@
       "kind": "review",
       "text": "核对两种模式根目录权限、六工具名单和旧预设例外。无阻塞发现。独立审查宽泛搜索有失败，精确读取可用。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-22T06:16:30.629Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v13: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [

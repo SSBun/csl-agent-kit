@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "binary-review",
   "title": "任务二元独立审查",
   "version": 19,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "runtime",
-      "description": "更新决策和完成条件"
+      "description": "更新决策和完成条件",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "workflow",
-      "description": "同步协议和显示并验证"
+      "description": "同步协议和显示并验证",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-20T10:24:31.663Z",
@@ -207,6 +213,12 @@
       "kind": "review",
       "text": "隔离报告无阻塞发现。核对旧版第202行确实写入 required，早先兼容性疑点不成立。",
       "planRevision": 1
+    },
+    {
+      "at": "2026-12-20T10:41:43.781Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v18: {\"status\":\"in_review\",\"planRevision\":1}"
     }
   ],
   "reports": [
@@ -225,7 +237,7 @@
   ],
   "review": {
     "reason": "任务核心完成协议变更，重新核实独立报告",
-    "status": "passed",
+    "status": "reviewed",
     "files": [
       {
         "file": "bin/tasks/lifecycle.js",

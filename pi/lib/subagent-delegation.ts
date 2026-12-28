@@ -9,6 +9,7 @@ import { exposure, hostAllowed, hostName, skillAllowed } from "./subagent-exposu
 // instances, task ownership, environment variables or startup side effects.
 export type AgentResources = {
 	rules: string;
+	readable?: () => string[];
 	callable?: (name: string) => boolean;
 	skills: { name: string; filePath: string }[];
 };

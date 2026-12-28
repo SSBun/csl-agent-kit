@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "execution-monitor-design",
   "title": "任务执行监控面板交互设计",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "design",
-      "description": "核对当前模型，制作交互方案"
+      "description": "核对当前模型，制作交互方案",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "check",
-      "description": "验证单文件与场景"
+      "description": "验证单文件与场景",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T08:27:40.581Z",
@@ -59,9 +65,8 @@
   ],
   "summary": "仅交付 HTML 设计稿。回放使用模拟事件，未修改 Pi 运行时。",
   "review": {
-    "grade": "R1",
     "reason": "独立只读设计示例，交付边界明确；只作用于单页模拟数据，不接入运行时、文件写入或外部服务，关闭页面可恢复。浏览器已检查主要交互和响应式布局。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": ".csl-agent-kit/tasks/artifacts/execution-monitor-design/monitor.html",
@@ -78,5 +83,13 @@
     "evidence": "交付目录仅一个 HTML，已核对固定区、回放、验收证据和方案；未执行项目测试。",
     "at": "2026-12-16T08:32:35.338Z"
   },
-  "completedAt": "2026-12-16T08:32:35.446Z"
+  "completedAt": "2026-12-16T08:32:35.446Z",
+  "notes": [
+    {
+      "at": "2026-12-16T08:32:35.338Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,548 @@
+{
+  "schema": "task/v2",
+  "id": "unified-step-progress",
+  "title": "统一 Step Progress 与事件日志",
+  "version": 25,
+  "updatedAt": "2026-12-27T11:23:35.066Z",
+  "status": "completed",
+  "createdAt": "2026-12-27T10:28:31.365Z",
+  "scope": "Task 存储、CLI、Pi、技能与 E2E",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "unify",
+      "description": "统一进度日志并验证端到端写入、查询、展示及隔离"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "统一事件和 CLI"
+    },
+    {
+      "id": "ui",
+      "description": "接入 Pi 和 Task 技能"
+    },
+    {
+      "id": "validate",
+      "description": "执行隔离 E2E 与质量检查"
+    }
+  ],
+  "startedAt": "2026-12-27T10:28:31.440Z",
+  "states": {
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:28:31.555Z",
+      "result": "隔离写入3次，seq 4到6，任务版本保持3；完成步骤后版本4",
+      "finishedAt": "2026-12-27T10:33:29.814Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:33:29.941Z",
+      "result": "Pi 改读 nodes[].progress，技能质量门禁通过，无警告",
+      "finishedAt": "2026-12-27T10:35:45.647Z"
+    },
+    "validate": {
+      "status": "completed",
+      "startedAt": "2026-12-27T10:35:45.776Z",
+      "result": "隔离 CLI 与 Pi 49 事件，14 项存储和 12 项面板检查通过，Flash 最终 2/100、4/100",
+      "finishedAt": "2026-12-27T10:42:07.922Z"
+    }
+  },
+  "results": {
+    "unify": "TR-1/2 已复验。82 个事件覆盖并行、恢复、任务和步骤级暂停和阻塞后旧脚本失效，14项存储及12项Pi通过。Flash 最终2/100、4/100。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/cli.js"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/files.js"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/lifecycle.js"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/model.js"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/store.js"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/progress.js"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts"
+    },
+    {
+      "id": "file-8",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts"
+    },
+    {
+      "id": "file-9",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-copy.ts"
+    },
+    {
+      "id": "file-10",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts"
+    },
+    {
+      "id": "file-11",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-execution.ts"
+    },
+    {
+      "id": "file-12",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-outcomes.ts"
+    },
+    {
+      "id": "file-13",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-plan-view.ts"
+    },
+    {
+      "id": "file-14",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-progress.ts"
+    },
+    {
+      "id": "file-15",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-steps.ts"
+    },
+    {
+      "id": "file-16",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-workflow.ts"
+    },
+    {
+      "id": "file-17",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/SKILL.md"
+    },
+    {
+      "id": "file-18",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md"
+    },
+    {
+      "id": "file-19",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/progress.md"
+    },
+    {
+      "id": "file-20",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "tests/task-storage-v2.test.js"
+    },
+    {
+      "id": "file-21",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": "tests/task-progress-e2e.mjs"
+    },
+    {
+      "id": "file-22",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json"
+    },
+    {
+      "id": "file-23",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs"
+    },
+    {
+      "id": "file-24",
+      "targetIds": [
+        "unify"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 3,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-27T10:55:47.890Z",
+      "kind": "pause",
+      "text": "审查引用任务记录本身，注册反馈后该文件变化，宿主判定失效。保留 TR-1 线索，修复、复验、重新送审。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:04:32.884Z",
+      "kind": "review",
+      "text": "TR-1 回归通过。TR-2 核对确认 generation 在暂停后沿用，需要增加分派标识隔离旧写入者。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-27T11:23:33.616Z",
+      "kind": "review",
+      "text": "已核对无阻塞发现。TR-1 与 TR-2 的并行显示、旧写入者回归均在最终82事件测试中通过。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "bef5eecc-e70e-41a8-aa8d-017b8ba3dd53",
+      "snapshot": "snapshot:unified-step-progress:94ed1437fa5b7868e929c2fbae49bd5e7e3601651b31b9f7ef23734ebccacbe2",
+      "outcome": "findings",
+      "archiveHash": "0d227cbef754762cc01221fb80ab747e7c84a5eea059ca354a590f36665a3dbe"
+    },
+    {
+      "runId": "91991768-66c2-479a-af44-a76363ca6287",
+      "snapshot": "snapshot:unified-step-progress:163ddbb8d84c1c20c5c51d8041f51774e38499de11cce8ac30ba096d0c2aeb42",
+      "outcome": "findings",
+      "archiveHash": "956518b9419aea1c7dd51bcac998ca9574a6b95b7038c0b2500b47e5099284d4"
+    },
+    {
+      "runId": "116a9387-bbfb-4a17-8805-3280ec6916fe",
+      "snapshot": "snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16",
+      "outcome": "no blocking findings",
+      "archiveHash": "788cd390738e67d333b50a5a573342cd54ca31ef3bc460819492f1be95b2e746"
+    }
+  ],
+  "review": {
+    "reason": "核心日志及恢复隔离变更，复核 TR-1 和 TR-2",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.json",
+        "sha256": "d8bcf8b4478ceb18a4e3ad91dedcde2babccac366b599d54d3e1a1a5b62020bd",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/flash.mjs",
+        "sha256": "054f1fe0f22ee6b6dd5a0424e47d64c62b6a4c3ca3718dce97ee1ee188278b28",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/results.md",
+        "sha256": "c46b0695489de138c78e06491034c4b55c5f8759b3fa342f385530fb24802e0e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/cli.js",
+        "sha256": "b644c5c49c66fec4f8331ae2c61bbd1c89cd8fbe7d6c85a53d5ba7363fc5d3a7",
+        "git": "3d15831fdb4ac4666b481f579dfc7aee7ee72742fe6e25e7325a4cdba0e01808"
+      },
+      {
+        "file": "bin/tasks/files.js",
+        "sha256": "fc1185c8909498a13a3f30f3af5c889bf43c3b037aa8fa28207ee766d70c75e8",
+        "git": "fcba51da93d798aeb6055ab654b7668ca059881cc0db3010d3bcf0324f82f0b1"
+      },
+      {
+        "file": "bin/tasks/lifecycle.js",
+        "sha256": "5212a9bd984da3f4499154e10844289536afbaba9360e23c51aabb3a48c7b04a",
+        "git": "34acd21d8338d3c2d8febb4eb12456a85f825fc5e2cee7b9696ab53ced27fe70"
+      },
+      {
+        "file": "bin/tasks/model.js",
+        "sha256": "b5efebb7390e48164f1321cde40ee9142195f7a2a081cba43fa8f93b271b4dcd",
+        "git": "3bf2daf671b973b78942f86a656a913fbcab6f9789575650e9ac66d02d3d0e2f"
+      },
+      {
+        "file": "bin/tasks/progress.js",
+        "sha256": "71ad0ac9aadc69a5c3fd344286d16f9b0ddff6c1cd1015ea099a8100de44140c",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "bin/tasks/store.js",
+        "sha256": "5f64351b39844fb74064633406d0597beb7661370a7e33c2ba2d7f0ccb589c55",
+        "git": "5d9a73434567c1cd71537d294703d3d5d15421c2afa4482c319a61c4310ef040"
+      },
+      {
+        "file": "pi/lib/current-plan.ts",
+        "sha256": "891bb4e1e6a51a6e2bcf1b45af5078de26b513065aef96d55a67d74f126432c7",
+        "git": "86ef1144230c7feb0f329b5b05379ef377bc978e1a54bb4623330160f354c4e7"
+      },
+      {
+        "file": "pi/lib/panel-text.ts",
+        "sha256": "d5f61e09d120085f7727e8736585236ac9e0c692cbe299f881c49dfc5e4a8346",
+        "git": "149dcba848f483f0893b6bc9b89c18a3b47f4bb940fb647b111224660d0fe161"
+      },
+      {
+        "file": "pi/lib/task-browser.ts",
+        "sha256": "78342028e7989c49047344bc74e4cb1f42c9712e4eb6f370d3ef4e10e415085d",
+        "git": "584a33c843de7c0f5bcad45e6fe0bcbd30572c0587f599f2c7cd11d4c34abdc7"
+      },
+      {
+        "file": "pi/lib/task-copy.ts",
+        "sha256": "93d04ff18ba89a12f54bea7f75dc5a4e5923cd98d6281f6df9538a3d2d1a6442",
+        "git": "2e6598f49b70145407bc82bd5b9430b43bdbc1d97eaf52e23ae6f79fe1d3b7e6"
+      },
+      {
+        "file": "pi/lib/task-detail.ts",
+        "sha256": "71deb05238ab5feaaac47593396bcbf6c977b92c40d4003335aca713fa578b8b",
+        "git": "354d41c58e5112dbeb688be39ef5d3d7bf9471392ffaa32062b4f7e23b9b0955"
+      },
+      {
+        "file": "pi/lib/task-execution.ts",
+        "sha256": "4e76ead5852cf9736e74168e1514ca3e7817918ee40210e98199ec7d896d299d",
+        "git": "2e52406c294361e35698f735c9bc6cd085517ec1e4c31231a4612126f8f8c6d6"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts",
+        "sha256": "9fafa24babe1c88a8cc6b3f2f7dc023b9537b95bceacf38d2d049111ace72ce8",
+        "git": "5ffe2f658b8a2d667812c27c263094b9e0e704c689b67d5e3b264056bd6c5017"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts",
+        "sha256": "f17cc742e9a9d8beb2afd1441c905f3b3768dea8a4873345925c623b84de0ac4",
+        "git": "4b0461284535e23e2f059fc3da00a7d7934ecd79dfcec5262f5f99fb9f72e5a7"
+      },
+      {
+        "file": "pi/lib/task-progress.ts",
+        "sha256": "870c1dd19bb1c920cc21d368be204b240865dbaff4c2896b88f7604d8c912959",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "pi/lib/task-steps.ts",
+        "sha256": "d186ddeb7d263ac945c3e38d128f8fa1a08e9f866d8a036803b6ffd2a93a6792",
+        "git": "38f9131e862c76c46038f84134378e3aa37021c0d47effebebbb615e0b6c4eb1"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts",
+        "sha256": "69abcc66df5763d4308826e7288c5917ad61c872e94b693d8c655c89e96e3523",
+        "git": "8ed791a30c3e9cfe5e5a06a776381fb28e40b185f3326b5c72798d516cf40e67"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md",
+        "sha256": "20e99915513b996470892b657ba7f1c4d295bc9d3c2821650a5e12ad0ab3f949",
+        "git": "06fd36f9ac83aef9816a5df31ecee9bd64b1a122b26120d5377c262db1895c5c"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md",
+        "sha256": "1bc6ae5a159c425f6ff904e8295c8a2b8ebe0e7bdb8c95b53774cdb3a431f8ce",
+        "git": "d98d1ff5b5230fc49665736753bd551717919fad9e19cc8d1d3b9e9285953f21"
+      },
+      {
+        "file": "skills/meta/task/references/progress.md",
+        "sha256": "4c6685da8748b736658ddfc0a8397e4aec39f31b5679b42de3a2a9a38add6e0f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-progress-e2e.mjs",
+        "sha256": "a01a95d6355eb3726298a7598dc754750cc7a27f0353d577980392590c27dc70",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": "tests/task-storage-v2.test.js",
+        "sha256": "69cff21bf4324cff9e2999336b12ef1b37e0bbb85181ac5c9dd3e17742a504ea",
+        "git": "a8e0109948a8d265983cffe06a8961946be3eba7fa10382e1d3883ef82b12eec"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16",
+    "snapshot": "snapshot:unified-step-progress:d2ca9d854e6ce76e6d5b71dc96e70a6028abbe37bf743b042cfcd28f40698d16",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/review-input-2.json",
+        "sha256": "93c6640c83b545ffe88cb312f01137d747ab43c3ff627685732e61ad34b585a2"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-step-progress/evidence/verification.log",
+        "sha256": "637092659ed6ab29ec110e719390330e00e9427480cedbdb162bbcfecfa2dc89"
+      },
+      {
+        "file": "pi/lib/task-store.ts",
+        "sha256": "dfe51cad64d6957f264f035a926548e5f58a8d67b45bd173870e44b073941e26"
+      },
+      {
+        "file": "bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": "bin/tasks/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+      },
+      {
+        "file": "bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": "bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": "bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": "bin/csl-agent-kit.js",
+        "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+      },
+      {
+        "file": "pi/extensions/csl-task-overlay.ts",
+        "sha256": "01bbe5575265bbabf7c6ab4ad5c345344271f52d5d8a7ae287e2b8deb99c0a05"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/lib/workspace-evidence.js",
+        "sha256": "823ed51641a872d597d86eba72b5c0295eea10737e678a4d77a7456956358f12"
+      },
+      {
+        "file": "pi/extensions/csl-task-session.ts",
+        "sha256": "cb50abe652bb4e75222f8210d815e1c28be9edd3756273d215d808ba21f4de4d"
+      },
+      {
+        "file": "tests/pi-task-overlay.test.mjs",
+        "sha256": "2e970e4df76351af4029a7595f25d01c72275ee0daec0d0e59da594ccaa30f50"
+      },
+      {
+        "file": "pi/lib/task-projection.ts",
+        "sha256": "43ad40112aa4451078b17416433350190f6f86e36be0ba95abfe2180d5109376"
+      },
+      {
+        "file": "pi/lib/task-interaction.ts",
+        "sha256": "24db92c28f798bccd6682444183178f68b7d34bb86d90b52c28c2f4993b40493"
+      },
+      {
+        "file": "pi/lib/task-renderer.ts",
+        "sha256": "ce49c351fed4cff077d65b030b06ae39e9bc558d1124a0975cbb856abcc10bb9"
+      },
+      {
+        "file": "pi/lib/workspace-preview.ts",
+        "sha256": "69f0d1644bd43e7f1802c8f43bfec2fb19c6aee89f23804fee68205621dab0e3"
+      },
+      {
+        "file": "pi/lib/workflow-preview.ts",
+        "sha256": "4be3356e8f705dabe582755820373f6509c2961dd32fa20acbec81f0a835b63e"
+      },
+      {
+        "file": "pi/lib/agent-activity.ts",
+        "sha256": "e0fe33097c3e73b45e08558a2a537662d482b255cd4a5f6c1f8ac528c20192f3"
+      },
+      {
+        "file": "pi/lib/complex-preview.ts",
+        "sha256": "1e3bd3ed34fd8802d38b2c4b1d6967a7ff9475ba4393a7b34427e5cca9b96445"
+      },
+      {
+        "file": "pi/lib/panel.ts",
+        "sha256": "f68b29ba7e09b09af79f84b5d384ace46b053d9445565cac965d0f0020e3e637"
+      },
+      {
+        "file": "pi/extensions/csl-panel.ts",
+        "sha256": "44f29d9fcc1bc461ce91c5ae8d79d4ea6769a33eca7bda26cd71baeb8008f80d"
+      },
+      {
+        "file": "pi/lib/system-toolbar.ts",
+        "sha256": "3274e146bb00e18dccd60c091eb0b944ffcf5bae865cb5d886421b8fe117fb3e"
+      },
+      {
+        "file": "pi/extensions/csl-workspace-preview.ts",
+        "sha256": "731bdc7e519338e94e0d9b359f45d8f397bbe84ff71a3dc344f6a57129bbcb3d"
+      },
+      {
+        "file": "pi/lib/task-status.ts",
+        "sha256": "52cee8cbe03bd50874b3e8af2b49277c281ee0f824d5be011f61a71a3c837b7e"
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "复核快照文件哈希一致，重新执行隔离 E2E 通过，82 个事件。14项存储、12项Pi通过，技能无警告，Flash 受控样例回读2和4。未测全量终端及长时间负载。",
+    "at": "2026-12-27T11:23:34.361Z"
+  },
+  "completedAt": "2026-12-27T11:23:35.066Z"
+}

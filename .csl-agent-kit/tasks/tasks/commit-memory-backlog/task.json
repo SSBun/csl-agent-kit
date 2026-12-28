@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "commit-memory-backlog",
   "title": "按功能提交当前仓库全部积压改动",
   "version": 11,
@@ -19,11 +19,17 @@
   "steps": [
     {
       "id": "group",
-      "description": "核对归属与敏感信息"
+      "description": "核对归属与敏感信息",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "commit",
-      "description": "分组提交并核验"
+      "description": "分组提交并核验",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-25T08:34:32.209Z",
@@ -60,5 +66,13 @@
     "evidence": "git status --short --untracked-files=all 仅显示本次归档记录；原有改动均已提交并核对。",
     "at": "2026-12-25T08:35:43.692Z"
   },
-  "completedAt": "2026-12-25T08:35:43.811Z"
+  "completedAt": "2026-12-25T08:35:43.811Z",
+  "notes": [
+    {
+      "at": "2026-12-25T08:35:43.692Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_progress\",\"planRevision\":1}"
+    }
+  ]
 }

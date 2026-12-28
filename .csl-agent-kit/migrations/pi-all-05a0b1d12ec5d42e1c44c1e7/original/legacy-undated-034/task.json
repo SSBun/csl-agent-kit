@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "legacy-undated-034",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "新增内置 Code Style SOP 与 Swift 模板",
+  "targets": [],
+  "intent": "execute",
+  "steps": [
+    {
+      "id": "s1",
+      "description": "创建跨语言的内置 `code-style` 规则型 SOP，并明确不与 API 设计、架构或业务规则混用。"
+    },
+    {
+      "id": "s2",
+      "description": "创建首个 Swift 参考模板 `skills/sop-manager/references/code-style/swift.swift`。"
+    },
+    {
+      "id": "s3",
+      "description": "验证 SOP 候选路由、Swift 语法和差异格式。"
+    },
+    {
+      "id": "s4",
+      "description": "按仓库规则运行 `skill-quality` 审计。"
+    }
+  ],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/legacy-undated-034.md",
+    "sha256": "622af679b2a93d5793f14b8d45c2891445763b18f37a4d5c9298e0d6ee16344d",
+    "status": "unknown",
+    "original": "未标注",
+    "steps": {
+      "s1": "completed",
+      "s2": "completed",
+      "s3": "completed",
+      "s4": "completed"
+    },
+    "targetStates": {},
+    "reports": [],
+    "plan": "- [x] 创建跨语言的内置 `code-style` 规则型 SOP，并明确不与 API 设计、架构或业务规则混用。\n- [x] 创建首个 Swift 参考模板 `skills/sop-manager/references/code-style/swift.swift`。\n- [x] 验证 SOP 候选路由、Swift 语法和差异格式。\n- [x] 按仓库规则运行 `skill-quality` 审计。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

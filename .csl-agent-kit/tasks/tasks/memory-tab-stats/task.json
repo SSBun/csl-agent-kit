@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "memory-tab-stats",
   "title": "记忆标签页固定知识统计",
   "version": 12,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "header",
-      "description": "接入统计和布局"
+      "description": "接入统计和布局",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "verify",
-      "description": "核对数据和滚动行为"
+      "description": "核对数据和滚动行为",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-17T09:23:48.514Z",
@@ -77,9 +83,8 @@
   ],
   "summary": "默认记忆页固定显示共享主库大小、项目与用户级有效知识数。进入标签时刷新。",
   "review": {
-    "grade": "R1",
     "reason": "只读统计和局部布局，需求明确，影响限于记忆列表，无写入和权限变更，风险低，真实数据与滚动、点击预览直接验证。",
-    "status": "passed",
+    "status": "not_required",
     "files": [
       {
         "file": "pi/lib/memory-permission.ts",
@@ -106,5 +111,13 @@
     "evidence": "最终检查三文件 diff、类型和分级统计，主库 1.22 MiB、项目 76 用户 5。模拟面板预览验证滚动与鼠标偏移。",
     "at": "2026-12-17T09:26:34.971Z"
   },
-  "completedAt": "2026-12-17T09:26:35.159Z"
+  "completedAt": "2026-12-17T09:26:35.159Z",
+  "notes": [
+    {
+      "at": "2026-12-17T09:26:34.971Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v11: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

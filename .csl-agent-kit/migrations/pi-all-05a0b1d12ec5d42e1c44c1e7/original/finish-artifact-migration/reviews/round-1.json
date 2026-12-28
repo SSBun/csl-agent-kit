@@ -1,0 +1,98 @@
+{
+  "taskId": "finish-artifact-migration",
+  "snapshot": "snapshot:finish-artifact-migration:d5037beda551ffbd6f23732cb57c61af4656488699d997e4b56f8b6c2faf80a1",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d5037beda551ffbd6f23732cb57c61af4656488699d997e4b56f8b6c2faf80a1",
+  "files": [
+    ".csl-agent-kit/migrations/task-attachments-20261217/.gitignore",
+    ".csl-agent-kit/migrations/task-attachments-20261217/state.json",
+    ".csl-agent-kit/migrations/task-attachments-20261217/verify.py"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "旧树全部附件在所属任务目录内可达。",
+        "location": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py:11-40",
+        "observed": "校验固定摘要的前次清单，逐项检查源文件和备份的摘要、权限及普通文件类型；检查所属任务身份和状态或旧任务记录引用；要求目标位于对应任务的 artifacts 或 evidence，且忽略大小写后不重复。第35行把清单旧树来源集合与实际旧树全部非 .DS_Store 文件作集合相等检查，能阻止遗漏旧附件的反例。第36行要求5591个旧树附件、5608个任务内目标和540个本轮补齐项。完整 verify 日志报告这些检查成功；本次未独立全量复算。"
+      },
+      {
+        "requirement": "旧审查和快照归入 evidence。",
+        "location": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py:24-34,50-56",
+        "observed": "旧 reviews 下的 Markdown 映射至所属任务 evidence/reviews，摘要命名的 JSON 快照映射至所属任务 evidence。verify 路径检查目标摘要和权限，最终再次核对本轮副本、源及备份，并排除源与目标为同一文件。抽样读取 add-guard-status-bar-entry 的旧、新 round-01.md，正文一致且目标位于 evidence/reviews；抽样读取 activate-iso-memory-prompt 的旧、新快照，内容一致且目标位于 evidence。taskArtifacts 仅列出 artifacts 顶层 Markdown，因此这些 evidence 副本不会作为阅读文档列出；这与本次归档要求一致。"
+      },
+      {
+        "requirement": "历史引用原件保留。",
+        "location": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py:16,43-52",
+        "observed": "apply 只建立备份、暂存文件及任务内副本，删除操作仅针对暂存路径，没有移动、覆盖或删除来源文件。verify 再次检查旧来源摘要和权限。抽样快照仍包含旧 artifacts 路径，抽样审查仍包含原快照引用，而对应旧原件仍可读取；这为历史引用保留提供了具体反证检查。"
+      },
+      {
+        "requirement": "迁移在任务锁内执行，避免两个正常写入者交错。",
+        "location": "bin/tasks/files.js:46-63,310-325；用户给定的 apply 执行条件",
+        "observed": "open(false) 读取既有存储标记，不执行初始化。locked 通过硬链接独占创建 .lock，持有锁期间同步调用 execFileSync，并在 finally 释放锁。若A已取得锁，另一进程B只能在创建同名锁时失败，不能在A的来源检查与目标创建之间完成受同一锁保护的写入；同一JS线程也没有 await 交错点。已有 pending 事务时 action 不会执行。目标用 os.link 创建，已存在目标会导致失败而非被覆盖。此结论限于遵守同一任务锁的写入者。"
+      },
+      {
+        "requirement": "错误、重复执行与恢复路径不破坏原件或已有目标。",
+        "location": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py:31,38-56；state.json:16",
+        "observed": "preview 使用排他创建清单；apply 在写入前要求本轮目标不存在，备份及暂存使用 xb，目标使用不覆盖的硬链接，状态使用排他创建。重复 apply 或中途失败后直接重试会停止，不会自动续跑，也不会自动回滚已创建副本；原件仍保留。state 描述在锁下核对清单、备份、目标摘要与权限后仅撤销未变动新增副本，属于人工恢复约束，代码未声称提供恢复子命令。完整 verify 日志表明记录中的成功执行已达到最终核对路径。"
+      },
+      {
+        "requirement": "完整校验执行日志与交付状态一致。",
+        "location": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py.log:1-4；state.json:1-17",
+        "observed": "已完整读取日志。日志记录在任务锁内执行 verify，并仅在子进程成功返回后写入日志；输出为5591个旧附件、5608个任务内文件、359个归属任务、273个本轮任务及540个补齐项，分类与清单摘要均与 state.json 一致。本次独立检查为静态追踪、文件抽样和Git只读检查，没有把日志结果表述为本次重新执行结果。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已检查作者提供的完整 verify.py.log、state.json、迁移代码及部分清单映射。日志时间为2026-12-17T08:30:11.734Z，报告清单摘要8b6cd26bf652197d232a20cac9b8a0b34d20795bdab89af34a809db682130525。全量成功结果属于继承证据，本次未重跑。没有提供 apply 执行日志；apply 的锁条件以用户明确给定的执行条件为依据。",
+    "limits": "本次为独立只读静态审查，范围为指定一次性附件迁移。已从头完整读取 review.files 三份文件、两份指定产品代码和完整校验日志，并检查前次迁移代码及旧审查、快照的新旧样本。未运行测试、迁移或全量校验，未逐份读取5608个目标；全量复算由主进程负责。快照身份及漂移认证按用户要求归宿主，本次未独立认证。未发现已支持的阻断缺陷，不授予完成批准。"
+  },
+  "runId": "964ac714-01eb-43b0-8dfd-22af4c985ff0",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "pi/lib/task-artifacts.ts",
+      "sha256": "f7b7eb602f103de41661dad22eeccb7cea73b47f8d52276d344d5993c5349d3a"
+    },
+    {
+      "file": "bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/task-attachments-20261217/verify.py.log",
+      "sha256": "50ed18026dc2372be544cbd5e595810f2fed09596dfb3fc256881868f2f5dbfc"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/task-artifacts-20261217/migrate.py",
+      "sha256": "99e002f2f910c5c24efdb5db38f531a9fa416c3fa04f6c69b9b9a808c90b9d57"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/task-attachments-20261217/manifest.jsonl",
+      "sha256": "8b6cd26bf652197d232a20cac9b8a0b34d20795bdab89af34a809db682130525"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/activate-iso-memory-prompt/evidence/e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04.json",
+      "sha256": "e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/activate-iso-memory-prompt/evidence/e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04.json",
+      "sha256": "e63d7f62c2b2736b7eb18e80ff0dd0f2783235e22229b902eb781ff9c99ebe04"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/add-guard-status-bar-entry/evidence/reviews/round-01.md",
+      "sha256": "215743ba3f05b2d7719d9eb4f92d355656d5b2c1d2e6f4d049ff15d1b0898ec1"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/artifacts/add-guard-status-bar-entry/reviews/round-01.md",
+      "sha256": "215743ba3f05b2d7719d9eb4f92d355656d5b2c1d2e6f4d049ff15d1b0898ec1"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "旧树全部附件在所属任务目录内可达。 (.csl-agent-kit/migrations/task-attachments-20261217/verify.py:11-40): 校验固定摘要的前次清单，逐项检查源文件和备份的摘要、权限及普通文件类型；检查所属任务身份和状态或旧任务记录引用；要求目标位于对应任务的 artifacts 或 evidence，且忽略大小写后不重复。第35行把清单旧树来源集合与实际旧树全部非 .DS_Store 文件作集合相等检查，能阻止遗漏旧附件的反例。第36行要求5591个旧树附件、5608个任务内目标和540个本轮补齐项。完整 verify 日志报告这些检查成功；本次未独立全量复算。\n旧审查和快照归入 evidence。 (.csl-agent-kit/migrations/task-attachments-20261217/verify.py:24-34,50-56): 旧 reviews 下的 Markdown 映射至所属任务 evidence/reviews，摘要命名的 JSON 快照映射至所属任务 evidence。verify 路径检查目标摘要和权限，最终再次核对本轮副本、源及备份，并排除源与目标为同一文件。抽样读取 add-guard-status-bar-entry 的旧、新 round-01.md，正文一致且目标位于 evidence/reviews；抽样读取 activate-iso-memory-prompt 的旧、新快照，内容一致且目标位于 evidence。taskArtifacts 仅列出 artifacts 顶层 Markdown，因此这些 evidence 副本不会作为阅读文档列出；这与本次归档要求一致。\n历史引用原件保留。 (.csl-agent-kit/migrations/task-attachments-20261217/verify.py:16,43-52): apply 只建立备份、暂存文件及任务内副本，删除操作仅针对暂存路径，没有移动、覆盖或删除来源文件。verify 再次检查旧来源摘要和权限。抽样快照仍包含旧 artifacts 路径，抽样审查仍包含原快照引用，而对应旧原件仍可读取；这为历史引用保留提供了具体反证检查。\n迁移在任务锁内执行，避免两个正常写入者交错。 (bin/tasks/files.js:46-63,310-325；用户给定的 apply 执行条件): open(false) 读取既有存储标记，不执行初始化。locked 通过硬链接独占创建 .lock，持有锁期间同步调用 execFileSync，并在 finally 释放锁。若A已取得锁，另一进程B只能在创建同名锁时失败，不能在A的来源检查与目标创建之间完成受同一锁保护的写入；同一JS线程也没有 await 交错点。已有 pending 事务时 action 不会执行。目标用 os.link 创建，已存在目标会导致失败而非被覆盖。此结论限于遵守同一任务锁的写入者。\n错误、重复执行与恢复路径不破坏原件或已有目标。 (.csl-agent-kit/migrations/task-attachments-20261217/verify.py:31,38-56；state.json:16): preview 使用排他创建清单；apply 在写入前要求本轮目标不存在，备份及暂存使用 xb，目标使用不覆盖的硬链接，状态使用排他创建。重复 apply 或中途失败后直接重试会停止，不会自动续跑，也不会自动回滚已创建副本；原件仍保留。state 描述在锁下核对清单、备份、目标摘要与权限后仅撤销未变动新增副本，属于人工恢复约束，代码未声称提供恢复子命令。完整 verify 日志表明记录中的成功执行已达到最终核对路径。\n完整校验执行日志与交付状态一致。 (.csl-agent-kit/migrations/task-attachments-20261217/verify.py.log:1-4；state.json:1-17): 已完整读取日志。日志记录在任务锁内执行 verify，并仅在子进程成功返回后写入日志；输出为5591个旧附件、5608个任务内文件、359个归属任务、273个本轮任务及540个补齐项，分类与清单摘要均与 state.json 一致。本次独立检查为静态追踪、文件抽样和Git只读检查，没有把日志结果表述为本次重新执行结果。",
+  "authorEvidence": "已检查作者提供的完整 verify.py.log、state.json、迁移代码及部分清单映射。日志时间为2026-12-17T08:30:11.734Z，报告清单摘要8b6cd26bf652197d232a20cac9b8a0b34d20795bdab89af34a809db682130525。全量成功结果属于继承证据，本次未重跑。没有提供 apply 执行日志；apply 的锁条件以用户明确给定的执行条件为依据。",
+  "limits": "本次为独立只读静态审查，范围为指定一次性附件迁移。已从头完整读取 review.files 三份文件、两份指定产品代码和完整校验日志，并检查前次迁移代码及旧审查、快照的新旧样本。未运行测试、迁移或全量校验，未逐份读取5608个目标；全量复算由主进程负责。快照身份及漂移认证按用户要求归宿主，本次未独立认证。未发现已支持的阻断缺陷，不授予完成批准。"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "expand-readme-badges",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "eed1b1d331081a6f6ee0ea9a8ac5513752d85f70ce214e1f2437829f350753a7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01ba61b192ffb000a8e9fe20f77acaf6d3e95c96",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

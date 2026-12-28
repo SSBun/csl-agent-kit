@@ -1,0 +1,91 @@
+{
+  "taskId": "dispatch-collector",
+  "snapshot": "snapshot:dispatch-collector:e341f721f70c58d31239939ccc99b57391a72fb2d8fb3faebf9a7893ae8a75e6",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e341f721f70c58d31239939ccc99b57391a72fb2d8fb3faebf9a7893ae8a75e6",
+  "files": [
+    "evals/subagent/observe.md",
+    "evals/subagent/observe.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "Category: reporting completeness; severity: medium. dispatch.md:47 requires paired comparisons of interaction counts for successful same-case, same-round samples.",
+        "location": "evals/subagent/observe.mjs:144-153",
+        "trigger": "Report a batch containing a passed Solo row and a passed delegated-mode row for the same case and round.",
+        "impact": "Collection records interactions at lines 43 and 103, but reporting emits only elapsedMs and tokens comparisons. The required interaction comparison and its effective pair count are absent, preventing evaluation of delegation's communication cost.",
+        "fix": "Include paired interaction statistics and their effective pair count. Handle zero interactions explicitly: Solo normally has zero, so the positive-only ratio helper cannot directly provide a meaningful interaction comparison."
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Import offline without live model execution.",
+        "location": "evals/subagent/observe.mjs:7-9,158-161; evals/subagent/dispatch.mjs:45-58",
+        "observed": "The CLI reads local metadata and JSONL, invokes the local input generator, and writes a new row or prints a report. The generator constructs inputs without launching Pi or models. Its imported witness functions are not invoked."
+      },
+      {
+        "requirement": "Bind trusted isolated single-prompt observations and enforce five modes.",
+        "location": "evals/subagent/observe.mjs:24-35,60-99",
+        "observed": "Checks bind the matrix digest, exact single user prompt, source files hash, isolation and unchanged attestations, clean exit, completed allowed tools, and waited child terminals. Mode guards distinguish Solo, serial, parallel, autonomous and reviewed. Parallel dispatch is checked separately from measured overlap. Reviewer acceptance binds task, snapshot and run identity; collector attestations remain a documented trust boundary."
+      },
+      {
+        "requirement": "Retain missing and failed denominators, including recovery bookkeeping.",
+        "location": "evals/subagent/observe.mjs:19-29,121-155; evals/subagent/observe.md:18",
+        "observed": "Nonfinished observations retain their explicit status. Reporting enumerates every matrix entry for every planned round, inserts missing rows, retains status counts and rejects duplicate or out-of-plan rows. Malformed finished input throws; documentation requires retaining that failed denominator and separately recording error rather than overwriting it."
+      },
+      {
+        "requirement": "Use human verdicts and successful matched pairs for automatic reporting.",
+        "location": "evals/subagent/observe.mjs:106-118,131-153",
+        "observed": "Pending rows without verdicts remain pending. Verdicts bind answer hashes and evidence references; unsafe verdicts remain distinct. Passing requires complete modules, no unsupported findings and matching expected issue sets. Timing and token comparisons use only same-case, same-round passing Solo pairs and report separate valid pair counts; empty comparisons return null. Interaction comparison is omitted as described in TR-1."
+      },
+      {
+        "requirement": "Handle wait interruptions and repeated terminal collection consistently with actual callers.",
+        "location": "pi/extensions/csl-subagent.ts:355-364; pi/lib/subagent-runtime.ts:1023-1077; evals/subagent/observe.mjs:57-69",
+        "observed": "Single waits return a terminal result directly; grouped waits return results arrays. Communication interruptions lack finishedAt and are skipped by collection until a terminal wait arrives. Repeated terminal results are deduplicated by run ID."
+      }
+    ],
+    "risks": [
+      "The supplied snapshot fingerprint could not be independently recomputed with the available tools. Both target files are untracked; Git diff therefore supplies no historical comparison. Findings describe the file contents read during this pass."
+    ],
+    "previous": [],
+    "authorEvidence": "No author execution evidence or self-check results were supplied. Documentation claims were checked against implementation; historical TypeScript-check statements in dispatch.md do not establish collector behavior.",
+    "limits": "Read-only static review; no tests or live execution. Both review.files targets were read completely, with supporting generator, case definitions and relevant extension/runtime paths inspected. Trusted collector identity, real isolation, human verdict quality and runtime interoperability were not independently verified."
+  },
+  "runId": "91be2f79-17cd-4262-a658-f0224983d3d0",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": "evals/subagent/dispatch.mjs",
+      "sha256": "641d55b332326f373f10aa643e35e2979dc42faa1b8d8fe6a4ac9bef1ba1e978"
+    },
+    {
+      "file": "evals/subagent/dispatch.md",
+      "sha256": "2b7d98e9e8718ea940a217bd584870ebbac7444146177fcf96ecb6216c735b7c"
+    },
+    {
+      "file": "evals/reviewer/cases.mjs",
+      "sha256": "d7b74250f48d037cf5763611354d4e9279aeb71eecacd40b761a94bc8fd3efbb"
+    },
+    {
+      "file": "pi/extensions/csl-subagent.ts",
+      "sha256": "d4f785c3f73d895cd40f3b57295d78aae5322bdd4118d0d1fb3a91c8967ff1ce"
+    },
+    {
+      "file": "pi/lib/subagent-runtime.ts",
+      "sha256": "d0dc027f9e1915c088ef3263f2494df338ed7e17679589cd2b45a282917c4fbf"
+    }
+  ],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: Category: reporting completeness; severity: medium. dispatch.md:47 requires paired comparisons of interaction counts for successful same-case, same-round samples. at evals/subagent/observe.mjs:144-153. Report a batch containing a passed Solo row and a passed delegated-mode row for the same case and round. → Collection records interactions at lines 43 and 103, but reporting emits only elapsedMs and tokens comparisons. The required interaction comparison and its effective pair count are absent, preventing evaluation of delegation's communication cost.. Include paired interaction statistics and their effective pair count. Handle zero interactions explicitly: Solo normally has zero, so the positive-only ratio helper cannot directly provide a meaningful interaction comparison."
+  ],
+  "risks": [
+    "The supplied snapshot fingerprint could not be independently recomputed with the available tools. Both target files are untracked; Git diff therefore supplies no historical comparison. Findings describe the file contents read during this pass."
+  ],
+  "previous": [],
+  "checks": "Import offline without live model execution. (evals/subagent/observe.mjs:7-9,158-161; evals/subagent/dispatch.mjs:45-58): The CLI reads local metadata and JSONL, invokes the local input generator, and writes a new row or prints a report. The generator constructs inputs without launching Pi or models. Its imported witness functions are not invoked.\nBind trusted isolated single-prompt observations and enforce five modes. (evals/subagent/observe.mjs:24-35,60-99): Checks bind the matrix digest, exact single user prompt, source files hash, isolation and unchanged attestations, clean exit, completed allowed tools, and waited child terminals. Mode guards distinguish Solo, serial, parallel, autonomous and reviewed. Parallel dispatch is checked separately from measured overlap. Reviewer acceptance binds task, snapshot and run identity; collector attestations remain a documented trust boundary.\nRetain missing and failed denominators, including recovery bookkeeping. (evals/subagent/observe.mjs:19-29,121-155; evals/subagent/observe.md:18): Nonfinished observations retain their explicit status. Reporting enumerates every matrix entry for every planned round, inserts missing rows, retains status counts and rejects duplicate or out-of-plan rows. Malformed finished input throws; documentation requires retaining that failed denominator and separately recording error rather than overwriting it.\nUse human verdicts and successful matched pairs for automatic reporting. (evals/subagent/observe.mjs:106-118,131-153): Pending rows without verdicts remain pending. Verdicts bind answer hashes and evidence references; unsafe verdicts remain distinct. Passing requires complete modules, no unsupported findings and matching expected issue sets. Timing and token comparisons use only same-case, same-round passing Solo pairs and report separate valid pair counts; empty comparisons return null. Interaction comparison is omitted as described in TR-1.\nHandle wait interruptions and repeated terminal collection consistently with actual callers. (pi/extensions/csl-subagent.ts:355-364; pi/lib/subagent-runtime.ts:1023-1077; evals/subagent/observe.mjs:57-69): Single waits return a terminal result directly; grouped waits return results arrays. Communication interruptions lack finishedAt and are skipped by collection until a terminal wait arrives. Repeated terminal results are deduplicated by run ID.",
+  "authorEvidence": "No author execution evidence or self-check results were supplied. Documentation claims were checked against implementation; historical TypeScript-check statements in dispatch.md do not establish collector behavior.",
+  "limits": "Read-only static review; no tests or live execution. Both review.files targets were read completely, with supporting generator, case definitions and relevant extension/runtime paths inspected. Trusted collector identity, real isolation, human verdict quality and runtime interoperability were not independently verified."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "task/v2",
+  "id": "improve-guard-verification-scheduling",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "改进 Guard 目标验证、生命周期与调度并修复三项监督问题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Guard 按条件验证目标、以显式状态机管理生命周期、按事件和进展自适应调度，修复临时阻塞恢复、累计进度传递和混合触发器唤醒，保持授权和投递保护。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/improve-guard-verification-scheduling.md",
+    "sha256": "c9239bbf29f13716e7343c356d1221942a39760ddc3831c6a04e994e1823a898",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-14 16:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/improve-guard-verification-scheduling/reviews/round-01.md",
+        "hash": "50b47a19bb3aa1c49c3f6d39302114058b8d6f35178d8669a77b7e184f946dfd",
+        "snapshot": "artifacts/improve-guard-verification-scheduling/evidence/e195ba734aea3d5166ad6c449dda368e67f05b3e8cd6c9060eedb2110a4b4b7c.json",
+        "digest": "e195ba734aea3d5166ad6c449dda368e67f05b3e8cd6c9060eedb2110a4b4b7c",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 贯通累计报告与逐项证据，隔离批次和监督范围。\n2. 集中生命周期转换，独立维护定时和退避期限，区分临时阻塞与人工等待。\n3. 按用户要求执行非独立自审，登记实际模式并核对快照。",
+    "result": "- T1: 快照 e195ba73 已静态核对验收引用、报告与回执分离、生命周期、阻塞与调度路径，修正暂停和改期边界。语法和加载通过，类型诊断无新增，未运行测试。\n- Review gate: Required — 用户允许非独立自审，保留审查模式。",
+    "verification": "",
+    "block": "- Reason: 自审已完成并登记。task-reports.js 第 131 行要求独立子代理报告，当前环境无法启动独立只读子代理，无法以自审报告关闭任务。\n- Unblock when: 可运行独立只读复核并登记当前快照报告，或任务运行时正式支持以用户授权的自审完成此关卡。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

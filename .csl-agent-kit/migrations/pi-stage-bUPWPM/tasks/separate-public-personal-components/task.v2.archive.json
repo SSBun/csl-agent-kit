@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "separate-public-personal-components",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "拆分公共与个人使用组件",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "基于当前源码列出公共、个人及可选集成组件的分类与依据"
+    },
+    {
+      "id": "t2",
+      "description": "展示组件边界、主要耦合点与建议拆分方案，说明证据范围和未决选择"
+    }
+  ],
+  "scope": "用户已明确改为只分析并在会话展示结果。不实施目录、代码、配置、分发或安装变更；仅维护本任务分析记录。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/separate-public-personal-components.md",
+    "sha256": "ac71914f248124c979060f946b5f7d91d401cc92e0f10cc9cc00a12eff84a7b9",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:54)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已依据31个活动技能及分发入口分类：29个通用候选、2个个人／组织内部技能；并分析规则、Hook、运行时和数据边界。\n- T2: 分析记录包含公开核心、可选扩展、私人配置与双仓建议，区分安装包白名单和Git仓库内容，披露静态分析及未审计范围。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 交叉核对源码中技能及运行时分类，git ls-files -z完整统计核实项目数据被跟踪；建议明确标为未来方案，未声称已经拆分、干净安装通过或无敏感信息。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

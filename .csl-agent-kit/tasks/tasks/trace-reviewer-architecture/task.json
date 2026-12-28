@@ -1,5 +1,5 @@
 {
-  "schema": "task/v2",
+  "schema": "task/v3",
   "id": "trace-reviewer-architecture",
   "title": "分析 Subagent 与 Reviewer 架构关系",
   "version": 11,
@@ -20,11 +20,17 @@
   "steps": [
     {
       "id": "trace",
-      "description": "核对入口和角色能力"
+      "description": "核对入口和角色能力",
+      "tracking": {
+        "mode": "none"
+      }
     },
     {
       "id": "review",
-      "description": "追踪审查与验收路径"
+      "description": "追踪审查与验收路径",
+      "tracking": {
+        "mode": "none"
+      }
     }
   ],
   "startedAt": "2026-12-16T04:52:04.322Z",
@@ -48,9 +54,8 @@
   "childVersions": {},
   "summary": "只读架构分析，区分执行、报告、任务验收及模型能力，未运行测试。",
   "review": {
-    "grade": "R0",
     "reason": "只读源代码分析，仅任务记录，交付在对话中。",
-    "status": "passed",
+    "status": "not_required",
     "files": [],
     "planRevision": 1,
     "fingerprint": "424b12a1bcb3b7bad8b6a28c90a902d59d58dab4fd145a14168cd745fcdae77c",
@@ -61,5 +66,13 @@
     "evidence": "逐项复核四角色、两种 validation 和任务状态转换，静态结论。",
     "at": "2026-12-16T04:52:42.668Z"
   },
-  "completedAt": "2026-12-16T04:52:43.136Z"
+  "completedAt": "2026-12-16T04:52:43.136Z",
+  "notes": [
+    {
+      "at": "2026-12-16T04:52:42.668Z",
+      "kind": "progress",
+      "planRevision": 1,
+      "text": "[v2 import] task.verify v10: {\"status\":\"in_review\",\"planRevision\":1}"
+    }
+  ]
 }

@@ -1,0 +1,31 @@
+{
+  "mode": "fixed",
+  "externalModelCalls": false,
+  "detachedGuardProcesses": false,
+  "sdkVersion": "1.8.0",
+  "manualToolAdvertised": true,
+  "responsibilitiesPersisted": true,
+  "pausedStatePreserved": true,
+  "clientAcknowledgedInput": true,
+  "clientDisplayedSavedResponsibilities": true,
+  "nextTurnUsesSavedResponsibilities": true,
+  "staleInputDenied": true,
+  "invalidListPreservesConfig": true,
+  "readonlyDenied": true,
+  "automaticToolHidden": true,
+  "historyCannotUpdateResponsibilities": true,
+  "nextAutomaticTurnUsesSavedResponsibilities": true,
+  "defaultFiveToolsRestored": true,
+  "activeSchedulePreserved": true,
+  "externalConfigureStillRefreshesPrompt": true,
+  "otherFieldsPreserved": true,
+  "noTargetInterventions": true,
+  "restoredSdkSessionKeepsResponsibilities": true,
+  "providerRequests": 15,
+  "temporaryRoot": "/tmp/gchat-c9VGzW",
+  "limitations": [
+    "本机确定性模型验证协议和状态流，不代表验证任意模型对自然语言的理解",
+    "未运行单元测试或项目测试套件",
+    "未连接真实 Guard 或业务目标"
+  ]
+}

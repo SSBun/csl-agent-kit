@@ -1,0 +1,97 @@
+{
+  "taskId": "implement-plan-tab",
+  "snapshot": "snapshot:implement-plan-tab:98099e93c38496f67f3faa0fd3ae8c693f8b944aba8374cd657a3ee27d6dc233",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "98099e93c38496f67f3faa0fd3ae8c693f8b944aba8374cd657a3ee27d6dc233",
+  "files": [
+    "pi/lib/current-plan.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-copy.ts",
+    "pi/lib/task-dag.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-execution.ts",
+    "pi/lib/task-plan-view.ts"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "[Requirement Gap] 保留阻塞提示。严重性：中。",
+        "location": "pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:36；pi/lib/task-plan-view.ts:128",
+        "trigger": "打开 status 为 in_progress 或 in_review、同时存在 hold、topicCurrent=false 或 stale 输入的任务。current-plan.ts:25 生成任务级 warning，并在第119行传入 recordSections；但该提示仅进入 Overview，未进入 Plan 的 execution 数据。",
+        "impact": "活动任务默认打开 Plan，而 Plan 渲染完全由 execution 数据驱动，既不显示任务级 warning，也不显示任务整体状态。即使步骤仍显示运行中，用户也看不到阻止任务推进的 hold 或输入失效提示。步骤级 waiting/reason 的保留无法覆盖该情形。",
+        "fix": "将任务级 notice 和整体状态传入 PlanData，并在 Plan 页头或始终可见的提示区域渲染；保留现有步骤级阻塞原因。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "每步骤只出现一次，同时保留 DAG 和执行信息",
+        "location": "pi/lib/current-plan.ts:106；pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:19；pi/lib/task-plan-view.ts:28",
+        "observed": "完整读取全部七个指定文件，并检查其可用 Git diff。拓扑排序后的节点传入 executionData，每个节点生成一个 block；recordSections 仅创建一个 Plan，不再创建独立 Execution 页。标题、状态、起止时间、结果、checkpoint、执行引用均由同一 block 展示。route 保留具名入边，flowLines 在图过宽时改用紧凑布局并保留入边文字。"
+      },
+      {
+        "requirement": "阻塞提示",
+        "location": "pi/lib/current-plan.ts:25；pi/lib/task-detail.ts:63；pi/lib/task-plan-view.ts:46",
+        "observed": "步骤 waiting 始终显示，reason 展开时完整渲染、折叠时显示摘要，这是支持保留步骤阻塞信息的反证。任务级 warning 只进入 Overview 的 body 和 workflowData，PlanData 未接收该值，形成 TR-1。"
+      },
+      {
+        "requirement": "页头进度",
+        "location": "pi/lib/task-plan-view.ts:9；pi/lib/task-plan-view.ts:128",
+        "observed": "Plan 页头生成 completed/total、进度条、Plan revision 和任务耗时；宽度不足以容纳进度条时回退为计数。页头行数受可用高度限制，因此极矮终端不能保证进度行可见。"
+      },
+      {
+        "requirement": "折叠与运行定位",
+        "location": "pi/lib/task-plan-view.ts:30；pi/lib/task-plan-view.ts:95；pi/lib/task-plan-view.ts:102；pi/lib/task-browser.ts:326",
+        "observed": "空格切换当前步骤，e/c 设置全部标题的展开状态，f 定位并循环运行步骤，无运行步骤时回退到 blocked。运行、阻塞和审查中步骤默认展开。键盘入口确实调用同一 PlanView，非仅存在未接入的方法。"
+      },
+      {
+        "requirement": "刷新保留手动焦点与展开，以及失败恢复",
+        "location": "pi/lib/task-browser.ts:168；pi/lib/task-plan-view.ts:87；pi/lib/task-plan-view.ts:114",
+        "observed": "活动 Plan 每三秒重读 sections，refresh 不重建 PlanView；手动移动关闭自动跟随，布局重建按节点 ID、节点内偏移和屏幕行恢复焦点；同 revision 的 expanded Map 保留。读取失败设置 staleView、保留旧 sections，轮询继续；选择文本期间暂停刷新。反向边界是 revision 改变时明确清空展开状态，本次未将这一行为认定为缺陷。"
+      },
+      {
+        "requirement": "子任务",
+        "location": "pi/lib/current-plan.ts:109；pi/lib/task-browser.ts:327；pi/lib/task-browser.ts:365；pi/lib/task-execution.ts:21",
+        "observed": "读取子任务前校验 ID、状态及可用版本；读取失败捕获异常并保留父快照。Plan 当前行携带 child ID，o 经 follow 查找 Workspace 记录；缺失时显示不可用提示，存在时进入子任务并保存父 PlanView，返回时恢复。子任务的进度、时间和审查信息在匹配快照时补入步骤。"
+      },
+      {
+        "requirement": "完整复制",
+        "location": "pi/lib/task-browser.ts:201；pi/lib/task-copy.ts:71",
+        "observed": "Y 和整条记录复制调用 sectionText，直接遍历所有 execution blocks，不依赖可见范围或展开状态；包含 DAG、时间、等待原因、结果、checkpoint、审查、执行引用和历史 appendix。剪贴板异常有失败提示，finally 解除 copying，允许重试。"
+      },
+      {
+        "requirement": "历史",
+        "location": "pi/lib/current-plan.ts:99；pi/lib/task-detail.ts:80；pi/lib/task-plan-view.ts:71；pi/lib/task-browser.ts:65",
+        "observed": "历史原始记录仍走 Original 分支；旧计划进入 appendix 并由 Previous plans 折叠组展示，复制包含该 appendix。checkpoint 历史入口及翻页失败提示、重试和返回偏移路径仍存在。未读取范围外的 outcomeSections 实现，不能独立确认其 History section 的所有生成条件。"
+      },
+      {
+        "requirement": "窄屏",
+        "location": "pi/lib/task-dag.ts:102；pi/lib/task-plan-view.ts:33；pi/lib/task-browser.ts:419",
+        "observed": "DAG 宽度不足时退化为紧凑标记，标题和详情按剩余宽度换行，状态放不下时独占后续行，最终面板统一裁剪；section 标签也有缩短和隐藏路径。静态检查未发现足以支持阻断结论的普通窄屏缺陷；未运行终端渲染验证。"
+      }
+    ],
+    "risks": [
+      "[Evidence Gap] Target implement-plan-tab：宿主给出了 snapshot 指纹，但现有工具仅返回文件内容及工作区 Git 状态，无法独立重算该指纹；task-plan-view.ts 显示为未跟踪文件。已审查其完整内容，但与声明快照的身份一致性仍待主会话确认。",
+      "[Verification Gap] Target implement-plan-tab：授权范围仅含七个文件，没有额外目录 grants；未读取范围外的 task-workflow.ts、task-outcomes.ts、存储实现及浏览器外层调用者。完整历史生成、上游 DAG 合法性约束和真实终端行为的端到端验证受此限制。"
+    ],
+    "previous": [],
+    "authorEvidence": "未提供作者自检记录、测试结果或与该快照绑定的观察证据；没有将作者声称当作本次验证结果。",
+    "limits": "实际执行只读静态审查：从头完整读取指定七个文件并跟随全部读取续页，检查相关 Git diff（包括截断续页）及部分 Git 状态。未运行测试、未修改文件或任务状态。需求依据为本次用户提供的需求摘要；没有提供更详细的原始验收标准。未独立验证快照哈希，未对授权范围外实现作结论。本报告不构成完成授权。"
+  },
+  "runId": "a538d52d-6e0b-4589-a2f8-71a7c9731dc7",
+  "mode": "independent subagent",
+  "workspaceEvidence": [],
+  "outcome": "findings",
+  "findings": [
+    "TR-1: [Requirement Gap] 保留阻塞提示。严重性：中。 at pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:36；pi/lib/task-plan-view.ts:128. 打开 status 为 in_progress 或 in_review、同时存在 hold、topicCurrent=false 或 stale 输入的任务。current-plan.ts:25 生成任务级 warning，并在第119行传入 recordSections；但该提示仅进入 Overview，未进入 Plan 的 execution 数据。 → 活动任务默认打开 Plan，而 Plan 渲染完全由 execution 数据驱动，既不显示任务级 warning，也不显示任务整体状态。即使步骤仍显示运行中，用户也看不到阻止任务推进的 hold 或输入失效提示。步骤级 waiting/reason 的保留无法覆盖该情形。. 将任务级 notice 和整体状态传入 PlanData，并在 Plan 页头或始终可见的提示区域渲染；保留现有步骤级阻塞原因。"
+  ],
+  "risks": [
+    "[Evidence Gap] Target implement-plan-tab：宿主给出了 snapshot 指纹，但现有工具仅返回文件内容及工作区 Git 状态，无法独立重算该指纹；task-plan-view.ts 显示为未跟踪文件。已审查其完整内容，但与声明快照的身份一致性仍待主会话确认。",
+    "[Verification Gap] Target implement-plan-tab：授权范围仅含七个文件，没有额外目录 grants；未读取范围外的 task-workflow.ts、task-outcomes.ts、存储实现及浏览器外层调用者。完整历史生成、上游 DAG 合法性约束和真实终端行为的端到端验证受此限制。"
+  ],
+  "previous": [],
+  "checks": "每步骤只出现一次，同时保留 DAG 和执行信息 (pi/lib/current-plan.ts:106；pi/lib/task-detail.ts:86；pi/lib/task-execution.ts:19；pi/lib/task-plan-view.ts:28): 完整读取全部七个指定文件，并检查其可用 Git diff。拓扑排序后的节点传入 executionData，每个节点生成一个 block；recordSections 仅创建一个 Plan，不再创建独立 Execution 页。标题、状态、起止时间、结果、checkpoint、执行引用均由同一 block 展示。route 保留具名入边，flowLines 在图过宽时改用紧凑布局并保留入边文字。\n阻塞提示 (pi/lib/current-plan.ts:25；pi/lib/task-detail.ts:63；pi/lib/task-plan-view.ts:46): 步骤 waiting 始终显示，reason 展开时完整渲染、折叠时显示摘要，这是支持保留步骤阻塞信息的反证。任务级 warning 只进入 Overview 的 body 和 workflowData，PlanData 未接收该值，形成 TR-1。\n页头进度 (pi/lib/task-plan-view.ts:9；pi/lib/task-plan-view.ts:128): Plan 页头生成 completed/total、进度条、Plan revision 和任务耗时；宽度不足以容纳进度条时回退为计数。页头行数受可用高度限制，因此极矮终端不能保证进度行可见。\n折叠与运行定位 (pi/lib/task-plan-view.ts:30；pi/lib/task-plan-view.ts:95；pi/lib/task-plan-view.ts:102；pi/lib/task-browser.ts:326): 空格切换当前步骤，e/c 设置全部标题的展开状态，f 定位并循环运行步骤，无运行步骤时回退到 blocked。运行、阻塞和审查中步骤默认展开。键盘入口确实调用同一 PlanView，非仅存在未接入的方法。\n刷新保留手动焦点与展开，以及失败恢复 (pi/lib/task-browser.ts:168；pi/lib/task-plan-view.ts:87；pi/lib/task-plan-view.ts:114): 活动 Plan 每三秒重读 sections，refresh 不重建 PlanView；手动移动关闭自动跟随，布局重建按节点 ID、节点内偏移和屏幕行恢复焦点；同 revision 的 expanded Map 保留。读取失败设置 staleView、保留旧 sections，轮询继续；选择文本期间暂停刷新。反向边界是 revision 改变时明确清空展开状态，本次未将这一行为认定为缺陷。\n子任务 (pi/lib/current-plan.ts:109；pi/lib/task-browser.ts:327；pi/lib/task-browser.ts:365；pi/lib/task-execution.ts:21): 读取子任务前校验 ID、状态及可用版本；读取失败捕获异常并保留父快照。Plan 当前行携带 child ID，o 经 follow 查找 Workspace 记录；缺失时显示不可用提示，存在时进入子任务并保存父 PlanView，返回时恢复。子任务的进度、时间和审查信息在匹配快照时补入步骤。\n完整复制 (pi/lib/task-browser.ts:201；pi/lib/task-copy.ts:71): Y 和整条记录复制调用 sectionText，直接遍历所有 execution blocks，不依赖可见范围或展开状态；包含 DAG、时间、等待原因、结果、checkpoint、审查、执行引用和历史 appendix。剪贴板异常有失败提示，finally 解除 copying，允许重试。\n历史 (pi/lib/current-plan.ts:99；pi/lib/task-detail.ts:80；pi/lib/task-plan-view.ts:71；pi/lib/task-browser.ts:65): 历史原始记录仍走 Original 分支；旧计划进入 appendix 并由 Previous plans 折叠组展示，复制包含该 appendix。checkpoint 历史入口及翻页失败提示、重试和返回偏移路径仍存在。未读取范围外的 outcomeSections 实现，不能独立确认其 History section 的所有生成条件。\n窄屏 (pi/lib/task-dag.ts:102；pi/lib/task-plan-view.ts:33；pi/lib/task-browser.ts:419): DAG 宽度不足时退化为紧凑标记，标题和详情按剩余宽度换行，状态放不下时独占后续行，最终面板统一裁剪；section 标签也有缩短和隐藏路径。静态检查未发现足以支持阻断结论的普通窄屏缺陷；未运行终端渲染验证。",
+  "authorEvidence": "未提供作者自检记录、测试结果或与该快照绑定的观察证据；没有将作者声称当作本次验证结果。",
+  "limits": "实际执行只读静态审查：从头完整读取指定七个文件并跟随全部读取续页，检查相关 Git diff（包括截断续页）及部分 Git 状态。未运行测试、未修改文件或任务状态。需求依据为本次用户提供的需求摘要；没有提供更详细的原始验收标准。未独立验证快照哈希，未对授权范围外实现作结论。本报告不构成完成授权。"
+}

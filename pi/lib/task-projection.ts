@@ -4,7 +4,7 @@ import type { TaskRuntime } from "./agent-activity.ts";
 import type { AgentPanel } from "./workspace-preview.ts";
 
 export const active = (row: Item) => ["in_progress", "in_review"].includes(row.status);
-export const glyph: Record<string, string> = { historical: "◷", completed: "✅", pending: "⏳", in_progress: "▶", in_review: "🔍", blocked: "!", paused: "Ⅱ", cancelled: "×" };
+export const glyph: Record<string, string> = { completed: "✅", pending: "⏳", in_progress: "▶", in_review: "🔍", blocked: "!", paused: "Ⅱ", cancelled: "×" };
 export const projectGroups = (cwd: string) => grouped(list(cwd, "task"));
 
 export function grouped(rows: Item[]) {
@@ -52,7 +52,7 @@ export function projectTasks(cwd: string, branch: ReturnType<typeof branchIndex>
 	const tasks = list(cwd, "task");
 	const index = new Map(tasks.map(t => [t.id, t]));
 	const current = focus && index.get(focus);
-	const task = current && active(current) ? load(cwd, current.id) : undefined;
+	const task = current && (active(current) || current.status === "blocked") ? load(cwd, current.id, true) : undefined;
 	const linked = new Map<string, ReturnType<typeof workerState>>();
 	const runtime: TaskRuntime = id => {
 		if (mainRunning && id === focus) return "running";
@@ -68,8 +68,8 @@ export function projectTasks(cwd: string, branch: ReturnType<typeof branchIndex>
 	const proposals = [...keys].flatMap(id => records.get(id) ?? []);
 	const owner = task?.proposalId ? records.get(task.proposalId) : undefined;
 	const topic = owner ? { ...owner, title: `Proposal · ${owner.title}` } : undefined;
-	const sessionRows = recent.flatMap(id => index.get(id) ?? []).filter(t => t.status !== "historical");
-	const source = sessionRows.length ? sessionRows : tasks.filter(t => t.status !== "historical");
+	const sessionRows = recent.flatMap(id => index.get(id) ?? []);
+	const source = sessionRows.length ? sessionRows : tasks;
 	const rows = source.slice(0, 6);
 	if ([...workers.keys()].some(key => key.startsWith("run:"))) {
 		const ids = new Set(rows.filter(active).map(row => row.id));
@@ -85,7 +85,8 @@ export function projectTasks(cwd: string, branch: ReturnType<typeof branchIndex>
 	if (!task && !rows.length && !proposals.length) return;
 	return {
 		rows, proposals, runtime, records, numbers, count: source.length, sessionOnly: !!sessionRows.length,
-		animating: rows.some(row => active(row) && runtime(row.id) === "running"),
+		animating: rows.some(row => active(row) && runtime(row.id) === "running") ||
+			!!task?.nodes.some(node => node.taskId && active(node) && runtime(node.taskId) === "running"),
 		summary: task ? { ...summary(task, topic, id => load(cwd, id)), title: taskPrefix(numbers, task.id, owner) + clean(task.title) } : undefined,
 	} as const;
 }

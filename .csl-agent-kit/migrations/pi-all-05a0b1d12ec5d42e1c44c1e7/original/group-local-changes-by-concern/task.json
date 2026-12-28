@@ -1,0 +1,41 @@
+{
+  "schema": "task/v2",
+  "id": "group-local-changes-by-concern",
+  "version": 1,
+  "updatedAt": "2026-12-15T14:40:01.035Z",
+  "title": "按关注点拆分并提交主仓库与 Skills 的本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "主仓库和 Skills 子仓库的现有本地改动按独立功能或关注点拆分为清晰的 Conventional Commits。"
+    },
+    {
+      "id": "t2",
+      "description": "核对每笔提交的内容及两个仓库的最终状态，确认所有现有改动都有归属，并报告提交 ID。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "history-20261215-b",
+    "source": "tasks/group-local-changes-by-concern.md",
+    "sha256": "0430c2c7e512aa956f993f231939e654dfc63dfb039e855e115451a27a06669f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 15:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 现有产品、技能和业务记录按独立功能分组，主仓库 16 笔与 Skills 子仓库 5 笔。\n- T2: 对照提交路径范围、工作区状态和子模块指针，原有改动全部入组。单独提交本次操作记录。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 工作区仅剩新建的本次任务记录与其索引，原有改动均已提交；校验任务记录后另行提交。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -7,7 +7,9 @@ import { visibleWidth, setCapabilities, resetCapabilitiesCache } from '@earendil
 import session from '../pi/extensions/csl-task-session.ts';
 import overlay from '../pi/extensions/csl-task-overlay.ts';
 import { store } from '../pi/lib/task-store.ts';
-import { PANEL_SECTION_EVENT } from '../pi/lib/panel.ts';
+import { PANEL_SECTION_EVENT, PANEL_READY_EVENT } from '../pi/lib/panel.ts';
+import { AGENT_PANEL_EVENT } from '../pi/lib/workspace-preview.ts';
+import { taskStatus } from '../pi/lib/task-status.ts';
 
 const entry = taskId => ({ type: 'custom', customType: 'csl-task-focus', data: { taskId } });
 function fixture(t, mode = 'tui', display = 'on') {
@@ -40,10 +42,48 @@ function fixture(t, mode = 'tui', display = 'on') {
   const focus = (args = {}) => tools.get('task_focus').execute('id', args, undefined, undefined, ctx);
   const command = (name, args) => commands.get(name).handler(args, ctx);
   const region = () => sections.at(-1)({}, { bold: s => s, fg: (_, s) => s });
-  const create = (id, extra = {}) => call('create', 'task', id, { title: `Task ${id}`, scope: 'panel', targets: [{ id: 'one', description: 'Inspect' }], steps: [], ...extra });
+  const create = (id, extra = {}) => call('create', 'task', id, { title: `Task ${id}`, scope: 'panel', targets: [{ id: 'one', description: 'Inspect' }], ...(extra.steps ? {} : { steps: [], atomicReason: "Inspect one item" }), ...extra });
   t.after(async () => { await fire('session_shutdown'); resetCapabilitiesCache(); rmSync(cwd, { recursive: true, force: true }); });
-  return { cwd, root, call, create, entries, sections, messages, fire, focus, command, region };
+  return { cwd, root, call, create, entries, sections, messages, fire, focus, command, region, ctx, events: api.events };
 }
+
+test('task heading follows live session and linked worker activity without changing task progress', async t => {
+  const f = fixture(t);
+  let idle = true;
+  f.ctx.isIdle = () => idle;
+  f.create('sample');
+  f.call('start', 'task', 'sample', { expected: 1 });
+  await f.fire('session_start');
+  await f.focus({ taskId: 'sample' });
+  const draw = (show = false) => {
+    const r = f.region();
+    const theme = { bold: s => `BOLD ${s}`, fg: (_, s) => s };
+    return taskStatus(r.summary, 100, theme, show, s => s, 'SPIN', r.runtime).lines;
+  };
+  assert.equal(draw().length, 1);
+  assert.match(draw(true)[0], /○ T1.*idle.*Atomic/);
+  idle = false;
+  await f.fire('agent_start');
+  assert.ok(draw().length > 1);
+  assert.match(draw()[0], /BOLD SPIN T1/);
+  idle = true;
+  f.events.emit(PANEL_READY_EVENT);
+  assert.equal(f.region().animating, false);
+  assert.match(draw()[0], /^○ T1.*Atomic/);
+  const workers = agents => f.events.emit(AGENT_PANEL_EVENT, {session: 'session', agents});
+  workers([{id:'a',taskId:'sample',status:'running'}]);
+  assert.ok(f.region().animating);
+  assert.match(draw()[0], /SPIN/);
+  workers([{id:'a',taskId:'sample',status:'needs reply'}]);
+  assert.equal(draw().length, 1);
+  assert.match(draw()[0], /^\? T1/);
+  workers([]);
+  idle = false;
+  await f.fire('agent_start');
+  await f.fire('agent_end');
+  assert.equal(draw().length, 1);
+  assert.equal(f.call('context', 'task', 'sample').version, 2);
+});
 
 test('task presentation has no execution hooks and session imports no display modules', () => {
   const source = name => readFileSync(new URL(`../pi/${name}.ts`, import.meta.url), 'utf8');
@@ -58,7 +98,7 @@ test('task presentation has no execution hooks and session imports no display mo
 test('session semantics survive optional and faulty presentation', async t => {
   for (const [mode, display] of [['tui', 'on'], ['tui', 'hidden'], ['tui', 'absent'], ['print', 'on'], ['tui', 'broken']]) {
     const f = fixture(t, mode, display);
-    f.create('sample', { steps: [{ id: 'step', description: 'Inspect' }] });
+    f.create('sample', { steps: [{ id: 'step', description: 'Inspect', tracking: { mode: 'none' } }] });
     f.call('start', 'task', 'sample', { expected: 1 });
     await f.fire('session_start');
     await f.focus({ taskId: 'sample' });
@@ -66,7 +106,7 @@ test('session semantics survive optional and faulty presentation', async t => {
     assert.equal(prompt('我现在明确授权你继续进行任务'), undefined);
     assert.equal(prompt('T1').message.content, 'T1: task sample (in_progress)');
     if (display === 'on' && mode === 'tui') {
-      assert.match(f.region().render(100)[1], /◌ T1/);
+      assert.match(f.region().render(100)[1], /○ T1/);
       assert.deepEqual(f.sections.at(-1)({}, { fg() { throw Error('theme'); } }).render(100), []);
     }
     f.call('pause', 'task', 'sample', { expected: 2, reason: 'Requested' });
@@ -89,10 +129,10 @@ test('focus reads structured records, restores the same identity and ignores leg
   f.call('start', 'task', 'sample', { expected: 1 });
   await f.fire('session_start');
   assert.match(f.region().render(100)[0], /Project Tasks/);
-  assert.equal((await f.focus({ taskId: 'sample' })).details.storageSchema, 'task-storage/v2');
+  assert.equal((await f.focus({ taskId: 'sample' })).details.storageSchema, 'task-storage/v3');
   await f.fire('session_tree');
-  assert.match(f.region().summary.progress, /0\/4 steps/);
-  assert.deepEqual(f.region().summary.plan.map(row => row.state), ['active', 'pending', 'pending', 'pending']);
+  assert.match(f.region().summary.progress, /Atomic/);
+  assert.deepEqual(f.region().summary.plan.map(row => row.state), ['active']);
   assert.equal(f.region().summary.id, 'sample');
   await assert.rejects(f.focus({ taskId: 'legacy' }), /Unknown task/);
 });
@@ -222,14 +262,14 @@ test('completed task retains focus until changed or cleared and lookup never cha
   await f.focus({ taskId: 'demo' });
   assert.deepEqual(f.entries.at(-1), entry('demo'));
   let expected = 1;
-  for (const [op, data] of [['start', {}], ['result', { targetId: 'one', evidence: 'Checked' }], ['assess', { required: false, reason: 'Observation', files: [] }], ['verify', { evidence: 'Checked' }], ['complete', {}]]) {
+  for (const [op, data] of [['start', {}], ['result', { targetId: 'one', evidence: 'Checked' }], ['assess', { required: false, reason: 'Observation', files: [] }], ['complete', {}]]) {
     f.call(op, 'task', 'demo', { expected: expected++, ...data });
     await f.fire('session_tree');
     if (op !== 'complete') {
       const { progress, plan } = f.region().summary;
-      const done = ['start', 'result', 'assess', 'verify'].indexOf(op);
-      assert.ok(progress.endsWith(`${done}/4 steps`));
-      assert.equal(plan[done].state, 'active');
+      assert.ok(progress.endsWith('Atomic'));
+      assert.equal(plan.length, 1);
+      assert.equal(plan[0].state, op === 'start' ? 'active' : 'done');
     } else assert.equal(f.region().summary, undefined);
   }
   await f.fire('session_tree');

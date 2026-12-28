@@ -1,0 +1,13 @@
+{"id":"advisory-review-outcomes","version":1,"seq":1,"type":"task.created","at":"2026-12-27T16:15:19.834Z","change":{"status":"pending","planRevision":1}}
+{"id":"advisory-review-outcomes","version":2,"seq":2,"type":"task.start","at":"2026-12-27T16:15:19.906Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"advisory-review-outcomes","version":3,"seq":3,"type":"task.node","at":"2026-12-27T16:15:43.374Z","change":{"status":"in_progress","planRevision":1,"nodeId":"contract","nodeStatus":"in_progress"}}
+{"id":"advisory-review-outcomes","version":4,"seq":4,"type":"task.node","at":"2026-12-27T16:19:19.891Z","change":{"status":"in_progress","planRevision":1,"nodeId":"contract","nodeStatus":"completed"}}
+{"id":"advisory-review-outcomes","version":5,"seq":5,"type":"task.node","at":"2026-12-27T16:19:20.149Z","change":{"status":"in_progress","planRevision":1,"nodeId":"tools","nodeStatus":"in_progress"}}
+{"id":"advisory-review-outcomes","version":6,"seq":6,"type":"task.node","at":"2026-12-27T16:22:20.366Z","change":{"status":"in_progress","planRevision":1,"nodeId":"tools","nodeStatus":"completed"}}
+{"id":"advisory-review-outcomes","version":7,"seq":7,"type":"task.node","at":"2026-12-27T16:22:20.640Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"in_progress"}}
+{"id":"advisory-review-outcomes","version":8,"seq":8,"type":"task.node","at":"2026-12-27T16:24:41.869Z","change":{"status":"in_progress","planRevision":1,"nodeId":"verify","nodeStatus":"completed"}}
+{"id":"advisory-review-outcomes","version":9,"seq":9,"type":"task.describe","at":"2026-12-27T16:24:42.090Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"advisory-review-outcomes","version":10,"seq":10,"type":"task.result","at":"2026-12-27T16:24:42.323Z","change":{"status":"in_progress","planRevision":1,"targetId":"t1"}}
+{"id":"advisory-review-outcomes","version":11,"seq":11,"type":"task.note","at":"2026-12-27T16:24:42.563Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"advisory-review-outcomes","version":12,"seq":12,"type":"task.assess","at":"2026-12-27T16:24:42.793Z","change":{"status":"in_review","planRevision":1}}
+{"id":"advisory-review-outcomes","version":13,"seq":13,"type":"task.complete","at":"2026-12-27T16:26:04.871Z","change":{"status":"completed","planRevision":1}}
