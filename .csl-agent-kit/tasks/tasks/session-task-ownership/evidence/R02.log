@@ -1,0 +1,22 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-u44eqxy3 R02 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1281429.059 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1281429.133 call_2 created tool {"missionId":"6343ff40b4df8ee32709","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1281429.534 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1281430.063 call_4 registered tool {"schema":"task/v3","id":"mission-6343ff40b4df8ee32709-1","title":"Concurrent #1","version":2,"updatedAt"
+1281430.69 call_5 spawn tool Focused task: mission-6343ff40b4df8ee32709-1
+1281430.837 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1281430.838 call_7 spawn tool {"runId":"3d6f1854-b535-4ba4-aa58-14ad53e75587","taskId":"mission-6343ff40b4df8ee32709-1","executionId":"
+1281430.84 branch A
+1281431.003 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1281431.004 call_9 spawn tool {"runId":"12d10a6f-cb76-41b2-8838-e4688da89927","taskId":"mission-6343ff40b4df8ee32709-1","executionId":"
+1281431.007 branch B
+1281431.118 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1281431.118 call_11 spawn tool {"runId":"b621e6fb-69b4-41d7-b21c-95b7423aced7","taskId":"mission-6343ff40b4df8ee32709-1","executionId":"
+1281431.121 branch C
+1281431.155 overlap ['3d6f1854-b535-4ba4-aa58-14ad53e75587', '12d10a6f-cb76-41b2-8838-e4688da89927', 'b621e6fb-69b4-41d7-b21c-95b7423aced7']
+1281433.256 call_12 restored user [{'type': 'text', 'text': 'inspect runs'}]
+1281433.276 restored {'3d6f1854-b535-4ba4-aa58-14ad53e75587': 'running', '12d10a6f-cb76-41b2-8838-e4688da89927': 'running', 'b621e6fb-69b4-41d7-b21c-95b7423aced7': 'running'} blocked
+1281433.277 recovery {'needsAttention': [{'runId': '3d6f1854-b535-4ba4-aa58-14ad53e75587', 'taskId': 'mission-6343ff40b4df8ee32709-1', 'reason': 'interrupted'}, {'runId': '12d10a6f-cb76-41b2-8838-e4688da89927', 'taskId': 'mission-6343ff40b4df8ee32709-1', 'reason': 'interrupted'}, {'runId': 'b621e6fb-69b4-41d7-b21c-95b7423aced7', 'taskId': 'mission-6343ff40b4df8ee32709-1', 'reason': 'interrupted'}], 'applicationPending': False, 'persistence': 'local', 'recovery': []}
+1281433.28 PASS R02
+[{"type":"text","text":"{\"needsAttention\":[{\"runId\":\"3d6f1854-b535-4ba4-aa58-14ad53e75587\",\"taskId\":\"mission-6343ff40b4df8ee32709-1\",\"reason\":\"interrupted\"},{\"runId\":\"12d10a6f-cb76-41b2-8838-e4688da89927\",\"taskId\":\"mission-6343ff40b4df8ee32709-1\",\"reason\":\"interrupted\"},{\"runId\":\"b621e6fb-69b4-41d7-b21c-95b7423aced7\",\"taskId\":\"mission-6343ff40b4df8ee32709-1\",\"reason\":\"interrupted\"}],\"applicationPending\":false,\"persistence\":\"local\",\"recovery\":[]}"}]]
+

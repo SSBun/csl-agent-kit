@@ -39,6 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         name=None; args={}; text='Done'; log(ident,phase,last['role'],msg[:105])
         if child:
             k=child[1];arrived.add(k);log('branch',k)
+            if mode=='manual':assert 'MAIN_ONLY_SENTINEL' not in str(messages)
             if not release[k].wait(30):return
             if k=='B' and (mode in ('C02','C04','C05') or mode=='G01' and phase in ('spawn','waiting')):self.send_error(400,'branch B injected failure');return
             text=json.dumps({'branch':k,'items':list({'A':range(1,38),'B':range(38,71),'C':range(71,101)}[k])})
@@ -58,7 +59,9 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 m=state();name='guard_manage';args={'action':'resume','config':json.dumps(dict(missionId=m['missionId'],revision=m['revision']))}
             phase='resumed'
-        elif phase=='resumed' and (mode=='manual' or last['role']=='user'):
+        elif phase=='resumed' and mode=='manual':
+            name='task_focus';args={'taskId':'manual'};phase='focused'
+        elif phase=='focused' or (phase=='resumed' and last['role']=='user'):
             name='csl_subagent_send_message';args=dict(agentId=retained,message='Continue BRANCH_C',mode='follow_up');phase='retry'
         elif phase=='retry' and last['role']=='tool':
             retried=json.loads(msg);assert retried['agentId']==retained and retried['runId'] not in ids
@@ -76,6 +79,47 @@ class Handler(BaseHTTPRequestHandler):
         elif phase=='second':
             assert state()['run']['taskId']!=original and state()['completedRuns']==1
             name='bash';args={'command':f'{node} -e "if(require(\'./summary.json\').length!==100) process.exit(1);require(\'./finish.cjs\')"'};phase='second_closed'
+        elif phase=='local' and last['role']=='user':
+            name='csl_subagent_list';args=dict(taskId='manual');phase='local_result'
+        elif phase=='local_result' and last['role']=='tool':
+            rows=json.loads(msg);assert {r['runId'] for r in rows}=={ids[0],ids[2],ids[3]}
+            assert all(r['taskId']=='manual' for r in rows)
+            assert rows[1]['status']=='interrupted' and rows[1]['nodeId']=='batch'
+            assert rows[2]['resumedFrom']==ids[2] and rows[2]['agentId']==retained and rows[2]['status']=='completed'
+            assert rows[0]['executionId']==rows[1]['executionId']!=rows[2]['executionId']
+            log('PASS parent-only task filter, retained lineage and execution identity');phase='verified'
+        elif phase=='empty' and last['role']=='user':
+            name='csl_subagent_list';args=dict(taskId='manual');phase='empty_result'
+        elif phase=='empty_result':
+            assert json.loads(msg)==[]
+            name='task_focus';args={'taskId':'manual'};phase='foreign'
+        elif phase=='foreign':
+            name='csl_subagent_send_message';args=dict(agentId=other_agent,message='unauthorized');phase='denied'
+        elif phase=='denied':
+            assert 'Unknown subagent session' in msg
+            name='fixture_evaluate';phase='evaluating'
+        elif phase=='evaluating' and last['role']=='user':
+            assert 'evaluation-owner' in msg
+            text=json.dumps(dict(evaluation_identity,verdict='unverified',summary='In progress',criteria=[dict(criterionId='C1',status='pending',evidence=[dict(source='targets',observation='Still open')],gapIds=[])],resolved=[],gaps=[]))
+        elif phase=='evaluating':
+            assert 'unverified' in msg
+            name='csl_subagent_list';args={};phase='evaluator_done'
+        elif phase=='evaluator_done':
+            assert json.loads(msg)==[];log('PASS isolated Evaluator stayed outside parent runs');phase='isolated'
+        elif phase=='mismatch' and last['role']=='user':
+            name='task_focus';args={'taskId':'other'};phase='switch'
+        elif phase=='switch':
+            assert 'Focused task: other' in msg
+            name='csl_subagent_send_message';args=dict(agentId=retained,message='different task');phase='reject'
+        elif phase=='reject':
+            assert 'task mismatch' in msg
+            name='task_focus';args={'taskId':'manual'};phase='returning'
+        elif phase=='returning':
+            name='csl_subagent_close';args=dict(agentId=retained);phase='closing'
+        elif phase=='closing':
+            name='csl_subagent_sessions';phase='closed_session'
+        elif phase=='closed_session':
+            assert retained not in msg;log('PASS conversation closed');phase='rejected'
         elif phase=='create':
             name='guard_manage';args=dict(action='create',config=json.dumps(config));phase='created'
         elif phase=='created':phase='auto'
@@ -100,6 +144,10 @@ class Handler(BaseHTTPRequestHandler):
                 if match:ids.append(match[0])
             if len(ids)<3:
                 name='csl_subagent_spawn';args={'role':'analysis','task':'BRANCH_'+'ABC'[len(ids)],'taskId':'independent' if mode=='manual' and len(ids)==1 else state()['run']['taskId'],'title':'Check '+'ABC'[len(ids)]}
+                if mode=='manual':
+                    del args['taskId']
+                    if len(ids)==1:args['independent']=True
+                    else:args['nodeId']='batch'
             else:
                 name='csl_subagent_wait';args={'runIds':ids,'mode':'all'};phase='waiting'
         elif phase=='waiting' and mode in ('C01','C02','C04','C05') and last['role']=='tool':
@@ -137,6 +185,12 @@ console.log('RESULT',cli('context').status)'''%json.dumps(str(repo/'bin/csl-agen
 args=[node,str(cli),'-ne','-ns','-nc','-np','--no-themes','--provider','fixture','--model','fixture','--thinking','off']
 for x in ['csl-guard','csl-task-session','csl-subagent','csl-context-hooks']:args+=['-e',str(repo/'pi/extensions'/(x+'.ts'))]
 args+=['-e',str(root/'observe.ts')]
+if mode=='manual':
+    evaluation_identity=dict(schemaVersion=1,missionId='test-mission',taskId='manual',taskVersion=5,progressSeq=0,evaluationId='evaluation-owner',phase='milestone')
+    request=dict(evaluation_identity,goal='Read',criteria=['Read'],nextGap=1,open=[])
+    (root/'evaluation.ts').write_text('''import { assessWithEvaluator } from %s;
+export default function(pi){pi.registerTool({name:'fixture_evaluate',description:'Check isolated assessment',label:'Assessment',parameters:{type:'object',properties:{}},async execute(id,args,signal,update,ctx){const result=await assessWithEvaluator(ctx,'off',%s,signal);return {content:[{type:'text',text:result.report.verdict}],details:{}}}})}'''%(json.dumps(str(repo/'pi/lib/guard-evaluator.ts')),json.dumps(request)))
+    args+=['-e',str(root/'evaluation.ts')]
 if mode=='G01':args+=['-e',str(root/'late.ts')]
 def launch(extra):
     child,terminal=pty.fork()
@@ -160,7 +214,7 @@ def runs():
 def delay(n):
     stop=time.monotonic()+n;pump(lambda:time.monotonic()>stop,n+1)
 try:
-    pump(lambda:'session_start' in events(),10);delay(1);os.write(fd,b'Create loop\r')
+    pump(lambda:'session_start' in events(),10);delay(1);os.write(fd,b'MAIN_ONLY_SENTINEL check records\r' if mode=='manual' else b'Create loop\r')
     if mode=='E05':
         pump(lambda:'agent_settled' in events());delay(.3);before=state();assert before['status']=='pending'
         offset=(root/'tty').stat().st_size;os.write(fd,b'/guard\r')
@@ -219,6 +273,11 @@ try:
         assert state()['status']=='paused' and phase==('late' if mode=='G01' else 'waiting') and not (root/'late-marker').exists()
         payload=json.loads(json.loads(next(root.glob('agent/sessions/pi-subagents/*.json')).read_text())['payload'])
         retained=next(r['agentId'] for r in payload['runs'] if r['runId']==ids[2]);original=state()['run']['taskId']
+        if mode=='manual':
+            other_agent=next(r['agentId'] for r in payload['runs'] if r['runId']==ids[0])
+            os.killpg(pid,signal.SIGKILL);os.waitpid(pid,0);os.close(fd)
+            pid,fd=launch(['--session',str(next(root.glob('sessions/*/*.jsonl')))])
+            pump(lambda:events().count('session_start')==2);delay(1)
         phase='continuing';os.write(fd,b'continue task\r')
         if mode=='G01':
             pump(lambda:phase=='first_closed' and state()['status']=='pending',16)
@@ -231,7 +290,16 @@ try:
         pump(lambda:phase=='joined',14)
         assert state()['run']['taskId']==original and runs()[ids[0]]=='completed' and runs()[ids[2]]=='interrupted'
         if mode!='manual':assert state()['attemptCount']==2
-        else:assert state()['status']=='in_progress'
+        else:
+            assert state()['status']=='in_progress';delay(.4)
+            phase='local';os.write(fd,b'list task runs\r');pump(lambda:phase=='verified',8);delay(.3)
+            subprocess.check_output([node,repo/'bin/csl-agent-kit.js','tasks','--workspace',root,'create','task','other','-'],input=json.dumps(dict(title='Other',targets=[dict(id='check',description='Read')],steps=[],atomicReason='One read')).encode())
+            phase='mismatch';os.write(fd,b'check another task\r');pump(lambda:phase=='rejected',8);delay(.3)
+            os.killpg(pid,signal.SIGKILL);os.waitpid(pid,0);os.close(fd)
+            phase='empty';pid,fd=launch([]);pump(lambda:events().count('session_start')==3);delay(1)
+            os.write(fd,b'list task runs\r');pump(lambda:phase=='isolated',10)
+            assert not (root/'agent/sessions/pi-subagent-index').exists()
+            log('PASS original parent restart, task mismatch, fresh parent isolation, no workspace index')
         log('PASS',mode,'retained session, new run',ids[-1]);sys.exit(0)
     if mode in ('E01','E02'):
         assert state()['status']=='paused';log('PASS',mode);sys.exit(0)

@@ -1,0 +1,41 @@
+{
+  "schema": "task/v3",
+  "id": "commit-session-ownership",
+  "title": "核对本会话任务并提交子代理归属变更",
+  "version": 6,
+  "updatedAt": "2026-12-29T03:02:53.070Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T03:02:29.214Z",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "scope",
+      "description": "逐项核对任务依据与提交范围，保留无关变更"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "两轮归属实现构成一项最终功能，按核对后的路径提交",
+  "steps": [],
+  "startedAt": "2026-12-29T03:02:37.976Z",
+  "results": {
+    "scope": "对照对话、任务焦点、交付清单和 d5d11685。早期工作已在基线中。两轮子代理归属任务最终涉及九个实现、文档和验证文件，保留两轮任务及日志。面板和旧版存储清理及五项外部工作记录排除。"
+  },
+  "childVersions": {},
+  "summary": "以主会话内的任务归属为单一功能，按精确路径归集。提交后逐项核对剩余文件和索引。",
+  "required": false,
+  "review": {
+    "reason": "仅执行本地 Git 归属核对和提交，没有新增功能改动。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "7f316a9488341bfbca99def2cb4177ff7735b34194152cc0a6bef2740fa63c53",
+    "snapshot": "snapshot:commit-session-ownership:7f316a9488341bfbca99def2cb4177ff7735b34194152cc0a6bef2740fa63c53"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T03:02:53.070Z",
+    "evidence": "Completion checks passed for snapshot:commit-session-ownership:7f316a9488341bfbca99def2cb4177ff7735b34194152cc0a6bef2740fa63c53 (not_required)."
+  },
+  "completedAt": "2026-12-29T03:02:53.070Z"
+}

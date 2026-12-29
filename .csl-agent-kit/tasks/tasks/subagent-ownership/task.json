@@ -1,0 +1,179 @@
+{
+  "schema": "task/v3",
+  "id": "subagent-ownership",
+  "title": "持久化 Subagent 归属与工作区查询并评估隔离",
+  "version": 11,
+  "updatedAt": "2026-12-28T12:20:17.406Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T12:00:08.081Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "ownership",
+      "description": "持久化 Session、Run、Task 关系，隔离复用，支持查询及评估"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "implementation",
+      "description": "归属与查询接入普通和隔离角色",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "evaluation",
+      "description": "评估跨会话检索、重启与复用边界",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T12:00:17.633Z",
+  "states": {
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-28T12:00:17.740Z",
+      "result": "宿主绑定任务，独立角色记录历史身份。持久化工作区 SQLite 索引，限制跨任务复用并提供只读查询。",
+      "finishedAt": "2026-12-28T12:09:55.379Z"
+    },
+    "evaluation": {
+      "status": "completed",
+      "startedAt": "2026-12-28T12:09:55.461Z",
+      "result": "Pi 1.11.0 13 个 PTY 场景和独立索引评估通过。",
+      "finishedAt": "2026-12-28T12:09:55.564Z"
+    }
+  },
+  "results": {
+    "ownership": "本任务 evidence/manual.log 验证自动继承、独立工作、禁止跨任务及主会话复用、关闭后查询、隔离 Evaluator。ownership.log 验证工作区边界、分页、异常退出。另 12 个 Pi PTY 场景通过。tsc 和 git diff --check 通过。历史索引仅适用于新持久化运行，旧归档不猜测回填。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-index.ts",
+      "change": "created"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "pi/lib/execution-control.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-evaluator.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "docs/guide.md",
+      "change": "modified"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/ownership-eval.mjs",
+      "change": "created"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "ownership"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-runtime/interrupt.py",
+      "change": "modified"
+    }
+  ],
+  "summary": "Subagent 系统提供跨父会话的工作区元数据索引，按角色和任务隔离会话。执行过隔离评估，未运行项目单元测试。",
+  "review": {
+    "reason": "跨主会话历史查询与权限边界",
+    "files": [
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "experiments/guard-runtime/interrupt.py"
+      },
+      {
+        "file": "experiments/guard-runtime/ownership-eval.mjs"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/guard-evaluator.ts"
+      },
+      {
+        "file": "pi/lib/subagent-index.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c71ad02df6236725e3cc32d1d51f9f41fadfa239d3489d899b731780d16f76ab",
+    "snapshot": "snapshot:subagent-ownership:c71ad02df6236725e3cc32d1d51f9f41fadfa239d3489d899b731780d16f76ab",
+    "unavailable": "独立审查 e2aae072-61a6-4f2c-af4b-28ca8ec787a7 超时，无报告。已核验隔离终端日志、持久化查询与访问限制、类型检查和变更格式。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T12:20:17.406Z",
+      "kind": "review",
+      "text": "独立审查 e2aae072-61a6-4f2c-af4b-28ca8ec787a7 超时，无报告。已核验隔离终端日志、持久化查询与访问限制、类型检查和变更格式。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T12:20:17.406Z",
+    "evidence": "Completion checks passed for snapshot:subagent-ownership:c71ad02df6236725e3cc32d1d51f9f41fadfa239d3489d899b731780d16f76ab (no report).",
+    "limitations": [
+      "独立审查 e2aae072-61a6-4f2c-af4b-28ca8ec787a7 超时，无报告。已核验隔离终端日志、持久化查询与访问限制、类型检查和变更格式。"
+    ]
+  },
+  "completedAt": "2026-12-28T12:20:17.406Z"
+}

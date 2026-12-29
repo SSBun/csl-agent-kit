@@ -27,7 +27,6 @@ export interface Request {
 	role?: string;
 	input?: unknown;
 	excludeTools?: string[];
-	panelTaskId?: string;
 	panelTitle?: string;
 	files?: string[];
 	directories?: string[];
@@ -155,7 +154,6 @@ export class AgentRegistry {
 			input: requestedInput,
 			excludeTools,
 			panelTitle,
-			panelTaskId,
 			maxTurns,
 			maxTokens,
 			timeoutMs,

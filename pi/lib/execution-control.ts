@@ -64,19 +64,13 @@ const readOnly = new Set([
 
 // Capture ownership when work starts. Focus alone is not evidence of ownership.
 export function executionControl(pi: ExtensionAPI, owner: (id: string) => SessionRuns | undefined) {
-	let ids = new Set<string>(),
-		executionId = randomUUID() as string;
-	const groups = new Map<string, Set<string>>();
-	function select(id: string) {
-		if (guard || taskId === id) return;
-		if (taskId) groups.set(taskId, ids);
-		taskId = id;
-		ids = groups.get(id) ?? new Set();
-	}
+	let executionId: string = randomUUID();
+	const waiting = new Set<string>();
 	let taskId: string | undefined,
 		guard = false,
 		risky = false,
 		notification = false;
+	let selectedTask: string | undefined;
 	let dispatch: ReturnType<typeof guardDelivery>;
 	const guardRuns = new Set<string>();
 	let stopping: Promise<StopResult> | undefined;
@@ -95,12 +89,12 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Sessio
 		}
 	}
 	pi.on("before_agent_start", (event, ctx) => {
-		groups.clear();
-		ids = new Set();
+		waiting.clear();
 		executionId = randomUUID();
 		taskId = undefined;
 		guard = risky = notification = false;
 		stopping = undefined;
+		selectedTask = undefined;
 		dispatch = undefined;
 		if (event.messageType === "custom") bind(event.message);
 		if (event.messageType !== "user" && !guard) return;
@@ -126,25 +120,34 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Sessio
 	pi.on("message_start", ({ message }) => {
 		if (message.role === "custom") bind(message);
 	});
+	pi.on("tool_result", (event) => {
+		if (guard || event.toolName !== "task_focus" || event.isError) return;
+		const id = (event.input as { taskId?: string }).taskId;
+		if (id && (event.details as { taskId?: string })?.taskId === id) {
+			selectedTask = id;
+			taskId = id;
+		}
+	});
 	pi.on("tool_call", (event, ctx) => {
 		if (notification && !["csl_subagent_list", "csl_subagent_wait", "csl_subagent_sessions"].includes(event.toolName))
 			return { block: true, reason: "Only inspect results in a notification turn." };
 		if (!readOnly.has(event.toolName)) risky = true;
 		const input = event.input as Record<string, unknown>;
-		if (!guard && event.toolName === "task_focus" && typeof input.taskId === "string") select(input.taskId);
 		if (event.toolName === "csl_subagent_wait") {
 			const targets = Array.isArray(input.runIds) ? input.runIds : [input.runId];
 			for (const run of owner(ctx.sessionManager.getSessionId())?.list() ?? []) {
-				if (!targets.includes(run.runId) || (taskId && run.panelTaskId && run.panelTaskId !== taskId)) continue;
-				if (guard && !ids.has(run.runId)) continue;
-				if (!guard && !taskId && run.panelTaskId) select(run.panelTaskId);
-				ids.add(run.runId);
+				if (run.independent || !targets.includes(run.runId) || (taskId && run.taskId !== taskId)) continue;
+				if (guard && run.executionId !== executionId) continue;
+				taskId ??= run.taskId;
+				waiting.add(run.runId);
 			}
 		}
 	});
 	async function interrupt(ctx: ExtensionContext): Promise<StopResult> {
 		const current = owner(ctx.sessionManager.getSessionId());
-		const selected = new Set(ids);
+		const selected = new Set((current?.list(taskId) ?? [])
+			.filter(run => !run.independent && run.taskId === taskId && (run.executionId === executionId || waiting.has(run.runId)))
+			.map(run => run.runId));
 		for (const id of selected) fenced.add(id);
 		const record = { taskId, executionId, guard, dispatch };
 		let stopped = false;
@@ -174,12 +177,12 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Sessio
 							attempt: n.attempt,
 							completed: n.progress?.completed,
 						})),
-					runs: children.map(({ runId, agentId, role, status, panelTaskId }) => ({
+					runs: children.map(({ runId, agentId, role, status, taskId }) => ({
 						runId,
 						agentId,
 						role,
 						status,
-						taskId: panelTaskId,
+						taskId,
 					})),
 				});
 			return { safe, stopped };
@@ -211,18 +214,26 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Sessio
 		fenced.clear();
 	});
 	return {
+		binding(requested?: string, independent?: boolean, nodeId?: string) {
+			if (independent && (guard || requested || nodeId)) throw Error("Invalid independent assignment");
+			if (dispatch && requested && requested !== dispatch.taskId) throw Error("Mission task mismatch");
+			return {
+				taskId: independent ? undefined : (dispatch?.taskId ?? requested ?? selectedTask),
+				executionId,
+				nodeId,
+				independent,
+			};
+		},
+		continuation(nodeId?: string) {
+			return { taskId: dispatch?.taskId ?? selectedTask, executionId, nodeId };
+		},
 		started(run: RunSummary) {
-			if (!guard && taskId && run.panelTaskId && run.panelTaskId !== taskId) {
-				const siblings = groups.get(run.panelTaskId) ?? new Set<string>();
-				groups.set(run.panelTaskId, siblings.add(run.runId));
-				return;
-			}
+			if (run.independent) return;
 			if (guard) guardRuns.add(run.runId);
-			if (!guard) taskId ??= run.panelTaskId;
-			ids.add(run.runId);
+			else taskId ??= run.taskId;
 		},
 		async settled(ctx: ExtensionContext, aborted: boolean) {
-			if (aborted && !notification && (ids.size || taskId)) await (stopping ??= interrupt(ctx));
+			if (aborted && !notification) await (stopping ??= interrupt(ctx));
 		},
 	};
 }

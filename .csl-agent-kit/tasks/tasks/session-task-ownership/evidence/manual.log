@@ -1,0 +1,62 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-0lyoqczx manual /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+{
+  "schema": "task-storage/v3",
+  "root": "/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-0lyoqczx/.csl-agent-kit/tasks"
+}
+1281404.135 call_1 registered user [{'type': 'text', 'text': 'MAIN_ONLY_SENTINEL check records'}]
+1281404.204 call_2 spawn tool Focused task: manual
+1281404.262 call_3 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1281404.262 branch A
+1281404.263 call_4 spawn tool {"runId":"e3ffdba0-fe49-4ac2-905f-ad5d0de2fc21","taskId":"manual","executionId":"01d6d6e5-8c17-4784-add8-
+1281404.296 call_5 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1281404.296 call_6 spawn tool {"runId":"fd6821eb-acf4-4bac-84dc-034631e312f9","executionId":"01d6d6e5-8c17-4784-add8-bd25625fe7ca","ind
+1281404.296 branch B
+1281404.345 call_7 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1281404.345 branch C
+1281404.345 call_8 spawn tool {"runId":"6cde74c0-5522-4017-ba8f-c7c83ebbe84a","taskId":"manual","executionId":"01d6d6e5-8c17-4784-add8-
+1281404.359 overlap ['e3ffdba0-fe49-4ac2-905f-ad5d0de2fc21', 'fd6821eb-acf4-4bac-84dc-034631e312f9', '6cde74c0-5522-4017-ba8f-c7c83ebbe84a']
+1281404.411 before ESC {'e3ffdba0-fe49-4ac2-905f-ad5d0de2fc21': 'completed', 'fd6821eb-acf4-4bac-84dc-034631e312f9': 'running', '6cde74c0-5522-4017-ba8f-c7c83ebbe84a': 'running'}
+1281404.415 ESC in_progress
+1281405.697 post Esc state paused {'e3ffdba0-fe49-4ac2-905f-ad5d0de2fc21': 'completed', 'fd6821eb-acf4-4bac-84dc-034631e312f9': 'running', '6cde74c0-5522-4017-ba8f-c7c83ebbe84a': 'interrupted'}
+1281405.778 call_9 waiting user [{'type': 'text', 'text': 'Subagent results and updates. Before declaring task completion use csl_subagen
+1281406.234 independent B finished after Esc
+1281408.294 call_10 continuing user [{'type': 'text', 'text': 'continue task'}]
+1281408.469 call_11 resumed tool {
+  "schema": "task/v3",
+  "id": "manual",
+  "title": "Manual recovery",
+  "version": 5,
+  "updatedAt": "
+1281408.549 call_12 focused tool Focused task: manual
+1281408.591 call_13 retry user [{'type': 'text', 'text': '{"task":"Continue BRANCH_C","documents":[]}'}]
+1281408.592 call_14 retry tool {"runId":"7d8339a0-c6f6-4c48-a70a-63f7dbec3847","taskId":"manual","executionId":"f8b07b3d-7674-48a1-8fa8-
+1281408.595 branch C
+1281408.633 call_15 rejoin tool {"runId":"7d8339a0-c6f6-4c48-a70a-63f7dbec3847","taskId":"manual","executionId":"f8b07b3d-7674-48a1-8fa8-
+1281409.226 call_16 local user [{'type': 'text', 'text': 'list task runs'}]
+1281409.243 call_17 local_result tool [{"runId":"e3ffdba0-fe49-4ac2-905f-ad5d0de2fc21","taskId":"manual","executionId":"01d6d6e5-8c17-4784-add8
+1281409.243 PASS parent-only task filter, retained lineage and execution identity
+1281409.777 call_18 mismatch user [{'type': 'text', 'text': 'check another task'}]
+1281409.814 call_19 switch tool Focused task: other
+1281409.823 call_20 reject tool Subagent task mismatch. Select the owning task or spawn a new session.
+1281409.862 call_21 returning tool Focused task: manual
+1281409.89 call_22 closing tool {"agentId":"bec71587-72c5-468d-96fe-8aeb3aeaec98","status":"closed"}
+1281409.917 call_23 closed_session tool [{"agentId":"df056d74-5bbf-49c0-8a3f-99e399360d3b","taskId":"manual","persistence":"local","role":"analys
+1281409.918 PASS conversation closed
+1281412.447 call_24 empty user [{'type': 'text', 'text': 'list task runs'}]
+1281412.48 call_25 empty_result tool []
+1281412.528 call_26 foreign tool Focused task: manual
+1281412.551 call_27 denied tool Unknown subagent session
+1281412.583 call_28 evaluating user [{'type': 'text', 'text': '{"request":{"schemaVersion":1,"missionId":"test-mission","taskId":"manual","ta
+1281412.614 call_29 evaluating tool unverified
+1281412.622 call_30 evaluator_done tool []
+1281412.622 PASS isolated Evaluator stayed outside parent runs
+1281412.634 PASS original parent restart, task mismatch, fresh parent isolation, no workspace index
+1281412.634 PASS manual retained session, new run 7d8339a0-c6f6-4c48-a70a-63f7dbec3847
+on_start","csl_subagent_send_message",null,null,null]
+["tool_execution_end","csl_subagent_send_message",null,true,[{"type":"text","text":"Unknown subagent session"}]]
+["tool_execution_start","fixture_evaluate",null,null,null]
+["tool_execution_end","fixture_evaluate",null,false,[{"type":"text","text":"unverified"}]]
+["tool_execution_start","csl_subagent_list",null,null,null]
+["tool_execution_end","csl_subagent_list",null,false,[{"type":"text","text":"[]"}]]
+["agent_settled",null,false,null,null]
+

@@ -82,7 +82,7 @@ export default function subagents(pi: ExtensionAPI) {
 		const panel: AgentPanel = { session: id, handled: false, agents: list.map(run => ({
 			id: run.runId, role: run.role, tokens: run.usage.total, queued: run.status === "queued",
 			status: run.waitingForReply && !run.finishedAt ? "needs reply" : run.health !== "normal" ? run.health : run.status,
-			taskId: run.panelTaskId, title: run.panelTitle, turns: run.turns, limit: run.turnLimit,
+			taskId: run.taskId, title: run.panelTitle, turns: run.turns, limit: run.turnLimit,
 			reviewActivity: run.finishedAt == null ? owner.reviewActivity(run.runId) : undefined,
 			created: run.createdAt, started: run.startedAt, finished: run.finishedAt, tool: run.tool,
 		})), open(runId) {
@@ -261,38 +261,47 @@ export default function subagents(pi: ExtensionAPI) {
 		description: "Spawn a registered role. Do simple work directly, including parallel lookups. Each run costs tokens and coordination. Use the fewest justified runs, honoring explicit requests and required reviews. Default analysis uses attachments and parent communication only. Explorer uses granted paths. Worker needs input.permissions for isolated drafts. Agent runs once with input {tools:[],skills:[]} and optional scoped read paths. It can search and read current project memory by default. Set input.memory=false to omit native memory tools. Use csl_subagent_roles to find allowed tools and Skills. Request only those needed. Set input.rules=false to omit inherited rules. Host approval may be required. No recursive delegation. Reviewer runs in a fresh session with project-wide read-only access. Use input {mode:'task',taskId,snapshot} or {mode:'candidate',ref}. Files and directories do not narrow Reviewer access. Reviewer inherits parent rules, Skill references, project memory and authorized read tools. No shell or writes. Treat missing access as a limitation, never a defect. Partial coverage belongs in limits. Without usable evidence there is no review report. The owner handles open findings and final delivery. Only confirmed errors or omissions require repairs. Supply factual requirements without author history or desired verdict. Optional input.materials lists up to four already authorized files with kind entry-point, requirements, author-evidence, reference or memory. Model and thinking resolve automatically. Candidate feedback cannot replace task review. Never infer approval from completion. Use runId to wait or cancel. Before task completion use csl_subagent_list with check:true and reconcile relevant work.",
 		parameters: Type.Object({
 			title: Type.Optional(Type.String({ minLength: 1, maxLength: 96, description: "Short display name for this assignment. Use a distinct title for each parallel run. Do not include secrets." })),
-			taskId: Type.Optional(Type.String({ pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", description: "Set the owning canonical task ID for interruption and panel grouping. Omit for unscoped work." })),
+			taskId: Type.Optional(Type.String({ pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", description: "Owning task. Defaults to this turn's explicit task_focus or Mission." })),
+			nodeId: Type.Optional(Type.String({ minLength: 1, maxLength: 128 })),
+			independent: Type.Optional(Type.Boolean({description:"Explicit standalone assignment outside the selected task."})),
 			...builtins.fields(),
 			task: Type.String({ minLength: 1, maxLength: 16000 }),
 			...scope,
 		}, { additionalProperties: false }),
 		async execute(_id, request, signal, _update, ctx) {
-			const { title, taskId, ...args } = request;
-			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), { ...args, panelTitle: title, panelTaskId: taskId }, signal));
+			const { title, taskId, independent, nodeId, ...args } = request;
+			return result(await runs(ctx).spawn(ctx, pi.getThinkingLevel(), { ...args, panelTitle: title }, signal, control.binding(taskId, independent, nodeId)));
 		},
 	});
 	pi.registerTool({
 		exposure: "model-only",
 		name: "csl_subagent_list",
 		label: "List analysis runs",
-		description: "List runs or inspect one runId without claiming results. Use check:true for outstanding work and inert restart records, optionally filtered by taskId. Never replay stale requests. Check updates, requestDelivery and pending requests. Use reply for unresolved requests, including failed or unknown notifications. Use wait to recover failed or unclaimed deliveries. Interrupted runs were not replayed.",
+		description: "List retained runs in this parent session, optionally filtered by taskId, or inspect one runId without claiming results. Use check:true for outstanding work and inert restart records, optionally filtered by taskId. Never replay stale requests. Check updates, requestDelivery and pending requests. Use reply for unresolved requests, including failed or unknown notifications. Use wait to recover failed or unclaimed deliveries. Interrupted runs were not replayed.",
 		parameters: Type.Object({ check: Type.Optional(Type.Boolean()), taskId: Type.Optional(Type.String({ minLength: 1 })), runId: Type.Optional(Type.String({ minLength: 1 })), metrics: Type.Optional(Type.Boolean({ description: "Include session capacity, queue delay, throughput and record reclamation counters alongside runs." })) }),
 		async execute(_id, params, _signal, _update, ctx) {
 			const owner = runs(ctx);
-			if (params.check || params.taskId) return result({ ...owner.attention(params.taskId), recovery: owner.recovery().filter(item => !params.taskId || params.taskId === item.taskId), metrics: params.metrics ? owner.metrics() : undefined });
-			if (params.runId) return result(owner.inspect(params.runId));
-			return result(params.metrics ? { metrics: owner.metrics(), ...owner.attention(), runs: owner.list() } : owner.list());
+			if (params.check) return result({ ...owner.attention(params.taskId), recovery: owner.recovery().filter(item => !params.taskId || params.taskId === item.taskId), metrics: params.metrics ? owner.metrics() : undefined });
+			if (params.runId) {
+				const run = owner.inspect(params.runId);
+				if (params.taskId && run.taskId !== params.taskId) throw Error("Run belongs to another task");
+				return result(run);
+			}
+			const rows = owner.list(params.taskId);
+			return result(params.metrics ? { metrics: owner.metrics(), ...owner.attention(params.taskId), runs: rows } : rows);
 		},
 	});
 	pi.registerTool({
 		exposure: "model-only", name: "csl_subagent_send_message", label: "Message a subagent",
-		description: "Use runId to steer one active non-review run, including a Worker or Agent. Use reply for pending questions. Or use agentId to continue an analysis or Explorer. follow_up (default) creates a serialized run. steer adds to the current queued or running request at the next opportunity. Idle sessions start a new run. Reviewers cannot resume.",
+		description: "For a task-bound run first call task_focus with its owning taskId in this turn, unless in a Mission. Use runId to steer one active non-review run, including a Worker or Agent. Use reply for pending questions. Or use agentId to continue an analysis or Explorer. follow_up (default) creates a serialized run. steer adds to the current queued or running request at the next opportunity. Idle sessions start a new run. Reviewers cannot resume.",
 		parameters: Type.Object({ agentId: Type.Optional(Type.String({ minLength: 1 })), runId: Type.Optional(Type.String({ minLength: 1 })), message: Type.String({ minLength: 1, maxLength: 16000 }),
+			nodeId: Type.Optional(Type.String({ minLength: 1, maxLength: 128 })),
 			mode: Type.Optional(Type.Union([Type.Literal("steer"), Type.Literal("follow_up")])) }, { additionalProperties: false }),
-		async execute(_id, { agentId, runId, message, mode }, signal, _update, ctx) {
-			if (runId && !agentId && mode !== "follow_up") return result(runs(ctx).steerRun(ctx, runId, message, signal));
+		async execute(_id, { agentId, runId, message, mode, nodeId }, signal, _update, ctx) {
+			const binding = control.continuation(nodeId);
+			if (runId && !agentId && mode !== "follow_up") return result(runs(ctx).steerRun(ctx, runId, message, signal, binding));
 			if (!agentId || runId) throw new Error("Specify exactly one agentId or runId. Run IDs support steer only.");
-			return result(await runs(ctx).send(ctx, agentId, message, mode, signal));
+			return result(await runs(ctx).send(ctx, agentId, message, mode, signal, binding));
 		},
 	});
 	pi.registerTool({

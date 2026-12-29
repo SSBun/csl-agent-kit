@@ -20,7 +20,6 @@ export async function assessWithEvaluator(
 				role: "evaluator",
 				task: "Assess the original goal against the current task snapshot.",
 				directories: ["."],
-				panelTaskId: input.taskId,
 				input,
 			},
 			signal,

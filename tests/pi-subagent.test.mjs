@@ -376,8 +376,10 @@ test('group waits reserve results, expose budgets and release other runs after a
   const gate = new Promise(resolve => { release = resolve; });
   t.after(() => { release(); runs.shutdown(); });
   provider.setResponses([async () => { await gate; return fauxAssistantMessage('later'); }, fauxAssistantMessage('first')]);
-  const a = await runs.spawn(ctx, 'off', { task: 'later', panelTaskId: 'demo', maxTurns: 4, maxTokens: 8000 });
-  const b = await runs.spawn(ctx, 'off', { task: 'first', panelTaskId: 'demo' });
+  const a = await runs.spawn(ctx, 'off', { task: 'later', maxTurns: 4, maxTokens: 8000 }, undefined, { taskId: 'demo' });
+  const b = await runs.spawn(ctx, 'off', { task: 'first' }, undefined, { taskId: 'demo' });
+  assert.deepEqual(runs.list('demo').map(r => r.runId), [a.runId, b.runId]);
+  assert.deepEqual(runs.list('other'), []);
   const ids = [a.runId, b.runId];
   await assert.rejects(runs.waitGroup([a.runId, a.runId], 'all'), /distinct/);
   const first = await runs.waitGroup(ids, 'any');
@@ -409,7 +411,7 @@ test('stalled run alerts interrupt waits and pending questions expire on restart
   const runs = new SessionRuns(undefined, undefined, store);
   t.after(() => { release(); runs.shutdown(); });
   provider.setResponses([async () => { await gate; return fauxAssistantMessage([fauxToolCall('ask_parent', { message: 'Which module?' })], { stopReason: 'toolUse' }); }]);
-  const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect', panelTaskId: 'demo' });
+  const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect' }, undefined, { taskId: 'demo' });
   const waiting = runs.waitGroup([runId], 'all');
   runs.checkHealth(Date.now() + 150000);
   assert.equal((await waiting).status, 'attention');
@@ -532,7 +534,7 @@ test('merged and revised drafts retain task ownership after restart', { skip }, 
   const runs = new SessionRuns(undefined, undefined, store);
   t.after(() => runs.shutdown());
   provider.setResponses([fauxAssistantMessage([fauxToolCall('write', { file: 'new', content: 'candidate' })], { stopReason: 'toolUse' }), fauxAssistantMessage('done')]);
-  const job = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', panelTaskId: 'example', input: { permissions: { create: ['new'] } } });
+  const job = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', input: { permissions: { create: ['new'] } } }, undefined, { taskId: 'example' });
   const source = (await runs.wait(job.runId)).changeSet;
   const merged = await runs.merge(ctx, source, new AbortController().signal);
   runs.updateChanges('reject', source);

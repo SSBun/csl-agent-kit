@@ -197,6 +197,14 @@ Explorer 用 `notify_parent` 报告进度，用 `ask_parent` 提问，用 `reque
 
 若审查超时、没有读取材料或没有有效报告，主代理核验后可在 `complete` 中用 `unavailable` 说明本次尝试、失败原因和核验依据。面板显示“无可用报告”。已有反馈时必须先处理反馈。
 
+**任务归属和执行历史**
+
+派发时可显式指定 `taskId` 和 `nodeId`。省略任务编号时，宿主使用当前 Mission 的任务，或本轮通过 `task_focus` 成功设置的任务。上轮遗留的焦点不自动生效。手动工作中可用 `independent: true` 单独派发。归属不会把主会话历史传给子代理。子会话创建后不能换任务。手动续聊或引导已绑定的运行前，本轮须先用 `task_focus` 选择原任务。跨任务请重新派发。
+
+用 `csl_subagent_list` 传入 `{"taskId":"example"}` 查看当前主会话中仍保留的相关运行。增加 `check:true` 只查待处理事项和恢复记录。`executionId` 区分不同执行，`resumedFrom` 指向同一子会话上一次派发的 Run。中断只处理当前执行范围内的运行，独立工作不受影响。
+
+重新打开原主会话可从原存档恢复保留的记录。新建主会话无法查询或接管旧会话的运行。记录遵循原有回收策略，不另存工作区历史。隔离的 Evaluator 仍由 Guard 单独管理。
+
 普通分析和 Explorer 首次派发还会返回 `agentId`。完成或取消一次运行后，子代理在当前 Pi 父会话内保持空闲，不占并发名额，也不发起模型请求。用 `csl_subagent_sessions` 查询仍可用的身份和待处理运行。独立 Reviewer 不提供续聊身份。
 
 向 `csl_subagent_send_message` 传入 `{"agentId":"返回的身份","message":"请解释第二项","mode":"follow_up"}`，会得到新的 `runId`。默认 `follow_up` 按同一身份串行排队，取消前一项不会取消已安排的后续项。`steer` 在准备或排队时补充当前请求，执行时在模型下一次可处理消息时调整方向，沿用原运行预算和编号。已进入结束阶段时改用 `follow_up`。空闲时两种模式都会启动新运行。

@@ -1,0 +1,46 @@
+/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/guard-pty-7p9ml0ax G01 /Users/caishilin/.local/share/mise/installs/node/22.22.3/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
+1281404.0 call_1 create user [{'type': 'text', 'text': 'Create loop'}]
+1281404.112 call_2 created tool {"missionId":"6ddf7e0e1b243fe75ef8","revision":1,"config":{"name":"Concurrent","instructions":"Inspect lo
+1281404.374 call_3 auto user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1281404.842 call_4 registered tool {"schema":"task/v3","id":"mission-6ddf7e0e1b243fe75ef8-1","title":"Concurrent #1","version":2,"updatedAt"
+1281404.913 call_5 spawn tool Focused task: mission-6ddf7e0e1b243fe75ef8-1
+1281404.985 call_6 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_A","documents":[]}'}]
+1281404.985 branch A
+1281404.985 call_7 spawn tool {"runId":"b8570da3-a757-43ac-985c-9b68a779711f","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281405.029 call_8 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1281405.029 branch B
+1281405.029 call_9 spawn tool {"runId":"c4c8d149-c6fe-4243-b8f3-c7224c432872","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281405.084 call_10 spawn user [{'type': 'text', 'text': '{"task":"BRANCH_C","documents":[]}'}]
+1281405.084 branch C
+1281405.085 call_11 spawn tool {"runId":"51790e79-18f0-4d8e-9a32-b7e4b9a531ee","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281405.107 overlap ['b8570da3-a757-43ac-985c-9b68a779711f', 'c4c8d149-c6fe-4243-b8f3-c7224c432872', '51790e79-18f0-4d8e-9a32-b7e4b9a531ee']
+1281405.138 before ESC {'b8570da3-a757-43ac-985c-9b68a779711f': 'completed', 'c4c8d149-c6fe-4243-b8f3-c7224c432872': 'failed', '51790e79-18f0-4d8e-9a32-b7e4b9a531ee': 'running'}
+1281405.138 ESC running
+1281405.517 call_12 waiting user [{'type': 'text', 'text': 'Subagent results and updates (late)'}]
+1281405.517 injected late notification paused
+1281405.523 call_13 late tool Only inspect results in a notification turn.
+1281406.319 post Esc state paused {'b8570da3-a757-43ac-985c-9b68a779711f': 'completed', 'c4c8d149-c6fe-4243-b8f3-c7224c432872': 'failed', '51790e79-18f0-4d8e-9a32-b7e4b9a531ee': 'interrupted'}
+1281406.871 call_14 continuing user [{'type': 'text', 'text': 'continue task'}]
+1281406.999 call_15 resumed tool {"missionId":"6ddf7e0e1b243fe75ef8","revision":2,"config":{"name":"Concurrent","instructions":"Inspect lo
+1281407.186 call_16 resumed user [{'type': 'text', 'text': 'Focus Task mission-6ddf7e0e1b243fe75ef8-1. Execute only run 1. For a confirmed
+1281407.224 call_17 retry user [{'type': 'text', 'text': '{"task":"Continue BRANCH_C","documents":[]}'}]
+1281407.224 branch C
+1281407.226 call_18 retry tool {"runId":"3c71ae1d-dac9-416b-a16d-fd6dd97220a4","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281407.273 call_19 rejoin tool {"runId":"3c71ae1d-dac9-416b-a16d-fd6dd97220a4","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281407.307 call_20 replacement user [{'type': 'text', 'text': '{"task":"BRANCH_B","documents":[]}'}]
+1281407.307 branch B
+1281407.307 call_21 replacement tool {"runId":"10290585-f745-4b3b-a559-e9d504bf082e","taskId":"mission-6ddf7e0e1b243fe75ef8-1","executionId":"
+1281407.343 call_22 aggregate tool {"status":"results","results":[{"runId":"b8570da3-a757-43ac-985c-9b68a779711f","taskId":"mission-6ddf7e0e
+1281409.759 call_23 first_closed tool CLOSED completed
+RESULT completed
+
+1281420.025 call_24 first_closed user [{'type': 'text', 'text': 'The run is authorized. Prepare read-only and call guard_register_task with the
+1281420.208 call_25 second tool {"schema":"task/v3","id":"mission-6ddf7e0e1b243fe75ef8-2","title":"Concurrent #2","version":2,"updatedAt"
+1281420.848 call_26 second_closed tool CLOSED completed
+
+1281420.891 PASS G01 late write blocked, reused A, retried B, resumed C, two completed Tasks
+:1,\"executions\":[],\"dispatch\":{\"sessionId\":\"1251a8a168e8ed7f60d0\",\"missionId\":\"6ddf7e0e1b243fe75ef8\",\"runId\":2},\"atomicReason\":\"Verify previous summary\",\"steps\":[],\"startedAt\":\"2026-12-28T12:32:47.949Z\",\"nodes\":[],\"edges\":[],\"ready\":[],\"progress\":{\"total\":0,\"completed\":0},\"stale\":[]}"}]]
+["tool_execution_start","bash",null,null,null]
+["tool_execution_end","bash",null,false,[{"type":"text","text":"CLOSED completed\n"}]]
+["agent_settled",null,false,null,null]
+

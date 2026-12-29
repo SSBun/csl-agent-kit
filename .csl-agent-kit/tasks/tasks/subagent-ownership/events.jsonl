@@ -1,0 +1,11 @@
+{"id":"subagent-ownership","version":1,"seq":1,"type":"task.created","at":"2026-12-28T12:00:08.081Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-ownership","version":2,"seq":2,"type":"task.start","at":"2026-12-28T12:00:17.633Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-ownership","version":3,"seq":3,"type":"task.node","at":"2026-12-28T12:00:17.740Z","change":{"status":"in_progress","planRevision":1,"nodeId":"implementation","nodeStatus":"in_progress"}}
+{"id":"subagent-ownership","version":4,"seq":4,"type":"task.node","at":"2026-12-28T12:09:55.379Z","change":{"status":"in_progress","planRevision":1,"nodeId":"implementation","nodeStatus":"completed"}}
+{"id":"subagent-ownership","version":5,"seq":5,"type":"task.node","at":"2026-12-28T12:09:55.461Z","change":{"status":"in_progress","planRevision":1,"nodeId":"evaluation","nodeStatus":"in_progress"}}
+{"id":"subagent-ownership","version":6,"seq":6,"type":"task.node","at":"2026-12-28T12:09:55.564Z","change":{"status":"in_progress","planRevision":1,"nodeId":"evaluation","nodeStatus":"completed"}}
+{"id":"subagent-ownership","version":7,"seq":7,"type":"task.describe","at":"2026-12-28T12:09:55.642Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-ownership","version":8,"seq":8,"type":"task.result","at":"2026-12-28T12:09:55.760Z","change":{"status":"in_progress","planRevision":1,"targetId":"ownership"}}
+{"id":"subagent-ownership","version":9,"seq":9,"type":"task.note","at":"2026-12-28T12:09:55.861Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-ownership","version":10,"seq":10,"type":"task.assess","at":"2026-12-28T12:09:55.944Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-ownership","version":11,"seq":11,"type":"task.complete","at":"2026-12-28T12:20:17.406Z","change":{"status":"completed","planRevision":1}}

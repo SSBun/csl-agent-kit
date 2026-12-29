@@ -37,7 +37,7 @@ export async function showRun(ctx: ExtensionContext, owner: SessionRuns, id: str
 				const w = Math.max(2, width - 4);
 				page = Math.max(1, Math.floor(tui.terminal.rows * .85) - 4);
 				const text = [
-					`${t("Run")}     ${id}`, `${t("Task")}    ${run.panelTaskId ?? t("Unlinked")}`, `${t("Model")}   ${run.model}`,
+					`${t("Run")}     ${id}`, `${t("Task")}    ${run.taskId ?? t("Unlinked")}`, `${t("Model")}   ${run.model}`,
 					`${t("Turns")}   ${run.turns}${run.turnLimit ? `/${run.turnLimit}` : ""} · ${run.toolCalls} calls · ${run.tool ?? "—"}`,
 					`${t("Usage")}   ${run.usage.total} tokens · ${run.usage.estimatedUSD == null ? "cost unavailable" : `~$${run.usage.estimatedUSD.toFixed(4)}`}`,
 					`${t("Elapsed")} ${run.startedAt ? duration(run.startedAt, run.finishedAt) : "—"} · ${run.delivery}`,

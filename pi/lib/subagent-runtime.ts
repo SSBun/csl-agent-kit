@@ -1,3 +1,4 @@
+type Binding = { taskId?: string; nodeId?: string; executionId?: string; independent?: boolean };
 import { health, failure, recover, percentile95, type Checkpoint } from "./subagent-health.ts";
 import { physicalCheck } from "./subagent-physical.ts";
 import { mergeCandidate } from "./subagent-merge.ts";
@@ -26,6 +27,8 @@ interface Conversation {
 	engine?: "session" | "core";
 	compaction?: Summary;
 	createdAt?: number;
+	readonly taskId?: string;
+	lastRunId?: string;
 	lastActivity?: number;
 	archivedAt?: number;
 	tokens?: number;
@@ -83,7 +86,11 @@ class Run {
 	validation?: Validation;
 	// A stopped execution retains results for explicit collection, never for automatic delivery.
 	muted = false;
-	panelTaskId?: string;
+	executionId?: string;
+	nodeId?: string;
+	resumedFrom?: string;
+	independent?: boolean;
+	taskId?: string;
 	panelTitle?: string;
 	turnLimit?: number;
 	compactionFailed = false;
@@ -115,7 +122,8 @@ class Run {
 	get active() { return this.finishedAt === undefined; }
 
 	summary() {
-		return { runId: this.runId, panelTaskId: this.panelTaskId, panelTitle: this.panelTitle, turnLimit: this.turnLimit, compactionFailed: this.compactionFailed, compactionTokens: this.compactionTokens, agentId: this.agentId, delivery: this.waiters && this.delivery === "pending" ? "waiting" as const : this.delivery, role: this.role, model: this.model, status: this.status, turns: this.turns,
+		return { runId: this.runId, taskId: this.taskId, executionId: this.executionId, nodeId: this.nodeId,
+			resumedFrom: this.resumedFrom, independent: this.independent, panelTitle: this.panelTitle, turnLimit: this.turnLimit, compactionFailed: this.compactionFailed, compactionTokens: this.compactionTokens, agentId: this.agentId, delivery: this.waiters && this.delivery === "pending" ? "waiting" as const : this.delivery, role: this.role, model: this.model, status: this.status, turns: this.turns,
 			createdAt: this.createdAt, startedAt: this.startedAt, finishedAt: this.finishedAt, tool: this.tool,
 			toolCalls: this.toolCalls, usage: { ...this.usage }, error: this.error, truncation: this.truncation };
 	}
@@ -250,7 +258,7 @@ export class SessionRuns {
 	private archiveLog = new Map<string, Checkpoint>();
 	private checkpoint(run: Run): Checkpoint {
 		const previous = this.archiveLog.get(run.runId);
-		return { runId: run.runId, taskId: run.panelTaskId, role: run.role, status: run.status,
+		return { runId: run.runId, taskId: run.taskId, role: run.role, status: run.status,
 			delivery: run.delivery, checked: previous?.checked, review: !!run.validation || previous?.review,
 			progress: run.channel?.progress ?? previous?.progress, pendingKind: run.channel ? run.channel.request?.kind : previous?.pendingKind,
 			history: run.channel?.history ?? previous?.history ?? [], updates: run.channel?.updates ?? previous?.updates };
@@ -292,7 +300,7 @@ export class SessionRuns {
 	private restore(data: unknown) {
 		if (data === undefined) return;
 		this.restoredState = true;
-		const { conversations, runs } = data as { conversations: Conversation[]; runs: (RunSummary & { output?: string })[] };
+		const { conversations, runs } = data as { conversations: Conversation[]; runs: (RunSummary & { output?: string; panelTaskId?: string })[] };
 		this.book = new ChangeBook((data as { changes?: Candidate[] }).changes);
 		this.application = (data as { application?: Journal }).application;
 		if (this.application) this.book.get(this.application);
@@ -309,6 +317,15 @@ export class SessionRuns {
 				!builtins.resumable(session.options.role) || "review" in session.options || "permissions" in session.options || "candidate" in session.options ||
 				!Array.isArray(session.history) || !Array.isArray(session.reads) || !session.reads.every(path => typeof path === "string") ||
 				!session.history.every(message => ["user", "assistant", "toolResult", "system"].includes(message.role))) throw invalid();
+			// Older archives kept task identity among the model request options.
+			if ("panelTaskId" in session.options) {
+				const legacy = session.options.panelTaskId;
+				if (typeof legacy === "string") {
+					if (session.taskId && session.taskId !== legacy) throw invalid();
+					Object.assign(session, { taskId: legacy });
+				}
+				delete session.options.panelTaskId;
+			}
 			if (this.archived.has(session.id)) throw invalid();
 			if (session.archivedAt) {
 				this.archived.add(session.id);
@@ -330,7 +347,14 @@ export class SessionRuns {
 				!["queued", "preparing", "running", "cancelling", "interrupted", "completed", "cancelled", "timed_out", "limit_reached", "failed"].includes(item.status)) throw invalid();
 			const run = new Run(item.role, item.model, () => {}, item.runId, item.createdAt);
 			run.agentId = item.agentId;
-			run.panelTaskId = typeof item.panelTaskId === "string" ? item.panelTaskId : undefined;
+			const taskId = item.taskId ?? item.panelTaskId;
+			run.taskId = typeof taskId === "string" ? taskId : undefined;
+			run.executionId = typeof item.executionId === "string" ? item.executionId : undefined;
+			run.nodeId = typeof item.nodeId === "string" ? item.nodeId : undefined;
+			run.resumedFrom = typeof item.resumedFrom === "string" ? item.resumedFrom : undefined;
+			run.independent = item.independent === true;
+			const conversation = this.conversations.get(item.agentId);
+			if (conversation && conversation.taskId !== run.taskId) throw invalid();
 			run.panelTitle = typeof item.panelTitle === "string" ? item.panelTitle.slice(0, 96) : undefined;
 			run.turnLimit = Number.isSafeInteger(item.turnLimit) ? item.turnLimit : undefined;
 			run.startedAt = item.startedAt;
@@ -364,10 +388,10 @@ export class SessionRuns {
 	}
 
 	sessions() {
-		return [...this.conversations.values()].map(({ id, options, model, compaction }) => {
+		return [...this.conversations.values()].map(({ id, taskId, options, model, compaction }) => {
 			const stats = compaction && { count: compaction.count, updatedAt: compaction.updatedAt, before: compaction.before, after: compaction.after, tokens: compaction.tokens };
 			const pending = this.pending(id);
-			return { agentId: id, compaction: stats, persistence: this.persistence(), role: options.role ?? "analysis", model, status: pending[0]?.status ?? "idle", runIds: pending.map(r => r.runId) };
+			return { agentId: id, taskId, compaction: stats, persistence: this.persistence(), role: options.role ?? "analysis", model, status: pending[0]?.status ?? "idle", runIds: pending.map(r => r.runId) };
 		});
 	}
 
@@ -460,11 +484,12 @@ export class SessionRuns {
 		return current.summary();
 	}
 
-	steerRun(ctx: ExtensionToolContext, id: string, message: string, signal?: AbortSignal) {
+	steerRun(ctx: ExtensionToolContext, id: string, message: string, signal?: AbortSignal, binding: Binding = {}) {
 		this.requireWriter();
 		signal?.throwIfAborted();
 		this.store?.check();
 		const run = this.get(id);
+		this.checkBinding(run.taskId, binding);
 		const owner = run.requestOwner;
 		if (!owner || owner.owner !== ctx.sessionManager.getSessionId() || owner.cwd !== ctx.cwd)
 			throw new Error("Run does not accept direct steering");
@@ -472,18 +497,23 @@ export class SessionRuns {
 		return this.steer(run, message);
 	}
 
-	async send(ctx: ExtensionToolContext, id: string, message: string, mode: "steer" | "follow_up" = "follow_up", signal?: AbortSignal) {
+	private checkBinding(owner: string | undefined, binding: Binding) {
+		if (owner !== binding.taskId || (owner && binding.independent)) throw Error("Subagent task mismatch. Select the owning task or spawn a new session.");
+	}
+
+	async send(ctx: ExtensionToolContext, id: string, message: string, mode: "steer" | "follow_up" = "follow_up", signal?: AbortSignal, binding: Binding = {}) {
 		this.requireWriter();
 		signal?.throwIfAborted();
 		this.store?.check();
 		const session = this.conversations.get(id);
 		if (!session || session.owner !== ctx.sessionManager?.getSessionId() || session.cwd !== ctx.cwd) throw new Error("Unknown subagent session");
+		this.checkBinding(session.taskId, binding);
 		if (builtins.get(session.options.role ?? "analysis").requiresRead && !ctx.tools.some(tool => tool.name === "read")) throw new Error("Workspace read unavailable");
 		if (!message.trim() || message.length > 16000) throw new Error("Invalid message");
 		if (!ctx.model || `${ctx.model.provider}/${ctx.model.id}` !== (session.parentModel ?? session.model)) throw new Error("Restore the original model to resume this session");
 		const [current] = this.pending(id);
 		if (current && mode === "steer") return this.steer(current, message);
-		return this.submit(ctx, session.thinking, { ...session.options, task: message }, signal, session);
+		return this.submit(ctx, session.thinking, { ...session.options, task: message }, signal, session, binding);
 	}
 	private closed = false;
 	private observer?: (terminal?: RunSummary) => void;
@@ -681,17 +711,20 @@ export class SessionRuns {
 		}
 	}
 
-	spawn(ctx: ExtensionToolContext, thinkingLevel: Thinking, request: Request, signal?: AbortSignal) {
+	spawn(ctx: ExtensionToolContext, thinkingLevel: Thinking, request: Request, signal?: AbortSignal, binding: Binding = {}) {
 		this.requireWriter();
-		return this.submit(ctx, thinkingLevel, request, signal);
+		return this.submit(ctx, thinkingLevel, request, signal, undefined, binding);
 	}
 
-	private async submit(ctx: ExtensionToolContext, thinkingLevel: Thinking, request: Request, signal?: AbortSignal, previous?: Conversation) {
+	private async submit(ctx: ExtensionToolContext, thinkingLevel: Thinking, request: Request, signal: AbortSignal | undefined, previous: Conversation | undefined, binding: Binding) {
 		request = structuredClone(request);
 		const { task, files = [], directories = [] } = request;
 		const { modelRegistry } = ctx;
 		const resolved = builtins.resolve(request, ctx, thinkingLevel);
 		const { role, model, plan } = resolved;
+		const taskId = plan.taskId ?? binding.taskId;
+		if ((taskId && binding.independent) || (binding.nodeId && !taskId) || (binding.taskId && binding.taskId !== taskId))
+			throw Error("Conflicting subagent task ownership");
 		const { grants } = plan;
 		thinkingLevel = resolved.thinking;
 		// Registered roles share a profile. Drafts use Explorer budgets but Worker tools.
@@ -737,7 +770,7 @@ export class SessionRuns {
 			const session = changed.agentId && this.conversations.get(changed.agentId);
 			if (session) session.lastActivity = Date.now();
 			if (changed.changes) {
-				this.book.submit(changed.changes, changed.runId, changed.panelTaskId);
+				this.book.submit(changed.changes, changed.runId, changed.taskId);
 				changed.changes = undefined;
 			}
 			if (!changed.active || (changed.agentId && (changed.status !== "running" || !changed.tool))) this.save();
@@ -748,28 +781,34 @@ export class SessionRuns {
 				this.drain();
 			}
 		});
-		run.panelTaskId = plan.taskId ?? request.panelTaskId;
+		run.taskId = taskId;
+		run.executionId = binding.executionId;
+		run.nodeId = binding.nodeId;
+		run.independent = binding.independent;
 		run.turnLimit = maxTurns;
 		run.maxTokens = maxTokens;
 		run.timeoutMs = timeoutMs;
 		this.monitorRuns();
 		const target = grants?.edit?.[0] ?? grants?.create?.[0] ?? files[0];
 		run.panelTitle = request.panelTitle?.trim() || plan.title || target?.split(/[\\/]/).pop();
-		this.runs.set(run.runId, run);
-		this.host?.started?.(run.summary());
 		const ownerId = ctx.sessionManager?.getSessionId();
 		if (grants) run.intents = new Set([...(grants.edit ?? []), ...(grants.create ?? [])]);
 		const conversation: Conversation | undefined = !role.resumable ? undefined : previous ?? {
 			engine: "session", createdAt: run.createdAt, lastActivity: run.createdAt, tokens: 0,
 			id: randomUUID(), owner: ownerId, cwd: ctx.cwd, model: run.model, thinking: thinkingLevel, history: [], reads: [],
 			parentModel: ctx.model && `${ctx.model.provider}/${ctx.model.id}`,
-			options: { role: request.role, excludeTools: request.excludeTools, input: request.input, panelTaskId: run.panelTaskId, panelTitle: run.panelTitle, files: [...files], directories: [...directories], maxTokens, maxTurns, timeoutMs },
+			taskId,
+			options: { role: request.role, excludeTools: request.excludeTools, input: request.input, panelTitle: run.panelTitle, files: [...files], directories: [...directories], maxTokens, maxTurns, timeoutMs },
 		};
+		this.runs.set(run.runId, run);
 		if (conversation) {
+			run.resumedFrom = conversation.lastRunId;
+			conversation.lastRunId = run.runId;
 			conversation.lastActivity = Date.now();
 			run.agentId = conversation.id;
 			this.conversations.set(conversation.id, conversation);
 		}
+		this.host?.started?.(run.summary());
 		if (resolved.capability !== "workspace" && resolved.capability !== "candidate")
 			run.requestOwner = { owner: ownerId, cwd: ctx.cwd, reads: conversation?.reads ?? [] };
 		const selected = model;
@@ -941,9 +980,9 @@ export class SessionRuns {
 
 	reviewActivity(id: string) { return this.runs.get(id)?.reviewActivity?.view(); }
 
-	list() {
+	list(taskId?: string) {
 		let intents: ReturnType<SessionRuns["coordination"]>["intents"] | undefined;
-		return [...this.runs.values()].map(run => {
+		return [...this.runs.values()].filter(run => taskId === undefined || run.taskId === taskId).map(run => {
 			const { history: _history, ...summary } = this.inspect(run.runId);
 			return { ...summary, ...(run.intents && run.active ? { writeIntents: (intents ??= this.coordination().intents).filter(item => item.runs.includes(run.runId)) } : {}) };
 		});
@@ -997,7 +1036,7 @@ export class SessionRuns {
 		this.requireWriter();
 		if (this.application || this.applying || this.book.get(source).status !== "submitted") throw new Error("Stale merge source");
 		const next = new ChangeBook(this.book.snapshot());
-		next.submit(merged, `merge:${source.digest}`, source.taskId ?? this.runs.get(source.runId)?.panelTaskId ?? this.archiveLog.get(source.runId)?.taskId);
+		next.submit(merged, `merge:${source.digest}`, source.taskId ?? this.runs.get(source.runId)?.taskId ?? this.archiveLog.get(source.runId)?.taskId);
 		this.store?.save({ ...this.snapshot(), changes: next.snapshot() });
 		this.book = next;
 		return next.list().find(item => item.id === merged.id);
