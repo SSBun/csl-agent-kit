@@ -10,8 +10,8 @@ import { store } from "./task-store.ts";
 import type { BrowseRow } from "./task-browser.ts";
 import type { PlanStep, TaskSummary } from "./workspace-preview.ts";
 
-export type Item = { proposalIds?: string[]; proposalId?: string; tags?: string[]; id: string; title: string; status: string; };
-type Node = Item & { tracking?: { mode: "none" | "count" | "milestone" | "open"; total?: number; unit?: string; milestones?: unknown[] }; progress?: StepProgress; version?: number; startedAt?: string; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
+export type Item = { startedAt?: string; proposalIds?: string[]; proposalId?: string; tags?: string[]; id: string; title: string; status: string; };
+type Node = Item & { tracking?: { mode: "none" | "count" | "milestone" | "open"; total?: number; unit?: string; milestones?: unknown[] }; progress?: StepProgress; version?: number; finishedAt?: string; taskId?: string; reason?: string; result?: string; waitingFor?: string[] };
 export type Task = Item & RecordFields & {
 	original?: string; origin?: { status: string; targetStates: Record<string, string>; reports: { integrity: string }[] };
 	nodes: Node[]; edges: { from: string; to: string; kind: string }[]; graphHash?: string;
@@ -167,8 +167,14 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 	}
 	return sections;
 }
+function taskStartTime(date: Date) {
+	if (!Number.isFinite(date.getTime())) return "----- --:--";
+	const pad = (n: number) => String(n).padStart(2, "0");
+	return `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export function taskPages(items: Item[], read: ReadTask, cwd?: string, activity?: Activity): BrowseRow[] {
-	return items.map(t => ({ key: t.id, proposalId: t.proposalId, title: clean(t.title), status: status(t), ...taskDetail(read, t.id, cwd, activity) }));
+	return items.map(t => ({ key: t.id, startTime: taskStartTime(new Date(t.startedAt ?? "")), proposalId: t.proposalId, title: clean(t.title), status: status(t), ...taskDetail(read, t.id, cwd, activity) }));
 }
 
 // Read only generated document links. Never resolve a path supplied by the index.

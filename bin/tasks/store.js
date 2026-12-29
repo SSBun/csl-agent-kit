@@ -339,7 +339,7 @@ function store(workspace, operation, kind, key, input, interactive = false) {
         const { id, title, status, version, references, updatedAt } = item;
         const proposalId = item.proposalId;
         if (input?.proposalId && proposalId !== input.proposalId) return [];
-        return [{ id, title, status, version, proposalId, proposalIds: references?.filter(r => r.kind === "proposal").map(r => r.id), updatedAt }];
+        return [{ id, title, status, version, proposalId, proposalIds: references?.filter(r => r.kind === "proposal").map(r => r.id), startedAt: item.startedAt, updatedAt }];
       }).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     }
     if (operation === "progress-history" && kind === "task") return progressHistory(root, load(root, kind, key), input);

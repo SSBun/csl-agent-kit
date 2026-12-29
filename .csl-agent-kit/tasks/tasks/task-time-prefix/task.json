@@ -1,0 +1,81 @@
+{
+  "schema": "task/v3",
+  "id": "task-time-prefix",
+  "title": "工作区任务列表显示灰色执行时间",
+  "version": 7,
+  "updatedAt": "2026-12-29T03:22:58.445Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T03:21:44.241Z",
+  "scope": "工作区任务行",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "time",
+      "description": "编号标题前以弱灰色显示执行时间并保留选中高亮"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "单个列表行展示调整",
+  "steps": [],
+  "startedAt": "2026-12-29T03:21:50.780Z",
+  "results": {
+    "time": "使用工作区真实列表及模拟主题调用 browseTasks 渲染，选中行显示 dim 12-29 11:21 后接 accent T1 标题，普通行显示 dim 12-29 11:02。排序仍按 updatedAt。git diff --check 通过。"
+  },
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "time"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/store.js",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "time"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "time"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "工作区任务行显示本地开始时间，窄屏优先标题。未运行测试套件。",
+  "required": false,
+  "review": {
+    "reason": "展示范围明确，列表仅读取已有时间，排序和状态不变，缺失值有占位。已直接验证两种行渲染，显示问题可逆且风险低，无强制审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "bin/tasks/store.js"
+      },
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/task-browser.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "880489fed2ba3250f4cf87b2a58b366b20d40a58d926a9c94406858e3ee6d423",
+    "snapshot": "snapshot:task-time-prefix:880489fed2ba3250f4cf87b2a58b366b20d40a58d926a9c94406858e3ee6d423"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T03:22:58.445Z",
+    "evidence": "Completion checks passed for snapshot:task-time-prefix:880489fed2ba3250f4cf87b2a58b366b20d40a58d926a9c94406858e3ee6d423 (not_required)."
+  },
+  "completedAt": "2026-12-29T03:22:58.445Z"
+}
