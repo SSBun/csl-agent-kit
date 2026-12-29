@@ -1,0 +1,101 @@
+{
+  "schema": "task/v3",
+  "id": "guard-design-report",
+  "title": "Guard 2.0 设计与推广资料",
+  "version": 11,
+  "updatedAt": "2026-12-29T07:14:44.838Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T07:11:14.879Z",
+  "alignmentTarget": {
+    "outcome": "将 Guard 最新系统设计整理为详尽的中文报告，收录到 P9 提案 guard-system-2，供后续 README 和网站使用。",
+    "doneWhen": [
+      "报告讲清产品价值、架构分工、五种组合、执行流程、权限、故障恢复与实际使用场景。",
+      "以当前实现和验收记录区分已验证能力、限制与后续方向，提供可追溯来源和可复用的推广素材。",
+      "从 P9 能直接找到并阅读报告，保留原有提案内容和草稿状态。"
+    ],
+    "boundaries": [
+      "仅更新提案及相关报告记录，不修改产品代码、README 或网站，不对外发布。"
+    ]
+  },
+  "scope": "将 Guard 最新系统设计整理为详尽的中文报告，收录到 P9 提案 guard-system-2，供后续 README 和网站使用。",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "report",
+      "description": "将 Guard 最新系统设计整理为详尽的中文报告，收录到 P9 提案 guard-system-2，供后续 README 和网站使用。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "draft",
+      "description": "核实版本与验收，撰写报告",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "attach",
+      "description": "关联 P9 并验证可读性",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T07:11:14.927Z",
+  "states": {
+    "draft": {
+      "status": "completed",
+      "startedAt": "2026-12-29T07:11:15.016Z",
+      "result": "核对当前入口、组合、任务权限、旧提案问题及正式安装日志，完成 11 节报告。",
+      "finishedAt": "2026-12-29T07:14:29.777Z"
+    },
+    "attach": {
+      "status": "completed",
+      "startedAt": "2026-12-29T07:14:29.952Z",
+      "result": "P9 草稿 v2 保留原文与两条原资源。正文链接和 artifact 均指向同一报告，11 节、27 个相对链接均可定位，三个 JSON 示例可解析。验收引用历史日志，未重新测试。",
+      "finishedAt": "2026-12-29T07:14:44.587Z"
+    }
+  },
+  "results": {
+    "report": "P9 草稿 v2 保留原文与两条原资源。正文链接和 artifact 均指向同一报告，11 节、27 个相对链接均可定位，三个 JSON 示例可解析。验收引用历史日志，未重新测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "design",
+      "kind": "report",
+      "targetIds": [
+        "report"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-design-report/artifacts/guard-system-2.md",
+      "label": "Guard 2.0 系统设计与推广报告",
+      "change": "created"
+    }
+  ],
+  "summary": "P9 草稿 v2 保留原文与两条原资源。正文链接和 artifact 均指向同一报告，11 节、27 个相对链接均可定位，三个 JSON 示例可解析。验收引用历史日志，未重新测试。",
+  "required": false,
+  "review": {
+    "reason": "仅内部草稿与报告，未变更程序、授权或发布内容。原文保留，版本可追溯，链接与结构已直接核对，风险低且可恢复。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/proposals/guard-system-2/proposal.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-design-report/artifacts/guard-system-2.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "003c900ae0fce42d63c990d2b7686432d8d79ade2305024b2ddd41f8d1b922cf",
+    "snapshot": "snapshot:guard-design-report:003c900ae0fce42d63c990d2b7686432d8d79ade2305024b2ddd41f8d1b922cf"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T07:14:44.838Z",
+    "evidence": "Completion checks passed for snapshot:guard-design-report:003c900ae0fce42d63c990d2b7686432d8d79ade2305024b2ddd41f8d1b922cf (not_required)."
+  },
+  "completedAt": "2026-12-29T07:14:44.838Z"
+}

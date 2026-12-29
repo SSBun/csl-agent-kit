@@ -1,0 +1,714 @@
+{
+  "schema": "task/v3",
+  "id": "guard-v2-cutover",
+  "title": "Guard 2.0 生产替换",
+  "version": 13,
+  "updatedAt": "2026-12-29T06:58:21.997Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T06:27:07.248Z",
+  "alignmentTarget": {
+    "outcome": "完成 Guard 2.0，替换仓库中的旧 Guard，并验证正式安装后的真实执行。",
+    "doneWhen": [
+      "五种 Mission 均通过真实 Pi 入口执行，Task 与 Subagent 保持独立。",
+      "验证 Chat 管理、只读面板、权限、中断恢复、未知结果保护、安装与禁用回归。",
+      "记录最终 E2E 证据、独立审查结果及剩余限制。"
+    ],
+    "boundaries": [
+      "在隔离环境验收后切换仓库源码。保留用户数据和并行改动，不重启当前会话，不发布或推送。"
+    ]
+  },
+  "scope": "完成 Guard 2.0，替换仓库中的旧 Guard，并验证正式安装后的真实执行。",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "delivery",
+      "description": "完成 Guard 2.0，替换仓库中的旧 Guard，并验证正式安装后的真实执行。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "host",
+      "description": "宿主与执行集成",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "accept",
+      "description": "隔离安装验收",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "cutover",
+      "description": "替换及最终回归",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T06:27:07.299Z",
+  "states": {
+    "host": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:27:07.404Z",
+      "result": "宿主任务工具、独立评估、定时及身份关联已通过真实 Pi 测试",
+      "finishedAt": "2026-12-29T06:44:08.882Z"
+    },
+    "accept": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:44:08.963Z",
+      "result": "隔离安装 SDK 8 项和 12 条 CLI 链路通过",
+      "finishedAt": "2026-12-29T06:44:09.075Z"
+    },
+    "cutover": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:44:09.162Z",
+      "result": "Guard 2.0 已替换源码，Pi 1.11.0 真实安装 12 条终端链和 SDK 8 项通过，核心 64、子系统 70、本地模型 5 项通过。主代理使用回环脚本，真实模型额外验证 Goal，未完整重放历史组合。详见验收报告。",
+      "finishedAt": "2026-12-29T06:53:38.799Z"
+    }
+  },
+  "results": {
+    "delivery": "Guard 2.0 已替换源码，Pi 1.11.0 真实安装 12 条终端链和 SDK 8 项通过，核心 64、子系统 70、本地模型 5 项通过。主代理使用回环脚本，真实模型额外验证 Goal，未完整重放历史组合。详见验收报告。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "out-0",
+      "kind": "report",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/artifacts/results.md"
+    },
+    {
+      "id": "out-1",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/extensions/csl-guard.ts"
+    },
+    {
+      "id": "out-2",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "out-3",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/task-actions.ts"
+    },
+    {
+      "id": "out-4",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/guard-delivery.ts"
+    },
+    {
+      "id": "out-5",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/subagent-assessment.ts"
+    },
+    {
+      "id": "out-6",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/subagent-exposure.ts"
+    },
+    {
+      "id": "out-7",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/subagent-evaluator.ts"
+    },
+    {
+      "id": "out-8",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/lib/execution-control.ts"
+    },
+    {
+      "id": "out-9",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/GUARDS.md"
+    },
+    {
+      "id": "out-10",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "tests/run-pi-tests.js"
+    },
+    {
+      "id": "out-11",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-runtime/README.md"
+    },
+    {
+      "id": "out-12",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/ARCHITECTURE.md"
+    },
+    {
+      "id": "out-13",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "skills/meta/agent-guard/SKILL.md"
+    },
+    {
+      "id": "out-14",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "skills/meta/agent-guard/references/tool-contract.md"
+    },
+    {
+      "id": "out-15",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/calendar.mjs"
+    },
+    {
+      "id": "out-16",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/composition.mjs"
+    },
+    {
+      "id": "out-17",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/connect.mjs"
+    },
+    {
+      "id": "out-18",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/evaluator.mjs"
+    },
+    {
+      "id": "out-19",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/messenger.mjs"
+    },
+    {
+      "id": "out-20",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/mission-store.mjs"
+    },
+    {
+      "id": "out-21",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/observer.mjs"
+    },
+    {
+      "id": "out-22",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/pi-session.mjs"
+    },
+    {
+      "id": "out-23",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/runtime.mjs"
+    },
+    {
+      "id": "out-24",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/scheduler.mjs"
+    },
+    {
+      "id": "out-25",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "pi/guard-v2/session-lock.mjs"
+    },
+    {
+      "id": "out-26",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/abort.e2e.mjs"
+    },
+    {
+      "id": "out-27",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/calendar.test.mjs"
+    },
+    {
+      "id": "out-28",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/evaluator.test.mjs"
+    },
+    {
+      "id": "out-29",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/goal.e2e.mjs"
+    },
+    {
+      "id": "out-30",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/hybrid-a.e2e.mjs"
+    },
+    {
+      "id": "out-31",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/hybrid-b.e2e.mjs"
+    },
+    {
+      "id": "out-32",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/hybrid-c.e2e.mjs"
+    },
+    {
+      "id": "out-33",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/local-model.live.mjs"
+    },
+    {
+      "id": "out-34",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/lock.integration.mjs"
+    },
+    {
+      "id": "out-35",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/loop.e2e.mjs"
+    },
+    {
+      "id": "out-36",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/messenger.test.mjs"
+    },
+    {
+      "id": "out-37",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/mission-store.test.mjs"
+    },
+    {
+      "id": "out-38",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/observer.test.mjs"
+    },
+    {
+      "id": "out-39",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/pi-host.mjs"
+    },
+    {
+      "id": "out-40",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/premerge.live.mjs"
+    },
+    {
+      "id": "out-41",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/recipes.py"
+    },
+    {
+      "id": "out-42",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/restart.integration.mjs"
+    },
+    {
+      "id": "out-43",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/runtime.integration.mjs"
+    },
+    {
+      "id": "out-44",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/sandbox-extension.mjs"
+    },
+    {
+      "id": "out-45",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/scheduler.test.mjs"
+    },
+    {
+      "id": "out-46",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/terminal.py"
+    },
+    {
+      "id": "out-47",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": "experiments/guard-v2/test/update.integration.mjs"
+    },
+    {
+      "id": "out-48",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/candidate.log"
+    },
+    {
+      "id": "out-49",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/core.log"
+    },
+    {
+      "id": "out-50",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/installed.log"
+    },
+    {
+      "id": "out-51",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/live.log"
+    },
+    {
+      "id": "out-52",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/model.log"
+    },
+    {
+      "id": "out-53",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/skill.log"
+    },
+    {
+      "id": "out-54",
+      "kind": "file",
+      "targetIds": [
+        "delivery"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/systems.log"
+    }
+  ],
+  "summary": "Guard 2.0 已替换源码，Pi 1.11.0 真实安装 12 条终端链和 SDK 8 项通过，核心 64、子系统 70、本地模型 5 项通过。主代理使用回环脚本，真实模型额外验证 Goal，未完整重放历史组合。详见验收报告。",
+  "review": {
+    "reason": "正式安装、执行权限及中断安全",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/artifacts/results.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/candidate.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/core.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/installed.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/live.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/model.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/skill.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-v2-cutover/evidence/systems.log"
+      },
+      {
+        "file": "experiments/guard-runtime/README.md"
+      },
+      {
+        "file": "experiments/guard-v2/ARCHITECTURE.md"
+      },
+      {
+        "file": "experiments/guard-v2/test/abort.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/calendar.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/evaluator.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/goal.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-a.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-b.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-c.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/local-model.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/lock.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/loop.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/messenger.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/mission-store.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/observer.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/pi-host.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/premerge.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/recipes.py"
+      },
+      {
+        "file": "experiments/guard-v2/test/restart.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/runtime.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/sandbox-extension.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/scheduler.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/terminal.py"
+      },
+      {
+        "file": "experiments/guard-v2/test/update.integration.mjs"
+      },
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/guard-v2/calendar.mjs"
+      },
+      {
+        "file": "pi/guard-v2/composition.mjs"
+      },
+      {
+        "file": "pi/guard-v2/connect.mjs"
+      },
+      {
+        "file": "pi/guard-v2/evaluator.mjs"
+      },
+      {
+        "file": "pi/guard-v2/messenger.mjs"
+      },
+      {
+        "file": "pi/guard-v2/mission-store.mjs"
+      },
+      {
+        "file": "pi/guard-v2/observer.mjs"
+      },
+      {
+        "file": "pi/guard-v2/pi-session.mjs"
+      },
+      {
+        "file": "pi/guard-v2/runtime.mjs"
+      },
+      {
+        "file": "pi/guard-v2/scheduler.mjs"
+      },
+      {
+        "file": "pi/guard-v2/session-lock.mjs"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/guard-delivery.ts"
+      },
+      {
+        "file": "pi/lib/subagent-assessment.ts"
+      },
+      {
+        "file": "pi/lib/subagent-evaluator.ts"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts"
+      },
+      {
+        "file": "pi/lib/task-actions.ts"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md"
+      },
+      {
+        "file": "tests/run-pi-tests.js"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e24a87541713842f5aab230616b72a1e134ce30db6bc9111db4db6a679696a11",
+    "snapshot": "snapshot:guard-v2-cutover:e24a87541713842f5aab230616b72a1e134ce30db6bc9111db4db6a679696a11",
+    "unavailable": "Reviewer a67de5fa-6141-4c3b-830b-db1d492bc126 240 秒超时，未返回报告。主代理核验正式包、12 条终端链和 8 项 SDK 日志、核心 64 项、子系统 70 项、本地模型 5 项、技能与类型检查。历史场景覆盖及外部操作边界见报告，不声称独立批准。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T06:58:21.997Z",
+      "kind": "review",
+      "text": "Reviewer a67de5fa-6141-4c3b-830b-db1d492bc126 240 秒超时，未返回报告。主代理核验正式包、12 条终端链和 8 项 SDK 日志、核心 64 项、子系统 70 项、本地模型 5 项、技能与类型检查。历史场景覆盖及外部操作边界见报告，不声称独立批准。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T06:58:21.997Z",
+    "evidence": "Completion checks passed for snapshot:guard-v2-cutover:e24a87541713842f5aab230616b72a1e134ce30db6bc9111db4db6a679696a11 (no report).",
+    "limitations": [
+      "Reviewer a67de5fa-6141-4c3b-830b-db1d492bc126 240 秒超时，未返回报告。主代理核验正式包、12 条终端链和 8 项 SDK 日志、核心 64 项、子系统 70 项、本地模型 5 项、技能与类型检查。历史场景覆盖及外部操作边界见报告，不声称独立批准。"
+    ]
+  },
+  "completedAt": "2026-12-29T06:58:21.997Z"
+}

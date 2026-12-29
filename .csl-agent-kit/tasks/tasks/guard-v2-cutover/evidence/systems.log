@@ -1,0 +1,453 @@
+TAP version 13
+# (node:94777) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/pi/lib/subagent-apply.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:94777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+  ---
+  duration_ms: 135.067833
+  type: 'test'
+  ...
+# Subtest: partial write retains journal and recovery never writes
+ok 2 - partial write retains journal and recovery never writes
+  ---
+  duration_ms: 94.277791
+  type: 'test'
+  ...
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+  ---
+  duration_ms: 41.889875
+  type: 'test'
+  ...
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+ok 4 - candidate reviewer requires all pages and rejects revision and workspace drift
+  ---
+  duration_ms: 29.02325
+  type: 'test'
+  ...
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 5 - three-way rebase preserves disjoint edits and rejects overlap without writing
+  ---
+  duration_ms: 25.895625
+  type: 'test'
+  ...
+# Subtest: physical view gates creation and command separately and stages only selected content
+ok 6 - physical view gates creation and command separately and stages only selected content
+  ---
+  duration_ms: 96.389292
+  type: 'test'
+  ...
+# Subtest: aborted application never starts writing
+ok 7 - aborted application never starts writing
+  ---
+  duration_ms: 54.690791
+  type: 'test'
+  ...
+# (node:94778) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/pi/lib/subagent-overlay.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+ok 8 - drafts pin the authorized working text and isolate edits and queries
+  ---
+  duration_ms: 887.0115
+  type: 'test'
+  ...
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+ok 9 - invalid scope, host denial, collisions and interrupted reads fail closed
+  ---
+  duration_ms: 26.63175
+  type: 'test'
+  ...
+# (node:94779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/pi/lib/subagent-store.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:94779) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+ok 10 - cleanup protects current parents, changed ownership and stale previews
+  ---
+  duration_ms: 199.765
+  type: 'test'
+  ...
+# Subtest: archived statistics stay frozen after another instance saves
+ok 11 - archived statistics stay frozen after another instance saves
+  ---
+  duration_ms: 20.758125
+  type: 'test'
+  ...
+# (node:94780) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/pi/lib/subagent-runtime.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Worker session isolates edits, restores frozen candidates and revokes active drafts
+ok 12 - Worker session isolates edits, restores frozen candidates and revokes active drafts
+  ---
+  duration_ms: 1005.827709
+  type: 'test'
+  ...
+# Subtest: worker edit approval, scope and cumulative budget
+ok 13 - worker edit approval, scope and cumulative budget
+  ---
+  duration_ms: 16.731875
+  type: 'test'
+  ...
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+ok 14 - frozen change sets survive restart without grants and reject stale revisions
+  ---
+  duration_ms: 27.055708
+  type: 'test'
+  ...
+# Subtest: two active Workers announce overlapping intents until cancellation
+ok 15 - two active Workers announce overlapping intents until cancellation
+  ---
+  duration_ms: 14.684583
+  type: 'test'
+  ...
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 16 - candidate review has fresh tools and rechecks the bound revision at retrieval
+  ---
+  duration_ms: 34.232875
+  type: 'test'
+  ...
+# Subtest: denial and revocation grant no draft access
+ok 17 - denial and revocation grant no draft access
+  ---
+  duration_ms: 22.429625
+  type: 'test'
+  ...
+# (node:94781) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/pi/lib/subagent-roles.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.rUYzPnMpoV/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+ok 18 - role tools read only on demand, track pagination and invalidate changed evidence
+  ---
+  duration_ms: 477.499209
+  type: 'test'
+  ...
+# Subtest: partial review records limits while an unchecked report has no verdict
+ok 19 - partial review records limits while an unchecked report has no verdict
+  ---
+  duration_ms: 2.886083
+  type: 'test'
+  ...
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+ok 20 - Explorer questions interrupt waits and replies are scoped to a pending request
+  ---
+  duration_ms: 547.778583
+  type: 'test'
+  ...
+# Subtest: repeated questions and progress share no quota and cancellation leaves no reusable approval
+ok 21 - repeated questions and progress share no quota and cancellation leaves no reusable approval
+  ---
+  duration_ms: 0.838666
+  type: 'test'
+  ...
+# Subtest: parent receipts isolate batches, preserve findings and allow late acknowledgement
+ok 22 - parent receipts isolate batches, preserve findings and allow late acknowledgement
+  ---
+  duration_ms: 0.323792
+  type: 'test'
+  ...
+# Subtest: each analysis has fresh context, parent communication only and an independent run handle
+ok 23 - each analysis has fresh context, parent communication only and an independent run handle
+  ---
+  duration_ms: 7.253292
+  type: 'test'
+  ...
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 24 - new runs read role budgets, explicit options win and continuation keeps the original budget
+  ---
+  duration_ms: 53.773667
+  type: 'test'
+  ...
+# Subtest: Pi compaction projects history without replacing the original transcript
+ok 25 - Pi compaction projects history without replacing the original transcript
+  ---
+  duration_ms: 8.841458
+  type: 'test'
+  ...
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+ok 26 - continuations serialize by identity, retain prior answers and close independently
+  ---
+  duration_ms: 2.30425
+  type: 'test'
+  ...
+# Subtest: preparation reserves capacity, honors read denial and isolates cancellation
+ok 27 - preparation reserves capacity, honors read denial and isolates cancellation
+  ---
+  duration_ms: 9.472125
+  type: 'test'
+  ...
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+ok 28 - saved conversations restore without replaying runs or reopening closed identities
+  ---
+  duration_ms: 4.179542
+  type: 'test'
+  ...
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 29 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+  ---
+  duration_ms: 118.183916
+  type: 'test'
+  ...
+# Subtest: group waits reserve results, expose budgets and release other runs after any
+ok 30 - group waits reserve results, expose budgets and release other runs after any
+  ---
+  duration_ms: 2.485792
+  type: 'test'
+  ...
+# Subtest: stalled run alerts interrupt waits and pending questions expire on restart
+ok 31 - stalled run alerts interrupt waits and pending questions expire on restart
+  ---
+  duration_ms: 1.68075
+  type: 'test'
+  ...
+# Subtest: deadline cancels a pending question and classifies the failure
+ok 32 - deadline cancels a pending question and classifies the failure
+  ---
+  duration_ms: 261.134208
+  type: 'test'
+  ...
+# Subtest: queued work emits a single alert, then starts normally when capacity returns
+ok 33 - queued work emits a single alert, then starts normally when capacity returns
+  ---
+  duration_ms: 65.900334
+  type: 'test'
+  ...
+# (node:94781) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: other run question interrupts an active wait and survives failed sends
+ok 34 - other run question interrupts an active wait and survives failed sends
+  ---
+  duration_ms: 156.828208
+  type: 'test'
+  ...
+# Subtest: Full Agent recalls only current project hits and verifies their sources
+ok 35 - Full Agent recalls only current project hits and verifies their sources
+  ---
+  duration_ms: 1445.997834
+  type: 'test'
+  ...
+# Subtest: Agent delegation checks exact grants and isolates parent resources without per-call prompts
+ok 36 - Agent delegation checks exact grants and isolates parent resources without per-call prompts
+  ---
+  duration_ms: 52.075875
+  type: 'test'
+  ...
+# Subtest: merged and revised drafts retain task ownership after restart
+ok 37 - merged and revised drafts retain task ownership after restart
+  ---
+  duration_ms: 18.209416
+  type: 'test'
+  ...
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 38 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+  ---
+  duration_ms: 23.992625
+  type: 'test'
+  ...
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+ok 39 - Explorer session uses scoped tools even for Pi built-in names
+  ---
+  duration_ms: 18.028125
+  type: 'test'
+  ...
+# Subtest: Analysis always uses a session, including legacy settings and history
+ok 40 - Analysis always uses a session, including legacy settings and history
+  ---
+  duration_ms: 19.1805
+  type: 'test'
+  ...
+# Subtest: capacity settings validate limits, bound dispatch and preserve unclaimed runs after shrinking
+ok 41 - capacity settings validate limits, bound dispatch and preserve unclaimed runs after shrinking
+  ---
+  duration_ms: 500.4665
+  type: 'test'
+  ...
+# Subtest: ten full bursts preserve IDs, bounded concurrency, output routing and queued cancellation
+ok 42 - ten full bursts preserve IDs, bounded concurrency, output routing and queued cancellation
+  ---
+  duration_ms: 160.700041
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=true)
+ok 43 - unclaimed terminal records survive backpressure (host=true)
+  ---
+  duration_ms: 114.467292
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=false)
+ok 44 - unclaimed terminal records survive backpressure (host=false)
+  ---
+  duration_ms: 108.114333
+  type: 'test'
+  ...
+# Subtest: terminal events are unique and partial output remains identifiable
+ok 45 - terminal events are unique and partial output remains identifiable
+  ---
+  duration_ms: 1.54425
+  type: 'test'
+  ...
+# Subtest: reject old storage without modifying the marker or accepting a partial root
+ok 46 - reject old storage without modifying the marker or accepting a partial root
+  ---
+  duration_ms: 53.108291
+  type: 'test'
+  ...
+# Subtest: reject incomplete plans on create and revise without publishing records
+ok 47 - reject incomplete plans on create and revise without publishing records
+  ---
+  duration_ms: 746.667875
+  type: 'test'
+  ...
+# Subtest: reserved child cannot run until the parent graph is registered and active
+ok 48 - reserved child cannot run until the parent graph is registered and active
+  ---
+  duration_ms: 495.128791
+  type: 'test'
+  ...
+# Subtest: completion requires current none evidence
+ok 49 - completion requires current none evidence
+  ---
+  duration_ms: 429.02475
+  type: 'test'
+  ...
+# Subtest: completion requires current count evidence
+ok 50 - completion requires current count evidence
+  ---
+  duration_ms: 559.206958
+  type: 'test'
+  ...
+# Subtest: completion requires current milestone evidence
+ok 51 - completion requires current milestone evidence
+  ---
+  duration_ms: 544.277542
+  type: 'test'
+  ...
+# Subtest: completion requires current open evidence
+ok 52 - completion requires current open evidence
+  ---
+  duration_ms: 256.933167
+  type: 'test'
+  ...
+# Subtest: restart fences a previously complete attempt and stale writers
+ok 53 - restart fences a previously complete attempt and stale writers
+  ---
+  duration_ms: 1086.650083
+  type: 'test'
+  ...
+# Subtest: alignment content survives replanning independently of execution targets
+ok 54 - alignment content survives replanning independently of execution targets
+  ---
+  duration_ms: 544.372542
+  type: 'test'
+  ...
+# Subtest: owner can record review limits after file edits without claiming a pass
+ok 55 - owner can record review limits after file edits without claiming a pass
+  ---
+  duration_ms: 535.213875
+  type: 'test'
+  ...
+# Subtest: task feedback survives changes to the task record and reviewed files but stays bound to its round
+ok 56 - task feedback survives changes to the task record and reviewed files but stays bound to its round
+  ---
+  duration_ms: 659.691459
+  type: 'test'
+  ...
+# Subtest: omitted findings survive another round until the owner records a disposition
+ok 57 - omitted findings survive another round until the owner records a disposition
+  ---
+  duration_ms: 1114.56325
+  type: 'test'
+  ...
+# Subtest: short cross-process contention waits without replaying the action
+ok 58 - short cross-process contention waits without replaying the action
+  ---
+  duration_ms: 467.70975
+  type: 'test'
+  ...
+# Subtest: eight concurrent clients publish and list distinct tasks without losing records
+ok 59 - eight concurrent clients publish and list distinct tasks without losing records
+  ---
+  duration_ms: 4947.968167
+  type: 'test'
+  ...
+# Subtest: complete records bind criterion observations to the current deliverables
+ok 60 - complete records bind criterion observations to the current deliverables
+  ---
+  duration_ms: 367.685875
+  type: 'test'
+  ...
+# Subtest: steps promote to a graph without copying children or agent histories
+ok 61 - steps promote to a graph without copying children or agent histories
+  ---
+  duration_ms: 693.854792
+  type: 'test'
+  ...
+# Subtest: invalid or incomplete event lines block changes before publishing a journal
+ok 62 - invalid or incomplete event lines block changes before publishing a journal
+  ---
+  duration_ms: 207.151959
+  type: 'test'
+  ...
+# Subtest: recovery finishes a published transaction without duplicate events
+ok 63 - recovery finishes a published transaction without duplicate events
+  ---
+  duration_ms: 130.433291
+  type: 'test'
+  ...
+# Subtest: completed child can change proposal ownership without invalidating its accepted result
+ok 64 - completed child can change proposal ownership without invalidating its accepted result
+  ---
+  duration_ms: 752.881125
+  type: 'test'
+  ...
+# Subtest: progress commit recovers once and plan revision keeps old progress out of the live step
+ok 65 - progress commit recovers once and plan revision keeps old progress out of the live step
+  ---
+  duration_ms: 771.770417
+  type: 'test'
+  ...
+# Subtest: init is idempotent and Markdown is ignored without weakening lock checks
+ok 66 - init is idempotent and Markdown is ignored without weakening lock checks
+  ---
+  duration_ms: 42.717959
+  type: 'test'
+  ...
+# Subtest: pause restores only interrupted work to ready
+ok 67 - pause restores only interrupted work to ready
+  ---
+  duration_ms: 442.108584
+  type: 'test'
+  ...
+# Subtest: block restores only interrupted work to ready
+ok 68 - block restores only interrupted work to ready
+  ---
+  duration_ms: 488.232875
+  type: 'test'
+  ...
+# Subtest: review lock invalidates exemption and survives reset
+ok 69 - review lock invalidates exemption and survives reset
+  ---
+  duration_ms: 417.602917
+  type: 'test'
+  ...
+# Subtest: parallel branches must join before acceptance but file edits do not expire assessment
+ok 70 - parallel branches must join before acceptance but file edits do not expire assessment
+  ---
+  duration_ms: 1601.729959
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14262.334709

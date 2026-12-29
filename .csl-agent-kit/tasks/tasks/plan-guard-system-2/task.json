@@ -1,0 +1,73 @@
+{
+  "schema": "task/v3",
+  "id": "plan-guard-system-2",
+  "title": "对照现有 Guard 制定 2.0 实施步骤",
+  "version": 8,
+  "updatedAt": "2026-12-29T04:21:54.465Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T04:15:45.672Z",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "plan",
+      "description": "明确现状差异、实施顺序、风险和逐步验收"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一份对照现有源码的实施规划，不执行重构",
+  "steps": [],
+  "startedAt": "2026-12-29T04:15:54.385Z",
+  "notes": [
+    {
+      "at": "2026-12-29T04:16:07.928Z",
+      "kind": "decision",
+      "text": "规划涉及跨系统执行授权和中断恢复",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T04:21:54.465Z",
+      "kind": "review",
+      "text": "独立审查 12221275-0608-424a-a6e6-a7039f3b74a0 超时，无报告。已核对现有发送及 gate、重开、暂停、启动、注册路径与七阶段文档，明确准入、故障和验收条件。",
+      "planRevision": 1
+    }
+  ],
+  "required": true,
+  "results": {
+    "plan": "核对 guard-runtime、guard-execution、扩展和 Task 写入入口。规划覆盖七阶段和验收，仅静态分析。"
+  },
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "plan",
+      "path": ".csl-agent-kit/tasks/tasks/plan-guard-system-2/artifacts/plan.md",
+      "targetIds": [
+        "plan"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "规划先切换 Goal，后处理 Loop，不改执行代码。",
+  "review": {
+    "reason": "核对跨系统权限和恢复边界",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/plan-guard-system-2/artifacts/plan.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c3ef554a16eb8bed8eaba2daa5a58fe72afdd5c5e9b9f09f0fdb5a29ba60281d",
+    "snapshot": "snapshot:plan-guard-system-2:c3ef554a16eb8bed8eaba2daa5a58fe72afdd5c5e9b9f09f0fdb5a29ba60281d",
+    "unavailable": "独立审查 12221275-0608-424a-a6e6-a7039f3b74a0 超时，无报告。已核对现有发送及 gate、重开、暂停、启动、注册路径与七阶段文档，明确准入、故障和验收条件。"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T04:21:54.465Z",
+    "evidence": "Completion checks passed for snapshot:plan-guard-system-2:c3ef554a16eb8bed8eaba2daa5a58fe72afdd5c5e9b9f09f0fdb5a29ba60281d (no report).",
+    "limitations": [
+      "独立审查 12221275-0608-424a-a6e6-a7039f3b74a0 超时，无报告。已核对现有发送及 gate、重开、暂停、启动、注册路径与七阶段文档，明确准入、故障和验收条件。"
+    ]
+  },
+  "completedAt": "2026-12-29T04:21:54.465Z"
+}

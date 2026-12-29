@@ -1,0 +1,51 @@
+{
+  "schema": "task/v3",
+  "id": "record-guard-system-2",
+  "title": "记录 Guard System 2.0 提案",
+  "version": 7,
+  "updatedAt": "2026-12-29T04:13:26.316Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T04:12:27.488Z",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "proposal",
+      "description": "保存可查阅的外挂监督设计草案"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一份独立的架构提案",
+  "steps": [],
+  "startedAt": "2026-12-29T04:12:34.504Z",
+  "results": {
+    "proposal": "已回读 v1 正文并逐字比对，标题搜索命中 guard-system-2，两个历史提案引用均正确。"
+  },
+  "deliverables": [
+    {
+      "kind": "proposal",
+      "id": "design",
+      "proposalId": "guard-system-2",
+      "targetIds": [
+        "proposal"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "保存 Guard System 2.0 草案，包含监督闭环、职责边界、验收场景与待定决策。",
+  "required": false,
+  "review": {
+    "reason": "仅记录用户已讨论的规划，已核对正文及查询结果，无实现改动。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "c9ea9773c187d0f48d22f903083036be2ecf0f6b59c69c62e8458e3150ce91eb",
+    "snapshot": "snapshot:record-guard-system-2:c9ea9773c187d0f48d22f903083036be2ecf0f6b59c69c62e8458e3150ce91eb"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T04:13:26.316Z",
+    "evidence": "Completion checks passed for snapshot:record-guard-system-2:c9ea9773c187d0f48d22f903083036be2ecf0f6b59c69c62e8458e3150ce91eb (not_required)."
+  },
+  "completedAt": "2026-12-29T04:13:26.316Z"
+}

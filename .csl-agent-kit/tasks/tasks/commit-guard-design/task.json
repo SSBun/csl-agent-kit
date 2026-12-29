@@ -1,0 +1,52 @@
+{
+  "schema": "task/v3",
+  "id": "commit-guard-design",
+  "title": "提交 Guard 2.0 设计资料",
+  "version": 6,
+  "updatedAt": "2026-12-29T07:17:15.251Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T07:16:42.102Z",
+  "alignmentTarget": {
+    "outcome": "将 Guard 2.0 的 P9 提案、最新设计报告、架构说明和对应设计任务记录提交到本地 Git。",
+    "doneWhen": [
+      "核对提交文件与设计资料的归属，验证提交内容和工作区剩余改动。"
+    ],
+    "boundaries": [
+      "不提交运行时代码、测试或无关改动，不推送。"
+    ]
+  },
+  "scope": "将 Guard 2.0 的 P9 提案、最新设计报告、架构说明和对应设计任务记录提交到本地 Git。",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "commit",
+      "description": "将 Guard 2.0 的 P9 提案、最新设计报告、架构说明和对应设计任务记录提交到本地 Git。"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次限定路径的本地 Git 提交",
+  "steps": [],
+  "startedAt": "2026-12-29T07:16:42.146Z",
+  "results": {
+    "commit": "核对 P9 v2、设计报告、历史方案、架构与使用说明及报告引用的验收资料。Git 索引 26 个限定路径，仅 Markdown、结构化记录和日志，JSON 解析通过。保留 Markdown 换行及原始日志行尾空格。未包含源码、测试脚本和并行修改。"
+  },
+  "childVersions": {},
+  "summary": "核对 P9 v2、设计报告、历史方案、架构与使用说明及报告引用的验收资料。Git 索引 26 个限定路径，仅 Markdown、结构化记录和日志，JSON 解析通过。保留 Markdown 换行及原始日志行尾空格。未包含源码、测试脚本和并行修改。",
+  "required": false,
+  "review": {
+    "reason": "仅本地文档提交，路径已逐项验证，未发布、未更改运行行为，容易回退。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "4df391ddf6c2f7510ae257eea7c63cb8cebcccab06d0cfef398cd5e844c518e6",
+    "snapshot": "snapshot:commit-guard-design:4df391ddf6c2f7510ae257eea7c63cb8cebcccab06d0cfef398cd5e844c518e6"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T07:17:15.251Z",
+    "evidence": "Completion checks passed for snapshot:commit-guard-design:4df391ddf6c2f7510ae257eea7c63cb8cebcccab06d0cfef398cd5e844c518e6 (not_required)."
+  },
+  "completedAt": "2026-12-29T07:17:15.251Z"
+}

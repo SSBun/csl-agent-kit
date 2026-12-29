@@ -1,0 +1,36 @@
+{
+  "schema": "proposal/v2",
+  "id": "guard-system-2",
+  "title": "Guard System 2.0",
+  "version": 2,
+  "updatedAt": "2026-12-29T07:14:30.164Z",
+  "status": "draft",
+  "createdAt": "2026-12-29T04:13:13.859Z",
+  "tags": [
+    "guard",
+    "task",
+    "subagent",
+    "architecture"
+  ],
+  "resources": [
+    {
+      "kind": "proposal",
+      "id": "guard-runtime-continuity",
+      "proposalId": "guard-runtime-continuity"
+    },
+    {
+      "kind": "proposal",
+      "id": "guard-execution-system",
+      "proposalId": "guard-execution-system"
+    },
+    {
+      "kind": "artifact",
+      "id": "guard-design",
+      "label": "Guard 2.0 系统设计与推广报告",
+      "taskId": "guard-design-report",
+      "deliverableId": "design"
+    }
+  ],
+  "summary": "Guard 作为外挂监督系统，通过事件和只读证据判断目标进展。Goal 推动原任务继续，Loop 定时请求新任务。Main Agent 统一执行业务。",
+  "bodyHash": "5cbd710b12de92a526f0785ea0b843618da81726b6942d3c00906834112538be"
+}
