@@ -1,0 +1,76 @@
+{
+  "taskId": "structured-task-alignment",
+  "snapshot": "snapshot:structured-task-alignment:da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e",
+  "files": [
+    "bin/tasks/model.js",
+    "bin/tasks/record.js",
+    "bin/tasks/store.js",
+    "docs/storage.md",
+    "pi/extensions/csl-ansi.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/reviewer-prompt.txt",
+    "pi/lib/subagent-roles.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-workflow.ts",
+    "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+    "skills/meta/task/references/operations.md",
+    "tests/agent-hooks.test.js",
+    "tests/task-storage.test.js"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "record：alignmentTarget 为可选字段，兼容没有该字段的旧 v3 记录。",
+        "location": "[model.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/model.js)，第 89–94 行；[record.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/record.js)，第 23–30 行。",
+        "observed": "记录格式仍为 task/v3。字段白名单接受 alignmentTarget，仅在字段存在时校验 outcome、doneWhen 和 boundaries。缺少字段不会触发新增校验。空完成条件、未知字段和空文本会被拒绝。没有发现新增字段成为旧 v3 记录的必填项。"
+      },
+      {
+        "requirement": "record：创建、修订和历史快照保留完整对齐目标。",
+        "location": "[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 220–238、240–300 行；[cli.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/cli.js)，第 27–43 行。",
+        "observed": "CLI 将输入 JSON 交给 store。创建入口复制 alignmentTarget；修订入口先复制旧记录，只有传入替换值时才更新该字段。计划快照使用 prior.alignmentTarget，因此保存的是修订前目标。提交前会校验新记录。Mission 修订入口也将 alignmentTarget 纳入不可替换的承诺字段。"
+      },
+      {
+        "requirement": "record：并发修订和中断恢复不能分离当前目标与历史快照。",
+        "location": "[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 246–247、287–300、323–372 行；[files.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/files.js)，第 224–329、354–388 行。",
+        "observed": "正常操作在同一存储锁内读取旧记录、检查 expected、生成快照并提交。对两个进程 A、B，B 不能在 A 持锁读取后插入提交；A 完成后，携带旧 expected 的 B 会收到版本冲突，不会产生第二个修订事件。事务日志同时包含新记录和旧计划快照；恢复先写快照，再写当前记录并补齐事件。存在待恢复事务时，普通操作会被拒绝。此结论来自静态路径检查，未执行并发或故障注入。"
+      },
+      {
+        "requirement": "display：主代理使用无状态工具显示结构化目标，注册前不创建目标文件。",
+        "location": "[csl-ansi.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-ansi.ts)，第 105–145 行；[task-target-presentation.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/protocols/task-target-presentation.md)，第 18–32 行。",
+        "observed": "扩展注册 render_task_target。执行函数只根据参数生成文本和渲染数据，没有任务注册或文件写入调用。输入包含 outcome、非空 doneWhen 和可选 boundaries；失败通过工具错误返回。协议要求注册前仅在会话保存参数，并在渲染不可用、失败或截断时使用 Markdown 回退。工具没有新增授权或生命周期操作。"
+      },
+      {
+        "requirement": "display：详情概览优先展示对齐目标；旧记录展示工程目标。",
+        "location": "[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 105–108、138–165、192–198 行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第 32–49 行；[task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第 59–75、108、143、231–257 行。",
+        "observed": "详情读取完整记录后调用 recordSections，首个分区为 Overview。workflowData 在其他内容之前加入 alignment 行，默认展开 outcome、全部完成条件和边界；没有 alignmentTarget 时，首项改为默认展开的工程目标。渲染路径对详情文本换行。未将用户说明中任务前已有的列表日期及旧面板调整认定为本任务缺陷。"
+      },
+      {
+        "requirement": "protocol：注册从会话原文传递目标，准备后独立规划，验收和审查回溯原始要求。",
+        "location": "[operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 7–15、77–81 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 21–43 行；[reviewer-prompt.txt](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/reviewer-prompt.txt)，第 15–19 行。",
+        "observed": "操作协议要求逐字复制当前会话目标，准备后独立组织 targets，并在注册前检查用户条件和边界的覆盖。验收协议要求逐项对照 alignmentTarget 并记录观察或限制。reviewScope 将该字段加入审查 facts，固定审查提示明确要求检查 outcome、每项完成条件及全部边界。代码没有新增逐项语义硬校验；这与本次给出的协议式验收范围一致。"
+      },
+      {
+        "requirement": "protocol：目标记录不改变现有授权、暂停、取消和完成机制。",
+        "location": "[task-target-alignment.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/protocols/task-target-alignment.md)，第 19、25–36、91–95 行；[lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 38–58、122–160、284–302 行。",
+        "observed": "对齐协议明确区分用户授权和存储内容。生命周期仍使用原有状态、工程目标证据、审查及完成门槛；reset 不删除 alignmentTarget，暂停和取消仍使审查失效。没有发现新增字段被用作授权凭据或绕过生命周期检查。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已核对用户提供的 facts.results 和 summary，并完整阅读全部 14 个必读文件，包括两个测试源文件。测试源包含旧记录缺字段、新记录校验、修订保留及历史快照断言，但本轮没有运行测试。作者所述 206 个任务读取、隔离工作区完成流程、18 列渲染和质量检查结果未附原始输出，本轮未独立复现，不能视为本轮运行证据。",
+    "limits": "本轮为只读静态审查，仅对实际读取的代码、协议和相关差异给出结论；没有修改文件、创建任务或运行测试。没有执行实际模型会话、TUI 渲染、CLI 写入、并发运行或中断恢复。已检查初始化与正常事务入口，但未穷尽重叠初始化的全部进程时序。新版 CLI 对缺少字段的旧 v3 记录有兼容路径；旧版严格白名单 CLI 读取含新字段记录的限制已在存储文档说明，未验证具体旧版本。审查 facts 的生成和固定提示已检查，但未完整追踪子代理运行时后续传输。部分项目文本搜索及 package.json 读取被工具拒绝，因此未通过全项目搜索穷尽所有消费者。没有使用文件哈希或 Git 状态证明快照身份，也无法独立区分全部未提交差异的任务归属。已检查范围内未发现有可行触发路径和可观察后果的阻断缺陷；此结论不构成完成批准。"
+  },
+  "runId": "c9786021-08b1-4edb-8178-59e5c11ca01a",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "record：alignmentTarget 为可选字段，兼容没有该字段的旧 v3 记录。 ([model.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/model.js)，第 89–94 行；[record.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/record.js)，第 23–30 行。): 记录格式仍为 task/v3。字段白名单接受 alignmentTarget，仅在字段存在时校验 outcome、doneWhen 和 boundaries。缺少字段不会触发新增校验。空完成条件、未知字段和空文本会被拒绝。没有发现新增字段成为旧 v3 记录的必填项。\nrecord：创建、修订和历史快照保留完整对齐目标。 ([store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 220–238、240–300 行；[cli.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/cli.js)，第 27–43 行。): CLI 将输入 JSON 交给 store。创建入口复制 alignmentTarget；修订入口先复制旧记录，只有传入替换值时才更新该字段。计划快照使用 prior.alignmentTarget，因此保存的是修订前目标。提交前会校验新记录。Mission 修订入口也将 alignmentTarget 纳入不可替换的承诺字段。\nrecord：并发修订和中断恢复不能分离当前目标与历史快照。 ([store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 246–247、287–300、323–372 行；[files.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/files.js)，第 224–329、354–388 行。): 正常操作在同一存储锁内读取旧记录、检查 expected、生成快照并提交。对两个进程 A、B，B 不能在 A 持锁读取后插入提交；A 完成后，携带旧 expected 的 B 会收到版本冲突，不会产生第二个修订事件。事务日志同时包含新记录和旧计划快照；恢复先写快照，再写当前记录并补齐事件。存在待恢复事务时，普通操作会被拒绝。此结论来自静态路径检查，未执行并发或故障注入。\ndisplay：主代理使用无状态工具显示结构化目标，注册前不创建目标文件。 ([csl-ansi.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-ansi.ts)，第 105–145 行；[task-target-presentation.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/protocols/task-target-presentation.md)，第 18–32 行。): 扩展注册 render_task_target。执行函数只根据参数生成文本和渲染数据，没有任务注册或文件写入调用。输入包含 outcome、非空 doneWhen 和可选 boundaries；失败通过工具错误返回。协议要求注册前仅在会话保存参数，并在渲染不可用、失败或截断时使用 Markdown 回退。工具没有新增授权或生命周期操作。\ndisplay：详情概览优先展示对齐目标；旧记录展示工程目标。 ([current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第 105–108、138–165、192–198 行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第 32–49 行；[task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第 59–75、108、143、231–257 行。): 详情读取完整记录后调用 recordSections，首个分区为 Overview。workflowData 在其他内容之前加入 alignment 行，默认展开 outcome、全部完成条件和边界；没有 alignmentTarget 时，首项改为默认展开的工程目标。渲染路径对详情文本换行。未将用户说明中任务前已有的列表日期及旧面板调整认定为本任务缺陷。\nprotocol：注册从会话原文传递目标，准备后独立规划，验收和审查回溯原始要求。 ([operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 7–15、77–81 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 21–43 行；[reviewer-prompt.txt](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/reviewer-prompt.txt)，第 15–19 行。): 操作协议要求逐字复制当前会话目标，准备后独立组织 targets，并在注册前检查用户条件和边界的覆盖。验收协议要求逐项对照 alignmentTarget 并记录观察或限制。reviewScope 将该字段加入审查 facts，固定审查提示明确要求检查 outcome、每项完成条件及全部边界。代码没有新增逐项语义硬校验；这与本次给出的协议式验收范围一致。\nprotocol：目标记录不改变现有授权、暂停、取消和完成机制。 ([task-target-alignment.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task-core-lib/shared/protocols/task-target-alignment.md)，第 19、25–36、91–95 行；[lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 38–58、122–160、284–302 行。): 对齐协议明确区分用户授权和存储内容。生命周期仍使用原有状态、工程目标证据、审查及完成门槛；reset 不删除 alignmentTarget，暂停和取消仍使审查失效。没有发现新增字段被用作授权凭据或绕过生命周期检查。",
+  "authorEvidence": "已核对用户提供的 facts.results 和 summary，并完整阅读全部 14 个必读文件，包括两个测试源文件。测试源包含旧记录缺字段、新记录校验、修订保留及历史快照断言，但本轮没有运行测试。作者所述 206 个任务读取、隔离工作区完成流程、18 列渲染和质量检查结果未附原始输出，本轮未独立复现，不能视为本轮运行证据。",
+  "limits": "本轮为只读静态审查，仅对实际读取的代码、协议和相关差异给出结论；没有修改文件、创建任务或运行测试。没有执行实际模型会话、TUI 渲染、CLI 写入、并发运行或中断恢复。已检查初始化与正常事务入口，但未穷尽重叠初始化的全部进程时序。新版 CLI 对缺少字段的旧 v3 记录有兼容路径；旧版严格白名单 CLI 读取含新字段记录的限制已在存储文档说明，未验证具体旧版本。审查 facts 的生成和固定提示已检查，但未完整追踪子代理运行时后续传输。部分项目文本搜索及 package.json 读取被工具拒绝，因此未通过全项目搜索穷尽所有消费者。没有使用文件哈希或 Git 状态证明快照身份，也无法独立区分全部未提交差异的任务归属。已检查范围内未发现有可行触发路径和可观察后果的阻断缺陷；此结论不构成完成批准。"
+}

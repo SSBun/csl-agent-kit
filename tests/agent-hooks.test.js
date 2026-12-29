@@ -579,8 +579,8 @@ test("inner CSL Agent Kit contract injects on supported session starts", { concu
         "- **Boundaries**: <material scope boundary>",
       ].join("\n"));
       assert.match(presentation, /Outcome and Done when are required\. Include Boundaries only when omission could mislead/);
-      assert.match(presentation, /in Pi use `render_ansi`/);
-      assert.match(presentation, /pink `#FF78A5` .* for title\/labels, cyan `#73E1D2` .* for each bullet, and default foreground for text/);
+      assert.match(presentation, /In Pi call `render_task_target`/);
+      assert.match(presentation, /`outcome`.*`doneWhen`.*`boundaries`/);
       assert.match(presentation, /use the Markdown fallback without raw ANSI/);
     });
 

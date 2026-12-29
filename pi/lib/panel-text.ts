@@ -2,6 +2,8 @@ import { panelLanguage } from "./csl-settings.ts";
 
 // Only look up UI strings. Keep command IDs, submitted choices and record contents intact.
 const chinese: Record<string, string> = {
+	"with evidence": "已有证据", "Latest progress": "最新进展", Deliverables: "交付物", Quality: "验证与审查", Passed: "通过", Pending: "待验证",
+	Outcome: "目标", "Done when": "完成条件", Boundaries: "边界", "Execution targets": "执行目标", "Task target": "任务目标",
 	Today: "今天", "This week": "本周", "This month": "本月",
 	"No report": "无可用报告", Reviewed: "已审查",
 	"Awaiting assessment": "等待评估", "Awaiting review feedback": "等待审查反馈", "Feedback pending confirmation": "反馈待确认", "Open findings": "审查意见待处理",

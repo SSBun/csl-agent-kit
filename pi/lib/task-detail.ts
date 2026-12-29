@@ -11,6 +11,7 @@ type Report = { checks?: string; authorEvidence?: string; limits?: string; snaps
 type Reference = { proposalId?: string; kind: string; label?: string; path?: string; url?: string; id?: string };
 type Observation = { kind: string; command?: string; exitCode?: number; deliverableId?: string; observed: string; criteria?: string[] };
 export type RecordFields = {
+	alignmentTarget?: { outcome: string; doneWhen: string[]; boundaries?: string[] };
 	required?: boolean;
 	version: number; parentId?: string; createdAt?: string; startedAt?: string; completedAt?: string; updatedAt: string;
 	intent?: string; summary?: string; background?: Record<string, string>; scope?: string | Record<string, string[]>;

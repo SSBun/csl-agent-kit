@@ -17,11 +17,9 @@ Keep the visible title exactly `Task Target`. Localize labels and prose to the c
 
 Outcome and Done when are required. Include Boundaries only when omission could mislead. Show the complete current goal, conditions, and inherited constraints. Do not add implementation methods, commands, file inventories, internal plans, code fences, or checkboxes.
 
-Use a native ANSI tool when available; in Pi use `render_ansi`. Pass actual ESC bytes through JSON `\u001b` escapes, not visible literal escape text. Use pink `#FF78A5` (`38;2;255;120;165`) for title/labels, cyan `#73E1D2` (`38;2;115;225;210`) for each bullet, and default foreground for text. Reset SGR `0` after every colored span and at the end. No forced white foreground, background, or Markdown emphasis inside ANSI payloads.
+In Pi call `render_task_target` with plain text `outcome`, a nonempty `doneWhen` array and optional `boundaries` array. Use one distinct nonblank line per item. Submit the complete current candidate each time the user revises it. Keep the arguments only in the conversation until registration. The tool renders the panel without granting approval, registering work or changing the waiting rules.
 
-Separate title and top-level fields with blank lines; indent completion bullets by two spaces. Keep lines short enough for the renderer without dropping content. A valid payload starts with actual ESC `0x1B` then `[`. The pink title prefix bytes are `1B 5B 33 38 3B 32 3B 32 35 35 3B 31 32 30 3B 31 36 35 6D`, then the title and `1B 5B 30 6D`.
-
-Visible `\u001b`, `\x1b`, or `\033` sequences are invalid literal payloads. If rendering is unavailable, fails, truncates the body, or rejects literal escapes, use the Markdown fallback without raw ANSI. Do not add an image, dependency, or theme change. On success render once; keep the required footer outside the ANSI body and do not duplicate the body in final prose.
+If rendering is unavailable, fails or truncates content, use the Markdown fallback without raw ANSI. Preserve the same fields. On success render once. Keep any required question or change list outside the panel and do not repeat its body.
 
 ## Waiting and Wording
 

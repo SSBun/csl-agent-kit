@@ -1,3 +1,4 @@
+import { panelText } from "../lib/panel-text.ts";
 import { Type } from "@earendil-works/pi-ai";
 import { defineTool, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Container, Text, truncateToWidth, visibleWidth, wrapTextWithAnsi, type Component } from "@earendil-works/pi-tui";
@@ -101,6 +102,44 @@ const ansiTool = defineTool({
 	},
 });
 
+const targetLine = Type.String({ minLength: 1, pattern: "\\S" });
+const targetList = Type.Array(targetLine, { minItems: 1, uniqueItems: true });
+const targetTool = defineTool({
+	name: "render_task_target",
+	label: "Task Target",
+	renderShell: "self",
+	description: "Display the complete user-facing Task Target for alignment. Supply plain text, one entry per condition or boundary. Does not register a task or grant approval.",
+	parameters: Type.Object({
+		outcome: targetLine,
+		doneWhen: targetList,
+		boundaries: Type.Optional(targetList),
+	}, { additionalProperties: false }),
+	async execute(_id, { outcome, doneWhen, boundaries }) {
+		const t = panelText();
+		const label = (s: string) => `\x1b[38;2;255;120;165m${s}\x1b[0m`;
+		const bullet = "\x1b[38;2;115;225;210m•\x1b[0m";
+		const lines = [label("Task Target")];
+		function section(name: string, items: string[]) {
+			lines.push("", `${bullet} ${label(t(name))}`);
+			for (const item of items) {
+				if (!item.trim() || /[\x00-\x1f\x7f-\x9f]/.test(item)) throw new Error("Expected a nonempty plain text line.");
+				lines.push(`  ${name === "Outcome" ? "" : bullet + " "}${item}`);
+			}
+		}
+		section("Outcome", [outcome]);
+		section("Done when", doneWhen);
+		if (boundaries) section("Boundaries", boundaries);
+		const { ansi, plain } = validateAnsi(lines.join("\n"));
+		return { content: [{ type: "text", text: plain }], details: { ansi } };
+	},
+	renderCall: () => new Container(),
+	renderResult(result) {
+		try { return new Text(validateAnsi(result.details?.ansi).ansi, 0, 0); }
+		catch { return new Text("Unable to render Task Target.", 0, 0); }
+	},
+});
+
 export default function (pi: ExtensionAPI) {
 	pi.registerTool(ansiTool);
+	pi.registerTool(targetTool);
 }

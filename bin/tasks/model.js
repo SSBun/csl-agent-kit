@@ -90,7 +90,7 @@ const recordSchemas = { task: "task/v3", proposal: "proposal/v2" };
 const proposalFields = ["title", "status", "tags", "summary", "resources"];
 function record(kind, key, data) {
   const common = ["schema", "id", "title", "version", "updatedAt", "status"];
-  fields(data, common.concat(kind === "proposal" ? [...proposalFields, "createdAt", "bodyHash", "decisions", "sourceTopic"] : ["atomicReason", "dispatch", "parentId", "proposalId", "targets", "steps", "graphHash", "planRevision", "executions", "scope", "states", "results", "resultFiles", "review", "verification", "reason", "notes", "reports", "required", "integration", "intent", "childVersions", "completedAt", "inputs", "reviewLedger", "createdAt", "startedAt", "background", "references", "deliverables", "summary", "progressGeneration", "ownership"]));
+  fields(data, common.concat(kind === "proposal" ? [...proposalFields, "createdAt", "bodyHash", "decisions", "sourceTopic"] : ["atomicReason", "dispatch", "parentId", "proposalId", "alignmentTarget", "targets", "steps", "graphHash", "planRevision", "executions", "scope", "states", "results", "resultFiles", "review", "verification", "reason", "notes", "reports", "required", "integration", "intent", "childVersions", "completedAt", "inputs", "reviewLedger", "createdAt", "startedAt", "background", "references", "deliverables", "summary", "progressGeneration", "ownership"]));
   check(data.id === key && data.schema === recordSchemas[kind], "Record identity or schema mismatch");
   version(data.version);
   text(data.title);

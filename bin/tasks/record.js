@@ -21,7 +21,13 @@ function validators({ check, fields, text, id, unique }) {
     if (t.acceptanceCriteria !== undefined) strings(t.acceptanceCriteria);
   }
   function metadata(data) {
-    const { scope, background, references, deliverables } = data;
+    const { alignmentTarget, scope, background, references, deliverables } = data;
+    if (alignmentTarget !== undefined) {
+      fields(alignmentTarget, ["outcome", "doneWhen", "boundaries"]);
+      text(alignmentTarget.outcome);
+      strings(alignmentTarget.doneWhen);
+      if (alignmentTarget.boundaries !== undefined) strings(alignmentTarget.boundaries);
+    }
     if (scope !== undefined) {
       if (typeof scope === "string") text(scope);
       else {

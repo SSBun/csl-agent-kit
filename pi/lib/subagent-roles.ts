@@ -36,7 +36,7 @@ export function reviewScope(cwd: string, review: Review, access: Awaited<ReturnT
 	const ledger: { entries: { id: string; finding: string }[]; pass: number; nextFinding: number } =
 		initial.reviewLedger ?? { entries: [], pass: 0, nextFinding: 1 };
 	return {
-		facts: { title: initial.title, scope: initial.scope, targets: initial.targets, decisions: initial.notes?.filter((n: {kind: string}) => n.kind === "decision"), results: initial.results, summary: initial.summary, deliverables: initial.deliverables },
+		facts: { title: initial.title, alignmentTarget: initial.alignmentTarget, scope: initial.scope, targets: initial.targets, decisions: initial.notes?.filter((n: {kind: string}) => n.kind === "decision"), results: initial.results, summary: initial.summary, deliverables: initial.deliverables },
 		...review, fingerprint: initial.review.fingerprint, ledger, files: required,
 		register(report: object) {
 			const saved = store(cwd, "feedback", "task", taskId, { expected: initial.version, report });

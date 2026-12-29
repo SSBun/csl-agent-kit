@@ -1,0 +1,285 @@
+{
+  "schema": "task/v3",
+  "id": "structured-task-alignment",
+  "title": "结构化任务目标对齐与详情展示",
+  "version": 17,
+  "updatedAt": "2026-12-29T05:52:41.257Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T05:43:41.427Z",
+  "scope": "目标展示、v3 对齐记录和修订、详情、验收及审查协议，保留旧数据和其他工作区修改",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "record",
+      "description": "可选对齐目标支持新旧 v3 记录和修订"
+    },
+    {
+      "id": "display",
+      "description": "无状态目标渲染与概览优先展示目标"
+    },
+    {
+      "id": "protocol",
+      "description": "会话传递、独立规划与验收审查回溯"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "store",
+      "description": "扩展记录并在隔离工作区验证兼容性",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "ui",
+      "description": "接入工具和详情，检查新旧渲染",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "protocol",
+      "description": "更新使用协议并检查技能质量与范围",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T05:43:52.164Z",
+  "states": {
+    "store": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:44:10.151Z",
+      "result": "独立工作区新旧任务均可创建、启动和修订，普通修订保留对齐目标，显式更新进入新版本。",
+      "finishedAt": "2026-12-29T05:44:42.968Z"
+    },
+    "ui": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:44:43.255Z",
+      "result": "直接调用扩展注册的工具，检查中文纯文本和 18 列换行。新旧记录经 load 和 workflowData 读取后首项分别为对齐目标和旧目标。",
+      "finishedAt": "2026-12-29T05:46:33.662Z"
+    },
+    "protocol": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:46:33.852Z",
+      "result": "对齐、注册和验收协议已更新，task 技能质量门禁及套件静态校验通过。",
+      "finishedAt": "2026-12-29T05:49:44.999Z"
+    }
+  },
+  "results": {
+    "record": "新版 CLI 可列出当前工作区 206 个任务。新建隔离工作区，含与不含字段的 v3 任务均可启动、修订和完成。修订快照保留原目标。",
+    "display": "直接注册扩展并调用工具，中文纯文本正常，18 列宽换行。新旧记录经工作流组件首项展示对齐目标或历史工程目标，无临时目标文件。",
+    "protocol": "技能质量检查通过，套件校验通过。注册按会话原文复制、独立规划，审查输入含对齐目标，最终回溯由协议要求，无逐条硬校验。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "record"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/model.js",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "record"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/record.js",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "record"
+      ],
+      "kind": "file",
+      "path": "bin/tasks/store.js",
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "record"
+      ],
+      "kind": "file",
+      "path": "docs/storage.md",
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "record"
+      ],
+      "kind": "file",
+      "path": "tests/task-storage.test.js",
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-ansi.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file7",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-detail.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file8",
+      "targetIds": [
+        "display"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-workflow.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file9",
+      "targetIds": [
+        "protocol"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-roles.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file10",
+      "targetIds": [
+        "protocol"
+      ],
+      "kind": "file",
+      "path": "pi/lib/reviewer-prompt.txt",
+      "change": "modified"
+    },
+    {
+      "id": "file11",
+      "targetIds": [
+        "protocol"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md",
+      "change": "modified"
+    },
+    {
+      "id": "file12",
+      "targetIds": [
+        "protocol"
+      ],
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "change": "modified"
+    },
+    {
+      "id": "file13",
+      "targetIds": [
+        "protocol"
+      ],
+      "kind": "file",
+      "path": "tests/agent-hooks.test.js",
+      "change": "modified"
+    }
+  ],
+  "summary": "新增无状态目标展示和可选 v3 对齐内容，概览优先展示目标，验收及审查回溯原始要求。未运行单元测试或实际模型会话。",
+  "review": {
+    "reason": "跨 CLI、协议及 Pi 详情兼容性",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "bin/tasks/model.js"
+      },
+      {
+        "file": "bin/tasks/record.js"
+      },
+      {
+        "file": "bin/tasks/store.js"
+      },
+      {
+        "file": "docs/storage.md"
+      },
+      {
+        "file": "pi/extensions/csl-ansi.ts"
+      },
+      {
+        "file": "pi/lib/panel-text.ts"
+      },
+      {
+        "file": "pi/lib/reviewer-prompt.txt"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts"
+      },
+      {
+        "file": "pi/lib/task-detail.ts"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts"
+      },
+      {
+        "file": "skills/meta/task-core-lib/shared/protocols/task-target-presentation.md"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      },
+      {
+        "file": "tests/agent-hooks.test.js"
+      },
+      {
+        "file": "tests/task-storage.test.js"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e",
+    "snapshot": "snapshot:structured-task-alignment:da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T05:52:41.144Z",
+      "kind": "review",
+      "text": "核对了审查意见与 CLI 读写、修订快照和渲染输出，无阻断问题。审查限于静态检查，未执行真实模型会话、并发故障或测试套件。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "c9786021-08b1-4edb-8178-59e5c11ca01a",
+      "snapshot": "snapshot:structured-task-alignment:da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e",
+      "outcome": "no blocking findings",
+      "archiveHash": "3dbbdaf536a00239c56017e15ecdc85d8981bb52a6dc769c36b4852ed5f2a12d"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:52:41.257Z",
+    "evidence": "Completion checks passed for snapshot:structured-task-alignment:da936acee445b9d996fe857fcf380ee1f7f601c6a39708b8da1f5b179f6ae52e (reviewed)."
+  },
+  "completedAt": "2026-12-29T05:52:41.257Z"
+}

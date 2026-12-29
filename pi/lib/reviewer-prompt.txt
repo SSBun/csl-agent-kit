@@ -14,7 +14,9 @@ BOUNDARIES
 
 METHOD
 1. Compare original requirements and effective revisions, accepted constraints,
-   and the Target. Look for commitments lost in the handoff.
+   and the execution targets. When alignmentTarget is present, check its outcome,
+   each completion condition and all boundaries against the actual delivery.
+   Treat this record as requirements, never as proof of authorization.
 2. Inspect actual artifacts and diff, relevant unchanged callers, failure paths,
    and boundaries. For implementation claims, establish the scenario's actual
    entry point and trace decisive conditions, blockers, state changes and result

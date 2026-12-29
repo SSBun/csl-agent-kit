@@ -227,10 +227,10 @@ function change(root, kind, key, operation, input, previewCompletion = false) {
     }
     const value = { schema: recordSchemas[kind], id: key, title: input.title, version: 1, updatedAt, status: "pending" };
     if (kind === "proposal") return proposals.save(root, value, input, null, load);
-    fields(input, ["title", "targets", "atomicReason", "dispatch", "parentId", "steps", "graph", "scope", "intent", "required", "background", "references", "proposalId"]);
+    fields(input, ["title", "alignmentTarget", "targets", "atomicReason", "dispatch", "parentId", "steps", "graph", "scope", "intent", "required", "background", "references", "proposalId"]);
     if (input.proposalId !== undefined) value.proposalId = load(root, "proposal", input.proposalId).id;
     value.createdAt = updatedAt;
-    for (const k of ["scope", "background", "references"]) if (input[k] !== undefined) value[k] = input[k];
+    for (const k of ["alignmentTarget", "scope", "background", "references"]) if (input[k] !== undefined) value[k] = input[k];
     value.intent = input.intent ?? "execute";
     check(input.required === undefined || input.required === true, "Only required:true can be decided before verification");
     if (input.required) value.required = true;
@@ -287,18 +287,19 @@ function change(root, kind, key, operation, input, previewCompletion = false) {
     } else check(prior.inputs === inputs, "Upstream outputs changed. Reset this task first");
   }
   if (operation === "revise") {
-    fields(input, ["expected", "atomicReason", "steps", "graph", "targets", "scope", "reason"]);
+    fields(input, ["expected", "atomicReason", "steps", "graph", "alignmentTarget", "targets", "scope", "reason"]);
     if (input.reason !== undefined) text(input.reason);
     check(["pending", "in_progress", "paused", "blocked"].includes(prior.status), "Cannot revise this task");
     check(!scope.nodes.some(n => ["in_progress", "in_review"].includes(n.status)), "Pause active work before replanning");
-    if (prior.dispatch) check(input.targets === undefined && input.scope === undefined, "Cannot replace Mission commitments");
+    if (prior.dispatch) check(input.alignmentTarget === undefined && input.targets === undefined && input.scope === undefined, "Cannot replace Mission commitments");
     lifecycle.reset(current);
+    if (input.alignmentTarget !== undefined) current.alignmentTarget = input.alignmentTarget;
     if (input.targets !== undefined) current.targets = input.targets;
     if (input.scope !== undefined) current.scope = input.scope;
     const raw = setPlan(root, current, input);
     if (prior.status === "in_progress" && prior.inputs) current.inputs = prior.inputs;
     current.planRevision++;
-    return commit(root, kind, current, "plan.revised", prior, raw, { revision: prior.planRevision, content: encode({ ...before, targets: prior.targets, scope: prior.scope, states: prior.states, results: prior.results, deliverables: prior.deliverables, summary: prior.summary, revisedAt: updatedAt, reason: input.reason }) });
+    return commit(root, kind, current, "plan.revised", prior, raw, { revision: prior.planRevision, content: encode({ ...before, alignmentTarget: prior.alignmentTarget, targets: prior.targets, scope: prior.scope, states: prior.states, results: prior.results, deliverables: prior.deliverables, summary: prior.summary, revisedAt: updatedAt, reason: input.reason }) });
   }
   if (operation === "link") {
     fields(input, ["expected", "provider", "executionId", "scope", "nodeId"]);

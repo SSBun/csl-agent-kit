@@ -13,6 +13,25 @@ function fixture(t) {
   return { call, root: call("init").root };
 }
 
+test("alignment content survives replanning independently of execution targets", t => {
+  const { root, call } = fixture(t);
+  const plan = { steps: [], atomicReason: "One change" };
+  const task = { ...plan, title: "Overview", targets: [{ id: "ui", description: "Render details" }] };
+  const alignmentTarget = { outcome: "Read goals", doneWhen: ["Show goals first"], boundaries: ["Preserve history"] };
+  call("create", "task", "legacy", task);
+  assert.equal(call("context", "task", "legacy").alignmentTarget, undefined);
+  assert.throws(() => call("create", "task", "invalid", { ...task, alignmentTarget: { ...alignmentTarget, doneWhen: [] } }));
+  const change = (op, data) => call(op, "task", "aligned", data);
+  change("create", { ...task, alignmentTarget });
+  change("revise", { ...plan, expected: 1, targets: [{ id: "view", description: "Adapt view" }] });
+  assert.deepEqual(change("context").alignmentTarget, alignmentTarget);
+  const replacement = { outcome: "Read results", doneWhen: ["Show results first"] };
+  change("revise", { ...plan, expected: 2, alignmentTarget: replacement });
+  assert.deepEqual(change("record").alignmentTarget, replacement);
+  const prior = JSON.parse(fs.readFileSync(path.join(root, "tasks/aligned/revisions/plan-2.json"), "utf8"));
+  assert.deepEqual(prior.alignmentTarget, alignmentTarget);
+});
+
 test("owner can record review limits after file edits without claiming a pass", t => {
   const { root, call } = fixture(t);
   const file = path.resolve(root, "../../example.txt");
