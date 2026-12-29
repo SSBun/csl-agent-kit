@@ -5,7 +5,7 @@ import { Markdown, matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi }
 import { PlanView } from "./task-plan-view.ts";
 import { running, statusBadge } from "./task-dag.ts";
 import type { ProgressPage, Section } from "./task-detail.ts";
-import { WorkflowView } from "./task-workflow.ts";
+import { reportLines } from "./task-workflow.ts";
 import { columns } from "./workspace-preview.ts";
 
 import type { ResourceAction } from "./proposal-resource.ts";
@@ -104,10 +104,9 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		let detail: Markdown | undefined;
 		let offset = 0, limit = 0, size = 1;
 		let sections: Section[] = [], section = 0, linkIndex = 0;
-		let verificationJump = false;
-		let workflow = new WorkflowView();
+		let scrolls = new Map<string, number>();
 		let staleView = false;
-		const trail: { tab: number; index: number; section: string; offset: number; linkIndex: number; workflow: WorkflowView; plan: PlanView; local?: boolean }[] = [];
+		const trail: { tab: number; index: number; section: string; offset: number; linkIndex: number; scrolls: Map<string, number>; plan: PlanView }[] = [];
 		let preview: { sections: Section[]; section: number; offset: number; index: number; item: ResourceAction } | undefined;
 		let resourceFooter = "";
 		let expanded = false, summaryOffset = 0;
@@ -187,34 +186,33 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			if (!link) return;
 			const index = pages[link.tab].findIndex(row => row.key === link.key);
 			if (index < 0) { notice = "Record unavailable in this filter"; return; }
-			trail.push({ tab, index: positions[tab], section: sections[section].name, offset, linkIndex, workflow, plan });
+			trail.push({ tab, index: positions[tab], section: sections[section].name, offset, linkIndex, scrolls, plan });
 			tab = link.tab;
 			positions[tab] = index;
 			openRow(pages[tab][index]);
 		}
 		let plan = new PlanView();
-		function overviewOpen() {
-			const target = workflow.action;
-			if (!target) return workflow.toggle();
-			if ("tab" in target) return follow(target);
-			if ("file" in target) {
-				const item = sections.find(s => s.artifacts)?.artifacts?.[target.file];
-				if (item) return previewResource(item);
-				return workflow.toggle();
-			}
-			const index = sections.findIndex(s => s.name === target.section);
-			if (index < 0) return workflow.toggle();
-			trail.push({ tab, index: positions[tab], section: sections[section].name, offset, linkIndex, workflow, plan, local: true });
-			changeSection(index);
-			if (target.section === "Plan" && target.node) plan.focusNode(target.node);
-			if (target.section === "Results" && target.verification) verificationJump = true;
+		function isTaskView() { return !!detail && !preview && !files && sections.some(s => s.workflow); }
+		function reload() {
+			try {
+				const fresh = opened?.sections?.();
+				if (!fresh?.length) throw new Error("No sections");
+				sections = fresh;
+				staleView = false;
+			} catch { staleView = true; }
 		}
 		function changeSection(index: number) {
+			const task = isTaskView();
+			const requested = sections[(index + sections.length) % sections.length].name;
+			if (task && !progressArchive) scrolls.set(sections[section].name, expanded ? summaryOffset : offset);
 			progressArchive = undefined;
 			expanded = false;
-			verificationJump = false;
+			if (task) {
+				reload();
+				index = Math.max(0, sections.findIndex(s => s.name === requested));
+			}
 			selectSection(index);
-			if (sections[section]?.workflow && trail.at(-1)?.local) trail.pop();
+			if (task) offset = scrolls.get(sections[section].name) ?? 0;
 		}
 		function selectSection(index: number) {
 			lineIndex = 0;
@@ -230,32 +228,27 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 			clicked = undefined;
 		}
 		let opened: BrowseRow | undefined;
-		function refresh() {
+		function refresh(manual = false) {
 			if (selection.held || progressArchive) return;
-			if (detail && sections[section]?.live && opened) {
+			if (detail && (manual || sections[section]?.live) && opened) {
 				const scroll = offset;
 				const linkKey = links()[linkIndex]?.key;
 				const name = sections[section].name;
-				try {
-					const fresh = opened.sections?.();
-					if (fresh) {
-						sections = fresh;
-						selectSection(Math.max(0, sections.findIndex(s => s.name === name)));
-						linkIndex = Math.max(0, links().findIndex(l => l.key === linkKey));
-						staleView = false;
-					}
-				} catch { staleView = true; }
-				offset = scroll;
+				reload();
+				if (!staleView) {
+					selectSection(Math.max(0, sections.findIndex(s => s.name === name)));
+					linkIndex = Math.max(0, links().findIndex(l => l.key === linkKey));
+					offset = sections[section].name === name ? scroll : 0;
+				}
 			}
 			tui.requestRender();
 		}
 		function openRow(row: BrowseRow) {
 			progressArchive = undefined;
 			expanded = false;
-			workflow = new WorkflowView();
+			scrolls = new Map();
 			plan = new PlanView();
 			staleView = false;
-			verificationJump = false;
 			opened = row;
 			unavailable = false;
 			try { sections = row.sections?.() ?? [{ name: row.title, body: row.detail() }]; }
@@ -322,8 +315,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					selection.clear(); notice = ""; lineIndex = 0;
 					clicked = undefined;
 					const delta = event.wheelDelta ?? 0;
-					if (detail && sections[section].workflow) workflow.move(delta);
-					else if (detail && sections[section].execution) plan.move(delta);
+					if (detail && sections[section].execution) plan.move(delta);
 					else if (detail) offset = Math.max(0, Math.min(limit, offset + delta));
 					else if (tab === SOP_TAB || tab === 0) {
 						positions[tab] = Math.max(0, Math.min(pages[tab].length - 1, positions[tab] + delta));
@@ -340,7 +332,6 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					const previous = clicked;
 					clicked = undefined;
 					if (!inside) done(undefined);
-					else if (detail && sections[section].workflow && line >= 0 && line < size && col >= 0 && x < box.width - box.inset) workflow.toggle(line);
 					else if (resourceFooter && line === size && col >= 0 && col < visibleWidth(resourceFooter) && x < box.width - box.inset) {
 						const openAt = visibleWidth(resourceFooter.split("[O]")[0]);
 						if (col >= openAt && col < openAt + visibleWidth(`[O] ${t("Open")}`)) void openResource();
@@ -435,7 +426,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				const backward = matchesKey(data, "shift+tab") || matchesKey(data, "ctrl+shift+tab") || data === "\x1b[1;2Z" || matchesKey(data, "left");
 				const forward = matchesKey(data, "tab") || matchesKey(data, "ctrl+tab") || matchesKey(data, "right") || keys.matches(data, "tui.input.tab");
 				const resources = detail && sections[section].resources;
-				const monitor = detail && sections[section].workflow;
+				if (isTaskView() && !progressArchive && (data === "r" || data === "R")) return refresh(true);
 				const label = files && !preview ? files.sections[files.section].artifacts?.[linkIndex]?.reference : undefined;
 				if (label && data === 'p') {
 					void clipboard(label).then(() => { notice = 'Copied reference'; }, () => { notice = 'Copy failed'; }).finally(() => tui.requestRender());
@@ -465,13 +456,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					selectSection(section);
 					offset = expanded ? start : summaryOffset;
 					linkIndex = link;
-				} else if (monitor && matchesKey(data, "enter")) overviewOpen();
-				else if (monitor && data === " ") workflow.toggle();
-				else if (monitor && (data === "e" || data === "c")) workflow.all(monitor, data === "e");
-				else if (monitor && (data === "i" || data === "I")) workflow.fold();
-				else if (monitor && data === "f") workflow.locate(monitor);
-				else if (monitor && (data === "O" || matchesKey(data, "o") || matchesKey(data, "shift+o"))) follow();
-				else if (selectedResource() && (matchesKey(data, "o") || data === "O" || matchesKey(data, "shift+o"))) void openResource();
+				} else if (selectedResource() && (matchesKey(data, "o") || data === "O" || matchesKey(data, "shift+o"))) void openResource();
 				else if (resources?.length && matchesKey(data, "enter")) previewResource();
 				else if (backward || forward) {
 					if (preview) closePreview();
@@ -489,7 +474,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 						tab = back.tab;
 						positions[tab] = back.index;
 						openRow(pages[tab][back.index]);
-						workflow = back.workflow;
+						scrolls = back.scrolls;
 						plan = back.plan;
 						selectSection(Math.max(0, sections.findIndex(s => s.name === back.section)));
 						offset = back.offset;
@@ -497,7 +482,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					} else if (!detail || detailIsRoot) return done(undefined);
 					else detail = undefined;
 				} else if (detail && links().length && (data === "[" || data === "]")) {
-					revealTask = !!sections[section].taskGroups;
+					revealTask = !!sections[section].taskGroups || !!sections[section].workflow;
 					linkIndex = (linkIndex + (data === "[" ? -1 : 1) + links().length) % links().length;
 				} else if (detail && !progressArchive && matchesKey(data, "enter") && links().length) follow();
 				else if (matchesKey(data, "enter") && !detail) {
@@ -510,7 +495,6 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					const pageSize = !detail && tab === 0 ? Math.max(1, groupHits.filter(hit => typeof hit === "number").length) : size;
 					const step = up ? -1 : down ? 1 : matchesKey(data, "pageUp") ? -pageSize : matchesKey(data, "pageDown") ? pageSize : 0;
 					if (detail && sections[section].execution && step) plan.move(step, !up && !down);
-					else if (monitor && step) workflow.move(step);
 					else if (resources?.length && step) {
 						linkIndex = Math.max(0, Math.min(resources.length - 1, linkIndex + step));
 						revealTask = true;
@@ -539,7 +523,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				let left = box.inset;
 				const counter = detail ? `${section + 1}/${sections.length}` : `${rows.length ? index + 1 : 0}/${rows.length}`;
 				const compact = width < 40;
-				const names = detail ? sections.map(s => opened?.sections ? t(s.name) : s.name) : (compact ? ["Work", "Props", "Files", "Mem", "SOP"] : labels).slice(0, pages.length).map(t);
+				const names = detail ? sections.map(s => opened?.sections ? t(s.execution ? "Execution" : s.name === "Results" ? "Acceptance" : s.name) : s.name) : (compact ? ["Work", "Props", "Files", "Mem", "SOP"] : labels).slice(0, pages.length).map(t);
 				if (detail && sections.length > 1 && width < visibleWidth(names.join("  ")) + 4 + counter.length) {
 					for (let i = 0; i < names.length; i++) if (i !== section) names[i] = names[i].slice(0, 2);
 				}
@@ -638,14 +622,10 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				const execution = detail && sections[section].execution;
 				if (execution) {
 					({ content, active, lineIndex } = plan.render(execution, sections[section].appendix ?? "", width, size, frame, theme));
-				} else if (monitor) {
-					const layout = workflow.render(monitor, width, size, frame, theme);
-					({ content, offset, limit, lineIndex } = layout);
-					active = monitor.live || running(monitor.task.status.replaceAll("_", " "));
-				} else if (groups) {
-					const lines: { text: string; index?: number }[] = [];
+				} else if (monitor || groups) {
+					const lines = monitor ? reportLines(monitor, width, theme) : [];
 					let index = 0;
-					for (const group of groups) {
+					for (const group of groups || []) {
 						if (lines.length) lines.push({ text: "" });
 						if (group.name) lines.push({ text: theme.bold(group.name) });
 						if (!group.rows.length) lines.push({ text: "None" });
@@ -681,11 +661,6 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					}
 					catch { lines = [theme.fg("error", "Unable to render Markdown")]; }
 					limit = Math.max(0, lines.length - size);
-					if (verificationJump) {
-						const heading = lines.findLastIndex(line => /^(?:##\s*)?Verification$/.test(stripVTControlCharacters(line).trim()));
-						if (heading >= 0) offset = heading;
-						verificationJump = false;
-					}
 					offset = Math.min(offset, limit);
 					content = lines.slice(offset, offset + size);
 				} else if (tab === SOP_TAB && sop) {
@@ -795,17 +770,17 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				else if (rows[index]?.resource) resourceHint = `[Enter] Preview · [O] Open · Up/Down ${index + 1}/${rows.length} · Tab Views · Esc Close`;
 				else if (resources?.length) resourceHint = `[Enter] Preview · [O] Open · Up/Down ${linkIndex + 1}/${resources.length} · ${files ? 'p Copy ref · Esc Results' : 'Tab Sections'}`;
 				resourceFooter = notice || selection.active ? "" : keysText(resourceHint);
-				const monitorHint = monitor ? keysText(`${staleView ? "Refresh failed · Retrying · " : ""}↑↓ Move  Space Toggle  Enter ${workflow.action ? "Open" : "Details"}  f Focus  e/c All  Y Copy  `) + (link ? `${links().length > 1 ? "[] " : ""}O ${link.key}  ` : "") + keysText("Tab Views  Esc Back") : "";
-				const shortcuts = detail ? (sections[section].progressPage ? 'C Progress · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
+				const monitorHint = monitor ? keysText("↑↓ Scroll · Tab Views · R Refresh · ") + jump + keysText("Y Copy · Esc Back") : "";
+				const shortcuts = detail ? (isTaskView() ? 'R Refresh · ' : '') + (sections[section].progressPage ? 'C Progress · ' : '') + (sections[section].artifacts?.length ? 'F Files · ' : '') + (sections[section].expanded ? `D ${expanded ? 'Collapse' : 'Details'} · ` : '') : '';
 				const archiveHint = progressArchive ? `Page ${progressArchive.index + 1} · [ Newer  ] Older · Esc History · ↑↓ Scroll` : "";
-				const planHint = execution ? keysText(`${execution.notice ? "! Notice  " : ""}${staleView ? "Refresh failed · " : ""}↑↓ Move  Space Toggle  ${plan.child ? "o Child  " : ""}f Focus  e/c All  Y Copy  Tab Views  Esc Back`) + jump : "";
+				const planHint = execution ? keysText(`${execution.notice ? "! Notice  " : ""}↑↓ Move  R Refresh  Space Toggle  ${plan.child ? "o Child  " : ""}f Focus  e/c All  Y Copy  Tab Views  Esc Back`) + jump : "";
 				const defaultControls = selection.active ? keysText("Ctrl+C Copy · Esc Clear") : archiveHint ? keysText(archiveHint) : planHint || monitorHint || keysText(shortcuts) + (sections[section]?.taskGroups ? keysText(jump) : jump) + keysText(detail && sections[section].taskGroups && link ? copyHelp : hints + " · " + copyHelp);
 				const controls = !detail && tab === SOP_TAB && !selection.active
 					? t(sopFilterMode ? "Type to filter · Backspace delete · Enter apply · Esc clear" : "Tab Views · Enter details · / Filter · K Switch · Esc Close")
 					: defaultControls;
 				const decisionHint = detail && !selection.active && !unavailable && opened?.memory
 					? `${t(opened.memory.item.state === "approved" ? "A Retry save" : "A Approve   R Reject")} · D ${t(section ? "Summary" : "Details")} · Esc ${t("Back")}` : "";
-				const footer = theme.fg("muted", notice || decisionHint || resourceFooter || controls);
+				const footer = theme.fg("muted", notice || (staleView && isTaskView() ? t("Refresh failed") + " · R " + t("Refresh") : "") || decisionHint || resourceFooter || controls);
 				while (content.length < size) content.push("");
 				const line = (text: string) => {
 					const clipped = truncateToWidth(text, width);

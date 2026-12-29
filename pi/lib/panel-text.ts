@@ -2,6 +2,12 @@ import { panelLanguage } from "./csl-settings.ts";
 
 // Only look up UI strings. Keep command IDs, submitted choices and record contents intact.
 const chinese: Record<string, string> = {
+	Acceptance: "验收", Refresh: "刷新", "Refresh failed": "刷新失败", Related: "相关任务与提案", Proposal: "提案", Background: "背景", Issues: "需关注", Limitations: "已知限制",
+	problem: "问题", motivation: "动机", expectedValue: "预期价值", included: "包含", excluded: "不含", constraints: "约束",
+	"Evidence recorded": "已记录证据", "Not required": "无需审查", "Awaiting confirmation": "待确认", Reports: "报告", Integration: "集成验证",
+	"Task created": "创建任务", Started: "开始执行", Resumed: "恢复执行", Reset: "重置", Reopened: "重新打开", "Step completed": "完成步骤",
+	"Review requested": "发起审查", "Review received": "收到审查反馈", "Review processed": "处理审查反馈", "Review required": "需要独立审查",
+	"Proposal assigned": "关联提案", "Proposal unassigned": "解除提案关联", "Plan revised": "修订计划", Decision: "决策", Supersedes: "替代", "All events": "全部事件",
 	"with evidence": "已有证据", "Latest progress": "最新进展", Deliverables: "交付物", Quality: "验证与审查", Passed: "通过", Pending: "待验证",
 	Outcome: "目标", "Done when": "完成条件", Boundaries: "边界", "Execution targets": "执行目标", "Task target": "任务目标",
 	Today: "今天", "This week": "本周", "This month": "本月",

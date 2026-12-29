@@ -107,8 +107,8 @@ type Activity = () => import("./workspace-preview.ts").AgentActivity[];
 function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activity) {
 	const sections = () => {
 		const task = read(key, true);
-		const views = taskSections(task, read, activity);
-		const results = views.find(s => s.name === "Results");
+		const views = taskSections(task, read);
+		let results = views.find(s => s.name === "Results");
 		if (cwd && results && task.deliverables?.length) {
 			results.artifacts = task.deliverables.map(d => ({
 				...resourceAction(cwd, { ...d, id: d.id ?? d.kind }),
@@ -117,8 +117,16 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 		}
 		const documents = cwd ? taskArtifacts(cwd, task.id, task.deliverables) : [];
 		if (documents.length) {
-			const section = { name: "Artifacts", resources: documents, body: documents.map(d => d.label).join("\n") };
-			views.splice(results ? views.indexOf(results) + 1 : views.length, 0, section);
+			if (!results) {
+				results = { name: "Results", body: `# ${task.title}` };
+				const at = views.findIndex(s => s.name === "Review" || s.name === "History");
+				views.splice(at < 0 ? views.length : at, 0, results);
+			}
+			const refs = new Set(documents.map(d => d.reference));
+			results.artifacts = [...documents, ...(results.artifacts ?? []).filter(d => !refs.has(d.reference))];
+			const resources = `\n\n## ${panelText()("Resources")}\n\n${documents.map(d => `- ${d.label}`).join("\n")}`;
+			results.body += resources;
+			if (results.expanded) results.expanded += resources;
 		}
 		const history = views.find(s => s.name === "History");
 		if (cwd && history && task.timeline?.some(e => e.type === "task.progress")) {
@@ -137,7 +145,7 @@ function taskDetail(read: ReadTask, key: string, cwd?: string, activity?: Activi
 	};
 	return { sections, detail: () => sections().map(s => s.name === "Plan" ? sectionText(s, 96) : s.body).join("\n\n") };
 }
-function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
+function taskSections(t: Task, read: ReadTask): Section[] {
 	const refs = (t.references ?? []).flatMap(r => r.kind === "proposal" && r.id ? [r.id] : []);
 	const links = [...new Set([...(t.proposalId ? [t.proposalId] : []), ...refs])].map(key => ({ tab: 1, key }));
 	if (t.original && t.origin) {
@@ -160,10 +168,9 @@ function taskSections(t: Task, read: ReadTask, activity?: Activity): Section[] {
 			}
 		} catch { /* Keep the parent snapshot readable if a child is temporarily unavailable. */ }
 	}
-	const sections = recordSections(t, plan, warning(t), children, activity?.());
+	const sections = recordSections(t, plan, warning(t), children);
 	for (const section of sections) {
-		if (section.name === "Overview") section.links = links;
-		else if (t.proposalId) section.links = [{ tab: 1, key: t.proposalId }];
+		if (section.name !== "Overview" && t.proposalId) section.links = [{ tab: 1, key: t.proposalId }];
 	}
 	return sections;
 }

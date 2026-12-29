@@ -21,7 +21,7 @@ export type RecordFields = {
 	verification?: { status?: string; evidence: string; checks?: { name: string; status: string; observed: string }[]; limitations?: string[] };
 	review?: { status?: string; unavailable?: string; reason: string; feedback?: Report; snapshot: string };
 	reports?: Report[]; reviewLedger?: { entries: { id?: string; firstPass?: number; finding: string }[] };
-	revisions?: { revision: number; revisedAt?: string; reason?: string; steps?: { description: string; id: string }[];
+	revisions?: { targets?: Task["targets"]; scope?: RecordFields["scope"]; alignmentTarget?: RecordFields["alignmentTarget"]; revision: number; revisedAt?: string; reason?: string; steps?: { description: string; id: string }[];
 		graph?: { nodes: { id: string; taskId?: string; description?: string }[]; edges: Task["edges"] } }[];
 	timeline?: { seq?: number; at: string; type: string; change?: { status?: string; nodeId?: string; nodeStatus?: string; targetId?: string;
 		generation?: number; planRevision?: number; completed?: number; total?: number;
@@ -29,13 +29,11 @@ export type RecordFields = {
 };
 const join = (...items: (string | number | undefined)[]) => items.filter(v => v !== undefined && v !== "").join(" · ");
 
-export function recordSections(t: Task, plan: Task["nodes"], notice?: string, children = new Map<string, Task>(), agents?: import("./workspace-preview.ts").AgentActivity[]): Section[] {
-	const sections: Section[] = [];
-	const monitor = workflowData(t, notice, children, agents);
-	const overviewBody = overviewText(monitor);
+export function recordSections(t: Task, plan: Task["nodes"], notice?: string, children = new Map<string, Task>()): Section[] {
+	const overview = workflowData(t, notice);
+	const sections: Section[] = [{ name: "Overview", body: overviewText(overview), workflow: overview, links: overview.links, initial: true }];
+	if (!plan.length && !t.executions?.length) return [...sections, ...outcomeSections(t)];
 	const active = ["in_progress", "in_review", "running"].includes(t.status);
-	// A completed task can be reopened while its overview is still visible.
-	sections.push({ name: "Overview", body: overviewBody, workflow: monitor, initial: true, live: true });
 	const revisions: string[] = [];
 	for (const r of t.revisions ?? []) {
 		revisions.push(`## Previous plan ${r.revision}`, join(r.revisedAt, r.reason));

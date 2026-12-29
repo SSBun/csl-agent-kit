@@ -32,7 +32,7 @@ function layout(data: PlanData, appendix: string, width: number, theme: Theme, e
 	}
 	for (const b of data.blocks) {
 		const id = b.node.id, child = b.node.taskId;
-		const open = expanded.get(id) ?? (running(b.state) || b.state === "blocked" || b.state === "in review" || data.blocks.length === 1);
+		const open = expanded.get(id) ?? true;
 		const range = timeLine(b, now);
 		const label = `${open ? "▾" : "▸"} ${child ? "Task · " : ""}${clean(b.node.title)}`;
 		const flow = flowLines(b.flow, label, width, "");
@@ -67,7 +67,7 @@ function layout(data: PlanData, appendix: string, width: number, theme: Theme, e
 		for (const s of flow.after) lines.push({ id, child, text: paintFlow(s, undefined, 0, theme) });
 	}
 	function group(id: string, title: string, rows: () => string[]) {
-		const open = expanded.get(id);
+		const open = expanded.get(id) ?? (id === ":refs");
 		lines.push({ id, heading: true, open, text: theme.bold(`${open ? "▾" : "▸"} ${title}`) });
 		if (open) for (const text of rows()) lines.push({ id, text });
 	}

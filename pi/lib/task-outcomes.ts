@@ -1,3 +1,5 @@
+import { panelText } from "./panel-text.ts";
+import { localStamp } from "./task-workflow.ts";
 import { progressQuantity } from "./task-progress.ts";
 import type { Task } from "./current-plan.ts";
 import type { Section } from "./task-detail.ts";
@@ -16,7 +18,7 @@ function page(t: Task, name: string, body: (string | undefined)[], details: (str
 		name,
 		body: text,
 		expanded: extra ? paragraphs([text, extra]) : undefined,
-		live: ["in_progress", "in_review", "running"].includes(t.status),
+		live: name === "Review" && t.status === "in_review",
 	};
 }
 
@@ -26,31 +28,24 @@ function results(t: Task): Section | undefined {
 		data = t.results ?? {};
 	const answered = t.targets.filter((target) => Object.hasOwn(data, target.id)).length;
 	const self = t.review?.status === "not_required";
-	if (!files.length && !answered && !checks && !t.integration && !self) return;
+	const tr = panelText();
+	const findings = [...new Set([...(t.reviewLedger?.entries.map(e => e.finding) ?? []), ...(t.review?.feedback?.findings ?? [])])];
+	if (!files.length && !answered && !checks && !t.integration && !self && !findings.length && !t.reports?.length && !t.review) return;
 	const limits = [...(checks?.limitations ?? [])];
-	const evidence: string[] = [],
-		acceptance: string[] = [],
-		outputs: string[] = [];
+	const acceptance: string[] = [];
 	for (const target of t.targets) {
 		const value = Object.hasOwn(data, target.id) ? data[target.id] : undefined;
-		const linked = files.filter((d) => d.targetIds.includes(target.id));
-		if (linked.length)
-			outputs.push(
-				`**${target.description.trim()}**\n\n` +
-					bullets(linked.map((d) => join(d.label, d.path ?? d.url ?? d.proposalId ?? d.id, d.change))),
-			);
 		acceptance.push(
-			`**${value ? "Evidence recorded" : "Pending"}** · ${target.description}`,
+			`**${tr(value ? "Evidence recorded" : "Pending")}** · ${target.description}`,
 			bullets(target.acceptanceCriteria ?? []),
 		);
 		if (!value) continue;
 		acceptance.push(typeof value === "string" ? value : value.summary);
 		if (typeof value === "string") continue;
 		limits.push(...(value.limitations ?? []).map((s) => `${target.description} — ${s}`));
-		evidence.push(`**${target.id}** · ${target.description}`);
 		for (const e of value.evidence) {
 			const file = files.find((d) => d.id === e.deliverableId);
-			evidence.push(
+			acceptance.push(
 				join(
 					e.kind,
 					e.command,
@@ -65,28 +60,25 @@ function results(t: Task): Section | undefined {
 				limits.push(join(`Exit ${e.exitCode}`, e.command, e.observed));
 		}
 	}
-	const summary = t.summary;
-	const status = t.status === "completed" ? "Completed" : `Status · ${t.status.replaceAll("_", " ")}`;
-	const assessment = self
-		? join(checks ? "Self-verified" : "Self-check recorded", "Independent review not required")
-		: undefined;
+	const review = t.review;
+	const rounds = (t.reports?.length ?? 0) + Number(!!review?.feedback);
+	const assessment = self ? tr("Not required") : review?.unavailable ? tr("No report") : review?.feedback ? tr("Awaiting confirmation")
+		: review?.status === "reviewed" ? tr("Reviewed") : t.required ? tr("Pending") : undefined;
 	return page(
 		t,
 		"Results",
 		[
-			`## Outcome · ${status}`,
-			summary,
-			t.hold || (t.stale?.length ? `Stale inputs · ${t.stale.join(", ")}` : t.reason),
-			group("Limitations & exceptions", [...new Set(limits)]),
-			files.length ? `## Deliverables · ${files.length}` : undefined,
-			...outputs,
-			`## Acceptance · ${answered}/${t.targets.length} targets with evidence`,
+			t.completionIssue || t.hold || (t.stale?.length ? `Stale inputs · ${t.stale.join(", ")}` : t.reason),
+			group(tr("Issues"), findings),
+			`## ${tr("Verification")} · ${tr(checks?.status === "passed" ? "Passed" : "Pending")}`,
+			assessment && join(tr("Independent review"), assessment, rounds ? `${tr("Reports")} ${rounds}` : undefined),
+			review?.unavailable,
+			group(tr("Limitations"), [...new Set(limits)]),
+			`## ${tr("Execution targets")} · ${answered}/${t.targets.length} ${tr("with evidence")}`,
 			...acceptance,
 			t.integration && "## Integration",
 			t.integration,
-			"## Verification",
-			assessment,
-			checks?.evidence ?? "Final verification not recorded",
+			checks?.evidence,
 			bullets((checks?.checks ?? []).map((c) => join(c.status, c.name, c.observed))),
 		],
 		[
@@ -97,13 +89,11 @@ function results(t: Task): Section | undefined {
 					join(
 						d.id,
 						d.kind,
-						d.path ?? d.url ?? d.proposalId,
+						d.label, d.change, d.path ?? d.url ?? d.proposalId,
 						d.targetIds.join(", "),
 					),
 				),
 			),
-			evidence.length ? "## Evidence" : undefined,
-			...evidence,
 		],
 	);
 }
@@ -226,6 +216,16 @@ function review(t: Task): Section | undefined {
 	);
 }
 
+function historicalGoal(record: NonNullable<Task["revisions"]>[number] | Task) {
+	if (record.alignmentTarget) return record.alignmentTarget;
+	const scope = record.scope;
+	return {
+		outcome: record.targets?.map(goal => `${goal.id} · ${goal.description}`),
+		doneWhen: record.targets?.flatMap(goal => (goal.acceptanceCriteria ?? []).map(c => `${goal.id} · ${c}`)),
+		boundaries: typeof scope === "string" ? [scope] : Object.entries(scope ?? {}).flatMap(([key, items]) => items.map(item => `${panelText()(key)} · ${item}`)),
+	};
+}
+
 function history(t: Task): Section | undefined {
 	const notes = t.notes ?? [],
 		decisions = notes.filter((n) => n.kind === "decision");
@@ -240,45 +240,51 @@ function history(t: Task): Section | undefined {
 	const others = notes
 		.filter((n) => n.kind !== "decision")
 		.map((n) => ({ at: n.at, type: "note", text: join(n.at, n.kind, n.text, n.reason, n.source) }));
-	if (!notes.length && !events.length) return;
-	const lines = [...events, ...others].sort((a, b) => a.at.localeCompare(b.at));
-	const progress = lines.filter(l => l.type === "task.progress");
-	const ordinary = lines.filter(l => l.type !== "task.progress");
-	const keyEvents = ordinary.filter((l) => l.type !== "task.node" && l.type !== "task.note");
-	const important = keyEvents.length || decisions.length ? keyEvents : ordinary;
-	return page(
-		t,
-		"History",
-		[
-			decisions.length ? "## Decisions" : undefined,
-			...decisions.map((n) =>
-				paragraphs([
-					`**${n.text.trim()}**`,
-					join(
-						n.at,
-						n.id,
-						n.supersedes && `Supersedes ${n.supersedes}`,
-						n.id && decisions.some((d) => d.supersedes === n.id) ? "Superseded" : undefined,
-					),
-					n.reason && `**Reason** — ${n.reason}`,
-					n.source && `**Source** — ${n.source}`,
-				]),
-			),
-			group("Recent progress", progress.slice(-10).map(row => row.text)),
-			group(
-				"Timeline",
-				important.map((l) => l.text),
-			),
-		],
-		[
-			important.length + Math.min(10, progress.length) !== lines.length
-				? group(
-						"All events",
-						lines.map((l) => l.text),
-					)
-				: undefined,
-		],
-	);
+	if (!notes.length && !events.length && !t.revisions?.length) return;
+	const lines = [...events, ...others, ...decisions.map(n => ({at: n.at, text: join(n.at, n.kind, n.id, n.text, n.reason, n.source, n.supersedes)}))].sort((a, b) => a.at.localeCompare(b.at));
+	const tr = panelText();
+	const labels: Record<string,string> = {
+		"task.created": "Task created", "task.start": "Started", "task.pause": "Paused", "task.block": "blocked",
+		"task.reset": "Reset", "task.reopen": "Reopened", "task.cancel": "cancelled", "task.complete": "Completed",
+		"task.feedback": "Review received", "task.report": "Review processed", "task.integrate": "Integration",
+		"task.assign": "Proposal assigned", "task.unassign": "Proposal unassigned", "task.require-review": "Review required",
+	};
+	const entries: { at: string; text: string }[] = [];
+	let started = false;
+	for (const {at, type, change} of t.timeline ?? []) {
+		let title = labels[type];
+		if (type === "task.start") { if (started) title = "Resumed"; started = true; }
+		if (type === "task.assess" && (change?.status === "in_review" || (t.required && !change?.status))) title = "Review requested";
+		if (type === "task.node" && change?.nodeStatus === "completed") title = "Step completed";
+		if (type === "plan.revised" && !t.revisions?.length) title = "Plan revised";
+		if (!title) continue;
+		const node = change?.nodeId && t.nodes.find(n => n.id === change.nodeId);
+		entries.push({at, text: join(tr(title), node ? node.title : change?.nodeId, change?.proposalId ?? change?.previousProposalId ?? undefined)});
+	}
+	for (const n of decisions) entries.push({at: n.at, text: join(tr("Decision"), n.text, n.reason, n.source, n.supersedes && `${tr("Supersedes")} ${n.supersedes}`)});
+	const revisions = t.revisions ?? [];
+	for (const [i, r] of revisions.entries()) {
+		if (!r.revisedAt) continue;
+		const previous = historicalGoal(r);
+		const next = historicalGoal(revisions[i+1] ?? t);
+		const changes: string[] = [];
+		for (const [field, label] of [["outcome", "Outcome"], ["doneWhen", "Done when"], ["boundaries", "Boundaries"]] as const) {
+			const before = [previous[field] ?? []].flat();
+			const after = [next?.[field] ?? []].flat();
+			for (const item of before) if (!after.includes(item)) changes.push(`− ${tr(label)} · ${item}`);
+			for (const item of after) if (!before.includes(item)) changes.push(`+ ${tr(label)} · ${item}`);
+		}
+		entries.push({at: r.revisedAt, text: paragraphs([join(tr("Plan revised"), `v${r.revision} → v${r.revision+1}`, r.reason), bullets(changes)])});
+	}
+	const timeline: string[] = [];
+	let day = "";
+	for (const e of entries.reverse().sort((a,b) => Date.parse(b.at) - Date.parse(a.at))) {
+		const stamp = localStamp(e.at);
+		if (stamp.slice(0,10) !== day) { day = stamp.slice(0,10); timeline.push(`## ${day}`); }
+		timeline.push(`**${stamp.slice(11)}**  ${e.text}`);
+	}
+	const all = group(tr("All events"), [...lines].reverse().map(l => l.text));
+	return page(t, "History", timeline.length ? timeline : [all], timeline.length ? [all] : []);
 }
 export function outcomeSections(t: Task): Section[] {
 	return [results(t), review(t), history(t)].filter((s): s is Section => !!s);

@@ -1,0 +1,13 @@
+{"id":"task-detail-report-tabs","version":1,"seq":1,"type":"task.created","at":"2026-12-29T06:28:28.761Z","change":{"status":"pending","planRevision":1}}
+{"id":"task-detail-report-tabs","version":2,"seq":2,"type":"task.start","at":"2026-12-29T06:28:40.992Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"task-detail-report-tabs","version":3,"seq":3,"type":"task.node","at":"2026-12-29T06:29:03.370Z","change":{"status":"in_progress","planRevision":1,"nodeId":"views","nodeStatus":"in_progress"}}
+{"id":"task-detail-report-tabs","version":4,"seq":4,"type":"task.node","at":"2026-12-29T06:33:52.268Z","change":{"status":"in_progress","planRevision":1,"nodeId":"views","nodeStatus":"completed"}}
+{"id":"task-detail-report-tabs","version":5,"seq":5,"type":"task.node","at":"2026-12-29T06:33:52.451Z","change":{"status":"in_progress","planRevision":1,"nodeId":"navigation","nodeStatus":"in_progress"}}
+{"id":"task-detail-report-tabs","version":6,"seq":6,"type":"task.node","at":"2026-12-29T06:38:54.548Z","change":{"status":"in_progress","planRevision":1,"nodeId":"navigation","nodeStatus":"completed"}}
+{"id":"task-detail-report-tabs","version":7,"seq":7,"type":"task.result","at":"2026-12-29T06:38:54.654Z","change":{"status":"in_progress","planRevision":1,"targetId":"report"}}
+{"id":"task-detail-report-tabs","version":8,"seq":8,"type":"task.result","at":"2026-12-29T06:38:54.767Z","change":{"status":"in_progress","planRevision":1,"targetId":"navigation"}}
+{"id":"task-detail-report-tabs","version":9,"seq":9,"type":"task.note","at":"2026-12-29T06:38:54.868Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"task-detail-report-tabs","version":10,"seq":10,"type":"task.assess","at":"2026-12-29T06:38:55.137Z","change":{"status":"in_review","planRevision":1}}
+{"id":"task-detail-report-tabs","version":11,"seq":11,"type":"task.feedback","at":"2026-12-29T06:41:48.482Z","change":{"status":"in_review","planRevision":1}}
+{"id":"task-detail-report-tabs","version":12,"seq":12,"type":"task.report","at":"2026-12-29T06:42:41.617Z","change":{"status":"in_review","planRevision":1}}
+{"id":"task-detail-report-tabs","version":13,"seq":13,"type":"task.complete","at":"2026-12-29T06:42:51.636Z","change":{"status":"completed","planRevision":1}}

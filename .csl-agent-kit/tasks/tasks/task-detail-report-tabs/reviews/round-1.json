@@ -1,0 +1,90 @@
+{
+  "taskId": "task-detail-report-tabs",
+  "snapshot": "snapshot:task-detail-report-tabs:d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb",
+  "files": [
+    "pi/lib/current-plan.ts",
+    "pi/lib/panel-text.ts",
+    "pi/lib/task-artifacts.ts",
+    "pi/lib/task-browser.ts",
+    "pi/lib/task-detail.ts",
+    "pi/lib/task-outcomes.ts",
+    "pi/lib/task-plan-view.ts",
+    "pi/lib/task-workflow.ts"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "navigation：执行页按内容出现，并保留执行记录的访问。",
+        "location": "[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第35行。",
+        "trigger": "创建原子任务，开始执行，再通过 link 操作关联一个任务级 executionId，不传 nodeId。该路径由 store.js 第302至310行允许。打开任务详情时，plan 为空，但 executions 非空。",
+        "impact": "严重程度：中。recordSections 在检查执行记录前直接返回，执行标签完全消失。executionData 本可将任务级执行记录放入 other，但没有机会被调用。概览、验收和历史的当前生成路径也不展示该 executionId，用户无法从任务详情读取已关联的执行记录。",
+        "fix": "根据节点和执行记录共同决定执行页是否出现。原子任务存在 executions 时保留执行页，并展示任务级执行记录。"
+      },
+      {
+        "id": "TR-2",
+        "requirement": "report：历史展示目标变化，并兼容没有 alignmentTarget 的旧任务。",
+        "location": "[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第255至266行。",
+        "trigger": "对没有 alignmentTarget、以 targets 和 scope 表达目标的任务执行 revise，修改目标描述、验收条件或范围，然后打开历史页。store.js 第287至300行允许此操作，并将旧 targets 和 scope 写入修订记录。",
+        "impact": "严重程度：中。历史页仅比较 alignmentTarget 的三个字段。旧任务的前后 alignmentTarget 都为空，因此只显示计划版本变化和修订原因，不显示实际目标变化。展开的 All events 也只有事件元数据，不能补回旧目标、验收条件或范围。",
+        "fix": "当修订前后没有结构化 alignmentTarget 时，比较归档和后续版本的 targets、acceptanceCriteria 及 scope，并在历史页显示增加、删除和修改的内容。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "概览直接展示目标、结果、异常和关联信息，移除执行树及交付物列表。",
+        "location": "[task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第26至100行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第32至46行。",
+        "observed": "概览优先读取 alignmentTarget，缺失时读取 targets 和 scope；同时读取 summary、异常、限制及关联任务和提案。reportLines 直接展开这些内容。概览生成路径没有执行树或交付物列表。"
+      },
+      {
+        "requirement": "执行和审查按内容显示。",
+        "location": "[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第35至47行；[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第101至106行；[task-execution.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-execution.ts)，第11至17行。",
+        "observed": "有计划节点时生成执行页；有审查报告、未关闭意见或 required 标记时生成审查页。反例是已关联执行记录的原子任务：空计划提前返回，绕过已有的任务级执行记录处理，见 TR-1。"
+      },
+      {
+        "requirement": "验收保留证据与资源访问。",
+        "location": "[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第25至98行；[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第105至128行；[task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第435至460行。",
+        "observed": "验收按目标列出结果和观察证据。结构化交付物及任务目录中的 Markdown 文档挂到 artifacts。F 打开资源列表，Enter 预览，O 调用打开操作。只有目录文档而没有验收内容时，也会补建验收页。"
+      },
+      {
+        "requirement": "历史展示本地时间线和目标变化。",
+        "location": "[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第219至276行；[task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第10至14行；[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第287至300行。",
+        "observed": "主要历史条目按时间倒序，并用本地年月日和时分秒显示。结构化 alignmentTarget 的变化逐项比较。存储层也归档旧 targets 和 scope，但历史渲染没有消费这两项，形成 TR-2。"
+      },
+      {
+        "requirement": "仅可见的活跃执行或审查页自动刷新，并保留手动刷新。",
+        "location": "[task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第64至75、195至244、429行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第36至45行；[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第14至22行。",
+        "observed": "轮询根据当前 section.live 启停，间隔为3秒；概览没有 live 标记，执行页仅在活跃状态标记 live，审查页仅在 in_review 标记 live。正常任务视图中的 R 调用手动刷新。刷新读取失败时保留已有 sections，并显示刷新失败提示；后续 R 可再次读取。此结论来自代码追踪，未进行计时观察。"
+      },
+      {
+        "requirement": "导航、资源返回和滚动兼容。",
+        "location": "[task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第141至216、289至299、447至508、625至665行。",
+        "observed": "关联记录跳转先记录返回位置；Esc 恢复原记录、标签、滚动位置和执行视图。普通任务标签切换按标签名保存滚动位置，并重新读取内容。资源列表和预览保存各自的返回位置。未在真实终端验证鼠标坐标、窄屏或终端按键编码。"
+      },
+      {
+        "requirement": "资源读取和打开路径具有访问边界。",
+        "location": "[task-artifacts.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-artifacts.ts)，第25至50行；[proposal-resource.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/proposal-resource.ts)，第12至63行。",
+        "observed": "任务文档列表限制任务ID、文件扩展名和真实路径，预览及打开时再次检查。通用资源读取限制在工作区内，预览限制为256 KiB；打开操作限制 URL 协议，并拒绝所列可执行文件类型。失败由浏览器显示可读提示。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已读取用户提供的 report 和 navigation 自检说明。其声称读取新旧任务、模拟42和92列、检查轮询和按键，并通过类型检查及 diff 检查；同时明确未运行单元测试、未做真实终端全流程。本轮仅将这些说明作为作者陈述，没有取得对应运行日志，也没有将其视为独立验证结果。本轮独立证据来自指定八个文件、相关依赖及所读取的 Git diff。",
+    "limits": "本轮为只读静态审查，已从头读完 review.files 中的八个文件及其全部续页，并读取任务入口、存储适配器、执行数据和资源操作等相关依赖。未运行测试，未执行类型检查，也未启动真实终端。没有检查整个工作区的完整差异，因此不能确认所有修改均满足不改 Task Core、存储格式和前台面板的边界。未读取独立作者验证日志。结论仅覆盖本轮实际读取的代码；两项发现均有存储层允许的输入路径和详情生成路径支持。"
+  },
+  "runId": "a198432c-af8c-4afb-ad23-b78b9ab6b7a7",
+  "mode": "independent subagent",
+  "outcome": "findings",
+  "findings": [
+    "TR-1: navigation：执行页按内容出现，并保留执行记录的访问。 at [task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第35行。. 创建原子任务，开始执行，再通过 link 操作关联一个任务级 executionId，不传 nodeId。该路径由 store.js 第302至310行允许。打开任务详情时，plan 为空，但 executions 非空。 → 严重程度：中。recordSections 在检查执行记录前直接返回，执行标签完全消失。executionData 本可将任务级执行记录放入 other，但没有机会被调用。概览、验收和历史的当前生成路径也不展示该 executionId，用户无法从任务详情读取已关联的执行记录。. 根据节点和执行记录共同决定执行页是否出现。原子任务存在 executions 时保留执行页，并展示任务级执行记录。",
+    "TR-2: report：历史展示目标变化，并兼容没有 alignmentTarget 的旧任务。 at [task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第255至266行。. 对没有 alignmentTarget、以 targets 和 scope 表达目标的任务执行 revise，修改目标描述、验收条件或范围，然后打开历史页。store.js 第287至300行允许此操作，并将旧 targets 和 scope 写入修订记录。 → 严重程度：中。历史页仅比较 alignmentTarget 的三个字段。旧任务的前后 alignmentTarget 都为空，因此只显示计划版本变化和修订原因，不显示实际目标变化。展开的 All events 也只有事件元数据，不能补回旧目标、验收条件或范围。. 当修订前后没有结构化 alignmentTarget 时，比较归档和后续版本的 targets、acceptanceCriteria 及 scope，并在历史页显示增加、删除和修改的内容。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "概览直接展示目标、结果、异常和关联信息，移除执行树及交付物列表。 ([task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第26至100行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第32至46行。): 概览优先读取 alignmentTarget，缺失时读取 targets 和 scope；同时读取 summary、异常、限制及关联任务和提案。reportLines 直接展开这些内容。概览生成路径没有执行树或交付物列表。\n执行和审查按内容显示。 ([task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第35至47行；[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第101至106行；[task-execution.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-execution.ts)，第11至17行。): 有计划节点时生成执行页；有审查报告、未关闭意见或 required 标记时生成审查页。反例是已关联执行记录的原子任务：空计划提前返回，绕过已有的任务级执行记录处理，见 TR-1。\n验收保留证据与资源访问。 ([task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第25至98行；[current-plan.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/current-plan.ts)，第105至128行；[task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第435至460行。): 验收按目标列出结果和观察证据。结构化交付物及任务目录中的 Markdown 文档挂到 artifacts。F 打开资源列表，Enter 预览，O 调用打开操作。只有目录文档而没有验收内容时，也会补建验收页。\n历史展示本地时间线和目标变化。 ([task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第219至276行；[task-workflow.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-workflow.ts)，第10至14行；[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第287至300行。): 主要历史条目按时间倒序，并用本地年月日和时分秒显示。结构化 alignmentTarget 的变化逐项比较。存储层也归档旧 targets 和 scope，但历史渲染没有消费这两项，形成 TR-2。\n仅可见的活跃执行或审查页自动刷新，并保留手动刷新。 ([task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第64至75、195至244、429行；[task-detail.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-detail.ts)，第36至45行；[task-outcomes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-outcomes.ts)，第14至22行。): 轮询根据当前 section.live 启停，间隔为3秒；概览没有 live 标记，执行页仅在活跃状态标记 live，审查页仅在 in_review 标记 live。正常任务视图中的 R 调用手动刷新。刷新读取失败时保留已有 sections，并显示刷新失败提示；后续 R 可再次读取。此结论来自代码追踪，未进行计时观察。\n导航、资源返回和滚动兼容。 ([task-browser.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-browser.ts)，第141至216、289至299、447至508、625至665行。): 关联记录跳转先记录返回位置；Esc 恢复原记录、标签、滚动位置和执行视图。普通任务标签切换按标签名保存滚动位置，并重新读取内容。资源列表和预览保存各自的返回位置。未在真实终端验证鼠标坐标、窄屏或终端按键编码。\n资源读取和打开路径具有访问边界。 ([task-artifacts.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-artifacts.ts)，第25至50行；[proposal-resource.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/proposal-resource.ts)，第12至63行。): 任务文档列表限制任务ID、文件扩展名和真实路径，预览及打开时再次检查。通用资源读取限制在工作区内，预览限制为256 KiB；打开操作限制 URL 协议，并拒绝所列可执行文件类型。失败由浏览器显示可读提示。",
+  "authorEvidence": "已读取用户提供的 report 和 navigation 自检说明。其声称读取新旧任务、模拟42和92列、检查轮询和按键，并通过类型检查及 diff 检查；同时明确未运行单元测试、未做真实终端全流程。本轮仅将这些说明作为作者陈述，没有取得对应运行日志，也没有将其视为独立验证结果。本轮独立证据来自指定八个文件、相关依赖及所读取的 Git diff。",
+  "limits": "本轮为只读静态审查，已从头读完 review.files 中的八个文件及其全部续页，并读取任务入口、存储适配器、执行数据和资源操作等相关依赖。未运行测试，未执行类型检查，也未启动真实终端。没有检查整个工作区的完整差异，因此不能确认所有修改均满足不改 Task Core、存储格式和前台面板的边界。未读取独立作者验证日志。结论仅覆盖本轮实际读取的代码；两项发现均有存储层允许的输入路径和详情生成路径支持。"
+}

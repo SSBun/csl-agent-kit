@@ -1,0 +1,143 @@
+{
+  "schema": "task/v3",
+  "id": "task-detail-report-tabs",
+  "title": "任务详情阅读视图与按需标签页",
+  "version": 13,
+  "updatedAt": "2026-12-29T06:42:51.636Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T06:28:28.761Z",
+  "alignmentTarget": {
+    "outcome": "将任务详情整理为默认展开、按内容显示的概览、执行、验收、审查和历史页面。",
+    "doneWhen": [
+      "概览展示目标、结果、异常和关联信息，移除实时执行树和交付物列表。",
+      "执行和审查按需出现，验收保留证据与资源访问，历史展示本地时间线和目标变化。",
+      "仅可见的活跃执行或审查页自动刷新，保留手动刷新、导航和旧记录兼容。"
+    ],
+    "boundaries": [
+      "不修改 Task Core、任务存储格式或前台面板，不混入无关修改。"
+    ]
+  },
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "report",
+      "description": "概览直接阅读，时间线及验收内容分工清楚"
+    },
+    {
+      "id": "navigation",
+      "description": "按需标签、资源跳转、滚动和刷新兼容"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "views",
+      "description": "重组报告、执行、验收、审查和时间线",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "navigation",
+      "description": "接入按需刷新、资源和导航并验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T06:28:40.992Z",
+  "states": {
+    "views": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:29:03.370Z",
+      "result": "实际读取旧原子任务、结构化任务和当前工作任务，旧原子任务不再生成执行页，历史输出按本地日期倒序。",
+      "finishedAt": "2026-12-29T06:33:52.268Z"
+    },
+    "navigation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:33:52.451Z",
+      "result": "Pi 模拟界面验证 42/92 列、Tab、R、资源列表、轮询。",
+      "finishedAt": "2026-12-29T06:38:54.548Z"
+    }
+  },
+  "results": {
+    "report": "本次工作区版本读取新旧任务，结构化目标与旧目标可读，概览无文件树，历史按本地日期倒序，验收按目标列证据。未运行单元测试。",
+    "navigation": "Pi 主题初始化后模拟 42/92 列，概览 3.2 秒内零次轮询，执行一次，R 手动重读，Tab 切换和 F 资源列表可达。类型检查和 diff 检查通过。未做真实终端全流程。"
+  },
+  "childVersions": {},
+  "summary": "概览直接展示任务目标、结果和问题。执行、验收、审查与历史按内容显示，资源并入验收。仅活跃执行和审查页自动刷新。",
+  "review": {
+    "reason": "多文件交互和导航改动",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/panel-text.ts"
+      },
+      {
+        "file": "pi/lib/task-artifacts.ts"
+      },
+      {
+        "file": "pi/lib/task-browser.ts"
+      },
+      {
+        "file": "pi/lib/task-detail.ts"
+      },
+      {
+        "file": "pi/lib/task-outcomes.ts"
+      },
+      {
+        "file": "pi/lib/task-plan-view.ts"
+      },
+      {
+        "file": "pi/lib/task-workflow.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb",
+    "snapshot": "snapshot:task-detail-report-tabs:d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T06:42:41.617Z",
+      "kind": "review",
+      "text": "核对存储与渲染路径，两处遗漏均已修复，类型和 diff 检查通过。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T06:42:41.617Z",
+      "kind": "review",
+      "text": "TR-1 fixed: 旧原子任务内存样例加入任务级执行记录后，PlanView 默认展开显示 sample-exec。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T06:42:41.617Z",
+      "kind": "review",
+      "text": "TR-2 fixed: 模拟旧任务修订，历史输出目标增删、旧 criterion 和范围变化。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "a198432c-af8c-4afb-ad23-b78b9ab6b7a7",
+      "snapshot": "snapshot:task-detail-report-tabs:d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb",
+      "outcome": "findings",
+      "archiveHash": "5bba34f4ec7f084707bae000a7eecf75c881b2df67b117b02533dc315eddc46c"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T06:42:51.636Z",
+    "evidence": "Completion checks passed for snapshot:task-detail-report-tabs:d8310dd2145c78f9bf0af9b35815862ec455922ae771f6bc34083f9ff248feeb (reviewed)."
+  },
+  "completedAt": "2026-12-29T06:42:51.636Z"
+}

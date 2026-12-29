@@ -23,7 +23,7 @@ export function projectArtifacts(cwd: string, tasks: { id: string; title: string
 }
 
 // Listing task details must never open document contents or create storage.
-export function taskArtifacts(cwd: string, id: string, labels: { path?: string; label?: string }[] = []): ResourceAction[] {
+export function taskArtifacts(cwd: string, id: string, labels: { path?: string; label?: string }[] = []): (ResourceAction & { reference: string })[] {
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return [];
 	const relative = `.csl-agent-kit/tasks/tasks/${id}/artifacts`;
 	let dir: string, names: string[];
@@ -32,7 +32,7 @@ export function taskArtifacts(cwd: string, id: string, labels: { path?: string; 
 		if (realpathSync(dir) !== dir) return [];
 		names = readdirSync(dir).filter(n => !n.startsWith(".") && /\.md$/i.test(n)).sort();
 	} catch { return []; }
-	const documents: ResourceAction[] = [];
+	const documents: (ResourceAction & { reference: string })[] = [];
 	for (const name of names) {
 		const file = join(dir, name);
 		function check() {
@@ -43,6 +43,7 @@ export function taskArtifacts(cwd: string, id: string, labels: { path?: string; 
 		const title = labels.find(d => d.path === path)?.label;
 		const action = resourceAction(cwd, path);
 		documents.push({
+			reference: path,
 			label: (title ? `${title} · ${name}` : name).replace(/[\x00-\x1f\x7f-\x9f]/g, " "),
 			preview() { check(); return action.preview(); },
 			async open() { check(); await action.open(); },
