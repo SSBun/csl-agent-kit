@@ -174,7 +174,21 @@ function taskStartTime(date: Date) {
 }
 
 export function taskPages(items: Item[], read: ReadTask, cwd?: string, activity?: Activity): BrowseRow[] {
-	return items.map(t => ({ key: t.id, startTime: taskStartTime(new Date(t.startedAt ?? "")), proposalId: t.proposalId, title: clean(t.title), status: status(t), ...taskDetail(read, t.id, cwd, activity) }));
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+	const tomorrow = new Date(today);
+	tomorrow.setDate(today.getDate() + 1);
+	const monday = new Date(today);
+	monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+	const month = new Date(today.getFullYear(), today.getMonth(), 1);
+	const groups = ["Today", "This week", "This month", "Other"].map(label => ({ label, rows: [] as BrowseRow[] }));
+	for (const t of items) {
+		const date = new Date(t.startedAt ?? "");
+		const group = groups[date >= tomorrow ? 3 : date >= today ? 0 : date >= monday ? 1 : date >= month ? 2 : 3];
+		group.rows.push({ key: t.id, startTime: taskStartTime(date), groupHeading: group.rows.length ? undefined : group.label,
+			proposalId: t.proposalId, title: clean(t.title), status: status(t), ...taskDetail(read, t.id, cwd, activity) });
+	}
+	return groups.flatMap(group => group.rows);
 }
 
 // Read only generated document links. Never resolve a path supplied by the index.

@@ -1,0 +1,81 @@
+{
+  "schema": "task/v3",
+  "id": "task-time-groups",
+  "title": "工作区任务按开始时间分组",
+  "version": 7,
+  "updatedAt": "2026-12-29T03:26:53.183Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T03:25:00.624Z",
+  "scope": "任务列表分组与导航",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "groups",
+      "description": "今天、本周、本月、其他互斥分组，保留时间和任务选择"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "任务列表的分组展示及对应行映射为同一交互变更",
+  "steps": [],
+  "startedAt": "2026-12-29T03:25:09.097Z",
+  "results": {
+    "groups": "本地数据经 pages 和模拟终端 browseTasks 显示四组中文标题。小窗口 Ctrl+N 依次选中本周、本月、其他。点击本月标题无动作，点击下方任务打开本月记录。git diff --check 通过。"
+  },
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "groups"
+      ],
+      "kind": "file",
+      "path": "pi/lib/panel-text.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "groups"
+      ],
+      "kind": "file",
+      "path": "pi/lib/current-plan.ts",
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "groups"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-browser.ts",
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "按本地开始时间及周一周界分组，保留灰色时间。模拟终端验证，未运行测试套件。",
+  "required": false,
+  "review": {
+    "reason": "仅工作区列表展示与行定位，范围清晰且无数据写入，显示风险低可逆。模拟渲染和点击验证了标题及选中项，无强制审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/lib/current-plan.ts"
+      },
+      {
+        "file": "pi/lib/panel-text.ts"
+      },
+      {
+        "file": "pi/lib/task-browser.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "2fbad860c9f86e38229584ce639a531bd148a084e7f08d572a80e37da80b1035",
+    "snapshot": "snapshot:task-time-groups:2fbad860c9f86e38229584ce639a531bd148a084e7f08d572a80e37da80b1035"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T03:26:53.183Z",
+    "evidence": "Completion checks passed for snapshot:task-time-groups:2fbad860c9f86e38229584ce639a531bd148a084e7f08d572a80e37da80b1035 (not_required)."
+  },
+  "completedAt": "2026-12-29T03:26:53.183Z"
+}

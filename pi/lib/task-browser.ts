@@ -11,7 +11,7 @@ import { columns } from "./workspace-preview.ts";
 import type { ResourceAction } from "./proposal-resource.ts";
 import { MEMORY_TAB, memoryPage, memoryStats, type MemoryAction, type MemoryDecision } from "./memory-permission.ts";
 import { SOP_TAB, sopPage, sopStats, type SopRowMeta } from "./sop-browser.ts";
-export type BrowseRow = { startTime?: string; proposalId?: string; memory?: MemoryAction; resource?: ResourceAction; historical?: boolean; title: string; key: string; status: string; detail: () => string; sections?: () => Section[]; sop?: SopRowMeta };
+export type BrowseRow = { groupHeading?: string; startTime?: string; proposalId?: string; memory?: MemoryAction; resource?: ResourceAction; historical?: boolean; title: string; key: string; status: string; detail: () => string; sections?: () => Section[]; sop?: SopRowMeta };
 import { panelText } from "./panel-text.ts";
 const labels = ["Workspace", "Proposals", "Artifacts", "Memory", "SOPs"];
 const clean = (text: string) => text.replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, " ");
@@ -34,6 +34,8 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 		let sopQuery = "";
 		let sopFilterMode = false;
 		let sopTop = 0;
+		let groupTop = 0;
+		let groupHits: (number | string)[] = [];
 		let sopHits: (number | undefined)[] = [];
 		function applySopFilter() {
 			const query = sopQuery.trim().toLowerCase();
@@ -323,7 +325,7 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					if (detail && sections[section].workflow) workflow.move(delta);
 					else if (detail && sections[section].execution) plan.move(delta);
 					else if (detail) offset = Math.max(0, Math.min(limit, offset + delta));
-					else if (tab === SOP_TAB) {
+					else if (tab === SOP_TAB || tab === 0) {
 						positions[tab] = Math.max(0, Math.min(pages[tab].length - 1, positions[tab] + delta));
 					} else {
 						const start = Math.max(0, Math.min(pages[tab].length - size, starts[tab] + delta));
@@ -365,7 +367,8 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 						if (target) showSopScope(target.globalScope);
 					} else if (!detail && x >= box.inset && x < box.width - box.inset && y >= box.body && y < box.body + size) {
 						const lineOffset = y - box.body;
-						const index = tab === SOP_TAB ? sopHits[lineOffset] : starts[tab] + lineOffset;
+						const hit = tab === SOP_TAB ? sopHits[lineOffset] : tab === 0 ? groupHits[lineOffset] : starts[tab] + lineOffset;
+						const index = typeof hit === "number" ? hit : undefined;
 						const row = index === undefined ? undefined : pages[tab][index];
 						if (row && index !== undefined) {
 							positions[tab] = index;
@@ -504,7 +507,8 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 				} else {
 					const up = matchesKey(data, "ctrl+p") || keys.matches(data, "tui.select.up");
 					const down = matchesKey(data, "ctrl+n") || keys.matches(data, "tui.select.down");
-					const step = up ? -1 : down ? 1 : matchesKey(data, "pageUp") ? -size : matchesKey(data, "pageDown") ? size : 0;
+					const pageSize = !detail && tab === 0 ? Math.max(1, groupHits.filter(hit => typeof hit === "number").length) : size;
+					const step = up ? -1 : down ? 1 : matchesKey(data, "pageUp") ? -pageSize : matchesKey(data, "pageDown") ? pageSize : 0;
 					if (detail && sections[section].execution && step) plan.move(step, !up && !down);
 					else if (monitor && step) workflow.move(step);
 					else if (resources?.length && step) {
@@ -744,11 +748,27 @@ export async function browseTasks(ctx: ExtensionContext, pages: BrowseRow[][], t
 					content = window.map(line => line.text);
 					if (!content.length) content.push(sopQuery ? t("No matches") : t(sop?.error ? "Unavailable" : "No SOPs."));
 				} else {
-					content = rows.slice(start, start + size).map((row, i) => {
+					const lines: (number | string)[] = [];
+					if (tab === 0) {
+						let selectedLine = 0;
+						rows.forEach((row, i) => {
+							if (row.groupHeading && size > 1) lines.push(row.groupHeading);
+							if (i === index) selectedLine = lines.length;
+							lines.push(i);
+						});
+						const first = selectedLine - (size > 1 && rows[index]?.groupHeading ? 1 : 0);
+						groupTop = Math.max(0, Math.min(lines.length - size, first, Math.max(groupTop, selectedLine - size + 1)));
+						groupHits = lines.slice(groupTop, groupTop + size);
+					} else {
+						for (let i = start; i < Math.min(rows.length, start + size); i++) lines.push(i);
+					}
+					content = (tab === 0 ? groupHits : lines).map(rowIndex => {
+						if (typeof rowIndex === "string") return theme.fg("muted", theme.bold(t(rowIndex)));
+						const row = rows[rowIndex];
 						const title = clean(row.title).replaceAll("\n", " ");
 						active ||= !row.historical && running(row.status);
 						const status = row.status ? statusBadge(row.status, row.historical ? 0 : frame, theme) : "";
-						const selected = start + i === index;
+						const selected = rowIndex === index;
 						const marker = selected ? accent("› ") : "  ";
 						const time = row.startTime && width - visibleWidth(status) >= 26 ? theme.fg("dim", row.startTime + " ") : "";
 						const left = marker + time + (selected ? accent(title.trimEnd()) : title.trimEnd());
