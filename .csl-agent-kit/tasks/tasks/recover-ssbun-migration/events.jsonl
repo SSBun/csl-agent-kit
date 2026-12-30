@@ -1,0 +1,11 @@
+{"id":"recover-ssbun-migration","version":1,"seq":1,"type":"task.created","at":"2026-12-28T11:26:55.439Z","change":{"status":"pending","planRevision":1}}
+{"id":"recover-ssbun-migration","version":2,"seq":2,"type":"task.start","at":"2026-12-28T11:27:03.807Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"recover-ssbun-migration","version":3,"seq":3,"type":"task.node","at":"2026-12-28T11:27:03.865Z","change":{"status":"in_progress","planRevision":1,"nodeId":"recover","nodeStatus":"in_progress"}}
+{"id":"recover-ssbun-migration","version":3,"seq":4,"type":"task.progress","at":"2026-12-28T11:27:52.996Z","change":{"nodeId":"recover","generation":3,"attempt":3,"planRevision":1,"completed":25,"total":25,"unit":"records","advancedAt":"2026-12-28T11:27:52.996Z"}}
+{"id":"recover-ssbun-migration","version":4,"seq":5,"type":"task.node","at":"2026-12-28T11:27:53.026Z","change":{"status":"in_progress","planRevision":1,"nodeId":"recover","nodeStatus":"completed"}}
+{"id":"recover-ssbun-migration","version":5,"seq":6,"type":"task.result","at":"2026-12-28T11:27:53.082Z","change":{"status":"in_progress","planRevision":1,"targetId":"read"}}
+{"id":"recover-ssbun-migration","version":6,"seq":7,"type":"task.note","at":"2026-12-28T11:27:53.136Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"recover-ssbun-migration","version":7,"seq":8,"type":"task.assess","at":"2026-12-28T11:27:53.188Z","change":{"status":"in_review","planRevision":1}}
+{"id":"recover-ssbun-migration","version":8,"seq":9,"type":"task.feedback","at":"2026-12-28T11:28:23.847Z","change":{"status":"in_review","planRevision":1}}
+{"id":"recover-ssbun-migration","version":9,"seq":10,"type":"task.report","at":"2026-12-28T11:28:30.282Z","change":{"status":"in_review","planRevision":1}}
+{"id":"recover-ssbun-migration","version":10,"seq":11,"type":"task.complete","at":"2026-12-28T11:28:30.356Z","change":{"status":"completed","planRevision":1}}

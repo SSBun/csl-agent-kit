@@ -1,0 +1,85 @@
+{
+  "schema": "task/v3",
+  "id": "recover-ssbun-migration",
+  "title": "恢复 ssbun-home 迁移",
+  "version": 10,
+  "updatedAt": "2026-12-28T11:28:30.356Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T11:26:55.439Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "read",
+      "description": "验证迁移后任务与提案可读，保留备份"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "recover",
+      "description": "修正序号识别，副本验证后恢复并核对记录",
+      "tracking": {
+        "mode": "count",
+        "unit": "records",
+        "total": 25
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T11:27:03.807Z",
+  "progressGeneration": 3,
+  "states": {
+    "recover": {
+      "status": "completed",
+      "startedAt": "2026-12-28T11:27:03.865Z",
+      "attempt": 3,
+      "result": "13 条可读、12 条无计划归档，提案与备份逐文件核对一致。",
+      "finishedAt": "2026-12-28T11:27:53.026Z"
+    }
+  },
+  "results": {
+    "read": "ssbun-home 副本迁移回滚比对成功，实际迁移 417a2cfbba4b33fbb01a1ab7，Pi pages 返回 13 条任务与 1 个提案。"
+  },
+  "childVersions": {},
+  "summary": "独立工具识别带 seq 的归属事件，恢复 ssbun-home。未直接操作运行中终端。",
+  "review": {
+    "reason": "Workspace data migration",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289",
+    "snapshot": "snapshot:recover-ssbun-migration:edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T11:28:30.282Z",
+      "kind": "review",
+      "text": "审查仅覆盖摘要。主代理比对 ssbun-home/.csl-agent-kit/migrations/pi-all-417a2cfbba4b33fbb01a1ab7/original 与迁移前副本无差异，manifest.json 中 12 条档案哈希匹配，13 条逐项读取成功。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "c4d526d9-d321-424d-9264-bcab5bd74a38",
+      "snapshot": "snapshot:recover-ssbun-migration:edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289",
+      "outcome": "no blocking findings",
+      "archiveHash": "d578d71265175496644c98728637cbe91358fa3330a778b85a4097d513122eea"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T11:28:30.356Z",
+    "evidence": "Completion checks passed for snapshot:recover-ssbun-migration:edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289 (reviewed)."
+  },
+  "completedAt": "2026-12-28T11:28:30.356Z"
+}

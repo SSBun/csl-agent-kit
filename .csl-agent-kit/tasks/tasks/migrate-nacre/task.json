@@ -1,0 +1,75 @@
+{
+  "schema": "task/v3",
+  "id": "migrate-nacre",
+  "title": "恢复 Nacre 旧任务",
+  "version": 8,
+  "updatedAt": "2026-12-28T12:10:35.008Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T12:07:10.674Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "read",
+      "description": "保留原始备份并验证任务和提案可读"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "convert",
+      "description": "转换和核对记录",
+      "tracking": {
+        "mode": "count",
+        "unit": "records",
+        "total": 34
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T12:07:22.333Z",
+  "progressGeneration": 3,
+  "states": {
+    "convert": {
+      "status": "completed",
+      "startedAt": "2026-12-28T12:07:22.417Z",
+      "attempt": 3,
+      "result": "34 条正式记录与 1 个提案可读，0 归档。",
+      "finishedAt": "2026-12-28T12:09:01.759Z"
+    }
+  },
+  "results": {
+    "read": "Nacre/.csl-agent-kit/migrations/pi-all-d6cff7f3644def194b3469f9/original 与回滚副本逐文件一致，34 个 record/context 的目标、状态、结果、步骤状态、原因和原备注核对通过。提案文件未变，pages 34/1。"
+  },
+  "childVersions": {},
+  "summary": "空计划按导入原子记录表示，保留阻塞状态、多次归属变更及图结构。",
+  "review": {
+    "reason": "Data migration",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migrate-nacre/task.json"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e24c83b4df1436a914d08d8e5c7268529d6c63492921cf83387e81b2dc361846",
+    "snapshot": "snapshot:migrate-nacre:e24c83b4df1436a914d08d8e5c7268529d6c63492921cf83387e81b2dc361846",
+    "unavailable": "审查中断无报告。主代理逐条核对34条任务、提案、备份和副本回滚。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T12:10:35.008Z",
+      "kind": "review",
+      "text": "审查中断无报告。主代理逐条核对34条任务、提案、备份和副本回滚。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T12:10:35.008Z",
+    "evidence": "Completion checks passed for snapshot:migrate-nacre:e24c83b4df1436a914d08d8e5c7268529d6c63492921cf83387e81b2dc361846 (no report).",
+    "limitations": [
+      "审查中断无报告。主代理逐条核对34条任务、提案、备份和副本回滚。"
+    ]
+  },
+  "completedAt": "2026-12-28T12:10:35.008Z"
+}

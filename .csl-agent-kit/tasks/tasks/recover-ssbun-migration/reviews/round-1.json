@@ -1,0 +1,44 @@
+{
+  "taskId": "recover-ssbun-migration",
+  "snapshot": "snapshot:recover-ssbun-migration:edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "edc128930298977b7d2236c11bd9cfe31744ab1dec01490b2ad1b415545b4289",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "核查25条记录的去向是否有证据覆盖。",
+        "location": "[task.json](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json)，第23至38行；[events.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/events.jsonl)，第4行。",
+        "observed": "任务记录声明总数25条，结果为13条可读、12条无计划归档；事件记录completed=25、total=25。数量相符，但所读材料没有逐条标识和去向清单，不能据此独立确认每条记录的实际去向。"
+      },
+      {
+        "requirement": "验证迁移后任务与提案可读，并保留备份。",
+        "location": "[task.json](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json)，第14、37、42行。",
+        "observed": "作者记录声明Pi pages返回13条任务与1个提案，并声明副本迁移回滚比对成功、提案与备份逐文件核对一致。所读材料未提供备份位置、文件清单、比对输出或读取输出，无法独立验证这些声明。"
+      }
+    ],
+    "risks": [
+      "25条去向目前只有汇总数量支持，逐条覆盖情况未验证。",
+      "备份是否存在、内容是否一致，以及迁移后的实际可读性均未独立验证。"
+    ],
+    "previous": [],
+    "authorEvidence": "已读取任务记录version 7及全部8条事件。作者证据是任务结果摘要和25/25进度事件；未见独立工具输出。记录在数量上相符，但不能替代逐条去向及备份内容的验证。",
+    "limits": "本次仅做只读材料核查，未发现可证明的实际恢复错误。用户说明实际目录及工具在工作区外，本次未读取或运行它们。项目文本搜索因作用域授权失败，未能检索其他引用。未运行测试，未检查迁移工具实现、异常及回滚路径，也未操作运行中终端。结论仅适用于已读任务记录及事件，不表示25条实际去向或备份已获验证。"
+  },
+  "runId": "c4d526d9-d321-424d-9264-bcab5bd74a38",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "25条去向目前只有汇总数量支持，逐条覆盖情况未验证。",
+    "备份是否存在、内容是否一致，以及迁移后的实际可读性均未独立验证。"
+  ],
+  "previous": [],
+  "checks": "核查25条记录的去向是否有证据覆盖。 ([task.json](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json)，第23至38行；[events.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/events.jsonl)，第4行。): 任务记录声明总数25条，结果为13条可读、12条无计划归档；事件记录completed=25、total=25。数量相符，但所读材料没有逐条标识和去向清单，不能据此独立确认每条记录的实际去向。\n验证迁移后任务与提案可读，并保留备份。 ([task.json](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/recover-ssbun-migration/task.json)，第14、37、42行。): 作者记录声明Pi pages返回13条任务与1个提案，并声明副本迁移回滚比对成功、提案与备份逐文件核对一致。所读材料未提供备份位置、文件清单、比对输出或读取输出，无法独立验证这些声明。",
+  "authorEvidence": "已读取任务记录version 7及全部8条事件。作者证据是任务结果摘要和25/25进度事件；未见独立工具输出。记录在数量上相符，但不能替代逐条去向及备份内容的验证。",
+  "limits": "本次仅做只读材料核查，未发现可证明的实际恢复错误。用户说明实际目录及工具在工作区外，本次未读取或运行它们。项目文本搜索因作用域授权失败，未能检索其他引用。未运行测试，未检查迁移工具实现、异常及回滚路径，也未操作运行中终端。结论仅适用于已读任务记录及事件，不表示25条实际去向或备份已获验证。"
+}

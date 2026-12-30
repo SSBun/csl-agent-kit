@@ -1,0 +1,6 @@
+{"id":"single-migration-prompt","version":1,"seq":1,"type":"task.created","at":"2026-12-28T12:10:56.870Z","change":{"status":"pending","planRevision":1}}
+{"id":"single-migration-prompt","version":2,"seq":2,"type":"task.start","at":"2026-12-28T12:11:05.147Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"single-migration-prompt","version":3,"seq":3,"type":"task.result","at":"2026-12-28T12:12:07.482Z","change":{"status":"in_progress","planRevision":1,"targetId":"prompt"}}
+{"id":"single-migration-prompt","version":4,"seq":4,"type":"task.note","at":"2026-12-28T12:12:07.547Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"single-migration-prompt","version":5,"seq":5,"type":"task.assess","at":"2026-12-28T12:12:07.609Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"single-migration-prompt","version":6,"seq":6,"type":"task.complete","at":"2026-12-28T12:12:07.673Z","change":{"status":"completed","planRevision":1}}

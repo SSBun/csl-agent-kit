@@ -1,0 +1,85 @@
+{
+  "schema": "task/v3",
+  "id": "migrate-githubhacker",
+  "title": "恢复 GithubHacker 旧任务",
+  "version": 10,
+  "updatedAt": "2026-12-28T12:05:10.064Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T12:03:01.793Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "read",
+      "description": "核对 25 条记录，保留在办状态与原始备份"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "convert",
+      "description": "转换并核对记录",
+      "tracking": {
+        "mode": "count",
+        "unit": "records",
+        "total": 25
+      }
+    }
+  ],
+  "startedAt": "2026-12-28T12:03:12.112Z",
+  "progressGeneration": 3,
+  "states": {
+    "convert": {
+      "status": "completed",
+      "startedAt": "2026-12-28T12:03:12.198Z",
+      "attempt": 3,
+      "result": "25 条 v3，19 完成、5 阻塞、1 进行中。",
+      "finishedAt": "2026-12-28T12:04:36.918Z"
+    }
+  },
+  "results": {
+    "read": "GithubHacker/.csl-agent-kit/migrations/pi-all-b9614662f0d8157d03435eba/original 对比全部 25 条状态、结果、目标、原因、原备注和步骤状态一致。record/context 通过，pages 25/0，副本回滚无差异。"
+  },
+  "childVersions": {},
+  "summary": "四条已验收空计划按导入原子记录表示，旧验收事件转备注，保留在办状态。",
+  "review": {
+    "reason": "Data migration",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/migrate-githubhacker/task.json"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1aab9ab456dd546e22bb20164ed2253a78c3dbbd3c737a2628c42d432020248b",
+    "snapshot": "snapshot:migrate-githubhacker:1aab9ab456dd546e22bb20164ed2253a78c3dbbd3c737a2628c42d432020248b"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T12:05:09.988Z",
+      "kind": "review",
+      "text": "审查仅覆盖摘要。主代理核对新旧字段，空计划为 boost-column、third-party-rate-limit-rule、notion-complete-bios、pi-auto-copy。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "c8885cce-3517-45af-a540-5fcdd9ae19bb",
+      "snapshot": "snapshot:migrate-githubhacker:1aab9ab456dd546e22bb20164ed2253a78c3dbbd3c737a2628c42d432020248b",
+      "outcome": "no blocking findings",
+      "archiveHash": "681bc001f2025ac71163f220f75c3aac7112ee3a0d18117b419d59ae0d3a2d4b"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T12:05:10.064Z",
+    "evidence": "Completion checks passed for snapshot:migrate-githubhacker:1aab9ab456dd546e22bb20164ed2253a78c3dbbd3c737a2628c42d432020248b (reviewed)."
+  },
+  "completedAt": "2026-12-28T12:05:10.064Z"
+}

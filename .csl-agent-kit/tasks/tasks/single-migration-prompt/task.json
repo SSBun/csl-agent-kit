@@ -1,0 +1,41 @@
+{
+  "schema": "task/v3",
+  "id": "single-migration-prompt",
+  "title": "统一 Pi 迁移 Prompt 入口",
+  "version": 6,
+  "updatedAt": "2026-12-28T12:12:07.673Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T12:10:56.870Z",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "prompt",
+      "description": "单一 Prompt 入口，Agent 主导转换决策，保留校验和回滚"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "替换本机命令注册并验证模板发现",
+  "steps": [],
+  "startedAt": "2026-12-28T12:11:05.147Z",
+  "results": {
+    "prompt": "Pi loadPromptTemplates 只发现 task-migrate，5 种参数展开成功。旧入口已移出扩展目录，未运行真实迁移。"
+  },
+  "childVersions": {},
+  "summary": "原生用户 Prompt 主导迁移，保留原事务辅助代码。",
+  "required": false,
+  "review": {
+    "reason": "用户本机模板替换，可逆，已校验参数展开。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "0aff3c8374958a59d5570de5f9a1cd23b628ace5e433c3378f3b4ba65035f794",
+    "snapshot": "snapshot:single-migration-prompt:0aff3c8374958a59d5570de5f9a1cd23b628ace5e433c3378f3b4ba65035f794"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T12:12:07.673Z",
+    "evidence": "Completion checks passed for snapshot:single-migration-prompt:0aff3c8374958a59d5570de5f9a1cd23b628ace5e433c3378f3b4ba65035f794 (not_required)."
+  },
+  "completedAt": "2026-12-28T12:12:07.673Z"
+}
