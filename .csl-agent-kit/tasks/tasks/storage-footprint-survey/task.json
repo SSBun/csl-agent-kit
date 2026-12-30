@@ -1,0 +1,81 @@
+{
+  "schema": "task/v3",
+  "id": "storage-footprint-survey",
+  "title": "项目写入与存储占用调研",
+  "version": 10,
+  "updatedAt": "2026-12-29T08:36:40.968Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T08:35:04.755Z",
+  "alignmentTarget": {
+    "outcome": "查清 CSL Agent Kit 在目标项目中生成运行记录和评估文件的来源、规模与依赖，提出减少目录污染的建议。",
+    "doneWhen": [
+      "区分默认写入、按需写入、历史遗留和项目外存储，说明触发时机、用途及读取方。",
+      "量化当前仓库的文件数量、空间和 Git 影响，说明证据范围。",
+      "给出治理优先级、兼容性风险和验证建议。"
+    ],
+    "boundaries": [
+      "仅调研，不改变存储行为，不迁移或删除数据。"
+    ]
+  },
+  "scope": "只读调查当前工作树和磁盘分布",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "survey",
+      "description": "核对写入链路、实测统计与治理建议"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inventory",
+      "description": "统计占用与Git跟踪",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "trace",
+      "description": "核对写入和消费路径并归纳建议",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T08:35:12.731Z",
+  "states": {
+    "inventory": {
+      "status": "completed",
+      "startedAt": "2026-12-29T08:35:12.898Z",
+      "result": "排除本任务和符号链接，61306 个普通文件，39620 个被 Git 跟踪，迁移目录 47697 个。",
+      "finishedAt": "2026-12-29T08:35:50.421Z"
+    },
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-29T08:35:50.588Z",
+      "result": "核对 Task/Proposal 事务、归档、Pi、Hooks、Memory、Guard、Subagent 和评估输出。213 个 v3 目录中 57 个含证据。",
+      "finishedAt": "2026-12-29T08:36:40.419Z"
+    }
+  },
+  "results": {
+    "survey": "6c40b6b6 加现有本地修改。逐文件 stat 对照 git ls-files，排除本任务后 61306 文件、324.817 MiB，39620 被跟踪。bin/tasks/files.js 及 store.js 证实当前事务和路径依赖，本任务实际产生两文件。评估脚本有独立输出参数。未重放历史写入，未执行测试。"
+  },
+  "childVersions": {},
+  "summary": "历史迁移占文件数 77.8%，当前 v3 样本中证据占 1796 个文件。建议优先分离原始评估输出，再解耦项目路径与状态根。仅聊天报告，未迁移清理或改代码。",
+  "required": false,
+  "review": {
+    "reason": "仅报告当前工作树文件统计和静态入口，未改变任何运行或兼容行为。计数与本任务实际写入可直接复核，历史来源和自定义输出已限定，建议不涉及执行，误差可重测，无独立评审要求。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "b8e60b4a1d47a2a804e59e2940a740bc99c3b30006def09fc3e842f2962b1f02",
+    "snapshot": "snapshot:storage-footprint-survey:b8e60b4a1d47a2a804e59e2940a740bc99c3b30006def09fc3e842f2962b1f02"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T08:36:40.968Z",
+    "evidence": "Completion checks passed for snapshot:storage-footprint-survey:b8e60b4a1d47a2a804e59e2940a740bc99c3b30006def09fc3e842f2962b1f02 (not_required)."
+  },
+  "completedAt": "2026-12-29T08:36:40.968Z"
+}
