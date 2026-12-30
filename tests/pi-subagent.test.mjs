@@ -26,7 +26,10 @@ async function setup(observer, host) {
 test("role tools read only on demand, track pagination and invalidate changed evidence", { skip }, async t => {
   const { rolePrompt } = await import("../pi/lib/subagent-roles.ts");
   const { workspaceTools, evidence } = await import("../pi/lib/subagent-workspace.ts");
-  assert.match(rolePrompt("reviewer"), /read-only pass/);
+  const prompt = rolePrompt("reviewer");
+  assert.match(prompt, /workspace read tool directly/);
+  assert.match(prompt, /private scratch/);
+  assert.doesNotMatch(prompt, /Findings: none|FACTUAL PACKET|read-only pass/);
   assert.match(rolePrompt("explorer"), /Search/);
   assert.throws(() => rolePrompt("../editor"), /Unknown/);
   const cwd = mkdtempSync(join(tmpdir(), "csl-access-"));

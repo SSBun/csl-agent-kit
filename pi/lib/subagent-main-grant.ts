@@ -13,6 +13,13 @@ import {
 import type { AgentRegistry, Grant } from "./subagent-catalog.ts";
 import { exposure, skillAllowed } from "./subagent-exposure.ts";
 
+export function mainPermissions(cwd: string, registry: AgentRegistry, id: string) {
+  const profiles = overrides("agent").environments as Record<string, Policy> | undefined;
+  if (!profiles || !Object.hasOwn(profiles, id))
+    throw Error("No trusted permission ceiling for this role");
+  return registry.bind(cwd, id, intersect(profiles[id]));
+}
+
 export async function mainGrant(
   ctx: ExtensionToolContext,
   registry: AgentRegistry,
@@ -20,11 +27,7 @@ export async function mainGrant(
   resources: AgentResources,
   signal?: AbortSignal,
 ): Promise<Grant> {
-  const profiles = overrides("agent").environments as
-    Record<string, Policy> | undefined;
-  if (!profiles || !Object.hasOwn(profiles, id))
-    throw Error("No trusted permission ceiling for this role");
-  const permissions = registry.bind(ctx.cwd, id, intersect(profiles[id]));
+  const permissions = mainPermissions(ctx.cwd, registry, id);
   const session = ctx.sessionManager.getSessionId();
   function current() {
     signal?.throwIfAborted();

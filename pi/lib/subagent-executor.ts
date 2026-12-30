@@ -11,6 +11,11 @@ type Stop = "cancelled" | "timed_out" | "interrupted";
 type Status = "interrupted" | "queued" | "preparing" | "running" | "cancelling" | Stop | "completed" | "failed" | "limit_reached";
 type Delivery = "unclaimed" | "pending" | "sending" | "delivered" | "failed" | "collected";
 
+const observational = new Set([
+	"read", "grep", "find", "ls", "search", "git_status", "git_diff", "resource_read", "memory_list", "memory_read",
+	"notify_parent", "ask_parent", "request_access", "request_write_access",
+]);
+
 export class Run {
 	delivery: Delivery = "pending";
 	waiters = 0;
@@ -33,6 +38,7 @@ export class Run {
 	tool?: string;
 	reviewActivity?: ReviewActivity;
 	toolCalls = 0;
+	possibleEffects = false;
 	truncation?: { reason: string; retained: number; omitted: number | null };
 	start?: () => Promise<void>;
 	role: string;
@@ -197,7 +203,12 @@ export class Run {
 				this.changed(this);
 			if (event.type === "tool_execution_start" || event.type === "tool_execution_end") {
 				activity?.tool(event.toolCallId, event.type === "tool_execution_start" ? event.toolName : undefined);
-				if (event.type === "tool_execution_start") this.toolCalls++;
+				if (event.type === "tool_execution_start") {
+					this.toolCalls++;
+					// Keep the signal after a call ends. Unclassified tools may affect external state.
+					if (!observational.has(event.toolName) && !(this.worker && ["edit", "write", "diff"].includes(event.toolName)))
+						this.possibleEffects = true;
+				}
 				this.tool = event.type === "tool_execution_start" ? event.toolName : undefined;
 				this.changed(this);
 			}

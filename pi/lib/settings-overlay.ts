@@ -172,7 +172,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				const value = key === "maxTokens" && !(key in raw) ? "" : String(values[key] / (key === "timeoutMs" ? 1000 : 1));
 				add(label, value || "Unlimited", key in raw ? "User" : "Default", help, () => edit(`${label} · ${help}`, value, v => setOverride(role, key, number(v) * (key === "timeoutMs" ? 1000 : 1))), () => setOverride(role, key));
 			}
-			add("Workspace", role === "analysis" ? "No tools" : role === "agent" ? "Explicit delegation" : "Read-only · explicit grants", "Fixed", "Permissions are granted per request.");
+			add("Workspace", role === "analysis" ? "Attachments and parent messages" : role === "agent" ? "Explicit delegation" : "Read-only · explicit grants", "Fixed", "Permissions are granted per request.");
 			permissions(role);
 		}
 		let probe: AbortController | undefined;

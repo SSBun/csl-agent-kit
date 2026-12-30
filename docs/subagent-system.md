@@ -68,11 +68,17 @@ Inspect only the requested file.
 
 [原生工具适配](../pi/lib/subagent-environment.ts) 在调用 Pi 前检查路径。递归工具要求整个目标树可用。检查与操作之间仍可能发生文件系统变化。该边界不适用于对抗能并发替换路径的恶意本地进程。[Bash 后端](../pi/lib/subagent-sandbox.ts) 要求 `mode: sandbox`、显式网络策略和可读写的 `$TEMP`。macOS 使用 Seatbelt，Linux 使用 Bubblewrap。不可用时不回退到裸 Shell。系统程序和运行库也会有读取权限。Shell 网络策略只约束该 Shell 及继承其限制的进程。
 
-手动 Task 审查可通过用户设置 `subagent.reviewer.sandbox: true` 启用临时目录、原生 grep 和隔离 Bash。需要主会话启用 Bash。项目只读，Shell 禁网。Candidate 和自动审查不使用此入口。审查仍须遵守当前任务的测试授权。预设角色的草稿、证据、宿主工具和交互授权继续由各自适配器约束。`host_call` 不再委托 Bash 或原生文件写入。
+Pi 主会话的 Task 审查可通过用户设置 `subagent.reviewer.sandbox: true` 启用临时目录、原生 grep 和隔离 Bash。需要主会话启用 Bash。项目只读，Shell 禁网。Candidate 不提供此入口。宿主在受限通知回合禁止派发。审查仍须遵守当前任务的测试授权。预设角色的草稿、证据、宿主工具和交互授权继续由各自适配器约束。`host_call` 不再委托 Bash 或原生文件写入。
+
+## 派发和恢复
+
+`csl_subagent_roles` 返回登记名称 `registered`、通过角色发现检查的 `available` 和 `issues`。独立角色的 `toolCeiling` 反映角色与可信授权交集允许申请的工具名。具体资源、审批和工具可用性仍在准备及调用时检查。Skill 不授予工具。
+
+普通任务用 `runId` 领取结果，并在支持 `link` 时用它填写外部引用的 `executionId`。父回合的 `executionId` 用于中断分组。可续接会话用 `agentId`。Task 审查使用快照和反馈关联，Guard 自行收取评估。中断时检查实际工具调用。写入、外部调用和未分类操作可能需要人工核实。私有草稿的编辑不会直接写入原项目。恢复前核实授权、当前证据和未确认效果，禁止自动重放。
 
 ## 并发与结果保留
 
-1. `spawn` 解析角色、身份和预算，创建 Run。独立请求直接进入准备阶段，没有进程内全局槽位或并发队列。旧的 `subagent.concurrency` 不再生效。
+1. `spawn` 解析角色、身份和预算，创建 Run。独立请求直接进入准备阶段，没有进程内全局槽位或并发队列。
 2. 同一 Conversation 的 `follow_up` 在前序 Run 结束后按顺序开始。`steer` 尝试向当前执行追加指令。等待中的续接尚未取得工具资源，开始时会复查配置和宿主身份。
 3. `maxRecords` 是新请求到达时的回收目标，默认 32，配置范围 1–128。只回收没有等待者且已交付或领取的终态记录。活跃执行和未领取结果可以超过目标。应及时领取结果和关闭不用的上下文。大量请求会增加内存和快照开销，供应商限流、磁盘、宿主和单次预算仍然有效。
 4. 结果可以通过 `wait` 或 `waitGroup` 获取。交互式通知要等待宿主空闲并匹配回执，发送成功本身不证明结果已被消费。宿主关闭时停止自动通知。

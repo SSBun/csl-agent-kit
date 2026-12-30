@@ -1,0 +1,10 @@
+{"id":"refresh-agent-contracts","version":1,"seq":1,"type":"task.created","at":"2026-12-30T06:01:19.173Z","change":{"status":"pending","planRevision":1}}
+{"id":"refresh-agent-contracts","version":2,"seq":2,"type":"task.start","at":"2026-12-30T06:01:34.711Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"refresh-agent-contracts","version":3,"seq":3,"type":"task.node","at":"2026-12-30T06:01:34.910Z","change":{"status":"in_progress","planRevision":1,"nodeId":"align","nodeStatus":"in_progress"}}
+{"id":"refresh-agent-contracts","version":4,"seq":4,"type":"task.node","at":"2026-12-30T06:19:35.736Z","change":{"status":"in_progress","planRevision":1,"nodeId":"align","nodeStatus":"completed"}}
+{"id":"refresh-agent-contracts","version":5,"seq":5,"type":"task.node","at":"2026-12-30T06:19:35.856Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"refresh-agent-contracts","version":6,"seq":6,"type":"task.node","at":"2026-12-30T06:19:35.971Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"refresh-agent-contracts","version":7,"seq":7,"type":"task.describe","at":"2026-12-30T06:19:36.068Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"refresh-agent-contracts","version":8,"seq":8,"type":"task.result","at":"2026-12-30T06:19:36.162Z","change":{"status":"in_progress","planRevision":1,"targetId":"contracts"}}
+{"id":"refresh-agent-contracts","version":9,"seq":9,"type":"task.assess","at":"2026-12-30T06:19:36.256Z","change":{"status":"in_review","planRevision":1}}
+{"id":"refresh-agent-contracts","version":10,"seq":10,"type":"task.complete","at":"2026-12-30T06:21:58.309Z","change":{"status":"completed","planRevision":1}}

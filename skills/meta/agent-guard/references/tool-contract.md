@@ -31,4 +31,6 @@ Intervals use milliseconds. `delay` starts from settlement. `rate` uses fixed ti
 
 ## Automatic work
 
+The main agent owns execution and verifies results. Discover roles and use the grants available for this session. Scope delegated runs to the assigned Task and applicable node. Use task-scoped lookup when `task_action` lacks `link`. Use the Task review snapshot and feedback run ID for independent review. Guard collects its own assessments privately. Never launch a replacement assessment from a wake message. A wake, delivery receipt or finished run alone cannot establish completion.
+
 Use `task_action` with `operation` and a JSON string `input` matching the Task CLI. For dispatch use `register` with a plan and tracking, or empty steps and `atomicReason`. The host assigns target `delivery` and starts the Task. Use `task_focus` on the assigned ID. For repair use `reopen`. Reload `context` for current versions. Preserve review obligations. Use `result`, a summary `note`, `assess`, independent review when required, `report` and `complete`. Never claim unavailable review without a real failed attempt. Report any Task blockers through the normal Task workflow.

@@ -184,7 +184,7 @@ try {
 	};
 	provider.setResponses([
 		(c) => {
-			assert.match(JSON.stringify(c.messages), /read-only pass/);
+			assert.match(JSON.stringify(c.messages), /workspace read tool directly/);
 			return use("read", { file });
 		},
 		answer(JSON.stringify(report)),

@@ -756,7 +756,7 @@ class ConsumerRuns {
 		while (selected.some(run => run.active) && Date.now() < deadline)
 			await new Promise(resolve => setTimeout(resolve, 25));
 		this.save();
-		return selected.map(run => run.summary());
+		return selected.map(run => ({ ...run.summary(), possibleEffects: run.possibleEffects, hasDraft: !!run.worker || this.book.list().some(item => item.runId === run.runId) }));
 	}
 
 	cancel(id: string) {

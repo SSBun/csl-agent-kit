@@ -1,6 +1,5 @@
 import { builtinRole, type AgentType } from "./subagent-definitions.ts";
 import { taskReport } from "./subagent-review-report.ts";
-import { readFileSync } from "node:fs";
 import { store, verifyReview } from "./task-store.ts";
 import type { workspaceTools } from "./subagent-workspace.ts";
 
@@ -11,11 +10,7 @@ export function rolePrompt(role: Role, mode: "task" | "candidate" = "task") {
 	if (role !== "reviewer") return instructions;
 	const sections = /^## Task review\n([\s\S]+?)\n## Candidate review\n([\s\S]+)$/.exec(instructions);
 	if (!sections?.[1].trim() || !sections[2].trim()) throw new Error("Invalid reviewer instructions");
-	if (mode === "candidate") return sections[2].trim();
-	const prompt = sections[1].trim();
-	const fixed = readFileSync(new URL("./reviewer-prompt.txt", import.meta.url), "utf8").trim();
-	if (!fixed) throw new Error("Missing fixed reviewer prompt");
-	return `${fixed}\n\n${prompt}`;
+	return sections[mode === "candidate" ? 2 : 1].trim();
 }
 
 export function reviewScope(cwd: string, review: Review, access: Awaited<ReturnType<typeof workspaceTools>>) {

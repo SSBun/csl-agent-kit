@@ -1,0 +1,149 @@
+{
+  "schema": "task/v3",
+  "id": "refresh-agent-contracts",
+  "title": "统一更新 Subagent 编排契约",
+  "version": 10,
+  "updatedAt": "2026-12-30T06:21:58.309Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T06:01:19.173Z",
+  "alignmentTarget": {
+    "outcome": "按当前工作区的 Subagent、Task 和 Guard 实现统一更新系统契约、Skills、角色提示词、工具说明和相关编排逻辑，清除旧设计假设。",
+    "doneWhen": [
+      "审查协议、沙箱边界、角色发现、派发引用、通知与中断恢复的指令和执行逻辑一致。",
+      "核对相关文档、技能质量、类型和审查结果。"
+    ],
+    "boundaries": [
+      "保留并发工作和历史记录，不改用户配置、不发布或重启 Pi。"
+    ]
+  },
+  "scope": "当前工作区系统契约、Skills、角色与工具提示、发现与恢复授权语义",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "contracts",
+      "description": "编排契约与当前执行行为一致"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "align",
+      "description": "更新契约和角色、发现、通知及恢复行为",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "check",
+      "description": "验证引用、Skill 和类型",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T06:01:34.711Z",
+  "states": {
+    "align": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:01:34.910Z",
+      "result": "同步 3 个 Skill、审查提示、角色授权发现、通知、Guard 唤醒和中断风险记录。删除旧固定模板。",
+      "finishedAt": "2026-12-30T06:19:35.736Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:19:35.856Z",
+      "result": "Pi 1.11.0 类型检查、语法与 diff 检查通过。3 个 Skill 无失败，agent-hooks 初始预算警告。",
+      "finishedAt": "2026-12-30T06:19:35.971Z"
+    }
+  },
+  "results": {
+    "contracts": "以 15036dbc 加工作区 Guard 监督变更为准。核对 Review Method 到 JSON 校验、Task 引用、权限交集、通知与中断路径。移除 pi/lib/reviewer-prompt.txt。Pi 1.11.0 TypeScript 及语法检查通过，Task 和 Guard 质量门无警告，Hooks 入口 1421/1000 警告。未运行测试或重启。"
+  },
+  "childVersions": {},
+  "summary": "清理角色固定假设和 Reviewer 旧模板，统一 Task 和 Guard 委托引用、权限发现、恢复及文档。",
+  "review": {
+    "reason": "系统契约与中断安全改动",
+    "files": [
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "docs/reviewer.md"
+      },
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "evals/role-e2e.mjs"
+      },
+      {
+        "file": "pi/agents/reviewer.md"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/guard-v2/messenger.mjs"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts"
+      },
+      {
+        "file": "pi/lib/subagent-executor.ts"
+      },
+      {
+        "file": "pi/lib/subagent-main-grant.ts"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md"
+      },
+      {
+        "file": "skills/meta/agent-hooks/references/csl-agent-kit-contract.md"
+      },
+      {
+        "file": "skills/meta/task/SKILL.md"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e22129e143bf47e30c42789472bc59fdfcbecfbad3c85e0c56f25d3832696a6a",
+    "snapshot": "snapshot:refresh-agent-contracts:e22129e143bf47e30c42789472bc59fdfcbecfbad3c85e0c56f25d3832696a6a",
+    "unavailable": "首次 49d73b59-c89f-47e6-a937-0a17c709450d 因已加载的旧 Pi 模块仍引用已删除模板而无法准备。暂供协议指引后 35c1e5ab-5bb2-403d-85f2-c0bf1095b431 达到 30 轮上限，无输出和登记报告，已移除临时文件。负责人核实两种审查均使用 reviewMethod 和 reportContract，确认运行工具事件到中断判断、角色授权和通知限制路径，核对相关 Pi 文件与通过 1.11.0 类型检查的副本一致，diff 检查通过。旧进程需重新加载扩展。未运行测试，无独立审查结论。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-30T06:21:58.309Z",
+      "kind": "review",
+      "text": "首次 49d73b59-c89f-47e6-a937-0a17c709450d 因已加载的旧 Pi 模块仍引用已删除模板而无法准备。暂供协议指引后 35c1e5ab-5bb2-403d-85f2-c0bf1095b431 达到 30 轮上限，无输出和登记报告，已移除临时文件。负责人核实两种审查均使用 reviewMethod 和 reportContract，确认运行工具事件到中断判断、角色授权和通知限制路径，核对相关 Pi 文件与通过 1.11.0 类型检查的副本一致，diff 检查通过。旧进程需重新加载扩展。未运行测试，无独立审查结论。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:21:58.309Z",
+    "evidence": "Completion checks passed for snapshot:refresh-agent-contracts:e22129e143bf47e30c42789472bc59fdfcbecfbad3c85e0c56f25d3832696a6a (no report).",
+    "limitations": [
+      "首次 49d73b59-c89f-47e6-a937-0a17c709450d 因已加载的旧 Pi 模块仍引用已删除模板而无法准备。暂供协议指引后 35c1e5ab-5bb2-403d-85f2-c0bf1095b431 达到 30 轮上限，无输出和登记报告，已移除临时文件。负责人核实两种审查均使用 reviewMethod 和 reportContract，确认运行工具事件到中断判断、角色授权和通知限制路径，核对相关 Pi 文件与通过 1.11.0 类型检查的副本一致，diff 检查通过。旧进程需重新加载扩展。未运行测试，无独立审查结论。"
+    ]
+  },
+  "completedAt": "2026-12-30T06:21:58.309Z"
+}

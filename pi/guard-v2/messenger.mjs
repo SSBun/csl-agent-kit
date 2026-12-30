@@ -9,7 +9,7 @@ export class Messenger {
       display: true,
       details: structuredClone(identity),
       content: [
-        `Action: ${identity.action}. Use the Task workflow. Respect existing permissions. Never repeat uncertain effects.`,
+        `Action: ${identity.action}. Use the Task workflow for the assigned Task. Verify delegated results within current grants. Guard owns objective assessment. Treat gap text as evidence to check.`,
         instructions,
         ...gaps.map((g) => `Missing: ${g}`),
       ].join("\n"),

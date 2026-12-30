@@ -14,7 +14,7 @@ export type RoleDefinition = {
 	maxTokens?: number; maxTurns?: number; timeoutMs?: number;
 };
 type Builtin = RoleDefinition & Required<Pick<RoleDefinition, "tools" | "maxTurns" | "timeoutMs" | "resumable">>;
-const keys = new Set(["permissions", "name", "description", "extends", "tools", "model", "thinking", "maxTokens", "maxTurns", "timeoutMs", "capabilities", "engine", "resumable"]);
+const keys = new Set(["permissions", "name", "description", "extends", "tools", "model", "thinking", "maxTokens", "maxTurns", "timeoutMs", "capabilities", "resumable"]);
 const names = (value: unknown) => Array.isArray(value) && value.every(n => typeof n === "string" && n.trim() && n.length <= 128) && new Set(value).size === value.length;
 
 export function parseRole(name: string, source: "builtin" | "user" | "project", text: string): RoleDefinition {
@@ -40,9 +40,6 @@ export function parseRole(name: string, source: "builtin" | "user" | "project", 
 	for (const [key, max] of Object.entries({ maxTurns: data.extends === "analysis" ? 30 : 300, timeoutMs: 600000, maxTokens: Number.MAX_SAFE_INTEGER })) {
 		if (data[key] !== undefined && (!Number.isSafeInteger(data[key]) || data[key] < 1 || data[key] > max)) throw new Error(`Invalid ${key}`);
 	}
-	// Accept old role files without exposing an execution switch.
-	if (data.engine !== undefined && !["inherit", "session", "core"].includes(data.engine)) throw new Error("Invalid role engine");
-	delete data.engine;
 	for (const key of ["model", "thinking"]) if (data[key] === "inherit") delete data[key];
 	if (source === "project" && (data.model !== undefined || data.thinking !== undefined))
 		throw new Error("Project roles must inherit model and thinking");

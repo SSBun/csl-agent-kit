@@ -1,0 +1,67 @@
+{
+  "schema": "task/v3",
+  "id": "audit-subagent-prompts",
+  "title": "审计 Subagent 编排与提示词",
+  "version": 8,
+  "updatedAt": "2026-12-30T05:48:08.051Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T05:45:14.338Z",
+  "alignmentTarget": {
+    "outcome": "审计 CSL Agent Kit 相关 Skills 和内部编排提示词，识别旧 Subagent 设计残留及与新实现的冲突。",
+    "doneWhen": [
+      "核对实际注入、派发和权限路径，区分生效冲突、合理的角色限制和非运行材料。",
+      "列出证据位置、影响和修订建议，区分已提交版本与当前工作区。"
+    ],
+    "boundaries": [
+      "只读审计，不修改实现、提示词或用户配置。"
+    ]
+  },
+  "scope": "Skills、角色、内部编排提示词及其生效条件",
+  "intent": "plan",
+  "targets": [
+    {
+      "id": "audit",
+      "description": "冲突与影响清单"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "trace",
+      "description": "核对注入源和角色执行路径并整理结论",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T05:45:24.082Z",
+  "states": {
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:45:24.244Z",
+      "result": "筛查 12 个 Skill 入口及引用，追踪六个预设、Guard 聚合、Task 与通知、恢复路径，比较 15036dbc 与工作区。",
+      "finishedAt": "2026-12-30T05:48:07.651Z"
+    }
+  },
+  "results": {
+    "audit": "已追踪 rolePrompt、reviewMethod、taskReport、environment、executionControl、task_action 和 Guard 私有客户端。核对部署会话工具说明与源码差异。未修改实现或运行测试，静态风险不等于已发生事故。"
+  },
+  "childVersions": {},
+  "summary": "审计发现 Reviewer 格式与沙箱指令冲突、Task 链接与自动操作缺口、恢复仍依赖角色名、角色目录未区分有效授权。仅做静态核查。",
+  "required": false,
+  "review": {
+    "reason": "本次为独立只读审计反馈，无实施或授权变更。结论针对已核对的版本和具体调用链，误差可通过源码复核，不涉及执行决策，无递归审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "3e88be23d75de61ce8a0f8bbe6e4579e71f10802fea55f570848fb35abe23314",
+    "snapshot": "snapshot:audit-subagent-prompts:3e88be23d75de61ce8a0f8bbe6e4579e71f10802fea55f570848fb35abe23314"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T05:48:08.051Z",
+    "evidence": "Completion checks passed for snapshot:audit-subagent-prompts:3e88be23d75de61ce8a0f8bbe6e4579e71f10802fea55f570848fb35abe23314 (not_required)."
+  },
+  "completedAt": "2026-12-30T05:48:08.051Z"
+}
