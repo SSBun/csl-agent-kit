@@ -1,0 +1,278 @@
+{
+  "schema": "task/v3",
+  "id": "guard-supervision-only",
+  "title": "移除 Guard 对主代理的权限管理",
+  "version": 13,
+  "updatedAt": "2026-12-30T05:38:13.195Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T05:30:59.844Z",
+  "alignmentTarget": {
+    "outcome": "Guard 只监督主代理的 Task 执行，在必要时唤醒主代理并派发指令。",
+    "doneWhen": [
+      "Guard 不再对主代理的工具、文件、子代理或操作风险作权限判断。",
+      "保留任务监督、消息派发与生命周期管理，相关说明与实现一致。"
+    ],
+    "boundaries": [
+      "主代理和宿主自身的权限机制保持不变。"
+    ]
+  },
+  "scope": "Guard 派发、观察、说明及终端夹具",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "guard",
+      "description": "移除 Guard 权限与风险判断，保留监督派发和宿主机制，同步说明及夹具"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "runtime",
+      "description": "精简监督和派发实现",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "sync",
+      "description": "同步说明和夹具并验证",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T05:31:17.426Z",
+  "states": {
+    "runtime": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:31:17.593Z",
+      "result": "已删除工具拦截、文件授权、自动回合子代理限制和权限派发条件，保留消息、任务及结算关联。",
+      "finishedAt": "2026-12-30T05:33:59.561Z"
+    },
+    "sync": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:33:59.747Z",
+      "result": "已同步 Guard 说明、技能和夹具，技能门禁通过，Node 语法和 Python AST 检查通过。",
+      "finishedAt": "2026-12-30T05:35:23.660Z"
+    }
+  },
+  "results": {
+    "guard": "核对 sendMessage、message_start、执行开始及结算、子代理绑定和管理入口。Guard 不再拦截 tool_call、核准文件或按工具风险分流。保留主会话身份、Task 关联、恢复及宿主授权。Node 语法和 Python AST 通过，技能检查无警告。未运行测试或真实会话。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/execution-control.ts",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/guard-v2/evaluator.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/guard-v2/runtime.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-5",
+      "kind": "file",
+      "path": "pi/guard-v2/messenger.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-6",
+      "kind": "file",
+      "path": "pi/guard-v2/pi-session.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-7",
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-8",
+      "kind": "file",
+      "path": "skills/meta/agent-guard/SKILL.md",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-9",
+      "kind": "file",
+      "path": "skills/meta/agent-guard/references/tool-contract.md",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-10",
+      "kind": "file",
+      "path": "experiments/guard-v2/ARCHITECTURE.md",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-11",
+      "kind": "file",
+      "path": "experiments/guard-v2/test/evaluator.test.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-12",
+      "kind": "file",
+      "path": "experiments/guard-v2/test/runtime.integration.mjs",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-13",
+      "kind": "file",
+      "path": "experiments/guard-v2/test/terminal.py",
+      "targetIds": [
+        "guard"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "Guard 负责监督和派发，主代理使用会话原有工具。旧文件清单忽略，未知派发对账保留身份和证据，取消额外弹窗。仅静态验证。",
+  "review": {
+    "reason": "涉及主代理与子代理工具权限边界及监督生命周期",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "experiments/guard-v2/ARCHITECTURE.md"
+      },
+      {
+        "file": "experiments/guard-v2/test/evaluator.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/runtime.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/terminal.py"
+      },
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/guard-v2/evaluator.mjs"
+      },
+      {
+        "file": "pi/guard-v2/messenger.mjs"
+      },
+      {
+        "file": "pi/guard-v2/pi-session.mjs"
+      },
+      {
+        "file": "pi/guard-v2/runtime.mjs"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "skills/meta/agent-guard/SKILL.md"
+      },
+      {
+        "file": "skills/meta/agent-guard/references/tool-contract.md"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197",
+    "snapshot": "snapshot:guard-supervision-only:c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-30T05:38:01.669Z",
+      "kind": "review",
+      "text": "核对结果通知 runIds 到 execution-control 的工具限制，确认 TR-1。已删除 guardRuns 来源处理，TypeScript 5.9.3 检查及 diff 检查通过。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-30T05:38:01.669Z",
+      "kind": "review",
+      "text": "TR-1 fixed: 正常结果消息携带 runIds，不再因 Guard 来源设置 notification。仅缺失结果标识或已中断的 fenced 记录保留宿主原有处理。已检查通知生成和接收路径，类型检查通过。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "7988f820-1294-4de5-94a5-2a2a375ebe77",
+      "snapshot": "snapshot:guard-supervision-only:c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197",
+      "outcome": "findings",
+      "archiveHash": "8e33e0d80645ef3997fc3eaf2e8de14156c548b9c0a0202f1046089f5c5836c3"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T05:38:13.195Z",
+    "evidence": "Completion checks passed for snapshot:guard-supervision-only:c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197 (reviewed)."
+  },
+  "completedAt": "2026-12-30T05:38:13.195Z"
+}

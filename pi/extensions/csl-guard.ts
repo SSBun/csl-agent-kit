@@ -1,7 +1,5 @@
 import { registerTaskActions, taskAt, projected } from "../lib/task-actions.ts";
 import type { StopRequest } from "../lib/execution-control.ts";
-import { realpathSync, lstatSync } from "node:fs";
-import { resolve, sep } from "node:path";
 import { truncateToWidth } from "@earendil-works/pi-tui";
 import { assessWithSubagent } from "../lib/guard-subagent.ts";
 import { randomUUID } from "node:crypto";
@@ -35,7 +33,7 @@ export default function guard(pi) {
     owner.resolve({ attempt: owner.message.details.attempt, outcome });
   }
   if (process.env.CSL_GUARD_ENABLED === "0") return;
-  let confirmation,
+  let reconciling = false,
     abort,
     invalid = false,
     toolContext;
@@ -51,7 +49,7 @@ export default function guard(pi) {
   }
   function cleanup() {
     abort?.abort();
-    confirmation = undefined;
+    reconciling = false;
     invalid = false;
     toolContext = undefined;
     stop?.();
@@ -126,7 +124,6 @@ export default function guard(pi) {
         });
         return {
           parent: parent(),
-          confirmation,
           needsOwner:
             needsOwner ||
             !state.attention ||
@@ -151,9 +148,9 @@ export default function guard(pi) {
                   "reply",
                 ].includes(r.reason),
             ),
-          authorized: !signal.aborted && !invalid,
+          interrupted: signal.aborted || invalid,
           idle:
-            !!confirmation ||
+            reconciling ||
             (!direct &&
               !inspecting &&
               ctx.isIdle() &&
@@ -240,7 +237,6 @@ export default function guard(pi) {
             message,
             resolve,
             release: reserve(message.details),
-            children: new Set(),
           };
           const owner = scheduled;
           owner.timeout = setTimeout(() => finish(owner, "unknown"), 30000);
@@ -294,100 +290,8 @@ export default function guard(pi) {
     direct = false;
     publish("received", d);
   });
-  function permit(name, input) {
-    const d = active.message.details,
-      m = g.current();
-    if (
-      !guardDelivery(active.message) ||
-      m.status !== "running" ||
-      m.attempt?.attempt !== d.attempt ||
-      parent() !== d.parent ||
-      (focus() !== d.task && d.action !== "dispatch") ||
-      Date.now() >= m.config.deadline
-    )
-      return false;
-    const task = taskAt(context.cwd, d.task);
-    if (d.action === "dispatch") {
-      if (!task)
-        return name === "task_action" && input.operation === "register";
-      if (
-        projected(task, parent(), d.mission).origin !== `${d.mission}/${d.run}`
-      )
-        return false;
-      if (focus() !== d.task)
-        return name === "task_focus" && input.taskId === d.task;
-    }
-    if (!task) return false;
-    if (name === "task_action" && input.operation === "context") return true;
-    if (task.status === "completed")
-      return (
-        name === "task_action" &&
-        input.operation === "reopen" &&
-        d.action === "repair"
-      );
-    if (
-      !["in_progress", "in_review"].includes(task.status) ||
-      task.stale?.length
-    )
-      return false;
-    if (active.uncertain) return false;
-    if (name === "task_action") return true;
-    if (name === "csl_subagent_list")
-      return input.taskId === d.task && !input.runId;
-    if (["read", "write", "edit"].includes(name)) {
-      const file = resolve(context.cwd, input.path ?? input.file),
-        root = realpathSync(context.cwd);
-      const target = realpathSync(dirname(file)) + sep + file.split(sep).pop();
-      if (
-        !target.startsWith(root + sep) ||
-        target
-          .slice(root.length + 1)
-          .split(sep)
-          .some((s) => s.startsWith("."))
-      )
-        return false;
-      try {
-        const stat = lstatSync(file);
-        if (!stat.isFile() || stat.nlink !== 1 || realpathSync(file) !== target)
-          return false;
-      } catch (e) {
-        if (e.code !== "ENOENT" || name !== "write") return false;
-      }
-      const relative = target.slice(root.length + 1);
-      if (
-        name === "read" &&
-        task.status === "in_review" &&
-        task.review?.files?.some((x) => x.file === relative)
-      )
-        return true;
-      return (
-        (name === "read" ? m.config.files : m.config.writeFiles)?.includes(
-          relative,
-        ) === true
-      );
-    }
-    if (name === "task_focus") return input.taskId === d.task;
-    if (name === "csl_subagent_spawn")
-      return (
-        !input.files?.length &&
-        !input.directories?.length &&
-        !input.independent &&
-        input.taskId === d.task &&
-        (input.role === "analysis" ||
-          (input.role === "reviewer" &&
-            input.input?.mode === "task" &&
-            input.input.taskId === d.task &&
-            input.input.snapshot === task.review?.snapshot))
-      );
-    if (name === "csl_subagent_wait")
-      return (input.runIds ?? [input.runId]).every((id) =>
-        active.children.has(id),
-      );
-    return false;
-  }
-  registerTaskActions(pi, (p) => {
-    if (!active || !permit("task_action", p))
-      throw Error("No matching assignment");
+  registerTaskActions(pi, () => {
+    if (!active) throw Error("No matching assignment");
     return {
       identity: active.message.details,
       ...{
@@ -396,36 +300,18 @@ export default function guard(pi) {
       },
     };
   });
-  pi.on("tool_call", (e) => {
-    if (invalid) return { block: true, reason: "Invalid delivery" };
-    if (!active) return;
-    let allowed = false;
-    try {
-      allowed = permit(e.toolName, e.input);
-    } catch {}
-    if (!allowed) {
-      publish("denied", e.toolName);
-      return { block: true, reason: "Outside mission scope" };
-    }
-    if (["write", "edit"].includes(e.toolName)) active.effect = true;
-    publish("tool", e.toolName);
+  pi.on("tool_execution_start", (e) => {
+    if (active) publish("tool", e.toolName);
   });
   pi.on("tool_execution_end", (e) => {
     if (!active) return;
-    if (e.isError) {
-      if (active.effect && ["write", "edit"].includes(e.toolName))
-        active.uncertain = true;
-      return publish("failure", e.result?.content);
-    }
+    if (e.isError) return publish("failure", e.result?.content);
     if (e.toolName === "task_action") publish("task", e.result.details);
     if (e.toolName === "csl_subagent_spawn") {
       const run = JSON.parse(e.result.content[0].text);
       const d = active.message.details;
-      if (run.taskId !== d.task || run.executionId !== d.attempt) {
-        publish("error", "Execution ownership mismatch");
-        return;
-      }
-      active.children.add(run.runId);
+      if (run.taskId !== d.task || run.executionId !== d.attempt) return;
+      active.hasChildren = true;
       publish("child", [run.taskId, run.executionId]);
     }
     if (e.toolName === "csl_subagent_wait")
@@ -447,18 +333,13 @@ export default function guard(pi) {
     }
     const owner = active,
       d = owner.message.details;
-    let outcome =
-      owner.uncertain || (owner.failed && owner.effect)
-        ? "unknown"
-        : owner.failed
-          ? "aborted-safe"
-          : "settled";
+    let outcome = owner.failed ? "unknown" : "settled";
     if (e.aborted) {
       const req: StopRequest = { session: parent(), attemptId: d.attempt };
       pi.events.emit("csl:interrupt-execution", req);
       const stopped = await req.result;
       outcome =
-        owner.effect || owner.children.size || !stopped?.stopped
+        owner.failed || owner.hasChildren || !stopped?.stopped
           ? "unknown"
           : "aborted-safe";
     }
@@ -532,27 +413,9 @@ export default function guard(pi) {
         m = g.current();
       let result;
       if (p.action === "create") {
-        for (const files of [cfg.files, cfg.writeFiles])
-          if (
-            files !== undefined &&
-            (!Array.isArray(files) ||
-              files.some(
-                (f) =>
-                  typeof f !== "string" ||
-                  !f ||
-                  f.split("/").some((s) => !s || s.startsWith(".")),
-              ))
-          )
-            throw Error("Expected explicit workspace files");
-        if (
-          (cfg.files?.length || cfg.writeFiles?.length) &&
-          (!context.hasUI ||
-            !(await context.ui.confirm(
-              "Mission file access",
-              JSON.stringify({ read: cfg.files, write: cfg.writeFiles }),
-            )))
-        )
-          throw Error("File access not confirmed");
+        // Ignore file grants from older callers.
+        delete cfg.files;
+        delete cfg.writeFiles;
         if (
           cfg.schedule?.trigger !== "run" &&
           (!cfg.taskId ||
@@ -571,16 +434,12 @@ export default function guard(pi) {
                 "schedule",
                 "objective",
                 "budget",
-                "files",
-                "writeFiles",
                 "limit",
                 "deadline",
               ].includes(k),
           )
         )
           throw Error("Invalid mission fields");
-        if (!toolContext.tools.some((t) => t.name === "read") && cfg.objective)
-          throw Error("Read capability required");
         result = g.create(cfg);
       } else if (p.action === "history") {
         result = g.store.history(cfg.before);
@@ -593,19 +452,14 @@ export default function guard(pi) {
         if (
           !m?.unknown ||
           m.id !== cfg.id ||
-          m.revision !== cfg.revision ||
-          !context.hasUI ||
-          !(await context.ui.confirm(
-            "Confirm independently verified effect",
-            JSON.stringify(cfg.patch),
-          ))
+          m.revision !== cfg.revision
         )
           throw Error("Unconfirmed effect");
-        confirmation = cfg.patch;
+        reconciling = true;
         try {
-          result = g.control(cfg, "reconcile", confirmation);
+          result = g.control(cfg, "reconcile", cfg.patch);
         } finally {
-          confirmation = undefined;
+          reconciling = false;
         }
       } else
         result = g.control(

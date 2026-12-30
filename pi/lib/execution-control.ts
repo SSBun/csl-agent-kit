@@ -71,9 +71,11 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Consum
 		notification = false;
 	let selectedTask: string | undefined;
 	let dispatch: ReturnType<typeof guardDelivery>;
-	const guardRuns = new Set<string>();
 	let stopping: Promise<StopResult> | undefined;
 	const fenced = new Set<string>();
+	function inspectionOnly(refs?: string[]) {
+		return !refs?.length || refs.some(id => fenced.has(id));
+	}
 	function bind(message: Parameters<typeof guardDelivery>[0]) {
 		const d = guardDelivery(message);
 		if (d) {
@@ -84,7 +86,7 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Consum
 		}
 		if (message.customType === "csl-subagent-results") {
 			const refs = (message.details as { runIds?: string[] })?.runIds;
-			notification ||= !refs?.length || refs.some((id) => fenced.has(id) || guardRuns.has(id));
+			notification ||= inspectionOnly(refs);
 		}
 	}
 	pi.on("before_agent_start", (event, ctx) => {
@@ -120,11 +122,11 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Consum
 		if (message.role === "custom") bind(message);
 	});
 	pi.on("tool_result", (event) => {
-		if (guard || event.toolName !== "task_focus" || event.isError) return;
+		if (event.toolName !== "task_focus" || event.isError) return;
 		const id = (event.input as { taskId?: string }).taskId;
 		if (id && (event.details as { taskId?: string })?.taskId === id) {
 			selectedTask = id;
-			taskId = id;
+			if (!guard) taskId = id;
 		}
 	});
 	pi.on("tool_call", (event, ctx) => {
@@ -209,28 +211,25 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Consum
 	});
 	pi.on("session_shutdown", () => {
 		context = undefined;
-		guardRuns.clear();
 		fenced.clear();
 	});
 	return {
-		isAutomated: () => !!guard || !!notification,
+		inspectionOnly,
+		isNotification: () => notification,
 		binding(requested?: string, independent?: boolean, nodeId?: string) {
-			if (independent && (guard || requested || nodeId)) throw Error("Invalid independent assignment");
-			if (dispatch && requested && requested !== dispatch.taskId) throw Error("Mission task mismatch");
+			if (independent && (requested || nodeId)) throw Error("Invalid independent assignment");
 			return {
-				taskId: independent ? undefined : (dispatch?.taskId ?? requested ?? selectedTask),
+				taskId: independent ? undefined : (requested ?? selectedTask ?? dispatch?.taskId),
 				executionId,
 				nodeId,
 				independent,
 			};
 		},
 		continuation(nodeId?: string) {
-			return { taskId: dispatch?.taskId ?? selectedTask, executionId, nodeId };
+			return { taskId: selectedTask ?? dispatch?.taskId, executionId, nodeId };
 		},
 		started(run: RunSummary) {
-			if (run.independent) return;
-			if (guard) guardRuns.add(run.runId);
-			else taskId ??= run.taskId;
+			if (!run.independent) taskId ??= run.taskId;
 		},
 		async settled(ctx: ExtensionContext, aborted: boolean) {
 			if (aborted && !notification) await (stopping ??= interrupt(ctx));

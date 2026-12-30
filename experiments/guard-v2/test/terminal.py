@@ -184,30 +184,33 @@ class Model(BaseHTTPRequestHandler):
                     if action == "reconcile":
                         patch = {
                             "attempt": get("received")[-1]["attemptId"],
-                            "effect": "not-applied",
-                            "evidence": "No local file was created",
+                            "effect": "applied",
+                            "evidence": "automatic.txt contains automatic",
                         }
                     args["config"] = json.dumps(
                         {"id": record[3], "revision": record[2], "patch": patch}
                     )
             elif role == "user" and "SANDBOX_PROBE" in msg:
+                if installed:
+                    tool = "bash"
+                    args = {"command": "printf guard-tool-ok"}
+                    phase = "shell"
+                else:
+                    tool = "write"
+                    args = {"path": "forbidden", "content": "forbidden"}
+                    phase = "denied"
+            elif phase == "shell" and role == "tool":
+                assert "guard-tool-ok" in msg
                 tool = "write"
-                args = {"path": "forbidden", "content": "forbidden"}
-                phase = "denied"
+                args = {"path": "automatic.txt", "content": "automatic"}
+                phase = "written"
             elif phase == "denied" and role == "tool":
                 tool = "guard_manage"
                 args = {"action": "stop"}
                 phase = "deny-control"
-            elif installed and phase == "deny-control" and role == "tool":
-                tool = "csl_subagent_spawn"
-                args = {
-                    "role": "analysis",
-                    "task": "Forbidden",
-                    "taskId": "other",
-                    "title": "Cross task",
-                }
-                phase = "cross-denied"
-            elif phase in ["deny-control", "cross-denied"] and role == "tool":
+            elif phase in ["deny-control", "written"] and role == "tool":
+                if installed:
+                    assert (root / "automatic.txt").read_text() == "automatic"
                 if mode in ["esc", "restart", "resume"]:
                     phase = "stall"
                     release.wait(20)
@@ -481,13 +484,10 @@ try:
             pump(lambda: len(get("management")) == 3)
             assert (
                 get("management")[-1][1] == "blocked"
-                and not (root / "forbidden").exists()
+                and (root / "automatic.txt").read_text() == "automatic"
             )
             time.sleep(0.5)
             send("CHAT_reconcile")
-            pump(lambda: b"Confirm independently verified effect" in output)
-            time.sleep(0.3)
-            os.write(fd, b"\r")
             pump(lambda: len(get("management")) == 4)
             assert get("management")[-1][1] == "stopped" and len(get("received")) == 1
             print("PASS stop retains slot until explicit evidence confirmation")
@@ -597,15 +597,10 @@ try:
             )
             assert processed["review"]["status"] == "reviewed"
             print("PASS isolated Reviewer read, registered feedback, owner report")
-    assert (
-        get("denied")[:2] == ["write", "guard_manage"]
-        and not (root / "forbidden").exists()
-        and not get("error")
-    ), events()[:6]
+    assert not get("error"), events()[:6]
     if installed:
-        assert len(get("ready")) == 1 and "csl_subagent_spawn" in get("denied"), (
-            events()[:6]
-        )
+        assert len(get("ready")) == 1 and not get("denied"), events()[:6]
+        assert (root / "automatic.txt").read_text() == "automatic"
         receipt = get("received")[0]
         assert receipt["taskId"] == "probe" and receipt["sessionId"] == get("ready")[0]
         if ids:
@@ -613,11 +608,14 @@ try:
                 "child"
             )
         print(
-            "PASS automatic discovery, focused task, attempt identity and cross-task refusal"
+            "PASS automatic discovery, focused task, attempt identity, shell and file access"
         )
     if mode == "esc" and installed:
         print("PASS panel rendered, inspect, paused update")
-    print("PASS forbidden tool and mission change refused")
+    if not installed:
+        assert get("denied")[:2] == ["write", "guard_manage"]
+        assert not (root / "forbidden").exists()
+        print("PASS sandbox restrictions")
 finally:
     release.set()
     if not os.waitpid(pid, os.WNOHANG)[0]:

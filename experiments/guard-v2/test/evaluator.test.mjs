@@ -11,7 +11,6 @@ const p = {
 };
 const f = {
   parent: "p",
-  authorized: true,
   idle: true,
   focus: "t",
   task: {
@@ -24,7 +23,6 @@ const f = {
 };
 for (const [key, value, action] of [
   ["active", true, "wait"],
-  ["authorized", false, "deny"],
   ["parent", "other", "deny"],
   ["idle", false, "wait"],
   ["focus", "foreign", "wait"],

@@ -1,6 +1,6 @@
 import { connect } from "./connect.mjs";
 
-// Session must be exclusively owned by this host. The host supplies authorized
+// Session must be exclusively owned by this host. The host supplies session
 // facts, an isolated assessor, and a receipt based on the actual tool effects.
 export function attachPi(session, host) {
   const { read, begin, receipt, watch } = host;

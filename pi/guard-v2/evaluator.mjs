@@ -5,7 +5,7 @@ export class Evaluator {
   gate(p, f) {
     if (f.uncertain) return "unknown";
     if (f.interrupted) return "pause";
-    if (f.parent !== p.parent || f.authorized !== true) return "deny";
+    if (f.parent !== p.parent) return "deny";
     if (p.expired) return "expired";
     if (f.idle === true && !f.active && f.needsOwner) return 'pause';
     if (f.idle !== true || f.pendingResults || f.active || f.waiting)

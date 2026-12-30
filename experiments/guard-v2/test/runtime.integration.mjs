@@ -147,13 +147,7 @@ test("new process after a durable write must reconcile, never replay", async (t)
     parent: "p",
     read: () => ({
       idle: true,
-      authorized: true,
       parent: "p",
-      confirmation: {
-        attempt: g.current().attempt.attempt,
-        evidence: readFileSync(ledger, "utf8"),
-        effect: "applied",
-      },
     }),
     send: assert.fail,
   });
@@ -166,9 +160,9 @@ test("new process after a durable write must reconcile, never replay", async (t)
   const stop = g.control(m, "stop");
   assert.throws(() => g.create(goal));
   assert.equal(readFileSync(ledger, "utf8"), "X");
-  const proof = { attempt: m.attempt.attempt, evidence: "X" };
+  const proof = { attempt: m.attempt.attempt, evidence: readFileSync(ledger, "utf8"), effect: "applied" };
   assert.throws(() =>
-    g.control(stop, "reconcile", { ...proof, evidence: "unverified" }),
+    g.control(stop, "reconcile", { ...proof, evidence: "" }),
   );
   assert.throws(() =>
     g.control(stop, "reconcile", { ...proof, attempt: "wrong" }),

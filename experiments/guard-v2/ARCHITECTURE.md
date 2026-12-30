@@ -29,7 +29,7 @@ for mode in esc parallel parallel-esc review; do python3 experiments/guard-v2/te
 | [Messenger](src/messenger.mjs) | notify | 传递指令和身份，单次领取，核对回执 |
 | [Mission Store](src/mission-store.mjs) | current、append、history | 按父会话保存监督历史，比较版本后原子提交 |
 
-协调器持有 Mission 状态转换权限。它读取当前事实，等待评估，再核对事实、版本和期限，先保存 Attempt 后投递。业务操作由 Main Agent 执行。单次消息领取只在当前宿主内有效。进程退出后，未结算的 Attempt 必须先核对。停止请求遇到未知效果时保留席位。核对需要当前宿主提供对应 Attempt 的独立确认和证据。
+协调器持有 Mission 状态转换权限。它读取当前事实，等待评估，再核对事实、版本和期限，先保存 Attempt 后投递。业务操作由 Main Agent 执行。单次消息领取只在当前宿主内有效。进程退出后，未结算的 Attempt 必须先核对。停止请求遇到未知效果时保留席位。核对时需提供对应 Attempt 的结果和证据。Guard 不审批主代理的工具调用，也不评估业务操作风险。
 
 ## 五种配置
 
@@ -53,4 +53,4 @@ for mode in esc parallel parallel-esc review; do python3 experiments/guard-v2/te
 
 [真实模型评估](test/deepseek.live.mjs) 请求 DeepSeek V4 Flash，推理等级为 low，分别检查证据可访问性与要求是否满足，包含提示注入样例和真实 Task 修复。模型对提示词和样本敏感，不能授予执行权限或直接解除未知效果阻塞。
 
-[安装测试](test/premerge.live.mjs) 离线安装未经修改的 npm 包，执行生命周期脚本及两次 CLI 注册。SDK 夹具位于包外。正式终端通过 Pi 自动发现扩展，覆盖五种组合、权限、面板、子代理、审查、进程重启和禁用场景。终端模型为本地回环脚本，独立 Evaluator 实际读取文件。单独运行终端脚本使用上面的隔离宿主。
+[安装测试](test/premerge.live.mjs) 离线安装未经修改的 npm 包，执行生命周期脚本及两次 CLI 注册。SDK 夹具位于包外。正式终端通过 Pi 自动发现扩展，覆盖五种组合、主代理工具调用、面板、子代理、审查、进程重启和禁用场景。终端模型为本地回环脚本，独立 Evaluator 实际读取文件。单独运行终端脚本使用上面的隔离宿主。

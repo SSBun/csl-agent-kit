@@ -14,7 +14,7 @@ export class Messenger {
         ...gaps.map((g) => `Missing: ${g}`),
       ].join("\n"),
     };
-    // The trusted receiver must claim the exact envelope before enabling business tools.
+    // Claim this delivery once before sending it to the main session.
     const claim = (details) => {
       if (
         consumed ||

@@ -1,0 +1,82 @@
+{
+  "taskId": "guard-supervision-only",
+  "snapshot": "snapshot:guard-supervision-only:c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "c3e0c24eb255080a8233dab19c7d89251823cf8f7fe325139cbc775e935b4197",
+  "files": [
+    "experiments/guard-v2/ARCHITECTURE.md",
+    "experiments/guard-v2/test/evaluator.test.mjs",
+    "experiments/guard-v2/test/runtime.integration.mjs",
+    "experiments/guard-v2/test/terminal.py",
+    "pi/GUARDS.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-subagent.ts",
+    "pi/guard-v2/evaluator.mjs",
+    "pi/guard-v2/messenger.mjs",
+    "pi/guard-v2/pi-session.mjs",
+    "pi/guard-v2/runtime.mjs",
+    "pi/lib/execution-control.ts",
+    "skills/meta/agent-guard/SKILL.md",
+    "skills/meta/agent-guard/references/tool-contract.md"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "类别：权限边界遗漏；严重性：中。Target guard 要求 Guard 不再判断或限制主代理的工具、文件和子代理权限。",
+        "location": "[execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 85–87、130–132、229–232 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 142–145 行。",
+        "trigger": "Guard 派发回合启动一个非 independent 子代理，主代理结束回合时没有通过 wait 收取结果。子代理随后完成，或提出需要主代理回复的问题。Subagent 通过 csl-subagent-results 唤醒主代理，runIds 命中 guardRuns，使 notification 为 true。",
+        "impact": "该通知回合只允许 csl_subagent_list、csl_subagent_wait 和 csl_subagent_sessions。read、task_action、csl_subagent_reply 和 csl_subagent_reconcile 等调用都会被 tool_call 阻止。主代理因此无法在该回合读取文件核验结果、回复子代理问题或确认已处理结果。这是由 Guard 执行来源触发的工具限制，与仅监督和派发的目标不一致。结果消息本身要求主代理回复问题，但执行入口会阻止该回复。",
+        "fix": "移除由 guardRuns 和 Guard 派发来源触发的通知工具白名单。保留宿主自身的授权检查，以及中断记录和结果身份核对。若普通宿主通知仍需限制，应由宿主明确拥有该规则，不应由 Guard 来源决定主代理权限。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "Guard 不审批自动执行回合中的业务工具和文件。",
+        "location": "[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 228–319、409–443 行。",
+        "observed": "当前扩展通过 sendMessage 派发指令；工具执行事件仅发布观察信息，没有业务 tool_call 白名单。create 删除旧 files 和 writeFiles 字段。反向检查发现，结果通知路径仍存在 TR-1 所述的 Guard 来源工具限制。"
+      },
+      {
+        "requirement": "保留主会话身份、Task 关联和重复派发防护。",
+        "location": "[guard-delivery.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-delivery.ts)，第 8–38 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 259–291 行；[messenger.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/messenger.mjs)，第 17–39 行。",
+        "observed": "派发先建立会话内 reservation；接收时检查父会话、Task 焦点、版本、消息内容和当前 attempt。claim 只能消费一次，回执必须匹配 attempt。身份失配会中止该派发回合。这些检查用于派发身份，没有按业务工具风险分流。"
+      },
+      {
+        "requirement": "保留监督生命周期、未知结果对账和过期结果防护。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 51–140、189–296 行。",
+        "observed": "running 状态恢复为 blocked 且 unknown；未知结果不能直接 resume。reconcile 要求匹配 attempt、非空证据、明确 effect，并检查会话空闲及未处理活动。评估后重新检查 epoch、revision 和事实摘要；延迟回执不能覆盖已变化的 revision。检查了停止、暂停、恢复和未领取消息路径，未在这些已读路径中证明新的缺陷。"
+      },
+      {
+        "requirement": "移除 Guard 对子代理的额外限制，保留宿主授权入口。",
+        "location": "[execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 217–232 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 296–308 行；[subagent-main-grant.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-main-grant.ts)，第 23–59、96–110 行。",
+        "observed": "绑定入口允许显式 Task、当前 task_focus 和 independent，不再强制所有子代理绑定 Mission Task。独立角色仍通过 mainGrant 检查可信权限上限，工具执行仍调用 ctx.executeTool，并检查会话身份、工具可用性和取消信号。通知状态仍影响授权入口，已计入 TR-1。"
+      },
+      {
+        "requirement": "取消和恢复继续由现有执行及 Subagent 生命周期处理。",
+        "location": "[execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 145–208、234–235 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 749–759 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 328–347 行。",
+        "observed": "中断按 executionId 和已等待的 run 选择关联子代理，由 ConsumerRuns.interruptRuns 静音并停止这些 run，保存恢复记录。Guard 根据结算结果暂停或保留未知状态。这里只进行了静态调用链核对，没有观察真实 Esc、进程退出或恢复行为。"
+      },
+      {
+        "requirement": "说明和终端夹具应明确当前执行边界。",
+        "location": "[GUARDS.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/GUARDS.md)，第 17–25 行；[SKILL.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard/SKILL.md)，第 8–13 行；[tool-contract.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard/references/tool-contract.md)，第 7、32–34 行；[terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第 193–206、352–370、601–618 行。",
+        "observed": "说明明确主代理沿用会话工具和权限，旧文件清单被忽略，并要求升级前停止旧调度。installed 终端路径要求 Shell 和文件写入成功；非 installed 路径加载独立 sandbox-extension，并明确断言其宿主限制。架构说明将这些限制限定为隔离宿主，因此没有把隔离夹具的白名单认定为生产缺陷。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已读取事实包中的作者自检摘要，并与当前代码和夹具断言核对。作者声明 Node 语法、Python AST 和技能检查通过，但本轮没有取得这些检查的原始输出，未独立重跑。作者明确未运行测试或真实会话。本轮检查独立于作者结论，发现其“Guard 不再拦截 tool_call”声明未覆盖结果通知路径。",
+    "limits": "实际模式为单轮只读静态审查，检查对象为工作区当前内容。已从头读取 review.files 所列全部 14 个文件，并按工具返回的续读位置读完；另读取派发身份、Task 操作、宿主授权、观察器、连接器、隔离宿主和 Subagent 结果派发等相关依赖，检查了部分 Git diff。未运行测试、类型检查、语法命令或真实会话，未修改文件或任务状态。未完整审查整个 SubagentRuntime、宿主 SDK、锁与存储实现，也未验证所有支持版本的升级行为。一次项目级文本搜索被工具拒绝，随后使用具体文件读取和搜索继续核对；该访问限制未作为缺陷。没有既有 TR-ID。"
+  },
+  "runId": "7988f820-1294-4de5-94a5-2a2a375ebe77",
+  "mode": "independent subagent",
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 类别：权限边界遗漏；严重性：中。Target guard 要求 Guard 不再判断或限制主代理的工具、文件和子代理权限。 at [execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 85–87、130–132、229–232 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 142–145 行。. Guard 派发回合启动一个非 independent 子代理，主代理结束回合时没有通过 wait 收取结果。子代理随后完成，或提出需要主代理回复的问题。Subagent 通过 csl-subagent-results 唤醒主代理，runIds 命中 guardRuns，使 notification 为 true。 → 该通知回合只允许 csl_subagent_list、csl_subagent_wait 和 csl_subagent_sessions。read、task_action、csl_subagent_reply 和 csl_subagent_reconcile 等调用都会被 tool_call 阻止。主代理因此无法在该回合读取文件核验结果、回复子代理问题或确认已处理结果。这是由 Guard 执行来源触发的工具限制，与仅监督和派发的目标不一致。结果消息本身要求主代理回复问题，但执行入口会阻止该回复。. 移除由 guardRuns 和 Guard 派发来源触发的通知工具白名单。保留宿主自身的授权检查，以及中断记录和结果身份核对。若普通宿主通知仍需限制，应由宿主明确拥有该规则，不应由 Guard 来源决定主代理权限。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "Guard 不审批自动执行回合中的业务工具和文件。 ([csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 228–319、409–443 行。): 当前扩展通过 sendMessage 派发指令；工具执行事件仅发布观察信息，没有业务 tool_call 白名单。create 删除旧 files 和 writeFiles 字段。反向检查发现，结果通知路径仍存在 TR-1 所述的 Guard 来源工具限制。\n保留主会话身份、Task 关联和重复派发防护。 ([guard-delivery.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-delivery.ts)，第 8–38 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 259–291 行；[messenger.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/messenger.mjs)，第 17–39 行。): 派发先建立会话内 reservation；接收时检查父会话、Task 焦点、版本、消息内容和当前 attempt。claim 只能消费一次，回执必须匹配 attempt。身份失配会中止该派发回合。这些检查用于派发身份，没有按业务工具风险分流。\n保留监督生命周期、未知结果对账和过期结果防护。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 51–140、189–296 行。): running 状态恢复为 blocked 且 unknown；未知结果不能直接 resume。reconcile 要求匹配 attempt、非空证据、明确 effect，并检查会话空闲及未处理活动。评估后重新检查 epoch、revision 和事实摘要；延迟回执不能覆盖已变化的 revision。检查了停止、暂停、恢复和未领取消息路径，未在这些已读路径中证明新的缺陷。\n移除 Guard 对子代理的额外限制，保留宿主授权入口。 ([execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 217–232 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 296–308 行；[subagent-main-grant.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-main-grant.ts)，第 23–59、96–110 行。): 绑定入口允许显式 Task、当前 task_focus 和 independent，不再强制所有子代理绑定 Mission Task。独立角色仍通过 mainGrant 检查可信权限上限，工具执行仍调用 ctx.executeTool，并检查会话身份、工具可用性和取消信号。通知状态仍影响授权入口，已计入 TR-1。\n取消和恢复继续由现有执行及 Subagent 生命周期处理。 ([execution-control.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/execution-control.ts)，第 145–208、234–235 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 749–759 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 328–347 行。): 中断按 executionId 和已等待的 run 选择关联子代理，由 ConsumerRuns.interruptRuns 静音并停止这些 run，保存恢复记录。Guard 根据结算结果暂停或保留未知状态。这里只进行了静态调用链核对，没有观察真实 Esc、进程退出或恢复行为。\n说明和终端夹具应明确当前执行边界。 ([GUARDS.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/GUARDS.md)，第 17–25 行；[SKILL.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard/SKILL.md)，第 8–13 行；[tool-contract.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/agent-guard/references/tool-contract.md)，第 7、32–34 行；[terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第 193–206、352–370、601–618 行。): 说明明确主代理沿用会话工具和权限，旧文件清单被忽略，并要求升级前停止旧调度。installed 终端路径要求 Shell 和文件写入成功；非 installed 路径加载独立 sandbox-extension，并明确断言其宿主限制。架构说明将这些限制限定为隔离宿主，因此没有把隔离夹具的白名单认定为生产缺陷。",
+  "authorEvidence": "已读取事实包中的作者自检摘要，并与当前代码和夹具断言核对。作者声明 Node 语法、Python AST 和技能检查通过，但本轮没有取得这些检查的原始输出，未独立重跑。作者明确未运行测试或真实会话。本轮检查独立于作者结论，发现其“Guard 不再拦截 tool_call”声明未覆盖结果通知路径。",
+  "limits": "实际模式为单轮只读静态审查，检查对象为工作区当前内容。已从头读取 review.files 所列全部 14 个文件，并按工具返回的续读位置读完；另读取派发身份、Task 操作、宿主授权、观察器、连接器、隔离宿主和 Subagent 结果派发等相关依赖，检查了部分 Git diff。未运行测试、类型检查、语法命令或真实会话，未修改文件或任务状态。未完整审查整个 SubagentRuntime、宿主 SDK、锁与存储实现，也未验证所有支持版本的升级行为。一次项目级文本搜索被工具拒绝，随后使用具体文件读取和搜索继续核对；该访问限制未作为缺陷。没有既有 TR-ID。"
+}

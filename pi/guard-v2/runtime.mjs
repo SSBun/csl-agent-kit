@@ -97,15 +97,13 @@ export class GuardRuntime {
         f.parent !== m.parent ||
         f.uncertain ||
         !f.idle ||
-        !f.authorized ||
+        f.interrupted ||
         f.active ||
         f.pendingResults ||
         f.waiting ||
-        f.confirmation?.attempt !== proof.attempt ||
-        f.confirmation?.evidence !== proof.evidence ||
-        !["applied", "not-applied"].includes(f.confirmation?.effect) ||
+        !["applied", "not-applied"].includes(proof.effect) ||
         (!m.stopRequested &&
-          f.confirmation.effect === "applied" &&
+          proof.effect === "applied" &&
           (!f.task ||
             f.task.status !== "completed" ||
             (m.config.taskId
@@ -116,7 +114,7 @@ export class GuardRuntime {
       patch = {
         status: m.stopRequested ? "stopped" : "paused",
         unknown: false,
-        expectTask: !m.stopRequested && f.confirmation.effect === "applied",
+        expectTask: !m.stopRequested && proof.effect === "applied",
         attempt: null,
         proof: proof.evidence,
       };
