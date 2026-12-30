@@ -1,0 +1,384 @@
+src 59b79c942b8cb4b34a1e3b904df29ad1ff7e2556
+latest c04ebb00e31cba3186542e0a9690f9cd7eff994b
+
+[kit] exit=1
+# tests 21
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 17
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+not ok 16 - runs the Swift changed-file and commit-command RFC examples end to end
+# tests 30
+# pass 29
+# fail 1
+# cancelled 0
+# skipped 0
+
+[hooks1] exit=0
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+
+[hooks2] exit=0
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+
+[hooks3] exit=0
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+
+[retry] exit=0
+# tests 21
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 17
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 30
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 31
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+PASS CLI, writer, Pi plan/history, recovery fences, all modes, sequence 82
+# tests 3
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 185
+# pass 185
+# fail 0
+# cancelled 0
+# skipped 0
+
+[latestKit] exit=0
+# tests 21
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 17
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 30
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 31
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+PASS CLI, writer, Pi plan/history, recovery fences, all modes, sequence 82
+# tests 3
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 185
+# pass 185
+# fail 0
+# cancelled 0
+# skipped 0
+
+[additional] exit=0
+# tests 8
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+
+[role] exit=0
+review overrides, unavailable model and queue drift OK
+registered role, schema, continuation OK
+analysis, explorer, private Worker and candidate review OK
+rejected mixed inputs, wrong model, excess grants and unchecked candidate OK
+task review survives file edits and requires owner disposition OK
+
+[skills] exit=0
+PASS integrate-third-skills — /private$TMP/src/.agents/skills/integrate-third-skills
+PASS csl-evals — /private$TMP/src/evals/skills/csl-evals
+WARNING task-target-alignment-eval — /private$TMP/src/evals/skills/task-target-alignment-eval
+PASS agent-guard — /private$TMP/src/skills/meta/agent-guard
+WARNING agent-hooks — /private$TMP/src/skills/meta/agent-hooks
+PASS agent-memory — /private$TMP/src/skills/meta/agent-memory
+PASS agent-rules — /private$TMP/src/skills/meta/agent-rules
+WARNING agent-sops — /private$TMP/src/skills/meta/agent-sops
+PASS archive — /private$TMP/src/skills/meta/archive
+PASS task — /private$TMP/src/skills/meta/task
+PASS task-grill — /private$TMP/src/skills/meta/task-grill
+WARNING task-mode — /private$TMP/src/skills/meta/task-mode
+Summary: 8 passed, 4 warning, 0 failed.
+
+[guard] exit=0
+# tests 63
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+
+[sub] exit=0
+Pi 1.11.0 Node v22.22.3
+# tests 2
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# tests 85
+# pass 85
+# fail 0
+# cancelled 0
+# skipped 0
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS stream ['spawn', 'child', 'stream', 'list', 'interrupted']
+PASS kill ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+
+[install] exit=0
+
+[type] exit=0
+
+[latestType] exit=0
+
+[package] exit=1
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+# tests 8
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+Installed auto-discovery: goal
+PASS installed CLI goal 1 tasks 2 attempts
+Installed auto-discovery: loop
+PASS installed CLI loop 2 tasks 2 attempts
+Installed auto-discovery: hybrid-a
+PASS installed CLI hybrid-a 2 tasks 2 attempts
+Installed auto-discovery: hybrid-b
+PASS installed CLI hybrid-b 2 tasks 4 attempts
+Installed auto-discovery: hybrid-c
+PASS installed CLI hybrid-c 1 tasks 1 attempts
+Installed auto-discovery: esc
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 525, in <module>
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 525, in <module>
+
+[remaining] exit=1
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: parallel
+PASS three overlapping subagent runs, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: review
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 583, in <module>
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 583, in <module>
+
+[last] exit=0
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: restart
+PASS killed parent restored blocked, refused replay
+PASS stop retains slot until explicit evidence confirmation
+Installed auto-discovery: resume
+PASS explicit resume same session same task fresh attempt
+Installed auto-discovery: disabled
+PASS disabled manual task_focus and write
+
+[esc] exit=1
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: esc
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 525, in <module>
+  File "/private$TMP/src/experiments/guard-v2/test/terminal.py", line 525, in <module>
+
+[latestTen] exit=0
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-auiFycr0KPCBkiocqmiuGBfl+j/UDDh0YCURbdc1Bt5bduIby4DuLZGNnWErF1d6zM5dcaH9Q0O54lwK6/OeuA== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: goal
+PASS installed CLI goal 1 tasks 2 attempts
+Installed auto-discovery: loop
+PASS installed CLI loop 2 tasks 2 attempts
+Installed auto-discovery: hybrid-a
+PASS installed CLI hybrid-a 2 tasks 2 attempts
+Installed auto-discovery: hybrid-b
+PASS installed CLI hybrid-b 2 tasks 4 attempts
+Installed auto-discovery: hybrid-c
+PASS installed CLI hybrid-c 1 tasks 1 attempts
+Installed auto-discovery: parallel
+PASS three overlapping subagent runs, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: restart
+PASS killed parent restored blocked, refused replay
+PASS stop retains slot until explicit evidence confirmation
+Installed auto-discovery: resume
+PASS explicit resume same session same task fresh attempt
+Installed auto-discovery: disabled
+PASS disabled manual task_focus and write
+
+[latestEsc] exit=1
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-auiFycr0KPCBkiocqmiuGBfl+j/UDDh0YCURbdc1Bt5bduIby4DuLZGNnWErF1d6zM5dcaH9Q0O54lwK6/OeuA== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: esc
+  File "/private$TMP/latest/experiments/guard-v2/test/terminal.py", line 525, in <module>
+  File "/private$TMP/latest/experiments/guard-v2/test/terminal.py", line 525, in <module>
+
+[latestReview] exit=1
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-auiFycr0KPCBkiocqmiuGBfl+j/UDDh0YCURbdc1Bt5bduIby4DuLZGNnWErF1d6zM5dcaH9Q0O54lwK6/OeuA== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: review
+  File "/private$TMP/latest/experiments/guard-v2/test/terminal.py", line 583, in <module>
+  File "/private$TMP/latest/experiments/guard-v2/test/terminal.py", line 583, in <module>
+
+[probeReview] exit=0
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: review
+PASS isolated Reviewer read, registered feedback, owner report
+PASS automatic discovery, focused task, attempt identity, shell and file access
+
+[drainEsc] exit=0
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-FlDjl2ioJ1TGPmusPn3z7NRQY7UNc+twjwpEKWTlbQL8c75OqyaAIqEFZGebxO6kk/f0jBgShp/MamIZ7xiVOQ== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+Installed auto-discovery: esc
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity, shell and file access
+PASS panel rendered, inspect, paused update
+
+[confirm] exit=0
+Pi 1.11.0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-auiFycr0KPCBkiocqmiuGBfl+j/UDDh0YCURbdc1Bt5bduIby4DuLZGNnWErF1d6zM5dcaH9Q0O54lwK6/OeuA== 236
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+# tests 8
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+Installed auto-discovery: goal
+PASS installed CLI goal 1 tasks 2 attempts
+Installed auto-discovery: loop
+PASS installed CLI loop 2 tasks 2 attempts
+Installed auto-discovery: hybrid-a
+PASS installed CLI hybrid-a 2 tasks 2 attempts
+Installed auto-discovery: hybrid-b
+PASS installed CLI hybrid-b 2 tasks 4 attempts
+Installed auto-discovery: hybrid-c
+PASS installed CLI hybrid-c 1 tasks 1 attempts
+Installed auto-discovery: esc
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity, shell and file access
+PASS panel rendered, inspect, paused update
+Installed auto-discovery: parallel
+PASS three overlapping subagent runs, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: review
+PASS isolated Reviewer read, registered feedback, owner report
+PASS automatic discovery, focused task, attempt identity, shell and file access
+Installed auto-discovery: restart
+PASS killed parent restored blocked, refused replay
+PASS stop retains slot until explicit evidence confirmation
+Installed auto-discovery: resume
+PASS explicit resume same session same task fresh attempt
+Installed auto-discovery: disabled
+PASS disabled manual task_focus and write
+
+[probeCatalog] exit=0
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+
+[riskSignals] exit=0
+PASS custom read safe true fenced true
+PASS custom write safe false fenced true
+PASS custom remote_mutation safe false fenced true
+PASS agent read safe true fenced true
+PASS custom bash safe false fenced true
+PASS draft-role write safe true fenced true
+
+[memory] exit=1
+    "code": "STORE_BUSY",
+    "message": "Memory changed during retrieval"
+
+[mem1] exit=0
+  "mixedReaders": 5,
+  "revisionConflicts": 1,
+
+[mem2] exit=1
+    "code": "STORE_BUSY",
+    "message": "Memory changed during retrieval"
+
+[mem3] exit=0
+  "mixedReaders": 5,
+  "revisionConflicts": 1,
+
+[life] exit=1
+MemoryError: Response envelope exceeds budget
+
+[sqlite] exit=1
+MemoryError: Response envelope exceeds budget
+
+[nativeBudget] exit=0
+128 BUDGET_TOO_SMALL; empty item envelope bytes 144
+Migration, replay, lifecycle, feedback, purge, UTF-8 budget, index rebuild, compaction and project mismatch verified
+
+[sqliteBudget] exit=0
+128 BUDGET_TOO_SMALL; empty item envelope bytes 144
+Migration, replay, lifecycle, feedback, purge, UTF-8 budget, index rebuild, compaction and project mismatch verified
+
+[graph] exit=0
+{"historicalEvidence":true,"offlineChinese":true,"nonExclusive":true,"typedIdentity":true,"rename":true,"edgeRead":true,"temporal":true,"parallel":true,"approval":true,"extension":true,"replay":true,"purge":true,"privacy":true,"foreign":true,"rollback":"EDGE_CONFLICT"}

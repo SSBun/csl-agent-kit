@@ -1,0 +1,80 @@
+{
+  "schema": "task/v3",
+  "id": "kit-full-e2e",
+  "title": "CSL Agent Kit 工作区综合 E2E",
+  "version": 10,
+  "updatedAt": "2026-12-30T06:39:36.750Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T06:27:46.340Z",
+  "alignmentTarget": {
+    "outcome": "对 CSL Agent Kit 当前工作区执行综合端到端验收，确认实际通过、失败和未覆盖的行为。",
+    "doneWhen": [
+      "覆盖可用的项目回归、Task、Subagent、Guard、安装包和真实 Pi 终端场景。",
+      "复核失败，区分产品问题、测试环境问题与缺少外部条件的场景，保留可复查的证据。"
+    ],
+    "boundaries": [
+      "仅用最新已安装的 Pi 和隔离环境，不使用本地模型，不改生产配置、正在运行的会话或业务数据。"
+    ]
+  },
+  "scope": "隔离当前工作区和最新 Pi，执行回归、独立组件、安装与终端 E2E 并归因",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "results",
+      "description": "报告综合验收实际观察和局限"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "run",
+      "description": "执行隔离套件和安装 E2E",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核实失败、统计并记录证据",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T06:28:01.674Z",
+  "states": {
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:28:02.172Z",
+      "result": "两份工作区快照绑定 Pi 1.11.0。完成 npm 全套、补充回归、Guard、Subagent、角色、两份离线包和 12 个终端场景。",
+      "finishedAt": "2026-12-30T06:38:52.091Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:38:52.193Z",
+      "result": "复核汇总数量及包摘要。原始脚本 10/12，独立驱动对照 12/12。记录 Memory 两类失败及 Hooks 首轮波动。",
+      "finishedAt": "2026-12-30T06:39:36.287Z"
+    }
+  },
+  "results": {
+    "results": "见任务目录 evidence/results.md、summary.log 与 diagnostic.patch。两次 287 项复跑通过。两原包均有两项失败，安装包摘要相同的外部驱动对照通过。Memory 并发 2/4 失败，128 字节预算两后端失败。无真实模型及 Linux 结论。"
+  },
+  "childVersions": {},
+  "summary": "综合 E2E 已执行，原始验收未全绿。原始、复跑与对照证据已分列。",
+  "required": false,
+  "review": {
+    "reason": "委托限于执行既有测试和报告直接观测值。隔离副本和外部驱动差异可复现，没有产品变更、上线决策或生产访问。证据可重新采集，无既有审查义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "5f615dc781465deba5726ef1c9d68923aa50d061b2dfc2bce5affc3c1232e77c",
+    "snapshot": "snapshot:kit-full-e2e:5f615dc781465deba5726ef1c9d68923aa50d061b2dfc2bce5affc3c1232e77c"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:39:36.750Z",
+    "evidence": "Completion checks passed for snapshot:kit-full-e2e:5f615dc781465deba5726ef1c9d68923aa50d061b2dfc2bce5affc3c1232e77c (not_required)."
+  },
+  "completedAt": "2026-12-30T06:39:36.750Z"
+}

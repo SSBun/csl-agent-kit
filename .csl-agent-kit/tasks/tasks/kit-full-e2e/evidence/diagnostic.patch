@@ -1,0 +1,21 @@
+--- latest/experiments/guard-v2/test/terminal.py	2026-12-30 13:34:53
++++ final/experiments/guard-v2/test/terminal.py	2026-12-30 14:37:04
+@@ -127,7 +127,7 @@
+                 text = "BRANCH_RESULT_" + k
+             elif (
+                 mode == "review"
+-                and "reviewer" in str(messages[0]).lower()
++                and "review.ledger" in str(messages[0]).lower()
+                 and phase == "review-wait"
+                 and "csl_subagent_spawn" not in str(data.get("tools"))
+             ):
+@@ -520,7 +520,8 @@
+                 )
+             )
+             os.write(fd, b"\x1b")
+-            time.sleep(0.4)
++            tick = time.monotonic()
++            pump(lambda: time.monotonic() - tick > 0.4)
+         send("/guard stop")
+         pump(lambda: get("readonly"))
+         assert get("readonly")[0] == get("panel")[0][1]
