@@ -1,0 +1,52 @@
+{
+  "schema": "task/v3",
+  "id": "commit-local-concerns",
+  "title": "按关注点提交本地变更",
+  "version": 6,
+  "updatedAt": "2026-12-30T13:33:17.058Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T13:31:12.821Z",
+  "alignmentTarget": {
+    "outcome": "将当前仓库跨会话、跨任务的所有可提交改动按独立关注点分别提交到本地。",
+    "doneWhen": [
+      "核对暂存、未暂存、新文件、删除及重命名，混合文件按差异块拆分，相关任务记录、证据和审查随对应功能提交。",
+      "逐笔检查准确差异并验证提交，最后报告哈希、主题和剩余改动原因。"
+    ],
+    "boundaries": [
+      "不推送、不 amend、不丢弃改动、不强制添加忽略文件、不提交秘密。"
+    ]
+  },
+  "scope": "当前仓库全部待提交改动，含跨会话记录，仅本地",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "batch",
+      "description": "本地提交分组和核验"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "同一工作区快照的分组提交与核验",
+  "steps": [],
+  "startedAt": "2026-12-30T13:31:12.956Z",
+  "results": {
+    "batch": "基线 15036dbc，初始暂存区为空。核对完整状态、新文件、差异及凭据特征，按块拆分七个交叉文件。依次提交 e8072271 bbbef523 5456bf50 5c49286f 2f193557 c18a724d 75c69c93 c7362f7f 5ea6a10e。各笔暂存补丁、提交差异与预先生成的二进制完整补丁逐字节一致，父提交、主题和树匹配。git diff --check 通过，剩余仅本次提交清单记录。未推送或运行测试。"
+  },
+  "childVersions": {},
+  "summary": "原有改动按九组本地提交，含删除、重命名、任务记录、审查和验收证据。本次清单单独归档。",
+  "required": false,
+  "review": {
+    "reason": "只提交现有改动，逐笔比对 Git 树及完整补丁，无额外业务修改或远端操作。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "6ad5a7dab602337628a8fcb7027ac79e3d56c0113cbf80bc4ade6bb293b39b32",
+    "snapshot": "snapshot:commit-local-concerns:6ad5a7dab602337628a8fcb7027ac79e3d56c0113cbf80bc4ade6bb293b39b32"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T13:33:17.058Z",
+    "evidence": "Completion checks passed for snapshot:commit-local-concerns:6ad5a7dab602337628a8fcb7027ac79e3d56c0113cbf80bc4ade6bb293b39b32 (not_required)."
+  },
+  "completedAt": "2026-12-30T13:33:17.058Z"
+}
