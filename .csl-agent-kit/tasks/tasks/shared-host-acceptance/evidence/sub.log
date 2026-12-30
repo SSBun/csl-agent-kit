@@ -1,0 +1,623 @@
+Pi 1.11.0 Node v22.22.3
+TypeScript passed
+TAP version 13
+# (node:79827) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-apply.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:79827) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+  ---
+  duration_ms: 42.730584
+  type: 'test'
+  ...
+# Subtest: partial write retains journal and recovery never writes
+ok 2 - partial write retains journal and recovery never writes
+  ---
+  duration_ms: 15.531084
+  type: 'test'
+  ...
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+  ---
+  duration_ms: 2.270125
+  type: 'test'
+  ...
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+ok 4 - candidate reviewer requires all pages and rejects revision and workspace drift
+  ---
+  duration_ms: 19.442416
+  type: 'test'
+  ...
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 5 - three-way rebase preserves disjoint edits and rejects overlap without writing
+  ---
+  duration_ms: 98.361459
+  type: 'test'
+  ...
+# Subtest: physical view gates creation and command separately and stages only selected content
+ok 6 - physical view gates creation and command separately and stages only selected content
+  ---
+  duration_ms: 69.6375
+  type: 'test'
+  ...
+# Subtest: aborted application never starts writing
+ok 7 - aborted application never starts writing
+  ---
+  duration_ms: 22.589084
+  type: 'test'
+  ...
+# (node:79828) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-overlay.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+ok 8 - drafts pin the authorized working text and isolate edits and queries
+  ---
+  duration_ms: 3017.391292
+  type: 'test'
+  ...
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+ok 9 - invalid scope, host denial, collisions and interrupted reads fail closed
+  ---
+  duration_ms: 14.459958
+  type: 'test'
+  ...
+# (node:79829) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-store.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:79829) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+ok 10 - cleanup protects current parents, changed ownership and stale previews
+  ---
+  duration_ms: 62.3185
+  type: 'test'
+  ...
+# Subtest: archived statistics stay frozen after another instance saves
+not ok 11 - archived statistics stay frozen after another instance saves
+  ---
+  duration_ms: 61.458375
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-storage.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-storage.test.mjs:62:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:79830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Worker session isolates edits, restores frozen candidates and revokes active drafts
+not ok 12 - Worker session isolates edits, restores frozen candidates and revokes active drafts
+  ---
+  duration_ms: 3242.117666
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-worker.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    workerPilot (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/fixtures/worker-session.mjs:53:10)
+    async TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-worker.test.mjs:25:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: worker edit approval, scope and cumulative budget
+ok 13 - worker edit approval, scope and cumulative budget
+  ---
+  duration_ms: 19.570708
+  type: 'test'
+  ...
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+not ok 14 - frozen change sets survive restart without grants and reject stale revisions
+  ---
+  duration_ms: 20.865458
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-worker.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent-worker.test.mjs:56:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: two active Workers announce overlapping intents until cancellation
+ok 15 - two active Workers announce overlapping intents until cancellation
+  ---
+  duration_ms: 23.139875
+  type: 'test'
+  ...
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 16 - candidate review has fresh tools and rechecks the bound revision at retrieval
+  ---
+  duration_ms: 86.674625
+  type: 'test'
+  ...
+# Subtest: denial and revocation grant no draft access
+ok 17 - denial and revocation grant no draft access
+  ---
+  duration_ms: 22.00525
+  type: 'test'
+  ...
+# (node:79831) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-roles.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+ok 18 - role tools read only on demand, track pagination and invalidate changed evidence
+  ---
+  duration_ms: 1614.975916
+  type: 'test'
+  ...
+# Subtest: partial review records limits while an unchecked report has no verdict
+ok 19 - partial review records limits while an unchecked report has no verdict
+  ---
+  duration_ms: 5.432791
+  type: 'test'
+  ...
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+ok 20 - Explorer questions interrupt waits and replies are scoped to a pending request
+  ---
+  duration_ms: 1657.034542
+  type: 'test'
+  ...
+# Subtest: repeated questions and progress share no quota and cancellation leaves no reusable approval
+ok 21 - repeated questions and progress share no quota and cancellation leaves no reusable approval
+  ---
+  duration_ms: 0.737917
+  type: 'test'
+  ...
+# Subtest: parent receipts isolate batches, preserve findings and allow late acknowledgement
+ok 22 - parent receipts isolate batches, preserve findings and allow late acknowledgement
+  ---
+  duration_ms: 0.221083
+  type: 'test'
+  ...
+# Subtest: each analysis has fresh context, parent communication only and an independent run handle
+ok 23 - each analysis has fresh context, parent communication only and an independent run handle
+  ---
+  duration_ms: 6.329167
+  type: 'test'
+  ...
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 24 - new runs read role budgets, explicit options win and continuation keeps the original budget
+  ---
+  duration_ms: 44.358041
+  type: 'test'
+  ...
+# Subtest: Pi compaction projects history without replacing the original transcript
+not ok 25 - Pi compaction projects history without replacing the original transcript
+  ---
+  duration_ms: 17.934458
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:214:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:233:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+ok 26 - continuations serialize by identity, retain prior answers and close independently
+  ---
+  duration_ms: 10.577
+  type: 'test'
+  ...
+# Subtest: independent preparation honors read denial and isolates cancellation
+ok 27 - independent preparation honors read denial and isolates cancellation
+  ---
+  duration_ms: 12.625084
+  type: 'test'
+  ...
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+not ok 28 - saved conversations restore without replaying runs or reopening closed identities
+  ---
+  duration_ms: 6.371416
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:295:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:311:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 29 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+  ---
+  duration_ms: 125.3445
+  type: 'test'
+  ...
+# Subtest: group waits reserve results, expose budgets and release other runs after any
+ok 30 - group waits reserve results, expose budgets and release other runs after any
+  ---
+  duration_ms: 11.194083
+  type: 'test'
+  ...
+# Subtest: stalled run alerts interrupt waits and pending questions expire on restart
+not ok 31 - stalled run alerts interrupt waits and pending questions expire on restart
+  ---
+  duration_ms: 4.0785
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:394:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:413:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: deadline cancels a pending question and classifies the failure
+ok 32 - deadline cancels a pending question and classifies the failure
+  ---
+  duration_ms: 260.50125
+  type: 'test'
+  ...
+# Subtest: queued follow-up emits one alert and starts after its predecessor
+ok 33 - queued follow-up emits one alert and starts after its predecessor
+  ---
+  duration_ms: 72.313958
+  type: 'test'
+  ...
+# Subtest: other run question interrupts an active wait and survives failed sends
+ok 34 - other run question interrupts an active wait and survives failed sends
+  ---
+  duration_ms: 156.489334
+  type: 'test'
+  ...
+# (node:79831) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Full Agent recalls only current project hits and verifies their sources
+ok 35 - Full Agent recalls only current project hits and verifies their sources
+  ---
+  duration_ms: 1612.51525
+  type: 'test'
+  ...
+# Subtest: Agent delegation checks exact grants and isolates parent resources without per-call prompts
+ok 36 - Agent delegation checks exact grants and isolates parent resources without per-call prompts
+  ---
+  duration_ms: 340.881583
+  type: 'test'
+  ...
+# Subtest: merged and revised drafts retain task ownership after restart
+not ok 37 - merged and revised drafts retain task ownership after restart
+  ---
+  duration_ms: 28.867083
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:518:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:534:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 38 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+  ---
+  duration_ms: 55.077167
+  type: 'test'
+  ...
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+ok 39 - Explorer session uses scoped tools even for Pi built-in names
+  ---
+  duration_ms: 25.180083
+  type: 'test'
+  ...
+# Subtest: Analysis always uses a session, including legacy settings and history
+not ok 40 - Analysis always uses a session, including legacy settings and history
+  ---
+  duration_ms: 36.267292
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:613:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:630:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+not ok 41 - retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+  ---
+  duration_ms: 105.84875
+  type: 'test'
+  location: '/private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:648:1'
+  failureType: 'testCodeFailure'
+  error: 'store.close is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.close (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-archive-scopes.ts:19:23)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:847:22)
+    SessionRuns.shutdown (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-runtime.ts:921:9)
+    TestContext.<anonymous> (file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/tests/pi-subagent.test.mjs:678:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+ok 42 - ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+  ---
+  duration_ms: 754.749542
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=true)
+ok 43 - unclaimed terminal records survive backpressure (host=true)
+  ---
+  duration_ms: 96.620791
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=false)
+ok 44 - unclaimed terminal records survive backpressure (host=false)
+  ---
+  duration_ms: 101.870416
+  type: 'test'
+  ...
+# Subtest: terminal events are unique and partial output remains identifiable
+ok 45 - terminal events are unique and partial output remains identifiable
+  ---
+  duration_ms: 1.364708
+  type: 'test'
+  ...
+# Subtest: Pi CLI: Main Agent delegates without Task or Guard extensions
+ok 46 - Pi CLI: Main Agent delegates without Task or Guard extensions
+  ---
+  duration_ms: 3949.982666
+  type: 'test'
+  ...
+# spawn -> child -> wait -> collected
+# (node:79838) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-registry.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Role: API, user and trusted project definitions share resolution
+ok 47 - Role: API, user and trusted project definitions share resolution
+  ---
+  duration_ms: 3107.335417
+  type: 'test'
+  ...
+# Subtest: Session: preserve lineage and isolate pending continuations
+ok 48 - Session: preserve lineage and isolate pending continuations
+  ---
+  duration_ms: 0.998291
+  type: 'test'
+  ...
+# Subtest: Executor: one terminal transition, dispose driver and cancel deadline
+ok 49 - Executor: one terminal transition, dispose driver and cancel deadline
+  ---
+  duration_ms: 1.943
+  type: 'test'
+  ...
+# Subtest: Permission: disallow duplicate or elevated tools
+ok 50 - Permission: disallow duplicate or elevated tools
+  ---
+  duration_ms: 0.135209
+  type: 'test'
+  ...
+# Subtest: Messenger: only matching receipts settle delivery, muted runs stay silent
+ok 51 - Messenger: only matching receipts settle delivery, muted runs stay silent
+  ---
+  duration_ms: 53.861417
+  type: 'test'
+  ...
+# (node:79838) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Store: reopen original session without leaking to other parents
+ok 52 - Store: reopen original session without leaking to other parents
+  ---
+  duration_ms: 53.1895
+  type: 'test'
+  ...
+# (node:79839) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/lib/subagent-executor.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:79839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Guard sees dormant business checkpoints before consumer reconnection
+ok 53 - Guard sees dormant business checkpoints before consumer reconnection
+  ---
+  duration_ms: 27.017833
+  type: 'test'
+  ...
+# Subtest: Direct clients isolate messages, cancellation and references across archive reopen
+ok 54 - Direct clients isolate messages, cancellation and references across archive reopen
+  ---
+  duration_ms: 442.557375
+  type: 'test'
+  ...
+# Subtest: Aggregate Guard assessment waits privately without contributing business activity
+ok 55 - Aggregate Guard assessment waits privately without contributing business activity
+  ---
+  duration_ms: 13.550375
+  type: 'test'
+  ...
+# Subtest: Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed
+ok 56 - Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed
+  ---
+  duration_ms: 7.518
+  type: 'test'
+  ...
+# Subtest: Role: reject changed user instructions between resolve and prepare
+ok 57 - Role: reject changed user instructions between resolve and prepare
+  ---
+  duration_ms: 8.096791
+  type: 'test'
+  ...
+# Subtest: Session: abort inside compaction before publishing checkpoint
+ok 58 - Session: abort inside compaction before publishing checkpoint
+  ---
+  duration_ms: 2.1875
+  type: 'test'
+  ...
+# Subtest: Session: original model identity required after reopening
+ok 59 - Session: original model identity required after reopening
+  ---
+  duration_ms: 84.683709
+  type: 'test'
+  ...
+# Subtest: Executor: error produces one terminal transition and detaches
+ok 60 - Executor: error produces one terminal transition and detaches
+  ---
+  duration_ms: 0.901333
+  type: 'test'
+  ...
+# Subtest: Executor: length produces one terminal transition and detaches
+ok 61 - Executor: length produces one terminal transition and detaches
+  ---
+  duration_ms: 0.725833
+  type: 'test'
+  ...
+# Subtest: Executor: empty produces one terminal transition and detaches
+ok 62 - Executor: empty produces one terminal transition and detaches
+  ---
+  duration_ms: 0.265791
+  type: 'test'
+  ...
+# Subtest: Executor: stream produces one terminal transition and detaches
+ok 63 - Executor: stream produces one terminal transition and detaches
+  ---
+  duration_ms: 0.188291
+  type: 'test'
+  ...
+# Subtest: Executor: tool produces one terminal transition and detaches
+ok 64 - Executor: tool produces one terminal transition and detaches
+  ---
+  duration_ms: 0.08775
+  type: 'test'
+  ...
+# Subtest: Executor: timeout produces one terminal transition and detaches
+ok 65 - Executor: timeout produces one terminal transition and detaches
+  ---
+  duration_ms: 33.416084
+  type: 'test'
+  ...
+# Subtest: Executor: budget produces one terminal transition and detaches
+ok 66 - Executor: budget produces one terminal transition and detaches
+  ---
+  duration_ms: 0.223791
+  type: 'test'
+  ...
+# Subtest: Permission: approval cannot cross a request or survive revocation during read
+ok 67 - Permission: approval cannot cross a request or survive revocation during read
+  ---
+  duration_ms: 0.482959
+  type: 'test'
+  ...
+# Subtest: Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts
+ok 68 - Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts
+  ---
+  duration_ms: 196.130333
+  type: 'test'
+  ...
+# Subtest: Messenger: failed send is recoverable without automatic duplicate
+ok 69 - Messenger: failed send is recoverable without automatic duplicate
+  ---
+  duration_ms: 138.201042
+  type: 'test'
+  ...
+# Subtest: Store: writer exclusion, corruption detection and lock reacquisition
+ok 70 - Store: writer exclusion, corruption detection and lock reacquisition
+  ---
+  duration_ms: 23.344917
+  type: 'test'
+  ...
+# Subtest: Session: cancelled queued continuation never starts or contaminates the next prompt
+ok 71 - Session: cancelled queued continuation never starts or contaminates the next prompt
+  ---
+  duration_ms: 6.724792
+  type: 'test'
+  ...
+# Subtest: Store: simultaneous parents share a workspace but not execution authority
+ok 72 - Store: simultaneous parents share a workspace but not execution authority
+  ---
+  duration_ms: 149.846667
+  type: 'test'
+  ...
+# Subtest: Executor: 512 sequential runs close sessions and reclaim collected records
+ok 73 - Executor: 512 sequential runs close sessions and reclaim collected records
+  ---
+  duration_ms: 367.105708
+  type: 'test'
+  ...
+# Subtest: Role: Evaluator cannot accept caller assertions without a Task snapshot
+ok 74 - Role: Evaluator cannot accept caller assertions without a Task snapshot
+  ---
+  duration_ms: 10.6745
+  type: 'test'
+  ...
+# Subtest: Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source
+ok 75 - Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source
+  ---
+  duration_ms: 143.182709
+  type: 'test'
+  ...
+# Subtest: Store: restore 160 records after repeated restarts without replay
+ok 76 - Store: restore 160 records after repeated restarts without replay
+  ---
+  duration_ms: 19.409584
+  type: 'test'
+  ...
+# (node:79851) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/pi/extensions/csl-subagent.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.qj1X0n0L8H/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:79851) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+ok 77 - Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+  ---
+  duration_ms: 746.442083
+  type: 'test'
+  ...
+# csl_subagent_roles -> csl_subagent_spawn -> csl_subagent_spawn -> csl_subagent_wait -> csl_subagent_send_message -> csl_subagent_wait -> csl_subagent_close -> csl_subagent_sessions -> csl_subagent_spawn -> csl_subagent_cancel -> csl_subagent_wait
+1..77
+# tests 77
+# suites 0
+# pass 68
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69742.366958

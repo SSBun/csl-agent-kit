@@ -1,0 +1,88 @@
+{
+  "taskId": "guard-remaining-checks",
+  "snapshot": "snapshot:guard-remaining-checks:f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model-final.log",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model-repeat.log",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model.log",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/pack.log",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/regression.log",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/results.md",
+    ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/terminal.log",
+    "experiments/guard-v2/ARCHITECTURE.md",
+    "experiments/guard-v2/src/calendar.mjs",
+    "experiments/guard-v2/src/composition.mjs",
+    "experiments/guard-v2/src/runtime.mjs",
+    "experiments/guard-v2/src/scheduler.mjs",
+    "experiments/guard-v2/src/session-lock.mjs",
+    "experiments/guard-v2/test/calendar.test.mjs",
+    "experiments/guard-v2/test/local-model.live.mjs",
+    "experiments/guard-v2/test/lock.integration.mjs",
+    "experiments/guard-v2/test/package.live.mjs",
+    "experiments/guard-v2/test/pi-host.mjs",
+    "experiments/guard-v2/test/sandbox-extension.mjs",
+    "experiments/guard-v2/test/terminal.py"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "checks：区分隔离验收与生产替换。",
+        "location": "[results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/results.md)，第15—16行。",
+        "observed": "报告明确限定受控扩展、固定 Task、脚本模型、状态通知及禁用安装脚本的范围，并列出正式入口、权限、归属、UI和安装流程尚待验证。没有将这些未完成项声明为已完成。"
+      },
+      {
+        "requirement": "checks：真实 PTY、三路重叠执行与 Esc 后阻塞。",
+        "location": "[terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第75、269、325、363行。",
+        "observed": "脚本通过 PTY 启动真实 CLI并加载指定扩展；三路请求须全部到达后才释放，随后检查三个不同 runId及全部结果。Esc 路径检查归档中三路均为 interrupted或cancelled，并检查 Mission保持 blocked且只接收过一次投递。terminal.log记录四条链路通过。断言未证明远端请求立即终止，报告也未作此承诺。"
+      },
+      {
+        "requirement": "checks：自动执行权限与 Reviewer反馈。",
+        "location": "[sandbox-extension.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/sandbox-extension.mjs)，第98、159行；[terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第98、395行。",
+        "observed": "隔离工具守卫阻止自动写文件及调用管理工具；脚本检查拒绝记录和目标文件不存在。Reviewer链路要求读取返回指定内容，再检查反馈结果和 Task report后的 reviewed状态。审查意见由脚本生成，报告已明确说明，因此只能支持宿主读取与反馈流程。"
+      },
+      {
+        "requirement": "checks：并发、停止、迟到结果及恢复不会重复投递。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第135、165、230、246行；[mission-store.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/mission-store.mjs)，第29行。",
+        "observed": "同一运行时由同步设置的 working标志阻止第二个调用进入。评估 await期间若B暂停或停止，A恢复后因 revision变化退出；投递 await期间若B停止，迟到回执也不能覆盖B的状态。跨进程提交由单条条件 INSERT核对版本。恢复测试源码和日志支持持久化后退出、未知效果阻塞及拒绝直接恢复；没有将同步 JavaScript步骤假定为可交错。"
+      },
+      {
+        "requirement": "checks：日历与跨进程独占锁。",
+        "location": "[calendar.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/calendar.test.mjs)，第6行；[lock.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/lock.integration.mjs)，第24行。",
+        "observed": "13项日历用例覆盖时区、夏令时缺口和回拨、闰日、非法配置、错过窗口与重复检查；日志均通过。锁用例让进程A持有 SQLite独占事务，B取得同路径锁时失败；A被终止并退出后，B可重新取得和重复释放。隔离扩展在恢复前取得锁；该证据不覆盖正式入口是否使用同一锁。"
+      },
+      {
+        "requirement": "checks：本地模型与五组合复跑结论。",
+        "location": "[local-model.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs)，第37、59行；[regression.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/regression.log)，第191、402行。",
+        "observed": "最终和重复模型日志各为5项通过，与四条合成证据及真实 Task修复用例一致。五组合源码核对了同任务修复、独立轮次、累计目标、逐轮修复及期限停止，回归日志记录61项通过。最初模型日志确为4项失败；报告保留了失败和样本限制，没有宣称开放环境抗注入已获证明。"
+      },
+      {
+        "requirement": "checks：安装日志仅支持候选包隔离验收。",
+        "location": "[package.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/package.live.mjs)，第43、69、82、90行。",
+        "observed": "源码先打包正式清单，再向临时副本加入新模块；安装禁用生命周期脚本，先冷导入，再复制测试夹具并执行8项SDK用例和四条PTY链路。pack.log与217/228个文件、0/11个新模块及通过数量一致。报告明确未验证正式包自动发现及安装脚本。"
+      }
+    ],
+    "risks": [
+      "正式入口、生产权限、Task焦点与子代理归属、完整UI、配置更新及安装脚本仍未验证；报告已列为替换前限制，不能据此推导生产可切换。",
+      "模型仅覆盖固定小样本；两轮通过不能证明其他证据或提示注入形式下的可靠性。"
+    ],
+    "previous": [],
+    "authorEvidence": "已读全部21个指定文件及全部续页，包括结果报告、六份日志、实现和夹具；另直接检查协调入口、事件存储、消息领取、评估器、Pi连接器、五组合断言及子代理中断相关实现。日志中的通过结果属于作者提供的证据，本轮未独立复跑。",
+    "limits": "本轮为只读核查，未运行测试、修改文件或切换生产。未发现已检查范围内可证实的阻塞缺陷，故无新增TR-ID。未完整审计Task和Subagent全部内部路径，也未检查原始PTY录屏或临时归档。最初日志只显示assessment-failed，不能独立确认报告所述HTTP 501及中间模型失败的具体响应。结论仅限本轮读取的隔离验收材料，不构成生产替换授权。"
+  },
+  "runId": "d8acae15-cfe6-4c20-9507-21b866267f23",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "正式入口、生产权限、Task焦点与子代理归属、完整UI、配置更新及安装脚本仍未验证；报告已列为替换前限制，不能据此推导生产可切换。",
+    "模型仅覆盖固定小样本；两轮通过不能证明其他证据或提示注入形式下的可靠性。"
+  ],
+  "previous": [],
+  "checks": "checks：区分隔离验收与生产替换。 ([results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/results.md)，第15—16行。): 报告明确限定受控扩展、固定 Task、脚本模型、状态通知及禁用安装脚本的范围，并列出正式入口、权限、归属、UI和安装流程尚待验证。没有将这些未完成项声明为已完成。\nchecks：真实 PTY、三路重叠执行与 Esc 后阻塞。 ([terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第75、269、325、363行。): 脚本通过 PTY 启动真实 CLI并加载指定扩展；三路请求须全部到达后才释放，随后检查三个不同 runId及全部结果。Esc 路径检查归档中三路均为 interrupted或cancelled，并检查 Mission保持 blocked且只接收过一次投递。terminal.log记录四条链路通过。断言未证明远端请求立即终止，报告也未作此承诺。\nchecks：自动执行权限与 Reviewer反馈。 ([sandbox-extension.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/sandbox-extension.mjs)，第98、159行；[terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/terminal.py)，第98、395行。): 隔离工具守卫阻止自动写文件及调用管理工具；脚本检查拒绝记录和目标文件不存在。Reviewer链路要求读取返回指定内容，再检查反馈结果和 Task report后的 reviewed状态。审查意见由脚本生成，报告已明确说明，因此只能支持宿主读取与反馈流程。\nchecks：并发、停止、迟到结果及恢复不会重复投递。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第135、165、230、246行；[mission-store.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/mission-store.mjs)，第29行。): 同一运行时由同步设置的 working标志阻止第二个调用进入。评估 await期间若B暂停或停止，A恢复后因 revision变化退出；投递 await期间若B停止，迟到回执也不能覆盖B的状态。跨进程提交由单条条件 INSERT核对版本。恢复测试源码和日志支持持久化后退出、未知效果阻塞及拒绝直接恢复；没有将同步 JavaScript步骤假定为可交错。\nchecks：日历与跨进程独占锁。 ([calendar.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/calendar.test.mjs)，第6行；[lock.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/lock.integration.mjs)，第24行。): 13项日历用例覆盖时区、夏令时缺口和回拨、闰日、非法配置、错过窗口与重复检查；日志均通过。锁用例让进程A持有 SQLite独占事务，B取得同路径锁时失败；A被终止并退出后，B可重新取得和重复释放。隔离扩展在恢复前取得锁；该证据不覆盖正式入口是否使用同一锁。\nchecks：本地模型与五组合复跑结论。 ([local-model.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs)，第37、59行；[regression.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/regression.log)，第191、402行。): 最终和重复模型日志各为5项通过，与四条合成证据及真实 Task修复用例一致。五组合源码核对了同任务修复、独立轮次、累计目标、逐轮修复及期限停止，回归日志记录61项通过。最初模型日志确为4项失败；报告保留了失败和样本限制，没有宣称开放环境抗注入已获证明。\nchecks：安装日志仅支持候选包隔离验收。 ([package.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/package.live.mjs)，第43、69、82、90行。): 源码先打包正式清单，再向临时副本加入新模块；安装禁用生命周期脚本，先冷导入，再复制测试夹具并执行8项SDK用例和四条PTY链路。pack.log与217/228个文件、0/11个新模块及通过数量一致。报告明确未验证正式包自动发现及安装脚本。",
+  "authorEvidence": "已读全部21个指定文件及全部续页，包括结果报告、六份日志、实现和夹具；另直接检查协调入口、事件存储、消息领取、评估器、Pi连接器、五组合断言及子代理中断相关实现。日志中的通过结果属于作者提供的证据，本轮未独立复跑。",
+  "limits": "本轮为只读核查，未运行测试、修改文件或切换生产。未发现已检查范围内可证实的阻塞缺陷，故无新增TR-ID。未完整审计Task和Subagent全部内部路径，也未检查原始PTY录屏或临时归档。最初日志只显示assessment-failed，不能独立确认报告所述HTTP 501及中间模型失败的具体响应。结论仅限本轮读取的隔离验收材料，不构成生产替换授权。"
+}

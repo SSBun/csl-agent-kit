@@ -1,0 +1,295 @@
+{
+  "schema": "task/v3",
+  "id": "shared-subagent-host",
+  "title": "统一会话内 Subagent 执行接入",
+  "version": 18,
+  "updatedAt": "2026-12-29T15:15:47.069Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T14:35:47.819Z",
+  "alignmentTarget": {
+    "outcome": "把 Subagent 接入 CSL Agent Kit，作为每个 Main Session 共享的 Agent 执行基础组件。",
+    "doneWhen": [
+      "Main Agent、Task 审查和 Guard 评估复用同一执行系统，按调用方隔离授权、通信、结果、取消和恢复。",
+      "支持双向通信、业务引用检索和受控上下文。Guard 独立评估，确认相关业务真正空闲且评估结果仍有效后才决定是否通知 Main Agent。",
+      "核查接入路径、类型和交付边界，更新说明并完成独立审查流程。"
+    ],
+    "boundaries": [
+      "保留现有通信确认和批量投递机制，不增加固定一秒等待或全局并发上限。",
+      "保留已有工作区改动和用户会话，不发布或切换正在运行的 Pi。"
+    ]
+  },
+  "scope": "Subagent、Pi Host、Task 审查与 Guard 评估",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "shared",
+      "description": "共享执行、消费隔离和 Guard 审计接入"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "wire",
+      "description": "实现执行接口、身份隔离和业务接入",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核对生产路径、类型及说明",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T14:35:47.894Z",
+  "states": {
+    "wire": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:35:47.991Z",
+      "result": "共享 Runtime 和归档，接入 Task 审查与 Guard 两条评估路径，补充引用检索、双工客户端和空闲门控。",
+      "finishedAt": "2026-12-29T14:54:58.395Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:54:58.618Z",
+      "result": "Pi 1.11.0 三入口类型检查、语法和差异检查通过。未运行测试。",
+      "finishedAt": "2026-12-29T15:07:40.168Z"
+    }
+  },
+  "results": {
+    "shared": "共享 Subagent 接入主会话、Task 审查及 Guard 私有评估。TR-1 已修复，归档记录宿主观察标志，重新连接前通过 recover 读取惰性通信检查点，连接后切换到实时分区。核对按 Task 过滤及 Guard 排除，Pi 1.11.0 三入口类型检查、差异及用例语法通过。未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "docs/subagent-system.md"
+    },
+    {
+      "id": "file-1",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts"
+    },
+    {
+      "id": "file-2",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "file-3",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/guard-v2/evaluator.mjs"
+    },
+    {
+      "id": "file-4",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-faults.test.mjs"
+    },
+    {
+      "id": "file-5",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/guard-subagent.ts"
+    },
+    {
+      "id": "file-6",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-subagent.ts"
+    },
+    {
+      "id": "file-7",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-archive-scopes.ts"
+    },
+    {
+      "id": "file-8",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-client.ts"
+    },
+    {
+      "id": "file-9",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-conversation.ts"
+    },
+    {
+      "id": "file-10",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-executor.ts"
+    },
+    {
+      "id": "file-11",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-health.ts"
+    },
+    {
+      "id": "file-12",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-inventory.ts"
+    },
+    {
+      "id": "file-13",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-references.ts"
+    },
+    {
+      "id": "file-14",
+      "targetIds": [
+        "shared"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts"
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 3
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T15:11:10.977Z",
+      "kind": "review",
+      "text": "确认 TR-1，恢复时需要纳入尚未连接的业务分区。TR-2 经注册表入口核实不成立。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T15:11:10.977Z",
+      "kind": "review",
+      "text": "TR-2 refuted: subagent-catalog.ts 第190–192行对内置 reviewer 自动添加目录 . 再调用 plan，legacyOnly 仅对 candidate 生效。Guard 拒绝模型指定目录且读取仍按快照校验。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T15:15:35.402Z",
+      "kind": "review",
+      "text": "复核与实际读写路径一致，类型和语法通过，真实会话待验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T15:15:35.402Z",
+      "kind": "review",
+      "text": "TR-1 fixed: 分区写入 observed，重开时 recover 生成按 Task 过滤的检查点，登记实时 scope 后删除惰性记录。Guard 不参与业务观察。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "7a14e3c1-53e6-40f1-9439-202f993b1182",
+      "snapshot": "snapshot:shared-subagent-host:a092ffc5b36c461a3c901de6557508bb6bcd9b20301b5e0705355e166e9799e3",
+      "outcome": "findings",
+      "archiveHash": "960ef5f4ed8e999decc9dcd85839faed20c3ee4810a01e1a3d99e9ee95bbf87e"
+    },
+    {
+      "runId": "66230ec5-9789-4e7b-b6d2-343760de12e4",
+      "snapshot": "snapshot:shared-subagent-host:e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd",
+      "outcome": "no blocking findings",
+      "archiveHash": "ee09cd22984033d631cac097e5466f57c647047105699d950c8c0182a915b6ff"
+    }
+  ],
+  "summary": "共享 Subagent 接入主会话、Task 审查及 Guard 私有评估。TR-1 已修复，归档记录宿主观察标志，重新连接前通过 recover 读取惰性通信检查点，连接后切换到实时分区。核对按 Task 过滤及 Guard 排除，Pi 1.11.0 三入口类型检查、差异及用例语法通过。未运行测试。",
+  "review": {
+    "reason": "核查恢复与门控修复",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/guard-v2/evaluator.mjs"
+      },
+      {
+        "file": "pi/lib/guard-subagent.ts"
+      },
+      {
+        "file": "pi/lib/subagent-archive-scopes.ts"
+      },
+      {
+        "file": "pi/lib/subagent-client.ts"
+      },
+      {
+        "file": "pi/lib/subagent-conversation.ts"
+      },
+      {
+        "file": "pi/lib/subagent-executor.ts"
+      },
+      {
+        "file": "pi/lib/subagent-health.ts"
+      },
+      {
+        "file": "pi/lib/subagent-inventory.ts"
+      },
+      {
+        "file": "pi/lib/subagent-references.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      },
+      {
+        "file": "pi/lib/task-subagent.ts"
+      },
+      {
+        "file": "tests/subagent-faults.test.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd",
+    "snapshot": "snapshot:shared-subagent-host:e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T15:15:47.069Z",
+    "evidence": "Completion checks passed for snapshot:shared-subagent-host:e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd (reviewed)."
+  },
+  "completedAt": "2026-12-29T15:15:47.069Z"
+}

@@ -1,0 +1,113 @@
+Pi 1.11.0
+
+> @ssbun/csl-agent-kit@5.2.0 prepack
+> node bin/check-skill-tree.js
+
+
+> @ssbun/csl-agent-kit@5.2.0-premerge prepack
+> node bin/check-skill-tree.js
+
+Manifest actual and staged 216 227
+npm warn deprecated @tinyhttp/content-disposition@2.2.4: No longer maintained. Use content-disposition@3 instead.
+PASS prepack and postinstall, offline memory disabled
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+PASS CLI install and repeat registration
+Installed SDK core, separate from CLI host
+TAP version 13
+# (node:79323) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 paused undefined  tasks 0
+# Subtest: SDK abort before tool
+ok 1 - SDK abort before tool
+  ---
+  duration_ms: 1256.961334
+  type: 'test'
+  ...
+# 1.11.0 blocked undefined dispatch tasks 1
+# Reopened original parent; replay denied
+# Subtest: SDK abort after tool
+ok 2 - SDK abort after tool
+  ---
+  duration_ms: 740.347
+  type: 'test'
+  ...
+# (node:79324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,repair tasks 1
+# Subtest: Goal: same Task closes, reopens and meets the original criterion
+ok 3 - Goal: same Task closes, reopens and meets the original criterion
+  ---
+  duration_ms: 2304.667291
+  type: 'test'
+  ...
+# (node:79581) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved dispatch,dispatch tasks 2
+# Subtest: Hybrid A: check aggregate before and after runs, stop on objective
+ok 4 - Hybrid A: check aggregate before and after runs, stop on objective
+  ---
+  duration_ms: 2764.347541
+  type: 'test'
+  ...
+# (node:79585) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,repair,dispatch,repair tasks 2
+# Subtest: Hybrid B: repair each run before starting the next
+ok 5 - Hybrid B: repair each run before starting the next
+  ---
+  duration_ms: 3901.01325
+  type: 'test'
+  ...
+# (node:79900) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline false
+ok 6 - Hybrid C: check one task on time, deadline false
+  ---
+  duration_ms: 1652.448666
+  type: 'test'
+  ...
+# 1.11.0 stopped deadline continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline true
+ok 7 - Hybrid C: check one task on time, deadline true
+  ---
+  duration_ms: 1682.277667
+  type: 'test'
+  ...
+# (node:79995) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,dispatch tasks 2
+# Subtest: Loop: two independent Tasks without goal evaluation
+ok 8 - Loop: two independent Tasks without goal evaluation
+  ---
+  duration_ms: 1417.135916
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8425.485125
+
+Installed auto-discovery: esc
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS panel rendered, inspect, paused update
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel
+PASS three overlapping SessionRuns, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: review
+PASS isolated Reviewer read, registered feedback, owner report
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused

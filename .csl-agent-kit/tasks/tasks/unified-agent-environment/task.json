@@ -1,0 +1,466 @@
+{
+  "schema": "task/v3",
+  "id": "unified-agent-environment",
+  "title": "统一 Subagent 角色与执行权限",
+  "version": 19,
+  "updatedAt": "2026-12-30T03:39:15.717Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T02:43:32.846Z",
+  "alignmentTarget": {
+    "outcome": "将 Subagent 重构为可零角色启动的通用运行时，接入外部角色和统一权限管理，并完成隔离端到端验收。",
+    "doneWhen": [
+      "Main Agent、Task、Guard 和自定义调用方可按统一契约注册角色、派发、通信和恢复，核心不依赖具体业务角色。",
+      "可信调用方合并权限，运行时仅消费不可变权限快照。子级授权不越权，Pi 原生工具、扩展、网络、浏览器、MCP、Skills、Memory 和 SOP 按授权接入。",
+      "文件操作可独立约束，Bash 使用 macOS Seatbelt 或 Linux Bubblewrap，无法隔离时拒绝执行。",
+      "验证真实 Pi 入口、并发权限隔离、拒绝路径、任务审查和 Guard 集成，记录实测结果与未覆盖边界。"
+    ],
+    "boundaries": [
+      "保留现有用户会话、数据及无关工作区修改，不发布或重启生产环境。",
+      "仅使用最新安装的 Pi 做验收，不使用本地模型推理。"
+    ]
+  },
+  "scope": "Subagent runtime、外部角色与 Pi 工具和沙箱、集成验收",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "runtime",
+      "description": "外部角色、权限快照与隔离执行及端到端证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "角色和权限执行重构",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "隔离集成和 E2E 验收",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T02:43:32.924Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-30T03:26:23.428Z",
+      "result": "TR-1 工具排除在外层写入不可变授权，TR-2 递归搜索拒绝多链接文件，TR-3 精确 edit 检查读写资源权限。修复前 3 项失败，修复后 8/8 通过。",
+      "finishedAt": "2026-12-30T03:27:18.892Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-30T03:27:19.050Z",
+      "result": "修复后重新打包，CLI 12 场景、安装 SDK 8/8、隔离 85/85、PTY 六次、精简版 2/2、Guard 64/64、Task 25/25、类型检查通过。",
+      "finishedAt": "2026-12-30T03:28:55.174Z"
+    }
+  },
+  "results": {
+    "runtime": "Pi 1.11.0 复现三项问题后修复。见 acceptance.log，精简副本 2/2、SDK 隔离 85/85、PTY 六次、Guard 64/64、Task 25/25、安装 SDK 8/8 和 12 个终端场景通过。Seatbelt 实测，Bubblewrap 仅检查参数。外部服务为模拟端口，未实测付费模型和真实浏览器服务，不保证并发文件替换安全。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-30T03:26:17.623Z",
+      "kind": "reset",
+      "text": "9d9fbb91 独立审查未登记，已用 Pi 1.11.0 复现 TR-1 父级工具排除、TR-2 递归硬链接、TR-3 精确编辑权限。修复后重新验收。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-30T03:39:15.717Z",
+      "kind": "review",
+      "text": "首轮 9d9fbb91 报告未登记，TR-1、TR-2、TR-3 均以 Pi 1.11.0 在修复前复现并在修复后通过。第二轮 113e2547 执行 600 秒超时，无有效报告。主执行者已核实隔离套件、安装包、Task 与 Guard 验收及平台限制，未取得独立通过结论。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-1",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-catalog.ts"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-client.ts"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-definitions.ts"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-delegation.ts"
+    },
+    {
+      "id": "file-5",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-driver.ts"
+    },
+    {
+      "id": "file-6",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-environment.ts"
+    },
+    {
+      "id": "file-7",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-exposure.ts"
+    },
+    {
+      "id": "file-8",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-main-grant.ts"
+    },
+    {
+      "id": "file-9",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-permission.ts"
+    },
+    {
+      "id": "file-10",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-policy.ts"
+    },
+    {
+      "id": "file-11",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-registry.ts"
+    },
+    {
+      "id": "file-12",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-runtime.ts"
+    },
+    {
+      "id": "file-13",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-sandbox.ts"
+    },
+    {
+      "id": "file-14",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-session.ts"
+    },
+    {
+      "id": "file-15",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/subagent-workspace.ts"
+    },
+    {
+      "id": "file-16",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/csl-settings.ts"
+    },
+    {
+      "id": "file-17",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/lib/execution-control.ts"
+    },
+    {
+      "id": "file-18",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "file-19",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "pi/agents/reviewer.md"
+    },
+    {
+      "id": "file-20",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "docs/subagent-system.md"
+    },
+    {
+      "id": "file-21",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/fixtures/agent-memory-session.mjs"
+    },
+    {
+      "id": "file-22",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/fixtures/agent-session.mjs"
+    },
+    {
+      "id": "file-23",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/fixtures/registered-runtime.mjs"
+    },
+    {
+      "id": "file-24",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/fixtures/worker-session.mjs"
+    },
+    {
+      "id": "file-25",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/pi-subagent.test.mjs"
+    },
+    {
+      "id": "file-26",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/pi-subagent-storage.test.mjs"
+    },
+    {
+      "id": "file-27",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/pi-subagent-worker.test.mjs"
+    },
+    {
+      "id": "file-28",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/subagent-main.e2e.mjs"
+    },
+    {
+      "id": "file-29",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/subagent-environment.e2e.mjs"
+    },
+    {
+      "id": "file-30",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/subagent-faults.test.mjs"
+    },
+    {
+      "id": "file-31",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/run-pi-tests.js"
+    },
+    {
+      "id": "file-32",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": "tests/run-subagent-isolated.sh"
+    },
+    {
+      "id": "file-33",
+      "kind": "file",
+      "targetIds": [
+        "runtime"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/unified-agent-environment/evidence/acceptance.log"
+    }
+  ],
+  "summary": "独立角色可在空注册表中运行。可信调用端绑定角色和不可变权限，Pi 提供原生工具，Bash 经系统沙箱启动。预设角色仍保留业务授权适配。Linux 及真实第三方服务未实测。",
+  "review": {
+    "reason": "授权修复后核对交付与验收边界",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/unified-agent-environment/evidence/acceptance.log"
+      },
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "pi/agents/reviewer.md"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/subagent-catalog.ts"
+      },
+      {
+        "file": "pi/lib/subagent-client.ts"
+      },
+      {
+        "file": "pi/lib/subagent-definitions.ts"
+      },
+      {
+        "file": "pi/lib/subagent-delegation.ts"
+      },
+      {
+        "file": "pi/lib/subagent-driver.ts"
+      },
+      {
+        "file": "pi/lib/subagent-environment.ts"
+      },
+      {
+        "file": "pi/lib/subagent-exposure.ts"
+      },
+      {
+        "file": "pi/lib/subagent-main-grant.ts"
+      },
+      {
+        "file": "pi/lib/subagent-permission.ts"
+      },
+      {
+        "file": "pi/lib/subagent-policy.ts"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      },
+      {
+        "file": "pi/lib/subagent-sandbox.ts"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts"
+      },
+      {
+        "file": "pi/lib/subagent-workspace.ts"
+      },
+      {
+        "file": "tests/fixtures/agent-memory-session.mjs"
+      },
+      {
+        "file": "tests/fixtures/agent-session.mjs"
+      },
+      {
+        "file": "tests/fixtures/registered-runtime.mjs"
+      },
+      {
+        "file": "tests/fixtures/worker-session.mjs"
+      },
+      {
+        "file": "tests/pi-subagent-storage.test.mjs"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      },
+      {
+        "file": "tests/run-pi-tests.js"
+      },
+      {
+        "file": "tests/run-subagent-isolated.sh"
+      },
+      {
+        "file": "tests/subagent-environment.e2e.mjs"
+      },
+      {
+        "file": "tests/subagent-faults.test.mjs"
+      },
+      {
+        "file": "tests/subagent-main.e2e.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "64fe8d8a75fc3d2d53b30aa8bb1df5059e7c2a69db06298025c9bce4ee7553b1",
+    "snapshot": "snapshot:unified-agent-environment:64fe8d8a75fc3d2d53b30aa8bb1df5059e7c2a69db06298025c9bce4ee7553b1",
+    "unavailable": "首轮 9d9fbb91 报告未登记，TR-1、TR-2、TR-3 均以 Pi 1.11.0 在修复前复现并在修复后通过。第二轮 113e2547 执行 600 秒超时，无有效报告。主执行者已核实隔离套件、安装包、Task 与 Guard 验收及平台限制，未取得独立通过结论。"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T03:39:15.717Z",
+    "evidence": "Completion checks passed for snapshot:unified-agent-environment:64fe8d8a75fc3d2d53b30aa8bb1df5059e7c2a69db06298025c9bce4ee7553b1 (no report).",
+    "limitations": [
+      "首轮 9d9fbb91 报告未登记，TR-1、TR-2、TR-3 均以 Pi 1.11.0 在修复前复现并在修复后通过。第二轮 113e2547 执行 600 秒超时，无有效报告。主执行者已核实隔离套件、安装包、Task 与 Guard 验收及平台限制，未取得独立通过结论。"
+    ]
+  },
+  "completedAt": "2026-12-30T03:39:15.717Z"
+}

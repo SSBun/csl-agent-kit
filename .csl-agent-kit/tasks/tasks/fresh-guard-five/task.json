@@ -1,0 +1,142 @@
+{
+  "schema": "task/v3",
+  "id": "fresh-guard-five",
+  "title": "Guard 2.0 五角色全新实现及隔离端到端验证",
+  "version": 12,
+  "updatedAt": "2026-12-29T04:38:11.650Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T04:29:59.423Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "build",
+      "description": "独立构建五角色，禁止旧 Guard 依赖"
+    },
+    {
+      "id": "proof",
+      "description": "隔离真实 Pi 和故障场景端到端测试"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "roles",
+      "description": "构建独立监督闭环",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "e2e",
+      "description": "验证真实 Pi 和故障恢复并记录边界",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T04:30:09.061Z",
+  "states": {
+    "roles": {
+      "status": "completed",
+      "startedAt": "2026-12-29T04:30:09.168Z",
+      "result": "五个独立模块已建立并通过 Node 语法检查，无旧 Guard 依赖。",
+      "finishedAt": "2026-12-29T04:31:23.849Z"
+    },
+    "e2e": {
+      "status": "completed",
+      "startedAt": "2026-12-29T04:31:23.971Z",
+      "result": "Pi 1.11.0 SDK、Task v3 和故障注入连续两次 25/25，测试边界见 README",
+      "finishedAt": "2026-12-29T04:35:52.312Z"
+    }
+  },
+  "results": {
+    "build": "检查五个模块和组合入口，仅使用 Node 内置模块和本目录依赖，未接入旧 Guard。",
+    "proof": "两次测试各 25 项通过。真实 SDK 核对补漏重开、两轮调度、工具前后中止。故障替身覆盖崩溃及过期评估。未覆盖生产扩展、真实终端和开放模型。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "guide",
+      "path": "experiments/guard-v2/README.md",
+      "targetIds": [
+        "build",
+        "proof"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "log",
+      "path": ".csl-agent-kit/tasks/tasks/fresh-guard-five/evidence/run2.log",
+      "targetIds": [
+        "proof"
+      ]
+    }
+  ],
+  "summary": "隔离构建五角色并完成受控端到端验证。旧 Guard 未改。",
+  "review": {
+    "reason": "新监督闭环及中断恢复",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/fresh-guard-five/evidence/run1.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/fresh-guard-five/evidence/run2.log"
+      },
+      {
+        "file": "experiments/guard-v2/README.md"
+      },
+      {
+        "file": "experiments/guard-v2/boundary.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/connect.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/evaluator.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/flow.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/messenger.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/mission-store.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/observer.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/pi.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/scheduler.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "057f20787a0f32c89e24565639224c660bcc07e9f8786ae1eff1ef235bf10e83",
+    "snapshot": "snapshot:fresh-guard-five:057f20787a0f32c89e24565639224c660bcc07e9f8786ae1eff1ef235bf10e83",
+    "unavailable": "独立审查 b30ffc75-6f64-4ef3-809f-9040856e4771 达到 120 秒上限，未提交报告。核对模块依赖、两次运行日志、Task v3 完成数量、SDK 中止前后调用数量和崩溃持久化断言。仅验证独立实验。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T04:38:11.650Z",
+      "kind": "review",
+      "text": "独立审查 b30ffc75-6f64-4ef3-809f-9040856e4771 达到 120 秒上限，未提交报告。核对模块依赖、两次运行日志、Task v3 完成数量、SDK 中止前后调用数量和崩溃持久化断言。仅验证独立实验。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T04:38:11.650Z",
+    "evidence": "Completion checks passed for snapshot:fresh-guard-five:057f20787a0f32c89e24565639224c660bcc07e9f8786ae1eff1ef235bf10e83 (no report).",
+    "limitations": [
+      "独立审查 b30ffc75-6f64-4ef3-809f-9040856e4771 达到 120 秒上限，未提交报告。核对模块依赖、两次运行日志、Task v3 完成数量、SDK 中止前后调用数量和崩溃持久化断言。仅验证独立实验。"
+    ]
+  },
+  "completedAt": "2026-12-29T04:38:11.650Z"
+}

@@ -1,0 +1,168 @@
+TAP version 13
+# (node:89703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: no duplicate dispatch if host reports success without a Task
+ok 1 - no duplicate dispatch if host reports success without a Task
+  ---
+  duration_ms: 2.310583
+  type: 'test'
+  ...
+# Subtest: wrong run cannot settle
+ok 2 - wrong run cannot settle
+  ---
+  duration_ms: 1.921541
+  type: 'test'
+  ...
+# Subtest: interrupted transmission does not overwrite a stop request
+ok 3 - interrupted transmission does not overwrite a stop request
+  ---
+  duration_ms: 1.023166
+  type: 'test'
+  ...
+# Subtest: stale decision cannot write over new mission
+ok 4 - stale decision cannot write over new mission
+  ---
+  duration_ms: 1.895167
+  type: 'test'
+  ...
+# Subtest: blocked external effect cannot be cleared by a note
+ok 5 - blocked external effect cannot be cleared by a note
+  ---
+  duration_ms: 1.579333
+  type: 'test'
+  ...
+# Subtest: user authorization lost before delivery
+ok 6 - user authorization lost before delivery
+  ---
+  duration_ms: 1.710875
+  type: 'test'
+  ...
+# (node:89704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: wait for waiting
+ok 7 - wait for waiting
+  ---
+  duration_ms: 1.783708
+  type: 'test'
+  ...
+# Subtest: wait for active
+ok 8 - wait for active
+  ---
+  duration_ms: 0.410959
+  type: 'test'
+  ...
+# Subtest: wait for pendingResults
+ok 9 - wait for pendingResults
+  ---
+  duration_ms: 0.395917
+  type: 'test'
+  ...
+# Subtest: wait for busy
+ok 10 - wait for busy
+  ---
+  duration_ms: 0.359583
+  type: 'test'
+  ...
+# Subtest: wait for focus
+ok 11 - wait for focus
+  ---
+  duration_ms: 0.773292
+  type: 'test'
+  ...
+# Subtest: parallel events, budget and single owner
+ok 12 - parallel events, budget and single owner
+  ---
+  duration_ms: 0.79975
+  type: 'test'
+  ...
+# Subtest: stale evaluation cannot settle
+ok 13 - stale evaluation cannot settle
+  ---
+  duration_ms: 0.337833
+  type: 'test'
+  ...
+# Subtest: pause during assessment wins
+ok 14 - pause during assessment wins
+  ---
+  duration_ms: 0.662
+  type: 'test'
+  ...
+# Subtest: bad or blocked assessment 
+ok 15 - bad or blocked assessment 
+  ---
+  duration_ms: 0.516625
+  type: 'test'
+  ...
+# Subtest: bad or blocked assessment blocked
+ok 16 - bad or blocked assessment blocked
+  ---
+  duration_ms: 0.335666
+  type: 'test'
+  ...
+# Subtest: bad or blocked assessment unknown
+ok 17 - bad or blocked assessment unknown
+  ---
+  duration_ms: 0.147542
+  type: 'test'
+  ...
+# Subtest: interruption only resumes explicitly
+ok 18 - interruption only resumes explicitly
+  ---
+  duration_ms: 1.244083
+  type: 'test'
+  ...
+# Subtest: held DAG still has ready sibling
+ok 19 - held DAG still has ready sibling
+  ---
+  duration_ms: 0.6065
+  type: 'test'
+  ...
+# Subtest: rate skip
+ok 20 - rate skip
+  ---
+  duration_ms: 0.753959
+  type: 'test'
+  ...
+# Subtest: rate coalesce
+ok 21 - rate coalesce
+  ---
+  duration_ms: 0.336292
+  type: 'test'
+  ...
+# Subtest: delay skip
+ok 22 - delay skip
+  ---
+  duration_ms: 0.224542
+  type: 'test'
+  ...
+# Subtest: wrong attempt receipt is not a settlement
+ok 23 - wrong attempt receipt is not a settlement
+  ---
+  duration_ms: 0.165208
+  type: 'test'
+  ...
+# Subtest: crash after committed effect, same parent recovery, no replay
+ok 24 - crash after committed effect, same parent recovery, no replay
+  ---
+  duration_ms: 92.400167
+  type: 'test'
+  ...
+# Pi SDK 1.11.0
+# (node:89705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Verified [ 'continue', 'repair', 'dispatch', 'dispatch' ] Task v3 completed 2
+# Subtest: installed Pi: autonomous Goal repair, then two scheduled independent Task v3 runs
+ok 25 - installed Pi: autonomous Goal repair, then two scheduled independent Task v3 runs
+  ---
+  duration_ms: 2292.726333
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2384.751958

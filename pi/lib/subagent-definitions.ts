@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { intersect, type Policy } from './subagent-policy.ts';
 import { parse } from "yaml";
 
 export const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
@@ -7,12 +8,13 @@ export type AgentType = typeof agentTypes[number];
 export type RoleCapabilities = { memory?: boolean; rules?: boolean; skills?: boolean | string[]; hostTools?: boolean | string[] };
 export type RoleDefinition = {
 	name: string; description: string; extends: AgentType; instructions: string;
+	permissions?: Policy;
 	tools?: string[]; capabilities?: RoleCapabilities; resumable?: boolean;
 	model?: string; thinking?: typeof THINKING_LEVELS[number];
 	maxTokens?: number; maxTurns?: number; timeoutMs?: number;
 };
 type Builtin = RoleDefinition & Required<Pick<RoleDefinition, "tools" | "maxTurns" | "timeoutMs" | "resumable">>;
-const keys = new Set(["name", "description", "extends", "tools", "model", "thinking", "maxTokens", "maxTurns", "timeoutMs", "capabilities", "engine", "resumable"]);
+const keys = new Set(["permissions", "name", "description", "extends", "tools", "model", "thinking", "maxTokens", "maxTurns", "timeoutMs", "capabilities", "engine", "resumable"]);
 const names = (value: unknown) => Array.isArray(value) && value.every(n => typeof n === "string" && n.trim() && n.length <= 128) && new Set(value).size === value.length;
 
 export function parseRole(name: string, source: "builtin" | "user" | "project", text: string): RoleDefinition {
@@ -22,8 +24,13 @@ export function parseRole(name: string, source: "builtin" | "user" | "project", 
 	try { data = parse(parts[1], { maxAliasCount: 0, schema: "core", logLevel: "error" }); }
 	catch { throw new Error("Invalid role YAML"); }
 	const builtin = source === "builtin";
+	const standalone = !builtin && data?.extends === undefined && data?.permissions !== undefined;
+	if (standalone) {
+		intersect(data.permissions);
+		if (data.capabilities !== undefined || data.tools !== undefined) throw Error('Declare tools in permissions only');
+	} else if (data?.permissions !== undefined) throw Error('Standalone permissions require an independent definition');
 	if (!data || typeof data !== "object" || Object.keys(data).some(k => !keys.has(k)) || data.name !== name ||
-		!/^[a-z][a-z0-9-]{0,63}$/.test(name) || (builtin && data.extends !== undefined) || !agentTypes.includes(builtin ? name as AgentType : data.extends) ||
+		!/^[a-z][a-z0-9-]{0,63}$/.test(name) || (builtin && data.extends !== undefined) || (!standalone && !agentTypes.includes(builtin ? name as AgentType : data.extends)) ||
 		typeof data.description !== "string" || !data.description.trim() || data.description.length > 300)
 		throw new Error("Invalid role name, description, base type or field");
 	if (builtin) data.extends = name;

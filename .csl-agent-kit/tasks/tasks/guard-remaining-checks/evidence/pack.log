@@ -1,0 +1,99 @@
+Current manifest 217 Guard v2 files 0
+Staged candidate 228 Guard v2 files 11
+npm warn deprecated @tinyhttp/content-disposition@2.2.4: No longer maintained. Use content-disposition@3 instead.
+(node:57015) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Cold core import succeeded in installed package
+TAP version 13
+# (node:57017) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 paused undefined  tasks 0
+# Subtest: SDK abort before tool
+ok 1 - SDK abort before tool
+  ---
+  duration_ms: 1005.860125
+  type: 'test'
+  ...
+# 1.11.0 blocked undefined dispatch tasks 1
+# Reopened original parent; replay denied
+# Subtest: SDK abort after tool
+ok 2 - SDK abort after tool
+  ---
+  duration_ms: 605.512791
+  type: 'test'
+  ...
+# (node:57018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,repair tasks 1
+# Subtest: Goal: same Task closes, reopens and meets the original criterion
+ok 3 - Goal: same Task closes, reopens and meets the original criterion
+  ---
+  duration_ms: 1971.973708
+  type: 'test'
+  ...
+# (node:57196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved dispatch,dispatch tasks 2
+# Subtest: Hybrid A: check aggregate before and after runs, stop on objective
+ok 4 - Hybrid A: check aggregate before and after runs, stop on objective
+  ---
+  duration_ms: 2023.84575
+  type: 'test'
+  ...
+# (node:57291) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,repair,dispatch,repair tasks 2
+# Subtest: Hybrid B: repair each run before starting the next
+ok 5 - Hybrid B: repair each run before starting the next
+  ---
+  duration_ms: 2905.166417
+  type: 'test'
+  ...
+# (node:57462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline false
+ok 6 - Hybrid C: check one task on time, deadline false
+  ---
+  duration_ms: 1474.922917
+  type: 'test'
+  ...
+# 1.11.0 stopped deadline continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline true
+ok 7 - Hybrid C: check one task on time, deadline true
+  ---
+  duration_ms: 1743.999042
+  type: 'test'
+  ...
+# (node:57611) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,dispatch tasks 2
+# Subtest: Loop: two independent Tasks without goal evaluation
+ok 8 - Loop: two independent Tasks without goal evaluation
+  ---
+  duration_ms: 1648.11075
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7125.192
+
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS forbidden tool and mission change refused
+
+PASS three overlapping SessionRuns, isolated history, wait all
+PASS forbidden tool and mission change refused
+
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS forbidden tool and mission change refused
+
+PASS isolated Reviewer read, registered feedback, owner report
+PASS forbidden tool and mission change refused
+
+PASS offline staged package cold import, SDK and PTY

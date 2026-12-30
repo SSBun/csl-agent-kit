@@ -1,0 +1,76 @@
+Pi 1.11.0 Node v22.22.3
+修复前
+not ok 3 - grep refuses hard-linked content in a permitted subtree
+not ok 4 - edit uses exact resource grants without exposing read
+not ok 8 - bare SDK runtime accepts external profiles, child cannot regain parent tools (exclusion=true)
+修复后
+ok 1 - bare SDK runtime accepts external profiles, child cannot regain parent tools (exclusion=false)
+ok 2 - bare SDK runtime accepts external profiles, child cannot regain parent tools (exclusion=true)
+# pass 2
+# fail 0
+# skipped 0
+TypeScript passed
+ok 53 - immutable conjunction keeps parent denials and resource ceilings
+ok 54 - native Pi tools, independent read/write/edit and linked path denial
+ok 55 - grep refuses hard-linked content in a permitted subtree
+ok 56 - edit uses exact resource grants without exposing read
+ok 57 - OS sandbox confines nested commands, scratch and concurrent runs
+ok 58 - capability ports filter extensions, MCP methods, skills and per-call approvals
+ok 59 - bare SDK runtime accepts external profiles, child cannot regain parent tools (exclusion=false)
+ok 60 - bare SDK runtime accepts external profiles, child cannot regain parent tools (exclusion=true)
+# pass 85
+# fail 0
+# skipped 0
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS stream ['spawn', 'child', 'stream', 'list', 'interrupted']
+PASS kill ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS idle ['spawn', 'child', 'notification']
+guard4
+# pass 64
+# fail 0
+# skipped 0
+tasks4
+# pass 25
+# fail 0
+# skipped 0
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-qCrZiN4Oihq9vhZo8MZdWu3caX6A6uPqTujL6IFIv7gwGz299du2T/5T/ei7VgAfcNtY4PUtX71lC7wbm8W0Zg== 235
+PASS prepack and postinstall, offline memory disabled
+PASS CLI install and repeat registration
+# pass 8
+# fail 0
+Installed auto-discovery: goal
+PASS installed CLI goal 1 tasks 2 attempts
+Installed auto-discovery: loop
+PASS installed CLI loop 2 tasks 2 attempts
+Installed auto-discovery: hybrid-a
+PASS installed CLI hybrid-a 2 tasks 2 attempts
+Installed auto-discovery: hybrid-b
+PASS installed CLI hybrid-b 2 tasks 4 attempts
+Installed auto-discovery: hybrid-c
+PASS installed CLI hybrid-c 1 tasks 1 attempts
+Installed auto-discovery: esc
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS panel rendered, inspect, paused update
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel
+PASS three overlapping subagent runs, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: review
+PASS isolated Reviewer read, registered feedback, owner report
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: restart
+PASS killed parent restored blocked, refused replay
+PASS stop retains slot until explicit evidence confirmation
+Installed auto-discovery: resume
+PASS explicit resume same session same task fresh attempt
+Installed auto-discovery: disabled
+PASS disabled manual task_focus and write

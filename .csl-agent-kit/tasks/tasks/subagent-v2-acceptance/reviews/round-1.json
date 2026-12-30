@@ -1,0 +1,77 @@
+{
+  "taskId": "subagent-v2-acceptance",
+  "snapshot": "snapshot:subagent-v2-acceptance:4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/artifacts/results.md",
+    ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/acceptance.log",
+    ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/probes.log",
+    ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat1.log",
+    ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat2.log",
+    "tests/run-pi-tests.js",
+    "tests/run-subagent-isolated.sh",
+    "tests/subagent-faults.test.mjs",
+    "tests/subagent-model.live.mjs",
+    "tests/subagent-terminal.py"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "accept：补充六组件的异常与边界检查，并准确说明覆盖范围。",
+        "location": "[subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 35—410 行。",
+        "observed": "本轮新增检查覆盖角色限制、准备期间角色变更、压缩中断、模型身份变更、执行异常、权限撤销、通知回执、写锁、排队取消、双父会话、记录回收和重复恢复。执行异常用例包含模拟对象和外层 finish 捕获；报告明确说明这一限制，没有据此声称已验证全部供应商故障行为。"
+      },
+      {
+        "requirement": "accept：同一对话的续跑必须串行；取消排队请求后不得执行该请求。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 285、427、441、524、736、749 行；[subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)，第 113 行。",
+        "observed": "抽查 A 正在运行、B 提交续跑的路径：submit 在首次 await 前完成 queued 判定、记录插入和对话绑定；drain 仅启动该对话的首个活动记录。排队取消会直接结束记录并清除 start。组中断先将整个选中组设为 muted，再逐个停止，避免 finish 回调启动同组续跑。新增测试还检查了被取消消息未进入下一次提示。没有发现这条路径上可成立的串行化反例。"
+      },
+      {
+        "requirement": "accept：执行终态、取消和资源释放必须保持一致。",
+        "location": "[subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)，第 113—247 行；[subagent-driver.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-driver.ts)，第 76—91 行。",
+        "observed": "finish 以 active 检查阻止重复终态，并清除定时器、执行引用和追加消息。执行路径在 finally 中取消订阅、释放 session 并移除 abort 监听；driver 捕获执行拒绝并调用 finish。取消原因会覆盖后续完成状态，取消输出不会作为完成结果保留。准备后已取消的 session 也有 dispose 分支。此结论限于读到的控制流，不证明底层供应商一定及时响应 abort。"
+      },
+      {
+        "requirement": "accept：通知失败可检查和领取；回执不得串批或覆盖已领取结果。",
+        "location": "[subagent-messenger.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-messenger.ts)，第 25—97 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 761—825 行。",
+        "observed": "发送定时回调在同步检查父会话空闲后，将结果标为 sending 并记录 batch。receipt 仅改变匹配 batch 的记录，并跳过 collected。waitGroup 在等待前增加 waiters，在领取时设为 collected；这些同步步骤之间不存在同一 JS 线程上的 await 切换。发送异常会保留 failed 结果，ready 不会自动重发该终态结果；wait 仍可领取。父通信通知另有一次失败重试和未知回执状态。"
+      },
+      {
+        "requirement": "accept：权限与角色解析必须限制提权，并检查请求范围和撤销。",
+        "location": "[subagent-catalog.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-catalog.ts)，第 106、154、194、204 行；[subagent-parent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-parent.ts)，第 72—125 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 395—417 行。",
+        "observed": "角色工具必须属于基础能力，prepare 前后均重新检查文件角色的 source 和 digest。ParentChannel 用当前 requestId 和 busy 状态限制回复；文件读取存在 await，期间取消会清除 pending，读取返回后还会检查 abort，阻止返回正文。生产 reply 路径还绑定父 session、cwd 和活动 run，并将文件读取交给 workspaceTools。新增测试验证跨请求批准和读取期间撤销。未据此推断所有 Worker、Agent 下游权限路径都已完成审查。"
+      },
+      {
+        "requirement": "accept：持久化必须限制写入所有权，异常重启不得自动重放运行。",
+        "location": "[subagent-lock.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-lock.ts)，第 6—30 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 12—103 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 85—168 行。",
+        "observed": "同一 archive 的跨进程写入由整个所有权期间保持的 SQLite BEGIN IMMEDIATE 锁限制；第二个所有者获取失败后为只读，save 拒绝写入。不同父会话的 key 包含 sessionId、会话文件绝对路径和真实 cwd。写入使用临时文件、fsync 和 rename，并检查既有版本。正常恢复将保存的活动记录转为 interrupted，未构造自动执行入口；只读恢复保留快照状态。损坏读取失败会释放已取得的锁。"
+      },
+      {
+        "requirement": "accept：真实 Pi 终端验证须与模型自主委托验证分开，并保留失败结论。",
+        "location": "[subagent-terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-terminal.py)，第 19—286 行；[subagent-model.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-model.live.mjs)，第 19—212 行；[acceptance.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/acceptance.log)，第 1—144 行。",
+        "observed": "PTY 脚本启动真实 Pi CLI，但模型响应由本地脚本提供；场景包含空闲通知、等待中 Esc、主请求中 Esc、强杀后重开原会话，以及两个隔离工作区的并行重复。真实模型脚本调用 Ollama，桥接层转换传输格式，工具调用由模型输出生成。断言检查 spawn/wait 顺序、相同 runId、completed、子代理输出和最终答案。日志保留指定 Analysis 算术的答案断言失败及 exit=1；运行脚本会汇总真实模型失败并返回非零值。"
+      },
+      {
+        "requirement": "accept：作者报告必须与本轮证据相符，不能将执行完成等同于业务成功。",
+        "location": "[results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/artifacts/results.md)，第 3—34 行；[repeat1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat1.log)；[repeat2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat2.log)；[probes.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/probes.log)。",
+        "observed": "三份正式运行摘录均记录类型检查、74 项测试通过和六次终端场景通过。报告将最后一轮真实模型结果写为 2/3，明确区分 completed 与算术答案失败，也说明自主选角经历四次执行前拒绝。早期探针被明确标为不同开发版本的摘录，没有合并成通过率。报告未声称真实模型能自行判断何时需要委托，也未声称已验证长期堆内存。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已阅读 review.files 所列全部十个文件，并按返回的续读位置读完。作者证据包括结果报告、三轮正式运行日志摘录和早期探针摘录。本轮独立检查为只读源码追踪及证据对照；未运行测试、类型检查、Pi 或 Ollama。作者日志中的运行结果属于继承观察，不是本轮重新执行所得。",
+    "limits": "实际模式为一次只读独立审查，Target 为 accept。生产代码只抽查了 SessionRuns 的提交、排队、取消、等待和恢复路径，Messenger、Executor、driver、store、lock、角色解析和父请求权限路径；未完成整个生产系统审计。workspaceTools 仅阅读前 240 行，未完整检查 Worker、Agent 委托、Evaluator、压缩、候选交付及应用恢复的全部依赖。未检查真实 Pi SDK 内部事件实现，因此终端事件语义以脚本和作者日志为依据。日志明确为关键行摘录，不能独立核实完整运行环境、当时安装版本是否为最新、全部原始输出或完整命令退出过程。未重新运行跨进程竞争、供应商不响应取消、长期资源占用或真实模型试验。真实模型的数字断言只证明目标数字出现，不能证明一般答案质量。未使用文件哈希或 Git 状态判定审查有效性；对隔离脚本的单文件 diff 查询返回无变化，未据此推断历史交付版本。以上未覆盖项均为限制，不构成已证实缺陷。"
+  },
+  "runId": "b38e344b-6f42-43ca-be3c-127156d0005b",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "accept：补充六组件的异常与边界检查，并准确说明覆盖范围。 ([subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 35—410 行。): 本轮新增检查覆盖角色限制、准备期间角色变更、压缩中断、模型身份变更、执行异常、权限撤销、通知回执、写锁、排队取消、双父会话、记录回收和重复恢复。执行异常用例包含模拟对象和外层 finish 捕获；报告明确说明这一限制，没有据此声称已验证全部供应商故障行为。\naccept：同一对话的续跑必须串行；取消排队请求后不得执行该请求。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 285、427、441、524、736、749 行；[subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)，第 113 行。): 抽查 A 正在运行、B 提交续跑的路径：submit 在首次 await 前完成 queued 判定、记录插入和对话绑定；drain 仅启动该对话的首个活动记录。排队取消会直接结束记录并清除 start。组中断先将整个选中组设为 muted，再逐个停止，避免 finish 回调启动同组续跑。新增测试还检查了被取消消息未进入下一次提示。没有发现这条路径上可成立的串行化反例。\naccept：执行终态、取消和资源释放必须保持一致。 ([subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)，第 113—247 行；[subagent-driver.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-driver.ts)，第 76—91 行。): finish 以 active 检查阻止重复终态，并清除定时器、执行引用和追加消息。执行路径在 finally 中取消订阅、释放 session 并移除 abort 监听；driver 捕获执行拒绝并调用 finish。取消原因会覆盖后续完成状态，取消输出不会作为完成结果保留。准备后已取消的 session 也有 dispose 分支。此结论限于读到的控制流，不证明底层供应商一定及时响应 abort。\naccept：通知失败可检查和领取；回执不得串批或覆盖已领取结果。 ([subagent-messenger.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-messenger.ts)，第 25—97 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 761—825 行。): 发送定时回调在同步检查父会话空闲后，将结果标为 sending 并记录 batch。receipt 仅改变匹配 batch 的记录，并跳过 collected。waitGroup 在等待前增加 waiters，在领取时设为 collected；这些同步步骤之间不存在同一 JS 线程上的 await 切换。发送异常会保留 failed 结果，ready 不会自动重发该终态结果；wait 仍可领取。父通信通知另有一次失败重试和未知回执状态。\naccept：权限与角色解析必须限制提权，并检查请求范围和撤销。 ([subagent-catalog.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-catalog.ts)，第 106、154、194、204 行；[subagent-parent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-parent.ts)，第 72—125 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 395—417 行。): 角色工具必须属于基础能力，prepare 前后均重新检查文件角色的 source 和 digest。ParentChannel 用当前 requestId 和 busy 状态限制回复；文件读取存在 await，期间取消会清除 pending，读取返回后还会检查 abort，阻止返回正文。生产 reply 路径还绑定父 session、cwd 和活动 run，并将文件读取交给 workspaceTools。新增测试验证跨请求批准和读取期间撤销。未据此推断所有 Worker、Agent 下游权限路径都已完成审查。\naccept：持久化必须限制写入所有权，异常重启不得自动重放运行。 ([subagent-lock.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-lock.ts)，第 6—30 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 12—103 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 85—168 行。): 同一 archive 的跨进程写入由整个所有权期间保持的 SQLite BEGIN IMMEDIATE 锁限制；第二个所有者获取失败后为只读，save 拒绝写入。不同父会话的 key 包含 sessionId、会话文件绝对路径和真实 cwd。写入使用临时文件、fsync 和 rename，并检查既有版本。正常恢复将保存的活动记录转为 interrupted，未构造自动执行入口；只读恢复保留快照状态。损坏读取失败会释放已取得的锁。\naccept：真实 Pi 终端验证须与模型自主委托验证分开，并保留失败结论。 ([subagent-terminal.py](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-terminal.py)，第 19—286 行；[subagent-model.live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-model.live.mjs)，第 19—212 行；[acceptance.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/acceptance.log)，第 1—144 行。): PTY 脚本启动真实 Pi CLI，但模型响应由本地脚本提供；场景包含空闲通知、等待中 Esc、主请求中 Esc、强杀后重开原会话，以及两个隔离工作区的并行重复。真实模型脚本调用 Ollama，桥接层转换传输格式，工具调用由模型输出生成。断言检查 spawn/wait 顺序、相同 runId、completed、子代理输出和最终答案。日志保留指定 Analysis 算术的答案断言失败及 exit=1；运行脚本会汇总真实模型失败并返回非零值。\naccept：作者报告必须与本轮证据相符，不能将执行完成等同于业务成功。 ([results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/artifacts/results.md)，第 3—34 行；[repeat1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat1.log)；[repeat2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat2.log)；[probes.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/probes.log)。): 三份正式运行摘录均记录类型检查、74 项测试通过和六次终端场景通过。报告将最后一轮真实模型结果写为 2/3，明确区分 completed 与算术答案失败，也说明自主选角经历四次执行前拒绝。早期探针被明确标为不同开发版本的摘录，没有合并成通过率。报告未声称真实模型能自行判断何时需要委托，也未声称已验证长期堆内存。",
+  "authorEvidence": "已阅读 review.files 所列全部十个文件，并按返回的续读位置读完。作者证据包括结果报告、三轮正式运行日志摘录和早期探针摘录。本轮独立检查为只读源码追踪及证据对照；未运行测试、类型检查、Pi 或 Ollama。作者日志中的运行结果属于继承观察，不是本轮重新执行所得。",
+  "limits": "实际模式为一次只读独立审查，Target 为 accept。生产代码只抽查了 SessionRuns 的提交、排队、取消、等待和恢复路径，Messenger、Executor、driver、store、lock、角色解析和父请求权限路径；未完成整个生产系统审计。workspaceTools 仅阅读前 240 行，未完整检查 Worker、Agent 委托、Evaluator、压缩、候选交付及应用恢复的全部依赖。未检查真实 Pi SDK 内部事件实现，因此终端事件语义以脚本和作者日志为依据。日志明确为关键行摘录，不能独立核实完整运行环境、当时安装版本是否为最新、全部原始输出或完整命令退出过程。未重新运行跨进程竞争、供应商不响应取消、长期资源占用或真实模型试验。真实模型的数字断言只证明目标数字出现，不能证明一般答案质量。未使用文件哈希或 Git 状态判定审查有效性；对隔离脚本的单文件 diff 查询返回无变化，未据此推断历史交付版本。以上未覆盖项均为限制，不构成已证实缺陷。"
+}

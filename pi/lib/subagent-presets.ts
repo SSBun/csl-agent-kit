@@ -5,7 +5,7 @@ import { settingsPath } from "./csl-settings.ts";
 import { parseRole, type RoleDefinition } from "./subagent-definitions.ts";
 export { agentTypes, type AgentType } from "./subagent-definitions.ts";
 
-export type Preset = RoleDefinition & { source: "user" | "project"; digest: string };
+export type Preset = RoleDefinition & { source: "user" | "project" | "api"; digest: string };
 const id = /^[a-z][a-z0-9-]{0,63}$/;
 
 function readRegular(path: string) {

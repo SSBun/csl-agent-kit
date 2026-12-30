@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: reject old storage without modifying the marker or accepting a partial root
+ok 1 - reject old storage without modifying the marker or accepting a partial root
+  ---
+  duration_ms: 58.379084
+  type: 'test'
+  ...
+# Subtest: reject incomplete plans on create and revise without publishing records
+ok 2 - reject incomplete plans on create and revise without publishing records
+  ---
+  duration_ms: 840.292208
+  type: 'test'
+  ...
+# Subtest: reserved child cannot run until the parent graph is registered and active
+ok 3 - reserved child cannot run until the parent graph is registered and active
+  ---
+  duration_ms: 639.85775
+  type: 'test'
+  ...
+# Subtest: completion requires current none evidence
+ok 4 - completion requires current none evidence
+  ---
+  duration_ms: 573.0335
+  type: 'test'
+  ...
+# Subtest: completion requires current count evidence
+ok 5 - completion requires current count evidence
+  ---
+  duration_ms: 635.707375
+  type: 'test'
+  ...
+# Subtest: completion requires current milestone evidence
+ok 6 - completion requires current milestone evidence
+  ---
+  duration_ms: 676.545416
+  type: 'test'
+  ...
+# Subtest: completion requires current open evidence
+ok 7 - completion requires current open evidence
+  ---
+  duration_ms: 439.137875
+  type: 'test'
+  ...
+# Subtest: restart fences a previously complete attempt and stale writers
+ok 8 - restart fences a previously complete attempt and stale writers
+  ---
+  duration_ms: 956.506167
+  type: 'test'
+  ...
+# Subtest: alignment content survives replanning independently of execution targets
+ok 9 - alignment content survives replanning independently of execution targets
+  ---
+  duration_ms: 632.683833
+  type: 'test'
+  ...
+# Subtest: owner can record review limits after file edits without claiming a pass
+ok 10 - owner can record review limits after file edits without claiming a pass
+  ---
+  duration_ms: 656.216167
+  type: 'test'
+  ...
+# Subtest: task feedback survives changes to the task record and reviewed files but stays bound to its round
+ok 11 - task feedback survives changes to the task record and reviewed files but stays bound to its round
+  ---
+  duration_ms: 860.640042
+  type: 'test'
+  ...
+# Subtest: omitted findings survive another round until the owner records a disposition
+ok 12 - omitted findings survive another round until the owner records a disposition
+  ---
+  duration_ms: 1412.921792
+  type: 'test'
+  ...
+# Subtest: short cross-process contention waits without replaying the action
+ok 13 - short cross-process contention waits without replaying the action
+  ---
+  duration_ms: 488.274208
+  type: 'test'
+  ...
+# Subtest: eight concurrent clients publish and list distinct tasks without losing records
+ok 14 - eight concurrent clients publish and list distinct tasks without losing records
+  ---
+  duration_ms: 5126.398625
+  type: 'test'
+  ...
+# Subtest: complete records bind criterion observations to the current deliverables
+ok 15 - complete records bind criterion observations to the current deliverables
+  ---
+  duration_ms: 445.166792
+  type: 'test'
+  ...
+# Subtest: steps promote to a graph without copying children or agent histories
+ok 16 - steps promote to a graph without copying children or agent histories
+  ---
+  duration_ms: 638.3915
+  type: 'test'
+  ...
+# Subtest: invalid or incomplete event lines block changes before publishing a journal
+ok 17 - invalid or incomplete event lines block changes before publishing a journal
+  ---
+  duration_ms: 189.107209
+  type: 'test'
+  ...
+# Subtest: recovery finishes a published transaction without duplicate events
+ok 18 - recovery finishes a published transaction without duplicate events
+  ---
+  duration_ms: 173.708917
+  type: 'test'
+  ...
+# Subtest: completed child can change proposal ownership without invalidating its accepted result
+ok 19 - completed child can change proposal ownership without invalidating its accepted result
+  ---
+  duration_ms: 667.669833
+  type: 'test'
+  ...
+# Subtest: progress commit recovers once and plan revision keeps old progress out of the live step
+ok 20 - progress commit recovers once and plan revision keeps old progress out of the live step
+  ---
+  duration_ms: 584.3995
+  type: 'test'
+  ...
+# Subtest: init is idempotent and Markdown is ignored without weakening lock checks
+ok 21 - init is idempotent and Markdown is ignored without weakening lock checks
+  ---
+  duration_ms: 43.729625
+  type: 'test'
+  ...
+# Subtest: pause restores only interrupted work to ready
+ok 22 - pause restores only interrupted work to ready
+  ---
+  duration_ms: 462.431292
+  type: 'test'
+  ...
+# Subtest: block restores only interrupted work to ready
+ok 23 - block restores only interrupted work to ready
+  ---
+  duration_ms: 575.195166
+  type: 'test'
+  ...
+# Subtest: review lock invalidates exemption and survives reset
+ok 24 - review lock invalidates exemption and survives reset
+  ---
+  duration_ms: 510.016042
+  type: 'test'
+  ...
+# Subtest: parallel branches must join before acceptance but file edits do not expire assessment
+ok 25 - parallel branches must join before acceptance but file edits do not expire assessment
+  ---
+  duration_ms: 1518.27125
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15029.114375

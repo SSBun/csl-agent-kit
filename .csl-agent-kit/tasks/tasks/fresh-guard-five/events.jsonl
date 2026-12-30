@@ -1,0 +1,12 @@
+{"id":"fresh-guard-five","version":1,"seq":1,"type":"task.created","at":"2026-12-29T04:29:59.423Z","change":{"status":"pending","planRevision":1}}
+{"id":"fresh-guard-five","version":2,"seq":2,"type":"task.start","at":"2026-12-29T04:30:09.061Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"fresh-guard-five","version":3,"seq":3,"type":"task.node","at":"2026-12-29T04:30:09.168Z","change":{"status":"in_progress","planRevision":1,"nodeId":"roles","nodeStatus":"in_progress"}}
+{"id":"fresh-guard-five","version":4,"seq":4,"type":"task.node","at":"2026-12-29T04:31:23.849Z","change":{"status":"in_progress","planRevision":1,"nodeId":"roles","nodeStatus":"completed"}}
+{"id":"fresh-guard-five","version":5,"seq":5,"type":"task.node","at":"2026-12-29T04:31:23.971Z","change":{"status":"in_progress","planRevision":1,"nodeId":"e2e","nodeStatus":"in_progress"}}
+{"id":"fresh-guard-five","version":6,"seq":6,"type":"task.node","at":"2026-12-29T04:35:52.312Z","change":{"status":"in_progress","planRevision":1,"nodeId":"e2e","nodeStatus":"completed"}}
+{"id":"fresh-guard-five","version":7,"seq":7,"type":"task.describe","at":"2026-12-29T04:35:52.382Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"fresh-guard-five","version":8,"seq":8,"type":"task.result","at":"2026-12-29T04:35:52.452Z","change":{"status":"in_progress","planRevision":1,"targetId":"build"}}
+{"id":"fresh-guard-five","version":9,"seq":9,"type":"task.result","at":"2026-12-29T04:35:52.518Z","change":{"status":"in_progress","planRevision":1,"targetId":"proof"}}
+{"id":"fresh-guard-five","version":10,"seq":10,"type":"task.note","at":"2026-12-29T04:35:52.576Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"fresh-guard-five","version":11,"seq":11,"type":"task.assess","at":"2026-12-29T04:35:52.636Z","change":{"status":"in_review","planRevision":1}}
+{"id":"fresh-guard-five","version":12,"seq":12,"type":"task.complete","at":"2026-12-29T04:38:11.650Z","change":{"status":"completed","planRevision":1}}

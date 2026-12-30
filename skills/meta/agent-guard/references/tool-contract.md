@@ -1,33 +1,34 @@
 # Mission management
 
-Pass `action` and an optional JSON string in `config` to `guard_manage`. The session must remain open to dispatch. Only the same persistent session can resume its checkpoint. No operation grants additional authority.
+Call `guard_manage` from direct user chat. Pass `action` and an optional JSON string in `config`. Read `current` before a change. Only the same persistent parent can dispatch. A completed or stopped mission releases its slot.
 
 ## Create
 
-Call `current` and require an empty slot. Use `create` with a full configuration. Always supply `mode`, `name` and `instructions`.
+Use `create` with `instructions`. Omit mode and name. Use `files` for read access and `writeFiles` for write or edit access. List only explicitly authorized workspace-relative files. Request both grants if the same file needs both. The host asks for access. Hidden paths, shell and arbitrary external tools are unavailable.
 
-- `goal` requires the focused `taskId`, original `goal` and 1–32 distinct `criteria`. Lock independent Task review with `require-review` if needed. The default check interval is 300 seconds. Disclose defaults. A fresh read-only evaluator checks each criterion at milestones and final completion. Resolve verified gaps in scope. An already completed Task may reopen for repair. A focus change defers dispatch. Inspect in chat after a restart to restore evaluator context. A failed assessment cannot pass.
-- `loop` requires a schedule and standalone instructions for one run. Each run owns a new Task. Retries reuse it. Completion and cancellation each count once toward `runLimit`. Cancellation raises a warning. Later runs remain scheduled. Omit the limit only for open schedules. Closure does not prove an external result. Verify it within the Task.
-
-Example Loop configuration before serialization
+Goal requires a focused Task with required review.
 
 ```json
-{"mode":"loop","name":"Status checks","instructions":"Read status.txt once and report the contents.","schedule":{"intervalSeconds":600},"runLimit":3}
+{"instructions":"Verify the report","taskId":"report","objective":{"scope":"mission","criteria":["The report includes totals"]}}
 ```
 
-Use `schedule` with `intervalSeconds` (10 to 31536000) or five numeric cron fields and an IANA zone such as `{"cron":"0 9 * * 1-5","timeZone":"Asia/Shanghai"}`. `startNow` defaults to true for intervals and false for cron. Loop `cadence` defaults to `rate` with `missed` set to `coalesce` or `skip`. For intervals after closure use `delay` and omit `missed`. `durationSeconds` limits new dispatches from creation. `noProgressLimit` is 1–10, default 3.
+Loop creates one Task per run. Omit `taskId`.
+
+```json
+{"instructions":"Read status.txt","files":["status.txt"],"schedule":{"trigger":"run","interval":600000,"cadence":"delay","missed":"skip"},"limit":3}
+```
+
+For an aggregate target, add a mission objective to a Loop. For per-run acceptance, use objective scope `run`. For periodic checks on one Goal, add a schedule with trigger `check` and a `deadline` in Unix milliseconds. The deadline stops new dispatch. A positive `budget` bounds attempts without progress.
+
+Intervals use milliseconds. `delay` starts from settlement. `rate` uses fixed times. Choose `skip` or `coalesce` for missed windows. The first interval is immediate. Replace interval and cadence with `cron` (five numeric fields) and `timeZone` (IANA) for the next matching minute.
 
 ## Manage
 
-Read `current` before changes. Copy its `missionId` and `revision` into every mutation except creation. Re-read after conflicts. Never replay uncertain operations.
+- `current` and `inspect` read the latest mission. `history` accepts an optional `before` revision.
+- Use the latest `id` and `revision` for `pause`, `resume`, `stop`, `update` and `reconcile`. Recheck after every change.
+- Update only a safely paused mission. Use `patch` with `budget`, `deadline`, `limit` or the full `schedule`. Preserve trigger, criteria, authority and Task binding.
+- Verify unknown outcomes independently. Reconcile only with explicit confirmation and `patch` containing the exact `attempt` ID, `effect` (`applied` or `not-applied`) and nonempty `evidence`. Never retry a write to discover its outcome.
 
-- `history` and `inspect` accept `offset` and `limit` for older entries. Inspect an archive by `missionId`, or add `evaluation` (one-based) for a specific assessment.
-- `update` takes `patch` with name, schedule, durationSeconds or noProgressLimit. Loop also accepts runLimit and instructions for future runs. Never silently change mode, bound Task or acceptance criteria. Updates do not resume the mission.
-- `pause` and `stop` prevent dispatch. Stop cannot undo external work. It leaves uncertain attempts held for reconciliation. If the user requests replacement, report any hold or creation failure.
-- `reconcile` only after explicit direction and independent verification of all effects. Include `runId`, `attemptId`, `taskId` from `unresolved`, the current `taskVersion` and nonempty `evidence`. Do not send again. Reconciliation completes a requested stop or leaves the mission paused.
-- `resume` only on user direction after resolving Task holds. Set `resetRetries` true only for explicit retry budget reset. Never lower acceptance requirements.
-- During automatic execution `guard_record_progress` accepts `evidence` and optional `blocked`. Notes cannot prove completion.
+## Automatic work
 
-## Loop registration
-
-A Loop reserves its run ID and Task ID before waking the Main Agent. For an unregistered run, read prerequisites and call `guard_register_task` with a JSON `plan` containing ordered steps or a graph and optional `required`. Use explicit tracking on every local node. Empty steps require `atomicReason`. The host binds the target, registers and starts the Task. Focus the returned ID before work. Resume registered runs without another registration. Goal always binds an existing Task.
+Use `task_action` with `operation` and a JSON string `input` matching the Task CLI. For dispatch use `register` with a plan and tracking, or empty steps and `atomicReason`. The host assigns target `delivery` and starts the Task. Use `task_focus` on the assigned ID. For repair use `reopen`. Reload `context` for current versions. Preserve review obligations. Use `result`, a summary `note`, `assess`, independent review when required, `report` and `complete`. Never claim unavailable review without a real failed attempt. If authorization or evidence is missing, block the Task with a reason and report the limitation. Never change Guard during automatic work.

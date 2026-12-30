@@ -10,8 +10,8 @@ export type Exposure = {
 	rules?: boolean;
 };
 export const toolName = /^[a-zA-Z][a-zA-Z0-9_.:-]{0,127}$/;
-const bound = new Set(["read", "find", "ls", "search", "git_status", "git_diff", "memory_list", "memory_read", "host_call", "notify_parent", "ask_parent", "request_access"]);
-const reserved = new Set(["mcp", "codemode", "tool_search", "task_focus", "guard_manage", "guard_register_task", "guard_record_progress", "csl_workspace_access"]);
+const bound = new Set(["bash", "powershell", "write", "edit", "grep", "apply_patch", "read", "find", "ls", "search", "git_status", "git_diff", "memory_list", "memory_read", "host_call", "notify_parent", "ask_parent", "request_access"]);
+const reserved = new Set(["mcp", "codemode", "tool_search", "task_focus", "guard_manage", "task_action", "csl_workspace_access"]);
 export const hostName = (name: string) => name.startsWith("mcp:") ? "mcp" : name;
 export function delegable(name: string) {
 	return toolName.test(name) && !bound.has(name) && !reserved.has(name) && !name.startsWith("csl_subagent_") && name !== "mcp:";
@@ -20,7 +20,7 @@ export function hostAllowed(name: string, policy: Exposure) {
 	if (!delegable(name) || policy.disabledTools?.includes("host_call") || policy.disabledTools?.includes(name)) return false;
 	if (policy.hostTools) return policy.hostTools.includes(name);
 	// Preserve prior explicit requests on installations without a user list.
-	return ["bash", "edit", "write", "sop_search"].includes(name) || /^(mcp:|mcp__|memory_|csl_memory_)/.test(name);
+	return ["sop_search"].includes(name) || /^(mcp:|mcp__|memory_|csl_memory_)/.test(name);
 }
 export function exposure(role: ExposureRole): Exposure {
 	const value = overrides(role).exposure;

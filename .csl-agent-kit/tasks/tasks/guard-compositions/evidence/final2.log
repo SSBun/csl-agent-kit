@@ -1,0 +1,322 @@
+TAP version 13
+# (node:31284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 paused undefined  tasks 0
+# Subtest: SDK abort before tool
+ok 1 - SDK abort before tool
+  ---
+  duration_ms: 767.172792
+  type: 'test'
+  ...
+# 1.11.0 blocked undefined dispatch tasks 1
+# Reopened original parent; replay denied
+# Subtest: SDK abort after tool
+ok 2 - SDK abort after tool
+  ---
+  duration_ms: 768.562416
+  type: 'test'
+  ...
+# Subtest: gate active
+ok 3 - gate active
+  ---
+  duration_ms: 0.928667
+  type: 'test'
+  ...
+# Subtest: gate authorized
+ok 4 - gate authorized
+  ---
+  duration_ms: 0.104084
+  type: 'test'
+  ...
+# Subtest: gate parent
+ok 5 - gate parent
+  ---
+  duration_ms: 0.0385
+  type: 'test'
+  ...
+# Subtest: gate idle
+ok 6 - gate idle
+  ---
+  duration_ms: 0.036875
+  type: 'test'
+  ...
+# Subtest: gate focus
+ok 7 - gate focus
+  ---
+  duration_ms: 0.040834
+  type: 'test'
+  ...
+# Subtest: gate interrupted
+ok 8 - gate interrupted
+  ---
+  duration_ms: 0.0325
+  type: 'test'
+  ...
+# Subtest: gate uncertain
+ok 9 - gate uncertain
+  ---
+  duration_ms: 0.032375
+  type: 'test'
+  ...
+# Subtest: gate pendingResults
+ok 10 - gate pendingResults
+  ---
+  duration_ms: 0.031375
+  type: 'test'
+  ...
+# Subtest: gate waiting
+ok 11 - gate waiting
+  ---
+  duration_ms: 0.2325
+  type: 'test'
+  ...
+# Subtest: criterion met
+ok 12 - criterion met
+  ---
+  duration_ms: 0.367083
+  type: 'test'
+  ...
+# Subtest: criterion missing
+ok 13 - criterion missing
+  ---
+  duration_ms: 0.106084
+  type: 'test'
+  ...
+# Subtest: criterion blocked
+ok 14 - criterion blocked
+  ---
+  duration_ms: 0.038833
+  type: 'test'
+  ...
+# Subtest: criterion invalid
+ok 15 - criterion invalid
+  ---
+  duration_ms: 0.029167
+  type: 'test'
+  ...
+# Subtest: held DAG allows ready sibling
+ok 16 - held DAG allows ready sibling
+  ---
+  duration_ms: 0.046041
+  type: 'test'
+  ...
+# Subtest: wrong run denied
+ok 17 - wrong run denied
+  ---
+  duration_ms: 0.028208
+  type: 'test'
+  ...
+# (node:31286) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,repair tasks 1
+# Subtest: Goal: same Task closes, reopens and meets the original criterion
+ok 18 - Goal: same Task closes, reopens and meets the original criterion
+  ---
+  duration_ms: 1976.057458
+  type: 'test'
+  ...
+# (node:31287) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved dispatch,dispatch tasks 2
+# Subtest: Hybrid A: check aggregate before and after runs, stop on objective
+ok 19 - Hybrid A: check aggregate before and after runs, stop on objective
+  ---
+  duration_ms: 2061.622125
+  type: 'test'
+  ...
+# (node:31495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,repair,dispatch,repair tasks 2
+# Subtest: Hybrid B: repair each run before starting the next
+ok 20 - Hybrid B: repair each run before starting the next
+  ---
+  duration_ms: 3710.403833
+  type: 'test'
+  ...
+# (node:31551) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline false
+ok 21 - Hybrid C: check one task on time, deadline false
+  ---
+  duration_ms: 3278.598292
+  type: 'test'
+  ...
+# 1.11.0 stopped deadline continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline true
+ok 22 - Hybrid C: check one task on time, deadline true
+  ---
+  duration_ms: 1707.585083
+  type: 'test'
+  ...
+# (node:31552) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,dispatch tasks 2
+# Subtest: Loop: two independent Tasks without goal evaluation
+ok 23 - Loop: two independent Tasks without goal evaluation
+  ---
+  duration_ms: 2978.991708
+  type: 'test'
+  ...
+# Subtest: one active claim, reject substituted identity and replay
+ok 24 - one active claim, reject substituted identity and replay
+  ---
+  duration_ms: 2.335042
+  type: 'test'
+  ...
+# Subtest: lost
+ok 25 - lost
+  ---
+  duration_ms: 0.2105
+  type: 'test'
+  ...
+# Subtest: unclaimed
+ok 26 - unclaimed
+  ---
+  duration_ms: 0.110959
+  type: 'test'
+  ...
+# Subtest: wrong receipt
+ok 27 - wrong receipt
+  ---
+  duration_ms: 1.22675
+  type: 'test'
+  ...
+# Subtest: no late claim after send returns
+ok 28 - no late claim after send returns
+  ---
+  duration_ms: 0.145041
+  type: 'test'
+  ...
+# (node:31904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two writers and parent isolation across reopen
+ok 29 - two writers and parent isolation across reopen
+  ---
+  duration_ms: 10.0525
+  type: 'test'
+  ...
+# Subtest: bounded history and cursor
+ok 30 - bounded history and cursor
+  ---
+  duration_ms: 2.711333
+  type: 'test'
+  ...
+# Subtest: subscribe, preserve event type and detach
+ok 31 - subscribe, preserve event type and detach
+  ---
+  duration_ms: 0.722417
+  type: 'test'
+  ...
+# Subtest: immutable facts, report changes without making decisions
+ok 32 - immutable facts, report changes without making decisions
+  ---
+  duration_ms: 0.361167
+  type: 'test'
+  ...
+# (node:31921) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31921) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: stale cleanup leaves current subscription and timer intact
+ok 33 - stale cleanup leaves current subscription and timer intact
+  ---
+  duration_ms: 4.264459
+  type: 'test'
+  ...
+# (node:31927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single active slot and stale revision
+ok 34 - single active slot and stale revision
+  ---
+  duration_ms: 2.559041
+  type: 'test'
+  ...
+# Subtest: concurrent events reserve only one attempt
+ok 35 - concurrent events reserve only one attempt
+  ---
+  duration_ms: 1.863542
+  type: 'test'
+  ...
+# Subtest: stale assessment rejected on changed evidence without a version change
+ok 36 - stale assessment rejected on changed evidence without a version change
+  ---
+  duration_ms: 0.362375
+  type: 'test'
+  ...
+# Subtest: pause during assessment wins
+ok 37 - pause during assessment wins
+  ---
+  duration_ms: 0.349375
+  type: 'test'
+  ...
+# Subtest: expired while assessing cannot dispatch
+ok 38 - expired while assessing cannot dispatch
+  ---
+  duration_ms: 0.845125
+  type: 'test'
+  ...
+# Subtest: missing registration blocks duplicate work
+ok 39 - missing registration blocks duplicate work
+  ---
+  duration_ms: 1.949083
+  type: 'test'
+  ...
+# Subtest: no progress budget
+ok 40 - no progress budget
+  ---
+  duration_ms: 1.957875
+  type: 'test'
+  ...
+# Subtest: delayed receipt cannot override stop
+ok 41 - delayed receipt cannot override stop
+  ---
+  duration_ms: 0.711541
+  type: 'test'
+  ...
+# Subtest: new process after a durable write must reconcile, never replay
+ok 42 - new process after a durable write must reconcile, never replay
+  ---
+  duration_ms: 83.2105
+  type: 'test'
+  ...
+# (node:31928) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: delay skip
+ok 43 - delay skip
+  ---
+  duration_ms: 0.683917
+  type: 'test'
+  ...
+# Subtest: rate coalesce
+ok 44 - rate coalesce
+  ---
+  duration_ms: 0.172583
+  type: 'test'
+  ...
+# Subtest: rate skip
+ok 45 - rate skip
+  ---
+  duration_ms: 0.058458
+  type: 'test'
+  ...
+# Subtest: exact boundary can fire once
+ok 46 - exact boundary can fire once
+  ---
+  duration_ms: 0.068667
+  type: 'test'
+  ...
+# Subtest: replace and cancel timer
+ok 47 - replace and cancel timer
+  ---
+  duration_ms: 1.232459
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7113.836667

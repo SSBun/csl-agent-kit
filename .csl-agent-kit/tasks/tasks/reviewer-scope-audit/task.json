@@ -1,0 +1,225 @@
+{
+  "schema": "task/v3",
+  "id": "reviewer-scope-audit",
+  "title": "Reviewer 披露式审计与真实异常验证",
+  "version": 13,
+  "updatedAt": "2026-12-29T16:36:34.787Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T16:12:07.164Z",
+  "alignmentTarget": {
+    "outcome": "让 Task Reviewer 按 Main Agent 提供的范围开展独立、披露覆盖面的审查，并实测发现异常和交付报告的能力。",
+    "doneWhen": [
+      "主会话提供审查范围和 Task 依据，Reviewer 可质疑范围并按证据追踪依赖，无需通读所有文件。",
+      "报告区分实际检查、抽查及未覆盖内容，保留独立性和只读权限。",
+      "在真实任务及已知异常场景核对命中、误报、完成时间和报告有效性。"
+    ],
+    "boundaries": [
+      "不使用本地推理，不改动现有用户会话，不将未覆盖范围视为已通过。"
+    ]
+  },
+  "scope": "Task Reviewer、派发契约、报告覆盖与真实场景",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "audit",
+      "description": "范围驱动审查机制及实测结果"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "scope",
+      "description": "修订任务范围及覆盖披露",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "live",
+      "description": "盲审异常和对照并核对报告",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T16:12:07.242Z",
+  "states": {
+    "scope": {
+      "status": "completed",
+      "startedAt": "2026-12-29T16:12:07.335Z",
+      "result": "派发描述与 Task 技能要求提供审查范围，角色按需追踪，宿主标记完整、局部、未读和范围外读取。技能检查及 Pi 1.11.0 类型检查通过。",
+      "finishedAt": "2026-12-29T16:31:10.871Z"
+    },
+    "live": {
+      "status": "completed",
+      "startedAt": "2026-12-29T16:31:10.959Z",
+      "result": "16 份盲审和 1 份仓库任务报告均成功登记，逐项核对预置问题及 TR-1。",
+      "finishedAt": "2026-12-29T16:33:06.710Z"
+    }
+  },
+  "results": {
+    "audit": "16/16 预置异常实例命中，4 个对照无误报，真实项目 73.782 秒完成并提示直接读取门槛。补充指令后 Pi 1.11.0 类型检查及定向覆盖检查通过，Task 技能检查零警告。详见 results.md。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "pi/agents/reviewer.md",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "pi/lib/reviewer-prompt.txt",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "pi/lib/subagent-roles.ts",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "skills/meta/task/references/operations.md",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "path": "evals/reviewer/scoped-live.mjs",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file7",
+      "kind": "report",
+      "path": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/results.md",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file8",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/blind.jsonl",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file9",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/project.jsonl",
+      "targetIds": [
+        "audit"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "Task 审查按范围独立取证并披露实际读取情况。保留直接读取证据门槛。16 份合成与一份真实仓库任务均返回报告，未证明已解决所有超时。",
+  "review": {
+    "reason": "审查规则与证据披露影响任务验收",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/blind.jsonl"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/project.jsonl"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/results.md"
+      },
+      {
+        "file": "evals/reviewer/scoped-live.mjs"
+      },
+      {
+        "file": "pi/agents/reviewer.md"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/reviewer-prompt.txt"
+      },
+      {
+        "file": "pi/lib/subagent-roles.ts"
+      },
+      {
+        "file": "skills/meta/task/references/operations.md"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1",
+    "snapshot": "snapshot:reviewer-scope-audit:7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T16:36:22.741Z",
+      "kind": "review",
+      "text": "核对 Task 范围、工作区直接读取及登记路径，16 个样本 ID、报告、缺陷和耗时与实际记录一致。当前会话正式复核完整读取了清单，未据此推断新策略必然减少阅读量。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "03c6e90d-2e0b-4287-8175-4977f5fdad46",
+      "snapshot": "snapshot:reviewer-scope-audit:7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1",
+      "outcome": "no blocking findings",
+      "archiveHash": "9b0aae7e3942bccce027b49e41dd590cc212090285a7408fc80b56c2c775e0a6"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T16:36:34.787Z",
+    "evidence": "Completion checks passed for snapshot:reviewer-scope-audit:7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1 (reviewed)."
+  },
+  "completedAt": "2026-12-29T16:36:34.787Z"
+}

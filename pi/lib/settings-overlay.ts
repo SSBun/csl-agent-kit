@@ -145,8 +145,7 @@ export function openSettings(pi: ExtensionAPI, ctx: ExtensionContext, refresh: (
 				add("Retention", `${retention()} ${t("days")}`, "Local", "1–36500 days. Changes cleanup previews only. No automatic deletion.", () => edit("Retention days", String(retention()), v => retention(number(v))), () => retention(30));
 				add("Automatic cleanup", "Disabled", "Fixed", "Cleanup requires a separate preview and confirmation.");
 				const capacity = subagentCapacity();
-				add("Concurrent runs", String(capacity.concurrency), "System limit", "Additional runs wait for admission.");
-				add("Run records", String(capacity.maxRecords), "System limit", "Collect outstanding results to free capacity.");
+				add("Run records", String(capacity.maxRecords), "Retention target", "Active runs and outstanding results are always retained.");
 				return;
 			}
 			const role = profile;

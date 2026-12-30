@@ -1,0 +1,37 @@
+(node:89767) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.MpJomrpmzH/src/pi/lib/subagent-executor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.MpJomrpmzH/src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ Guard sees dormant business checkpoints before consumer reconnection (20.374541ms)
+✔ Direct clients isolate messages, cancellation and references across archive reopen (281.890209ms)
+✔ Aggregate Guard assessment waits privately without contributing business activity (2.914792ms)
+✔ Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed (1.573458ms)
+✔ Role: reject changed user instructions between resolve and prepare (1.273125ms)
+✔ Session: abort inside compaction before publishing checkpoint (0.693208ms)
+✔ Session: original model identity required after reopening (56.202667ms)
+✔ Executor: error produces one terminal transition and detaches (0.333125ms)
+✔ Executor: length produces one terminal transition and detaches (0.135083ms)
+✔ Executor: empty produces one terminal transition and detaches (0.149333ms)
+✔ Executor: stream produces one terminal transition and detaches (0.128333ms)
+✔ Executor: tool produces one terminal transition and detaches (0.055791ms)
+✔ Executor: timeout produces one terminal transition and detaches (31.186666ms)
+✔ Executor: budget produces one terminal transition and detaches (0.19225ms)
+✔ Permission: approval cannot cross a request or survive revocation during read (0.263875ms)
+✔ Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts (194.189084ms)
+✔ Messenger: failed send is recoverable without automatic duplicate (138.887083ms)
+✔ Store: writer exclusion, corruption detection and lock reacquisition (15.84425ms)
+✔ Session: cancelled queued continuation never starts or contaminates the next prompt (9.107083ms)
+✔ Store: simultaneous parents share a workspace but not execution authority (163.871541ms)
+✔ Executor: 512 sequential runs close sessions and reclaim collected records (451.514625ms)
+✔ Role: Evaluator cannot accept caller assertions without a Task snapshot (9.039875ms)
+✔ Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source (214.439833ms)
+✔ Store: restore 160 records after repeated restarts without replay (41.734166ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2410.725917

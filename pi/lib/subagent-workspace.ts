@@ -107,11 +107,13 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 	}
 	for (const dir of directories) resolve(dir, true);
 
+	class NonText extends Error {}
 	async function host(name: string, args: object) {
 		signal.throwIfAborted();
 		const { result, isError } = await ctx.executeTool(name, args, { signal });
 		signal.throwIfAborted();
 		const block = result.content[0];
+		if (!isError && name === 'read' && (result.content.some(part=>part.type==='image') || (block?.type==='text' && /[\0\uFFFD]/.test(block.text)))) throw new NonText('Binary file');
 		if (isError || result.content.length !== 1 || block?.type !== "text" || /[\0\uFFFD]/.test(block.text)) {
 			throw new Error("Host denied access or returned non-text");
 		}
@@ -279,7 +281,9 @@ export async function workspaceTools(ctx: ExtensionToolContext, files: string[],
 					if (name === "find") { if (file.includes(query)) yield file; continue; }
 					let start = 1;
 					for (;;) {
-						const { rows, next } = await page(file, start);
+						const text = await page(file, start).catch(error=>{if(error instanceof NonText)return undefined;throw error;});
+						if(!text)break;
+						const { rows, next } = text;
 						for (const [i, row] of rows.entries()) {
 							const at = row.indexOf(query);
 							if (at >= 0) yield `${file}:${start + i}: ${row.slice(Math.max(0, at - 100), at + 300)}`;

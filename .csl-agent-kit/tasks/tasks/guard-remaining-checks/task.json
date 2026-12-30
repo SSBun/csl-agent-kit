@@ -1,0 +1,162 @@
+{
+  "schema": "task/v3",
+  "id": "guard-remaining-checks",
+  "title": "Guard 2.0 剩余替换前验收",
+  "version": 13,
+  "updatedAt": "2026-12-29T05:46:44.264Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T05:30:06.094Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "checks",
+      "description": "补充终端、真实代理、授权和部署检查，明确生产阻塞项并复跑五组合"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "integration",
+      "description": "补齐隔离宿主和真实代理测试",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "安装包实测、回归和验收记录",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T05:30:14.481Z",
+  "states": {
+    "integration": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:30:14.664Z",
+      "result": "真实 Pi PTY、三路代理和审查、开放模型评估、跨进程锁与日历调度已有独立测试。",
+      "finishedAt": "2026-12-29T05:38:09.092Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:38:09.221Z",
+      "result": "61 项回归通过，开放模型两轮各 5 项，工作区与候选安装包各 4 条终端链路，候选包 8 项 SDK 通过。正式包缺新模块。",
+      "finishedAt": "2026-12-29T05:43:51.428Z"
+    }
+  },
+  "results": {
+    "checks": "核对终端三路重叠、Esc 归档、Reviewer 反馈、模型与安装日志。受控扩展不等同于正式入口。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "report",
+      "path": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/results.md",
+      "targetIds": [
+        "checks"
+      ]
+    }
+  ],
+  "summary": "剩余隔离测试结果及正式替换阻塞项见 results.md。",
+  "review": {
+    "reason": "跨系统权限、运行时状态以及测试结论",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model-final.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model-repeat.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/model.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/pack.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/regression.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/results.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-remaining-checks/evidence/terminal.log"
+      },
+      {
+        "file": "experiments/guard-v2/ARCHITECTURE.md"
+      },
+      {
+        "file": "experiments/guard-v2/src/calendar.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/composition.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/runtime.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/scheduler.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/session-lock.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/calendar.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/local-model.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/lock.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/package.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/pi-host.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/sandbox-extension.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/terminal.py"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2",
+    "snapshot": "snapshot:guard-remaining-checks:f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T05:46:44.181Z",
+      "kind": "review",
+      "text": "逐项核对回归、模型两轮、PTY、离线安装清单及报告链接。独立审查无阻塞发现，保留非生产和模型样本限制。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "d8acae15-cfe6-4c20-9507-21b866267f23",
+      "snapshot": "snapshot:guard-remaining-checks:f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2",
+      "outcome": "no blocking findings",
+      "archiveHash": "1065f30c891913a08e388479b1a2f2c340bbf765f70a0b1a045fae8bb366602c"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:46:44.264Z",
+    "evidence": "Completion checks passed for snapshot:guard-remaining-checks:f0fad9b88b2e5d48f975e5bc0c794b179bd1598152498a02b16e2d5d608972e2 (reviewed)."
+  },
+  "completedAt": "2026-12-29T05:46:44.264Z"
+}

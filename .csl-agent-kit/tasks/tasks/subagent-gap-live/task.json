@@ -1,0 +1,66 @@
+{
+  "schema": "task/v3",
+  "id": "subagent-gap-live",
+  "title": "实测 Pi 异步通知空窗",
+  "version": 7,
+  "updatedAt": "2026-12-29T14:26:02.536Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T14:23:43.488Z",
+  "alignmentTarget": {
+    "outcome": "测量通信间隙并判断 1000ms 适用性",
+    "doneWhen": [
+      "区分完成、通知和恢复工作，核查超过一秒的情况"
+    ],
+    "boundaries": [
+      "隔离会话，不改生产逻辑"
+    ]
+  },
+  "scope": "隔离 Pi 真实 LLM 与 Subagent 交接计时",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "gap",
+      "description": "记录通信间隙实测与限制"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次隔离计时实验及其数据分析",
+  "steps": [],
+  "startedAt": "2026-12-29T14:23:43.562Z",
+  "results": {
+    "gap": "隔离 Pi 1.11.0 PTY，脚本派发及控制时序，子代理和通知后主模型实际调用 Ollama qwen3.5:2b。13 次正常样本，以第二次 agent_start 减 max(finish,首次 agent_settled) 计表观空窗，中位 64.46ms，最大 74.14ms。发送到 message_start 最大 7.92ms。额外阻塞事件循环 1200ms 后表观空窗 1273.87ms，同进程定时器也受阻。完成时均有 pending，不代表 Guard 真实误判，未测试高负载分布。"
+  },
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "trace",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-gap-live/evidence/trace.jsonl",
+      "change": "created",
+      "targetIds": [
+        "gap"
+      ]
+    }
+  ],
+  "childVersions": {},
+  "summary": "隔离 Pi 1.11.0 PTY，脚本派发及控制时序，子代理和通知后主模型实际调用 Ollama qwen3.5:2b。13 次正常样本，以第二次 agent_start 减 max(finish,首次 agent_settled) 计表观空窗，中位 64.46ms，最大 74.14ms。发送到 message_start 最大 7.92ms。额外阻塞事件循环 1200ms 后表观空窗 1273.87ms，同进程定时器也受阻。完成时均有 pending，不代表 Guard 真实误判，未测试高负载分布。",
+  "required": false,
+  "review": {
+    "reason": "仅对隔离临时进程计时，无生产修改和外部写入，失败可重跑，已逐条匹配 runId、batch 和事件时间，结论限于直接观察，无独立审查要求",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-gap-live/evidence/trace.jsonl"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a05f8e7d37e39c2235f371f15a0c9761a50eb339de43091ad7f09b7235362733",
+    "snapshot": "snapshot:subagent-gap-live:a05f8e7d37e39c2235f371f15a0c9761a50eb339de43091ad7f09b7235362733"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T14:26:02.536Z",
+    "evidence": "Completion checks passed for snapshot:subagent-gap-live:a05f8e7d37e39c2235f371f15a0c9761a50eb339de43091ad7f09b7235362733 (not_required)."
+  },
+  "completedAt": "2026-12-29T14:26:02.536Z"
+}

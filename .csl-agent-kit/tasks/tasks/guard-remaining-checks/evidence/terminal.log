@@ -1,0 +1,8 @@
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS forbidden tool and mission change refused
+PASS three overlapping SessionRuns, isolated history, wait all
+PASS forbidden tool and mission change refused
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS forbidden tool and mission change refused
+PASS isolated Reviewer read, registered feedback, owner report
+PASS forbidden tool and mission change refused

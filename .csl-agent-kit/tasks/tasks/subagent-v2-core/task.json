@@ -1,0 +1,336 @@
+{
+  "schema": "task/v3",
+  "id": "subagent-v2-core",
+  "title": "Subagent 2.0 核心与无 Task 主会话验收",
+  "version": 11,
+  "updatedAt": "2026-12-29T09:46:51.326Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T09:29:27.355Z",
+  "alignmentTarget": {
+    "outcome": "在仓库内设计并实现可组合的新版 Subagent，支持 Main Agent 在无 Task 模式下直接使用。",
+    "doneWhen": [
+      "明确协调器、六个组件、统一角色配置和宿主接口的职责，独立执行不设并发上限。",
+      "分别验证组件行为，并在最新已安装 Pi 中验证 Main Agent 的常规无 Task 多代理工作流，留下可复现证据。"
+    ],
+    "boundaries": [
+      "暂不改动 Task 与 Guard 的交叉管理策略，不独立发布，不操作现有用户会话。"
+    ]
+  },
+  "scope": "隔离组件、统一角色、无全局并发上限、Pi E2E",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "core",
+      "description": "完成组件设计、实现和无任务验收"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "分离运行时组件并统一角色和派发",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "独立组件评估与无任务主会话 E2E",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T09:29:35.457Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-29T09:29:44.515Z",
+      "result": "协调器组合六个组件。保留会话串行续接，独立派发不受记录数和旧并发配置限制。",
+      "finishedAt": "2026-12-29T09:43:53.080Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T09:43:53.250Z",
+      "result": "Pi 1.11.0 类型检查与 53 项全部通过，含 SDK 和 CLI。",
+      "finishedAt": "2026-12-29T09:44:31.894Z"
+    }
+  },
+  "results": {
+    "core": "已核对设计文档、源代码和日志。Pi 1.11.0、Node 22.22.3，类型检查通过。六个组件、45 项回归、SDK 与 CLI 共 53 项通过。模型使用脚本和回环服务，未测试跨系统组合。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "docs/guide.md"
+    },
+    {
+      "id": "file1",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "docs/subagent-system.md"
+    },
+    {
+      "id": "file2",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "file3",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/csl-settings.ts"
+    },
+    {
+      "id": "file4",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/settings-overlay.ts"
+    },
+    {
+      "id": "file5",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts"
+    },
+    {
+      "id": "file6",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-registry.ts"
+    },
+    {
+      "id": "file7",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-catalog.ts"
+    },
+    {
+      "id": "file8",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-conversation.ts"
+    },
+    {
+      "id": "file9",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-driver.ts"
+    },
+    {
+      "id": "file10",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-executor.ts"
+    },
+    {
+      "id": "file11",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-messenger.ts"
+    },
+    {
+      "id": "file12",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-permission.ts"
+    },
+    {
+      "id": "file13",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-presets.ts"
+    },
+    {
+      "id": "file14",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-session.ts"
+    },
+    {
+      "id": "file15",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/run-pi-tests.js"
+    },
+    {
+      "id": "file16",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs"
+    },
+    {
+      "id": "file17",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/run-subagent-isolated.sh"
+    },
+    {
+      "id": "file18",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-components.test.mjs"
+    },
+    {
+      "id": "file19",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-main.e2e.mjs"
+    },
+    {
+      "id": "file20",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-cli.e2e.mjs"
+    },
+    {
+      "id": "file21",
+      "targetIds": [
+        "core"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-core/evidence/verification.log"
+    }
+  ],
+  "summary": "新版 Subagent 支持无 Task 的主会话委托、配置角色和独立并发。真实 Pi SDK 和 CLI 验收使用脚本模型，未改变 Guard 调用或部署。",
+  "review": {
+    "reason": "涉及并发、权限、消息交付和会话恢复的核心变更。",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-core/evidence/verification.log"
+      },
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/csl-settings.ts"
+      },
+      {
+        "file": "pi/lib/settings-overlay.ts"
+      },
+      {
+        "file": "pi/lib/subagent-catalog.ts"
+      },
+      {
+        "file": "pi/lib/subagent-conversation.ts"
+      },
+      {
+        "file": "pi/lib/subagent-driver.ts"
+      },
+      {
+        "file": "pi/lib/subagent-executor.ts"
+      },
+      {
+        "file": "pi/lib/subagent-messenger.ts"
+      },
+      {
+        "file": "pi/lib/subagent-permission.ts"
+      },
+      {
+        "file": "pi/lib/subagent-presets.ts"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      },
+      {
+        "file": "pi/lib/subagent-session.ts"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      },
+      {
+        "file": "tests/run-pi-tests.js"
+      },
+      {
+        "file": "tests/run-subagent-isolated.sh"
+      },
+      {
+        "file": "tests/subagent-cli.e2e.mjs"
+      },
+      {
+        "file": "tests/subagent-components.test.mjs"
+      },
+      {
+        "file": "tests/subagent-main.e2e.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "e46c73f5985f58afb4ebabc8dac6130289763cfa231079e2e5776c2c38ae0479",
+    "snapshot": "snapshot:subagent-v2-core:e46c73f5985f58afb4ebabc8dac6130289763cfa231079e2e5776c2c38ae0479",
+    "unavailable": "Reviewer 7fbdc9d6-5da8-4d8b-b859-3156026228f7 超时，无可用报告。已核查源码、类型、文档链接、六组件、45 项回归、两项真实 Pi 主会话流程和无 Task 边界。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T09:46:51.326Z",
+      "kind": "review",
+      "text": "Reviewer 7fbdc9d6-5da8-4d8b-b859-3156026228f7 超时，无可用报告。已核查源码、类型、文档链接、六组件、45 项回归、两项真实 Pi 主会话流程和无 Task 边界。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T09:46:51.326Z",
+    "evidence": "Completion checks passed for snapshot:subagent-v2-core:e46c73f5985f58afb4ebabc8dac6130289763cfa231079e2e5776c2c38ae0479 (no report).",
+    "limitations": [
+      "Reviewer 7fbdc9d6-5da8-4d8b-b859-3156026228f7 超时，无可用报告。已核查源码、类型、文档链接、六组件、45 项回归、两项真实 Pi 主会话流程和无 Task 边界。"
+    ]
+  },
+  "completedAt": "2026-12-29T09:46:51.326Z"
+}

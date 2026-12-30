@@ -1,0 +1,181 @@
+{
+  "schema": "task/v3",
+  "id": "merge-subagent-system",
+  "title": "合并统一 Subagent 系统",
+  "version": 12,
+  "updatedAt": "2026-12-30T05:39:15.583Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T05:31:26.607Z",
+  "alignmentTarget": {
+    "outcome": "在 CSL Agent Kit 中用新 Subagent 系统完全替换旧执行路径，将相关改动合入本地分支。",
+    "doneWhen": [
+      "Main Agent、Task、Guard 和预设角色经过统一执行与授权入口，移除旧系统的并行执行路径。",
+      "核对合并后的源码、依赖、文档、验收材料与任务记录，确认本地提交范围。"
+    ],
+    "boundaries": [
+      "保留历史数据和无关修改，不推送、不发布、不重启当前 Pi。"
+    ]
+  },
+  "scope": "运行时、预设、调用方与相关交付记录本地合并",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "merge",
+      "description": "统一执行授权路径与自包含本地合并"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "cutover",
+      "description": "完成执行和权限入口替换",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "tree",
+      "description": "核对待合并树与提交归属",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T05:31:36.057Z",
+  "states": {
+    "cutover": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:31:36.226Z",
+      "result": "注册表适配器统一通过 environment 和 startPiRun 执行，移除旧候选读取别名。",
+      "finishedAt": "2026-12-30T05:36:24.155Z"
+    },
+    "tree": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:36:24.313Z",
+      "result": "隔离暂存树通过 Pi 1.11.0 类型检查和两个 Skill 门禁，检查授权入口、依赖和范围。历史验收日志保留原始空格。",
+      "finishedAt": "2026-12-30T05:36:24.403Z"
+    }
+  },
+  "results": {
+    "merge": "检查隔离索引中 190 项变更和归属，保留未授权并发改动。Pi 1.11.0 对扩展入口和设置类型检查通过，两项 Skill 质量门禁零警告。静态追踪仅一条 Agent 创建路径，历史归档只丢弃 engine。未运行本轮单元或 E2E 测试。"
+  },
+  "childVersions": {},
+  "summary": "预设和独立角色统一装配，合并共享运行时与调用方。提交内容以 tree.log 记录的隔离暂存树为准，另加本任务记录。",
+  "deliverables": [
+    {
+      "path": "pi/lib/subagent-catalog.ts",
+      "id": "output-0",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": "pi/lib/subagent-environment.ts",
+      "id": "output-1",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": "pi/lib/subagent-registry.ts",
+      "id": "output-2",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": "pi/lib/subagent-runtime.ts",
+      "id": "output-3",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": "docs/guide.md",
+      "id": "output-4",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": "docs/subagent-system.md",
+      "id": "output-5",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    },
+    {
+      "path": ".csl-agent-kit/tasks/tasks/merge-subagent-system/evidence/tree.log",
+      "id": "output-6",
+      "targetIds": [
+        "merge"
+      ],
+      "kind": "file"
+    }
+  ],
+  "review": {
+    "reason": "运行时权限入口和合并范围变更",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/merge-subagent-system/evidence/tree.log"
+      },
+      {
+        "file": "docs/guide.md"
+      },
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "pi/lib/subagent-catalog.ts"
+      },
+      {
+        "file": "pi/lib/subagent-environment.ts"
+      },
+      {
+        "file": "pi/lib/subagent-registry.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa",
+    "snapshot": "snapshot:merge-subagent-system:03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-30T05:39:15.472Z",
+      "kind": "review",
+      "text": "已核对注册表准备、执行环境、原生工具和单一驱动路径，未发现阻断问题。重新计算隔离索引树与清单 f3cee89b 一致。审查限静态范围，未复跑历史 E2E。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "7b262a4d-1dc7-4c9a-ab7e-411b5dfd0a32",
+      "snapshot": "snapshot:merge-subagent-system:03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa",
+      "outcome": "no blocking findings",
+      "archiveHash": "7a8c9a444c669364e51a865d7498eef3e634272cdbeb86c8a4397656c5358952"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T05:39:15.583Z",
+    "evidence": "Completion checks passed for snapshot:merge-subagent-system:03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa (reviewed)."
+  },
+  "completedAt": "2026-12-30T05:39:15.583Z"
+}

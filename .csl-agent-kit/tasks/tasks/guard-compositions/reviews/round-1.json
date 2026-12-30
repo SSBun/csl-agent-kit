@@ -1,0 +1,104 @@
+{
+  "taskId": "guard-compositions",
+  "snapshot": "snapshot:guard-compositions:926d39177dd6576851f63504c1b1a594a94419b33b27720a0ff5714d076694c9",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "926d39177dd6576851f63504c1b1a594a94419b33b27720a0ff5714d076694c9",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/run1.log",
+    ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/run2.log",
+    "experiments/guard-v2/ARCHITECTURE.md",
+    "experiments/guard-v2/src/composition.mjs",
+    "experiments/guard-v2/src/connect.mjs",
+    "experiments/guard-v2/src/evaluator.mjs",
+    "experiments/guard-v2/src/messenger.mjs",
+    "experiments/guard-v2/src/mission-store.mjs",
+    "experiments/guard-v2/src/observer.mjs",
+    "experiments/guard-v2/src/pi-session.mjs",
+    "experiments/guard-v2/src/runtime.mjs",
+    "experiments/guard-v2/src/scheduler.mjs",
+    "experiments/guard-v2/test/abort.e2e.mjs",
+    "experiments/guard-v2/test/evaluator.test.mjs",
+    "experiments/guard-v2/test/goal.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-a.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-b.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-c.e2e.mjs",
+    "experiments/guard-v2/test/loop.e2e.mjs",
+    "experiments/guard-v2/test/messenger.test.mjs",
+    "experiments/guard-v2/test/mission-store.test.mjs",
+    "experiments/guard-v2/test/observer.test.mjs",
+    "experiments/guard-v2/test/pi-host.mjs",
+    "experiments/guard-v2/test/runtime.integration.mjs",
+    "experiments/guard-v2/test/scheduler.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "core；严重程度：中；分类：生命周期／重复清理。停止旧监听后重新启动时，旧清理函数不得取消新一轮监听和调度。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–122 行。",
+        "trigger": "在同一个 GuardRuntime 上执行 const stop1 = g.start(); stop1(); const stop2 = g.start(); stop1();。第二次调用 stop1 时，闭包读取的是当前的 this.#unsubscribe，因此调用第二轮的解除订阅函数，随后清空该字段、递增当前 epoch，并取消当前计时器。代码没有检查清理函数所属的启动轮次，也没有防止重复清理。",
+        "impact": "第二轮 start 已成功返回，但旧清理请求会静默停止当前监督。Mission 可保持 pending，事件监听和定时唤醒却都已取消；正在等待的评估还会因 epoch 改变而被丢弃。调用方看不到清理失败，也没有状态记录说明当前监听已被旧请求关闭。",
+        "fix": "让每次 start 返回的清理函数绑定该次启动的订阅和身份，并使清理操作幂等。只有该身份仍是当前监听所有者时，才允许修改当前订阅、epoch 和计时器。补充“停止、重启、重复调用旧清理函数”的验证，确认第二轮事件和定时唤醒仍有效。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "core：五能力独立依赖，由单一协调器管理 Mission 状态。",
+        "location": "[connect.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/connect.mjs)，第 1–15 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 29–105 行。",
+        "observed": "已读取全部指定源码，并搜索实验目录的导入关系。五能力之间没有互相导入；connect 组装协调器，协调器通过带 revision 的 append 保存状态。配置层把五种组合编译为同一策略，没有另建组合专属运行时。"
+      },
+      {
+        "requirement": "core：并发检查和重复消息不得重复领取业务执行。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 130–169、216–240 行；[messenger.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/messenger.mjs)，第 17–40 行；[mission-store.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/mission-store.mjs)，第 29–39 行。",
+        "observed": "同一运行时使用 working 标志串行处理；投递前先持久化 Attempt。领取时检查完整身份、当前版本、事实摘要和期限，并拒绝第二次领取及发送结束后的迟到领取。SQLite 条件插入拒绝旧 revision。指定测试覆盖并发检查、替换身份、重复领取、迟到领取及双写者冲突。未发现这些已检查路径中可绕过守卫的重复投递；重复清理另见 TR-1。"
+      },
+      {
+        "requirement": "core：目标缺口不能被当作目标达成，过期评估不能覆盖新事实或暂停状态。",
+        "location": "[evaluator.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/evaluator.mjs)，第 42–87 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 158–202 行。",
+        "observed": "评估异常、返回数量错误或非法结果均进入 assessment-failed；blocked 结果拒绝继续；missing 结果保留缺口。Mission 达成要求全部条件为 met，且任务已关闭或当前无任务。Run 目标有缺口时不会进入 close，而会进入 repair。异步评估后再次核对 epoch、Mission revision 和完整事实摘要，随后重新检查期限。指定测试覆盖缺口修复、非法评估结果、证据变化、评估期间暂停和评估期间到期。轮次上限产生的是 reason=limit，与 reason=achieved 分开。"
+      },
+      {
+        "requirement": "core：未知效果、中止和进程退出后不得自动重放；恢复必须有当前宿主确认。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 51–111、241–260 行；[runtime.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/runtime.integration.mjs)，第 116–176 行；[abort.e2e.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/abort.e2e.mjs)，第 4–12 行。",
+        "observed": "未知回执保存 blocked/unknown；恢复 running 状态时也转为 blocked/unknown。unknown 阻止 resume，且保留活动席位。reconcile 核对 Attempt、独立确认、证据、授权、空闲状态和相关任务；迟到回执不能覆盖期间发生的控制操作。进程退出测试在刷盘后退出，再验证不得重放；SDK 测试分别断言工具前中止为 paused、工具后中止为 blocked，并重新打开原会话验证拒绝恢复。"
+      },
+      {
+        "requirement": "core：停止监听、重新启动和重复清理必须保持正确的当前所有权。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–127 行；[observer.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/observer.test.mjs)，第 4–16 行。",
+        "observed": "start 拒绝当前仍有监听时再次启动，正常清理会解除订阅并取消计时器，这是有效守卫。但返回的清理闭包没有绑定启动身份；停止后重启，再次调用旧闭包会取消新监听。Observer 单测只验证一次解除订阅，没有覆盖协调器重启后的旧清理调用。该路径支持 TR-1。"
+      },
+      {
+        "requirement": "tests：五能力单测、五种独立 SDK 组合及故障证据。",
+        "location": "[测试目录](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)；[pi-host.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/pi-host.mjs)，第 84–137、195–263 行；[run1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/run1.log)，第 305–313 行；[run2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/run2.log)，第 305–313 行。",
+        "observed": "已从头读完 review.files 中全部 25 个文件及其续页。五能力各有单测；五种组合各有独立 e2e 文件，共八项 SDK 场景。宿主动态导入 Pi SDK，创建会话，使用回环模型和真实 Task store；组合断言分别检查同任务修复、独立任务轮次、累计目标、每轮目标及同任务期限。两份作者日志均记录 46 项通过、0 失败。宿主明确使用确定性评估，并通过审查不可用路径完成需要审查的测试任务，因此日志不证明开放模型评估或正式审查接入。"
+      },
+      {
+        "requirement": "core：生产切换尚未执行，未完成的生产集成不得计作已完成验收。",
+        "location": "[ARCHITECTURE.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/ARCHITECTURE.md)，第 3、44–48 行。",
+        "observed": "文档明确说明现役扩展未切换，并列出生产宿主授权、焦点、子代理、工具准入、审查、会话锁等后续验收项。本轮未将这些明确未完成的范围列为交付缺陷；也未独立验证现役入口的实际安装状态。"
+      }
+    ],
+    "risks": [
+      "tests：两次 46/46 是作者提供的运行记录。本轮没有重新执行测试，无法独立确认当前环境中的 SDK 版本、运行结果及临时文件内容。",
+      "core：SDK 连接器依赖受信宿主提供授权事实、业务工具准入和真实效果回执。隔离宿主实现了单工具领取检查，但不能据此确认生产宿主具有同样保障；生产接入已被明确排除在本次完成范围之外。"
+    ],
+    "previous": [],
+    "authorEvidence": "已检查任务记录、架构文档、两份完整测试日志及全部指定测试代码。作者报告的两轮各 46 项通过与日志一致，五种组合和中止、进程退出场景均有对应代码及日志条目。本轮独立检查采用只读源码追踪、导入搜索和调用路径核对，没有运行单测、集成测试或端到端测试。作者证据没有覆盖 TR-1 的旧清理函数在重启后重复调用路径。",
+    "limits": "本轮为替换前实现的单次只读审查，覆盖 core、tests 和全部 review.files。另读取了 Task store 的入口及相关操作路径，但没有完整审计 Task 子系统，也没有直接检查外部 Pi SDK 实现。没有执行生产切换、修改文件或任务状态。旧实验移出工作区及现役入口未变更的历史事实未独立核实；提供的原始需求以本轮委托和任务记录为限。上述证据限制不作为缺陷。"
+  },
+  "runId": "10ef4c53-24ab-4626-945d-b1cdd83863b8",
+  "mode": "independent subagent",
+  "outcome": "findings",
+  "findings": [
+    "TR-1: core；严重程度：中；分类：生命周期／重复清理。停止旧监听后重新启动时，旧清理函数不得取消新一轮监听和调度。 at [runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–122 行。. 在同一个 GuardRuntime 上执行 const stop1 = g.start(); stop1(); const stop2 = g.start(); stop1();。第二次调用 stop1 时，闭包读取的是当前的 this.#unsubscribe，因此调用第二轮的解除订阅函数，随后清空该字段、递增当前 epoch，并取消当前计时器。代码没有检查清理函数所属的启动轮次，也没有防止重复清理。 → 第二轮 start 已成功返回，但旧清理请求会静默停止当前监督。Mission 可保持 pending，事件监听和定时唤醒却都已取消；正在等待的评估还会因 epoch 改变而被丢弃。调用方看不到清理失败，也没有状态记录说明当前监听已被旧请求关闭。. 让每次 start 返回的清理函数绑定该次启动的订阅和身份，并使清理操作幂等。只有该身份仍是当前监听所有者时，才允许修改当前订阅、epoch 和计时器。补充“停止、重启、重复调用旧清理函数”的验证，确认第二轮事件和定时唤醒仍有效。"
+  ],
+  "risks": [
+    "tests：两次 46/46 是作者提供的运行记录。本轮没有重新执行测试，无法独立确认当前环境中的 SDK 版本、运行结果及临时文件内容。",
+    "core：SDK 连接器依赖受信宿主提供授权事实、业务工具准入和真实效果回执。隔离宿主实现了单工具领取检查，但不能据此确认生产宿主具有同样保障；生产接入已被明确排除在本次完成范围之外。"
+  ],
+  "previous": [],
+  "checks": "core：五能力独立依赖，由单一协调器管理 Mission 状态。 ([connect.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/connect.mjs)，第 1–15 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 29–105 行。): 已读取全部指定源码，并搜索实验目录的导入关系。五能力之间没有互相导入；connect 组装协调器，协调器通过带 revision 的 append 保存状态。配置层把五种组合编译为同一策略，没有另建组合专属运行时。\ncore：并发检查和重复消息不得重复领取业务执行。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 130–169、216–240 行；[messenger.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/messenger.mjs)，第 17–40 行；[mission-store.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/mission-store.mjs)，第 29–39 行。): 同一运行时使用 working 标志串行处理；投递前先持久化 Attempt。领取时检查完整身份、当前版本、事实摘要和期限，并拒绝第二次领取及发送结束后的迟到领取。SQLite 条件插入拒绝旧 revision。指定测试覆盖并发检查、替换身份、重复领取、迟到领取及双写者冲突。未发现这些已检查路径中可绕过守卫的重复投递；重复清理另见 TR-1。\ncore：目标缺口不能被当作目标达成，过期评估不能覆盖新事实或暂停状态。 ([evaluator.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/evaluator.mjs)，第 42–87 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 158–202 行。): 评估异常、返回数量错误或非法结果均进入 assessment-failed；blocked 结果拒绝继续；missing 结果保留缺口。Mission 达成要求全部条件为 met，且任务已关闭或当前无任务。Run 目标有缺口时不会进入 close，而会进入 repair。异步评估后再次核对 epoch、Mission revision 和完整事实摘要，随后重新检查期限。指定测试覆盖缺口修复、非法评估结果、证据变化、评估期间暂停和评估期间到期。轮次上限产生的是 reason=limit，与 reason=achieved 分开。\ncore：未知效果、中止和进程退出后不得自动重放；恢复必须有当前宿主确认。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 51–111、241–260 行；[runtime.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/runtime.integration.mjs)，第 116–176 行；[abort.e2e.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/abort.e2e.mjs)，第 4–12 行。): 未知回执保存 blocked/unknown；恢复 running 状态时也转为 blocked/unknown。unknown 阻止 resume，且保留活动席位。reconcile 核对 Attempt、独立确认、证据、授权、空闲状态和相关任务；迟到回执不能覆盖期间发生的控制操作。进程退出测试在刷盘后退出，再验证不得重放；SDK 测试分别断言工具前中止为 paused、工具后中止为 blocked，并重新打开原会话验证拒绝恢复。\ncore：停止监听、重新启动和重复清理必须保持正确的当前所有权。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–127 行；[observer.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/observer.test.mjs)，第 4–16 行。): start 拒绝当前仍有监听时再次启动，正常清理会解除订阅并取消计时器，这是有效守卫。但返回的清理闭包没有绑定启动身份；停止后重启，再次调用旧闭包会取消新监听。Observer 单测只验证一次解除订阅，没有覆盖协调器重启后的旧清理调用。该路径支持 TR-1。\ntests：五能力单测、五种独立 SDK 组合及故障证据。 ([测试目录](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)；[pi-host.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/pi-host.mjs)，第 84–137、195–263 行；[run1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/run1.log)，第 305–313 行；[run2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/run2.log)，第 305–313 行。): 已从头读完 review.files 中全部 25 个文件及其续页。五能力各有单测；五种组合各有独立 e2e 文件，共八项 SDK 场景。宿主动态导入 Pi SDK，创建会话，使用回环模型和真实 Task store；组合断言分别检查同任务修复、独立任务轮次、累计目标、每轮目标及同任务期限。两份作者日志均记录 46 项通过、0 失败。宿主明确使用确定性评估，并通过审查不可用路径完成需要审查的测试任务，因此日志不证明开放模型评估或正式审查接入。\ncore：生产切换尚未执行，未完成的生产集成不得计作已完成验收。 ([ARCHITECTURE.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/ARCHITECTURE.md)，第 3、44–48 行。): 文档明确说明现役扩展未切换，并列出生产宿主授权、焦点、子代理、工具准入、审查、会话锁等后续验收项。本轮未将这些明确未完成的范围列为交付缺陷；也未独立验证现役入口的实际安装状态。",
+  "authorEvidence": "已检查任务记录、架构文档、两份完整测试日志及全部指定测试代码。作者报告的两轮各 46 项通过与日志一致，五种组合和中止、进程退出场景均有对应代码及日志条目。本轮独立检查采用只读源码追踪、导入搜索和调用路径核对，没有运行单测、集成测试或端到端测试。作者证据没有覆盖 TR-1 的旧清理函数在重启后重复调用路径。",
+  "limits": "本轮为替换前实现的单次只读审查，覆盖 core、tests 和全部 review.files。另读取了 Task store 的入口及相关操作路径，但没有完整审计 Task 子系统，也没有直接检查外部 Pi SDK 实现。没有执行生产切换、修改文件或任务状态。旧实验移出工作区及现役入口未变更的历史事实未独立核实；提供的原始需求以本轮委托和任务记录为限。上述证据限制不作为缺陷。"
+}

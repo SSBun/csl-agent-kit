@@ -1,250 +1,33 @@
-type Binding = { taskId?: string; nodeId?: string; executionId?: string; independent?: boolean };
+import { matches, references, type BusinessRef } from './subagent-references.ts';
+import { archiveScopes } from './subagent-archive-scopes.ts';
+type Binding = { grant?: Grant; taskId?: string; nodeId?: string; executionId?: string; independent?: boolean; references?: BusinessRef[]; conversationRefs?: BusinessRef[] };
 import { health, failure, recover, percentile95, type Checkpoint } from "./subagent-health.ts";
-import { physicalCheck } from "./subagent-physical.ts";
-import { mergeCandidate } from "./subagent-merge.ts";
-import { builtins, enforceTools, type Request, type Validation } from "./subagent-registry.ts";
-export type { Request } from "./subagent-registry.ts";
-import { applyCandidate, type Journal } from "./subagent-apply.ts";
+import { AgentRegistry, type Grant, type Request } from './subagent-catalog.ts';
+export type { Request } from './subagent-catalog.ts';
+import type { Journal } from './subagent-apply.ts';
 import { ChangeBook, type Ref, type Candidate } from "./subagent-changes.ts";
-import type { Worker, Changes } from "./subagent-worker.ts";
+
 import { ParentChannel, type ParentReply } from "./subagent-parent.ts";
 import { ReviewActivity } from "./review-activity.ts";
-import { contextTransform, type Summary } from "./subagent-compaction.ts";
-import type { Usage } from "@earendil-works/pi-ai";
+
+
 import type { sessionStore } from "./subagent-store.ts";
 import { createHash, randomUUID } from "node:crypto";
-import { Agent } from "@earendil-works/pi-agent-core";
-import { workspaceTools } from "./subagent-workspace.ts";
-import { restrictTools } from "./subagent-exposure.ts";
-import { createRestrictedSession } from "./subagent-session.ts";
-import { limits, maxSubagentRecords, subagentCapacity } from "./csl-settings.ts";
+
+import { startPiRun } from "./subagent-driver.ts";
+import { limits, subagentCapacity } from "./csl-settings.ts";
 import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 
-type Stop = "cancelled" | "timed_out" | "interrupted";
-type Status = "interrupted" | "queued" | "preparing" | "running" | "cancelling" | Stop | "completed" | "failed" | "limit_reached";
 type Thinking = ReturnType<ExtensionAPI["getThinkingLevel"]>;
-interface Conversation {
-	engine?: "session" | "core";
-	compaction?: Summary;
-	createdAt?: number;
-	readonly taskId?: string;
-	lastRunId?: string;
-	lastActivity?: number;
-	archivedAt?: number;
-	tokens?: number;
-	partialStats?: boolean;
-	id: string;
-	owner: string | undefined;
-	cwd: string;
-	model: string;
-	parentModel?: string;
-	thinking: Thinking;
-	options: Omit<Request, "task">;
-	history: Agent["state"]["messages"];
-	reads: string[];
-}
+import { Conversations, type Conversation } from "./subagent-conversation.ts";
+import { Run, type RunSummary } from "./subagent-executor.ts";
+export type { RunSummary } from "./subagent-executor.ts";
+import { Messenger } from "./subagent-messenger.ts";
 
-// Keep complete exchanges, never an interrupted tool batch or partial assistant output.
-function checkpoint(agent: Agent) {
-	return agent.state.messages.map(message => message.role === "assistant"
-		? { ...message, content: message.content.filter(block => block.type !== "thinking") }
-		: message);
-}
-
-type Delivery = "unclaimed" | "pending" | "sending" | "delivered" | "failed" | "collected";
-
-class Run {
-	delivery: Delivery = "pending";
-	waiters = 0;
-	batch?: string;
-	agentId?: string;
-	agent?: Agent;
-	accepting = true;
-	additional: string[] = [];
-	readonly runId: string;
-	readonly controller = new AbortController();
-	readonly usage = { input: 0, output: 0, total: 0, estimatedUSD: null as number | null };
-	status: Status = "queued";
-	readonly createdAt: number;
-	maxTokens?: number;
-	timeoutMs?: number;
-	settledDeliveryAt?: number;
-	lastActivityAt?: number;
-	startedAt?: number;
-	finishedAt?: number;
-	tool?: string;
-	reviewActivity?: ReviewActivity;
-	toolCalls = 0;
-	truncation?: { reason: string; retained: number; omitted: number | null };
-	start?: () => Promise<void>;
-	role: string;
-	model: string;
-	private changed: (run: Run) => void;
-	turns = 0;
-	output?: string;
-	error?: string;
-	validation?: Validation;
-	// A stopped execution retains results for explicit collection, never for automatic delivery.
-	muted = false;
-	executionId?: string;
-	nodeId?: string;
-	resumedFrom?: string;
-	independent?: boolean;
-	taskId?: string;
-	panelTitle?: string;
-	turnLimit?: number;
-	compactionFailed = false;
-	compactionTokens = 0;
-	private missingCost = false;
-	private timer?: ReturnType<typeof setTimeout>;
-
-	constructor(role: string, model: string, changed: (run: Run) => void, id: string = randomUUID(), createdAt = Date.now()) {
-		this.runId = id;
-		this.createdAt = createdAt;
-		this.role = role;
-		this.model = model;
-		this.changed = changed;
-	}
-
-	begin(timeoutMs: number) {
-		this.start = undefined;
-		this.startedAt = Date.now();
-		this.status = "preparing";
-		this.timer = setTimeout(() => this.stop("timed_out"), timeoutMs);
-		this.changed(this);
-	}
-
-	intents?: Set<string>;
-	worker?: Worker;
-	changes?: Changes;
-	requestOwner?: { owner?: string; cwd: string; reads: string[] };
-	channel?: ParentChannel;
-	get active() { return this.finishedAt === undefined; }
-
-	summary() {
-		return { runId: this.runId, taskId: this.taskId, executionId: this.executionId, nodeId: this.nodeId,
-			resumedFrom: this.resumedFrom, independent: this.independent, panelTitle: this.panelTitle, turnLimit: this.turnLimit, compactionFailed: this.compactionFailed, compactionTokens: this.compactionTokens, agentId: this.agentId, delivery: this.waiters && this.delivery === "pending" ? "waiting" as const : this.delivery, role: this.role, model: this.model, status: this.status, turns: this.turns,
-			createdAt: this.createdAt, startedAt: this.startedAt, finishedAt: this.finishedAt, tool: this.tool,
-			toolCalls: this.toolCalls, usage: { ...this.usage }, error: this.error, truncation: this.truncation };
-	}
-
-	stop(reason: Stop) {
-		if (!this.active || this.controller.signal.aborted) return;
-		if (this.status === "queued") return this.finish(reason);
-		this.status = "cancelling";
-		this.controller.abort(reason);
-		this.changed(this);
-	}
-
-	finish(status: Status, error?: string, output?: string) {
-		if (!this.active) return;
-		if (this.worker) {
-			if (this.controller.signal.reason === "interrupted") {
-				try { this.changes = this.worker.diff(); }
-				catch { error = "Interrupted draft unavailable. Inspect the workspace before redispatch."; }
-			} else if (status === "completed" && !this.controller.signal.aborted) this.changes = this.worker.diff();
-			this.worker.discard();
-			this.worker = undefined;
-		}
-		this.finishedAt = Date.now();
-		this.start = undefined;
-		this.tool = undefined;
-		clearTimeout(this.timer);
-		const { signal } = this.controller;
-		this.status = signal.aborted ? signal.reason : status;
-		this.error = this.status === "timed_out" ? "Execution deadline exceeded" :
-			this.status === "cancelled" ? "Cancellation requested" : error;
-		this.output = signal.aborted ? undefined : output;
-		this.agent = undefined;
-		this.additional = [];
-		const emit = this.changed;
-		this.changed = () => {};
-		emit(this);
-	}
-
-	private partial(reason: string, text: string, unknownTail: boolean) {
-		const retained = text.slice(0, 65536);
-		this.truncation = { reason, retained: retained.length, omitted: unknownTail ? null : text.length - retained.length };
-		this.finish("limit_reached", reason, retained || undefined);
-	}
-
-	charge(usage: Usage, conversation?: Conversation) {
-		this.usage.input += usage.input;
-		this.usage.output += usage.output;
-		const cost = usage.cost?.total;
-		const total = Math.max(usage.totalTokens || 0, usage.input + usage.output + (usage.cacheRead || 0) + (usage.cacheWrite || 0));
-		if ((!Number.isFinite(cost) || cost <= 0) && total) this.missingCost = true;
-		if (this.missingCost) this.usage.estimatedUSD = null;
-		else if (Number.isFinite(cost) && cost > 0) this.usage.estimatedUSD = (this.usage.estimatedUSD ?? 0) + cost;
-		this.usage.total += total;
-		if (conversation) conversation.tokens = (conversation.tokens ?? 0) + total;
-		return total;
-	}
-
-	async execute(agent: Agent, input: string, limit: number, budget: number, conversation: Conversation | undefined,
-		session: Awaited<ReturnType<typeof createRestrictedSession>>) {
-		this.agent = agent;
-		const signal = this.controller.signal;
-		const abort = () => agent.abort();
-		signal.addEventListener("abort", abort, { once: true });
-		const unsubscribe = agent.subscribe(event => {
-			this.lastActivityAt = Date.now();
-			const activity = this.reviewActivity;
-			if (activity && event.type === "message_start" && event.message.role === "assistant") activity.startMessage();
-			if (activity && event.type === "message_update" && event.assistantMessageEvent.type === "text_delta"
-				&& activity.append(event.assistantMessageEvent.delta)) this.changed(this);
-			if (event.type === "tool_execution_start" || event.type === "tool_execution_end") {
-				activity?.tool(event.toolCallId, event.type === "tool_execution_start" ? event.toolName : undefined);
-				if (event.type === "tool_execution_start") this.toolCalls++;
-				this.tool = event.type === "tool_execution_start" ? event.toolName : undefined;
-				this.changed(this);
-			}
-			if (event.type === "message_end" && event.message.role === "user" && conversation && !signal.aborted) {
-				conversation.history = checkpoint(agent);
-				this.changed(this);
-			}
-			if (event.type !== "message_end" || event.message.role !== "assistant") return;
-			this.charge(event.message.usage, conversation);
-		});
-		try {
-			this.status = "running";
-			this.changed(this);
-			await session.prompt(input, { expandPromptTemplates: false });
-			await agent.waitForIdle();
-			if (signal.aborted) return this.finish("cancelled");
-			const last = agent.state.messages.at(-1);
-			const text = last?.role === "assistant" ? last.content.map(c => c.type === "text" ? c.text : "").join("").trim() : "";
-			if (agent.hasQueuedMessages()) return this.partial("Run ended before queued steering was delivered", text, true);
-			if (this.usage.total >= budget) return this.partial("Token budget reached", text, last?.role !== "assistant" || last.stopReason !== "stop");
-			if (last?.role === "assistant" && last.stopReason === "stop") {
-				if (text.length > 65536) return this.partial("Output exceeds 65536 characters", text, false);
-				if (text) {
-					if (this.validation) {
-						const { error, output } = this.validation.finalize(text);
-						return this.finish(error ? "failed" : "completed", error, output);
-					}
-					if (conversation && !signal.aborted) conversation.history = checkpoint(agent);
-					return this.finish("completed", undefined, text);
-				}
-				return this.finish("failed", "Empty response");
-			}
-			if (last?.role === "assistant" && last.stopReason === "error") return this.finish("failed", "Model request failed");
-			if (this.turns >= limit || (last?.role === "assistant" && last.stopReason === "length")) {
-				return this.partial("Turn or output limit reached", text, true);
-			}
-			this.finish("failed", "Incomplete model response");
-		} finally {
-			unsubscribe();
-			session.dispose();
-			signal.removeEventListener("abort", abort);
-		}
-	}
-}
-
-export type RunSummary = ReturnType<Run["summary"]>;
-
-export class SessionRuns {
-	private conversations = new Map<string, Conversation>();
+class ConsumerRuns {
+	private readonly direct:boolean;
+	readonly registry: AgentRegistry;
+	private conversations = new Conversations();
 	private runs = new Map<string, Run>();
 
 	private store?: ReturnType<typeof sessionStore>;
@@ -258,7 +41,7 @@ export class SessionRuns {
 	private archiveLog = new Map<string, Checkpoint>();
 	private checkpoint(run: Run): Checkpoint {
 		const previous = this.archiveLog.get(run.runId);
-		return { runId: run.runId, taskId: run.taskId, role: run.role, status: run.status,
+		return { runId: run.runId, references:run.references, taskId: run.taskId, role: run.role, status: run.status,
 			delivery: run.delivery, checked: previous?.checked, review: !!run.validation || previous?.review,
 			progress: run.channel?.progress ?? previous?.progress, pendingKind: run.channel ? run.channel.request?.kind : previous?.pendingKind,
 			history: run.channel?.history ?? previous?.history ?? [], updates: run.channel?.updates ?? previous?.updates };
@@ -308,13 +91,14 @@ export class SessionRuns {
 		if (Array.isArray(applied)) this.applied = new Set(applied);
 		for (const entry of recover((data as { communication?: unknown }).communication)) this.archiveLog.set(entry.runId, entry);
 		const invalid = () => new Error("Invalid saved subagent state");
-		if (!Array.isArray(conversations) || !Array.isArray(runs) || runs.length > maxSubagentRecords) throw invalid();
+		if (!Array.isArray(conversations) || !Array.isArray(runs)) throw invalid();
 		for (const session of conversations) {
-			if (session.engine !== undefined && session.engine !== "core" && session.engine !== "session") throw invalid();
-			// Keep older readers from dispatching resumed history through Core.
-			session.engine = "session";
+			if ('engine' in session) {
+				if (session.engine !== 'core' && session.engine !== 'session') throw invalid();
+				delete session.engine;
+			}
 			if (!session.id || this.conversations.has(session.id) || !session.options ||
-				!builtins.resumable(session.options.role) || "review" in session.options || "permissions" in session.options || "candidate" in session.options ||
+				!this.registry.resumable(session.options.role) || "review" in session.options || "permissions" in session.options || "candidate" in session.options ||
 				!Array.isArray(session.history) || !Array.isArray(session.reads) || !session.reads.every(path => typeof path === "string") ||
 				!session.history.every(message => ["user", "assistant", "toolResult", "system"].includes(message.role))) throw invalid();
 			// Older archives kept task identity among the model request options.
@@ -342,11 +126,12 @@ export class SessionRuns {
 			this.conversations.set(session.id, session);
 		}
 		for (const item of runs) {
-			if (!item.agentId || !item.runId || this.runs.has(item.runId) || !item.role || !builtins.resumable(item.role) || !item.usage ||
+			if (!item.agentId || !item.runId || this.runs.has(item.runId) || !item.role || !this.registry.resumable(item.role) || !item.usage ||
 				!["pending", "waiting", "sending", "delivered", "failed", "collected", "unclaimed"].includes(item.delivery) ||
 				!["queued", "preparing", "running", "cancelling", "interrupted", "completed", "cancelled", "timed_out", "limit_reached", "failed"].includes(item.status)) throw invalid();
 			const run = new Run(item.role, item.model, () => {}, item.runId, item.createdAt);
 			run.agentId = item.agentId;
+			run.references = references(item.references);
 			const taskId = item.taskId ?? item.panelTaskId;
 			run.taskId = typeof taskId === "string" ? taskId : undefined;
 			run.executionId = typeof item.executionId === "string" ? item.executionId : undefined;
@@ -384,18 +169,18 @@ export class SessionRuns {
 	}
 
 	private pending(id: string) {
-		return [...this.runs.values()].filter(run => run.agentId === id && run.active);
+		return this.conversations.pending(id, this.runs.values());
 	}
 
-	sessions() {
-		return [...this.conversations.values()].map(({ id, taskId, options, model, compaction }) => {
+	sessions(filter: BusinessRef[] = []) {
+		return [...this.conversations.values()].filter(s => matches(s.references,filter)).map(({ id, taskId, options, model, compaction, references }) => {
 			const stats = compaction && { count: compaction.count, updatedAt: compaction.updatedAt, before: compaction.before, after: compaction.after, tokens: compaction.tokens };
 			const pending = this.pending(id);
-			return { agentId: id, taskId, compaction: stats, persistence: this.persistence(), role: options.role ?? "analysis", model, status: pending[0]?.status ?? "idle", runIds: pending.map(r => r.runId) };
+			return { agentId: id, taskId, references:structuredClone(references), compaction: stats, persistence: this.persistence(), role: options.role ?? this.registry.defaultRole, model, status: pending[0]?.status ?? "idle", runIds: pending.map(r => r.runId) };
 		});
 	}
 
-	private frozenStats?: ReturnType<SessionRuns["statistics"]>;
+	private frozenStats?: ReturnType<ConsumerRuns["statistics"]>;
 
 	lifecycle() {
 		return this.frozenStats ?? this.statistics(this.snapshot());
@@ -407,7 +192,7 @@ export class SessionRuns {
 			const item = conversations.find(c => c.id === id);
 			const records = runs.filter(r => r.agentId === id);
 			const status = this.pending(id).at(0)?.status ?? (!item ? "closed" : item.archivedAt ? "archived" : "idle");
-			return { id, status, role: item?.options.role ?? records[0]?.role ?? "analysis",
+			return { id, status, role: item?.options.role ?? records[0]?.role ?? this.registry.defaultRole,
 				createdAt: item?.createdAt ?? records[0]?.createdAt, lastActivity: item?.lastActivity ?? records.at(-1)?.finishedAt,
 				tokens: item?.tokens ?? records.reduce((n, r) => n + r.usage.total, 0), partial: !item || !!item.partialStats,
 				bytes: Buffer.byteLength(JSON.stringify({ conversation: item, runs: records })) };
@@ -477,6 +262,12 @@ export class SessionRuns {
 		return { agentId: id, status: "closed" };
 	}
 
+	continuation(id: string) {
+		const session=this.conversations.get(id);
+		if (!session) throw Error('Unknown subagent session');
+		return {options:structuredClone(session.options),taskId:session.taskId};
+	}
+
 	private steer(current: Run, message: string) {
 		if (!current.active || !current.accepting || current.status === "cancelling") throw new Error("Run ending or inactive");
 		if (current.agent) current.agent.steer({ role: "user", content: [{ type: "text", text: message }], timestamp: Date.now() });
@@ -489,16 +280,12 @@ export class SessionRuns {
 		signal?.throwIfAborted();
 		this.store?.check();
 		const run = this.get(id);
-		this.checkBinding(run.taskId, binding);
+		this.conversations.check(run.taskId, binding);
 		const owner = run.requestOwner;
 		if (!owner || owner.owner !== ctx.sessionManager.getSessionId() || owner.cwd !== ctx.cwd)
 			throw new Error("Run does not accept direct steering");
 		if (!message.trim() || message.length > 16000) throw new Error("Invalid message");
 		return this.steer(run, message);
-	}
-
-	private checkBinding(owner: string | undefined, binding: Binding) {
-		if (owner !== binding.taskId || (owner && binding.independent)) throw Error("Subagent task mismatch. Select the owning task or spawn a new session.");
 	}
 
 	async send(ctx: ExtensionToolContext, id: string, message: string, mode: "steer" | "follow_up" = "follow_up", signal?: AbortSignal, binding: Binding = {}) {
@@ -507,8 +294,8 @@ export class SessionRuns {
 		this.store?.check();
 		const session = this.conversations.get(id);
 		if (!session || session.owner !== ctx.sessionManager?.getSessionId() || session.cwd !== ctx.cwd) throw new Error("Unknown subagent session");
-		this.checkBinding(session.taskId, binding);
-		if (builtins.get(session.options.role ?? "analysis").requiresRead && !ctx.tools.some(tool => tool.name === "read")) throw new Error("Workspace read unavailable");
+		this.conversations.check(session.taskId, binding);
+		if (this.registry.get(session.options.role ?? this.registry.defaultRole).requiresRead && !ctx.tools.some(tool => tool.name === "read")) throw new Error("Workspace read unavailable");
 		if (!message.trim() || message.length > 16000) throw new Error("Invalid message");
 		if (!ctx.model || `${ctx.model.provider}/${ctx.model.id}` !== (session.parentModel ?? session.model)) throw new Error("Restore the original model to resume this session");
 		const [current] = this.pending(id);
@@ -518,8 +305,13 @@ export class SessionRuns {
 	private closed = false;
 	private observer?: (terminal?: RunSummary) => void;
 
-	private deliveryTimer?: ReturnType<typeof setTimeout>;
-	private receipts = new Map<string, ReturnType<typeof setTimeout>>();
+ private readonly messenger = new Messenger({
+  idle: () => this.host?.idle() ?? false,
+  send: (batch, results) => this.host!.send(batch, results),
+  runs: () => this.runs.values(), save: () => this.save(),
+  result: run => this.result(run), communication: run => this.communication(run),
+  wake: () => { for (const wake of this.requestListeners) wake(); },
+ });
 	private host?: { started?(run: RunSummary): void; resources?(): import("./subagent-delegation.ts").AgentResources | undefined; settings?(): ReturnType<ExtensionAPI["getSettings"]>["compaction"]; idle(): boolean; send(batch: string, results: unknown[]): void; warn?(): void };
 
 	private readonly capacity: ReturnType<typeof subagentCapacity>;
@@ -543,7 +335,7 @@ export class SessionRuns {
 			if (state === "normal") this.alerts.delete(run.runId);
 			else this.alerts.set(run.runId, state);
 			if (state === "stalled") {
-				this.channel(run).alert(run.status === "queued" ? "Queue delay: inspect slots and earlier runs." : "No recent activity. Check the current tool before intervening.");
+				this.channel(run).alert(run.status === "queued" ? "Queue delay: inspect the preceding conversation run." : "No recent activity. Check the current tool before intervening.");
 			}
 		}
 		if (changed) this.notify();
@@ -581,7 +373,9 @@ export class SessionRuns {
 			elapsedMs, started, completed, reclaimed, rejected, averageQueueMs: started ? queueWaitMs / started : 0,
 			completedPerMinute: elapsedMs ? completed * 60000 / elapsedMs : 0 };
 	}
-	constructor(observer?: (terminal?: RunSummary) => void, host?: SessionRuns["host"], store?: ReturnType<typeof sessionStore>) {
+	constructor(observer?: (terminal?: RunSummary) => void, host?: ConsumerRuns["host"], store?: ReturnType<typeof sessionStore>, registry = new AgentRegistry(), privateDirect = false) {
+		this.direct = privateDirect;
+		this.registry = registry;
 		this.store = store;
 		try {
 			this.capacity = subagentCapacity();
@@ -595,9 +389,6 @@ export class SessionRuns {
 
 	private requestListeners = new Set<() => void>();
 
-	private messages() {
-		return [...this.runs.values()].filter(run => !run.muted && run.active && run.channel?.ready && !run.waiters);
-	}
 
 	private communication(run: Run) {
 		const archived = this.archiveLog.get(run.runId);
@@ -617,6 +408,7 @@ export class SessionRuns {
 		signal?.throwIfAborted();
 		const decision = await run.channel.reply(reply, async file => {
 			const abort = signal ? AbortSignal.any([signal, run.controller.signal]) : run.controller.signal;
+			const {workspaceTools}=await import('./subagent-workspace.ts');
 			const temporary = await workspaceTools(ctx, [file], [], abort, false);
 			const page = run.worker ? await temporary.baseline(file).then(base => {
 				run.worker!.observe(file, base.sha256);
@@ -633,66 +425,8 @@ export class SessionRuns {
 		return { runId: id, requestId: reply.requestId, decision };
 	}
 
-	// Keep busy-parent results here until Pi settles, so a later wait can still claim them.
-	scheduleDelivery() {
-		if (this.closed || !this.host || this.deliveryTimer || (!this.ready().length && !this.messages().length)) return;
-		this.deliveryTimer = setTimeout(() => {
-			this.deliveryTimer = undefined;
-			if (this.closed || !this.host) return;
-			const runs = this.ready();
-			const messages = this.messages();
-			if (!runs.length && !messages.length) return;
-			const batch = randomUUID();
-			let updatesStaged = false;
-			try {
-				if (!this.host.idle()) return;
-				for (const run of runs) {
-					run.batch = batch;
-					run.delivery = "sending";
-				}
-				// Pi's extension sendMessage returns void. Only message_start confirms receipt.
-				this.receipts.set(batch, setTimeout(() => this.receipt(batch, false, true), 30000));
-				const results = runs.map(run => {
-					const { delivery: _delivery, ...result } = this.result(run);
-					return result;
-				});
-				this.save();
-				const updates = messages.map(run => {
-					const update = this.communication(run);
-					run.channel!.stage(batch);
-					return { ...update, updates: update.updates?.filter(item => item.delivery === "pending"),
-						request: update.requestDelivery === "pending" ? update.request : undefined,
-						waitingForReply: update.requestDelivery === "pending" };
-				});
-				updatesStaged = true;
-				this.host.send(batch, [...updates, ...results]);
-			} catch {
-				this.receipt(batch, false);
-				if (updatesStaged && messages.some(run => run.channel?.ready)) this.scheduleDelivery();
-				for (const run of runs) if (run.delivery === "pending") run.delivery = "failed";
-				this.save();
-			}
-		}, 50);
-	}
-
-	private ready() {
-		return [...this.runs.values()].filter(run => !run.muted && !run.active && !run.waiters && run.delivery === "pending");
-	}
-
-	receipt(batch: string, accepted = true, uncertain = false) {
-		clearTimeout(this.receipts.get(batch));
-		this.receipts.delete(batch);
-		for (const run of this.runs.values()) {
-			run.channel?.receipt(batch, accepted ? "delivered" : uncertain ? "unknown" : "failed");
-			if (run.batch !== batch || run.delivery === "collected") continue;
-			run.delivery = accepted ? "delivered" : "failed";
-			if (accepted) { run.batch = undefined; run.settledDeliveryAt ??= Date.now(); }
-		}
-		// Failed or unconfirmed sends can make urgent notices actionable again.
-		if (!accepted) for (const wake of this.requestListeners) wake();
-		this.save();
-	}
-
+ scheduleDelivery() { if (this.host) this.messenger.scheduleDelivery(); }
+ receipt(batch: string, accepted = true, uncertain = false) { this.messenger.receipt(batch, accepted, uncertain); }
 	private notify(terminal?: RunSummary) {
 		if (this.closed) return;
 		try { this.observer?.(terminal); } catch { /* A detached UI must not block scheduling. */ }
@@ -700,13 +434,9 @@ export class SessionRuns {
 
 	private drain() {
 		if (this.closed) return;
-		let slots = this.capacity.concurrency - [...this.runs.values()].filter(run => run.active && run.status !== "queued").length;
 		for (const run of this.runs.values()) {
-			if (slots <= 0) break;
 			if (run.muted || run.status !== "queued" || !run.start) continue;
 			if (run.agentId && this.pending(run.agentId)[0] !== run) continue;
-			slots--;
-			// begin reserves the slot synchronously, before any asynchronous preparation.
 			void run.start().catch(() => run.finish("failed", "Could not prepare queued run"));
 		}
 	}
@@ -720,7 +450,7 @@ export class SessionRuns {
 		request = structuredClone(request);
 		const { task, files = [], directories = [] } = request;
 		const { modelRegistry } = ctx;
-		const resolved = builtins.resolve(request, ctx, thinkingLevel);
+		const resolved = this.registry.resolve(request, ctx, thinkingLevel, binding.grant);
 		const { role, model, plan } = resolved;
 		const taskId = plan.taskId ?? binding.taskId;
 		if ((taskId && binding.independent) || (binding.nodeId && !taskId) || (binding.taskId && binding.taskId !== taskId))
@@ -728,10 +458,10 @@ export class SessionRuns {
 		const { grants } = plan;
 		thinkingLevel = resolved.thinking;
 		// Registered roles share a profile. Drafts use Explorer budgets but Worker tools.
-		const profile = resolved.capability === "draft" ? "worker" : role.profile;
+		const profile = resolved.policy.budgetProfile;
 		if (typeof modelRegistry.hasConfiguredAuth !== "function" || typeof modelRegistry.getAvailableOfType !== "function")
 			throw new Error("Session requires a Pi ModelRegistry");
-		const defaults = limits(role.profile, previous ? {} : undefined, profile);
+		const defaults = binding.grant ? { maxTokens:Number.MAX_SAFE_INTEGER, maxTurns:30, timeoutMs:600000 } : limits(role.profile, previous ? {} : undefined, profile);
 		const { preset } = resolved;
 		const budget = (key: "maxTokens" | "maxTurns" | "timeoutMs") => {
 			const requested = request[key] ?? defaults[key];
@@ -742,15 +472,13 @@ export class SessionRuns {
 		if (!Number.isSafeInteger(maxTokens) || maxTokens < 1) throw new Error("Invalid token budget");
 		if (!model || !modelRegistry.streamSimple) throw new Error("No active Pi model runtime");
 		if (previous && (`${model.provider}/${model.id}` !== previous.model || thinkingLevel !== previous.thinking)) throw new Error("Restore the original role configuration to resume this session");
-		if (!task.trim() || task.length > 16000 || !Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > (role.profile === "analysis" ? 30 : 300) ||
+		if (!task.trim() || task.length > 16000 || !Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > resolved.policy.maxTurns ||
 			!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 600000) throw new Error("Invalid task or execution limits");
 		signal?.throwIfAborted();
 		if (this.closed) throw new Error("Subagent session closed");
-		const queued = !!(previous && this.pending(previous.id).length) || [...this.runs.values()].filter(run => run.active && run.status !== "queued").length >= this.capacity.concurrency;
-		if (queued && [...this.runs.values()].every(run => run.active) && this.runs.size >= this.capacity.maxRecords) {
-			this.counters.rejected++;
-			throw new Error("Subagent queue full");
-		}
+		const stable = previous?.references ?? references([...(binding.conversationRefs ?? []),...(taskId ? [{type:'task',id:taskId}] : [])]);
+		const refs = references([...stable,...(binding.references ?? []),...(binding.nodeId ? [{type:'node',id:binding.nodeId}] : []),...(binding.executionId ? [{type:'execution',id:binding.executionId}] : [])]);
+		const queued = !!(previous && this.pending(previous.id).length);
 		for (const [id, old] of this.runs) {
 			if (this.runs.size < this.capacity.maxRecords) break;
 			if (!old.active && !old.waiters && (old.delivery === "delivered" || old.delivery === "collected")) {
@@ -760,10 +488,6 @@ export class SessionRuns {
 				else this.archiveLog.delete(id);
 				this.counters.reclaimed++;
 			}
-		}
-		if (this.runs.size >= this.capacity.maxRecords) {
-			this.counters.rejected++;
-			throw new Error("Subagent records full. Collect outstanding results with wait.");
 		}
 		const run = new Run(role.id, `${model.provider}/${model.id}`, changed => {
 			if (changed.status === "completed") this.counters.completed++;
@@ -782,6 +506,7 @@ export class SessionRuns {
 			}
 		});
 		run.taskId = taskId;
+		run.references = refs;
 		run.executionId = binding.executionId;
 		run.nodeId = binding.nodeId;
 		run.independent = binding.independent;
@@ -794,25 +519,19 @@ export class SessionRuns {
 		const ownerId = ctx.sessionManager?.getSessionId();
 		if (grants) run.intents = new Set([...(grants.edit ?? []), ...(grants.create ?? [])]);
 		const conversation: Conversation | undefined = !role.resumable ? undefined : previous ?? {
-			engine: "session", createdAt: run.createdAt, lastActivity: run.createdAt, tokens: 0,
+			createdAt: run.createdAt, lastActivity: run.createdAt, tokens: 0,
 			id: randomUUID(), owner: ownerId, cwd: ctx.cwd, model: run.model, thinking: thinkingLevel, history: [], reads: [],
 			parentModel: ctx.model && `${ctx.model.provider}/${ctx.model.id}`,
-			taskId,
+			taskId, references:stable,
 			options: { role: request.role, excludeTools: request.excludeTools, input: request.input, panelTitle: run.panelTitle, files: [...files], directories: [...directories], maxTokens, maxTurns, timeoutMs },
 		};
 		this.runs.set(run.runId, run);
-		if (conversation) {
-			run.resumedFrom = conversation.lastRunId;
-			conversation.lastRunId = run.runId;
-			conversation.lastActivity = Date.now();
-			run.agentId = conversation.id;
-			this.conversations.set(conversation.id, conversation);
-		}
+		if (conversation) this.conversations.bind(conversation, run);
 		this.host?.started?.(run.summary());
-		if (resolved.capability !== "workspace" && resolved.capability !== "candidate")
+		if (resolved.policy.allowRequests)
 			run.requestOwner = { owner: ownerId, cwd: ctx.cwd, reads: conversation?.reads ?? [] };
 		const selected = model;
-		const resources = profile === "agent" || profile === "reviewer" ? this.host?.resources?.() : undefined;
+		const resources = resolved.policy.resources ? this.host?.resources?.() : undefined;
 		const start = async () => {
 			this.alerts.delete(run.runId);
 			run.begin(timeoutMs);
@@ -830,52 +549,15 @@ export class SessionRuns {
 				setWorker: worker => { run.worker = worker; },
 				channel: () => this.channel(run),
 			});
-			enforceTools(resolved.capability, prepared.tools);
-			prepared.tools = restrictTools(profile, prepared.tools, request.excludeTools);
+			try {
 			run.validation = prepared.validation;
-			const { input } = prepared;
 			run.controller.signal.throwIfAborted();
 			if (ctx.sessionManager?.getSessionId() !== ownerId) throw new Error("Parent session changed");
 			if (previous && (!ctx.model || `${ctx.model.provider}/${ctx.model.id}` !== (previous.parentModel ?? previous.model))) throw new Error("Parent model changed");
-			const projection = conversation ?? (profile === "agent" ? {} : undefined);
-			const agent = new Agent({
-				sessionId: run.runId,
-				steeringMode: "all",
-				initialState: { systemPrompt: "", model: selected, thinkingLevel, messages: conversation?.history.slice() ?? [], tools: prepared.tools },
-				streamFn: (m, context, options) => {
-					run.controller.signal.throwIfAborted();
-					return modelRegistry.streamSimple(m, context, options);
-				},
-				transformContext: projection ? contextTransform({
-					conversation: projection, model: selected, settings: this.host?.settings?.(), signal: run.controller.signal, sessionId: run.runId,
-					stream: (m, context, options) => modelRegistry.streamSimple(m, context, options),
-					charge: usage => {
-						const tokens = run.charge(usage, conversation);
-						run.compactionTokens += tokens;
-						return tokens;
-					},
-					exhausted: () => run.usage.total >= maxTokens,
-					commit: () => { if (conversation) this.save(); },
-					failed: () => { run.compactionFailed = true; },
-				}) : undefined,
-				finishTurn: ({ message }) => {
-					run.turns++;
-					const exhausted = run.turns >= maxTurns || run.usage.total >= maxTokens;
-					run.accepting = !exhausted && (message.stopReason === "toolUse" || agent.hasQueuedMessages());
-					if (conversation && message.stopReason === "toolUse" && !run.controller.signal.aborted) conversation.history = checkpoint(agent);
-					if (conversation) this.save();
-					this.notify();
-					return exhausted ? { action: "end" } : undefined;
-				},
-			});
-			const session = await createRestrictedSession(ctx, agent, prepared.prompt, run.controller.signal, profile);
-			if (run.controller.signal.aborted || ctx.sessionManager?.getSessionId() !== ownerId) {
-				session.dispose();
-				throw new Error("Subagent session preparation interrupted");
-			}
-			if (role.profile === "reviewer" && plan.taskId) run.reviewActivity = new ReviewActivity();
-			void run.execute(agent, JSON.stringify({ ...input, ...(run.additional.length ? { additional: run.additional } : {}) }), maxTurns, maxTokens, conversation, session)
-				.catch(() => run.finish("failed", "Subagent execution failed"));
+			if (resolved.policy.trackReview) run.reviewActivity = new ReviewActivity();
+			await startPiRun({ctx, run, conversation, ownerId, selected, thinkingLevel, allowedTools: Object.freeze(prepared.tools.map(t=>t.name)), prepared, maxTurns, maxTokens,
+				compact: resolved.policy.compact, settings: this.host?.settings?.(), save: () => this.save(), notify: () => this.notify()});
+			} catch(error) { prepared.close?.(); throw error; }
 		};
 		if (queued) {
 			run.start = start;
@@ -980,9 +662,9 @@ export class SessionRuns {
 
 	reviewActivity(id: string) { return this.runs.get(id)?.reviewActivity?.view(); }
 
-	list(taskId?: string) {
-		let intents: ReturnType<SessionRuns["coordination"]>["intents"] | undefined;
-		return [...this.runs.values()].filter(run => taskId === undefined || run.taskId === taskId).map(run => {
+	list(taskId?: string, filter: BusinessRef[] = []) {
+		let intents: ReturnType<ConsumerRuns["coordination"]>["intents"] | undefined;
+		return [...this.runs.values()].filter(run => (taskId === undefined || run.taskId === taskId) && matches(run.references,filter)).map(run => {
 			const { history: _history, ...summary } = this.inspect(run.runId);
 			return { ...summary, ...(run.intents && run.active ? { writeIntents: (intents ??= this.coordination().intents).filter(item => item.runs.includes(run.runId)) } : {}) };
 		});
@@ -1004,6 +686,7 @@ export class SessionRuns {
 		const candidate = this.book.get(ref);
 		const controller = this.applying = new AbortController();
 		try {
+			const {applyCandidate}=await import('./subagent-apply.ts');
 			const outcome = await applyCandidate(ctx, candidate, AbortSignal.any([signal, controller.signal]), journal => {
 				const copy = structuredClone(journal);
 				store.save({ ...this.snapshot(), application: copy });
@@ -1026,12 +709,13 @@ export class SessionRuns {
 	}
 
 	physical(ctx: ExtensionToolContext, ref: Ref, include: string[], check: string | undefined, signal: AbortSignal) {
-		return physicalCheck(ctx, () => { this.requireWriter(); return this.book.get(ref); }, include, check, signal);
+		return import('./subagent-physical.ts').then(({physicalCheck})=>physicalCheck(ctx, () => { this.requireWriter(); return this.book.get(ref); }, include, check, signal));
 	}
 
 	async merge(ctx: ExtensionToolContext, ref: Ref, signal: AbortSignal) {
 		this.requireWriter();
 		const source = this.book.get(ref);
+		const {mergeCandidate}=await import('./subagent-merge.ts');
 		const merged = await mergeCandidate(ctx, source, signal);
 		this.requireWriter();
 		if (this.application || this.applying || this.book.get(source).status !== "submitted") throw new Error("Stale merge source");
@@ -1093,8 +777,9 @@ export class SessionRuns {
 		const targets = ids.map(id => this.get(id));
 		const owned = new Set(targets);
 		const ready = () => mode === "all" ? targets.every(run => !run.active) : targets.some(run => !run.active);
-		const blocked = () => targets.find(run => run.active && run.channel?.request) ?? [...this.runs.values()].find(item =>
-			item.active && !item.waiters && item.channel?.request) ?? [...this.runs.values()].find(item =>
+		const candidates = () => this.direct ? targets : [...this.runs.values()];
+		const blocked = () => targets.find(run => run.active && run.channel?.request) ?? candidates().find(item =>
+			item.active && !item.waiters && item.channel?.request) ?? candidates().find(item =>
 			item.active && (owned.has(item) || !item.waiters) && item.channel?.urgent);
 		signal?.throwIfAborted();
 		for (const run of targets) run.waiters++;
@@ -1160,9 +845,7 @@ export class SessionRuns {
 		this.closed = true;
 		this.store?.close?.();
 		clearInterval(this.monitor);
-		clearTimeout(this.deliveryTimer);
-		for (const timer of this.receipts.values()) clearTimeout(timer);
-		this.receipts.clear();
+		this.messenger.close();
 		this.host = undefined;
 		this.observer = undefined;
 		if (!this.readOnly) for (const run of this.runs.values()) run.stop("cancelled");
@@ -1170,5 +853,73 @@ export class SessionRuns {
 		this.archived.clear();
 		this.conversations.clear();
 		this.runs.clear();
+	}
+}
+
+import { scopedClient, type ClientPolicy } from './subagent-client.ts';
+export type { ConsumerRuns };
+
+// Only the coordinator owns the parent lifetime. Pi receives the interactive scope.
+export class SubagentRuntime {
+	readonly main: ConsumerRuns;
+	private scopes = new Map<string, {authority:symbol; runs:ConsumerRuns; observed:boolean}>();
+	private readonly dormant: Map<string, Checkpoint[]>;
+	private archiveFor: ReturnType<typeof archiveScopes>;
+	private catalog: AgentRegistry;
+	private disposed = false;
+	private listeners = new Map<string, Set<() => void>>();
+	constructor(observer?: (terminal?: RunSummary) => void, host?: ConstructorParameters<typeof ConsumerRuns>[1], store?: ReturnType<typeof sessionStore>, registry = new AgentRegistry()) {
+		const dormant = new Map<string, Checkpoint[]>();
+		const archive = archiveScopes(store, (key, data) => dormant.set(key, recover(data)));
+		this.main = new ConsumerRuns(observer, host, archive(), registry);
+		this.dormant = dormant;
+		this.archiveFor=archive;
+		this.catalog=registry;
+	}
+	businessActivity(taskId:string){
+		const rows = this.main.list(taskId), attention = this.main.attention(taskId);
+		// Inspect inert checkpoints until the trusted caller reconnects. Never recreate its tools.
+		for (const records of this.dormant.values()) for (const item of records) {
+			if (item.checked || item.taskId !== taskId) continue;
+			const reason = item.status !== 'completed' ? item.status : item.review ? 'review_feedback' :
+				item.delivery !== 'collected' ? 'reconcile_result' : undefined;
+			if (reason) attention.needsAttention.push({runId:item.runId, taskId, reason});
+		}
+		for(const {observed,runs} of this.scopes.values()){
+			if(!observed)continue;
+			rows.push(...runs.list(taskId));
+			const more=runs.attention(taskId);
+			attention.needsAttention.push(...more.needsAttention);
+			attention.applicationPending ||= more.applicationPending;
+			if(more.persistence==='failed')attention.persistence='failed';
+		}
+		return {rows,attention};
+	}
+	client(ctx: ExtensionToolContext, thinking: Thinking, policy: ClientPolicy) {
+		const registry = policy.registry ?? this.catalog;
+		const key = policy.consumer;
+		if (this.disposed || this.main.readOnly || !/^[a-z][a-z0-9.-]{0,62}$/.test(key) || key==='main') throw Error('Unavailable consumer');
+		if(typeof policy.authority!=='symbol')throw Error('Missing consumer authority');
+		const existing = this.scopes.get(key);
+		if(existing && existing.authority!==policy.authority)throw Error('Consumer already bound');
+		let scope=existing?.runs;
+		if (!scope) {
+			const observers=new Set<() => void>();
+			this.listeners.set(key,observers);
+			const observed = this.dormant.has(key) || !!policy.observeBusiness;
+			scope=new ConsumerRuns(()=>{for (const fn of observers) {try {fn()} catch { /* isolate observers */ }}},undefined,this.archiveFor(key, observed),registry,true);
+			this.scopes.set(key,{authority:policy.authority,runs:scope,observed});
+			this.dormant.delete(key);
+		}
+		return scopedClient(scope,ctx,thinking,policy,this.listeners.get(key)!,()=>!this.disposed);
+	}
+	shutdown() {
+		if(this.disposed)return;
+		this.disposed=true;
+		for(const set of this.listeners.values())set.clear();
+		for(const scope of this.scopes.values())scope.runs.shutdown();
+		this.scopes.clear(); this.listeners.clear();
+		this.dormant.clear();
+		this.main.shutdown();
 	}
 }

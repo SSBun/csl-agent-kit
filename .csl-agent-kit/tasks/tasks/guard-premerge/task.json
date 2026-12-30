@@ -1,0 +1,249 @@
+{
+  "schema": "task/v3",
+  "id": "guard-premerge",
+  "title": "Guard 2.0 候选替换合并前验收",
+  "version": 11,
+  "updatedAt": "2026-12-29T06:17:21.180Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T05:56:45.372Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "checks",
+      "description": "正式发现路径、宿主安全、交互、安装与回归的替换判定"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "candidate",
+      "description": "隔离候选入口集成及实际安装测试",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "复跑全部验收并记录合并条件",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T05:56:55.387Z",
+  "states": {
+    "candidate": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:56:55.482Z",
+      "result": "通过正式 CLI 注册及自动加载，实测读取焦点、三路 Attempt 归属、权限、终端面板与管理更新。候选限只读 Goal。",
+      "finishedAt": "2026-12-29T06:04:23.367Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T06:04:23.471Z",
+      "result": "暂缓切换。Pi 1.11.0 自动发现四条终端链通过，安装 SDK 8 项、核心 64 项、本地模型 5 项、Task 25 项、Subagent 45 项通过。独立探针复现 Loop 创建被拒，业务评估、恢复及完整故障重放受限，见验收报告。",
+      "finishedAt": "2026-12-29T06:15:30.610Z"
+    }
+  },
+  "results": {
+    "checks": "暂缓切换。Pi 1.11.0 自动发现四条终端链通过，安装 SDK 8 项、核心 64 项、本地模型 5 项、Task 25 项、Subagent 45 项通过。独立探针复现 Loop 创建被拒，业务评估、恢复及完整故障重放受限，见验收报告。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "out-0",
+      "kind": "report",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/artifacts/results.md"
+    },
+    {
+      "id": "out-1",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/candidate/entry.ts"
+    },
+    {
+      "id": "out-2",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/candidate/identity.ts"
+    },
+    {
+      "id": "out-3",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/src/runtime.mjs"
+    },
+    {
+      "id": "out-4",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/test/premerge.live.mjs"
+    },
+    {
+      "id": "out-5",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/test/terminal.py"
+    },
+    {
+      "id": "out-6",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": "experiments/guard-v2/test/update.integration.mjs"
+    },
+    {
+      "id": "out-7",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/clean.log"
+    },
+    {
+      "id": "out-8",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/final.log"
+    },
+    {
+      "id": "out-9",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/host-limit.log"
+    },
+    {
+      "id": "out-10",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/model.log"
+    },
+    {
+      "id": "out-11",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/premerge.log"
+    },
+    {
+      "id": "out-12",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/regression.log"
+    },
+    {
+      "id": "out-13",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/subagents.log"
+    },
+    {
+      "id": "out-14",
+      "kind": "file",
+      "targetIds": [
+        "checks"
+      ],
+      "path": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/task.log"
+    }
+  ],
+  "summary": "暂缓切换。Pi 1.11.0 自动发现四条终端链通过，安装 SDK 8 项、核心 64 项、本地模型 5 项、Task 25 项、Subagent 45 项通过。独立探针复现 Loop 创建被拒，业务评估、恢复及完整故障重放受限，见验收报告。",
+  "review": {
+    "reason": "涉及权限、安装与故障判定",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/artifacts/results.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/clean.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/final.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/host-limit.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/model.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/premerge.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/regression.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/subagents.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-premerge/evidence/task.log"
+      },
+      {
+        "file": "experiments/guard-v2/candidate/entry.ts"
+      },
+      {
+        "file": "experiments/guard-v2/candidate/identity.ts"
+      },
+      {
+        "file": "experiments/guard-v2/src/runtime.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/premerge.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/terminal.py"
+      },
+      {
+        "file": "experiments/guard-v2/test/update.integration.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "75fef9210e0b45b662fbafb2a05506b9a6ad1088e0fe0ebfaf2989859fe3b20d",
+    "snapshot": "snapshot:guard-premerge:75fef9210e0b45b662fbafb2a05506b9a6ad1088e0fe0ebfaf2989859fe3b20d",
+    "unavailable": "独立审查 f7851e0f 超时，无报告。已核对最终安装、独立导出、终端权限、Loop 拒绝及各组测试日志，结论限于隔离验收，暂缓替换。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T06:17:21.180Z",
+      "kind": "review",
+      "text": "独立审查 f7851e0f 超时，无报告。已核对最终安装、独立导出、终端权限、Loop 拒绝及各组测试日志，结论限于隔离验收，暂缓替换。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T06:17:21.180Z",
+    "evidence": "Completion checks passed for snapshot:guard-premerge:75fef9210e0b45b662fbafb2a05506b9a6ad1088e0fe0ebfaf2989859fe3b20d (no report).",
+    "limitations": [
+      "独立审查 f7851e0f 超时，无报告。已核对最终安装、独立导出、终端权限、Loop 拒绝及各组测试日志，结论限于隔离验收，暂缓替换。"
+    ]
+  },
+  "completedAt": "2026-12-29T06:17:21.180Z"
+}

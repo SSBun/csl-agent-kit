@@ -157,12 +157,12 @@ timeoutMs: 120000
 {"role":"agent","task":"读取项目命令并查找适用流程","files":["package.json"],"input":{"tools":["sop_search"],"skills":[]}}
 ```
 
-- Agent 默认可用 `memory_list` 按关键词检索当前项目经验，再用 `memory_read` 回读本次命中的记录与来源。适合复查遗漏和收尾核验。记忆仅供参考，需用当前证据核实。检索使用本地 FTS5，不加载向量模型，不含用户级记忆，不写入或初始化数据库。工具结果会进入本次子会话的模型上下文。独立 Reviewer 不获得这些工具。
+- Agent 默认可用 `memory_list` 按关键词检索当前项目经验，再用 `memory_read` 回读本次命中的记录与来源。适合复查遗漏和收尾核验。记忆仅供参考，需用当前证据核实。检索使用本地 FTS5，不加载向量模型，不含用户级记忆，不写入或初始化数据库。工具结果会进入本次子会话的模型上下文。Reviewer 可通过宿主取得获准的项目记忆。
 - 敏感任务可设 `input.memory: false`，也可在用户设置中设 `subagent.agent.memory: false` 或使用 `CSL_MEMORY_ENABLED=0` 关闭原生记忆工具。这些开关不限制另行授权的 Shell 或宿主工具。
 - `input.skills` 只能指定宿主已开放的 Skill 名称。主会话经 `read` 读取选中的入口。宿主可提供 Agent Rules，工具调用经 `ctx.executeTool` 触发宿主检查和工具 Hooks。其他会话启动脚本不重复运行。
 - `host_call` 接收 `name` 和 `args`。可请求用户开放且 Pi 允许嵌套调用的宿主工具，包括后续安装的插件。MCP 连接由宿主管理。没有对应工具时不能委派。原生项目记忆读取不依赖这些宿主工具。
-- **宿主写入会直接改变真实文件**。`edit`、`write`、`bash` 和 `mcp__` 工具每次调用都需用户在宿主确认具体参数。要隔离写入，请选择 Worker。无界面时拒绝需要确认的操作。取消不会撤回已产生的外部效果。
-- `sop_search` 在明确委派后可直接调用。用户设置 `subagent.agent.tools` 可预先允许指定的 `mcp:<具体方法>` 或记忆工具，覆盖该工具的所有参数。仅列入允许自动调用的操作。其他调用仍需逐次确认。子代理工具、审批管理、嵌套委派均不开放。Agent 默认最多 30 轮，使用共享调度队列。
+- `host_call` 拒绝委托 `edit`、`write` 和 `bash`。私有草稿使用 Worker。需要原生工具和隔离 Shell 时，使用[独立角色及其权限配置](subagent-system.md)。取消不会撤回已产生的外部效果。
+- Agent 预设通过 `input.tools` 请求 `sop_search`、具体的 `mcp:<方法名>` 或其他已开放工具，宿主在每次调用时检查授权。该预设不开放嵌套委派，默认最多 30 轮。
 
 #### 专业角色
 
@@ -170,7 +170,7 @@ timeoutMs: 120000
 
 用 `csl_subagent_spawn` 创建内置角色。省略 `role` 等同于 `analysis`。`worker` 使用 `input.permissions` 指定私有草稿的精确授权，顶层 `permissions` 会被拒绝。扩展开发者可在工具注册前向[角色注册表](../pi/lib/subagent-registry.ts)注册受信任的 TypeScript 预设，提供参数结构、配置解析、能力、生命周期和准备函数。新增使用现有能力的角色无需修改调度器。不会加载工作区自定义脚本。
 
-独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式默认都能按需只读整个项目。顶层 `files` 和 `directories` 不会缩小读取范围。Reviewer 没有 Shell、写入或权限申请工具。旧版仅含 `candidate_read` 读取能力的预设仍只能查看候选稿。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改文件和递归委派。
+独立审查使用 `role: "reviewer"`。角色自动解析模型和思考强度，不接受调用方传入 `model`。两种模式默认都能按需只读整个项目。顶层 `files` 和 `directories` 不会缩小读取范围。手动 Task 审查可显式启用隔离 Shell 和临时目录写入。旧版 `candidate_read` 声明会被拒绝。两种模式都使用全新会话和[共享审查方法](../pi/lib/subagent-review-method.ts)，按任务描述选择并发与持久化检查，禁止续聊、修改原项目和递归委派。
 
 - `input.mode: "candidate"` 用 `input.ref` 的 `id`、`revision` 和 `digest` 指定候选稿。用 `read({file})` 阅读变更文件，首行 JSON 的 `next` 给出下一次调用参数，直到为 `null`。修改文件自动附带差异。可直接用相同的 `read` 工具查看项目依赖。反馈不能授权应用变更。
 - `input.mode: "task"` 要求正式任务已进入 In Review / Pending。用 `input.taskId`、`input.snapshot` 标识任务和审查轮次。`review.files` 列出必读文件，用 `task` 说明事实性审查要求。顶层 `taskId` 仅用于面板分组。无法读取的内容应在报告中注明。
@@ -231,11 +231,11 @@ Explorer 用 `notify_parent` 报告进度，用 `ask_parent` 提问，用 `reque
 
 在 Pi 终端输入 `/subagents` 可查看当前会话的运行列表。选择活动项或排队项可确认取消，选择终态项可查看完整编号和截断信息。列表可手动刷新。编辑器上方实时显示轮次、工具调用和 Token 用量。费用按保留记录中 SDK 提供的正数美元估算汇总，零值或缺失显示不可用，部分可用时标注 `partial`。每个终态仅通知仍打开的所属交互会话一次，关闭时不发送通知。无界面模式也可使用 list 和 wait。
 
-每个会话默认允许 16 个并发，准备材料也占名额。在 `~/.csl-agent-kit/settings.json` 的 `subagent` 对象中设置 `concurrency`（1–64 的整数）和 `maxRecords`（并发数至 128），新建会话运行时生效。默认保留 32 条记录，并发超过 32 时自动增至并发数。若旧配置仅设置了 4–15 条记录，则按该记录数限制默认并发。降低上限后仍可领取旧记录。Worker 的 `candidateId` 是草稿预留编号，只有宿主返回的 `changeSet` 能确认提交。
+独立会话的执行没有全局并发上限。旧设置 `subagent.concurrency` 不再生效。`subagent.maxRecords` 是记录回收目标，默认 32，可设为 1–128 的整数。活跃执行和未领取、未确认送达的结果会保留，因此实际记录数可能超过目标。模型服务限流和宿主内存仍会影响实际吞吐量。详见 [Subagent 组件设计](subagent-system.md)。Worker 的 `candidateId` 是草稿预留编号，只有宿主返回的 `changeSet` 能确认提交。
 
 向 `csl_subagent_list` 传入 `{"metrics":true}` 可查看 `runs` 和 `metrics`。省略参数时仍返回数组。`running` 包含准备和取消中的任务，`queued` 和 `oldestQueuedMs` 表示队列长度与最长等待时间。`unclaimed` 统计尚未领取或确认送达的终态记录。`averageQueueMs` 计算已启动任务的平均等待时间，`completedPerMinute` 按本次运行时存续时间计算每分钟成功数。`reclaimed` 和 `rejected` 统计因容量回收的记录数和拒绝的请求数。累计值随运行时重建清零。
 
-满员后按提交顺序排队，取得名额时才准备材料并启动超时计时。达到记录上限时，优先淘汰最早提交且已被领取或确认送达的终态记录。没有可淘汰记录时拒绝新请求，可先通过 wait 领取已结束的结果。排队时取消不会读取材料。返回 `limit_reached` 时不要将前缀当成完整结论。`truncation` 记录原因和保留、省略的 UTF-16 单元数。最终文本最多保留 65536 个单元，模型提前停止时省略量为 `null`。`maxTurns` 默认 10，Reviewer 默认 30。角色模式上限 300，默认分析上限 30。`timeoutMs` 默认 300000，Reviewer 默认值和各模式上限均为 600000。可选 `maxTokens` 按供应商返回的累计用量在轮次边界检查，含缓存用量，可能超过设定值。超时依赖供应商响应取消。切换会话或重载前请取回所需结果。
+同一子代理会话的 `follow_up` 按顺序执行，开始准备材料时启动超时计时。新请求到达时，系统按需回收最早提交且已被领取或确认送达的终态记录。排队时取消不会读取材料。返回 `limit_reached` 时不要将前缀当成完整结论。`truncation` 记录原因和保留、省略的 UTF-16 单元数。最终文本最多保留 65536 个单元，模型提前停止时省略量为 `null`。`maxTurns` 默认 10，Reviewer 默认 30。角色模式上限 300，默认分析上限 30。`timeoutMs` 默认 300000，Reviewer 默认值和各模式上限均为 600000。可选 `maxTokens` 按供应商返回的累计用量在轮次边界检查，含缓存用量，可能超过设定值。超时依赖供应商响应取消。切换会话或重载前请取回所需结果。
 
 ### 审查设置与确认偏好
 

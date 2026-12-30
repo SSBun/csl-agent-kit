@@ -1,0 +1,13 @@
+{"id":"subagent-v2-acceptance","version":1,"seq":1,"type":"task.created","at":"2026-12-29T11:56:51.836Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":2,"seq":2,"type":"task.start","at":"2026-12-29T11:57:02.015Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":3,"seq":3,"type":"task.node","at":"2026-12-29T11:57:16.332Z","change":{"status":"in_progress","planRevision":1,"nodeId":"extend","nodeStatus":"in_progress"}}
+{"id":"subagent-v2-acceptance","version":4,"seq":4,"type":"task.node","at":"2026-12-29T12:40:17.863Z","change":{"status":"in_progress","planRevision":1,"nodeId":"extend","nodeStatus":"completed"}}
+{"id":"subagent-v2-acceptance","version":5,"seq":5,"type":"task.node","at":"2026-12-29T12:40:23.845Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"in_progress"}}
+{"id":"subagent-v2-acceptance","version":6,"seq":6,"type":"task.node","at":"2026-12-29T12:45:35.665Z","change":{"status":"in_progress","planRevision":1,"nodeId":"run","nodeStatus":"completed"}}
+{"id":"subagent-v2-acceptance","version":7,"seq":7,"type":"task.describe","at":"2026-12-29T12:45:35.757Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":8,"seq":8,"type":"task.result","at":"2026-12-29T12:45:35.850Z","change":{"status":"in_progress","planRevision":1,"targetId":"accept"}}
+{"id":"subagent-v2-acceptance","version":9,"seq":9,"type":"task.note","at":"2026-12-29T12:45:35.944Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":10,"seq":10,"type":"task.assess","at":"2026-12-29T12:45:36.043Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":11,"seq":11,"type":"task.feedback","at":"2026-12-29T12:48:28.433Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":12,"seq":12,"type":"task.report","at":"2026-12-29T12:48:37.641Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-v2-acceptance","version":13,"seq":13,"type":"task.complete","at":"2026-12-29T12:48:52.049Z","change":{"status":"completed","planRevision":1}}

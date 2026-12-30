@@ -2,8 +2,8 @@ import type { AgentRole } from "./subagent-registry.ts";
 import { rolePrompt } from "./subagent-roles.ts";
 import { workspaceTools, evidence } from "./subagent-workspace.ts";
 import { store } from "./task-store.ts";
-import { evaluate, progressSeq, reportSchema, type AssessmentInput } from "./guard-goal.ts";
-export { evaluationRequest } from "./guard-goal.ts";
+import { evaluate, progressSeq, reportSchema, type AssessmentInput } from "./subagent-assessment.ts";
+export { evaluationRequest } from "./subagent-assessment.ts";
 
 // The host supplies the task snapshot. A caller cannot submit substitute evidence.
 export const evaluatorPlan: AgentRole["plan"] = ({ input, files, directories }) => {

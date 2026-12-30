@@ -1,0 +1,63 @@
+Pi 1.11.0 Node v22.22.3
+TypeScript passed
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 2 - partial write retains journal and recovery never writes
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+ok 4 - candidate reviewer requires all pages and rejects revision and workspace drift
+ok 5 - three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 6 - physical view gates creation and command separately and stages only selected content
+ok 7 - aborted application never starts writing
+ok 8 - drafts pin the authorized working text and isolate edits and queries
+ok 9 - invalid scope, host denial, collisions and interrupted reads fail closed
+ok 10 - cleanup protects current parents, changed ownership and stale previews
+ok 11 - archived statistics stay frozen after another instance saves
+ok 12 - Worker session isolates edits, restores frozen candidates and revokes active drafts
+ok 13 - worker edit approval, scope and cumulative budget
+ok 14 - frozen change sets survive restart without grants and reject stale revisions
+ok 15 - two active Workers announce overlapping intents until cancellation
+ok 16 - candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 17 - denial and revocation grant no draft access
+ok 18 - role tools read only on demand, track pagination and invalidate changed evidence
+ok 19 - partial review records limits while an unchecked report has no verdict
+ok 20 - Explorer questions interrupt waits and replies are scoped to a pending request
+ok 21 - repeated questions and progress share no quota and cancellation leaves no reusable approval
+ok 22 - parent receipts isolate batches, preserve findings and allow late acknowledgement
+ok 23 - each analysis has fresh context, parent communication only and an independent run handle
+ok 24 - new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 25 - Pi compaction projects history without replacing the original transcript
+ok 26 - continuations serialize by identity, retain prior answers and close independently
+ok 27 - independent preparation honors read denial and isolates cancellation
+ok 28 - saved conversations restore without replaying runs or reopening closed identities
+ok 29 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 30 - group waits reserve results, expose budgets and release other runs after any
+ok 31 - stalled run alerts interrupt waits and pending questions expire on restart
+ok 32 - deadline cancels a pending question and classifies the failure
+ok 33 - queued follow-up emits one alert and starts after its predecessor
+ok 34 - other run question interrupts an active wait and survives failed sends
+ok 35 - Full Agent recalls only current project hits and verifies their sources
+ok 36 - Agent delegation checks exact grants and isolates parent resources without per-call prompts
+ok 37 - merged and revised drafts retain task ownership after restart
+ok 38 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 39 - Explorer session uses scoped tools even for Pi built-in names
+ok 40 - Analysis always uses a session, including legacy settings and history
+ok 41 - retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+ok 42 - ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+ok 43 - unclaimed terminal records survive backpressure (host=true)
+ok 44 - unclaimed terminal records survive backpressure (host=false)
+ok 45 - terminal events are unique and partial output remains identifiable
+ok 46 - Pi CLI: Main Agent delegates without Task or Guard extensions
+# spawn -> child -> wait -> collected
+ok 47 - Role: API, user and trusted project definitions share resolution
+ok 48 - Session: preserve lineage and isolate pending continuations
+ok 49 - Executor: one terminal transition, dispose driver and cancel deadline
+ok 50 - Permission: disallow duplicate or elevated tools
+ok 51 - Messenger: only matching receipts settle delivery, muted runs stay silent
+ok 52 - Store: reopen original session without leaking to other parents
+ok 53 - Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+# csl_subagent_roles -> csl_subagent_spawn -> csl_subagent_spawn -> csl_subagent_wait -> csl_subagent_send_message -> csl_subagent_wait -> csl_subagent_close -> csl_subagent_sessions -> csl_subagent_spawn -> csl_subagent_cancel -> csl_subagent_wait
+# tests 53
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 5113.138166

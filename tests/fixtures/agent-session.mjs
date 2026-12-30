@@ -41,12 +41,13 @@ export async function delegatedSession() {
       call('write',{path:'approved'}),call('sop_search',{query:'demo'}),answer('done')].map(response=>context=>{
         prompts.push(JSON.stringify(context.messages));return response;
       }));
-    const job=await start({tools:['mcp:lookup','write','sop_search'],skills:['demo']});
+    await assert.rejects(start({tools:['write']}));
+    const job=await start({tools:['mcp:lookup','sop_search'],skills:['demo']});
     assert.equal(job.agentId,undefined);
     assert.equal((await invoke('wait',{runId:job.runId})).output,'done');
-    assert.deepEqual(calls.map(c=>c.name),['read','mcp','write','write','sop_search']);
+    assert.deepEqual(calls.map(c=>c.name),['read','mcp','sop_search']);
     assert.deepEqual(calls[1].args,{tool:'lookup',args:{query:'example'}});
-    assert.deepEqual(calls.slice(2,4).map(c=>c.args),[{path:'first'},{path:'approved'}]);
+    assert.equal(calls.some(c=>c.name==='write'),false);
     assert.equal(approvals.length,0);
     assert.match(prompts[0],/rules-marker/);
     assert.match(prompts[0],/read-marker/);
@@ -73,7 +74,7 @@ export async function delegatedSession() {
     provider.setResponses([()=>{configure([]);return call('project_lookup',{n:2});},answer('revoked')]);
     const pending=await start({tools:['project_lookup']});
     assert.equal((await invoke('wait',{runId:pending.runId})).output,'revoked');
-    assert.equal(calls.length,6);
+    assert.equal(calls.length,4);
     assert.equal(approvals.length,0);
     await assert.rejects(start({tools:['project_lookup']}));
     handlers.get('session_shutdown')({},ctx);

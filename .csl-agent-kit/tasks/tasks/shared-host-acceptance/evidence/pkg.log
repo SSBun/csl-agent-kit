@@ -1,0 +1,126 @@
+Pi 1.11.0
+
+> @ssbun/csl-agent-kit@5.2.0 prepack
+> node bin/check-skill-tree.js
+
+Unmodified npm pack ssbun-csl-agent-kit-5.2.0.tgz sha512-P7wnV6RjqJd/YHd+AXuvytvCSDkNslVQzlCvyAMlm6WPn+RvTDl6+iDr94xJKO+hBMYwLvUQ41S1BAdl2F61rg== 231
+npm warn deprecated @tinyhttp/content-disposition@2.2.4: No longer maintained. Use content-disposition@3 instead.
+PASS prepack and postinstall, offline memory disabled
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+PASS CLI install and repeat registration
+Installed SDK core, separate from CLI host
+TAP version 13
+# (node:80892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 paused undefined  tasks 0
+# Subtest: SDK abort before tool
+ok 1 - SDK abort before tool
+  ---
+  duration_ms: 842.128292
+  type: 'test'
+  ...
+# 1.11.0 blocked undefined dispatch tasks 1
+# Reopened original parent; replay denied
+# Subtest: SDK abort after tool
+ok 2 - SDK abort after tool
+  ---
+  duration_ms: 565.328291
+  type: 'test'
+  ...
+# (node:80893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,repair tasks 1
+# Subtest: Goal: same Task closes, reopens and meets the original criterion
+ok 3 - Goal: same Task closes, reopens and meets the original criterion
+  ---
+  duration_ms: 1731.986125
+  type: 'test'
+  ...
+# (node:81969) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved dispatch,dispatch tasks 2
+# Subtest: Hybrid A: check aggregate before and after runs, stop on objective
+ok 4 - Hybrid A: check aggregate before and after runs, stop on objective
+  ---
+  duration_ms: 1814.428625
+  type: 'test'
+  ...
+# (node:81988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,repair,dispatch,repair tasks 2
+# Subtest: Hybrid B: repair each run before starting the next
+ok 5 - Hybrid B: repair each run before starting the next
+  ---
+  duration_ms: 2417.318792
+  type: 'test'
+  ...
+# (node:82172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed achieved continue,continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline false
+ok 6 - Hybrid C: check one task on time, deadline false
+  ---
+  duration_ms: 1283.234209
+  type: 'test'
+  ...
+# 1.11.0 stopped deadline continue tasks 1
+# Subtest: Hybrid C: check one task on time, deadline true
+ok 7 - Hybrid C: check one task on time, deadline true
+  ---
+  duration_ms: 1674.559792
+  type: 'test'
+  ...
+# (node:82284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# 1.11.0 completed limit dispatch,dispatch tasks 2
+# Subtest: Loop: two independent Tasks without goal evaluation
+ok 8 - Loop: two independent Tasks without goal evaluation
+  ---
+  duration_ms: 1348.007167
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6365.210834
+
+Installed auto-discovery: goal
+PASS installed CLI goal 1 tasks 2 attempts
+Installed auto-discovery: loop
+PASS installed CLI loop 2 tasks 2 attempts
+Installed auto-discovery: hybrid-a
+PASS installed CLI hybrid-a 2 tasks 2 attempts
+Installed auto-discovery: hybrid-b
+PASS installed CLI hybrid-b 2 tasks 4 attempts
+Installed auto-discovery: hybrid-c
+PASS installed CLI hybrid-c 1 tasks 1 attempts
+Installed auto-discovery: esc
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS panel rendered, inspect, paused update
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel
+PASS three overlapping SessionRuns, isolated history, wait all
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: parallel-esc
+PASS Esc during wait, three children stopped, unconfirmed chain blocked
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: review
+PASS isolated Reviewer read, registered feedback, owner report
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS forbidden tool and mission change refused
+Installed auto-discovery: restart
+PASS killed parent restored blocked, refused replay
+PASS stop retains slot until explicit evidence confirmation
+Installed auto-discovery: resume
+PASS explicit resume same session same task fresh attempt
+Installed auto-discovery: disabled
+PASS disabled manual task_focus and write

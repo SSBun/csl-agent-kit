@@ -1,13 +1,13 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { matchesKey, truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
-import type { SessionRuns } from "./subagent-runtime.ts";
+import type { ConsumerRuns } from "./subagent-runtime.ts";
 import { panelText } from "./panel-text.ts";
 import { duration } from "./agent-activity.ts";
 import { columns } from "./workspace-preview.ts";
 
 // Treat retained model output as plain text. Opening the viewer never claims a result.
 const clean = (s: string) => s.replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, " ");
-export async function showRun(ctx: ExtensionContext, owner: SessionRuns, id: string, current: () => boolean) {
+export async function showRun(ctx: ExtensionContext, owner: ConsumerRuns, id: string, current: () => boolean) {
 	const t = panelText();
 	await ctx.ui.custom<void>((tui, theme, keys, done) => {
 		let offset = 0, limit = 0, page = 1;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {SessionRuns} from '../../pi/lib/subagent-runtime.ts';
+import {SubagentRuntime} from './registered-runtime.mjs';
 import {AgentSession, ModelRuntime, ModelRegistry} from '@earendil-works/pi-coding-agent';
 import {fauxProvider, fauxToolCall, fauxAssistantMessage} from '@earendil-works/pi-ai';
 
@@ -28,7 +28,7 @@ export async function workerPilot() {
         return {result:{content:[{type:'text',text:'old'}]}};
       }};
     AgentSession.prototype.dispose = function(){closed++;return dispose.call(this);};
-    runs = new SessionRuns(undefined,undefined,store);
+    runs = new SubagentRuntime(undefined,undefined,store).main;
     const tool = (name,args)=>fauxAssistantMessage([fauxToolCall(name,args)],{stopReason:'toolUse'});
     const edit = ()=>tool('edit',{file:'sample',revision:0,oldText:'old',newText:'new-marker'});
     const request = ()=>tool('request_write_access',{file:'sample',reason:'draft'});
@@ -51,7 +51,7 @@ export async function workerPilot() {
     const check = ()=>assert.deepEqual(Object.fromEntries(runs.changes(ref).files.map(f=>[f.file,f.proposed.content])),{sample:'new-marker',extra:'created'});
     check();
     runs.shutdown();
-    runs = new SessionRuns(undefined,undefined,store);
+    runs = new SubagentRuntime(undefined,undefined,store).main;
     check();
     assert.equal(runs.sessions().length,0);
     for (const revoke of [false,true]) {

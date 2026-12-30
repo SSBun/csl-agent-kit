@@ -16,15 +16,18 @@ export interface TaskModeState {
 	paths: Record<TaskModeScope, string | null>;
 }
 const require = createRequire(import.meta.url);
+function taskModes() {
 const taskModesPath = require.resolve("../../skills/meta/task-core-lib/shared/lib/task-mode.js");
 // Pi reloads this TS module, but native createRequire keeps its own CommonJS cache.
 // Evict only this direct, stateless dependency so /reload also picks up mode changes.
 delete require.cache[taskModesPath];
-const taskModes = require(taskModesPath) as {
+return require(taskModesPath) as {
 	resolveTaskMode(options: TaskModeOptions): TaskModeState;
 	saveTaskMode(scope: TaskModeScope, mode: TaskMode, options: TaskModeOptions): string;
 };
-export const { resolveTaskMode, saveTaskMode } = taskModes;
+}
+export const resolveTaskMode = (options: TaskModeOptions) => taskModes().resolveTaskMode(options);
+export const saveTaskMode = (scope: TaskModeScope, mode: TaskMode, options: TaskModeOptions) => taskModes().saveTaskMode(scope,mode,options);
 
 export { THINKING_LEVELS };
 export type ThinkingLevel = (typeof THINKING_LEVELS)[number];
@@ -111,15 +114,11 @@ export function overrides(profile: Profile | "worker", document = readDocument(s
 export const maxSubagentRecords = 128;
 export function subagentCapacity(document = readDocument(settingsPath())) {
 	const values = section(document, "subagent");
-	// Respect smaller record budgets from configurations that predate the new default.
-	const fallback = typeof values.maxRecords === "number" && values.maxRecords >= 4 ? Math.min(16, values.maxRecords) : 16;
-	const concurrency = values.concurrency === undefined ? fallback : values.concurrency;
-	if (typeof concurrency !== "number" || !Number.isSafeInteger(concurrency) || concurrency < 1 || concurrency > 64)
-		throw new Error("subagent.concurrency must be 1–64");
-	const records = values.maxRecords === undefined ? Math.max(32, concurrency) : values.maxRecords;
-	if (typeof records !== "number" || !Number.isSafeInteger(records) || records < concurrency || records > maxSubagentRecords)
-		throw new Error(`subagent.maxRecords must be ${concurrency}–${maxSubagentRecords}`);
-	return { concurrency, maxRecords: records };
+	// Retention is a soft target. Live runs and unread results never compete for slots.
+	const records = values.maxRecords ?? 32;
+	if (typeof records !== "number" || !Number.isSafeInteger(records) || records < 1 || records > maxSubagentRecords)
+		throw new Error(`subagent.maxRecords must be 1–${maxSubagentRecords}`);
+	return { maxRecords: records };
 }
 
 export function limits(profile: Profile, values = overrides(profile), base: AgentType = profile): Limits {

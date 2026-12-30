@@ -1,0 +1,82 @@
+{
+  "taskId": "guard-compositions",
+  "snapshot": "snapshot:guard-compositions:02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/final1.log",
+    ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/final2.log",
+    "experiments/guard-v2/ARCHITECTURE.md",
+    "experiments/guard-v2/src/composition.mjs",
+    "experiments/guard-v2/src/connect.mjs",
+    "experiments/guard-v2/src/evaluator.mjs",
+    "experiments/guard-v2/src/messenger.mjs",
+    "experiments/guard-v2/src/mission-store.mjs",
+    "experiments/guard-v2/src/observer.mjs",
+    "experiments/guard-v2/src/pi-session.mjs",
+    "experiments/guard-v2/src/runtime.mjs",
+    "experiments/guard-v2/src/scheduler.mjs",
+    "experiments/guard-v2/test/abort.e2e.mjs",
+    "experiments/guard-v2/test/evaluator.test.mjs",
+    "experiments/guard-v2/test/goal.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-a.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-b.e2e.mjs",
+    "experiments/guard-v2/test/hybrid-c.e2e.mjs",
+    "experiments/guard-v2/test/loop.e2e.mjs",
+    "experiments/guard-v2/test/messenger.test.mjs",
+    "experiments/guard-v2/test/mission-store.test.mjs",
+    "experiments/guard-v2/test/observer.test.mjs",
+    "experiments/guard-v2/test/pi-host.mjs",
+    "experiments/guard-v2/test/restart.integration.mjs",
+    "experiments/guard-v2/test/runtime.integration.mjs",
+    "experiments/guard-v2/test/scheduler.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "core／TR-1：旧清理函数不得停止重新启动后的事件监听和定时触发。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–158 行；[restart.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/restart.integration.mjs)，第 6–48 行。",
+        "observed": "start 捕获当前 epoch 和本轮 detach。首次清理先递增 epoch，再取消计时器和解除本轮订阅；再次调用旧清理函数时，轮次检查直接返回。已检查反例 start→旧清理→再次 start→重复旧清理：旧闭包不能修改第二轮状态。回归用例分别断言第二轮订阅仍存在、计时后读取次数增加、事件后读取次数增加，并检查当前清理重复调用后订阅归零。"
+      },
+      {
+        "requirement": "core：五能力独立，由单一协调器和配置层组合。",
+        "location": "[src](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src)；[test](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)。",
+        "observed": "已完整读取全部列出的能力、组合入口、配置层、协调器、Pi 连接器和五份能力测试。五能力没有相互导入；connect 注入能力，runtime 执行 Mission 转换，composition 生成统一策略。独立测试覆盖事实快照与退订、计时替换与取消、准入与目标判断、消息单次领取与异常回执、存储版本竞争与父会话隔离。未发现五种组合另建平行协调器的路径。"
+      },
+      {
+        "requirement": "core／tests：取消、过期和迟到结果不得覆盖当前状态；未知效果必须先核对。",
+        "location": "[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 51–111、160–265 行；[runtime.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/runtime.integration.mjs)。",
+        "observed": "评估后检查 epoch、Mission revision 和事实摘要；消息领取再检查轮次、版本、期限与事实。投递前保存 running Attempt，回执仅在活动版本仍一致时结算。停止遇到 Attempt 或预期任务时进入 blocked 并保留 unknown；restore 将遗留 running 转为需核对状态。核对要求宿主确认、对应 Attempt、证据和安全事实。已检查的反例包括评估期间暂停、证据改变、期限到达、停止后迟到回执及进程写入后退出；代码中的版本和核对条件阻止直接覆盖或重放。"
+      },
+      {
+        "requirement": "tests：五组合使用隔离的真实 Pi 会话及 Task v3，并检查各自可观察结果。",
+        "location": "[pi-host.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/pi-host.mjs)；[test](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)中的五组合及 abort 用例；[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 269–368 行；[lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 140–160、284–302 行。",
+        "observed": "每个 scenario 建立临时工作目录、SDK SessionManager、会话和回环模型端点，仅开放 work 工具；业务操作直接调用 Task store。Goal 检查同一任务修复；Loop 检查不同任务、间隔及不评估目标；Hybrid A 检查累计证据；Hybrid B 检查每轮先修复后推进；Hybrid C 检查同一任务的定时继续及到期保留未完成状态。中止用例区分工具前暂停和工具后未知效果，并检查重开原父会话后拒绝直接恢复。Task 的 goalRepair 与审查不可用完成路径确实存在；这些用例没有证明独立审查或开放模型评估。"
+      },
+      {
+        "requirement": "tests：作者所述两个最终批次各 47/47，应与提交的验收内容一致。",
+        "location": "[final1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/final1.log)；[final2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/final2.log)。",
+        "observed": "两份日志均已从头读至结尾，均记录 47 项通过、0 失败、0 取消、0 跳过。两份均包含旧清理后订阅与计时保持有效的回归项、五组合、中止及进程退出恢复项。测试名称和输出与本轮读取的用例相符。这是作者提供的执行记录，不是本轮重新执行的结果。"
+      }
+    ],
+    "risks": [],
+    "previous": [
+      "TR-1：已解决。原问题是旧清理闭包读取并取消当前订阅；当前实现绑定本轮 detach，并用 epoch 阻止重复及过期清理。第二轮定时和事件唤醒均有明确回归断言，两份最终日志均记录该项通过。"
+    ],
+    "authorEvidence": "已核对作者提供的架构说明、全部 review.files、final1 与 final2 完整日志，并直接读取相关 Task v3 入口和生命周期依赖。作者的 47/47 陈述与日志一致；本轮未运行测试，未将日志视为独立运行观测。",
+    "limits": "本轮为只读复核，范围是 core 的 TR-1 修复、五能力组合边界及 tests 的隔离验收。未修改文件、运行测试或调用宿主 CLI。未直接读取本机安装的外部 Pi SDK 实现，SDK 运行行为仅有连接器、宿主代码和作者日志支持。未提供本轮修复 diff，结论基于当前文件内容。生产宿主接入、真实终端 Esc、开放模型独立评估、会话锁及安装包已在架构说明中列为未完成范围，本轮不据此认定缺陷。"
+  },
+  "runId": "81fd111c-ad0b-4b12-9371-83076b003eb9",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [
+    "TR-1：已解决。原问题是旧清理闭包读取并取消当前订阅；当前实现绑定本轮 detach，并用 epoch 阻止重复及过期清理。第二轮定时和事件唤醒均有明确回归断言，两份最终日志均记录该项通过。"
+  ],
+  "checks": "core／TR-1：旧清理函数不得停止重新启动后的事件监听和定时触发。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 113–158 行；[restart.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/restart.integration.mjs)，第 6–48 行。): start 捕获当前 epoch 和本轮 detach。首次清理先递增 epoch，再取消计时器和解除本轮订阅；再次调用旧清理函数时，轮次检查直接返回。已检查反例 start→旧清理→再次 start→重复旧清理：旧闭包不能修改第二轮状态。回归用例分别断言第二轮订阅仍存在、计时后读取次数增加、事件后读取次数增加，并检查当前清理重复调用后订阅归零。\ncore：五能力独立，由单一协调器和配置层组合。 ([src](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src)；[test](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)。): 已完整读取全部列出的能力、组合入口、配置层、协调器、Pi 连接器和五份能力测试。五能力没有相互导入；connect 注入能力，runtime 执行 Mission 转换，composition 生成统一策略。独立测试覆盖事实快照与退订、计时替换与取消、准入与目标判断、消息单次领取与异常回执、存储版本竞争与父会话隔离。未发现五种组合另建平行协调器的路径。\ncore／tests：取消、过期和迟到结果不得覆盖当前状态；未知效果必须先核对。 ([runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/src/runtime.mjs)，第 51–111、160–265 行；[runtime.integration.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/runtime.integration.mjs)。): 评估后检查 epoch、Mission revision 和事实摘要；消息领取再检查轮次、版本、期限与事实。投递前保存 running Attempt，回执仅在活动版本仍一致时结算。停止遇到 Attempt 或预期任务时进入 blocked 并保留 unknown；restore 将遗留 running 转为需核对状态。核对要求宿主确认、对应 Attempt、证据和安全事实。已检查的反例包括评估期间暂停、证据改变、期限到达、停止后迟到回执及进程写入后退出；代码中的版本和核对条件阻止直接覆盖或重放。\ntests：五组合使用隔离的真实 Pi 会话及 Task v3，并检查各自可观察结果。 ([pi-host.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/pi-host.mjs)；[test](file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test)中的五组合及 abort 用例；[store.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/store.js)，第 269–368 行；[lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 140–160、284–302 行。): 每个 scenario 建立临时工作目录、SDK SessionManager、会话和回环模型端点，仅开放 work 工具；业务操作直接调用 Task store。Goal 检查同一任务修复；Loop 检查不同任务、间隔及不评估目标；Hybrid A 检查累计证据；Hybrid B 检查每轮先修复后推进；Hybrid C 检查同一任务的定时继续及到期保留未完成状态。中止用例区分工具前暂停和工具后未知效果，并检查重开原父会话后拒绝直接恢复。Task 的 goalRepair 与审查不可用完成路径确实存在；这些用例没有证明独立审查或开放模型评估。\ntests：作者所述两个最终批次各 47/47，应与提交的验收内容一致。 ([final1.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/final1.log)；[final2.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/guard-compositions/evidence/final2.log)。): 两份日志均已从头读至结尾，均记录 47 项通过、0 失败、0 取消、0 跳过。两份均包含旧清理后订阅与计时保持有效的回归项、五组合、中止及进程退出恢复项。测试名称和输出与本轮读取的用例相符。这是作者提供的执行记录，不是本轮重新执行的结果。",
+  "authorEvidence": "已核对作者提供的架构说明、全部 review.files、final1 与 final2 完整日志，并直接读取相关 Task v3 入口和生命周期依赖。作者的 47/47 陈述与日志一致；本轮未运行测试，未将日志视为独立运行观测。",
+  "limits": "本轮为只读复核，范围是 core 的 TR-1 修复、五能力组合边界及 tests 的隔离验收。未修改文件、运行测试或调用宿主 CLI。未直接读取本机安装的外部 Pi SDK 实现，SDK 运行行为仅有连接器、宿主代码和作者日志支持。未提供本轮修复 diff，结论基于当前文件内容。生产宿主接入、真实终端 Esc、开放模型独立评估、会话锁及安装包已在架构说明中列为未完成范围，本轮不据此认定缺陷。"
+}

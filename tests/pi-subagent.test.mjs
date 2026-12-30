@@ -14,11 +14,11 @@ try {
 }
 
 async function setup(observer, host) {
-  const { SessionRuns } = await import("../pi/lib/subagent-runtime.ts");
+  const { SubagentRuntime } = await import("./fixtures/registered-runtime.mjs");
   const { fauxAssistantMessage } = await import("@earendil-works/pi-ai");
   const { fauxRegistry } = await import('../evals/faux-registry.mjs');
   const provider = fauxRegistry();
-  const runs = new SessionRuns(observer, host);
+  const runs = new SubagentRuntime(observer, host).main;
   const ctx = { cwd: process.cwd(), model: provider.getModel(), modelRegistry: provider };
   return { runs, ctx, provider, fauxAssistantMessage };
 }
@@ -71,7 +71,7 @@ test("partial review records limits while an unchecked report has no verdict", {
     evidence: [{ requirement: "identity", location: "a:1", observed: "read" }],
   }), new Set(["a"])));
   assert.equal(limited.outcome, "no blocking findings");
-  assert.match(limited.limits, /Files not fully read: a/);
+  assert.match(limited.limits, /"partial":\["a"\]/);
   assert.equal(limited.structured.limits, limited.limits);
   assert.throws(() => reviewReport(scope, inspected, "id", "{}"), /Invalid reviewer report/);
   const { snapshot, checks, ...base } = JSON.parse(feedback);
@@ -214,7 +214,7 @@ test("new runs read role budgets, explicit options win and continuation keeps th
 test("Pi compaction projects history without replacing the original transcript", { skip }, async () => {
   let saved;
   const store = { load: () => structuredClone(saved), check() {}, save(data) { saved = structuredClone(data); } };
-  const { SessionRuns } = await import("../pi/lib/subagent-runtime.ts");
+  const { SubagentRuntime } = await import("./fixtures/registered-runtime.mjs");
   const { ctx, provider, fauxAssistantMessage } = await setup();
   const host = { idle: () => false, settings: () => ({ reserveTokens: ctx.model.contextWindow - 200, keepRecentTokens: 30 }) };
   const inputs = [];
@@ -222,7 +222,7 @@ test("Pi compaction projects history without replacing the original transcript",
     inputs.push(JSON.stringify(context.messages));
     return fauxAssistantMessage(answer);
   }));
-  const runs = new SessionRuns(undefined, host, store);
+  const runs = new SubagentRuntime(undefined, host, store).main;
   const first = await runs.spawn(ctx, "off", { task: "original-marker " + "a".repeat(5000) });
   await runs.wait(first.runId);
   const second = await runs.send(ctx, first.agentId, "next-marker " + "b".repeat(1800));
@@ -232,7 +232,7 @@ test("Pi compaction projects history without replacing the original transcript",
   assert.match(inputs[2], /summary-marker/);
   runs.shutdown();
   assert.match(JSON.stringify(saved.conversations[0].history), /original-marker/);
-  const restored = new SessionRuns(undefined, host, store);
+  const restored = new SubagentRuntime(undefined, host, store).main;
   assert.equal(inputs.length, 3);
   const third = await restored.send(ctx, first.agentId, "recent " + "c".repeat(300));
   assert.equal((await restored.wait(third.runId)).output, "last");
@@ -265,7 +265,7 @@ test("continuations serialize by identity, retain prior answers and close indepe
   assert.equal((await runs.wait(first.runId)).output, "first-answer");
 });
 
-test("preparation reserves capacity, honors read denial and isolates cancellation", { skip }, async t => {
+test("independent preparation honors read denial and isolates cancellation", { skip }, async t => {
   isolatedSettings(t)({ concurrency: 4 });
   const { runs, ctx } = await setup();
   let release;
@@ -275,16 +275,8 @@ test("preparation reserves capacity, honors read denial and isolates cancellatio
     return { isError: true, result: { content: [] } };
   };
   const spawn = () => runs.spawn(ctx, "off", { task: "inspect", files: ["package.json"] });
-  const pending = Array.from({ length: 4 }, spawn);
-  const fifth = await spawn();
-  assert.equal(fifth.status, "queued");
-  assert.equal(fifth.startedAt, undefined);
-  const extra = await runs.send(ctx, fifth.agentId, "refine", "steer");
-  assert.equal(extra.runId, fifth.runId);
-  assert.equal(runs.cancel(fifth.runId).status, "cancelled");
-  assert.equal((await runs.wait(fifth.runId)).startedAt, undefined);
-  const sixth = await spawn();
-  assert.equal(sixth.status, "queued");
+  const pending = Array.from({ length: 6 }, spawn);
+  assert.equal(runs.list().filter(run => run.status === 'preparing').length, 6);
   const [first, second] = runs.list();
   const controller = new AbortController();
   const wait = runs.wait(second.runId, controller.signal);
@@ -297,12 +289,11 @@ test("preparation reserves capacity, honors read denial and isolates cancellatio
   assert.equal(settled[0].value.status, "cancelled");
   for (const entry of settled.slice(1)) assert.match(entry.reason.message, /denied/);
   await assert.rejects(runs.spawn(ctx, "off", { task: "inspect", files: ["../file"] }), /relative/);
-  assert.equal((await runs.wait(sixth.runId)).status, "failed");
   assert.equal(runs.list().some(r => r.status === "running"), false);
 });
 
 test("saved conversations restore without replaying runs or reopening closed identities", { skip }, async () => {
-  const { SessionRuns } = await import("../pi/lib/subagent-runtime.ts");
+  const { SubagentRuntime } = await import("./fixtures/registered-runtime.mjs");
   let saved;
   const store = { load: () => structuredClone(saved), current: () => structuredClone(saved), bytes: data => Buffer.byteLength(JSON.stringify(data)), check() {}, save(data) { saved = structuredClone(data); } };
   const { ctx, provider, fauxAssistantMessage } = await setup();
@@ -311,14 +302,14 @@ test("saved conversations restore without replaying runs or reopening closed ide
     calls.push(JSON.stringify(context.messages));
     return fauxAssistantMessage(value);
   }));
-  const first = new SessionRuns(undefined, undefined, store);
+  const first = new SubagentRuntime(undefined, undefined, store).main;
   const a = await first.spawn(ctx, "off", { task: "keep" });
   const original = await first.wait(a.runId);
   const b = await first.spawn(ctx, "off", { task: "close" });
   await first.wait(b.runId);
   first.close(b.agentId);
   first.shutdown();
-  const restored = new SessionRuns(undefined, undefined, store);
+  const restored = new SubagentRuntime(undefined, undefined, store).main;
   assert.deepEqual(restored.sessions().map(s => s.agentId), [a.agentId]);
   assert.deepEqual((await restored.wait(a.runId)).usage, original.usage);
   assert.equal(calls.length, 2);
@@ -401,14 +392,14 @@ test('group waits reserve results, expose budgets and release other runs after a
 });
 
 test('stalled run alerts interrupt waits and pending questions expire on restart', { skip }, async t => {
-  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const { SubagentRuntime } = await import('./fixtures/registered-runtime.mjs');
   const { fauxToolCall } = await import('@earendil-works/pi-ai');
   const { ctx, provider, fauxAssistantMessage } = await setup();
   ctx.sessionManager = { getSessionId: () => 'parent' };
   let data, release;
   const gate = new Promise(resolve => { release = resolve; });
   const store = { load: () => structuredClone(data), save(value) { data = structuredClone(value); }, check() {} };
-  const runs = new SessionRuns(undefined, undefined, store);
+  const runs = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => { release(); runs.shutdown(); });
   provider.setResponses([async () => { await gate; return fauxAssistantMessage([fauxToolCall('ask_parent', { message: 'Which module?' })], { stopReason: 'toolUse' }); }]);
   const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect' }, undefined, { taskId: 'demo' });
@@ -420,7 +411,7 @@ test('stalled run alerts interrupt waits and pending questions expire on restart
   assert.equal(question.status, 'waiting_for_reply');
   assert.equal(runs.inspect(runId).history.at(-1).kind, 'question');
   runs.shutdown();
-  const restored = new SessionRuns(undefined, undefined, store);
+  const restored = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => restored.shutdown());
   assert.equal(restored.inspect(runId).status, 'interrupted');
   assert.equal(restored.inspect(runId).waitingForReply, false);
@@ -444,7 +435,7 @@ test('deadline cancels a pending question and classifies the failure', { skip },
   assert.equal(runs.inspect(runId).request, undefined);
 });
 
-test('queued work emits a single alert, then starts normally when capacity returns', { skip }, async t => {
+test('queued follow-up emits one alert and starts after its predecessor', { skip }, async t => {
   isolatedSettings(t)({ concurrency: 1 });
   const { runs, ctx, provider, fauxAssistantMessage } = await setup();
   let release;
@@ -452,7 +443,7 @@ test('queued work emits a single alert, then starts normally when capacity retur
   t.after(() => { release(); runs.shutdown(); });
   provider.setResponses([async () => { await gate; return fauxAssistantMessage('a'); }, fauxAssistantMessage('b')]);
   const a = await runs.spawn(ctx, 'off', { task: 'busy' });
-  const b = await runs.spawn(ctx, 'off', { task: 'queued' });
+  const b = await runs.send(ctx, a.agentId, 'queued');
   assert.equal(b.status, 'queued');
   runs.checkHealth(Date.now() + 125000);
   runs.checkHealth(Date.now() + 126000);
@@ -505,13 +496,13 @@ async function pilotContext(t) {
   writeFileSync(join(cwd, 'AGENTS.md'), 'private-workspace-marker');
   const { AgentSession, ModelRuntime, ModelRegistry } = await import('@earendil-works/pi-coding-agent');
   const { fauxProvider, fauxAssistantMessage } = await import('@earendil-works/pi-ai');
-  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const { SubagentRuntime } = await import('./fixtures/registered-runtime.mjs');
   const provider = fauxProvider();
   const runtime = await ModelRuntime.create({ authPath: join(cwd, 'auth.json'), modelsPath: null, allowModelNetwork: false, refreshOnCreate: false });
   runtime.registerNativeProvider(provider.provider);
   await runtime.setRuntimeApiKey('faux', 'local-only');
   const ctx = { cwd, model: provider.getModel(), modelRegistry: new ModelRegistry(runtime) };
-  return { configure, ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession };
+  return { configure, ctx, provider, fauxAssistantMessage, SubagentRuntime, AgentSession };
 }
 
 test('Full Agent recalls only current project hits and verifies their sources', { skip }, async () => {
@@ -525,13 +516,13 @@ test('Agent delegation checks exact grants and isolates parent resources without
 });
 
 test('merged and revised drafts retain task ownership after restart', { skip }, async t => {
-  const { ctx, provider, fauxAssistantMessage, SessionRuns } = await pilotContext(t);
+  const { ctx, provider, fauxAssistantMessage, SubagentRuntime } = await pilotContext(t);
   const { fauxToolCall } = await import('@earendil-works/pi-ai');
   ctx.sessionManager = { getSessionId: () => 'parent' };
   ctx.tools = [{ name: 'read' }];
   let data;
   const store = { load: () => structuredClone(data), save(value) { data = structuredClone(value); }, check() {} };
-  const runs = new SessionRuns(undefined, undefined, store);
+  const runs = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => runs.shutdown());
   provider.setResponses([fauxAssistantMessage([fauxToolCall('write', { file: 'new', content: 'candidate' })], { stopReason: 'toolUse' }), fauxAssistantMessage('done')]);
   const job = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', input: { permissions: { create: ['new'] } } }, undefined, { taskId: 'example' });
@@ -541,21 +532,21 @@ test('merged and revised drafts retain task ownership after restart', { skip }, 
   assert.equal(runs.attention('example').needsAttention[0].candidateId, merged.id);
   runs.updateChanges('revise', source, merged);
   runs.shutdown();
-  const restored = new SessionRuns(undefined, undefined, store);
+  const restored = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => restored.shutdown());
   assert.deepEqual(restored.attention('example').needsAttention.map(item => item.candidateId), [source.id]);
   assert.deepEqual(restored.attention('other').needsAttention, []);
 });
 
 test('Reviewer defaults to a fresh Pi session and rejects candidate drift', { skip }, async t => {
-  const { ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession } = await pilotContext(t);
+  const { ctx, provider, fauxAssistantMessage, SubagentRuntime, AgentSession } = await pilotContext(t);
   const { fauxToolCall } = await import('@earendil-works/pi-ai');
   const dispose = t.mock.method(AgentSession.prototype, 'dispose');
   ctx.modelRegistry.getAvailable = () => [ctx.model];
   ctx.tools = [{ name: 'read' }];
   ctx.sessionManager = { getSessionId: () => 'parent' };
   const tool = (name, args) => fauxAssistantMessage([fauxToolCall(name, args)], { stopReason: 'toolUse' });
-  const runs = new SessionRuns();
+  const runs = new SubagentRuntime().main;
   t.after(() => runs.shutdown());
   provider.setResponses([tool('write', { file: 'new', content: 'candidate' }), fauxAssistantMessage('private-author-marker')]);
   const writer = await runs.spawn(ctx, 'off', { role: 'worker', task: 'create', input: { permissions: { create: ['new'] } } });
@@ -586,7 +577,7 @@ test('Reviewer defaults to a fresh Pi session and rejects candidate drift', { sk
 });
 
 test('Explorer session uses scoped tools even for Pi built-in names', { skip }, async t => {
-  const { ctx, provider, fauxAssistantMessage, SessionRuns } = await pilotContext(t);
+  const { ctx, provider, fauxAssistantMessage, SubagentRuntime } = await pilotContext(t);
   const { fauxToolCall } = await import('@earendil-works/pi-ai');
   writeFileSync(join(ctx.cwd, 'allowed'), 'disk-marker');
   ctx.tools = [{ name: 'read' }];
@@ -603,7 +594,7 @@ test('Explorer session uses scoped tools even for Pi built-in names', { skip }, 
     requests.push(structuredClone(context.messages));
     return response;
   }));
-  const runs = new SessionRuns();
+  const runs = new SubagentRuntime().main;
   t.after(() => runs.shutdown());
   const { runId } = await runs.spawn(ctx, 'off', { task: 'inspect', role: 'explorer', files: ['allowed'], timeoutMs: 5000 });
   const question = await runs.wait(runId);
@@ -620,7 +611,7 @@ test('Explorer session uses scoped tools even for Pi built-in names', { skip }, 
 });
 
 test('Analysis always uses a session, including legacy settings and history', { skip }, async t => {
-  const { configure, ctx, provider, fauxAssistantMessage, SessionRuns, AgentSession } = await pilotContext(t);
+  const { configure, ctx, provider, fauxAssistantMessage, SubagentRuntime, AgentSession } = await pilotContext(t);
   const requests = [];
   provider.setResponses(['one-marker', 'two', 'three', 'fresh', 'limited'].map(text => context => {
     requests.push(context.messages);
@@ -629,7 +620,7 @@ test('Analysis always uses a session, including legacy settings and history', { 
   const dispose = t.mock.method(AgentSession.prototype, 'dispose');
   let saved;
   const store = { load: () => structuredClone(saved), current: () => structuredClone(saved), check() {}, save(data) { saved = structuredClone(data); } };
-  let runs = new SessionRuns(undefined, undefined, store);
+  let runs = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => runs.shutdown());
   const first = await runs.spawn(ctx, 'off', { task: 'first' });
   assert.equal((await runs.wait(first.runId)).output, 'one-marker');
@@ -638,7 +629,7 @@ test('Analysis always uses a session, including legacy settings and history', { 
   assert.equal((await follow()).output, 'two');
   runs.shutdown();
   saved.conversations[0].engine = 'core';
-  runs = new SessionRuns(undefined, undefined, store);
+  runs = new SubagentRuntime(undefined, undefined, store).main;
   assert.equal((await follow()).output, 'three');
   assert.match(JSON.stringify(requests[2]), /one-marker/);
   assert.equal((await runs.wait((await runs.spawn(ctx, 'off', { task: 'new' })).runId)).output, 'fresh');
@@ -654,22 +645,22 @@ test('Analysis always uses a session, including legacy settings and history', { 
   }
 });
 
-test('capacity settings validate limits, bound dispatch and preserve unclaimed runs after shrinking', { skip }, async t => {
+test('retention settings allow independent dispatch and preserve unclaimed runs after shrinking', { skip }, async t => {
   const configure = isolatedSettings(t);
-  const { SessionRuns } = await import('../pi/lib/subagent-runtime.ts');
+  const { SubagentRuntime } = await import('./fixtures/registered-runtime.mjs');
   const { subagentCapacity } = await import('../pi/lib/csl-settings.ts');
-  assert.deepEqual(subagentCapacity({}), { concurrency: 16, maxRecords: 32 });
-  assert.deepEqual(subagentCapacity({ subagent: { concurrency: 64 } }), { concurrency: 64, maxRecords: 64 });
-  assert.deepEqual(subagentCapacity({ subagent: { maxRecords: 8 } }), { concurrency: 8, maxRecords: 8 });
-  for (const invalid of [{ concurrency: 0 }, { concurrency: 65 }, { concurrency: 64, maxRecords: 63 }, { concurrency: 1.5 }, { maxRecords: 3 }, { maxRecords: 129 }]) {
+  assert.deepEqual(subagentCapacity({}), { maxRecords: 32 });
+  assert.deepEqual(subagentCapacity({ subagent: { concurrency: 64 } }), { maxRecords: 32 });
+  assert.deepEqual(subagentCapacity({ subagent: { maxRecords: 8 } }), { maxRecords: 8 });
+  for (const invalid of [{ maxRecords: 0 }, { maxRecords: 1.5 }, { maxRecords: 129 }]) {
     configure(invalid);
-    assert.throws(() => new SessionRuns(), /subagent\./);
+    assert.throws(() => new SubagentRuntime().main, /subagent\./);
   }
   configure({ concurrency: 2, maxRecords: 33 });
   const { ctx, provider, fauxAssistantMessage } = await setup();
   let saved, release;
   const store = { load: () => structuredClone(saved), check() {}, save(data) { saved = structuredClone(data); } };
-  const runs = new SessionRuns(undefined, undefined, store);
+  const runs = new SubagentRuntime(undefined, undefined, store).main;
   const gate = new Promise(resolve => { release = resolve; });
   let active = 0, peak = 0;
   provider.setResponses(Array.from({ length: 34 }, () => async () => {
@@ -681,14 +672,14 @@ test('capacity settings validate limits, bound dispatch and preserve unclaimed r
   }));
   const jobs = await Promise.all(Array.from({ length: 33 }, () => runs.spawn(ctx, 'off', { task: 'load' })));
   release();
-  assert.equal(jobs.filter(j => j.status === 'queued').length, 31);
+  assert.equal(jobs.filter(j => j.status === 'queued').length, 0);
   await t.waitFor(() => assert.ok(runs.list().every(j => j.finishedAt)), { interval: 5, timeout: 5000 });
-  assert.equal(peak, 2);
+  assert.equal(peak, 33);
   runs.shutdown();
   configure({ concurrency: 1, maxRecords: 1 });
-  const restored = new SessionRuns(undefined, undefined, store);
+  const restored = new SubagentRuntime(undefined, undefined, store).main;
   t.after(() => restored.shutdown());
-  await assert.rejects(restored.spawn(ctx, 'off', { task: 'full' }), /records full/);
+  assert.equal(restored.list().length, 33);
   for (const job of jobs) assert.equal((await restored.wait(job.runId)).output, 'ok');
   await assert.rejects(restored.spawn(ctx, 'off', { task: 'bad', files: ['../file'] }), /relative/);
   const next = await restored.spawn(ctx, 'off', { task: 'new' });
@@ -696,7 +687,7 @@ test('capacity settings validate limits, bound dispatch and preserve unclaimed r
   assert.equal(restored.list().length, 1);
 });
 
-test('ten full bursts preserve IDs, bounded concurrency, output routing and queued cancellation', { skip }, async t => {
+test('ten full bursts preserve IDs, independent concurrency, output routing and active cancellation', { skip }, async t => {
   isolatedSettings(t);
   const { runs, ctx, provider, fauxAssistantMessage } = await setup();
   t.after(() => runs.shutdown());
@@ -714,10 +705,10 @@ test('ten full bursts preserve IDs, bounded concurrency, output routing and queu
     }));
     const jobs = await Promise.all(Array.from({ length: 32 }, (_, i) => runs.spawn(ctx, 'off', { task: `MARK-${round}-${i}` })));
     try {
-      assert.equal(jobs.filter(job => job.status === 'queued').length, 16);
-      assert.equal(runs.metrics().running, 16);
-      assert.equal(runs.metrics().queued, 16);
-      await assert.rejects(runs.spawn(ctx, 'off', { task: 'overflow' }), /queue full/);
+      assert.equal(jobs.filter(job => job.status === 'queued').length, 0);
+      assert.equal(runs.metrics().running, 32);
+      assert.equal(runs.metrics().queued, 0);
+      await t.waitFor(() => assert.equal(active, 32));
       if (round % 2) for (const i of [16, 19, 25, 31]) runs.cancel(jobs[i].runId);
     } finally { release(); }
     const results = await Promise.all(jobs.map(job => runs.wait(job.runId)));
@@ -725,7 +716,7 @@ test('ten full bursts preserve IDs, bounded concurrency, output routing and queu
       ids.add(result.runId);
       if (round % 2 && [16, 19, 25, 31].includes(i)) {
         assert.equal(result.status, 'cancelled');
-        assert.equal(result.startedAt, undefined);
+        assert.ok(result.startedAt);
         cancelled++;
       } else {
         assert.equal(result.status, 'completed');
@@ -735,9 +726,9 @@ test('ten full bursts preserve IDs, bounded concurrency, output routing and queu
       runs.close(jobs[i].agentId);
     });
   }
-  assert.deepEqual([ids.size, peak, active, completed, cancelled, runs.sessions().length], [320, 16, 0, 300, 20, 0]);
+  assert.deepEqual([ids.size, peak, active, completed, cancelled, runs.sessions().length], [320, 32, 0, 300, 20, 0]);
   const m = runs.metrics();
-  assert.deepEqual([m.started, m.completed, m.reclaimed, m.rejected, m.unclaimed, m.running, m.queued], [300, 300, 288, 10, 0, 0, 0]);
+  assert.deepEqual([m.started, m.completed, m.reclaimed, m.rejected, m.unclaimed, m.running, m.queued], [320, 300, 288, 0, 0, 0, 0]);
   assert.ok(m.averageQueueMs >= 0 && m.completedPerMinute > 0);
 });
 
@@ -753,10 +744,9 @@ for (const hosted of [true, false]) test(`unclaimed terminal records survive bac
     await t.waitFor(() => assert.ok(runs.list().at(-1).finishedAt), { interval: 2, timeout: 5000 });
   }
   assert.equal(runs.metrics().unclaimed, 32);
-  await assert.rejects(runs.spawn(ctx, 'off', { task: 'overflow' }), /records full/);
-  assert.equal(runs.metrics().rejected, 1);
+  const extra = await runs.spawn(ctx, 'off', { task: 'overflow' });
+  assert.equal(runs.metrics().rejected, 0);
   for (const [i, job] of jobs.entries()) assert.equal((await runs.wait(job.runId)).output, `answer-${i}`);
-  const extra = await runs.spawn(ctx, 'off', { task: 'recovery' });
   assert.equal((await runs.wait(extra.runId)).output, 'answer-32');
   assert.equal((await runs.wait(extra.runId)).output, 'answer-32');
 });

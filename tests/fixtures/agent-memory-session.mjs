@@ -4,7 +4,7 @@ import os from 'node:os';
 import { join } from 'node:path';
 import core, { runMemory } from '../../bin/memory/core.js';
 import { projectMemory } from '../../pi/lib/subagent-memory.ts';
-import { SessionRuns } from '../../pi/lib/subagent-runtime.ts';
+import { SubagentRuntime } from './registered-runtime.mjs';
 import { ModelRuntime, ModelRegistry } from '@earendil-works/pi-coding-agent';
 import { fauxProvider, fauxAssistantMessage, fauxToolCall } from '@earendil-works/pi-ai';
 
@@ -40,7 +40,7 @@ export async function memoryProbe() {
     fs.cpSync(cwd,other,{recursive:true});
     const [copy] = projectMemory({...ctx,cwd:other},new AbortController().signal);
     await assert.rejects(copy.execute('id',{query}));
-    runs = new SessionRuns();
+    runs = new SubagentRuntime().main;
     const requests = [];
     const call = (name,args) => fauxAssistantMessage([fauxToolCall(name,args)],{stopReason:'toolUse'});
     p.setResponses([call('memory_list',{query}),call('memory_read',{id}),fauxAssistantMessage('checked'),fauxAssistantMessage('disabled'),fauxAssistantMessage('isolated')].map(response=>c=>{

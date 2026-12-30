@@ -1,0 +1,104 @@
+--- s2-real ---
+qwen3.5:2b [ [ 'csl_subagent_spawn', false, 'running' ] ]  
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+null !== 0
+--- s2-real3 ---
+Inference 2 [ 'csl_subagent_spawn' ]
+Inference 4 [ 'csl_subagent_spawn' ]
+Inference 6 [ 'csl_subagent_spawn' ]
+Inference 2 [ 'ask_parent' ]
+Inference 8 [ 'csl_subagent_wait' ]
+Inference 10 [ 'csl_subagent_wait' ]
+Inference 12 [ 'csl_subagent_wait' ]
+Inference 14 [ 'csl_subagent_wait' ]
+Inference 16 [ 'csl_subagent_wait' ]
+Inference 18 [ 'csl_subagent_wait' ]
+Model turn budget exceeded
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ],
+  [ 'csl_subagent_wait', false, 'waiting_for_reply' ]
+]  400 status code (no body)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+--- s2-real7 ---
+Inference 2 [
+Inference 2 text
+Inference 4 [
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst returned: 85 
+PASS real Pi delegation, exact receipt and answer
+--- s2-real8 ---
+Inference 2 [
+Inference 2 text
+Inference 4 [
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst returned: "I cannot compute 37 + 48 or access any files in this workspace. I can only analyze text provided in the conversation, but no documents were attached to this  
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\b85\b/. Input:
+--- s2-extract ---
+Inference 2 [
+Inference 2 text
+Inference 4 [
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The order number is 72159. 
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\b72159\b/. Input:
+'ask_parent'
+--- s2-live-choose-role ---
+Scenario choose-role
+Inference 2 [
+Inference 4 [
+Inference 6 [
+Inference 8 [
+Inference 10 [
+Inference 2 text
+Inference 12 [
+Inference 14 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The independent analyst calculated 37 + 48 and returned the result: **85**. 
+Rejected before execution: 4
+Receipt 6652bcf1-7f06-4678-9201-549a2e9cb920 I cannot access the workspace or file contents, so I cannot verify the task details. However, I can perform the calculation directly:
+PASS real Pi delegation, exact receipt and answer
+--- s2-live-arithmetic ---
+Scenario arithmetic
+Inference 2 [
+Inference 2 text
+Inference 4 [
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst could not compute 37 + 48 because the task requires executing a command (echo) that is outside its capabilities. The agent only analyzes text provided in the conversati 
+Receipt ed13a373-3c0e-4003-9b97-335c8a4ac183 I cannot access external files or execute commands like `echo "37 + 48"` to compute the result. I can only analyze text provided in the conversation context.
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\b85\b/. Input:
+--- s2-v3-extract ---
+Scenario attachment
+Inference 2 [
+Inference 2 text
+Inference 4 [
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The order number is 56495. 
+Receipt a766dc4d-0e7d-4022-bec8-fbc9d97d32cf 56495
+PASS real Pi delegation, exact receipt and answer

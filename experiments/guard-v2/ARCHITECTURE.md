@@ -11,8 +11,8 @@ export PI_SDK="$(npm root -g)/@earendil-works/pi-coding-agent/dist/index.js"
 node --test experiments/guard-v2/test/*.test.mjs
 node --test experiments/guard-v2/test/*.integration.mjs
 node --test --test-concurrency=3 experiments/guard-v2/test/*.e2e.mjs
-# 以下两项分别需要本机 Ollama 的 qwen3.5:2b 和完整 npm 离线缓存。
-node --test experiments/guard-v2/test/local-model.live.mjs
+# 真实模型用例需要 DEEPSEEK_API_KEY，将合成证据发送至 DeepSeek，可能产生费用。安装验收需要 npm 离线缓存。
+node --test experiments/guard-v2/test/deepseek.live.mjs
 node experiments/guard-v2/test/premerge.live.mjs
 for mode in esc parallel parallel-esc review; do python3 experiments/guard-v2/test/terminal.py "$mode" || exit 1; done
 ```
@@ -51,6 +51,6 @@ for mode in esc parallel parallel-esc review; do python3 experiments/guard-v2/te
 
 [终端测试](test/terminal.py) 单独加载 [隔离扩展](test/sandbox-extension.mjs)、Task Session 和 Subagent。使用真实 Pi CLI、PTY、Esc 字节、三路并行执行和 Reviewer 文件读取。模型请求由回环脚本控制。扩展只为测试开放限定工具、固定任务、聊天管理和只读状态通知。它在回合结束后保持等待以隔离单次观测。这里的权限、UI 和锁验收只覆盖该宿主。独立进程争用同一会话锁时应拒绝第二个写入者，原进程退出后可重新取得锁。
 
-[本地推理](test/local-model.live.mjs) 单独调用 Ollama，分别检查证据可访问性与要求是否满足，包含提示注入样例和真实 Task 修复。模型对提示词和样本敏感，不能授予执行权限或直接解除未知效果阻塞。
+[真实模型评估](test/deepseek.live.mjs) 请求 DeepSeek V4 Flash，推理等级为 low，分别检查证据可访问性与要求是否满足，包含提示注入样例和真实 Task 修复。模型对提示词和样本敏感，不能授予执行权限或直接解除未知效果阻塞。
 
 [安装测试](test/premerge.live.mjs) 离线安装未经修改的 npm 包，执行生命周期脚本及两次 CLI 注册。SDK 夹具位于包外。正式终端通过 Pi 自动发现扩展，覆盖五种组合、权限、面板、子代理、审查、进程重启和禁用场景。终端模型为本地回环脚本，独立 Evaluator 实际读取文件。单独运行终端脚本使用上面的隔离宿主。

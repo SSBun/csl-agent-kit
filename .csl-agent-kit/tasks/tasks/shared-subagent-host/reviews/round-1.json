@@ -1,0 +1,97 @@
+{
+  "taskId": "shared-subagent-host",
+  "snapshot": "snapshot:shared-subagent-host:a092ffc5b36c461a3c901de6557508bb6bcd9b20301b5e0705355e166e9799e3",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "a092ffc5b36c461a3c901de6557508bb6bcd9b20301b5e0705355e166e9799e3",
+  "files": [
+    "docs/subagent-system.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-subagent.ts",
+    "pi/guard-v2/evaluator.mjs",
+    "pi/lib/guard-subagent.ts",
+    "pi/lib/subagent-archive-scopes.ts",
+    "pi/lib/subagent-client.ts",
+    "pi/lib/subagent-conversation.ts",
+    "pi/lib/subagent-executor.ts",
+    "pi/lib/subagent-health.ts",
+    "pi/lib/subagent-inventory.ts",
+    "pi/lib/subagent-references.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/task-subagent.ts",
+    "tests/subagent-faults.test.mjs"
+  ],
+  "structured": {
+    "outcome": "findings",
+    "findings": [
+      {
+        "id": "TR-1",
+        "requirement": "类别：恢复与门控；严重程度：高。共享调用方的归档恢复状态必须参与 Guard 业务空闲检查，不能因调用方尚未重新连接而漏掉待处理记录。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 865、876–901 行；[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 21–25 行。",
+        "trigger": "调用方 A 通过 observeBusiness:true 的客户端产生关联 Task 的执行，未确认结果或通信检查点即关闭父会话。重开后，调用方 A 尚未再次取得客户端，Guard 调用 csl:execution-facts。SessionRuns 构造时只恢复主分区；其他分区只保存在 partitions 中，直到 client() 才创建 ConsumerRuns。businessActivity() 仅遍历已经创建的 scopes，因此不会读取 A 的遗留记录。",
+        "impact": "Target shared：Guard 得到的 rows 和 attention 缺少 A 的中断、未领取结果或审查反馈。若主分区没有其他阻塞项，Guard 可以把业务视为空闲并继续评估或通知 Main Agent。评估后再次读取同样遗漏这些分区，事实摘要比较不能阻止该路径。",
+        "fix": "在恢复时建立参与业务观察的分区记录，或让 businessActivity() 同时读取尚未连接分区的惰性恢复视图。将业务观察属性作为宿主可信配置处理；恢复检查不得重建权限、待答请求或自动重放执行。"
+      },
+      {
+        "id": "TR-2",
+        "requirement": "类别：入口集成；严重程度：中。Guard 允许的 Task 审查入口必须能满足 Reviewer 的实际准备条件。",
+        "location": "[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 370–380 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 293–299 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 187 行。",
+        "trigger": "Guard 管理的 Task 已进入待审状态，Main Agent 调用 Guard 明确允许的 csl_subagent_spawn，role 为 reviewer，input 包含当前 taskId 和 snapshot。Guard 要求 files 和 directories 均为空；调用经 startTaskReview() 到达 Reviewer 的 plan() 后，requireScope(files, directories) 又要求至少一个文件或目录。提供任一范围则被 Guard 拦截，不提供则准备失败。",
+        "impact": "Target shared：Guard 任务轮次中的这条 Task 审查入口没有可成功执行的参数组合。调用返回错误，无法通过该入口取得独立审查结果；重试相同参数不能恢复。",
+        "fix": "统一 Guard 授权条件与 Reviewer 范围契约。例如，由宿主从当前待审快照构造审查范围，并在 Guard 中校验该范围；不要依赖模型补入一个门控必然拒绝的参数。"
+      }
+    ],
+    "evidence": [
+      {
+        "requirement": "共享执行与调用方隔离。",
+        "location": "[subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 18–119 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 888–901 行。",
+        "observed": "各 consumer 使用独立 ConsumerRuns；同名 consumer 的其他 authority 被拒绝。客户端对角色、父会话存活和请求策略执行检查。A 的 runId 交给 B 时，B 在自己的运行集合中查找，不能取得 A 的记录。直接客户端没有 Main Agent 消息投递宿主。"
+      },
+      {
+        "requirement": "分区保存与跨进程写入隔离。",
+        "location": "[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 28–33 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 51–100 行；[subagent-lock.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-lock.ts)，第 20–30 行。",
+        "observed": "分区保存及其缓存更新均为同步操作，没有 await；同一 JS 线程上不能在读取主分区和写入合并快照之间插入 B。跨进程由 SQLite BEGIN IMMEDIATE 持有写锁；未取得锁的实例只读。保存还检查磁盘版本并用 rename 替换归档。未发现此路径的分区覆盖反例。"
+      },
+      {
+        "requirement": "双向通信、授权和取消。",
+        "location": "[subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 96–104 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 406–425、775–825 行；[subagent-parent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-parent.ts)，第 95–124 行。",
+        "observed": "wait 可以返回待答请求，reply 要求匹配 requestId。文件批准先经过客户端 grant，再经过宿主读取。读取期间存在 await；中止后有信号和父会话检查。ParentChannel 的 busy 标志阻止两个回复同时处理同一读取请求。等待中断与取消执行分开处理。"
+      },
+      {
+        "requirement": "恢复不得重放工作，恢复记录应参与业务门控。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 88–171、876–901 行；[subagent-health.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-health.ts)，第 28–36 行。",
+        "observed": "已加载分区中的活动 Run 会转为 interrupted；通信恢复不重建可调用请求和授权。这是有效防护。但非主分区仅在客户端连接时加载，业务汇总不读取尚未加载分区，形成 TR-1。"
+      },
+      {
+        "requirement": "Guard 独立评估，并在评估后检查结果是否仍有效。",
+        "location": "[guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)，第 57–103 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 191–205、267–271 行；[observer.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/observer.mjs)，第 14–21 行。",
+        "observed": "Guard 使用独立 consumer，Task 仅作为评估对象，不成为该执行的业务所有者。评估 await 后比较 epoch、Mission revision 和事实摘要；消息发送前再次执行 admit。普通业务变化若进入事实集合，可使旧评估失效。该防护不能补偿 TR-1 中事实来源本身的遗漏。"
+      },
+      {
+        "requirement": "Task 审查入口和快照约束。",
+        "location": "[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 18–45 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 187–213 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 370–380 行。",
+        "observed": "startTaskReview 校验待审状态、快照、反馈、hold 和 stale；Reviewer 准备及结果消费另有快照校验。Guard 入口对范围参数的禁止与 Reviewer 的 requireScope 冲突，形成 TR-2。"
+      },
+      {
+        "requirement": "保留现有交付机制，不增加全局并发上限。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 438–444、484–494、565–586 行；[subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 43–129 行。",
+        "observed": "独立 spawn 直接准备；同一 Conversation 的续接按 pending 顺序启动。maxRecords 只回收可回收终态记录。新增测试源码包含私有通信、跨 consumer 取消拒绝、分区重开和 Guard 私有评估断言；本轮未执行这些测试，不能据此声称运行时已通过。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已阅读交付说明及新增测试源码。作者在事实包中声称 Pi 1.11.0 三入口类型检查和语法检查通过，并明确未运行单元或端到端测试。本轮未取得对应命令日志，也未重新执行这些检查；这些声明未作为运行时正确性的证明。",
+    "limits": "本轮为只读静态核查。已从头读取 review.files 所列全部文件，并完成各文件的读取续页；另读取了存储、锁、Pi 驱动、通信、角色注册、Evaluator 和 Guard Runtime 等相关依赖。检查了共享运行时的 Git diff 首段，未读取其全部续页，因此差异覆盖不完整。文本搜索工具返回访问范围错误，未能完成全项目调用方搜索；程序式 Task 审查在其他入口中的使用情况未核实。未运行测试、类型检查或真实 Pi 会话，未修改文件、任务状态或运行中的用户会话。没有既有 TR-ID。"
+  },
+  "runId": "7a14e3c1-53e6-40f1-9439-202f993b1182",
+  "mode": "independent subagent",
+  "outcome": "findings",
+  "findings": [
+    "TR-1: 类别：恢复与门控；严重程度：高。共享调用方的归档恢复状态必须参与 Guard 业务空闲检查，不能因调用方尚未重新连接而漏掉待处理记录。 at [subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 865、876–901 行；[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 21–25 行。. 调用方 A 通过 observeBusiness:true 的客户端产生关联 Task 的执行，未确认结果或通信检查点即关闭父会话。重开后，调用方 A 尚未再次取得客户端，Guard 调用 csl:execution-facts。SessionRuns 构造时只恢复主分区；其他分区只保存在 partitions 中，直到 client() 才创建 ConsumerRuns。businessActivity() 仅遍历已经创建的 scopes，因此不会读取 A 的遗留记录。 → Target shared：Guard 得到的 rows 和 attention 缺少 A 的中断、未领取结果或审查反馈。若主分区没有其他阻塞项，Guard 可以把业务视为空闲并继续评估或通知 Main Agent。评估后再次读取同样遗漏这些分区，事实摘要比较不能阻止该路径。. 在恢复时建立参与业务观察的分区记录，或让 businessActivity() 同时读取尚未连接分区的惰性恢复视图。将业务观察属性作为宿主可信配置处理；恢复检查不得重建权限、待答请求或自动重放执行。",
+    "TR-2: 类别：入口集成；严重程度：中。Guard 允许的 Task 审查入口必须能满足 Reviewer 的实际准备条件。 at [csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 370–380 行；[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 293–299 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 187 行。. Guard 管理的 Task 已进入待审状态，Main Agent 调用 Guard 明确允许的 csl_subagent_spawn，role 为 reviewer，input 包含当前 taskId 和 snapshot。Guard 要求 files 和 directories 均为空；调用经 startTaskReview() 到达 Reviewer 的 plan() 后，requireScope(files, directories) 又要求至少一个文件或目录。提供任一范围则被 Guard 拦截，不提供则准备失败。 → Target shared：Guard 任务轮次中的这条 Task 审查入口没有可成功执行的参数组合。调用返回错误，无法通过该入口取得独立审查结果；重试相同参数不能恢复。. 统一 Guard 授权条件与 Reviewer 范围契约。例如，由宿主从当前待审快照构造审查范围，并在 Guard 中校验该范围；不要依赖模型补入一个门控必然拒绝的参数。"
+  ],
+  "risks": [],
+  "previous": [],
+  "checks": "共享执行与调用方隔离。 ([subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 18–119 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 888–901 行。): 各 consumer 使用独立 ConsumerRuns；同名 consumer 的其他 authority 被拒绝。客户端对角色、父会话存活和请求策略执行检查。A 的 runId 交给 B 时，B 在自己的运行集合中查找，不能取得 A 的记录。直接客户端没有 Main Agent 消息投递宿主。\n分区保存与跨进程写入隔离。 ([subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 28–33 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 51–100 行；[subagent-lock.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-lock.ts)，第 20–30 行。): 分区保存及其缓存更新均为同步操作，没有 await；同一 JS 线程上不能在读取主分区和写入合并快照之间插入 B。跨进程由 SQLite BEGIN IMMEDIATE 持有写锁；未取得锁的实例只读。保存还检查磁盘版本并用 rename 替换归档。未发现此路径的分区覆盖反例。\n双向通信、授权和取消。 ([subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 96–104 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 406–425、775–825 行；[subagent-parent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-parent.ts)，第 95–124 行。): wait 可以返回待答请求，reply 要求匹配 requestId。文件批准先经过客户端 grant，再经过宿主读取。读取期间存在 await；中止后有信号和父会话检查。ParentChannel 的 busy 标志阻止两个回复同时处理同一读取请求。等待中断与取消执行分开处理。\n恢复不得重放工作，恢复记录应参与业务门控。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 88–171、876–901 行；[subagent-health.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-health.ts)，第 28–36 行。): 已加载分区中的活动 Run 会转为 interrupted；通信恢复不重建可调用请求和授权。这是有效防护。但非主分区仅在客户端连接时加载，业务汇总不读取尚未加载分区，形成 TR-1。\nGuard 独立评估，并在评估后检查结果是否仍有效。 ([guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)，第 57–103 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 191–205、267–271 行；[observer.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/observer.mjs)，第 14–21 行。): Guard 使用独立 consumer，Task 仅作为评估对象，不成为该执行的业务所有者。评估 await 后比较 epoch、Mission revision 和事实摘要；消息发送前再次执行 admit。普通业务变化若进入事实集合，可使旧评估失效。该防护不能补偿 TR-1 中事实来源本身的遗漏。\nTask 审查入口和快照约束。 ([task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 18–45 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 187–213 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 370–380 行。): startTaskReview 校验待审状态、快照、反馈、hold 和 stale；Reviewer 准备及结果消费另有快照校验。Guard 入口对范围参数的禁止与 Reviewer 的 requireScope 冲突，形成 TR-2。\n保留现有交付机制，不增加全局并发上限。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 438–444、484–494、565–586 行；[subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 43–129 行。): 独立 spawn 直接准备；同一 Conversation 的续接按 pending 顺序启动。maxRecords 只回收可回收终态记录。新增测试源码包含私有通信、跨 consumer 取消拒绝、分区重开和 Guard 私有评估断言；本轮未执行这些测试，不能据此声称运行时已通过。",
+  "authorEvidence": "已阅读交付说明及新增测试源码。作者在事实包中声称 Pi 1.11.0 三入口类型检查和语法检查通过，并明确未运行单元或端到端测试。本轮未取得对应命令日志，也未重新执行这些检查；这些声明未作为运行时正确性的证明。",
+  "limits": "本轮为只读静态核查。已从头读取 review.files 所列全部文件，并完成各文件的读取续页；另读取了存储、锁、Pi 驱动、通信、角色注册、Evaluator 和 Guard Runtime 等相关依赖。检查了共享运行时的 Git diff 首段，未读取其全部续页，因此差异覆盖不完整。文本搜索工具返回访问范围错误，未能完成全项目调用方搜索；程序式 Task 审查在其他入口中的使用情况未核实。未运行测试、类型检查或真实 Pi 会话，未修改文件、任务状态或运行中的用户会话。没有既有 TR-ID。"
+}

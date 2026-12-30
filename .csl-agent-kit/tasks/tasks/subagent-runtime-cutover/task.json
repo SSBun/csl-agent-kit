@@ -1,0 +1,326 @@
+{
+  "schema": "task/v3",
+  "id": "subagent-runtime-cutover",
+  "title": "切换共享 Subagent 唯一执行入口",
+  "version": 11,
+  "updatedAt": "2026-12-29T16:01:21.095Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T15:49:26.644Z",
+  "alignmentTarget": {
+    "outcome": "将仓库内的 Subagent 执行入口完全切换到共享系统，移除旧运行路径。",
+    "doneWhen": [
+      "Main Agent、Task、Guard 和面板使用同一会话协调器及各自作用域，无并行旧执行入口。",
+      "保留现有会话数据、权限、恢复和交付语义，核查引用、类型和打包入口。",
+      "后续相关真实模型验收不再调用本地模型，使用 DeepSeek V4 Flash low 配置。"
+    ],
+    "boundaries": [
+      "不删除用户归档，不重启现有 Pi，不发布，不运行未要求的测试套件。"
+    ]
+  },
+  "scope": "Pi、Task、Guard、接入用例和模型配置",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "cutover",
+      "description": "统一入口和真实模型配置"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "wire",
+      "description": "移除旧入口并切换调用方",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "check",
+      "description": "检查交付",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T15:49:26.717Z",
+  "states": {
+    "wire": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:49:26.806Z",
+      "result": "已完成各入口改接和验收模型切换",
+      "finishedAt": "2026-12-29T15:55:50.663Z"
+    },
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:55:50.787Z",
+      "result": "移除 SessionRuns 继承入口，SubagentRuntime 组合交互和私有作用域，迁移 Pi、Task、面板、中断及夹具。保留归档身份读取。真实模型显式请求 DeepSeek V4 Flash low，未联网验证。Pi 1.11.0 四入口 tsc、JS/Python 语法和 npm 离线 dry-run 通过，231 个文件中仅一个正式 Subagent 扩展。未运行测试。",
+      "finishedAt": "2026-12-29T15:55:51.106Z"
+    }
+  },
+  "results": {
+    "cutover": "移除 SessionRuns 继承入口，SubagentRuntime 组合交互和私有作用域，迁移 Pi、Task、面板、中断及夹具。保留归档身份读取。真实模型显式请求 DeepSeek V4 Flash low，未联网验证。Pi 1.11.0 四入口 tsc、JS/Python 语法和 npm 离线 dry-run 通过，231 个文件中仅一个正式 Subagent 扩展。未运行测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "item-0",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/extensions/csl-subagent.ts"
+    },
+    {
+      "id": "item-1",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-runtime.ts"
+    },
+    {
+      "id": "item-2",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-conversation.ts"
+    },
+    {
+      "id": "item-3",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-inventory.ts"
+    },
+    {
+      "id": "item-4",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/execution-control.ts"
+    },
+    {
+      "id": "item-5",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/task-subagent.ts"
+    },
+    {
+      "id": "item-6",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "pi/lib/run-detail.ts"
+    },
+    {
+      "id": "item-7",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "docs/subagent-system.md"
+    },
+    {
+      "id": "item-8",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/fixtures/agent-memory-session.mjs"
+    },
+    {
+      "id": "item-9",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/fixtures/worker-session.mjs"
+    },
+    {
+      "id": "item-10",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent-storage.test.mjs"
+    },
+    {
+      "id": "item-11",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent-worker.test.mjs"
+    },
+    {
+      "id": "item-12",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/pi-subagent.test.mjs"
+    },
+    {
+      "id": "item-13",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-faults.test.mjs"
+    },
+    {
+      "id": "item-14",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-model.live.mjs"
+    },
+    {
+      "id": "item-15",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "tests/deepseek-fixture.mjs"
+    },
+    {
+      "id": "item-16",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-v2/ARCHITECTURE.md"
+    },
+    {
+      "id": "item-17",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-v2/test/deepseek.live.mjs"
+    },
+    {
+      "id": "item-18",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-v2/test/premerge.live.mjs"
+    },
+    {
+      "id": "item-19",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-v2/test/recipes.py"
+    },
+    {
+      "id": "item-20",
+      "targetIds": [
+        "cutover"
+      ],
+      "kind": "file",
+      "path": "experiments/guard-v2/test/terminal.py"
+    }
+  ],
+  "summary": "移除 SessionRuns 继承入口，SubagentRuntime 组合交互和私有作用域，迁移 Pi、Task、面板、中断及夹具。保留归档身份读取。真实模型显式请求 DeepSeek V4 Flash low，未联网验证。Pi 1.11.0 四入口 tsc、JS/Python 语法和 npm 离线 dry-run 通过，231 个文件中仅一个正式 Subagent 扩展。未运行测试。",
+  "review": {
+    "reason": "运行时替换及调用方隔离",
+    "files": [
+      {
+        "file": "docs/subagent-system.md"
+      },
+      {
+        "file": "experiments/guard-v2/ARCHITECTURE.md"
+      },
+      {
+        "file": "experiments/guard-v2/test/deepseek.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/premerge.live.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/recipes.py"
+      },
+      {
+        "file": "experiments/guard-v2/test/terminal.py"
+      },
+      {
+        "file": "pi/extensions/csl-subagent.ts"
+      },
+      {
+        "file": "pi/lib/execution-control.ts"
+      },
+      {
+        "file": "pi/lib/run-detail.ts"
+      },
+      {
+        "file": "pi/lib/subagent-conversation.ts"
+      },
+      {
+        "file": "pi/lib/subagent-inventory.ts"
+      },
+      {
+        "file": "pi/lib/subagent-runtime.ts"
+      },
+      {
+        "file": "pi/lib/task-subagent.ts"
+      },
+      {
+        "file": "tests/deepseek-fixture.mjs"
+      },
+      {
+        "file": "tests/fixtures/agent-memory-session.mjs"
+      },
+      {
+        "file": "tests/fixtures/worker-session.mjs"
+      },
+      {
+        "file": "tests/pi-subagent-storage.test.mjs"
+      },
+      {
+        "file": "tests/pi-subagent-worker.test.mjs"
+      },
+      {
+        "file": "tests/pi-subagent.test.mjs"
+      },
+      {
+        "file": "tests/subagent-faults.test.mjs"
+      },
+      {
+        "file": "tests/subagent-model.live.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "53486622ad0aa3903a72564ac99b06fef063aee037452b9400ad8029b709d6ff",
+    "snapshot": "snapshot:subagent-runtime-cutover:53486622ad0aa3903a72564ac99b06fef063aee037452b9400ad8029b709d6ff",
+    "unavailable": "Reviewer d5ce828b-9a14-4032-9d86-94a9daf73cf3 在 300 秒后超时，未生成报告。已核对单入口、主作用域及私有客户端、关闭和恢复路径、四入口类型、脚本语法、离线包及模型请求配置。无测试运行或远端推理结论。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T16:01:21.095Z",
+      "kind": "review",
+      "text": "Reviewer d5ce828b-9a14-4032-9d86-94a9daf73cf3 在 300 秒后超时，未生成报告。已核对单入口、主作用域及私有客户端、关闭和恢复路径、四入口类型、脚本语法、离线包及模型请求配置。无测试运行或远端推理结论。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T16:01:21.095Z",
+    "evidence": "Completion checks passed for snapshot:subagent-runtime-cutover:53486622ad0aa3903a72564ac99b06fef063aee037452b9400ad8029b709d6ff (no report).",
+    "limitations": [
+      "Reviewer d5ce828b-9a14-4032-9d86-94a9daf73cf3 在 300 秒后超时，未生成报告。已核对单入口、主作用域及私有客户端、关闭和恢复路径、四入口类型、脚本语法、离线包及模型请求配置。无测试运行或远端推理结论。"
+    ]
+  },
+  "completedAt": "2026-12-29T16:01:21.095Z"
+}

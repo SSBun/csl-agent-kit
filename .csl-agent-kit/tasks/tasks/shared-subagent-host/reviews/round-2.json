@@ -1,0 +1,85 @@
+{
+  "taskId": "shared-subagent-host",
+  "snapshot": "snapshot:shared-subagent-host:e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "e12cbe518e80d513ee258331864402fe12d03b0d47e15e09f7a09cee0b9d6edd",
+  "files": [
+    "docs/subagent-system.md",
+    "pi/extensions/csl-guard.ts",
+    "pi/extensions/csl-subagent.ts",
+    "pi/guard-v2/evaluator.mjs",
+    "pi/lib/guard-subagent.ts",
+    "pi/lib/subagent-archive-scopes.ts",
+    "pi/lib/subagent-client.ts",
+    "pi/lib/subagent-conversation.ts",
+    "pi/lib/subagent-executor.ts",
+    "pi/lib/subagent-health.ts",
+    "pi/lib/subagent-inventory.ts",
+    "pi/lib/subagent-references.ts",
+    "pi/lib/subagent-runtime.ts",
+    "pi/lib/task-subagent.ts",
+    "tests/subagent-faults.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "TR-1：类别为恢复与门控。参与业务观察的调用方在重连前，其遗留记录必须进入 Guard 空闲检查。",
+        "location": "[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 21–36 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 871–896 行。",
+        "observed": "分区保存时写入宿主传入的 observed。父运行时加载归档时，将 observed===true 的分区通信记录交给 recover，建立 dormant 视图。businessActivity 在调用方取得客户端前读取该视图。未确认的中断、审查反馈和未领取结果会进入 needsAttention。原反例中“scopes 尚未建立便漏掉记录”的条件已被此路径阻断。"
+      },
+      {
+        "requirement": "归档写入必须保留其他调用方状态；写入失败不能被当作成功提交。",
+        "location": "[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 30–36 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 69–101 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 72–83、888–894 行。",
+        "observed": "主分区保存保留 consumers；调用方保存只替换本分区。partitions 在 store.save 成功返回后更新。底层保存检查写所有权和磁盘版本，通过临时文件、fsync 和 rename 提交。运行时捕获保存失败并记录 persistenceFailed；已连接且参与观察的分区将该失败状态传给业务事实。未发现本次修复引入成功状态提前发布的路径。"
+      },
+      {
+        "requirement": "调用方重连时必须从惰性视图切换到实时分区，不能出现恢复门控缺口。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 88–99、132–170、621–664、898–913 行。",
+        "observed": "client 先完成 ConsumerRuns 的归档加载，再登记 scopes，最后删除 dormant。构造失败时不会执行删除。已观察分区通过 dormant.has 保留 observed 属性。切换过程没有 await。一次性角色的检查点继续由 archiveLog 和 attention 提供；可恢复执行转换为终态后由实时 attention 提供。checked 记录在两种视图中均被排除。"
+      },
+      {
+        "requirement": "业务恢复状态必须按 Task 过滤，并排除 Guard 自身执行。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 625–626、668–672、879–894 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 38–45 行；[guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)，第 17–20、69–83 行。",
+        "observed": "惰性记录要求 item.taskId 与查询 Task 相同；实时记录和 attention 同样按 taskId 过滤。Task 程序审查明确设置 observeBusiness:true。Guard 策略没有设置该标志，单 Task 评估还清除执行归属 taskId，并使用 subject.task 引用表示证据对象。Guard 分区不会进入默认业务观察集合。"
+      },
+      {
+        "requirement": "Guard 必须消费恢复阻塞项，并在评估后拒绝过期事实。",
+        "location": "[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 112–118 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 86–162 行；[evaluator.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/evaluator.mjs)，第 5–12 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 191–205、267–271 行。",
+        "observed": "execution-facts 入口调用 businessActivity。即使惰性记录没有对应 rows，中断、reconcile_result 和 review_feedback 仍会产生 needsOwner 或 pendingResults，使 gate 暂停或等待。已登记审查报告按 runId 排除 review_feedback，这是明确存在的例外。评估返回后复查 epoch、Mission revision 和完整事实摘要；通知提交前再次检查事实摘要。"
+      },
+      {
+        "requirement": "恢复不得重建可调用权限、待答请求或自动重放执行。",
+        "location": "[subagent-health.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-health.ts)，第 21–37 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 166–170、397–403、898–913 行；[subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 28–40、91–100 行。",
+        "observed": "recover 只转换检查点数据，将活动状态转成 interrupted，将发送中的更新转成 unknown。惰性视图没有实例化 channel、工具或执行。重新连接仍要求宿主提供 symbol authority；恢复的非活动记录不提供待答请求。acknowledge 走 reconcile，只标记检查状态；文件批准仍须满足当前客户端 grant 和活动请求检查。"
+      },
+      {
+        "requirement": "新增验收材料应覆盖 TR-1 的主要反例。",
+        "location": "[subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 37–57、120–152 行。",
+        "observed": "只读检查了用例源码。新增用例构造 observed 的 Task 分区和未观察的 Guard 分区，检查父运行时重开后、调用方重连前后的 interrupted attention，并检查其他 Task 不受影响。另一个用例检查 Guard 聚合评估不贡献业务 rows，以及 pendingResults 和 needsOwner 的 gate 行为。这些断言是覆盖意图，不能作为本轮运行通过的证据。"
+      }
+    ],
+    "risks": [
+      "新增恢复用例使用直接写入的通信检查点，没有在该用例中经真实 Task 审查入口产生归档，也没有覆盖完成审查反馈、未领取结果、确认后再次重开及写入失败。相关代码路径已静态检查，但本轮没有运行观察。"
+    ],
+    "previous": [
+      "TR-1：已解决，类别：恢复与门控。当前代码在父运行时加载时建立 observed 分区的惰性恢复视图，重连成功后切换到实时分区；Guard 消费这些 attention 后会暂停或等待。原报告中调用方尚未重连导致遗留检查点完全缺席的路径已被阻断。此结论限于本轮读取的代码。"
+    ],
+    "authorEvidence": "检查了用户提供的作者结果说明、系统文档及新增用例源码。作者声称 Pi 1.11.0 三入口类型检查、差异检查和用例语法检查通过；未提供对应命令输出，本轮未独立确认这些运行结果。作者说明未运行测试，与本轮限制一致。",
+    "limits": "本轮为只读静态复查，重点是 Target shared 的 TR-1 恢复门控。已从头完整读取 review.files 所列 15 个文件，并读取相关 Store、角色注册及 Guard 观察和运行时依赖；检查了运行时差异。没有运行测试、类型检查、宿主 CLI 或实际 Pi 会话。没有修改文件或任务状态。其他交付范围仅检查了与恢复门控直接相关的入口、权限和取消路径，未作全面审计。本报告不授予完成或发布许可。"
+  },
+  "runId": "66230ec5-9789-4e7b-b6d2-343760de12e4",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "新增恢复用例使用直接写入的通信检查点，没有在该用例中经真实 Task 审查入口产生归档，也没有覆盖完成审查反馈、未领取结果、确认后再次重开及写入失败。相关代码路径已静态检查，但本轮没有运行观察。"
+  ],
+  "previous": [
+    "TR-1：已解决，类别：恢复与门控。当前代码在父运行时加载时建立 observed 分区的惰性恢复视图，重连成功后切换到实时分区；Guard 消费这些 attention 后会暂停或等待。原报告中调用方尚未重连导致遗留检查点完全缺席的路径已被阻断。此结论限于本轮读取的代码。"
+  ],
+  "checks": "TR-1：类别为恢复与门控。参与业务观察的调用方在重连前，其遗留记录必须进入 Guard 空闲检查。 ([subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 21–36 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 871–896 行。): 分区保存时写入宿主传入的 observed。父运行时加载归档时，将 observed===true 的分区通信记录交给 recover，建立 dormant 视图。businessActivity 在调用方取得客户端前读取该视图。未确认的中断、审查反馈和未领取结果会进入 needsAttention。原反例中“scopes 尚未建立便漏掉记录”的条件已被此路径阻断。\n归档写入必须保留其他调用方状态；写入失败不能被当作成功提交。 ([subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)，第 30–36 行；[subagent-store.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-store.ts)，第 69–101 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 72–83、888–894 行。): 主分区保存保留 consumers；调用方保存只替换本分区。partitions 在 store.save 成功返回后更新。底层保存检查写所有权和磁盘版本，通过临时文件、fsync 和 rename 提交。运行时捕获保存失败并记录 persistenceFailed；已连接且参与观察的分区将该失败状态传给业务事实。未发现本次修复引入成功状态提前发布的路径。\n调用方重连时必须从惰性视图切换到实时分区，不能出现恢复门控缺口。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 88–99、132–170、621–664、898–913 行。): client 先完成 ConsumerRuns 的归档加载，再登记 scopes，最后删除 dormant。构造失败时不会执行删除。已观察分区通过 dormant.has 保留 observed 属性。切换过程没有 await。一次性角色的检查点继续由 archiveLog 和 attention 提供；可恢复执行转换为终态后由实时 attention 提供。checked 记录在两种视图中均被排除。\n业务恢复状态必须按 Task 过滤，并排除 Guard 自身执行。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 625–626、668–672、879–894 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 38–45 行；[guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)，第 17–20、69–83 行。): 惰性记录要求 item.taskId 与查询 Task 相同；实时记录和 attention 同样按 taskId 过滤。Task 程序审查明确设置 observeBusiness:true。Guard 策略没有设置该标志，单 Task 评估还清除执行归属 taskId，并使用 subject.task 引用表示证据对象。Guard 分区不会进入默认业务观察集合。\nGuard 必须消费恢复阻塞项，并在评估后拒绝过期事实。 ([csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 112–118 行；[csl-guard.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-guard.ts)，第 86–162 行；[evaluator.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/evaluator.mjs)，第 5–12 行；[runtime.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/guard-v2/runtime.mjs)，第 191–205、267–271 行。): execution-facts 入口调用 businessActivity。即使惰性记录没有对应 rows，中断、reconcile_result 和 review_feedback 仍会产生 needsOwner 或 pendingResults，使 gate 暂停或等待。已登记审查报告按 runId 排除 review_feedback，这是明确存在的例外。评估返回后复查 epoch、Mission revision 和完整事实摘要；通知提交前再次检查事实摘要。\n恢复不得重建可调用权限、待答请求或自动重放执行。 ([subagent-health.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-health.ts)，第 21–37 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 166–170、397–403、898–913 行；[subagent-client.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-client.ts)，第 28–40、91–100 行。): recover 只转换检查点数据，将活动状态转成 interrupted，将发送中的更新转成 unknown。惰性视图没有实例化 channel、工具或执行。重新连接仍要求宿主提供 symbol authority；恢复的非活动记录不提供待答请求。acknowledge 走 reconcile，只标记检查状态；文件批准仍须满足当前客户端 grant 和活动请求检查。\n新增验收材料应覆盖 TR-1 的主要反例。 ([subagent-faults.test.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/tests/subagent-faults.test.mjs)，第 37–57、120–152 行。): 只读检查了用例源码。新增用例构造 observed 的 Task 分区和未观察的 Guard 分区，检查父运行时重开后、调用方重连前后的 interrupted attention，并检查其他 Task 不受影响。另一个用例检查 Guard 聚合评估不贡献业务 rows，以及 pendingResults 和 needsOwner 的 gate 行为。这些断言是覆盖意图，不能作为本轮运行通过的证据。",
+  "authorEvidence": "检查了用户提供的作者结果说明、系统文档及新增用例源码。作者声称 Pi 1.11.0 三入口类型检查、差异检查和用例语法检查通过；未提供对应命令输出，本轮未独立确认这些运行结果。作者说明未运行测试，与本轮限制一致。",
+  "limits": "本轮为只读静态复查，重点是 Target shared 的 TR-1 恢复门控。已从头完整读取 review.files 所列 15 个文件，并读取相关 Store、角色注册及 Guard 观察和运行时依赖；检查了运行时差异。没有运行测试、类型检查、宿主 CLI 或实际 Pi 会话。没有修改文件或任务状态。其他交付范围仅检查了与恢复门控直接相关的入口、权限和取消路径，未作全面审计。本报告不授予完成或发布许可。"
+}

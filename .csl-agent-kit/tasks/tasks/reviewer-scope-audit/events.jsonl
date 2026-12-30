@@ -1,0 +1,13 @@
+{"id":"reviewer-scope-audit","version":1,"seq":1,"type":"task.created","at":"2026-12-29T16:12:07.164Z","change":{"status":"pending","planRevision":1}}
+{"id":"reviewer-scope-audit","version":2,"seq":2,"type":"task.start","at":"2026-12-29T16:12:07.242Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-scope-audit","version":3,"seq":3,"type":"task.node","at":"2026-12-29T16:12:07.335Z","change":{"status":"in_progress","planRevision":1,"nodeId":"scope","nodeStatus":"in_progress"}}
+{"id":"reviewer-scope-audit","version":4,"seq":4,"type":"task.node","at":"2026-12-29T16:31:10.871Z","change":{"status":"in_progress","planRevision":1,"nodeId":"scope","nodeStatus":"completed"}}
+{"id":"reviewer-scope-audit","version":5,"seq":5,"type":"task.node","at":"2026-12-29T16:31:10.959Z","change":{"status":"in_progress","planRevision":1,"nodeId":"live","nodeStatus":"in_progress"}}
+{"id":"reviewer-scope-audit","version":6,"seq":6,"type":"task.node","at":"2026-12-29T16:33:06.710Z","change":{"status":"in_progress","planRevision":1,"nodeId":"live","nodeStatus":"completed"}}
+{"id":"reviewer-scope-audit","version":7,"seq":7,"type":"task.describe","at":"2026-12-29T16:33:06.802Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-scope-audit","version":8,"seq":8,"type":"task.result","at":"2026-12-29T16:33:06.893Z","change":{"status":"in_progress","planRevision":1,"targetId":"audit"}}
+{"id":"reviewer-scope-audit","version":9,"seq":9,"type":"task.note","at":"2026-12-29T16:33:06.984Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"reviewer-scope-audit","version":10,"seq":10,"type":"task.assess","at":"2026-12-29T16:33:07.107Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-scope-audit","version":11,"seq":11,"type":"task.feedback","at":"2026-12-29T16:36:14.518Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-scope-audit","version":12,"seq":12,"type":"task.report","at":"2026-12-29T16:36:22.741Z","change":{"status":"in_review","planRevision":1}}
+{"id":"reviewer-scope-audit","version":13,"seq":13,"type":"task.complete","at":"2026-12-29T16:36:34.787Z","change":{"status":"completed","planRevision":1}}

@@ -1,0 +1,12 @@
+{"id":"merge-subagent-system","version":1,"seq":1,"type":"task.created","at":"2026-12-30T05:31:26.607Z","change":{"status":"pending","planRevision":1}}
+{"id":"merge-subagent-system","version":2,"seq":2,"type":"task.start","at":"2026-12-30T05:31:36.057Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"merge-subagent-system","version":3,"seq":3,"type":"task.node","at":"2026-12-30T05:31:36.226Z","change":{"status":"in_progress","planRevision":1,"nodeId":"cutover","nodeStatus":"in_progress"}}
+{"id":"merge-subagent-system","version":4,"seq":4,"type":"task.node","at":"2026-12-30T05:36:24.155Z","change":{"status":"in_progress","planRevision":1,"nodeId":"cutover","nodeStatus":"completed"}}
+{"id":"merge-subagent-system","version":5,"seq":5,"type":"task.node","at":"2026-12-30T05:36:24.313Z","change":{"status":"in_progress","planRevision":1,"nodeId":"tree","nodeStatus":"in_progress"}}
+{"id":"merge-subagent-system","version":6,"seq":6,"type":"task.node","at":"2026-12-30T05:36:24.403Z","change":{"status":"in_progress","planRevision":1,"nodeId":"tree","nodeStatus":"completed"}}
+{"id":"merge-subagent-system","version":7,"seq":7,"type":"task.describe","at":"2026-12-30T05:36:24.499Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"merge-subagent-system","version":8,"seq":8,"type":"task.result","at":"2026-12-30T05:36:24.605Z","change":{"status":"in_progress","planRevision":1,"targetId":"merge"}}
+{"id":"merge-subagent-system","version":9,"seq":9,"type":"task.assess","at":"2026-12-30T05:36:24.715Z","change":{"status":"in_review","planRevision":1}}
+{"id":"merge-subagent-system","version":10,"seq":10,"type":"task.feedback","at":"2026-12-30T05:38:50.852Z","change":{"status":"in_review","planRevision":1}}
+{"id":"merge-subagent-system","version":11,"seq":11,"type":"task.report","at":"2026-12-30T05:39:15.472Z","change":{"status":"in_review","planRevision":1}}
+{"id":"merge-subagent-system","version":12,"seq":12,"type":"task.complete","at":"2026-12-30T05:39:15.583Z","change":{"status":"completed","planRevision":1}}

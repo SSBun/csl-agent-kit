@@ -1,0 +1,596 @@
+Pi 1.11.0 Node v22.22.3
+TypeScript passed
+TAP version 13
+# (node:85997) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-apply.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:85997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+ok 1 - all files checked before mutation; concurrent application denied; repeat is idempotent
+  ---
+  duration_ms: 86.3935
+  type: 'test'
+  ...
+# Subtest: partial write retains journal and recovery never writes
+ok 2 - partial write retains journal and recovery never writes
+  ---
+  duration_ms: 120.175917
+  type: 'test'
+  ...
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+ok 3 - cross-file drift blocks all writes and coordination reports both overlap types
+  ---
+  duration_ms: 22.424459
+  type: 'test'
+  ...
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+ok 4 - candidate reviewer requires all pages and rejects revision and workspace drift
+  ---
+  duration_ms: 78.529959
+  type: 'test'
+  ...
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+ok 5 - three-way rebase preserves disjoint edits and rejects overlap without writing
+  ---
+  duration_ms: 67.841292
+  type: 'test'
+  ...
+# Subtest: physical view gates creation and command separately and stages only selected content
+ok 6 - physical view gates creation and command separately and stages only selected content
+  ---
+  duration_ms: 132.420333
+  type: 'test'
+  ...
+# Subtest: aborted application never starts writing
+ok 7 - aborted application never starts writing
+  ---
+  duration_ms: 18.340709
+  type: 'test'
+  ...
+# (node:85998) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-overlay.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+ok 8 - drafts pin the authorized working text and isolate edits and queries
+  ---
+  duration_ms: 1846.995125
+  type: 'test'
+  ...
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+ok 9 - invalid scope, host denial, collisions and interrupted reads fail closed
+  ---
+  duration_ms: 14.232
+  type: 'test'
+  ...
+# (node:85999) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-store.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:85999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+ok 10 - cleanup protects current parents, changed ownership and stale previews
+  ---
+  duration_ms: 177.259375
+  type: 'test'
+  ...
+# Subtest: archived statistics stay frozen after another instance saves
+ok 11 - archived statistics stay frozen after another instance saves
+  ---
+  duration_ms: 72.300166
+  type: 'test'
+  ...
+# (node:86000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-runtime.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Worker session isolates edits, restores frozen candidates and revokes active drafts
+ok 12 - Worker session isolates edits, restores frozen candidates and revokes active drafts
+  ---
+  duration_ms: 2276.628583
+  type: 'test'
+  ...
+# Subtest: worker edit approval, scope and cumulative budget
+ok 13 - worker edit approval, scope and cumulative budget
+  ---
+  duration_ms: 33.345417
+  type: 'test'
+  ...
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+ok 14 - frozen change sets survive restart without grants and reject stale revisions
+  ---
+  duration_ms: 28.0965
+  type: 'test'
+  ...
+# Subtest: two active Workers announce overlapping intents until cancellation
+ok 15 - two active Workers announce overlapping intents until cancellation
+  ---
+  duration_ms: 14.506
+  type: 'test'
+  ...
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+ok 16 - candidate review has fresh tools and rechecks the bound revision at retrieval
+  ---
+  duration_ms: 49.420708
+  type: 'test'
+  ...
+# Subtest: denial and revocation grant no draft access
+ok 17 - denial and revocation grant no draft access
+  ---
+  duration_ms: 31.73
+  type: 'test'
+  ...
+# (node:86001) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-roles.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+ok 18 - role tools read only on demand, track pagination and invalidate changed evidence
+  ---
+  duration_ms: 713.452916
+  type: 'test'
+  ...
+# Subtest: partial review records limits while an unchecked report has no verdict
+ok 19 - partial review records limits while an unchecked report has no verdict
+  ---
+  duration_ms: 5.070042
+  type: 'test'
+  ...
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+ok 20 - Explorer questions interrupt waits and replies are scoped to a pending request
+  ---
+  duration_ms: 1430.2365
+  type: 'test'
+  ...
+# Subtest: repeated questions and progress share no quota and cancellation leaves no reusable approval
+ok 21 - repeated questions and progress share no quota and cancellation leaves no reusable approval
+  ---
+  duration_ms: 0.890084
+  type: 'test'
+  ...
+# Subtest: parent receipts isolate batches, preserve findings and allow late acknowledgement
+ok 22 - parent receipts isolate batches, preserve findings and allow late acknowledgement
+  ---
+  duration_ms: 0.227
+  type: 'test'
+  ...
+# Subtest: each analysis has fresh context, parent communication only and an independent run handle
+ok 23 - each analysis has fresh context, parent communication only and an independent run handle
+  ---
+  duration_ms: 14.513833
+  type: 'test'
+  ...
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+ok 24 - new runs read role budgets, explicit options win and continuation keeps the original budget
+  ---
+  duration_ms: 60.125666
+  type: 'test'
+  ...
+# Subtest: Pi compaction projects history without replacing the original transcript
+ok 25 - Pi compaction projects history without replacing the original transcript
+  ---
+  duration_ms: 12.489875
+  type: 'test'
+  ...
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+ok 26 - continuations serialize by identity, retain prior answers and close independently
+  ---
+  duration_ms: 10.002208
+  type: 'test'
+  ...
+# Subtest: independent preparation honors read denial and isolates cancellation
+ok 27 - independent preparation honors read denial and isolates cancellation
+  ---
+  duration_ms: 35.241958
+  type: 'test'
+  ...
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+ok 28 - saved conversations restore without replaying runs or reopening closed identities
+  ---
+  duration_ms: 15.417625
+  type: 'test'
+  ...
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+ok 29 - automatic delivery batches unclaimed runs and preserves failed sends for wait
+  ---
+  duration_ms: 114.02725
+  type: 'test'
+  ...
+# Subtest: group waits reserve results, expose budgets and release other runs after any
+ok 30 - group waits reserve results, expose budgets and release other runs after any
+  ---
+  duration_ms: 10.467125
+  type: 'test'
+  ...
+# Subtest: stalled run alerts interrupt waits and pending questions expire on restart
+ok 31 - stalled run alerts interrupt waits and pending questions expire on restart
+  ---
+  duration_ms: 6.692917
+  type: 'test'
+  ...
+# Subtest: deadline cancels a pending question and classifies the failure
+ok 32 - deadline cancels a pending question and classifies the failure
+  ---
+  duration_ms: 259.8935
+  type: 'test'
+  ...
+# Subtest: queued follow-up emits one alert and starts after its predecessor
+ok 33 - queued follow-up emits one alert and starts after its predecessor
+  ---
+  duration_ms: 67.862833
+  type: 'test'
+  ...
+# Subtest: other run question interrupts an active wait and survives failed sends
+ok 34 - other run question interrupts an active wait and survives failed sends
+  ---
+  duration_ms: 154.979083
+  type: 'test'
+  ...
+# (node:86001) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Full Agent recalls only current project hits and verifies their sources
+ok 35 - Full Agent recalls only current project hits and verifies their sources
+  ---
+  duration_ms: 1146.70225
+  type: 'test'
+  ...
+# Subtest: Agent delegation checks exact grants and isolates parent resources without per-call prompts
+ok 36 - Agent delegation checks exact grants and isolates parent resources without per-call prompts
+  ---
+  duration_ms: 353.817417
+  type: 'test'
+  ...
+# Subtest: merged and revised drafts retain task ownership after restart
+ok 37 - merged and revised drafts retain task ownership after restart
+  ---
+  duration_ms: 25.618042
+  type: 'test'
+  ...
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+ok 38 - Reviewer defaults to a fresh Pi session and rejects candidate drift
+  ---
+  duration_ms: 42.341125
+  type: 'test'
+  ...
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+ok 39 - Explorer session uses scoped tools even for Pi built-in names
+  ---
+  duration_ms: 30.276333
+  type: 'test'
+  ...
+# Subtest: Analysis always uses a session, including legacy settings and history
+ok 40 - Analysis always uses a session, including legacy settings and history
+  ---
+  duration_ms: 32.855709
+  type: 'test'
+  ...
+# Subtest: retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+ok 41 - retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+  ---
+  duration_ms: 125.125209
+  type: 'test'
+  ...
+# Subtest: ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+ok 42 - ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+  ---
+  duration_ms: 652.333584
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=true)
+ok 43 - unclaimed terminal records survive backpressure (host=true)
+  ---
+  duration_ms: 97.521042
+  type: 'test'
+  ...
+# Subtest: unclaimed terminal records survive backpressure (host=false)
+ok 44 - unclaimed terminal records survive backpressure (host=false)
+  ---
+  duration_ms: 94.396667
+  type: 'test'
+  ...
+# Subtest: terminal events are unique and partial output remains identifiable
+ok 45 - terminal events are unique and partial output remains identifiable
+  ---
+  duration_ms: 0.783167
+  type: 'test'
+  ...
+# Subtest: Pi CLI: Main Agent delegates without Task or Guard extensions
+ok 46 - Pi CLI: Main Agent delegates without Task or Guard extensions
+  ---
+  duration_ms: 3155.104625
+  type: 'test'
+  ...
+# spawn -> child -> wait -> collected
+# (node:86003) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-registry.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Role: API, user and trusted project definitions share resolution
+ok 47 - Role: API, user and trusted project definitions share resolution
+  ---
+  duration_ms: 2021.0975
+  type: 'test'
+  ...
+# Subtest: Session: preserve lineage and isolate pending continuations
+ok 48 - Session: preserve lineage and isolate pending continuations
+  ---
+  duration_ms: 0.887209
+  type: 'test'
+  ...
+# Subtest: Executor: one terminal transition, dispose driver and cancel deadline
+ok 49 - Executor: one terminal transition, dispose driver and cancel deadline
+  ---
+  duration_ms: 2.09875
+  type: 'test'
+  ...
+# Subtest: Permission: disallow duplicate or elevated tools
+ok 50 - Permission: disallow duplicate or elevated tools
+  ---
+  duration_ms: 0.144542
+  type: 'test'
+  ...
+# Subtest: Messenger: only matching receipts settle delivery, muted runs stay silent
+ok 51 - Messenger: only matching receipts settle delivery, muted runs stay silent
+  ---
+  duration_ms: 55.183292
+  type: 'test'
+  ...
+# Subtest: Store: reopen original session without leaking to other parents
+ok 52 - Store: reopen original session without leaking to other parents
+  ---
+  duration_ms: 49.99125
+  type: 'test'
+  ...
+# (node:86003) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:86004) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/lib/subagent-executor.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:86004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Guard sees dormant business checkpoints before consumer reconnection
+ok 53 - Guard sees dormant business checkpoints before consumer reconnection
+  ---
+  duration_ms: 119.167375
+  type: 'test'
+  ...
+# Subtest: Direct clients isolate messages, cancellation and references across archive reopen
+ok 54 - Direct clients isolate messages, cancellation and references across archive reopen
+  ---
+  duration_ms: 604.653667
+  type: 'test'
+  ...
+# Subtest: Aggregate Guard assessment waits privately without contributing business activity
+ok 55 - Aggregate Guard assessment waits privately without contributing business activity
+  ---
+  duration_ms: 5.039834
+  type: 'test'
+  ...
+# Subtest: Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed
+ok 56 - Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed
+  ---
+  duration_ms: 4.839417
+  type: 'test'
+  ...
+# Subtest: Role: reject changed user instructions between resolve and prepare
+ok 57 - Role: reject changed user instructions between resolve and prepare
+  ---
+  duration_ms: 8.873792
+  type: 'test'
+  ...
+# Subtest: Session: abort inside compaction before publishing checkpoint
+ok 58 - Session: abort inside compaction before publishing checkpoint
+  ---
+  duration_ms: 0.759208
+  type: 'test'
+  ...
+# Subtest: Session: original model identity required after reopening
+ok 59 - Session: original model identity required after reopening
+  ---
+  duration_ms: 93.865292
+  type: 'test'
+  ...
+# Subtest: Executor: error produces one terminal transition and detaches
+ok 60 - Executor: error produces one terminal transition and detaches
+  ---
+  duration_ms: 0.647208
+  type: 'test'
+  ...
+# Subtest: Executor: length produces one terminal transition and detaches
+ok 61 - Executor: length produces one terminal transition and detaches
+  ---
+  duration_ms: 0.173708
+  type: 'test'
+  ...
+# Subtest: Executor: empty produces one terminal transition and detaches
+ok 62 - Executor: empty produces one terminal transition and detaches
+  ---
+  duration_ms: 0.16625
+  type: 'test'
+  ...
+# Subtest: Executor: stream produces one terminal transition and detaches
+ok 63 - Executor: stream produces one terminal transition and detaches
+  ---
+  duration_ms: 0.13175
+  type: 'test'
+  ...
+# Subtest: Executor: tool produces one terminal transition and detaches
+ok 64 - Executor: tool produces one terminal transition and detaches
+  ---
+  duration_ms: 0.05725
+  type: 'test'
+  ...
+# Subtest: Executor: timeout produces one terminal transition and detaches
+ok 65 - Executor: timeout produces one terminal transition and detaches
+  ---
+  duration_ms: 31.125084
+  type: 'test'
+  ...
+# Subtest: Executor: budget produces one terminal transition and detaches
+ok 66 - Executor: budget produces one terminal transition and detaches
+  ---
+  duration_ms: 0.26625
+  type: 'test'
+  ...
+# Subtest: Permission: approval cannot cross a request or survive revocation during read
+ok 67 - Permission: approval cannot cross a request or survive revocation during read
+  ---
+  duration_ms: 0.501416
+  type: 'test'
+  ...
+# Subtest: Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts
+ok 68 - Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts
+  ---
+  duration_ms: 192.882958
+  type: 'test'
+  ...
+# Subtest: Messenger: failed send is recoverable without automatic duplicate
+ok 69 - Messenger: failed send is recoverable without automatic duplicate
+  ---
+  duration_ms: 137.342
+  type: 'test'
+  ...
+# Subtest: Store: writer exclusion, corruption detection and lock reacquisition
+ok 70 - Store: writer exclusion, corruption detection and lock reacquisition
+  ---
+  duration_ms: 40.888
+  type: 'test'
+  ...
+# Subtest: Session: cancelled queued continuation never starts or contaminates the next prompt
+ok 71 - Session: cancelled queued continuation never starts or contaminates the next prompt
+  ---
+  duration_ms: 7.606334
+  type: 'test'
+  ...
+# Subtest: Store: simultaneous parents share a workspace but not execution authority
+ok 72 - Store: simultaneous parents share a workspace but not execution authority
+  ---
+  duration_ms: 198.038709
+  type: 'test'
+  ...
+# Subtest: Executor: 512 sequential runs close sessions and reclaim collected records
+ok 73 - Executor: 512 sequential runs close sessions and reclaim collected records
+  ---
+  duration_ms: 308.338709
+  type: 'test'
+  ...
+# Subtest: Role: Evaluator cannot accept caller assertions without a Task snapshot
+ok 74 - Role: Evaluator cannot accept caller assertions without a Task snapshot
+  ---
+  duration_ms: 14.24725
+  type: 'test'
+  ...
+# Subtest: Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source
+ok 75 - Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source
+  ---
+  duration_ms: 267.311541
+  type: 'test'
+  ...
+# Subtest: Store: restore 160 records after repeated restarts without replay
+ok 76 - Store: restore 160 records after repeated restarts without replay
+  ---
+  duration_ms: 80.90675
+  type: 'test'
+  ...
+# (node:86005) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/pi/extensions/csl-subagent.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.ZDmggasSYj/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:86005) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+ok 77 - Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+  ---
+  duration_ms: 1063.935792
+  type: 'test'
+  ...
+# csl_subagent_roles -> csl_subagent_spawn -> csl_subagent_spawn -> csl_subagent_wait -> csl_subagent_send_message -> csl_subagent_wait -> csl_subagent_close -> csl_subagent_sessions -> csl_subagent_spawn -> csl_subagent_cancel -> csl_subagent_wait
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5584.70275
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS stream ['spawn', 'child', 'stream', 'list', 'interrupted']
+PASS kill ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS idle ['spawn', 'child', 'notification']
+Scenario attachment
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Extract the order number from order.txt and return just the number","files":["order.txt"],"excludeTools":["ask_parent","notify_parent"]}'
+  ]
+]
+Inference 2 text
+Inference 4 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"228ca31c-2b7a-44d6-8095-a56d4d12c6a2"}'
+  ]
+]
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The order number extracted from order.txt is **16694**. 
+Receipt 228ca31c-2b7a-44d6-8095-a56d4d12c6a2 16694
+PASS real Pi delegation, exact receipt and answer
+Scenario choose-role
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"worker"}'
+  ]
+]
+Inference 4 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"analysis"}'
+  ]
+]
+Inference 2 text
+Inference 6 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"1fbc8ae0-f3f0-46f2-b842-3a635d978d15"}'
+  ]
+]
+Inference 8 text
+Rejected csl_subagent_spawn Invalid worker input
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst returned **85**. 
+Rejected before execution: 1
+Receipt 1fbc8ae0-f3f0-46f2-b842-3a635d978d15 I cannot access the workspace or file contents, so I cannot perform the calculation. However, I can provide the answer directly:
+
+**37 + 48 = 85**
+PASS real Pi delegation, exact receipt and answer
+Scenario arithmetic
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Compute 37 + 48 and return only the number","role":"analysis","excludeTools":["ask_parent","notify_parent"]}'
+  ]
+]
+Inference 2 text
+Inference 4 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"f08e8b4d-12a5-411c-ac0d-3a9952576c74"}'
+  ]
+]
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst returned: 85 
+Receipt f08e8b4d-12a5-411c-ac0d-3a9952576c74 I cannot compute 37 + 48 or access any files in this workspace. I can only analyze text provided in the conversation history, which is empty for this task.
+
+**Gaps:** No file contents were available t
+PASS real Pi delegation, exact receipt and answer

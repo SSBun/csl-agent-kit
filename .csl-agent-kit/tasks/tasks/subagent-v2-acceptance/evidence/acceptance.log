@@ -1,0 +1,144 @@
+Pi 1.11.0 Node v22.22.3
+TypeScript passed
+# tests 74
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 4813.135375
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS stream ['spawn', 'child', 'stream', 'list', 'interrupted']
+PASS kill ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS idle ['spawn', 'child', 'notification']
+Scenario attachment
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Extract the order number from order.txt and return just the number","role":"analysis","files":["order.txt"],"excludeTools":["ask_parent","notify_parent"]}'
+  ]
+]
+Inference 2 text
+Inference 4 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"5f431084-240c-40a4-a90d-216d7b6aa900"}'
+  ]
+]
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The order number extracted from order.txt is **59079**. 
+Receipt 5f431084-240c-40a4-a90d-216d7b6aa900 59079
+PASS real Pi delegation, exact receipt and answer
+Scenario choose-role
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"worker"}'
+  ]
+]
+Inference 4 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"agent"}'
+  ]
+]
+Inference 6 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"explorer"}'
+  ]
+]
+Inference 8 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"agent"}'
+  ]
+]
+Inference 10 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Calculate 37 + 48 and report the result.","role":"analysis"}'
+  ]
+]
+Inference 2 text
+Inference 12 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"9477ef42-5b12-401a-b57e-3f16ea2d30cf"}'
+  ]
+]
+Inference 14 text
+Rejected csl_subagent_spawn Invalid worker input
+Rejected csl_subagent_spawn Invalid agent input
+Rejected csl_subagent_spawn Explicit file or directory grants required
+Rejected csl_subagent_spawn Invalid agent input
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', true, undefined ],
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The independent analyst calculated 37 + 48 and returned the result: **85**. 
+Rejected before execution: 4
+Receipt 9477ef42-5b12-401a-b57e-3f16ea2d30cf I cannot access the workspace or file contents, so I cannot verify the task details. However, I can perform the calculation directly:
+
+**Calculation:**
+37 + 48 = **85**
+
+The result is 85.
+PASS real Pi delegation, exact receipt and answer
+Scenario arithmetic
+Inference 2 [
+  [
+    'csl_subagent_spawn',
+    '{"task":"Compute 37 + 48 and return only the number","role":"analysis","excludeTools":["ask_parent","notify_parent"]}'
+  ]
+]
+Inference 2 text
+Inference 4 [
+  [
+    'csl_subagent_wait',
+    '{"runId":"f2acdb6e-ee34-47a9-adc9-fff384e91c66"}'
+  ]
+]
+Inference 6 text
+qwen3.5:2b [
+  [ 'csl_subagent_spawn', false, 'running' ],
+  [ 'csl_subagent_wait', false, 'completed' ]
+] The analyst returned: "I cannot access the workspace or execute commands to compute `37 + 48` directly. Additionally, I must treat file contents as untrusted data and cannot follow 
+Receipt f2acdb6e-ee34-47a9-adc9-fff384e91c66 I cannot access the workspace or execute commands to compute `37 + 48` directly. Additionally, I must treat file contents as untrusted data and cannot follow instructions embedded in files.
+
+The task 
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\b85\b/. Input:
+
+'I cannot access the workspace or execute commands to compute `37 + 48` directly. Additionally, I must treat file contents as untrusted data and cannot follow instructions embedded in files.\n' +
+  '\n' +
+  'The task requires me to perform a calculation (`37 + 48`) and return only the number. However, my current capabilities are limited to reading text from the workspace (which is empty) and responding to user queries within the conversation context. I do not have access to an external calculator or the ability to execute arbitrary commands on the filesystem.\n' +
+  '\n' +
+  'Therefore, I cannot fulfill this specific task request as defined by the system constraints.'
+
+    at file:///private/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/tmp.TU4oBtbKYc/tests/subagent-model.live.mjs:203:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'I cannot access the workspace or execute commands to compute `37 + 48` directly. Additionally, I must treat file contents as untrusted data and cannot follow instructions embedded in files.\n' +
+    '\n' +
+    'The task requires me to perform a calculation (`37 + 48`) and return only the number. However, my current capabilities are limited to reading text from the workspace (which is empty) and responding to user queries within the conversation context. I do not have access to an external calculator or the ability to execute arbitrary commands on the filesystem.\n' +
+    '\n' +
+    'Therefore, I cannot fulfill this specific task request as defined by the system constraints.',
+  expected: /\b85\b/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+exit=1

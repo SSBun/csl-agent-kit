@@ -1,0 +1,212 @@
+{
+  "schema": "task/v3",
+  "id": "guard-compositions",
+  "title": "全新 Guard 协调器、五能力与五组合独立验收",
+  "version": 21,
+  "updatedAt": "2026-12-29T05:24:27.056Z",
+  "status": "completed",
+  "proposalId": "guard-system-2",
+  "createdAt": "2026-12-29T05:08:37.477Z",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "core",
+      "description": "清理旧实验并重建可组合的监督系统"
+    },
+    {
+      "id": "tests",
+      "description": "五能力单测、五组合真实 Pi 端到端和故障证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "build",
+      "description": "建立五能力、策略及协调器",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "独立测试、故障注入和替换前审查",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T05:08:46.973Z",
+  "states": {
+    "build": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:08:47.064Z",
+      "result": "五个独立能力、纯配置策略与统一协调器均通过语法检查。",
+      "finishedAt": "2026-12-29T05:10:54.188Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T05:10:54.276Z",
+      "result": "29 个能力单测、9 项组合故障集成和 8 项 SDK 端到端测试连续两轮 46/46",
+      "finishedAt": "2026-12-29T05:17:47.303Z"
+    }
+  },
+  "results": {
+    "core": "TR-1 已修复，清理函数绑定启动轮次，重复调用无效。检查五能力独立依赖与单一协调器、配置层和 SDK 连接器。",
+    "tests": "final1、final2 日志各 47/47，含旧清理后第二轮定时与事件唤醒。五组合真实 Pi 和 Task v3，未切换生产。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "kind": "file",
+      "id": "guide",
+      "path": "experiments/guard-v2/ARCHITECTURE.md",
+      "targetIds": [
+        "core",
+        "tests"
+      ]
+    },
+    {
+      "kind": "file",
+      "id": "log",
+      "path": ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/final2.log",
+      "targetIds": [
+        "tests"
+      ]
+    }
+  ],
+  "reviewLedger": {
+    "entries": [],
+    "pass": 2,
+    "nextFinding": 2
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T05:21:06.087Z",
+      "kind": "review",
+      "text": "已复现 TR-1，第二轮监听被旧清理函数删除，活动计数变为 0。需绑定启动身份并回归验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T05:24:26.966Z",
+      "kind": "review",
+      "text": "核对两次最终日志及旧清理回归，第二轮审查无阻塞发现。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-29T05:24:26.966Z",
+      "kind": "review",
+      "text": "TR-1 fixed: 启动轮次绑定清理和订阅，回归确认第二次启动后定时和事件唤醒均正常，两次 47/47。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "10ef4c53-24ab-4626-945d-b1cdd83863b8",
+      "snapshot": "snapshot:guard-compositions:926d39177dd6576851f63504c1b1a594a94419b33b27720a0ff5714d076694c9",
+      "outcome": "findings",
+      "archiveHash": "69a1f50e60c12cd9adb8b93a50a7341fae4e2ba8cf5c69022d8d003468dafc09"
+    },
+    {
+      "runId": "81fd111c-ad0b-4b12-9371-83076b003eb9",
+      "snapshot": "snapshot:guard-compositions:02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883",
+      "outcome": "no blocking findings",
+      "archiveHash": "7c4faae2ce44106f7e21a3f6936a02bce517bf927b3da340c10fb100290725b1"
+    }
+  ],
+  "summary": "全新五能力和协调器通过隔离测试，修复 TR-1，两个最终批次各 47 项通过。",
+  "review": {
+    "reason": "修复 TR-1 后重新核对监督生命周期",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/final1.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/guard-compositions/evidence/final2.log"
+      },
+      {
+        "file": "experiments/guard-v2/ARCHITECTURE.md"
+      },
+      {
+        "file": "experiments/guard-v2/src/composition.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/connect.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/evaluator.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/messenger.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/mission-store.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/observer.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/pi-session.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/runtime.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/src/scheduler.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/abort.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/evaluator.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/goal.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-a.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-b.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/hybrid-c.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/loop.e2e.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/messenger.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/mission-store.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/observer.test.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/pi-host.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/restart.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/runtime.integration.mjs"
+      },
+      {
+        "file": "experiments/guard-v2/test/scheduler.test.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883",
+    "snapshot": "snapshot:guard-compositions:02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T05:24:27.056Z",
+    "evidence": "Completion checks passed for snapshot:guard-compositions:02cfae8aee79c3ee9022f9069083f2f61e5e05c9260bd04072de26d6dbaf2883 (reviewed)."
+  },
+  "completedAt": "2026-12-29T05:24:27.056Z"
+}

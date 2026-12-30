@@ -1,0 +1,225 @@
+{
+  "schema": "task/v3",
+  "id": "subagent-v2-acceptance",
+  "title": "Subagent 2.0 独立系统扩展验收",
+  "version": 13,
+  "updatedAt": "2026-12-29T12:48:52.049Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T11:56:51.836Z",
+  "alignmentTarget": {
+    "outcome": "补齐 Subagent 2.0 独立系统的剩余测试与独立审查，记录通过项、缺陷和限制。",
+    "doneWhen": [
+      "扩展六组件异常与边界检查，验证角色、并发、权限、通知、取消和资源回收。",
+      "用最新安装的 Pi 验证无 Task 主会话、真实终端中断和异常重启恢复，并用真实本地模型验证自主委托。",
+      "完成回归并重新发起独立审查，核实发现并保留可复现证据。"
+    ],
+    "boundaries": [
+      "仅在隔离环境验证，不操作用户现有会话，不改动 Task、Guard 交叉管理策略，不发布。"
+    ]
+  },
+  "scope": "六组件边界、Pi 故障恢复与真实模型委托",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "accept",
+      "description": "独立模式测试、异常恢复、模型和审查证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "extend",
+      "description": "补充组件和主会话验证",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "run",
+      "description": "运行并核对最终矩阵",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T11:57:02.015Z",
+  "states": {
+    "extend": {
+      "status": "completed",
+      "startedAt": "2026-12-29T11:57:16.332Z",
+      "result": "新增 21 项边界检查、PTY 生命周期和 Ollama 自主委托工具。",
+      "finishedAt": "2026-12-29T12:40:17.863Z"
+    },
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-29T12:40:23.845Z",
+      "result": "Pi 1.11.0 三轮各通过类型检查、74 项测试、6 次终端运行。真实 Ollama 最后一轮 2/3，随机附件与自主选角通过，指定分析角色拒算导致业务断言失败，完整命令退出 1。已区分执行状态与答案质量，详见报告及日志。",
+      "finishedAt": "2026-12-29T12:45:35.665Z"
+    }
+  },
+  "results": {
+    "accept": "Pi 1.11.0 三轮各通过类型检查、74 项测试、6 次终端运行。真实 Ollama 最后一轮 2/3，随机附件与自主选角通过，指定分析角色拒算导致业务断言失败，完整命令退出 1。已区分执行状态与答案质量，详见报告及日志。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file0",
+      "kind": "file",
+      "path": "tests/subagent-faults.test.mjs",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file1",
+      "kind": "file",
+      "path": "tests/subagent-terminal.py",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file2",
+      "kind": "file",
+      "path": "tests/subagent-model.live.mjs",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file3",
+      "kind": "file",
+      "path": "tests/run-subagent-isolated.sh",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file4",
+      "kind": "file",
+      "path": "tests/run-pi-tests.js",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file5",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat1.log",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file6",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat2.log",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file7",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/probes.log",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file8",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/acceptance.log",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file9",
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/artifacts/results.md",
+      "targetIds": [
+        "accept"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "Pi 1.11.0 三轮各通过类型检查、74 项测试、6 次终端运行。真实 Ollama 最后一轮 2/3，随机附件与自主选角通过，指定分析角色拒算导致业务断言失败，完整命令退出 1。已区分执行状态与答案质量，详见报告及日志。",
+  "review": {
+    "reason": "核查独立执行、取消、权限、恢复和模型验证边界",
+    "status": "reviewed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/artifacts/results.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/acceptance.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/probes.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat1.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/subagent-v2-acceptance/evidence/repeat2.log"
+      },
+      {
+        "file": "tests/run-pi-tests.js"
+      },
+      {
+        "file": "tests/run-subagent-isolated.sh"
+      },
+      {
+        "file": "tests/subagent-faults.test.mjs"
+      },
+      {
+        "file": "tests/subagent-model.live.mjs"
+      },
+      {
+        "file": "tests/subagent-terminal.py"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78",
+    "snapshot": "snapshot:subagent-v2-acceptance:4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78"
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T12:48:37.641Z",
+      "kind": "review",
+      "text": "已核对独立审查的 8 组观察与实际执行结果、取消和归档路径、真实模型回执及退出码，无阻塞发现。审查为只读抽查，未独立复跑；保留指定算术失败和长时资源限制。",
+      "planRevision": 1
+    }
+  ],
+  "reports": [
+    {
+      "runId": "b38e344b-6f42-43ca-be3c-127156d0005b",
+      "snapshot": "snapshot:subagent-v2-acceptance:4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78",
+      "outcome": "no blocking findings",
+      "archiveHash": "93483d89bc728f3f82351655fcbf2046425e54cc82c103e5deeff94950ba43d8"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T12:48:52.049Z",
+    "evidence": "Completion checks passed for snapshot:subagent-v2-acceptance:4d69277ec506da48cc937e1b4fd7c0132e927b4192c6ee557f6955f331957f78 (reviewed)."
+  },
+  "completedAt": "2026-12-29T12:48:52.049Z"
+}

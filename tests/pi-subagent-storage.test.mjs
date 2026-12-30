@@ -52,12 +52,12 @@ test("cleanup protects current parents, changed ownership and stale previews", t
 });
 
 test("archived statistics stay frozen after another instance saves", { skip: skipRuntime }, async () => {
-  const { SessionRuns } = await import("../pi/lib/subagent-runtime.ts");
-  const view = new SessionRuns(undefined, undefined, {
+  const { SubagentRuntime } = await import("./fixtures/registered-runtime.mjs");
+  const view = new SubagentRuntime(undefined, undefined, {
     readOnly: true,
     load: () => ({ conversations: [{ id: "a", archivedAt: 1, history: [], options: {}, reads: [] }], runs: [] }),
     current() { throw new Error("Subagent archive changed. Reload before continuing."); },
-  });
+  }).main;
   assert.equal(view.lifecycle()[0].status, "archived");
   view.shutdown();
 });

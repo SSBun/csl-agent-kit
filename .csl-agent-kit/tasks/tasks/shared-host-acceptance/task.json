@@ -1,0 +1,259 @@
+{
+  "schema": "task/v3",
+  "id": "shared-host-acceptance",
+  "title": "共享执行系统联合验收",
+  "version": 11,
+  "updatedAt": "2026-12-29T15:46:49.340Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T15:37:45.468Z",
+  "alignmentTarget": {
+    "outcome": "验收 Main Agent、Task、Subagent 和 Guard 的联合运行。",
+    "doneWhen": [
+      "验证调用方隔离、并发、双向通信、审查、空闲判断、中断和恢复。",
+      "核对真实 Pi 和本地模型结果，记录失败、证据及未覆盖范围。"
+    ],
+    "boundaries": [
+      "仅使用最新已安装 Pi 和隔离环境，不改动现有会话、不发布。"
+    ]
+  },
+  "scope": "隔离 Pi 1.11.0 联合验收",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "accept",
+      "description": "联合验收结论和证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "run",
+      "description": "运行隔离验收",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "trace",
+      "description": "定位失败并核查证据",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T15:37:45.562Z",
+  "states": {
+    "run": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:37:45.755Z",
+      "result": "已运行两轮安装包、Subagent 回归、Task、Guard、终端及真实模型。",
+      "finishedAt": "2026-12-29T15:41:43.400Z"
+    },
+    "trace": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:41:43.504Z",
+      "result": "验收完成，覆盖场景基础设施通过。修复归档可选 close，77 项两轮通过，安装包两轮 SDK 8/8 终端 12/12。延迟采样未见误判。模型复跑 2/3，指定算术拒答。程序化审查完整重开和长期负载未覆盖。",
+      "finishedAt": "2026-12-29T15:42:30.174Z"
+    }
+  },
+  "results": {
+    "accept": "验收完成，覆盖场景基础设施通过。修复归档可选 close，77 项两轮通过，安装包两轮 SDK 8/8 终端 12/12。延迟采样未见误判。模型复跑 2/3，指定算术拒答。程序化审查完整重开和长期负载未覆盖。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "item-0",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": "pi/lib/subagent-archive-scopes.ts"
+    },
+    {
+      "id": "item-1",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": "tests/subagent-model.live.mjs"
+    },
+    {
+      "id": "item-2",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/artifacts/results.md"
+    },
+    {
+      "id": "item-3",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/confirm.log"
+    },
+    {
+      "id": "item-4",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/core.log"
+    },
+    {
+      "id": "item-5",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/fault.log"
+    },
+    {
+      "id": "item-6",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/finalpkg.log"
+    },
+    {
+      "id": "item-7",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/focusgate.log"
+    },
+    {
+      "id": "item-8",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/gate.log"
+    },
+    {
+      "id": "item-9",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/judge.log"
+    },
+    {
+      "id": "item-10",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/pkg.log"
+    },
+    {
+      "id": "item-11",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/repeat.log"
+    },
+    {
+      "id": "item-12",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/slowgate.log"
+    },
+    {
+      "id": "item-13",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/sub.log"
+    },
+    {
+      "id": "item-14",
+      "targetIds": [
+        "accept"
+      ],
+      "kind": "file",
+      "path": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/task.log"
+    }
+  ],
+  "summary": "验收完成，覆盖场景基础设施通过。修复归档可选 close，77 项两轮通过，安装包两轮 SDK 8/8 终端 12/12。延迟采样未见误判。模型复跑 2/3，指定算术拒答。程序化审查完整重开和长期负载未覆盖。",
+  "required": true,
+  "review": {
+    "reason": "跨系统真实验收证据和归档修复",
+    "files": [
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/artifacts/results.md"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/confirm.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/core.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/fault.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/finalpkg.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/focusgate.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/gate.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/judge.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/pkg.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/repeat.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/slowgate.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/sub.log"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/shared-host-acceptance/evidence/task.log"
+      },
+      {
+        "file": "pi/lib/subagent-archive-scopes.ts"
+      },
+      {
+        "file": "tests/subagent-model.live.mjs"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "1a1a38c88ec0a6d9e1e29c6092182e7a1a7b68c3286de215b0faee8476e11ab6",
+    "snapshot": "snapshot:shared-host-acceptance:1a1a38c88ec0a6d9e1e29c6092182e7a1a7b68c3286de215b0faee8476e11ab6",
+    "unavailable": "Reviewer 1214ce10-da5e-4b31-8a45-12f6a8225f6c 超时，未形成报告。已核对原始回执、失败退出码、两轮安装及终端日志、延迟采样及可选关闭修复。真实模型复跑失败已保留。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T15:46:49.340Z",
+      "kind": "review",
+      "text": "Reviewer 1214ce10-da5e-4b31-8a45-12f6a8225f6c 超时，未形成报告。已核对原始回执、失败退出码、两轮安装及终端日志、延迟采样及可选关闭修复。真实模型复跑失败已保留。",
+      "planRevision": 1
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T15:46:49.340Z",
+    "evidence": "Completion checks passed for snapshot:shared-host-acceptance:1a1a38c88ec0a6d9e1e29c6092182e7a1a7b68c3286de215b0faee8476e11ab6 (no report).",
+    "limitations": [
+      "Reviewer 1214ce10-da5e-4b31-8a45-12f6a8225f6c 超时，未形成报告。已核对原始回执、失败退出码、两轮安装及终端日志、延迟采样及可选关闭修复。真实模型复跑失败已保留。"
+    ]
+  },
+  "completedAt": "2026-12-29T15:46:49.340Z"
+}

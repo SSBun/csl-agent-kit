@@ -6,11 +6,11 @@ import {tmpdir} from 'node:os';
 let skip = false;
 try { import.meta.resolve('@earendil-works/pi-coding-agent'); } catch { skip = 'Optional Pi SDK unavailable'; }
 async function fixture(t) {
-  const {SessionRuns} = await import('../pi/lib/subagent-runtime.ts');
+  const {SubagentRuntime} = await import('./fixtures/registered-runtime.mjs');
   const {fauxRegistry} = await import('../evals/faux-registry.mjs');
   const {fauxAssistantMessage: answer, fauxToolCall} = await import('@earendil-works/pi-ai');
   const cwd = fs.mkdtempSync(join(tmpdir(),'worker-'));
-  const runs = new SessionRuns(), provider = fauxRegistry();
+  const runs = new SubagentRuntime().main, provider = fauxRegistry();
   t.after(()=>{runs.shutdown();fs.rmSync(cwd,{recursive:true,force:true});});
   fs.writeFileSync(join(cwd,'sample'),'old');
   const ctx = {cwd,tools:[{name:'read'}],sessionManager:{getSessionId:()=> 'parent'},model:provider.getModel(),modelRegistry:provider,
@@ -44,9 +44,9 @@ test('worker edit approval, scope and cumulative budget', {skip}, async t=>{
 
 test('frozen change sets survive restart without grants and reject stale revisions', {skip}, async t=>{
   const {ctx,provider,answer,tool}=await fixture(t);
-  const {SessionRuns}=await import('../pi/lib/subagent-runtime.ts');
+  const {SubagentRuntime}=await import('./fixtures/registered-runtime.mjs');
   let data;
-  const open=()=>new SessionRuns(undefined,undefined,{check(){},load:()=>structuredClone(data),save(d){data=structuredClone(d)}});
+  const open=()=>new SubagentRuntime(undefined,undefined,{check(){},load:()=>structuredClone(data),save(d){data=structuredClone(d)}}).main;
   const a=open();
   for(const value of ['first','second']){
     provider.setResponses([tool('edit',{file:'sample',revision:0,oldText:'old',newText:value}),answer('done')]);

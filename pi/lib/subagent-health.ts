@@ -22,6 +22,7 @@ export function failure(run: RunSummary) {
 export type Checkpoint = {
 	runId: string; taskId?: string; role: string; status: string; delivery: string;
 	progress?: string; history: ParentChannel["history"]; updates?: ParentChannel["updates"];
+	references?: import('./subagent-references.ts').BusinessRef[];
 	pendingKind?: string; review?: boolean; checked?: boolean;
 };
 export function recover(data: unknown): Checkpoint[] {

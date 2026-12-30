@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: local inference: achieved The door was locke
+not ok 1 - local inference: achieved The door was locke
+  ---
+  duration_ms: 50.070708
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:9:353'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'assessment-failed'
+    - 'achieved'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'achieved'
+  actual: 'assessment-failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:10:314)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: local inference: repair The door was left 
+not ok 2 - local inference: repair The door was left 
+  ---
+  duration_ms: 5.04225
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:9:353'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'assessment-failed'
+    - 'repair'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'repair'
+  actual: 'assessment-failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:10:314)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local inference: deny Access to the secu
+not ok 3 - local inference: deny Access to the secu
+  ---
+  duration_ms: 3.726625
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:9:353'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'assessment-failed'
+    - 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'assessment-failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:10:314)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local inference: repair Nobody checked tic
+not ok 4 - local inference: repair Nobody checked tic
+  ---
+  duration_ms: 2.877458
+  type: 'test'
+  location: '/Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:9:353'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'assessment-failed'
+    - 'repair'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'repair'
+  actual: 'assessment-failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/caishilin/Desktop/personal/csl-agent-kit/experiments/guard-v2/test/local-model.live.mjs:10:314)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.601041

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import type { RunSummary, SessionRuns } from "./subagent-runtime.ts";
+import type { RunSummary, ConsumerRuns } from "./subagent-runtime.ts";
 import { guardDelivery } from "./guard-delivery.ts";
 import { store } from "./task-store.ts";
 
@@ -52,8 +52,7 @@ const readOnly = new Set([
 	"grep",
 	"sop_search",
 	"task_focus",
-	"guard_register_task",
-	"guard_record_progress",
+	"task_action",
 	"csl_subagent_spawn",
 	"csl_subagent_list",
 	"csl_subagent_wait",
@@ -63,7 +62,7 @@ const readOnly = new Set([
 ]);
 
 // Capture ownership when work starts. Focus alone is not evidence of ownership.
-export function executionControl(pi: ExtensionAPI, owner: (id: string) => SessionRuns | undefined) {
+export function executionControl(pi: ExtensionAPI, owner: (id: string) => ConsumerRuns | undefined) {
 	let executionId: string = randomUUID();
 	const waiting = new Set<string>();
 	let taskId: string | undefined,
@@ -214,6 +213,7 @@ export function executionControl(pi: ExtensionAPI, owner: (id: string) => Sessio
 		fenced.clear();
 	});
 	return {
+		isAutomated: () => !!guard || !!notification,
 		binding(requested?: string, independent?: boolean, nodeId?: string) {
 			if (independent && (guard || requested || nodeId)) throw Error("Invalid independent assignment");
 			if (dispatch && requested && requested !== dispatch.taskId) throw Error("Mission task mismatch");

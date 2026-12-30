@@ -1,0 +1,21 @@
+Pi 1.11.0
+
+> @ssbun/csl-agent-kit@5.2.0 prepack
+> node bin/check-skill-tree.js
+
+
+> @ssbun/csl-agent-kit@5.2.0-premerge prepack
+> node bin/check-skill-tree.js
+
+Manifest actual and staged 217 228
+npm warn deprecated @tinyhttp/content-disposition@2.2.4: No longer maintained. Use content-disposition@3 instead.
+PASS prepack and postinstall, offline memory disabled
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+Registration [ '../node_modules/@ssbun/csl-agent-kit' ]
+PASS CLI install and repeat registration
+Installed auto-discovery: esc
+BLOCKER installed Chat rejects unbound Loop creation: Focus a reviewed Task
+PASS PTY Esc, read-only panel, chat create/current/resume/pause/stop/history
+PASS automatic discovery, focused task, attempt identity and cross-task refusal
+PASS panel rendered, inspect, paused update
+PASS forbidden tool and mission change refused

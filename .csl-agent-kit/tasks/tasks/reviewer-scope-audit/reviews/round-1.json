@@ -1,0 +1,72 @@
+{
+  "taskId": "reviewer-scope-audit",
+  "snapshot": "snapshot:reviewer-scope-audit:7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "7472ea70fee24d3928da520cdd06ba686bb290d3a3d432ffe1d3ca48a5ea10e1",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/blind.jsonl",
+    ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/project.jsonl",
+    ".csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/results.md",
+    "evals/reviewer/scoped-live.mjs",
+    "pi/agents/reviewer.md",
+    "pi/extensions/csl-subagent.ts",
+    "pi/lib/reviewer-prompt.txt",
+    "pi/lib/subagent-roles.ts",
+    "skills/meta/task/references/operations.md",
+    "tests/pi-subagent.test.mjs"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Main Agent 提供范围和 Task 依据，Reviewer 可质疑范围并追踪清单外依赖。",
+        "location": "[reviewer.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/agents/reviewer.md)，第 11–15 行；[operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 79 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 21–40 行",
+        "observed": "派发契约要求提供范围、关键要求、入口和限制。角色指令要求将这些内容与 Task facts 和 Target 比较，并按需追踪调用者、依赖和消费者。reviewScope 提供 alignmentTarget、targets、决策、结果和交付物。文件清单被定义为起始范围，不再要求默认通读全部文件。"
+      },
+      {
+        "requirement": "报告披露实际读取、抽查和遗漏，未覆盖内容不应被当作已检查通过。",
+        "location": "[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 74–92 行；[subagent-review-report.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-review-report.ts)，第 15–38 行；[blind.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/blind.jsonl)，第 1–16 行",
+        "observed": "宿主把 full、partial、skipped、extra 追加到 limits，并同步保存到 structured.limits。报告契约将 no blocking findings 限定为实际检查范围。16 份合成报告均披露历史日志仅抽读，并把结论限定到公共 API 和已声明输入条件。反例检查：局部读取仍可提交无阻塞发现，但宿主会明确记录 partial；未见这些记录将日志剩余部分或未检查行为声明为已通过。读取覆盖本身不证明语义覆盖，角色指令也明确说明这一点。"
+      },
+      {
+        "requirement": "至少保留一次成功的工作区直接读取门槛。",
+        "location": "[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 203–212 行；[subagent-workspace.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-workspace.ts)，第 213–220 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 78 行",
+        "observed": "只有成功完成的 read 工具操作才加入 readFiles。Task finalize 和 reviewReport 都拒绝空读取集合。单独使用 search、Git 差异或外部资源不能满足门槛。角色指令和 spawn 描述已明确要求直接读取相关证据。原始仓库实验报告要求放宽该门槛，但这与本次明确要求保留门槛不一致，不能据此认定当前实现有缺陷。"
+      },
+      {
+        "requirement": "Reviewer 保持只读，并在权限撤销、会话变化和审查轮次变化后停止使用失效权限或登记反馈。",
+        "location": "[subagent-permission.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-permission.ts)，第 1–16 行；[review-resources.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/review-resources.ts)，第 12–44 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 18–37 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 24–69 行",
+        "observed": "Reviewer 能力清单只包含读取、搜索、Git 检查和受限资源读取，不含写入或 shell。工作区操作检查取消信号、父会话和授权路径。外部资源桥接在执行前后检查资源是否仍可读，并禁止通过该桥接读取项目文件。Task 派发检查 pending 快照、hold 和 stale；反馈登记前再次检查轮次和状态。登记后的检查区分正常 report 消费与 reset 等状态变化。"
+      },
+      {
+        "requirement": "保留 Candidate 既有读取与有效性约束，Task 抽查规则不替代 Candidate 规则。",
+        "location": "[reviewer.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/agents/reviewer.md)，第 17–19 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 9–18 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 143–183 行；[subagent-candidate.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-candidate.ts)，第 26–110 行",
+        "observed": "Task 和 Candidate 使用独立提示段和 finalize 分支。Candidate 指令仍要求从头读取候选文件并跟随源文件和差异分页。实现保留候选读取门槛、连续分页覆盖追踪、未完整读取披露、候选状态检查、基线检查和依赖检查。Task 的 readFiles 覆盖登记未替代这些检查。Candidate 反馈也不进入 Task ledger。"
+      },
+      {
+        "requirement": "真实模型实验应核对异常命中、误报、完成时间和报告有效性，并披露结论边界。",
+        "location": "[scoped-live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/evals/reviewer/scoped-live.mjs)，第 12–46 行；[cases.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/evals/reviewer/cases.mjs)，第 10–154 行；[results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/results.md)，第 3–26 行；[project.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/project.jsonl)，第 1 行",
+        "observed": "逐条读取了 16 份合成记录，并将其中的缺陷类型、触发和结果与四组 fixture 生成逻辑比较：四个对照没有发现，其余记录合计报告 16 个预置缺陷实例。记录均为 completed、registered:true，耗时范围为 22.510–35.811 秒。仓库记录为 73.782 秒、13 轮、39 次工具调用，并披露局部读取和搜索失败。脚本通过正式 spawn、wait 和 Task feedback 路径收集结果。报告明确说明每版本仅一次、没有旧提示对照、补充直接读取文字后未重跑盲审，且不能推断超时问题已经解决。"
+      },
+      {
+        "requirement": "反馈登记不等于完成授权，失败和恢复路径由 owner 处理。",
+        "location": "[lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 247–301 行；[operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 79–81 行",
+        "observed": "feedback 只登记报告和更新 ledger。report 要求匹配 runId 和 owner evidence；未解决的新发现会使任务回到 in_progress 并清除受影响结果。complete 拒绝待处理 feedback 和未解决 ledger。无可用报告的恢复路径要求记录 unavailable，且不能在已有反馈时使用。代码没有因 Reviewer 返回无阻塞发现而自动完成任务。"
+      }
+    ],
+    "risks": [],
+    "previous": [],
+    "authorEvidence": "已读取 results.md、blind.jsonl 全部 16 条记录和 project.jsonl，并与实验脚本、fixture 生成逻辑及报告登记代码比较。作者所述命中数量、对照结果和耗时与这些记录一致。类型检查、定向回归、Task 技能零警告及 preview 执行结果只有文字陈述，本轮没有对应执行日志可核对，也未重跑。project.jsonl 内的 TR-1 是实验输出，不是本轮 ledger 中的既有发现。",
+    "limits": "本轮为只读静态审查，Target 为 audit。已从头按顺序读完 review.files 列出的十个文件，并抽查派发、权限、工作区读取、Candidate、报告解析及 Task 生命周期依赖；未运行测试、类型检查或远端模型实验，也未修改文件、任务状态或用户会话。原始实验文件保存的是运行摘要和报告，不含完整模型请求、工具结果及服务端调用记录，因此不能独立确认每次实际工具返回、远端执行来源或提示补充后的模型表现。未全面审计 Subagent 调度、持久化、全部资源实现和完整 Candidate 生命周期。未将这些未覆盖内容视为已通过。"
+  },
+  "runId": "03c6e90d-2e0b-4287-8175-4977f5fdad46",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [],
+  "previous": [],
+  "checks": "Main Agent 提供范围和 Task 依据，Reviewer 可质疑范围并追踪清单外依赖。 ([reviewer.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/agents/reviewer.md)，第 11–15 行；[operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 79 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 21–40 行): 派发契约要求提供范围、关键要求、入口和限制。角色指令要求将这些内容与 Task facts 和 Target 比较，并按需追踪调用者、依赖和消费者。reviewScope 提供 alignmentTarget、targets、决策、结果和交付物。文件清单被定义为起始范围，不再要求默认通读全部文件。\n报告披露实际读取、抽查和遗漏，未覆盖内容不应被当作已检查通过。 ([subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 74–92 行；[subagent-review-report.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-review-report.ts)，第 15–38 行；[blind.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/blind.jsonl)，第 1–16 行): 宿主把 full、partial、skipped、extra 追加到 limits，并同步保存到 structured.limits。报告契约将 no blocking findings 限定为实际检查范围。16 份合成报告均披露历史日志仅抽读，并把结论限定到公共 API 和已声明输入条件。反例检查：局部读取仍可提交无阻塞发现，但宿主会明确记录 partial；未见这些记录将日志剩余部分或未检查行为声明为已通过。读取覆盖本身不证明语义覆盖，角色指令也明确说明这一点。\n至少保留一次成功的工作区直接读取门槛。 ([subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 203–212 行；[subagent-workspace.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-workspace.ts)，第 213–220 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 78 行): 只有成功完成的 read 工具操作才加入 readFiles。Task finalize 和 reviewReport 都拒绝空读取集合。单独使用 search、Git 差异或外部资源不能满足门槛。角色指令和 spawn 描述已明确要求直接读取相关证据。原始仓库实验报告要求放宽该门槛，但这与本次明确要求保留门槛不一致，不能据此认定当前实现有缺陷。\nReviewer 保持只读，并在权限撤销、会话变化和审查轮次变化后停止使用失效权限或登记反馈。 ([subagent-permission.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-permission.ts)，第 1–16 行；[review-resources.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/review-resources.ts)，第 12–44 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)，第 18–37 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 24–69 行): Reviewer 能力清单只包含读取、搜索、Git 检查和受限资源读取，不含写入或 shell。工作区操作检查取消信号、父会话和授权路径。外部资源桥接在执行前后检查资源是否仍可读，并禁止通过该桥接读取项目文件。Task 派发检查 pending 快照、hold 和 stale；反馈登记前再次检查轮次和状态。登记后的检查区分正常 report 消费与 reset 等状态变化。\n保留 Candidate 既有读取与有效性约束，Task 抽查规则不替代 Candidate 规则。 ([reviewer.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/agents/reviewer.md)，第 17–19 行；[subagent-roles.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-roles.ts)，第 9–18 行；[subagent-registry.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-registry.ts)，第 143–183 行；[subagent-candidate.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-candidate.ts)，第 26–110 行): Task 和 Candidate 使用独立提示段和 finalize 分支。Candidate 指令仍要求从头读取候选文件并跟随源文件和差异分页。实现保留候选读取门槛、连续分页覆盖追踪、未完整读取披露、候选状态检查、基线检查和依赖检查。Task 的 readFiles 覆盖登记未替代这些检查。Candidate 反馈也不进入 Task ledger。\n真实模型实验应核对异常命中、误报、完成时间和报告有效性，并披露结论边界。 ([scoped-live.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/evals/reviewer/scoped-live.mjs)，第 12–46 行；[cases.mjs](file:///Users/caishilin/Desktop/personal/csl-agent-kit/evals/reviewer/cases.mjs)，第 10–154 行；[results.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/results.md)，第 3–26 行；[project.jsonl](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/reviewer-scope-audit/evidence/project.jsonl)，第 1 行): 逐条读取了 16 份合成记录，并将其中的缺陷类型、触发和结果与四组 fixture 生成逻辑比较：四个对照没有发现，其余记录合计报告 16 个预置缺陷实例。记录均为 completed、registered:true，耗时范围为 22.510–35.811 秒。仓库记录为 73.782 秒、13 轮、39 次工具调用，并披露局部读取和搜索失败。脚本通过正式 spawn、wait 和 Task feedback 路径收集结果。报告明确说明每版本仅一次、没有旧提示对照、补充直接读取文字后未重跑盲审，且不能推断超时问题已经解决。\n反馈登记不等于完成授权，失败和恢复路径由 owner 处理。 ([lifecycle.js](file:///Users/caishilin/Desktop/personal/csl-agent-kit/bin/tasks/lifecycle.js)，第 247–301 行；[operations.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/skills/meta/task/references/operations.md)，第 79–81 行): feedback 只登记报告和更新 ledger。report 要求匹配 runId 和 owner evidence；未解决的新发现会使任务回到 in_progress 并清除受影响结果。complete 拒绝待处理 feedback 和未解决 ledger。无可用报告的恢复路径要求记录 unavailable，且不能在已有反馈时使用。代码没有因 Reviewer 返回无阻塞发现而自动完成任务。",
+  "authorEvidence": "已读取 results.md、blind.jsonl 全部 16 条记录和 project.jsonl，并与实验脚本、fixture 生成逻辑及报告登记代码比较。作者所述命中数量、对照结果和耗时与这些记录一致。类型检查、定向回归、Task 技能零警告及 preview 执行结果只有文字陈述，本轮没有对应执行日志可核对，也未重跑。project.jsonl 内的 TR-1 是实验输出，不是本轮 ledger 中的既有发现。",
+  "limits": "本轮为只读静态审查，Target 为 audit。已从头按顺序读完 review.files 列出的十个文件，并抽查派发、权限、工作区读取、Candidate、报告解析及 Task 生命周期依赖；未运行测试、类型检查或远端模型实验，也未修改文件、任务状态或用户会话。原始实验文件保存的是运行摘要和报告，不含完整模型请求、工具结果及服务端调用记录，因此不能独立确认每次实际工具返回、远端执行来源或提示补充后的模型表现。未全面审计 Subagent 调度、持久化、全部资源实现和完整 Candidate 生命周期。未将这些未覆盖内容视为已通过。"
+}

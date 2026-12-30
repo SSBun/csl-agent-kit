@@ -8,6 +8,7 @@ import { exposure, hostAllowed, hostName, skillAllowed } from "./subagent-exposu
 // This snapshot belongs to one parent session. Never copy messages, extension
 // instances, task ownership, environment variables or startup side effects.
 export type AgentResources = {
+	reviewSandbox?: boolean;
 	rules: string;
 	readable?: () => string[];
 	callable?: (name: string) => boolean;

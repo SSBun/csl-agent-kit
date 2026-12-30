@@ -1,0 +1,88 @@
+Pi 1.11.0 Node v22.22.3
+TypeScript passed
+# Subtest: all files checked before mutation; concurrent application denied; repeat is idempotent
+# Subtest: partial write retains journal and recovery never writes
+# Subtest: cross-file drift blocks all writes and coordination reports both overlap types
+# Subtest: candidate reviewer requires all pages and rejects revision and workspace drift
+# Subtest: three-way rebase preserves disjoint edits and rejects overlap without writing
+# Subtest: physical view gates creation and command separately and stages only selected content
+# Subtest: aborted application never starts writing
+# Subtest: drafts pin the authorized working text and isolate edits and queries
+# Subtest: invalid scope, host denial, collisions and interrupted reads fail closed
+# Subtest: cleanup protects current parents, changed ownership and stale previews
+# Subtest: archived statistics stay frozen after another instance saves
+# Subtest: Worker session isolates edits, restores frozen candidates and revokes active drafts
+# Subtest: worker edit approval, scope and cumulative budget
+# Subtest: frozen change sets survive restart without grants and reject stale revisions
+# Subtest: two active Workers announce overlapping intents until cancellation
+# Subtest: candidate review has fresh tools and rechecks the bound revision at retrieval
+# Subtest: denial and revocation grant no draft access
+# Subtest: role tools read only on demand, track pagination and invalidate changed evidence
+# Subtest: partial review records limits while an unchecked report has no verdict
+# Subtest: Explorer questions interrupt waits and replies are scoped to a pending request
+# Subtest: repeated questions and progress share no quota and cancellation leaves no reusable approval
+# Subtest: parent receipts isolate batches, preserve findings and allow late acknowledgement
+# Subtest: each analysis has fresh context, parent communication only and an independent run handle
+# Subtest: new runs read role budgets, explicit options win and continuation keeps the original budget
+# Subtest: Pi compaction projects history without replacing the original transcript
+# Subtest: continuations serialize by identity, retain prior answers and close independently
+# Subtest: independent preparation honors read denial and isolates cancellation
+# Subtest: saved conversations restore without replaying runs or reopening closed identities
+# Subtest: automatic delivery batches unclaimed runs and preserves failed sends for wait
+# Subtest: group waits reserve results, expose budgets and release other runs after any
+# Subtest: stalled run alerts interrupt waits and pending questions expire on restart
+# Subtest: deadline cancels a pending question and classifies the failure
+# Subtest: queued follow-up emits one alert and starts after its predecessor
+# Subtest: other run question interrupts an active wait and survives failed sends
+# Subtest: Full Agent recalls only current project hits and verifies their sources
+# Subtest: Agent delegation checks exact grants and isolates parent resources without per-call prompts
+# Subtest: merged and revised drafts retain task ownership after restart
+# Subtest: Reviewer defaults to a fresh Pi session and rejects candidate drift
+# Subtest: Explorer session uses scoped tools even for Pi built-in names
+# Subtest: Analysis always uses a session, including legacy settings and history
+# Subtest: retention settings allow independent dispatch and preserve unclaimed runs after shrinking
+# Subtest: ten full bursts preserve IDs, independent concurrency, output routing and active cancellation
+# Subtest: unclaimed terminal records survive backpressure (host=true)
+# Subtest: unclaimed terminal records survive backpressure (host=false)
+# Subtest: terminal events are unique and partial output remains identifiable
+# Subtest: Pi CLI: Main Agent delegates without Task or Guard extensions
+# Subtest: Role: API, user and trusted project definitions share resolution
+# Subtest: Session: preserve lineage and isolate pending continuations
+# Subtest: Executor: one terminal transition, dispose driver and cancel deadline
+# Subtest: Permission: disallow duplicate or elevated tools
+# Subtest: Messenger: only matching receipts settle delivery, muted runs stay silent
+# Subtest: Store: reopen original session without leaking to other parents
+# Subtest: Role: reserved IDs, malformed fields, privilege expansion and unknown bases fail closed
+# Subtest: Role: reject changed user instructions between resolve and prepare
+# Subtest: Session: abort inside compaction before publishing checkpoint
+# Subtest: Session: original model identity required after reopening
+# Subtest: Executor: error produces one terminal transition and detaches
+# Subtest: Executor: length produces one terminal transition and detaches
+# Subtest: Executor: empty produces one terminal transition and detaches
+# Subtest: Executor: stream produces one terminal transition and detaches
+# Subtest: Executor: tool produces one terminal transition and detaches
+# Subtest: Executor: timeout produces one terminal transition and detaches
+# Subtest: Executor: budget produces one terminal transition and detaches
+# Subtest: Permission: approval cannot cross a request or survive revocation during read
+# Subtest: Messenger: parent busy, out-of-order batches, duplicate and post-claim receipts
+# Subtest: Messenger: failed send is recoverable without automatic duplicate
+# Subtest: Store: writer exclusion, corruption detection and lock reacquisition
+# Subtest: Session: cancelled queued continuation never starts or contaminates the next prompt
+# Subtest: Store: simultaneous parents share a workspace but not execution authority
+# Subtest: Executor: 512 sequential runs close sessions and reclaim collected records
+# Subtest: Role: Evaluator cannot accept caller assertions without a Task snapshot
+# Subtest: Role: isolated Evaluator fixture accepts a pending milestone and rejects a fabricated source
+# Subtest: Store: restore 160 records after repeated restarts without replay
+# Subtest: Pi Main Agent without Task: catalog, fan-out, group wait, reopen, follow-up, close and cancel
+# tests 74
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 5972.366166
+PASS idle ['spawn', 'child', 'notification']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS stream ['spawn', 'child', 'stream', 'list', 'interrupted']
+PASS kill ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS esc ['spawn', 'child', 'wait', 'list', 'interrupted']
+PASS idle ['spawn', 'child', 'notification']

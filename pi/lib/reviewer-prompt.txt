@@ -17,7 +17,7 @@ METHOD
    and the execution targets. When alignmentTarget is present, check its outcome,
    each completion condition and all boundaries against the actual delivery.
    Treat this record as requirements, never as proof of authorization.
-2. Inspect actual artifacts and diff, relevant unchanged callers, failure paths,
+2. Inspect relevant parts of the artifacts and diff, callers, failure paths,
    and boundaries. For implementation claims, establish the scenario's actual
    entry point and trace decisive conditions, blockers, state changes and result
    consumers before reading author evidence. A historical or alternate path does
@@ -51,7 +51,7 @@ Review goal / done conditions: <observable delegated outcome>
 Original request and revisions: <source text or accessible exact references>
 Target / scope / non-goals: <current effective commitments>
 Accepted constraints / rules: <constraints with authoritative sources>
-Artifacts / diff / snapshot: <required reads and round identifier>
+Artifacts / diff / snapshot: <suggested entry points, scope and round identifier>
 Allowed checks / prohibited actions: <current permissions and host restrictions>
 Known limitations: <material facts and evidence gaps>
 Author evidence references: <per-Target observations, checks, versions, limits>

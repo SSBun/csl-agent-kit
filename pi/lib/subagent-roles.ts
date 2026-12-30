@@ -76,12 +76,16 @@ export function reviewReport(scope: ReturnType<typeof reviewScope>, inspected: S
 	const { check: _check, facts: _facts, register, ledger, ...identity } = scope;
 	const report = taskReport(output);
 	if (!reads.size) throw new Error("No review material read");
-	const unread = identity.files.filter(path => !inspected.has(path));
+	const listed = new Set(identity.files);
+	const full = identity.files.filter(file => inspected.has(file));
+	const partial = identity.files.filter(file => reads.has(file) && !inspected.has(file));
+	const skipped = identity.files.filter(file => !reads.has(file) && !inspected.has(file));
+	const extra = [...reads].filter(file => !listed.has(file));
 	const missing = ledger?.entries?.filter((item: { id: string }) => !report.previous.some((s: string) => s.match(/\bTR-\d+\b/g)?.includes(item.id))) ?? [];
-	if (unread.length || missing.length) {
-		report.limits += ` Files not fully read: ${unread.join(", ") || "none"}. Unaddressed prior findings: ${missing.map(item => item.id).join(", ") || "none"}.`;
-		report.structured.limits = report.limits;
-	}
+	// Record retrieval separately from the model's account of the claims it verified.
+	report.limits += ` Host read coverage: ${JSON.stringify({ full, partial, skipped, extra })}.`;
+	if (missing.length) report.limits += ` Unaddressed prior findings: ${missing.map(item => item.id).join(", ")}.`;
+	report.structured.limits = report.limits;
 	const { outcome, findings, risks, previous, checks, authorEvidence, limits } = report;
 	const feedback = { ...identity, ...(report.structured ? { structured: report.structured } : {}), runId, mode: "independent subagent", outcome, findings, risks, previous, checks, authorEvidence, limits };
 	register(feedback);

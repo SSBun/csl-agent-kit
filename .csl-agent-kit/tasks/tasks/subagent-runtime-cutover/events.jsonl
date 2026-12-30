@@ -1,0 +1,11 @@
+{"id":"subagent-runtime-cutover","version":1,"seq":1,"type":"task.created","at":"2026-12-29T15:49:26.644Z","change":{"status":"pending","planRevision":1}}
+{"id":"subagent-runtime-cutover","version":2,"seq":2,"type":"task.start","at":"2026-12-29T15:49:26.717Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-runtime-cutover","version":3,"seq":3,"type":"task.node","at":"2026-12-29T15:49:26.806Z","change":{"status":"in_progress","planRevision":1,"nodeId":"wire","nodeStatus":"in_progress"}}
+{"id":"subagent-runtime-cutover","version":4,"seq":4,"type":"task.node","at":"2026-12-29T15:55:50.663Z","change":{"status":"in_progress","planRevision":1,"nodeId":"wire","nodeStatus":"completed"}}
+{"id":"subagent-runtime-cutover","version":5,"seq":5,"type":"task.node","at":"2026-12-29T15:55:50.787Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"subagent-runtime-cutover","version":6,"seq":6,"type":"task.node","at":"2026-12-29T15:55:51.106Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"subagent-runtime-cutover","version":7,"seq":7,"type":"task.describe","at":"2026-12-29T15:55:51.250Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-runtime-cutover","version":8,"seq":8,"type":"task.result","at":"2026-12-29T15:55:51.356Z","change":{"status":"in_progress","planRevision":1,"targetId":"cutover"}}
+{"id":"subagent-runtime-cutover","version":9,"seq":9,"type":"task.note","at":"2026-12-29T15:55:51.462Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"subagent-runtime-cutover","version":10,"seq":10,"type":"task.assess","at":"2026-12-29T15:55:51.557Z","change":{"status":"in_review","planRevision":1}}
+{"id":"subagent-runtime-cutover","version":11,"seq":11,"type":"task.complete","at":"2026-12-29T16:01:21.095Z","change":{"status":"completed","planRevision":1}}

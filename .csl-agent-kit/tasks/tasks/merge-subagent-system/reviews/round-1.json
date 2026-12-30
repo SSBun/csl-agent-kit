@@ -1,0 +1,70 @@
+{
+  "taskId": "merge-subagent-system",
+  "snapshot": "snapshot:merge-subagent-system:03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "03a66afbc06101825971a47909dd19375653a68713a13e98d40398769cba49fa",
+  "files": [
+    ".csl-agent-kit/tasks/tasks/merge-subagent-system/evidence/tree.log",
+    "docs/guide.md",
+    "docs/subagent-system.md",
+    "pi/lib/subagent-catalog.ts",
+    "pi/lib/subagent-environment.ts",
+    "pi/lib/subagent-registry.ts",
+    "pi/lib/subagent-runtime.ts"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "merge：预设角色和独立角色经过统一权限装配入口，角色声明不能扩大授权。",
+        "location": "[subagent-catalog.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-catalog.ts)，第 165–245 行；[subagent-environment.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-environment.ts)，第 48–216 行。",
+        "observed": "独立角色缺少可信权限快照时被拒绝，派发前核对角色权限声明。预设工具取能力集、基础定义、预设声明和排除列表的交集。准备函数的 await 前后均检查预设来源和摘要。environment 验证快照来源，并按权限装配工具。针对“预设准备时变化”和“适配器缺少工具后回退到原生实现”两个反例，代码分别以重复检查和 native 显式列表阻止；装配失败会关闭已取得的资源。未发现所读路径中的可行越权反例。"
+      },
+      {
+        "requirement": "merge：Main Agent、Task、Guard 复用执行核心，保留各自业务边界。",
+        "location": "[csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 109–198 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)；[guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 449–583、863–925 行。",
+        "observed": "主会话显式注入 builtins。Task 聊天审查调用主作用域，程序审查通过客户端进入独立作用域；两者均使用 reviewer。Guard 通过客户端注册 evaluator 和无工具聚合角色。所读调用链最终均进入 ConsumerRuns.submit、角色 prepare 和 startPiRun。客户端作用域按 consumer 保存，并以 authority 阻止另一个令牌冒用同名作用域。此观察支持已追踪入口的统一执行，不证明整个仓库不存在其他创建入口。"
+      },
+      {
+        "requirement": "merge：执行准备失败、取消和恢复不自动重放请求，并清理执行资源。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 83–168、535–583、842–856 行；[subagent-driver.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-driver.ts)；[subagent-session.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-session.ts)；[subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)。",
+        "observed": "恢复将未结束记录转为 interrupted，没有调用执行入口。受限会话关闭 SDK 自动重试和自动资源发现，并核对实际工具集合。准备后的中止和父会话身份变化会阻止启动；准备后失败调用 close，正常执行结束也调用 close。Run.finish 以 active 防止重复结算，执行 finally 退订事件并释放会话。针对准备阶段取消，代码在 prepare 返回后再次检查信号；本轮未运行故障注入。"
+      },
+      {
+        "requirement": "merge：同一会话串行执行，不同调用方保存共享归档时保留对方状态。",
+        "location": "[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 435–440、481–569 行；[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)。",
+        "observed": "静态追踪 A、B 两次同会话请求：A 在首次 await 前登记 Run 和 Conversation，并通过 begin 将状态改为 preparing；B 因已有 pending Run 而排队。drain 只启动该会话首项，begin 同步清除 start，因此不能在同一 JS 线程的同步区间插入第二次启动。不同作用域保存时，archiveScopes 的读取、合成、store.save 和 partitions 更新之间没有 await；A、B 顺序完成时，后一次保存保留前一次的消费者分区。底层跨进程锁和原子写入实现未在本轮检查。"
+      },
+      {
+        "requirement": "merge：旧 engine 字段不能继续选择并行执行路径。",
+        "location": "[subagent-definitions.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-definitions.ts)，第 43–45 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 95–112 行。",
+        "observed": "角色文件中的旧 engine 值经校验后删除；历史会话中的 core、session 也经校验后删除。所读执行准备和驱动调用不按 engine 分支。旧 panelTaskId 另有迁移与冲突检查，因此不能将历史兼容概括为仅处理 engine。"
+      },
+      {
+        "requirement": "merge：核对相关源码、文档和本地合并清单。",
+        "location": "[tree.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/merge-subagent-system/evidence/tree.log)；[guide.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/docs/guide.md)；[subagent-system.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/docs/subagent-system.md)。",
+        "observed": "完整读取七个 review.files 文件及全部分页。清单列出基础提交、隔离树和源码、文档、任务记录、验收材料的对象 ID；包含新 catalog、environment、driver、client、Task 与 Guard 适配器，以及旧 Guard 模块删除项。文档明确统一执行入口、独立角色权限、恢复不重放和本地进程隔离限制。清单只作为待合并范围的数据，未用工作区 Git 状态或对象摘要判定审查有效性。"
+      }
+    ],
+    "risks": [
+      "跨进程归档写锁、存储失败恢复和供应商取消行为未做运行时验证；已检查的同步分区保存逻辑不能证明这些边界。",
+      "本轮未穷尽全部角色适配器、宿主工具权限和 Guard 调度调用链，不能据此断言仓库中绝无旧执行入口。"
+    ],
+    "previous": [],
+    "authorEvidence": "作者提供了隔离索引 190 项变更、Pi 1.11.0 类型检查通过、两项 Skill 门禁零警告和本轮未运行测试的陈述。本轮读取了 tree.log，并独立检查上述源码和文档；没有取得这些类型检查与门禁的原始输出，也没有把历史验收文件名视为检查通过的证据。",
+    "limits": "本轮为 merge Target 的只读静态检查，未发现有充分证据的阻断缺陷。未运行单元测试、E2E 或其他测试，未修改文件、任务状态或提交。七个 review.files 均从头读完；扩展调用方仅抽查至第 240 行，其他关键依赖按相关范围读取。项目范围文本搜索被工具拒绝；catalog 的暂存差异查询返回无变更，未据此推断隔离树内容。当前工具不能按 tree.log 的对象 ID 读取历史 blob，因此源码结论限于本轮实际读到的文件，未核实每个文件与隔离树对象的对应关系；并发 Guard 权限改动未列为本次缺陷。未逐项核对全部 190 项清单、底层存储实现、全部验收材料及最终本地提交，也未独立复核类型检查和 Skill 门禁。"
+  },
+  "runId": "7b262a4d-1dc7-4c9a-ab7e-411b5dfd0a32",
+  "mode": "independent subagent",
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "跨进程归档写锁、存储失败恢复和供应商取消行为未做运行时验证；已检查的同步分区保存逻辑不能证明这些边界。",
+    "本轮未穷尽全部角色适配器、宿主工具权限和 Guard 调度调用链，不能据此断言仓库中绝无旧执行入口。"
+  ],
+  "previous": [],
+  "checks": "merge：预设角色和独立角色经过统一权限装配入口，角色声明不能扩大授权。 ([subagent-catalog.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-catalog.ts)，第 165–245 行；[subagent-environment.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-environment.ts)，第 48–216 行。): 独立角色缺少可信权限快照时被拒绝，派发前核对角色权限声明。预设工具取能力集、基础定义、预设声明和排除列表的交集。准备函数的 await 前后均检查预设来源和摘要。environment 验证快照来源，并按权限装配工具。针对“预设准备时变化”和“适配器缺少工具后回退到原生实现”两个反例，代码分别以重复检查和 native 显式列表阻止；装配失败会关闭已取得的资源。未发现所读路径中的可行越权反例。\nmerge：Main Agent、Task、Guard 复用执行核心，保留各自业务边界。 ([csl-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/extensions/csl-subagent.ts)，第 109–198 行；[task-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/task-subagent.ts)；[guard-subagent.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/guard-subagent.ts)；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 449–583、863–925 行。): 主会话显式注入 builtins。Task 聊天审查调用主作用域，程序审查通过客户端进入独立作用域；两者均使用 reviewer。Guard 通过客户端注册 evaluator 和无工具聚合角色。所读调用链最终均进入 ConsumerRuns.submit、角色 prepare 和 startPiRun。客户端作用域按 consumer 保存，并以 authority 阻止另一个令牌冒用同名作用域。此观察支持已追踪入口的统一执行，不证明整个仓库不存在其他创建入口。\nmerge：执行准备失败、取消和恢复不自动重放请求，并清理执行资源。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 83–168、535–583、842–856 行；[subagent-driver.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-driver.ts)；[subagent-session.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-session.ts)；[subagent-executor.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-executor.ts)。): 恢复将未结束记录转为 interrupted，没有调用执行入口。受限会话关闭 SDK 自动重试和自动资源发现，并核对实际工具集合。准备后的中止和父会话身份变化会阻止启动；准备后失败调用 close，正常执行结束也调用 close。Run.finish 以 active 防止重复结算，执行 finally 退订事件并释放会话。针对准备阶段取消，代码在 prepare 返回后再次检查信号；本轮未运行故障注入。\nmerge：同一会话串行执行，不同调用方保存共享归档时保留对方状态。 ([subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 435–440、481–569 行；[subagent-archive-scopes.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-archive-scopes.ts)。): 静态追踪 A、B 两次同会话请求：A 在首次 await 前登记 Run 和 Conversation，并通过 begin 将状态改为 preparing；B 因已有 pending Run 而排队。drain 只启动该会话首项，begin 同步清除 start，因此不能在同一 JS 线程的同步区间插入第二次启动。不同作用域保存时，archiveScopes 的读取、合成、store.save 和 partitions 更新之间没有 await；A、B 顺序完成时，后一次保存保留前一次的消费者分区。底层跨进程锁和原子写入实现未在本轮检查。\nmerge：旧 engine 字段不能继续选择并行执行路径。 ([subagent-definitions.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-definitions.ts)，第 43–45 行；[subagent-runtime.ts](file:///Users/caishilin/Desktop/personal/csl-agent-kit/pi/lib/subagent-runtime.ts)，第 95–112 行。): 角色文件中的旧 engine 值经校验后删除；历史会话中的 core、session 也经校验后删除。所读执行准备和驱动调用不按 engine 分支。旧 panelTaskId 另有迁移与冲突检查，因此不能将历史兼容概括为仅处理 engine。\nmerge：核对相关源码、文档和本地合并清单。 ([tree.log](file:///Users/caishilin/Desktop/personal/csl-agent-kit/.csl-agent-kit/tasks/tasks/merge-subagent-system/evidence/tree.log)；[guide.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/docs/guide.md)；[subagent-system.md](file:///Users/caishilin/Desktop/personal/csl-agent-kit/docs/subagent-system.md)。): 完整读取七个 review.files 文件及全部分页。清单列出基础提交、隔离树和源码、文档、任务记录、验收材料的对象 ID；包含新 catalog、environment、driver、client、Task 与 Guard 适配器，以及旧 Guard 模块删除项。文档明确统一执行入口、独立角色权限、恢复不重放和本地进程隔离限制。清单只作为待合并范围的数据，未用工作区 Git 状态或对象摘要判定审查有效性。",
+  "authorEvidence": "作者提供了隔离索引 190 项变更、Pi 1.11.0 类型检查通过、两项 Skill 门禁零警告和本轮未运行测试的陈述。本轮读取了 tree.log，并独立检查上述源码和文档；没有取得这些类型检查与门禁的原始输出，也没有把历史验收文件名视为检查通过的证据。",
+  "limits": "本轮为 merge Target 的只读静态检查，未发现有充分证据的阻断缺陷。未运行单元测试、E2E 或其他测试，未修改文件、任务状态或提交。七个 review.files 均从头读完；扩展调用方仅抽查至第 240 行，其他关键依赖按相关范围读取。项目范围文本搜索被工具拒绝；catalog 的暂存差异查询返回无变更，未据此推断隔离树内容。当前工具不能按 tree.log 的对象 ID 读取历史 blob，因此源码结论限于本轮实际读到的文件，未核实每个文件与隔离树对象的对应关系；并发 Guard 权限改动未列为本次缺陷。未逐项核对全部 190 项清单、底层存储实现、全部验收材料及最终本地提交，也未独立复核类型检查和 Skill 门禁。"
+}

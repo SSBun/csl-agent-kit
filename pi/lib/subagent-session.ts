@@ -1,4 +1,4 @@
-import { enforceTools } from "./subagent-registry.ts";
+import { enforceTools } from "./subagent-permission.ts";
 import type { Agent } from "@earendil-works/pi-agent-core";
 import type { ExtensionToolContext, ModelRuntime, ResourceLoader } from "@earendil-works/pi-coding-agent";
 
@@ -25,13 +25,9 @@ async function modelView(ctx: ExtensionToolContext, agent: Agent, signal: AbortS
 	return view as ModelRuntime;
 }
 
-const capabilities = { analysis: "attachments", explorer: "explore", worker: "draft", reviewer: "workspace", evaluator: "workspace", agent: "delegated" } as const;
-
-type SessionRole = keyof typeof capabilities;
-
-export async function createRestrictedSession(ctx: ExtensionToolContext, agent: Agent, prompt: string, signal: AbortSignal, role: SessionRole) {
+export async function createRestrictedSession(ctx: ExtensionToolContext, agent: Agent, prompt: string, signal: AbortSignal, allowed: readonly string[]) {
 	const tools = agent.state.tools;
-	enforceTools(capabilities[role], tools);
+	enforceTools(allowed, tools);
 	// Preserve the scoped implementations even for names shared with Pi built-ins.
 	const baseToolsOverride = Object.fromEntries(tools.map(tool => [tool.name, tool]));
 	const names = Object.keys(baseToolsOverride);

@@ -82,7 +82,7 @@ function inspect(root: string, key: string, current: string, cutoff: number): St
 		const raw = privateText(file);
 		const entry = JSON.parse(raw);
 		if (![1, 2].includes(entry.version) || entry.key !== key || typeof entry.payload !== "string" || hash(entry.payload) !== entry.sha256) return row;
-		const { parent, conversations, runs, changes, application } = JSON.parse(entry.payload);
+		const { parent, conversations, runs, changes, application, consumers } = JSON.parse(entry.payload);
 		if (!Array.isArray(conversations) || !Array.isArray(runs)) return row;
 		row.agents = conversations.length;
 		row.archived = conversations.filter(c => c.archivedAt > 0).length;
@@ -98,12 +98,15 @@ function inspect(root: string, key: string, current: string, cutoff: number): St
 				["collected", "delivered"].includes(r.delivery) && Number.isSafeInteger(r.finishedAt) && r.finishedAt > 0 && r.finishedAt <= cutoff);
 		row.owner = ownership(parent);
 		row.stamp = hash(JSON.stringify([root, stat.dev, stat.ino, stat.ctimeMs, raw]));
-		row.eligible = !application && (changes === undefined || (Array.isArray(changes) && !changes.length)) && old && parent.id !== current && row.owner !== "unknown" && (row.owner === "orphaned" || row.archived === row.agents);
+		const privateWork = consumers && Object.values(consumers).some((scope:any) =>
+			!scope || scope.application || scope.changes?.length || scope.conversations?.length ||
+			scope.communication?.some(item => !item.checked && item.delivery !== 'collected'));
+		row.eligible = !privateWork && !application && (changes === undefined || (Array.isArray(changes) && !changes.length)) && old && parent.id !== current && row.owner !== "unknown" && (row.owner === "orphaned" || row.archived === row.agents);
 	} catch { row.owner = "unknown"; row.eligible = false; }
 	return row;
 }
 
-// Only management metadata crosses this boundary. No foreign SessionRuns are opened.
+// Only management metadata crosses this boundary. No foreign runtimes are opened.
 export function inventory(current: string) {
 	const root = storageRoot();
 	const days = retention();
