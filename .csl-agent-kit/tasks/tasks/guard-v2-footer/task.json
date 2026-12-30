@@ -1,0 +1,143 @@
+{
+  "schema": "task/v3",
+  "id": "guard-v2-footer",
+  "title": "恢复 Guard 2.0 可点击状态栏",
+  "version": 11,
+  "updatedAt": "2026-12-30T06:01:23.334Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T05:58:40.647Z",
+  "alignmentTarget": {
+    "outcome": "在 Pi 底栏恢复可点击的 Guard 状态入口，直接反映当前 Guard 监督状态。",
+    "doneWhen": [
+      "空闲、等待、运行、暂停、阻塞和结束状态有清晰显示，按监督方式展示轮次或下次调度时间。",
+      "状态随任务变化和会话恢复刷新，点击打开与 /guard 相同的面板，保留其他底栏入口。"
+    ],
+    "boundaries": [
+      "仅适配显示和交互，不改变调度、权限或任务数据。"
+    ]
+  },
+  "scope": "Pi TUI 底栏与 Guard 状态投影",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "footer",
+      "description": "状态显示、生命周期刷新和共享面板交互"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "display",
+      "description": "投影 Mission 状态并接入底栏和面板",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核对状态变化、点击、恢复以及清理路径",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T05:58:40.798Z",
+  "states": {
+    "display": {
+      "status": "completed",
+      "startedAt": "2026-12-30T05:58:50.471Z",
+      "result": "接入 Mission 持久化后的状态通知，恢复时读取当前记录，底栏和命令共享 showGuard。",
+      "finishedAt": "2026-12-30T06:00:46.790Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:00:46.960Z",
+      "result": "TypeScript 5.9.3、Node 语法和差异检查通过。模拟底栏预览已核对状态、时区、点击与清理重挂。",
+      "finishedAt": "2026-12-30T06:01:22.399Z"
+    }
+  },
+  "results": {
+    "footer": "检查创建与状态迁移均从 append 成功后通知，restore 后使用 current，关闭时移除挂件并解绑，点击和命令共用面板。已预览空闲、Goal、Hybrid 和 Loop 各状态，上海时间及 0/5 和 1/5 正确。模拟全屏底栏分别命中 Guard 与 Mem，解绑后 Mem 可用，重挂后点击单次触发。TS、Node 语法和 diff 检查通过。未启动真实会话或运行测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "footer"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/lib/guard-footer.ts",
+      "targetIds": [
+        "footer"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/guard-v2/runtime.mjs",
+      "targetIds": [
+        "footer"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/guard-v2/connect.mjs",
+      "targetIds": [
+        "footer"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-4",
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "targetIds": [
+        "footer"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "已恢复 Guard 底栏，按当前监督方式显示状态和时间，全屏可点击。调度和任务数据不变。模拟底栏验证，未操作真实会话。",
+  "required": false,
+  "review": {
+    "reason": "仅新增单向状态展示，复用已有点击与面板，写入及调度语义未变，显示异常隔离。模拟观察覆盖标签、点击和卸载，显示问题可通过重新加载恢复，无独立审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/guard-v2/connect.mjs"
+      },
+      {
+        "file": "pi/guard-v2/runtime.mjs"
+      },
+      {
+        "file": "pi/lib/guard-footer.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "5a0de2afc2f0aceffb3ce9414535586a0548be317a5789f22f0415813247ef42",
+    "snapshot": "snapshot:guard-v2-footer:5a0de2afc2f0aceffb3ce9414535586a0548be317a5789f22f0415813247ef42"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:01:23.334Z",
+    "evidence": "Completion checks passed for snapshot:guard-v2-footer:5a0de2afc2f0aceffb3ce9414535586a0548be317a5789f22f0415813247ef42 (not_required)."
+  },
+  "completedAt": "2026-12-30T06:01:23.334Z"
+}

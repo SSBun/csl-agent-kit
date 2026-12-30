@@ -1,7 +1,9 @@
 import { registerTaskActions, taskAt, projected } from "../lib/task-actions.ts";
 import type { StopRequest } from "../lib/execution-control.ts";
-import { truncateToWidth } from "@earendil-works/pi-tui";
-import { assessWithSubagent } from "../lib/guard-subagent.ts";
+import { mountGuardFooter } from "../lib/guard-footer.ts";
+import { guardOverlayOptions, guardPanel, guardSummary } from "../lib/guard-panel.ts";
+import { PANEL_READY_EVENT, PANEL_SECTION_EVENT } from "../lib/panel.ts";
+import { assessWithSubagent, type GuardRunReader } from "../lib/guard-subagent.ts";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -37,6 +39,19 @@ export default function guard(pi) {
     abort,
     invalid = false,
     toolContext;
+  let footer: ReturnType<typeof mountGuardFooter> | undefined;
+  const readers = new Map<string, GuardRunReader>();
+  const guardRuns: GuardRunReader = (mission) => [...readers.values()]
+    .flatMap(read => read(mission)).sort((a, b) => b.createdAt - a.createdAt);
+  let view: ReturnType<typeof guardPanel> | undefined;
+  let cancelPanel: (() => void) | undefined;
+  function display(mission) {
+    if (!footer) return;
+    footer.update(mission);
+    view?.refresh(mission);
+    pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: guardSummary(mission) });
+  }
+  pi.events.on(PANEL_READY_EVENT, () => { if (g && footer) display(g.current()); });
   let evaluation: AbortController | undefined;
   let businessRevision = 0;
   pi.on("agent_start", () => {
@@ -48,6 +63,12 @@ export default function guard(pi) {
     return req;
   }
   function cleanup() {
+    readers.clear();
+    cancelPanel?.();
+    cancelPanel = view = undefined;
+    if (footer) pi.events.emit(PANEL_SECTION_EVENT, { id: "guards", content: undefined });
+    footer?.dispose();
+    footer = undefined;
     abort?.abort();
     reconciling = false;
     invalid = false;
@@ -72,6 +93,11 @@ export default function guard(pi) {
     mkdirSync(root, { recursive: true, mode: 0o700 });
     release = acquireSession(join(root, "lease.db"));
     const signal = (abort = new AbortController()).signal;
+    const observeRuns = (role: string, read: GuardRunReader) => {
+      if (signal.aborted) return;
+      readers.set(role, read);
+      view?.refreshRuns();
+    };
     g = connect({
       file: join(root, "journal.db"),
       parent: parent(),
@@ -152,7 +178,6 @@ export default function guard(pi) {
           idle:
             reconciling ||
             (!direct &&
-              !inspecting &&
               ctx.isIdle() &&
               !ctx.hasPendingMessages()),
           focus: focus(),
@@ -199,6 +224,7 @@ export default function guard(pi) {
                   .slice(0, 8),
               },
               cancel,
+              observeRuns,
             );
             publish("evaluation", [task.id, runId, report.verdict]);
             return report.criteria.map((x) =>
@@ -216,6 +242,7 @@ export default function guard(pi) {
               g.current().id,
               { criteria, evidence },
               cancel,
+              observeRuns,
             )
           ).value;
         } catch (e) {
@@ -250,9 +277,18 @@ export default function guard(pi) {
           }
         });
       },
+      onChange: (mission) => {
+        if (!signal.aborted) display(mission);
+      },
       onError: (e) => publish("error", String(e)),
     });
     g.restore();
+    if (ctx.hasUI && ctx.mode === "tui") {
+      footer = mountGuardFooter(ctx, () => {
+        if (!signal.aborted) void showGuard("", ctx).catch((e) => ctx.ui.notify(String(e), "error"));
+      });
+      display(g.current());
+    }
     stop = g.start();
     publish("ready", parent());
   });
@@ -352,49 +388,34 @@ export default function guard(pi) {
       }
     }, 100);
   });
-  pi.registerCommand("guard", {
-    description: "Inspect mission",
-    handler: async (args, ctx) => {
-      if (!g) return;
-      const m = g.current();
-      if (args.trim()) {
-        publish("readonly", m?.revision);
-        return;
-      }
-      inspecting = true;
-      const lines = [
-        `Guard Activity | ${m?.status ?? "idle"} | Run ${m?.run ?? 0}`,
-        `Task | ${m?.attempt?.task ?? m?.config.taskId ?? (m ? `mission-${m.id}-${m.run}` : "-")}`,
-        `Attempt | ${m?.attempt?.attempt ?? "-"}`,
-        `Reason | ${m?.unknown ? "Unconfirmed effect" : (m?.reason ?? "-")} | Closed ${m?.closed ?? 0}`,
-        `Due | ${m?.status === "pending" ? new Date(m.due).toLocaleString() : "-"}`,
-        `Instructions | ${m?.config.instructions ?? ""}`,
-        `Criteria | ${m?.config.objective?.criteria.join(" / ") ?? "-"}`,
-        "History",
-        ...g.store
-          .history()
-          .slice(0, 6)
-          .map((r) => `${r.revision} ${r.event}`),
-      ];
-      publish("panel", [lines[0], m?.revision]);
-      try {
-        await ctx.ui.custom(
-          (_tui, _theme, _keys, done) => ({
-            render: (width) =>
-              lines.map((s) =>
-                truncateToWidth(s.replace(/[\x00-\x1f\x7f-\x9f]/g, " "), width),
-              ),
-            invalidate() {},
-            handleInput(key) {
-              if (key === "\x1b" || key === "q") done();
-            },
-          }),
-          { overlay: true },
-        );
-      } finally {
+  const showGuard = async (args, ctx) => {
+    if (!g || inspecting) return;
+    const owner = g;
+    const m = owner.current();
+    if (args.trim()) {
+      publish("readonly", m?.revision);
+      return;
+    }
+    publish("panel", [`Guard Activity | ${m?.status ?? "idle"} | Run ${m?.run ?? 0}`, m?.revision]);
+    inspecting = true;
+    try {
+      await ctx.ui.custom(
+        (tui, theme, _keys, done) => {
+          cancelPanel = () => done();
+          return (view = guardPanel(tui, theme, cancelPanel, owner, guardRuns));
+        },
+        { overlay: true, overlayOptions: guardOverlayOptions },
+      );
+    } finally {
+      if (g === owner) {
+        cancelPanel = view = undefined;
         inspecting = false;
       }
-    },
+    }
+  };
+  pi.registerCommand("guard", {
+    description: "Inspect mission",
+    handler: showGuard,
   });
   pi.registerTool({
     name: "guard_manage",

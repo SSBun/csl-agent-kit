@@ -1,0 +1,131 @@
+{
+  "schema": "task/v3",
+  "id": "migrate-guard-panel",
+  "title": "迁移 Guard 独立面板和列表",
+  "version": 11,
+  "updatedAt": "2026-12-30T06:08:17.555Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T06:04:59.488Z",
+  "alignmentTarget": {
+    "outcome": "把旧版 Guard 独立详情面板和列表迁移到当前 Guard 系统，替换截图里的小浮窗。",
+    "doneWhen": [
+      "底栏和 /guard 打开同一自适应大面板，完整指令可换行和滚动阅读。",
+      "按旧版功能核对并迁移列表、详情和导航，展示当前监督记录。"
+    ],
+    "boundaries": [
+      "沿用当前 Guard 数据与生命周期，不恢复旧权限控制。"
+    ]
+  },
+  "scope": "Guard 2.0 终端面板、主界面摘要、记录查询与使用说明",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "panel",
+      "description": "恢复独立面板、列表、导航、主面板摘要，适配当前记录"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "view",
+      "description": "接入历史查询、面板和摘要",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "核对展示、翻页、导航及数据边界",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T06:04:59.643Z",
+  "states": {
+    "view": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:04:59.807Z",
+      "result": "已接入 92% 宽面板、三个页签、按 Mission 查询和主界面摘要。",
+      "finishedAt": "2026-12-30T06:07:17.375Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:07:17.605Z",
+      "result": "TS、语法、差异检查通过。内存日志预览核对长中文、历史翻页、归档返回、事件统计、状态刷新。",
+      "finishedAt": "2026-12-30T06:08:16.636Z"
+    }
+  },
+  "results": {
+    "panel": "对照旧版 runtimePreview 与 guardLines，底栏和命令共用 92% 宽、85% 高面板。模拟 14 个 Mission 共 196 条记录，核对第二页选择、详情、返回位置及中文末尾文字，72 和 120 列未溢出。复核事件翻页、统计、主界面摘要和关闭清理。只读查询当前日志，旧日志未导入，缺少的时间戳、错过次数、评估总数不推算。未运行真实终端或测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "panel"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/lib/guard-panel.ts",
+      "targetIds": [
+        "panel"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/guard-v2/mission-store.mjs",
+      "targetIds": [
+        "panel"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "targetIds": [
+        "panel"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "恢复 Activity、Instructions、History 和任务区摘要。沿用当前日志，以版本号标记事件，保留调度时区，不恢复旧运行时。模拟面板验证。",
+  "required": false,
+  "review": {
+    "reason": "只读展示，复用现有入口和事件，数据库只增查询接口，未改变调度与数据格式。模拟预览覆盖翻页、返回和边界，显示失败可关闭恢复，无额外审查要求。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/guard-v2/mission-store.mjs"
+      },
+      {
+        "file": "pi/lib/guard-panel.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "d1da7c823230ee6f835e791a06418b6bc89919d39c0d0f9045063db5eb9c4e9f",
+    "snapshot": "snapshot:migrate-guard-panel:d1da7c823230ee6f835e791a06418b6bc89919d39c0d0f9045063db5eb9c4e9f"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:08:17.555Z",
+    "evidence": "Completion checks passed for snapshot:migrate-guard-panel:d1da7c823230ee6f835e791a06418b6bc89919d39c0d0f9045063db5eb9c4e9f (not_required)."
+  },
+  "completedAt": "2026-12-30T06:08:17.555Z"
+}

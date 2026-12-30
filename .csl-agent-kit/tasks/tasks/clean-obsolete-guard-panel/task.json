@@ -1,0 +1,118 @@
+{
+  "schema": "task/v3",
+  "id": "clean-obsolete-guard-panel",
+  "title": "清理 Guard 旧面板残留",
+  "version": 9,
+  "updatedAt": "2026-12-30T06:32:35.365Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T06:31:34.144Z",
+  "alignmentTarget": {
+    "outcome": "清理已废弃的旧 Guard 面板文件和残留引用，只保留当前面板所需的实现。",
+    "doneWhen": [
+      "旧面板专用文件、失效入口和引用已清理。",
+      "当前 Guard 面板、底栏及其他仍在使用的共享功能保持可用。"
+    ],
+    "boundaries": [
+      "不删除历史任务记录、用户数据或无关改动。"
+    ]
+  },
+  "scope": "旧截图、底栏共享模块、旧别名及说明",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "cleanup",
+      "description": "清理旧面板资源和代码，保留新面板与共享底栏"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "remove",
+      "description": "移除旧资源与废弃路径，验证引用和编译",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T06:31:34.303Z",
+  "states": {
+    "remove": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:31:34.506Z",
+      "result": "删除两张旧预览截图，迁移共享底栏模块，移除别名与旧详情格式化分支，更新说明。",
+      "finishedAt": "2026-12-30T06:32:33.842Z"
+    }
+  },
+  "results": {
+    "cleanup": "旧面板实现此前已移除。确认 docs/assets/guard-activity.png、guard-preview.png 均为无引用旧样例并删除；pi/lib/guard-status.ts 更名 footer-status.ts，Guard 与 Mem 使用同一绑定函数。排除历史存档后无遗留引用，TypeScript 5.9.3 与 git diff --check 通过。未运行测试或实际界面。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/lib/footer-status.ts",
+      "targetIds": [
+        "cleanup"
+      ],
+      "change": "created"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/lib/guard-footer.ts",
+      "targetIds": [
+        "cleanup"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/extensions/csl-memory.ts",
+      "targetIds": [
+        "cleanup"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "README.md",
+      "targetIds": [
+        "cleanup"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "只保留新版面板与在用共享逻辑，旧截图、别名和未使用的详情格式已清理。保留历史归档。",
+  "required": false,
+  "review": {
+    "reason": "仅静态资源清理和内部共享模块更名，引用与编译核对通过，未改变执行流程，影响局部且可恢复。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "README.md"
+      },
+      {
+        "file": "pi/extensions/csl-memory.ts"
+      },
+      {
+        "file": "pi/lib/footer-status.ts"
+      },
+      {
+        "file": "pi/lib/guard-footer.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "0ff88a65abfe2d91c8962bc1c4861c64087ad4c4b64f1ce1fc5f39f2827324df",
+    "snapshot": "snapshot:clean-obsolete-guard-panel:0ff88a65abfe2d91c8962bc1c4861c64087ad4c4b64f1ce1fc5f39f2827324df"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:32:35.365Z",
+    "evidence": "Completion checks passed for snapshot:clean-obsolete-guard-panel:0ff88a65abfe2d91c8962bc1c4861c64087ad4c4b64f1ce1fc5f39f2827324df (not_required)."
+  },
+  "completedAt": "2026-12-30T06:32:35.365Z"
+}

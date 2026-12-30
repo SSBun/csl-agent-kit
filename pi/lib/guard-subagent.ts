@@ -54,12 +54,16 @@ const registry = new AgentRegistry()
     },
   });
 
+export type GuardRun = Pick<import("./subagent-executor.ts").RunSummary, "runId" | "role" | "status" | "createdAt">;
+export type GuardRunReader = (mission: string) => GuardRun[];
+
 export async function assessWithSubagent(
   pi: ExtensionAPI,
   ctx: ExtensionToolContext,
   mission: string,
   assessment: { input: AssessmentInput; files: string[] } | { criteria: string[]; evidence: unknown[] },
   signal: AbortSignal,
+  observe?: (role: string, read: GuardRunReader) => void,
 ) {
   const single = "input" in assessment;
   const role = single ? "evaluator" : "aggregate-evaluator";
@@ -83,6 +87,14 @@ export async function assessWithSubagent(
     { references },
     signal,
   );
+  // Only expose a read projection of this session's Guard consumer.
+  const notify = () => {
+    try {
+      observe?.(role, (id) => client.list([{ type: "mission", id }])
+        .map(({ runId, role, status, createdAt }) => ({ runId, role, status, createdAt })));
+    } catch { /* A detached view cannot affect the evaluation. */ }
+  };
+  notify();
   try {
     const result = await client.wait(runId, signal);
     signal.throwIfAborted();
@@ -100,5 +112,6 @@ export async function assessWithSubagent(
     } catch {
       /* Detached or interrupted records remain inert. */
     }
+    notify();
   }
 }

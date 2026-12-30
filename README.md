@@ -116,7 +116,7 @@ Describe the work in the main Pi session. For example, schedule three checks of 
 
 Open `/tasks proposals [tag,tag]`, `/tasks memory`, or `/tasks sops` to browse each collection. Use `/subagents storage` to inspect local storage.
 
-Open `/guard` to view Activity, Instructions and History. Manage missions in main chat. Each session has one slot. Paused and blocked missions keep it until you resolve and stop them or they finish.
+Open `/guard` to view Activity, Instructions, History and Guard agents. The Guard agents tab shows only evaluations that Guard started for the selected mission in this session. Manage missions in main chat. Each session has one slot. Paused and blocked missions keep it until you resolve and stop them or they finish.
 
 A Loop creates one Task per run. Completion and cancellation both count toward the run limit. Closure does not prove external success. A Goal requires independent evaluation. Scheduling stops when Pi exits. Reopen the same session to resume its checkpoint. Before switching versions, stop old schedules and verify pending actions. The new runtime does not import old records. [Session Guard guide (Chinese)](pi/GUARDS.md)
 

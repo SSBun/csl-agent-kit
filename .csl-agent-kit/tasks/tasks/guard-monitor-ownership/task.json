@@ -1,0 +1,118 @@
+{
+  "schema": "task/v3",
+  "id": "guard-monitor-ownership",
+  "title": "限定 Guard 监控面板的子代理来源",
+  "version": 9,
+  "updatedAt": "2026-12-30T06:29:10.174Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T06:27:34.770Z",
+  "alignmentTarget": {
+    "outcome": "Guard 面板只展示当前 Guard 运行时、其 Mission 和该会话由 Guard 直接派发的子代理。",
+    "doneWhen": [
+      "面板能展示归属明确的 Guard 子代理，排除主代理、其他来源及其他会话的子代理。",
+      "查看面板不改变监督、派发和执行流程。"
+    ],
+    "boundaries": [
+      "保留独立的 Subagent 面板和其他系统的行为。"
+    ]
+  },
+  "scope": "Guard 自有评估运行与面板只读隔离",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "monitor",
+      "description": "只展示 Guard 自有运行并移除查看对调度的影响"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "isolate",
+      "description": "按会话及 Mission 限定展示并验证只读行为",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T06:27:34.914Z",
+  "states": {
+    "isolate": {
+      "status": "completed",
+      "startedAt": "2026-12-30T06:27:35.079Z",
+      "result": "评估客户端按 Mission 查询，只展示 Guard 自有运行。移除查看状态对空闲条件的影响和关闭唤醒。类型检查通过。",
+      "finishedAt": "2026-12-30T06:29:08.684Z"
+    }
+  },
+  "results": {
+    "monitor": "静态追踪 guard consumer、会话校验、角色过滤和 mission 引用精确匹配至 Guard agents 页签。关闭会话清空引用，查看状态仅用于面板防重复打开。TypeScript 5.9.3 和差异检查通过。未运行真实终端或测试。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "file-0",
+      "kind": "file",
+      "path": "pi/extensions/csl-guard.ts",
+      "targetIds": [
+        "monitor"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-1",
+      "kind": "file",
+      "path": "pi/lib/guard-panel.ts",
+      "targetIds": [
+        "monitor"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-2",
+      "kind": "file",
+      "path": "pi/lib/guard-subagent.ts",
+      "targetIds": [
+        "monitor"
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "file-3",
+      "kind": "file",
+      "path": "pi/GUARDS.md",
+      "targetIds": [
+        "monitor"
+      ],
+      "change": "modified"
+    }
+  ],
+  "summary": "仅展示 Guard 直接派发且客户端仍可读取的评估运行，重载后重新连接前可能为空。保留主代理及独立 Subagent 界面。",
+  "required": false,
+  "review": {
+    "reason": "展示只使用既有消费者的只读列表，既有会话与权限边界不变。面板移除的两个调度关联均已静态核对，无控制操作，界面错误影响局部且可恢复。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": "pi/GUARDS.md"
+      },
+      {
+        "file": "pi/extensions/csl-guard.ts"
+      },
+      {
+        "file": "pi/lib/guard-panel.ts"
+      },
+      {
+        "file": "pi/lib/guard-subagent.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "a6e88109175b6c6c9631230b1887e14398b11ada4f5a481469b49a30363bc4f0",
+    "snapshot": "snapshot:guard-monitor-ownership:a6e88109175b6c6c9631230b1887e14398b11ada4f5a481469b49a30363bc4f0"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T06:29:10.174Z",
+    "evidence": "Completion checks passed for snapshot:guard-monitor-ownership:a6e88109175b6c6c9631230b1887e14398b11ada4f5a481469b49a30363bc4f0 (not_required)."
+  },
+  "completedAt": "2026-12-30T06:29:10.174Z"
+}

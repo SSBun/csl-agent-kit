@@ -11,6 +11,7 @@ export function connect(host) {
     evaluator: new Evaluator(host.assess),
     messenger: new Messenger(host.send),
     store: new MissionStore(host.file, host.parent),
+    onChange: host.onChange,
     onError: host.onError,
   });
 }

@@ -102,5 +102,3 @@ export function bindFooterStatus(tui: TUI, label: () => string, open: () => void
 		if (shared.actions.delete(action) && !shared.actions.size) shared.dispose();
 	};
 }
-
-export const bindGuardStatus = bindFooterStatus;

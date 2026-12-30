@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { bindFooterStatus } from "../lib/guard-status.ts";
+import { bindFooterStatus } from "../lib/footer-status.ts";
 import { OPEN_MEMORY } from "../lib/memory-permission.ts";
 import { getAgentDir, getPackageDir, VERSION, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 

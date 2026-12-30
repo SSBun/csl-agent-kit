@@ -12,6 +12,7 @@ export class GuardRuntime {
     evaluator,
     messenger,
     store,
+    onChange,
     onError = console.error,
   }) {
     Object.assign(this, {
@@ -20,21 +21,32 @@ export class GuardRuntime {
       evaluator,
       messenger,
       store,
+      onChange,
       onError,
     });
   }
   current() {
     return this.store.current();
   }
+  #append(revision, event, record) {
+    const saved = this.store.append(revision, event, record);
+    // A display failure must not turn a committed transition into a failed one.
+    try {
+      this.onChange?.(saved);
+    } catch (error) {
+      this.onError(error);
+    }
+    return saved;
+  }
   #save(m, event, patch) {
-    return this.store.append(m.revision, event, { ...m, ...patch });
+    return this.#append(m.revision, event, { ...m, ...patch });
   }
   create(input) {
     const old = this.current();
     if (old && !ended(old)) throw Error("Occupied");
     const config = composition(input),
       now = this.scheduler.now();
-    const m = this.store.append(old?.revision ?? 0, "created", {
+    const m = this.#append(old?.revision ?? 0, "created", {
       parent: this.store.parent,
       id: randomUUID(),
       config,
