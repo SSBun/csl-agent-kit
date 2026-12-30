@@ -45,8 +45,6 @@ function keys(root, kind) {
   const entries = fs.readdirSync(base, { withFileTypes: true });
   return entries.filter(entry => entry.isDirectory() &&
     /^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.name) && stat(path.join(base, entry.name, `${kind}.json`)))
-    // A selective upgrade leaves unselected v2 records in their original directories.
-    .filter(entry => kind !== "task" || JSON.parse(read(path.join(base, entry.name, "task.json")))?.schema !== "task/v2")
     .map(entry => id(entry.name)).sort();
 }
 function validateOwnership(root, owner, candidate) {
@@ -323,8 +321,7 @@ function change(root, kind, key, operation, input, previewCompletion = false) {
   return commit(root, kind, current, `task.${operation}`, prior, undefined, undefined, event);
 }
 function store(workspace, operation, kind, key, input, interactive = false) {
-  const membership = kind === "task" && operation === "list" && input?.membership === true;
-  const root = open(workspace, operation === "init" || (kind === "proposal" && operation === "create"), membership ? "membership" : operation === "list", kind);
+  const root = open(workspace, operation === "init" || (kind === "proposal" && operation === "create"), operation === "list", kind);
   if (!root) return [];
   if (operation === "init") return { schema: "task-storage/v3", root };
   return locked(root, operation === "recover" && (kind === "proposal" ? "proposal" : true), () => {
@@ -349,7 +346,7 @@ function store(workspace, operation, kind, key, input, interactive = false) {
       const value = load(root, kind, key);
       if (operation === "show") return kind === "proposal" ? proposals.snapshot(root, value, value.version) : value;
       if (kind === "proposal") return proposals.context(root, value, { ...access, taskKeys: () =>
-        open(workspace, false, "membership") ? keys(root, "task") : [] });
+        open(workspace, false, true) ? keys(root, "task") : [] });
       const result = context(root, value, new Set(), operation === "context" && input?.verifyChildren === true);
       latestProgress(root, value, result.nodes);
       const parent = ownerOf(root, key);

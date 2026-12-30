@@ -72,7 +72,6 @@ function open(workspace, init, optional = false, kind = "task") {
   }
   if (optional && !stat(marker)) return null;
   const schema = stat(root)?.isDirectory() && JSON.parse(read(marker)).schema;
-  if (optional === true && schema === "task-storage/v2") return null;
   check(schema === "task-storage/v3", "Expected task-storage/v3. Initialize a fresh workspace");
   return root;
 }

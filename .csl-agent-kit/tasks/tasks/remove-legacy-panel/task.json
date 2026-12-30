@@ -1,0 +1,41 @@
+{
+  "schema": "task/v3",
+  "id": "remove-legacy-panel",
+  "title": "移除历史任务面板接入",
+  "version": 6,
+  "updatedAt": "2026-12-28T11:22:47.111Z",
+  "status": "completed",
+  "createdAt": "2026-12-28T11:21:32.286Z",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "remove",
+      "description": "正式任务、提案及面板不读取历史文档，保留旧文件"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "撤销单一提案详情接入并核对文件完整性",
+  "steps": [],
+  "startedAt": "2026-12-28T11:21:40.157Z",
+  "results": {
+    "remove": "Pi pages 返回 191 条正式任务，8 个提案均仅四分区。旧文档和归档集合哈希前后一致。移除 v2 特判，git diff --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "移除面板历史文档接入和旧版存储分支，保留磁盘文件。",
+  "required": false,
+  "review": {
+    "reason": "仅移除只读展示及特判，无持久化写入路径变化，已核对详情和归档哈希",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "8d32e0ff3a7d6817972d08273422d0582ab2a4d24cae25308ee698cb6a51b031",
+    "snapshot": "snapshot:remove-legacy-panel:8d32e0ff3a7d6817972d08273422d0582ab2a4d24cae25308ee698cb6a51b031"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-28T11:22:47.111Z",
+    "evidence": "Completion checks passed for snapshot:remove-legacy-panel:8d32e0ff3a7d6817972d08273422d0582ab2a4d24cae25308ee698cb6a51b031 (not_required)."
+  },
+  "completedAt": "2026-12-28T11:22:47.111Z"
+}

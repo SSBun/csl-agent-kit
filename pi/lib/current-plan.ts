@@ -1,5 +1,3 @@
-import { lstatSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { progressDetails, progressQuantity, type StepProgress } from "./task-progress.ts";
 import { sectionText } from "./task-copy.ts";
 import { recordSections, type RecordFields, type Section } from "./task-detail.ts";
@@ -198,33 +196,10 @@ export function taskPages(items: Item[], read: ReadTask, cwd?: string, activity?
 	return groups.flatMap(group => group.rows);
 }
 
-// Read only generated document links. Never resolve a path supplied by the index.
-function legacyDocuments(cwd: string, proposal: string): ResourceAction[] {
-	const folder = '.csl-agent-kit/legacy-tasks';
-	const file = join(cwd, folder, 'PROPOSALS.md');
-	const info = lstatSync(file, { throwIfNoEntry: false });
-	if (!info) return [];
-	if (!info.isFile() || info.size > 8 * 1024 * 1024 || !lstatSync(join(cwd, folder)).isDirectory()) throw Error('Invalid document index');
-	const lines = readFileSync(file, 'utf8').split(/\r?\n/);
-	if (lines[0] !== '<!-- pi-legacy-proposals -->') return [];
-	const docs = new Map<string, ResourceAction>();
-	let selected = false;
-	for (const line of lines) {
-		if (line.startsWith('## ')) selected = line === `## ${proposal}`;
-		if (!selected) continue;
-		const match = /^- \[([a-z0-9]+(?:-[a-z0-9]+)*)\]\(\.\/\1\.md\) · (.*)$/.exec(line);
-		if (!match) continue;
-		const [, id, title] = match;
-		const action = resourceAction(cwd, `${folder}/${id}.md`);
-		docs.set(id, { ...action, label: clean(`${title} · ${id}`) });
-	}
-	return Array.from(docs.values());
-}
-
 export function pages(cwd: string, tags?: string, activity?: Activity): BrowseRow[][] {
 	let items: Item[] = [];
 	let taskError: string | undefined;
-	try { items = store(cwd, "list", "task", undefined, { membership: true }); }
+	try { items = list(cwd, "task"); }
 	catch (error) { taskError = String(error); }
 	const workspace = taskPages(items, (key, full) => full ? store(cwd, "record", "task", key) : load(cwd, key), cwd, activity);
 	if (taskError) workspace.push({ key: "!tasks", title: "Tasks unavailable", status: "", detail: () => taskError! });
@@ -244,17 +219,11 @@ export function pages(cwd: string, tags?: string, activity?: Activity): BrowseRo
 			const taskGroups = [{ name: "Owned", rows: tasks(value.tasks) }, { name: "References", rows: tasks(value.related) }];
 			const resources: ResourceAction[] = value.resources.map((r: Parameters<typeof resourceAction>[1]) => resourceAction(cwd, r));
 			const metadata = [value.id, `v${value.version}`, status(value), value.taskError ? `Tasks unavailable · ${value.taskError}` : activity || "No tasks"].join(" · ");
-			const legacy: { name: string; resources?: ResourceAction[]; body: string }[] = [];
-			try {
-				const docs = legacyDocuments(cwd, p.id);
-				if (docs.length) legacy.push({ name: `Legacy Tasks (${docs.length})`, resources: docs, body: docs.map(d => `- ${d.label}`).join('\n') });
-			} catch { legacy.push({ name: 'Legacy Tasks', body: 'Document index unavailable' }); }
 			const design = [`# ${value.title}`, [metadata, labels].filter(Boolean).join("  \n"), value.summary, value.body];
 			return [
 				{ name: "Overview", body: design.filter(Boolean).join("\n\n") },
 				{ name: "Tasks", taskGroups, body: taskGroups.map(group => `## ${group.name}\n${group.rows.map(row => `- ${row}`).join("\n") || "None"}`).join("\n\n"),
 					links: [...value.tasks, ...value.related].map(t => ({ tab: 0, key: t.id })) },
-				...legacy,
 				{ name: "Resources", resources, body: resources.map(r => `- ${r.label}`).join("\n") || "No resources" },
 				{ name: "History", body: value.history.map((e: {version: number; at: string; type: string}) => `- v${e.version} · ${e.at} · ${e.type}`).join("\n") }
 			];
