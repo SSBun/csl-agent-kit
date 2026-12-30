@@ -1,0 +1,67 @@
+{
+  "schema": "task/v3",
+  "id": "guard-round-blocks",
+  "title": "预览轮次彩条区块",
+  "version": 7,
+  "updatedAt": "2026-12-30T10:55:41.915Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T10:54:37.803Z",
+  "alignmentTarget": {
+    "outcome": "将本地 Guard 预览中的每轮交互改为左侧纵向彩条、右侧执行内容的块状列表。",
+    "doneWhen": [
+      "Goal 和 Loop 都以独立区块展示每轮内容，选中轮次清晰可辨。",
+      "保留轮次导航和详情，适配不同终端宽度。"
+    ],
+    "boundaries": [
+      "仅调整项目本地预览，不改正式 Guard 面板。"
+    ]
+  },
+  "scope": "本地预览列表",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "blocks",
+      "description": "轮次区块及导航"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "单一预览组件的列表渲染调整",
+  "steps": [],
+  "startedAt": "2026-12-30T10:54:37.945Z",
+  "results": {
+    "blocks": "TS 5.9.3 通过。模拟 Goal 和 Loop 在 44、78、130 列下每块有连续彩条，选中 #04 到 #01 均可见，进入详情后返回保留选择，未超宽。未在真实终端加载。"
+  },
+  "deliverables": [
+    {
+      "id": "preview",
+      "kind": "file",
+      "path": ".pi/extensions/csl-panel-review.ts",
+      "targetIds": [
+        "blocks"
+      ],
+      "change": "modified"
+    }
+  ],
+  "childVersions": {},
+  "summary": "本地预览每轮独立成块，左侧状态色条、右侧指令和摘要，支持整块滚动。",
+  "required": false,
+  "review": {
+    "reason": "仅本地静态预览布局，模拟渲染与导航核对通过，无执行或发布影响，可直接恢复。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".pi/extensions/csl-panel-review.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "597a89030c321c559a74537a0895240160840bb2f68295cf38396d285a2edfb4",
+    "snapshot": "snapshot:guard-round-blocks:597a89030c321c559a74537a0895240160840bb2f68295cf38396d285a2edfb4"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T10:55:41.915Z",
+    "evidence": "Completion checks passed for snapshot:guard-round-blocks:597a89030c321c559a74537a0895240160840bb2f68295cf38396d285a2edfb4 (not_required)."
+  },
+  "completedAt": "2026-12-30T10:55:41.915Z"
+}

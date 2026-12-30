@@ -1,0 +1,79 @@
+{
+  "schema": "task/v3",
+  "id": "local-panel-review",
+  "title": "项目本地 Guard 面板预览命令",
+  "version": 9,
+  "updatedAt": "2026-12-30T10:51:56.939Z",
+  "status": "completed",
+  "createdAt": "2026-12-30T10:50:00.275Z",
+  "alignmentTarget": {
+    "outcome": "在当前项目提供本地 /csl-panel-review 命令，用模拟数据评审 Guard 面板设计。",
+    "doneWhen": [
+      "可预览 Goal 和 Loop 的执行方案、状态、进度及交互轮次列表，能查看每轮详情。",
+      "预览独立于真实 Guard 运行和记录，命令及模拟素材不随 csl-agent-kit 发布。"
+    ]
+  },
+  "scope": "仅项目级 Pi 扩展和内置模拟数据",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "preview",
+      "description": "本地可交互的模拟预览命令且 npm 包排除"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "local",
+      "description": "实现独立模拟视图并核对预览及发布清单",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-30T10:50:00.414Z",
+  "states": {
+    "local": {
+      "status": "completed",
+      "startedAt": "2026-12-30T10:50:00.622Z",
+      "result": "仅新增项目本地扩展，Goal 与 Loop 模拟导航、类型及发布清单已核对。",
+      "finishedAt": "2026-12-30T10:51:56.204Z"
+    }
+  },
+  "results": {
+    "preview": "项目级独立命令不接入真实 Guard。模拟命令注册、模式切换、列表详情与返回，44、78、130 列渲染均符合宽高限制。TS 5.9.3 通过。npm pack --dry-run --ignore-scripts --json 返回 236 项，不包含 .pi 或预览文件。未在真实会话加载，未运行测试套件。"
+  },
+  "childVersions": {},
+  "deliverables": [
+    {
+      "id": "preview",
+      "kind": "file",
+      "path": ".pi/extensions/csl-panel-review.ts",
+      "targetIds": [
+        "preview"
+      ],
+      "change": "created"
+    }
+  ],
+  "summary": "项目内 /csl-panel-review 可预览 Goal 和 Loop 轮次设计。只使用静态模拟数据，未进入 npm 清单。",
+  "required": false,
+  "review": {
+    "reason": "独立静态 UI，无业务接入及写操作，预览与打包清单直接核对，问题局限于本地且移除文件可恢复。",
+    "status": "not_required",
+    "files": [
+      {
+        "file": ".pi/extensions/csl-panel-review.ts"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "6b023d236ff362cf005684f012dd7a580559a3db33074c4abec3dd148c8d7625",
+    "snapshot": "snapshot:local-panel-review:6b023d236ff362cf005684f012dd7a580559a3db33074c4abec3dd148c8d7625"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-30T10:51:56.939Z",
+    "evidence": "Completion checks passed for snapshot:local-panel-review:6b023d236ff362cf005684f012dd7a580559a3db33074c4abec3dd148c8d7625 (not_required)."
+  },
+  "completedAt": "2026-12-30T10:51:56.939Z"
+}
