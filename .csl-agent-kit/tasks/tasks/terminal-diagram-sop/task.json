@@ -1,0 +1,77 @@
+{
+  "schema": "task/v3",
+  "id": "terminal-diagram-sop",
+  "title": "全局字符图 SOP 和规则",
+  "version": 10,
+  "updatedAt": "2026-12-29T07:56:56.947Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T07:55:09.631Z",
+  "alignmentTarget": {
+    "outcome": "创建用户级终端字符图绘制 SOP，并添加跨项目生效的 Agent Rule。",
+    "doneWhen": [
+      "SOP 包含中英文列宽、布局、连接线、输出与校验规则。",
+      "全局规则引用可检索的 SOP，核对加载顺序和备份结果。"
+    ]
+  },
+  "scope": "用户级 SOP 与规则引用及同步",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "global",
+      "description": "规则引用可发现的 SOP 并验证加载和备份"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "install",
+      "description": "写入 SOP 和引用",
+      "tracking": {
+        "mode": "none"
+      }
+    },
+    {
+      "id": "verify",
+      "description": "验证发现、加载与备份",
+      "tracking": {
+        "mode": "none"
+      }
+    }
+  ],
+  "startedAt": "2026-12-29T07:55:18.675Z",
+  "states": {
+    "install": {
+      "status": "completed",
+      "startedAt": "2026-12-29T07:55:18.847Z",
+      "result": "已写入用户级 SOP，原子更新规则引用。",
+      "finishedAt": "2026-12-29T07:56:04.071Z"
+    },
+    "verify": {
+      "status": "completed",
+      "startedAt": "2026-12-29T07:56:04.260Z",
+      "result": "精确检索命中，加载顺序和备份一致性已核对。",
+      "finishedAt": "2026-12-29T07:56:56.405Z"
+    }
+  },
+  "results": {
+    "global": "用户目录 terminal-character-diagrams 被精确检索。示例 ICU 行宽 11,11,21,21,21,21。启动钩子 active，加载输出第4、16、19行依次为内置、用户新规则、项目规则。restore-cli 预演、备份和状态成功，两个文件与 iCloud 本地镜像 cmp 一致。未观察新会话绘图。"
+  },
+  "childVersions": {},
+  "summary": "全局排版 SOP 与规则已写入并同步，新会话加载。",
+  "required": false,
+  "review": {
+    "reason": "仅用户目录的可逆排版指引，无仓库交付文件。保留原有电路及 Mermaid 规则。已实测检索、合并与镜像，影响限于字符展示，无评审义务。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "2fcb0e0b8735931d882a5b19a9903807e46427c4ce0ccaefd225ce99a0bcb9cb",
+    "snapshot": "snapshot:terminal-diagram-sop:2fcb0e0b8735931d882a5b19a9903807e46427c4ce0ccaefd225ce99a0bcb9cb"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T07:56:56.947Z",
+    "evidence": "Completion checks passed for snapshot:terminal-diagram-sop:2fcb0e0b8735931d882a5b19a9903807e46427c4ce0ccaefd225ce99a0bcb9cb (not_required)."
+  },
+  "completedAt": "2026-12-29T07:56:56.947Z"
+}

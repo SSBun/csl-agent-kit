@@ -1,0 +1,51 @@
+{
+  "schema": "task/v3",
+  "id": "console-diagram-guidance",
+  "title": "终端绘图建议",
+  "version": 6,
+  "updatedAt": "2026-12-29T07:30:22.809Z",
+  "status": "completed",
+  "createdAt": "2026-12-29T07:29:59.547Z",
+  "alignmentTarget": {
+    "outcome": "从截图提炼其他 Agent 可直接复用的终端绘图规则。",
+    "doneWhen": [
+      "说明如何避免中英文框线错位、箭头偏移和窄屏折行，并给出可检查的示例。"
+    ],
+    "boundaries": [
+      "提供规则文本，不更改全局配置。"
+    ]
+  },
+  "scope": "截图解读与聊天答复",
+  "intent": "execute",
+  "targets": [
+    {
+      "id": "rules",
+      "description": "给出规则和列宽示例"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "atomicReason": "一次截图解读",
+  "steps": [],
+  "startedAt": "2026-12-29T07:30:07.999Z",
+  "results": {
+    "rules": "截图中文行右边框外移、箭头偏右。Node ICU 测得中文含标点16列，框行均21列，箭头第11列。已输出等宽预览，窄屏建议纵排。未验证原终端字体。"
+  },
+  "childVersions": {},
+  "summary": "交付列宽、锚点、折行与检查规则，仅聊天建议，原终端未复测。",
+  "required": false,
+  "review": {
+    "reason": "仅截图排版建议，范围明确，不改变系统行为。列宽已直接测量，显示差异可通过纯文本降级修正，无独立评审要求。",
+    "status": "not_required",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "4b27ac1ad4052716f944afc30e7df1f901e6f5e55e59f255c45b8fc0e9a5c096",
+    "snapshot": "snapshot:console-diagram-guidance:4b27ac1ad4052716f944afc30e7df1f901e6f5e55e59f255c45b8fc0e9a5c096"
+  },
+  "verification": {
+    "status": "passed",
+    "at": "2026-12-29T07:30:22.809Z",
+    "evidence": "Completion checks passed for snapshot:console-diagram-guidance:4b27ac1ad4052716f944afc30e7df1f901e6f5e55e59f255c45b8fc0e9a5c096 (not_required)."
+  },
+  "completedAt": "2026-12-29T07:30:22.809Z"
+}
